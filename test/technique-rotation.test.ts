@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {initial} from '../public/settings.ts'
 import {prepare} from '../lib/config.ts'
-import {plans} from '../lib/planner.ts'
-import {simulate} from '../lib/engine.ts'
+import {plans, refinements} from '../lib/planner.ts'
+import {search, simulate, summary} from '../lib/engine.ts'
 import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
@@ -114,4 +114,46 @@ test('technique changes only the corresponding on-field policies, including deep
       } else assert.equal(plan.script,before[i].script)
     })
   }
+})
+
+test('Mavuika melt keeps zero physical hits and Bennett always uses E before Q', async () => {
+  for (const technique of ['standard', 'doubleDash']) {
+    const input = initial(catalog, '火神融化')
+    input.team[0].technique = technique
+    const {base, team} = prepare({...input, duration: 40, iterations: 8})
+    const mavuikaPlans = plans(team).filter(p => p.driver === 'mavuika')
+    assert.deepEqual(mavuikaPlans.map(p => p.title), ['短轴快切', '集中爆发', '持续输出', '循环补能'])
+
+    for (const plan of plans(team, true)) {
+      if (plan.driver !== 'bennett') {
+        assert.ok(plan.script.includes('bennett skill;'), `${plan.title} missing bennett skill`)
+        const skillIdx = plan.script.indexOf('bennett skill;')
+        const burstIdx = plan.script.indexOf('bennett burst;')
+        assert.ok(burstIdx > skillIdx, `${plan.title} must cast bennett E before Q`)
+      }
+    }
+
+    for (const plan of mavuikaPlans) {
+      const {logs} = await simulate(base + plan.script + '\n', true, undefined, false, 12345)
+      const physHits = logs.filter(x => x.event === 'damage' && x.char_index === 0 && x.logs.ele === 'physical')
+      assert.equal(physHits.length, 0, `${technique} / ${plan.title} dealt physical damage`)
+      const benActions = logs.filter(x => x.char_index === 2 && x.event === 'action' && (x.logs.action === 'skill' || x.logs.action === 'burst'))
+      assert.deepEqual(benActions.slice(0, 2).map(x => x.logs.action), ['skill', 'burst'], `${technique} / ${plan.title} Bennett opening`)
+    }
+
+    const parent = mavuikaPlans.find(p => p.title === '循环补能')
+    const data = summary(await simulate(base + parent.script + '\n'))
+    const extras = refinements([{...parent, ...data}])
+    assert.ok(extras.every(p => !p.title.includes('班尼特仅爆发')))
+    assert.ok(extras.every(p => p.script.includes('bennett skill;')))
+  }
+
+  const input = initial(catalog, '火神融化')
+  const res = await search({...input, duration: 40, iterations: 8, firstSeed: 12345})
+  const physHits = res.sample.hits.filter(h => h.index === 0 && h.element === 'physical')
+  assert.equal(physHits.length, 0)
+  const benActions = res.sample.actions.filter(a => a.index === 2 && (a.action === 'skill' || a.action === 'burst'))
+  assert.ok(benActions.some(a => a.action === 'skill'))
+  assert.ok(benActions.some(a => a.action === 'burst'))
+  assert.deepEqual(benActions.slice(0, 2).map(a => a.action), ['skill', 'burst'])
 })

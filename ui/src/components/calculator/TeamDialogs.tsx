@@ -669,9 +669,65 @@ export function CharacterPickerDialog({
   )
 }
 
+function parseBattleInt(raw: string | number): number | null {
+  const s = String(raw ?? '').trim()
+  if (s === '') return null
+  const n = Number(s)
+  return Number.isInteger(n) ? n : null
+}
+
+function parseBattleFinite(raw: string | number): number | null {
+  const s = String(raw ?? '').trim()
+  if (s === '') return null
+  const n = Number(s)
+  return Number.isFinite(n) ? n : null
+}
+
+export function validateBattleSettings(form) {
+  const errors: Record<string, string> = {}
+  const resErrors: Record<string, string> = {}
+  const keys = Object.keys(elementNames)
+
+  const duration = parseBattleInt(form.duration)
+  if (duration === null || duration < 20 || duration > 120) {
+    errors.duration = '战斗时长应为 20 至 120 的整数'
+  }
+  const delay = parseBattleInt(form.delay)
+  if (delay === null || delay < 1 || delay > 60) {
+    errors.delay = '切人延迟应为 1 至 60 的整数'
+  }
+  const particleDelay = parseBattleInt(form.particleDelay)
+  if (particleDelay === null || particleDelay < 1 || particleDelay > 180) {
+    errors.particleDelay = '微粒飞行帧数应为 1 至 180 的整数'
+  }
+  const particles = parseBattleInt(form.particles)
+  if (particles === null || particles < 0 || particles > 5000000) {
+    errors.particles = '掉球间隔应为 0 至 5000000 的整数'
+  }
+  const enemyLvl = parseBattleInt(form.enemyLvl)
+  if (enemyLvl === null || enemyLvl < 1 || enemyLvl > 200) {
+    errors.enemyLvl = '敌人等级应为 1 至 200 的整数'
+  }
+  if (String(form.count) !== '1') {
+    const spacing = parseBattleFinite(form.spacing)
+    if (spacing === null || spacing < 1.5 || spacing > 12) {
+      errors.spacing = '目标间距应在 1.5 至 12 米之间'
+    }
+  }
+  for (const k of keys) {
+    const r = parseBattleFinite(form.res?.[k])
+    if (r === null || r < -100 || r > 300) {
+      resErrors[k] = `${elementNames[k]}抗性应在 -100 至 300 之间`
+    }
+  }
+  const firstError = Object.values(errors)[0] ?? Object.values(resErrors)[0] ?? ''
+  return { errors, resErrors, firstError }
+}
+
 export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply }) {
   const keys = Object.keys(elementNames)
   const [form, setForm] = useState(null)
+  const [submitError, setSubmitError] = useState('')
   const formRef = useRef(null)
 
   useEffect(() => {
@@ -702,10 +758,12 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
       spacing: String(e.spacing ?? 1.5),
       res: Object.fromEntries(keys.map(k => [k, String(e.res[k] ?? 10)])),
     })
+    setSubmitError('')
   }, [open, state, db.enemies])
 
   if (!form) return null
 
+  const validation = validateBattleSettings(form)
   const teamMembers = state.team.map(b => db.characters.find(c => c.id === b.id))
 
   function handleEnemyPreset(val) {
@@ -722,7 +780,11 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
   }
 
   function commitSettings(andRun) {
-    if (!formRef.current?.reportValidity()) return
+    if (validation.firstError) {
+      setSubmitError(validation.firstError)
+      return
+    }
+    setSubmitError('')
     const flags = form.starts.map((v, i) =>
       (form.energyMode === 'mixed' ? v : form.energyMode) === 'empty'
     )
@@ -763,7 +825,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
         <DialogHeader>
           <DialogTitle>战斗设置</DialogTitle>
         </DialogHeader>
-        <form ref={formRef} onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+        <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <DialogBody className="space-y-4">
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div className="space-y-1.5">
@@ -832,10 +894,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   type="number"
                   min={20}
                   max={120}
-                  required
+                  aria-invalid={Boolean(validation.errors.duration) || undefined}
                   value={form.duration}
-                  onChange={e => setForm(f => ({ ...f, duration: e.target.value }))}
+                  onChange={e => {
+                    setSubmitError('')
+                    setForm(f => ({ ...f, duration: e.target.value }))
+                  }}
                 />
+                {validation.errors.duration && (
+                  <p className="text-[11px] leading-tight text-destructive">
+                    {validation.errors.duration}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -845,10 +915,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   type="number"
                   min={1}
                   max={60}
-                  required
+                  aria-invalid={Boolean(validation.errors.delay) || undefined}
                   value={form.delay}
-                  onChange={e => setForm(f => ({ ...f, delay: e.target.value }))}
+                  onChange={e => {
+                    setSubmitError('')
+                    setForm(f => ({ ...f, delay: e.target.value }))
+                  }}
                 />
+                {validation.errors.delay && (
+                  <p className="text-[11px] leading-tight text-destructive">
+                    {validation.errors.delay}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -858,10 +936,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   type="number"
                   min={1}
                   max={180}
-                  required
+                  aria-invalid={Boolean(validation.errors.particleDelay) || undefined}
                   value={form.particleDelay}
-                  onChange={e => setForm(f => ({ ...f, particleDelay: e.target.value }))}
+                  onChange={e => {
+                    setSubmitError('')
+                    setForm(f => ({ ...f, particleDelay: e.target.value }))
+                  }}
                 />
+                {validation.errors.particleDelay && (
+                  <p className="text-[11px] leading-tight text-destructive">
+                    {validation.errors.particleDelay}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -888,10 +974,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   type="number"
                   min={0}
                   max={5000000}
-                  required
+                  aria-invalid={Boolean(validation.errors.particles) || undefined}
                   value={form.particles}
-                  onChange={e => setForm(f => ({ ...f, particles: e.target.value }))}
+                  onChange={e => {
+                    setSubmitError('')
+                    setForm(f => ({ ...f, particles: e.target.value }))
+                  }}
                 />
+                {validation.errors.particles && (
+                  <p className="text-[11px] leading-tight text-destructive">
+                    {validation.errors.particles}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -984,10 +1078,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     type="number"
                     min={1}
                     max={200}
-                    required
+                    aria-invalid={Boolean(validation.errors.enemyLvl) || undefined}
                     value={form.enemyLvl}
-                    onChange={e => setForm(f => ({ ...f, enemyLvl: e.target.value }))}
+                    onChange={e => {
+                      setSubmitError('')
+                      setForm(f => ({ ...f, enemyLvl: e.target.value }))
+                    }}
                   />
+                  {validation.errors.enemyLvl && (
+                    <p className="text-[11px] leading-tight text-destructive">
+                      {validation.errors.enemyLvl}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
@@ -1017,10 +1119,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       min={1.5}
                       max={12}
                       step="any"
-                      required
+                      aria-invalid={Boolean(validation.errors.spacing) || undefined}
                       value={form.spacing}
-                      onChange={e => setForm(f => ({ ...f, spacing: e.target.value }))}
+                      onChange={e => {
+                        setSubmitError('')
+                        setForm(f => ({ ...f, spacing: e.target.value }))
+                      }}
                     />
+                    {validation.errors.spacing && (
+                      <p className="text-[11px] leading-tight text-destructive">
+                        {validation.errors.spacing}
+                      </p>
+                    )}
                   </div>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     默认间距 1.5 米。拉开双目标时分列角色左右，三目标以中间为主目标。间距也会影响攻击能否命中。
@@ -1038,16 +1148,22 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       min={-100}
                       max={300}
                       step="any"
-                      required
+                      aria-invalid={Boolean(validation.resErrors[k]) || undefined}
                       value={form.res[k]}
-                      onChange={e =>
+                      onChange={e => {
+                        setSubmitError('')
                         setForm(f => ({
                           ...f,
                           enemyPreset: 'custom',
                           res: { ...f.res, [k]: e.target.value },
                         }))
-                      }
+                      }}
                     />
+                    {validation.resErrors[k] && (
+                      <p className="text-[11px] leading-tight text-destructive">
+                        {validation.resErrors[k]}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
@@ -1056,6 +1172,14 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 模板只填入基础抗性。目标原地不动，不主动攻击，防御区由敌我等级和减防等效果决定。掉球间隔填
                 0 可关闭敌人掉球。多目标统计合计伤害。
               </p>
+              {(submitError || validation.firstError) && (
+                <p
+                  role="alert"
+                  className="mt-3 text-xs font-medium text-destructive"
+                >
+                  {submitError || validation.firstError}
+                </p>
+              )}
             </div>
           </DialogBody>
           <DialogFooter>

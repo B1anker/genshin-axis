@@ -22,7 +22,7 @@ function meltExample(){
   for(const member of [m,x,c])member.talents=[10,10,10]
   const duration=42
   const {team,base}=prepare({...input,duration})
-  const plan=plans(team).find(p=>p.driver==='mavuika'&&p.title==='集中爆发')
+  const plan=plans(team).find(p=>p.driver==='mavuika'&&p.title==='循环补能')
   const trace=traceVideo({config:base+plan.script+'\n',seed:1,duration},axisExecutable())
   const hit=parseSample(trace,team).hits.filter(h=>h.ability==='Sunfell Slice')[1]
   return {hit,names:team.map(c=>c.name)}
@@ -32,12 +32,12 @@ const {hit,names}=meltExample()
 test('Mavuika melt displays running damage and links the two different additive sources',()=>{
   const f=damageFormula(hit,names)
   assert.equal(f.status,'match')
-  assert.equal(f.value.toFixed(6),'1731215.649048')
+  assert.equal(f.value.toFixed(6),'2092131.504165')
   assert.equal(hit.reaction,'melt')
   assert.deepEqual(hit.sources.dmg.map(s=>s.value),[.15,.4,.56])
   assert.deepEqual(hit.sources.flat.map(s=>s.key),['mavuika-burst-fs-q','mavuika-c2-q','citlali-c1'])
   assert.deepEqual(f.stages.map(s=>s.label),['基础伤害','普通增伤','防御','抗性','暴击','融化'])
-  assert.deepEqual(f.stages.map(s=>Math.round(s.after)),[73279,218077,106243,146084,513630,1731216])
+  assert.deepEqual(f.stages.map(s=>Math.round(s.after)),[88555,263541,128392,176539,620709,2092132])
   assert.equal(f.stages.at(-1).after,f.value)
   const sumOf=(list)=>list.reduce((t,s)=>t+s.value,0)
   assert.ok(hit.sources.res.length>=2)
@@ -53,10 +53,10 @@ test('Mavuika melt displays running damage and links the two different additive 
   assert.ok(crStep?.items?.length>=2)
   assert.ok(cdStep?.items?.length>=2)
   const html=formulaHtml(f)
-  assert.match(html,/4,713.95597 攻击力 × 200 战意 × 2.88%/)
-  assert.match(html,/1,363.8144 元素精通 × 200%/)
+  assert.match(html,/5,734\.694446 攻击力 × 200 战意 × 2\.88%/)
+  assert.match(html,/1,363\.8144 元素精通 × 200%/)
   assert.match(html,/精5 × 7% \+ 21%/)
-  assert.match(html,/35,536.762352/)
+  assert.match(html,/42,641\.102142/)
   assert.match(html,/111%/)
   for(const ref of ['0-附加基础伤害','1-通用及技能增伤','1-火伤加成','5-精通加成']){
     assert.ok(html.includes('class="formula-token" data-ref="'+ref+'"'))

@@ -2372,6 +2372,7 @@ export function PixiEffectsCanvas({
   rowsMeta: {
     rowKey: string
     title: string
+    scope?: string
     detail?: string
     kind: string
     tone: string
@@ -2658,7 +2659,10 @@ export function PixiEffectsCanvas({
         rowIdx: ri,
         spanIdx: bestInstant.gi,
         tip: `${row.title} · ${hasBar ? '触发 ' : ''}${clock(bestInstant.g.start)}`,
-        detail: row.detail ?? '',
+        detail:
+          row.scope && row.detail && !row.detail.startsWith(row.scope)
+            ? `${row.scope} · ${row.detail}`
+            : (row.detail || row.scope || ''),
       }
     }
     const frameAtX = start + (localX / width) * span
@@ -2673,7 +2677,10 @@ export function PixiEffectsCanvas({
           rowIdx: ri,
           spanIdx: gi,
           tip: `${row.title} · ${clock(g.start)} – ${clock(g.end)}`,
-          detail: row.detail ?? '',
+          detail:
+            row.scope && row.detail && !row.detail.startsWith(row.scope)
+              ? `${row.scope} · ${row.detail}`
+              : (row.detail || row.scope || ''),
         }
       }
     }

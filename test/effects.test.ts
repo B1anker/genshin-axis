@@ -111,25 +111,28 @@ test('Jade Shield combines only identical full groups per enemy',()=>{
   assert.equal(rows.filter(r=>r.target===2).length,8)
 })
 
-const shield = (name,frame,expiry?,msg='shield added') =>
-  ({event:'shield',msg,frame,ended:frame,char_index:-1,logs:{name,expiry}})
+const shield = (name,frame,expiry?,msg='shield added',hp?) =>
+  ({event:'shield',msg,frame,ended:frame,char_index:-1,logs:{name,expiry,...(hp !== undefined ? {hp} : {})}})
 
 test('shield windows follow refreshes, breaks and early expiry without inferring shields from stance',()=>{
   const team = [{id:'danica'},{id:'thoma'},{id:'diona'}]
   const logs = [
     status('danica-maid-defend',1,200,'status mod added'),
-    shield('Thoma Skill',10,150), shield('Danica Skill',15,170),
+    shield('Thoma Skill',10,150,'shield added',12559.99), shield('Danica Skill',15,170),
     shield('Icy Paws (Shield)',20,40), shield('Icy Paws (Shield)',20,80,'shield overridden'),
-    shield('Thoma Burst',30,70,'shield overridden'),
+    shield('Thoma Burst',30,70,'shield overridden',12559.99),
     shield('Danica Skill',35,170,'shield taking damage'),
     shield('Danica Skill',45,170,'shield broken'),
     shield('Icy Paws (Shield)',60,undefined,'shield expired'),
     shield('Danica Skill',95,300)
   ]
-  assert.deepEqual(effectWindows({logs},team,200).map(r=>[r.key,r.start,r.end,r.source]),[
+  const rows = effectWindows({logs},team,200)
+  assert.deepEqual(rows.map(r=>[r.key,r.start,r.end,r.source]),[
     ['danica-maid-defend',1,200,0],['thoma-shield',10,70,1],['danica-shield',15,45,0],
     ['diona-shield',20,60,2],['danica-shield',95,200,0]
   ])
+  assert.equal(rows[1].detail,'护盾量 12,560 · 保护当前场上角色')
+  assert.equal(rows[2].detail,'保护当前场上角色')
 })
 
 test('only team shields with a matching source count, excluding counters, personal shields and crystals',()=>{
@@ -158,6 +161,7 @@ test('both CLIs and observers keep real shields separate from stance and resista
       assert.equal(row.source,team.findIndex(c=>c.id===id))
       assert.equal(row.recipient,null)
       if (id==='danica') assert.equal(row.label,'御卫护盾')
+      assert.match(row.detail,/^护盾量 [\d,]+ · 保护当前场上角色$/)
       assert.deepEqual(row.spans,[{start:event.frame,end:Math.min(1800,event.logs.expiry),instant:false}])
     }
   }
@@ -170,5 +174,28 @@ test('CLI enemy events differentiate DEF, elemental resistance and physical resi
   const rows=effectWindows({logs,target_details:[{}]},team,600)
   assert.deepEqual(rows.map(r=>[r.source,r.target,r.detail]),[
     [0,1,'防御力 -30%'], [1,1,'防御力 -15%'], [2,1,'水抗性降低'], [3,1,'防御力 -23.3%'], [null,1,'物理抗性 -40%']
+  ])
+})
+
+test('favonius procs include exact queued particle count and type with safe fallback',()=>{
+  const team = [
+    {id:'xilonen',name:'希诺宁',weapon:'favoniussword'},
+    {id:'aethercryo',name:'旅行者',weapon:'favoniuslance'},
+    {id:'xingqiu',name:'行秋',weapon:'sacrificialsword'}
+  ]
+  const logs = [
+    {event:'weapon',msg:"favonius proc'd",frame:120,ended:120,char_index:0},
+    {event:'energy',msg:'particle queued',frame:120,ended:120,char_index:-1,logs:{source:'favonius-xilonen',count:3,ele:'none',delay:100}},
+    {event:'weapon',msg:"favonius proc'd",frame:240,ended:240,char_index:1},
+    {event:'energy',msg:'particle queued',frame:240,ended:240,char_index:-1,logs:{source:'favonius-travelercryo',count:2,ele:'cryo',delay:100}},
+    {event:'weapon',msg:"favonius proc'd",frame:360,ended:360,char_index:0},
+    {event:'weapon',msg:"sacrificial proc'd",frame:420,ended:420,char_index:2}
+  ]
+  const rows = effectWindows({logs},team,600)
+  assert.deepEqual(rows.map(r=>[r.start,r.detail]),[
+    [120,'瞬时触发 · 产生 3 颗无色微粒'],
+    [240,'瞬时触发 · 产生 2 颗冰微粒'],
+    [360,'瞬时触发 · 产生 3 颗无色微粒'],
+    [420,'瞬时触发 · 重置战技冷却']
   ])
 })

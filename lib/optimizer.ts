@@ -152,7 +152,7 @@ export function timingVariants(parent,team,feedback) {
 
   for (const q of energy) {
     if (q!==mainQ) attempt({poolQ:q},member(q.id).name+'等 Q',qNote(q),'energy')
-    if (['xingqiu','bennett','xiangling'].includes(q.id)) {
+    if (['xingqiu','xiangling'].includes(q.id)) {
       const name=member(q.id).name
       attempt({skillFirst:q.id,poolQ:q},name+'先 E 后 Q',name+'先 E 产球，再尝试开 Q。'+qNote(q),'battery')
     }
