@@ -1,4 +1,4 @@
-import { RotateCcw, Zap } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -15,7 +15,9 @@ export function constellationFillGradient(index: number, maxIndex: number): stri
   const endLight = 52 - Math.round(ratio * 8)
   const startHue = 208 + Math.round(ratio * 10)
   const endHue = 216 + Math.round(ratio * 12)
-  return `linear-gradient(90deg, hsl(${startHue} 100% ${startLight}%), hsl(${endHue} 100% ${endLight}%))`
+  const start = `color-mix(in srgb, var(--primary) 60%, hsl(${startHue} 100% ${startLight}%))`
+  const end = `color-mix(in srgb, var(--primary) 80%, hsl(${endHue} 100% ${endLight}%))`
+  return `linear-gradient(90deg, ${start}, ${end})`
 }
 
 export function constellationAccentColor(index: number, maxIndex: number): string {
@@ -105,12 +107,16 @@ export function ConstellationSlider({
 
   const progress = maxIndex === 0 ? 0 : safeVal / maxIndex
   const atMaxTier = maxIndex > 0 && safeVal >= maxIndex
-  const accent = constellationAccentColor(safeVal, maxIndex)
+  const baseAccent = constellationAccentColor(safeVal, maxIndex)
+  const accent = atMaxTier
+    ? `color-mix(in srgb, ${baseAccent} 70%, var(--foreground))`
+    : 'var(--primary)'
   const fillGradient = constellationFillGradient(safeVal, maxIndex)
   const energy = constellationMotionEnergy(progress)
   const displayTitle = activeLabel ?? (maxIndex === 0 ? '暂无命座' : `${safeVal} 命`)
   const stopCount = maxIndex + 1
-  const stops = maxIndex > 0 ? Array.from({ length: stopCount }, (_, i) => i) : []
+  const stops = Array.from({ length: stopCount }, (_, i) => i)
+  const thumbPosition = `${progress * 100}%`
 
   return (
     <div
@@ -118,31 +124,21 @@ export function ConstellationSlider({
       data-active-index={safeVal}
       data-max-tier={atMaxTier ? 'true' : 'false'}
       style={{ '--cs-slider-accent': accent } as CSSProperties}
-      className={cn(
-        'rounded-xl border border-border/80 bg-card/85 px-3 py-2.5 shadow-2xs',
-        className
-      )}
+      className={cn('min-w-0', className)}
     >
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <span
-            className="inline-flex size-5 shrink-0 items-center justify-center rounded-md"
-            style={{ color: accent }}
-            aria-hidden="true"
-          >
-            <Zap size={13} className="fill-current" />
-          </span>
-          <span className="shrink-0 text-xs font-medium text-muted-foreground">命座</span>
+      <div className="flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="flex min-w-0 flex-[1_1_6rem] items-center gap-2">
+          <label htmlFor={rangeId} className="shrink-0 text-[13px] font-medium">命座</label>
           <span
             key={`cs-title-${safeVal}`}
-            className="cs-slider-title min-w-0 truncate bg-clip-text text-[13px] font-semibold leading-tight text-transparent"
-            style={{ backgroundImage: fillGradient }}
+            title={displayTitle}
+            className="cs-slider-title truncate text-[13px] font-semibold text-[var(--cs-slider-accent)]"
           >
             {displayTitle}
           </span>
         </div>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           {headerExtra}
           <button
             type="button"
@@ -150,23 +146,26 @@ export function ConstellationSlider({
             title="重置为 0 命"
             disabled={isDisabled || safeVal === 0}
             onClick={() => onValueChange(0)}
-            className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-default disabled:opacity-35"
+            className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-35"
           >
-            <RotateCcw size={12} />
+            <RotateCcw size={14} />
           </button>
         </div>
       </div>
 
-      {/* Thick pill track with three drifting star layers and a thumb burst on C6 arrival */}
-      <div className="cs-slider-track relative flex h-7 w-full items-center select-none">
-        <div className="relative h-6 w-full overflow-hidden rounded-full bg-zinc-200/85 shadow-inner dark:bg-zinc-800/90">
+      {/* Inset by half a stop so thumb, tick marks, and buttons share the same centers. */}
+      <div
+        className={cn('cs-slider-track relative flex h-7 items-center select-none', !maxIndex && 'hidden')}
+        style={{ marginInline: `${50 / stopCount}%` }}
+      >
+        <div className="relative h-2.5 w-full rounded-full bg-border">
           <div
             aria-hidden="true"
             data-max-tier={atMaxTier ? 'true' : 'false'}
-            className="cs-slider-fill absolute inset-y-0 left-0 rounded-full"
+            className="cs-slider-fill absolute inset-y-0 left-0 overflow-hidden rounded-full"
             style={
               {
-                width: `calc(24px + (100% - 24px) * ${progress})`,
+                width: thumbPosition,
                 backgroundImage: fillGradient,
                 '--cs-slider-energy': `${energy}`,
               } as CSSProperties
@@ -185,14 +184,25 @@ export function ConstellationSlider({
               style={{ opacity: atMaxTier ? 0.7 : 0.36 }}
             />
           </div>
+          {stops.map(level => (
+            <span
+              key={level}
+              aria-hidden="true"
+              className={cn(
+                'absolute top-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full',
+                level <= safeVal ? 'bg-card/80' : 'bg-muted-foreground/45'
+              )}
+              style={{ left: `${(level * 100) / (maxIndex || 1)}%` }}
+            />
+          ))}
           <div
             aria-hidden="true"
-            className="cs-slider-thumb pointer-events-none absolute top-1/2 -translate-y-1/2"
-            style={{ left: `calc(2px + (100% - 24px) * ${progress})` }}
+            className="cs-slider-thumb pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: thumbPosition }}
           >
             <span
               key={`cs-thumb-${safeVal}`}
-              className="cs-slider-thumb-dot cs-slider-thumb-pop relative block size-5 rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.28)] ring-1 ring-black/5"
+              className="cs-slider-thumb-dot cs-slider-thumb-pop relative block size-4 rounded-full border-2 border-[var(--cs-slider-accent)] shadow-sm"
             >
               {!(atMaxTier && burstToken !== null) && (
                 <span
@@ -207,7 +217,7 @@ export function ConstellationSlider({
         <div
           aria-hidden="true"
           className="cs-slider-thumb-anchor pointer-events-none absolute top-1/2 z-10"
-          style={{ left: `calc(12px + (100% - 24px) * ${progress})` }}
+          style={{ left: thumbPosition }}
         >
           {atMaxTier && burstToken !== null && (
             <div key={`cs-burst-${burstToken}`} className="cs-slider-burst">
@@ -245,20 +255,20 @@ export function ConstellationSlider({
               onValueChange(next)
             }
           }}
-          className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+          className="absolute inset-y-0 -left-2 h-full w-[calc(100%+1rem)] cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed"
         />
       </div>
 
       {/* Discrete clickable stop labels with a travelling pill under the active stop */}
-      {stops.length > 0 && (
-        <div className="relative mt-1.5 flex items-stretch">
+      {maxIndex > 0 && (
+        <div className="relative flex items-stretch">
           <span
             aria-hidden="true"
-            className="cs-slider-stop-pill pointer-events-none absolute inset-y-0 rounded-md"
+            className="cs-slider-stop-pill pointer-events-none absolute inset-y-0 -translate-x-1/2 rounded-md"
             style={{
-              left: `calc(${(safeVal * 100) / stopCount}% + 3px)`,
-              width: `calc(${100 / stopCount}% - 6px)`,
-              background: atMaxTier ? 'rgba(139,92,246,0.16)' : 'rgba(37,99,235,0.12)',
+              left: `${((safeVal + 0.5) * 100) / stopCount}%`,
+              width: `min(2.5rem, ${100 / stopCount}%)`,
+              background: 'color-mix(in srgb, var(--cs-slider-accent) 12%, transparent)',
             }}
           />
           {stops.map(level => {
@@ -271,7 +281,7 @@ export function ConstellationSlider({
                 disabled={isDisabled}
                 onClick={() => onValueChange(level)}
                 className={cn(
-                  'relative z-10 min-w-0 flex-1 cursor-pointer truncate rounded-md px-0.5 py-0.5 text-center text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+                  'relative h-6 min-w-0 flex-1 cursor-pointer truncate rounded-md text-center text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
                   active
                     ? 'font-semibold'
                     : 'text-muted-foreground hover:bg-muted/80 hover:text-foreground'

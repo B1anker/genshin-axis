@@ -688,7 +688,22 @@
 .dark .thin-scrollbar { scrollbar-color: #364e60 transparent; }
 
 
-/* ---- Constellation slider motion (ported from canvas-agent) ------------------------- */
+/* Match the native range hit area to the visible 1rem thumb. */
+.cs-slider-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+}
+.cs-slider-track input::-moz-range-thumb {
+  border: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+.cs-slider-track:has(input:focus-visible) .cs-slider-thumb-dot {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
 
 .cs-slider-fill {
   transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -705,7 +720,7 @@
 }
 
 .cs-slider-thumb-dot {
-  background-color: #ffffff;
+  background-color: var(--card);
   transition:
     scale 160ms ease-out,
     box-shadow 160ms ease-out;
@@ -781,7 +796,7 @@
 
 .cs-slider-stars {
   background-image:
-    radial-gradient(circle at 9px 8px, rgb(255 255 255 / 0.95) 1px, transparent 1.7px),
+    radial-gradient(circle at 9px 3px, rgb(255 255 255 / 0.95) 1px, transparent 1.7px),
     radial-gradient(circle at 33px 18px, rgb(255 255 255 / 0.82) 1px, transparent 1.6px),
     radial-gradient(circle at 45px 7px, rgb(255 255 255 / 0.55) 0.9px, transparent 1.5px),
     radial-gradient(circle at 19px 22px, rgb(255 255 255 / 0.68) 0.9px, transparent 1.5px);
@@ -798,7 +813,7 @@
 
 .cs-slider-stars-b {
   background-image:
-    radial-gradient(circle at 15px 6px, rgb(255 255 255 / 0.85) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 15px 2px, rgb(255 255 255 / 0.85) 0.9px, transparent 1.5px),
     radial-gradient(circle at 38px 20px, rgb(255 255 255 / 0.6) 0.8px, transparent 1.4px),
     radial-gradient(circle at 56px 12px, rgb(255 255 255 / 0.75) 1px, transparent 1.6px);
   background-size:
