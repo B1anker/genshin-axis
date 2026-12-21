@@ -2,7 +2,13 @@
 //!
 //! `init` returns whether `key` belongs to this batch.
 
-pub fn init(sim: &mut axis_core::sim::Sim, idx: usize, key: &str, count: i32) -> bool {
-    let _ = (sim, idx, key, count);
+pub fn init(
+    sim: &mut axis_core::sim::Sim,
+    idx: usize,
+    key: &str,
+    count: i32,
+    params: &std::collections::HashMap<String, i32>,
+) -> bool {
+    let _ = (sim, idx, key, count, params);
     false
 }

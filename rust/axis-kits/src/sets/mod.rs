@@ -1,12 +1,14 @@
 mod batch1;
 mod batch2;
+mod batch3;
+use std::collections::HashMap;
 
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::sim::*;
 use axis_gcsl::attr::*;
 
-pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32) {
+pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashMap<String, i32>) {
     match key {
         "emblemofseveredfate" => {
             if count >= 2 {
@@ -175,8 +177,11 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32) {
             }
         }
         key => {
-            if !batch1::init(sim, idx, key, count) {
-                batch2::init(sim, idx, key, count);
+            if !(batch1::init(sim, idx, key, count, params)
+                || batch2::init(sim, idx, key, count, params)
+                || batch3::init(sim, idx, key, count, params))
+            {
+                // the catalog covers every set; an unported passive is a stat stick
             }
         }
     }

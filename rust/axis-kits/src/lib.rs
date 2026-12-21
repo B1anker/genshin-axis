@@ -221,10 +221,14 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
             return Err(format!("unrecognized weapon {wkey} for character {key}"));
         }
         let refine = sim.chars[i].weapon_refine;
-        weapons::init_weapon(&mut sim, i, &wkey, refine);
+        let weapon_params = sim.chars[i].weapon_params.clone();
+        weapons::init_weapon(&mut sim, i, &wkey, refine, &weapon_params);
         let sets_list = sim.chars[i].sets.clone();
+        let set_params = sim.chars[i].set_params.clone();
         for (set_key, count) in sets_list {
-            sets::init_set(&mut sim, i, &set_key, count);
+            let empty = std::collections::HashMap::new();
+            let sp = set_params.get(&set_key).unwrap_or(&empty);
+            sets::init_set(&mut sim, i, &set_key, count, sp);
         }
     }
     // starting energy: default full; start_energy param not supported yet

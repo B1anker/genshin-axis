@@ -6,13 +6,21 @@ mod batch5;
 mod batch6;
 mod batch7;
 mod batch8;
+use std::collections::HashMap;
+
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_gcsl::attr::*;
 
-pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
+pub fn init_weapon(
+    sim: &mut Sim,
+    idx: usize,
+    key: &str,
+    refine: i32,
+    params: &HashMap<String, i32>,
+) {
     let r = refine as f64;
     match key {
         "engulfinglightning" => {
@@ -259,14 +267,14 @@ pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
         }
         // every other passive lives in one of the batch modules
         key => {
-            let owned = batch1::init(sim, idx, key, refine)
-                || batch2::init(sim, idx, key, refine)
-                || batch3::init(sim, idx, key, refine)
-                || batch4::init(sim, idx, key, refine)
-                || batch5::init(sim, idx, key, refine)
-                || batch6::init(sim, idx, key, refine)
-                || batch7::init(sim, idx, key, refine)
-                || batch8::init(sim, idx, key, refine);
+            let owned = batch1::init(sim, idx, key, refine, params)
+                || batch2::init(sim, idx, key, refine, params)
+                || batch3::init(sim, idx, key, refine, params)
+                || batch4::init(sim, idx, key, refine, params)
+                || batch5::init(sim, idx, key, refine, params)
+                || batch6::init(sim, idx, key, refine, params)
+                || batch7::init(sim, idx, key, refine, params)
+                || batch8::init(sim, idx, key, refine, params);
             let _ = owned;
         }
     }

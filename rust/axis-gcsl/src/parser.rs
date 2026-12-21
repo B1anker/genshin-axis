@@ -26,6 +26,7 @@ pub struct CharConfig {
     pub talents: [i32; 3],
     pub weapon: WeaponConfig,
     pub sets: Vec<(String, i32)>,
+    pub set_params: HashMap<String, HashMap<String, i32>>,
     pub stats: [f64; STAT_COUNT],
     pub params: HashMap<String, i32>,
 }
@@ -140,6 +141,7 @@ fn default_char(key: &str) -> CharConfig {
             params: HashMap::new(),
         },
         sets: Vec::new(),
+        set_params: HashMap::new(),
         stats: [0.0; STAT_COUNT],
         params: HashMap::new(),
     }
@@ -522,10 +524,13 @@ impl Parser {
         let name = self.take_string()?;
         let name = canonical_set(&name).ok_or_else(|| format!("invalid set {name}"))?.to_string();
         let mut count = 0;
+        let mut params = HashMap::new();
         loop {
             match self.next() {
                 Tok::Semi => {
-                    self.cfg.characters[idx].sets.push((name, count));
+                    let c = &mut self.cfg.characters[idx];
+                    c.sets.push((name.clone(), count));
+                    c.set_params.insert(name, params);
                     return Ok(());
                 }
                 Tok::Ident(k) if k == "count" => {
@@ -535,7 +540,7 @@ impl Parser {
                 Tok::Plus => {
                     self.expect_ident("params")?;
                     self.expect(&Tok::Assign)?;
-                    let _ = self.parse_int_map()?;
+                    params = self.parse_int_map()?;
                 }
                 n => return Err(format!("unexpected token in set: {}", n.describe())),
             }
