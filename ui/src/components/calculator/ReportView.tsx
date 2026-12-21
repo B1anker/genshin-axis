@@ -343,12 +343,8 @@ function RankingTab({ data, chars }) {
   const refined = data.refined - o.timed
   const strategy = refined ? `，调整连段与技能后增加 ${refined} 套` : ''
   const recovery = rows.find(r => r.kind === 'adaptive')
-  const original = rows.find(r => r.kind !== 'adaptive')
-  const gain = recovery && original ? recovery.dps - original.dps : 0
-  const verdict =
-    gain > 0
-      ? `采用动态手法，平均提升 ${fmt(gain)} DPS。`
-      : '动态补能没有提高均值，沿用原手法。'
+  const original = rows.find(r => r.kind !== 'adaptive' && r.kind !== 'policy')
+  const prior = rows.find(r => r.kind !== 'policy')
 
   const pair = (a, c) =>
     dec(a) === dec(c) ? (
@@ -382,13 +378,21 @@ function RankingTab({ data, chars }) {
       <h3 className="text-[15px] font-semibold">固定配装下的手法优化</h3>
       <SearchNoteBanner data={data} />
       <p className="text-xs leading-relaxed text-muted-foreground">
-        首轮 {o.initialCount} 套{strategy}，再根据元素附着、反应和能量循环比较 {o.timed} 套。
+        首轮 {o.initialCount} 套{strategy}，再根据元素附着、反应和能量循环比较 {o.timed - (o.policy ?? 0)} 套。
         {missing}每套使用同一组随机种子模拟 {b.iterations} 次，每次 {b.duration} 秒。
       </p>
       {recovery && (
         <p className="text-sm">
           其中 {o.adaptive} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高{' '}
-          {fmt(recovery.dps)} DPS，原手法最高 {fmt(original.dps)} DPS。{verdict}
+          {fmt(recovery.dps)} DPS，原手法最高 {fmt(original.dps)} DPS。
+        </p>
+      )}
+      {o.policy > 0 && prior && (
+        <p className="text-sm">
+          排轴器 V2 另比较了 {o.policy} 套起手、增益、站场和收尾策略。
+          {b.dps > prior.dps
+            ? `最高平均 DPS 从 ${fmt(prior.dps)} 提高到 ${fmt(b.dps)}。`
+            : '保留前一阶段的最佳手法。'}
         </p>
       )}
 
@@ -431,7 +435,7 @@ function RankingTab({ data, chars }) {
         <h3 className="text-[15px] font-semibold">按整场平均 DPS 排名</h3>
         <p className="text-xs text-muted-foreground">
           {data.close ? '前两名差距在约两倍合并标准误内，排名可能随抽样改变。' : ''}
-          结果只代表本轮候选。表中列出队友首次出场的计划顺序，回切以时间轴为准。
+          结果只代表本轮候选。表中列出循环中的队友顺序，开局动作和实际回切以时间轴为准。
           {chars.some(c => c.id === 'danica') && '达妮卡的战技次数包含切入时自动触发的护持之志。'}
         </p>
         <Table>

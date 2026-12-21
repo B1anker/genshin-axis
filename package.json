@@ -20,6 +20,7 @@
     "catalog": "bun scripts/catalog.ts",
     "impact": "bun scripts/impact.ts",
     "compare:engines": "bun scripts/compare-engines.ts",
+    "benchmark:planner": "bun scripts/benchmark-planner.ts",
     "validate:recording": "bun scripts/validate-recording.ts",
     "validate:timing": "bun scripts/validate-timing.ts",
     "validate:cross": "bun scripts/validate-cross.ts",

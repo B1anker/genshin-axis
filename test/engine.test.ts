@@ -145,7 +145,10 @@ test('deep search keeps all first-pass results and refines the selected driver',
   assert.equal(r.ranking.length,candidates.size+r.refined)
   const refinements=r.refined-r.optimization.timed
   assert.ok(refinements>=2 && refinements<=6)
-  assert.ok(r.optimization.timed>0 && r.optimization.timed<=22)
+  const timing=r.optimization.timed-r.optimization.policy
+  assert.ok(timing>0 && timing<=22)
+  assert.ok(r.optimization.policy>0 && r.optimization.policy<=16)
+  assert.equal(r.optimization.policy,r.ranking.filter(p=>p.kind==='policy').length)
   assert.ok(r.ranking.every(x=>x.driver===cfg.driver))
   assert.ok(r.ranking.some(x=>x.title.endsWith('缩短连段')))
   assert.ok(r.ranking.some(x=>x.title.endsWith('延长连段')))

@@ -16,12 +16,13 @@ function matches(hit,{frame,char_index:index,logs:l}) {
 // instead means this replay lacks instrumentation for the hit.
 const list = v => v===null || (Array.isArray(v) && v.every(x=>typeof x==='string'))
 
-export function annotateHits(hits,trace) {
+export function annotateHits(hits,trace,onHit?: (hit:any, logs:any)=>void) {
   if (trace?.warning || !trace?.logs) return hits
   const rows = trace.logs.filter(isHit)
   if (rows.length!==hits.length || !hits.every((h,i)=>matches(h,rows[i]))) return hits
   for (const [i,hit] of hits.entries()) {
     const l = rows[i].logs
+    onHit?.(hit,l)
     const {aura_after:after,attempted_dur:attempted,reacted,triggers,combo} = l
     const before = Object.hasOwn(l,'aura_apply_before') ? l.aura_apply_before : l.aura_before
     // WillApplyEle (and its log) runs only for attacks with positive gauge.

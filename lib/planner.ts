@@ -3,6 +3,7 @@
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { supportCombo } from './support-actions.ts'
 import { guardReady, partyShield } from './shields.ts'
+import { fieldStop } from './field-policy.ts'
 import {ordinaryBurst,leaveTurn,prepareBurst} from './adaptive.ts'
 export {ordinaryBurst} from './adaptive.ts'
 
@@ -112,7 +113,14 @@ function burstCombo(id: string, mode: any, body: string, stance?: string) {
   return lines(beforeQ(id,mode,stance), block(`if ${gate}.${id}.burst.ready`, body))
 }
 const A = (id, n = 1) => `${id} attack${n > 1 ? ':' + n : ''};`
-const charged = (id, n) => lines(A(id, n), `if .${id}.charge.ready { ${id} charge; }`)
+function chargeAfterNormal(id) {
+  // NextQueueItemIsValid rejects a sword/polearm charge after the last
+  // normal. Extra hits for energy can wrap the combo counter back to N1.
+  const weapon = byId.get(id).weaponType
+  const needsNormal = (weapon === 'sword' || weapon === 'polearm') && id !== 'arlecchino'
+  return `if .${id}.charge.ready${needsNormal ? ' && .'+id+'.normal > 1' : ''} { ${id} charge; }`
+}
+const charged = (id, n) => lines(A(id,n), chargeAfterNormal(id))
 
 // Leave enough frames for the stance to survive the current animation.
 // The 30-energy Q is a different action from the 80-energy, 15s CD burst.
@@ -340,7 +348,7 @@ function skills(c, mode, driver, weave) {
     if (id === 'neuvillette') return lines(skill,burst,'if .neuvillette.droplets >= 3 { neuvillette charge; }')
   }
   if (id === 'fischl') {
-    return block('if .fischl.oz-duration < 45', skill + ' else ' + Q(id))
+    return block('if .fischl.oz-duration < '+(mode.ozWindow ?? 45), skill + ' else ' + Q(id))
   }
   if (id === 'yaemiko') return lines(repeat(3, skill), !mode.lean && burstCombo(id,mode,
     lines('yaemiko burst;', repeat(3, skill))))
@@ -353,12 +361,22 @@ function skills(c, mode, driver, weave) {
   return lines(skill, burst)
 }
 
-// Guard expensive or conditional actions. Every path, even from zero energy,
-// issues an unconditional attack/aim/charge, so the outer loop always advances.
+// A guarded turn can end without an attack (e.g. a burst isn't ready from
+// zero energy). The rotation itself is responsible for advancing the clock.
 function onField(c, mode, prepared, weave) {
   const { id } = c
   const { fast, lean, shift=0 } = mode
-  const normal = A(id, (fast ? 6 : lean ? 18 : 13) + 3*shift)
+  const stop = fieldStop(id, mode.field)
+  const loop = (n, combo) => repeat(n, lines(stop, combo))
+  const normals = n => stop ? loop(n, A(id)) : A(id,n)
+  // Inside a repeated combo, a nested loop would only exit the normals
+  // and could leave a stray charge without its required preceding attack.
+  // Place all checks in the same loop, including the one before the charge.
+  const group = (n, charge=false) => {
+    if (!stop) return charge ? charged(id,n) : A(id,n)
+    return lines(...Array(n).fill(lines(stop,A(id))), charge && stop, charge && chargeAfterNormal(id))
+  }
+  const normal = normals((fast ? 6 : lean ? 18 : 13) + 3*shift)
   const start = lines(prepared ? Q(id,mode) : skills(c, mode, true, weave), align(id,mode,'chain'))
   switch (id) {
     case 'anastasya':
@@ -367,11 +385,11 @@ function onField(c, mode, prepared, weave) {
       return lines(!prepared && mityaHold, A(id),
         'if .mitya.core == 2 && .mitya.prisms >= 2 && .mitya.charge.ready { mitya charge; mitya attack; }',
         Q(id,mode), align(id,mode,'chain'), A(id),
-        repeat((fast?3:lean?7:5)+shift,
+        loop((fast?3:lean?7:5)+shift,
           'if .mitya.core == 2 && .mitya.prisms > 0 && .mitya.charge.ready { mitya charge; mitya attack; } else { mitya attack:2; }'))
     case 'vesna':
       return lines(E(id), align(id,mode,'chain'),
-        repeat((fast?10:16)+2*shift, lines(
+        loop((fast?10:16)+2*shift, lines(
           'if .vesna.status.vesna-c6 > 0 && .vesna.skill.ready { vesna skill; }',
           'else if .vesna.status.vesna-skill < 35 { break; }',
           'else if .vesna.skill.ready { vesna skill; }',
@@ -385,53 +403,57 @@ function onField(c, mode, prepared, weave) {
       return lines(entry, c.cons>=2
         ? 'if .danica.status.danica-c2-order == 0 && .danica.skill.ready { danica skill; }'
         : E(id), 'if .danica.status.danica-c2-order > 0 && .danica.charge.ready { danica charge; }',
-        align(id,mode,'chain'), repeat((fast?10:17)+2*shift, lines(
+        align(id,mode,'chain'), loop((fast?10:17)+2*shift, lines(
           'if .danica.will >= 100 && .danica.status.danica-maid-defend == 0 && .danica.skill.ready { danica skill; }',
           'else if .danica.burst.ready && (.danica.purges > 0 || i >= 5) { danica burst; wait(7); }',
           'else { danica attack; }',
           'if .danica.purges >= 5 || .danica.status.danica-skill == 0 { break; }')))
     }
     case 'lohen':
-      return lines(start, repeat((fast?4:7)+shift, lines(A(id,3),
+      return lines(start, repeat((fast?4:7)+shift, lines(group(3),
         'if .lohen.status.lohen-masterstroke > 0 && .lohen.skill.ready { lohen skill; }')))
     case 'raidenshogun':
-      return lines(start, lean ? A(id, 17+3*shift) : lines(repeat((fast ? 2 : 3)+shift, charged(id, 3)), charged(id, 1)))
+      return lines(start, lean ? normals(17+3*shift) : lines(
+        repeat((fast ? 2 : 3)+shift, group(3,true)),
+        stop ? repeat(1,group(1,true)) : charged(id,1)))
     case 'hutao': {
       const cancel = c.cons > 0 ? 'if .hutao.dash.ready { hutao dash; } else { hutao jump; }' : 'hutao jump;'
-      return lines(E(id), align(id,mode,'chain'), repeat((fast ? 4 : (c.cons > 0 ? 9 : 7))+shift, lines(charged(id, lean ? 1 : 2), cancel)),
+      return lines(E(id), align(id,mode,'chain'), repeat((fast ? 4 : (c.cons > 0 ? 9 : 7))+shift, lines(group(lean ? 1 : 2,true), cancel)),
         !lean && Q(id,mode))
     }
     case 'neuvillette':
-      return lines(start, 'neuvillette charge;', repeat((fast ? 1 : 2)+shift,
+      return lines(start, 'neuvillette charge;', loop((fast ? 1 : 2)+shift,
         'if .neuvillette.droplets >= 3 { neuvillette charge; }'), lean && E(id))
     case 'arlecchino':
       return lines(!prepared && E(id), align(id,mode,'chain'), charged(id, 1), normal, mode.full && Q(id,mode))
-    case 'ganyu': case 'lyney': case 'tighnari': case 'chasca':
-      return lines(start, `${id} aim:${(fast ? 2 : id === 'tighnari' ? 3 : 5)+shift};`)
+    case 'ganyu': case 'lyney': case 'tighnari': case 'chasca': {
+      const count = (fast ? 2 : id === 'tighnari' ? 3 : 5)+shift
+      return lines(start, stop ? loop(count, `${id} aim;`) : `${id} aim:${count};`)
+    }
     case 'tartaglia':
-      return lines(start, repeat((fast ? 2 : 5)+shift, lines(A(id, 3),
+      return lines(start, repeat((fast ? 2 : 5)+shift, lines(group(3),
         'if .tartaglia.status.tartagliamelee > 60 && .tartaglia.charge.ready { tartaglia charge; }')))
     case 'keqing': case 'kamisatoayaka': case 'yanfei': case 'ningguang': case 'klee':
-      return lines(start, repeat((fast ? 2 : 5)+shift, charged(id, id === 'keqing' ? 1 : 3)))
+      return lines(start, repeat((fast ? 2 : 5)+shift, group(id === 'keqing' ? 1 : 3,true)))
     case 'xiao':
       return lines(E(id), E(id), burstCombo(id,mode, lines('xiao burst;',
-        repeat((fast ? 5 : 10)+shift, 'xiao jump, high_plunge;'))) + ' else { xiao attack:4; }')
+        loop((fast ? 5 : 10)+shift, 'xiao jump, high_plunge;'))) + ' else { '+normals(4)+' }')
     case 'gaming':
-      return lines(Q(id,mode), repeat((fast ? 4 : 9)+shift, lines(E(id), A(id))))
+      return lines(Q(id,mode), loop((fast ? 4 : 9)+shift, lines(E(id), A(id))))
     case 'skirk':
       if (c.technique === 'fiveThree') return skirkFiveThree(mode)
       return c.technique === 'chargeCancel' ? skirkCancels(mode) : skirkField(mode)
     case 'flins':
       return lines(start, repeat((fast ? 2 : lean ? 6 : 4)+shift,
-        lines(A(id, 3), flinsFollowUp)))
+        lines(group(3), flinsFollowUp)))
     case 'varesa': {
       const burst = fast || lean ? 'if .varesa.status.apex-drive > 45 && .varesa.burst.ready { varesa burst; }' : Q(id)
-      return repeat((fast ? 2 : 4)+shift, lines(E(id), 'if .varesa.charge.ready { varesa charge, high_plunge; } else { varesa attack; }', burst))
+      return loop((fast ? 2 : 4)+shift, lines(E(id), 'if .varesa.charge.ready { varesa charge, high_plunge; } else { varesa attack; }', burst))
     }
     case 'kinich':
-      return lines(start, repeat((fast ? 8 : 17)+2*shift, lines(A(id), E(id))))
+      return lines(start, loop((fast ? 8 : 17)+2*shift, lines(A(id), E(id))))
     case 'clorinde': case 'diluc': case 'cyno': case 'navia':
-      return lines(start, repeat((fast ? 2 : 5)+shift, lines(A(id, id === 'cyno' ? 5 : 3), E(id))))
+      return lines(start, repeat((fast ? 2 : 5)+shift, lines(group(id === 'cyno' ? 5 : 3), E(id))))
     case 'alhaitham':
       return lines(Q(id,mode), A(id, fast ? 3 : 8), E(id), A(id, fast ? 3 : 5), charged(id, 1), A(id, (fast ? 2 : 5)+shift))
     case 'eula':
@@ -453,8 +475,12 @@ function onField(c, mode, prepared, weave) {
         )) + '\n}'
       )
     }
+    case 'wanderer':
+      // Windfavored locks swaps until Q or an explicit E recast.
+      return stop ? lines(E(id), align(id,mode,'chain'), normal, Q(id,mode) +
+        ' else if .wanderer.status.windfavored-state > 0 && .wanderer.skill.ready { wanderer skill; }') : lines(start,normal)
     case 'bennett': case 'nahida': case 'sucrose':
-      return lines(start, A(id, (fast ? 5 : 9)+2*shift), E(id), !fast && A(id, 5))
+      return lines(start, normals((fast ? 5 : 9)+2*shift), E(id), !fast && normals(5))
     default:
       return lines(start, normal)
   }
@@ -476,12 +502,45 @@ function supportTurn(c, mode, actions) {
     leaveTurn(mode.recovery,id))
 }
 
+// If a second aura survives until the carrier can act, try a second
+// application. Only an actual on-field Swirl can activate the reduction.
+function swirlCheck(swirl) {
+  if (!swirl) return
+  const {id,target,element,normal}=swirl
+  const check=`.element.t${target-1}.${element} > 0 && .debuff.res.t${target-1}.vv${element} == 0`
+  return block('if '+check,normal ? A(id) : E(id))
+}
+
 function extraSkill({feed,recast}) {
   if (!feed) return recast && E(recast)
   const {source,id} = feed
   const unlocked = id==='anastasya' ? ' && .anastasya.sealed == 0' : ''
   return block(`if .${id}.energy < .${id}.energymax && .${source}.skill.ready${unlocked}`,
     lines(E(source), id !== source && `${id} swap;`, poll(`.${id}.energy >= .${id}.energymax`, feed.frames)))
+}
+
+// A one-off action does not spend a skill on every subsequent turn. Use
+// actual readiness at time zero and count every swap and pickup in the sim.
+function openingAction(opening) {
+  if (!opening) return
+  const {id,action,receiver}=opening
+  if (action==='burst') return castQ(id)
+  if (action==='attack') return A(id)
+  if (!receiver) return E(id)
+  const c='.'+receiver
+  return block('if .'+id+'.skill.ready',lines(E(id),
+    block('if '+c+'.energy < '+c+'.energymax',lines(
+      receiver!==id && receiver+' swap;',
+      block('if '+c+'.arrival > 0','wait('+c+'.arrival);'),
+      castQ(receiver)))))
+}
+
+function rotation(first, mode, body) {
+  const opening=mode.opening
+  // A stance guard can skip the whole turn when everyone is on cooldown.
+  // Keep this clock independent from the mutable sync period.
+  const guarded=mode.field && lines('let turnStart = f();',body,'if f() == turnStart { wait(10); }')
+  return lines(`active ${opening?.id ?? first};`,openingAction(opening),block('while 1',guarded || body))
 }
 
 function candidate(team, driver, mode, permutation) {
@@ -499,13 +558,11 @@ function candidate(team, driver, mode, permutation) {
   const funnel = mode.sync && mode.onlyBurst !== 'bennett' && has('bennett') && has('xiangling')
   // Fatal Rainscreen's 21 s cooldown starts ten frames after cast.
   const period = (has('xingqiu') ? 21 * 60 + 10 : 20 * 60) + (mode.periodDelta ?? 0)
-  const body = lines(
-    mode.sync ? 'let startFrame = f();' : (id === 'mavuika' && 'let loopStart = f();'),
-    guard.opening,
-    prepared && (id==='mitya'?mityaHold:E(id)),
-    ...guard.allies.map(c => supportTurn(c, mode, skills(c, mode, false, weave))),
-    guard.finish,
-    align(id,mode,'entry'),
+  const supportsScript=lines(...guard.allies.map(c => lines(
+    supportTurn(c, mode, skills(c, mode, false, weave)),
+    mode.swirl?.after===c.id && swirlCheck(mode.swirl))))
+  const output=lines(
+    mode.field?.exit && 'let fieldStart = f();',
     onField(driver, mode, prepared, weave),
     extraSkill(mode),
     funnel && 'if .bennett.skill.ready { bennett skill; xiangling attack:2; }',
@@ -516,11 +573,24 @@ function candidate(team, driver, mode, permutation) {
           block('if .mavuika.nightsoul.points < 8',
             'if .mavuika.skill.ready { mavuika skill[hold=1]; } else { break; }'),
           A(id))
-      : A(id)),
+      : lines(fieldStop(id,mode.field),A(id))))
+  const body = lines(
+    mode.sync ? 'let startFrame = f();' : (id === 'mavuika' && 'let loopStart = f();'),
+    guard.opening,
+    prepared && (id==='mitya'?mityaHold:E(id)),
+    mode.finishAt && !guard.opening
+      ? block(`if f() < ${mode.finishAt} || (.${id}.burst.ready == 0 && .${id}.skill.ready == 0)`,supportsScript)
+      : supportsScript,
+    guard.finish,
+    align(id,mode,'entry'),
+    mode.rebuild
+      ? block(`if .${id}.burst.ready == 0 && .${id}.energy < .${id}.energymax`,
+        lines(!prepared && E(id),A(id,mode.rebuild)))+' else {\n'+indent(output)+'\n}'
+      : output,
     leaveTurn(mode.recovery,id),
     id === 'mavuika' && `if f() == ${mode.sync ? 'startFrame' : 'loopStart'} { wait(10); }`
   )
-  const first = prepared && !guard.opening ? driver : supports[0]
+  const first = mode.opening ? team.find(c=>c.id===mode.opening.id) : prepared && !guard.opening ? driver : supports[0]
   const reason = [guard.reason,mode.detail]
   const technique = techniqueNote(driver, mode)
   const showOrder = id === 'mavuika' || id === 'skirk'
@@ -551,7 +621,7 @@ function candidate(team, driver, mode, permutation) {
   else if (!showOrder && !guard.opening) reason.push(`${first.name}起手，随后由${driver.name}接替站场。`)
   return {
     driver: id, title: mode.title, reason: reason.join(''), order:supports.map(c=>c.id),
-    script: lines(`active ${first.id};`, block('while 1', body))
+    script: rotation(first.id,mode,body)
   }
 }
 
@@ -616,7 +686,8 @@ function specialCandidate(team, driver, permutation, options) {
   const lauma = lines(Q('lauma',fast), block('if .lauma.skill.ready',
     'if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }'))
   const support = c => hold && c.id === 'lauma' ? lauma : skills(c, fast, false, false)
-  const setupActions = setup.map(c => supportTurn(c,fast,support(c)))
+  const setupActions = setup.map(c => lines(supportTurn(c,fast,support(c)),
+    fast.swirl?.after===c.id && swirlCheck(fast.swirl)))
   // Odette's recast lasts about six seconds. Return after at most one ally.
   // If the ally and Q were on cooldown, allow her summon to spawn first.
   if (odette) {
@@ -638,11 +709,12 @@ function specialCandidate(team, driver, permutation, options) {
   return {
     driver: id, title: special?.title ?? (odette ? '奥黛塔二段战技' : '菈乌玛消耗草露'),
     reason, order: guard.order.map(c => c.id),
-    script: lines(`active ${guard.opening ? 'danica' : setup[0].id};`, block('while 1', lines(
+    script: rotation(guard.opening ? 'danica' : setup[0].id,fast,lines(
       id === 'mavuika' && 'let loopStart = f();',
-      guard.opening, ...setupActions, guard.finish, align(id,fast,'entry'), attacks, extraSkill(fast), leaveTurn(fast.recovery,id),
+      guard.opening, ...setupActions, guard.finish, align(id,fast,'entry'),
+      fast.field?.exit && 'let fieldStart = f();', attacks, extraSkill(fast), leaveTurn(fast.recovery,id),
       id === 'mavuika' && 'if f() == loopStart { wait(10); }'
-    )))
+    ))
   }
 }
 
@@ -660,7 +732,7 @@ export function plans(team, deep=false) {
     // Build refinements from the same validated input and permutation, never
     // by accepting or editing text from the browser.
     function make(driver, mode, order) {
-      const makePlan = (changes: Record<string, any>={}, labels: string[]=[], notes: string[]=[]) => {
+      const makePlan = (changes: Record<string, any>={}, history: {ordered:boolean,label?:string,note?:string}[]=[]) => {
         const options = {form, bloomParty, ...changes}
         const plan: any = mode ? candidate(members,driver,{...mode,...options},order)
           : specialCandidate(members,driver,order,options)
@@ -674,8 +746,10 @@ export function plans(team, deep=false) {
         if (members.some(c => c !== driver && c.id === 'xingqiu' && c.weapon === 'sacrificialsword')) {
           plan.reason += '行秋只在祭礼剑重置冷却后追加一次战技。'
         }
-        for (const label of labels) plan.title += ' · '+label
-        plan.reason += notes.join('')
+        for (const {label,note} of history) {
+          if (label) plan.title += ' · '+label
+          if (note) plan.reason += note
+        }
         if (form) {
           plan.title += ' · '+form.title
           plan.reason += form.reason
@@ -684,8 +758,9 @@ export function plans(team, deep=false) {
           // Preserve choices already made in deep search. Replacing a
           // refinement here would leave stale instructions in the UI.
           if ((changes.shift && patch.shift) || (changes.recast && (patch.feed || patch.recast))) return plan
-          return makePlan({...changes,...patch},
-            label ? [...labels,label] : labels, note ? [...notes,note] : notes)
+          if (patch.sequence && changes.prime) return plan
+          const prior=patch.sequence ? history.filter(h=>!h.ordered) : history
+          return makePlan({...changes,...patch},[...prior,{ordered:!!patch.sequence,label,note}])
         }
         return plan
       }
