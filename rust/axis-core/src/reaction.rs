@@ -784,6 +784,7 @@ impl Sim {
         }
         self.reduce_mod(e, mod_key::FROZEN, 200.0);
         self.check_freeze(e);
+        self.emit(Event::Shatter { enemy: e, actor: ae.info.actor_index });
         ae.trace_reactions.push("shatter".to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;

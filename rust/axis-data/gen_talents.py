@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract talent multiplier tables from the Go kits for the Phase 0 prototype team.
+"""Extract talent multiplier tables from the Go kits used by the Rust migration.
 
 Run from the repo root: python3 rust/axis-data/gen_talents.py
 The output is checked in as data/talents.json; build.rs turns it into Rust statics.
@@ -19,6 +19,15 @@ SOURCES = {
     "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
     "ningguang": "engine/internal/characters/ningguang/zz_ningguang.dm.go",
     "collei": "engine/internal/characters/collei/zz_collei.dm.go",
+    # Fontaine and the other playable characters released during the 4.x cycle.
+    **{
+        name: f"engine/internal/characters/{name}/zz_{name}.dm.go"
+        for name in (
+            "arlecchino", "charlotte", "chevreuse", "chiori", "clorinde",
+            "emilie", "freminet", "furina", "gaming", "lynette", "lyney",
+            "navia", "neuvillette", "sethos", "sigewinne", "wriothesley",
+        )
+    },
 }
 
 

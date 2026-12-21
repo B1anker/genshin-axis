@@ -122,7 +122,9 @@ pub mod icd_group {
     pub const REACTION_A: usize = 2;
     pub const REACTION_B: usize = 3;
     pub const BURNING: usize = 4;
-    pub const COUNT: usize = 5;
+    pub const CHARLOTTE_KAMERA: usize = 5;
+    pub const CHARLOTTE_MARK: usize = 6;
+    pub const COUNT: usize = 7;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -132,6 +134,8 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::REACTION_A => 30,
         icd_group::REACTION_B => 30,
         icd_group::BURNING => 120,
+        icd_group::CHARLOTTE_KAMERA => 240,
+        icd_group::CHARLOTTE_MARK => 720,
         _ => 150,
     }
 }
@@ -148,6 +152,12 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         }
         icd_group::POLE_EXTRA_ATTACK => {
             if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::CHARLOTTE_KAMERA => {
+            if val == 0 || val == 4 { 1.0 } else { 0.0 }
+        }
+        icd_group::CHARLOTTE_MARK => {
+            if val < 10 && val % 2 == 0 { 1.0 } else { 0.0 }
         }
         _ => 1.0,
     }

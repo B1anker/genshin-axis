@@ -604,6 +604,7 @@ impl Sim {
             let mut kit = self.chars[actor].kit.take();
             if let Some(k) = kit.as_mut() {
                 k.on_enemy_hit(self, actor, &mut ae.info, e);
+                k.on_enemy_hit_event(self, actor, ae, e);
             }
             self.chars[actor].kit = kit;
         }

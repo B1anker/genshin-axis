@@ -10,6 +10,19 @@ end-to-end differential coverage against Go. The Go engine remains the default
 production engine and the differential oracle; nothing in `lib/`, `ui/` or
 `server.ts` was switched.
 
+The talent table generator also extracts data for the 16 playable characters
+introduced during the 4.x cycle. Charlotte and Freminet have C0-C6 differential
+fixtures, including mixed freeze teams and a multi-target Charlotte scenario.
+These fixtures do not establish parity for every possible team or rotation;
+in particular, the prototype does not support plunges or stellar reactions.
+The other 4.x characters cannot yet be simulated in Rust.
+
+The 16-iteration `charlotte-team-c6-batch.txt` and
+`freminet-freeze-c6-batch.txt` fixtures currently fail the strict batch gate:
+for constant superconduct/shatter DPS, Go reports an SD of roughly 1e-6 while
+Rust reports zero despite identical displayed minima and maxima. The cause is
+not yet confirmed; these batch fixtures are retained for investigation.
+
 ## Workspace
 
 | Crate | Role |
@@ -81,11 +94,11 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 8 characters (`raidenshogun`, `xingqiu`, `bennett`,
-  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), 9 weapons (4 with
+- Registered kits: 10 characters (`raidenshogun`, `xingqiu`, `bennett`,
+  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`), 10 weapons (4 with
   passives: `engulfinglightning`, `sacrificialsword`, `skywardblade`,
-  `thecatch`; 5 passive-less placeholders: `dullblade`, `apprenticesnotes`,
-  `huntersbow`, `magicguide`, `ravenbow`), and 2 sets (`emblemofseveredfate`,
+  `thecatch`; 6 passive-less placeholders: `dullblade`, `apprenticesnotes`,
+  `huntersbow`, `magicguide`, `ravenbow`, `wastergreatsword`), and 2 sets (`emblemofseveredfate`,
   `noblesseoblige`). Other inputs fail to parse or report an unknown kit.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),

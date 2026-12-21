@@ -4,7 +4,10 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dir, '..')
-const rust = join(root, '.engine', process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust')
+const rust = join(
+  process.env.TEYVAT_ENGINE_DIR ?? join(root, '.engine'),
+  process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust',
+)
 
 function compare(args: string[]) {
   const out = execFileSync('bun', ['scripts/compare-rust.ts', ...args], {
@@ -14,6 +17,39 @@ function compare(args: string[]) {
   })
   if (!out.includes('Rust prototype matches Go Axis')) throw Error(out)
   return out
+}
+
+for (const name of [
+  'charlotte-c0',
+  'charlotte-charge-c0',
+  'charlotte-hold-c0',
+  'charlotte-freeze-c0',
+  'charlotte-c1',
+  'charlotte-c2',
+  'charlotte-c3',
+  'charlotte-c4',
+  'charlotte-c5',
+  'charlotte-c6',
+  'charlotte-team-c6',
+  'charlotte-multi-c6',
+  'charlotte-xingqiu-c0',
+  'freminet-c0',
+  'freminet-c1',
+  'freminet-c2',
+  'freminet-c3',
+  'freminet-c4',
+  'freminet-c5',
+  'freminet-c6',
+  'freminet-freeze-c6',
+]) {
+  test.skipIf(!existsSync(rust))(
+    `Rust ${name} matches Go on the fixed rotation`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/${name}.txt`, '--seeds', '1,160', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
 }
 
 test.skipIf(!existsSync(rust))(

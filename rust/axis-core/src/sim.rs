@@ -141,7 +141,11 @@ pub trait CharacterKit {
         None
     }
     fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
+    fn on_enemy_hit_event(&mut self, _sim: &mut Sim, _idx: usize, _atk: &mut AttackEvent, _enemy: usize) {}
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
+        None
+    }
+    fn action_ready_override(&self, _sim: &Sim, _idx: usize, _action: Action) -> Option<(bool, Failure)> {
         None
     }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
@@ -1162,6 +1166,7 @@ impl Sim {
             return;
         }
         let remain = cd.started + cd.queue[0] - self.f;
+        let logged_expiry = cd.started + remain - v - self.f;
         if v >= remain {
             self.reset_action_cooldown(idx, action);
             return;
@@ -1177,10 +1182,9 @@ impl Sim {
             let cd = &self.chars[idx].cooldowns[a];
             let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
             let charges = cd.charges;
-            let expiry = self.cooldown(idx, action);
             let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown forcefully reduced", action.name()));
             self.log_w(eidx, "type", action.name());
-            self.log_w(eidx, "expiry", expiry);
+            self.log_w(eidx, "expiry", logged_expiry);
             self.log_w(eidx, "charges_remain", charges);
             self.log_w(eidx, "cooldown_queue", queue);
         }
@@ -1194,6 +1198,9 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
+        if let Some(result) = self.chars[idx].kit.as_ref().and_then(|kit| kit.action_ready_override(self, idx, action)) {
+            return result;
+        }
         match action {
             Action::Burst => {
                 if !self.flags.ignore_burst_energy && self.chars[idx].energy != self.chars[idx].energy_max {
@@ -1455,7 +1462,12 @@ impl Sim {
             }
         }
         if action != Action::Swap && self.debug {
-            let eidx = self.log_new("action", idx as i32, format!("executed {}", action.name()));
+            let mut keys: Vec<_> = params.keys().collect();
+            keys.sort();
+            let suffix = if keys.is_empty() { String::new() } else {
+                format!("[{}]", keys.iter().map(|key| format!("{}={}", key, params[*key])).collect::<Vec<_>>().join(","))
+            };
+            let eidx = self.log_new("action", idx as i32, format!("executed {}{}", action.name(), suffix));
             self.log_w(eidx, "action", action.name());
             self.log_w(eidx, "stam_post", self.stam);
             self.log_w(eidx, "swap_cd_post", self.swap_cd);
@@ -1600,6 +1612,7 @@ impl Sim {
         let k = self.chars[idx].key.as_str();
         match k {
             "xingqiu" | "bennett" | "xiangling" if key == "xingqiu-n0" => 7,
+            "charlotte" if key == "xingqiu-n0" => 6,
             "raidenshogun" if key == "xingqiu-n0" => 13,
             _ => 0,
         }
