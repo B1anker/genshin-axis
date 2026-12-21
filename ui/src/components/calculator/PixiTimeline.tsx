@@ -1117,7 +1117,17 @@ export function PixiRotationCanvas({
     hitsGfx.clear()
     needleGfx.clear()
 
-    // 1. Projected effect window bands + highlighted owner lane background
+    // 1. Alternating lane bands (matches buff row zebra), then projected windows + highlighted owner
+    const bandColor = dark ? 0xffffff : 0x303954
+    const bandAlpha = dark ? 0.028 : 0.025
+    for (let i = 1; i < chars.length; i += 2) {
+      const top = resolvedRowBottoms[i]
+      const bottom = resolvedRowBottoms[i + 1]
+      if (bottom > top) gridGfx.rect(0, top, width, bottom - top).fill({ color: bandColor, alpha: bandAlpha })
+    }
+    if (chars.length % 2 === 1 && totalHeight > charBottom) {
+      gridGfx.rect(0, charBottom, width, totalHeight - charBottom).fill({ color: bandColor, alpha: bandAlpha })
+    }
     if (highlightedOwnerIndex != null && highlightedOwnerIndex >= 0 && highlightedOwnerIndex < chars.length) {
       const hlTop = resolvedRowBottoms[highlightedOwnerIndex]
       const hlBottom = resolvedRowBottoms[highlightedOwnerIndex + 1]
@@ -1166,19 +1176,7 @@ export function PixiRotationCanvas({
       }
     }
 
-    // 1b. Horizontal dividers & right border (one line per row bottom matching CSS inset 0 -1px)
-    for (const bottom of resolvedRowBottoms) {
-      if (bottom <= 0) continue
-      const y = bottom - 0.5
-      gridGfx.moveTo(0, y).lineTo(width, y).stroke({ width: 1, color: ruleColor, alpha: ruleAlpha })
-    }
-    if (damageHeight > 0 && hitFrames.length) {
-      gridGfx.moveTo(0, totalHeight - 0.5).lineTo(width, totalHeight - 0.5).stroke({
-        width: 1,
-        color: ruleColor,
-        alpha: ruleAlpha,
-      })
-    }
+    // 1b. Right border only; lanes are separated by alternating bands instead of horizontal rules
     gridGfx.moveTo(width - 0.5, resolvedRulerH).lineTo(width - 0.5, totalHeight).stroke({
       width: 1,
       color: ruleColor,

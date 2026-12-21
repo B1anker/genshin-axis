@@ -16,6 +16,9 @@
     "dev": "bun run build && bun server.ts",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "biome format --write .",
     "test": "bun test",
     "catalog": "bun scripts/catalog.ts",
     "impact": "bun scripts/impact.ts",
@@ -31,6 +34,7 @@
     "validate:policy": "bun scripts/validate-policy.ts"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
@@ -39,6 +43,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.94.0",
+    "oxlint": "^1.98.0",
     "pixi.js": "^8.24.0",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
