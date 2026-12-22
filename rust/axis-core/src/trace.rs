@@ -10,7 +10,23 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
-    pub reactions: [f64; 6],
+    pub reactions: ReactionPanel,
+}
+
+/// Go `simulation.reactionPanel`: react bonuses for the direct/shared stellar and
+/// lunar tags, plus the Polestar Field stack count (-1 outside the field).
+#[derive(Clone, Copy, PartialEq)]
+pub struct ReactionPanel {
+    pub conduct: f64,
+    pub swirl: f64,
+    pub charged: f64,
+    pub bloom: f64,
+    pub crystallize: f64,
+    pub shared_swirl: f64,
+    pub shared_charged: f64,
+    pub shared_crystal: f64,
+    pub stacks: i32,
+    pub coefficient: f64,
 }
 
 #[derive(Clone, PartialEq)]
@@ -119,19 +135,7 @@ impl TraceRecorder {
                 });
                 self.last_mods[i].insert(key, idx);
             }
-            let rb = |t: i32| {
-                let mut ai = crate::combat::AttackInfo::new(i, "", t, Element::NoElement);
-                ai.trace_preview = true;
-                sim.react_bonus(i, &ai)
-            };
-            let reactions = [
-                rb(crate::combat::tag::DIRECT_LUNAR_CHARGED),
-                rb(crate::combat::tag::DIRECT_LUNAR_BLOOM),
-                rb(crate::combat::tag::DIRECT_LUNAR_CRYSTALLIZE),
-                rb(crate::combat::tag::REACTION_LUNAR_CHARGE),
-                rb(crate::combat::tag::REACTION_LUNAR_CRYSTALLIZE),
-                rb(crate::combat::tag::REACTION_STELLAR_SWIRL),
-            ];
+            let reactions = sim.reactions_at(i);
             let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, reactions };
             let changed = match &self.last_player[i] {
                 Some(prev) => prev != &panel,

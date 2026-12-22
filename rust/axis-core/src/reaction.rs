@@ -415,6 +415,27 @@ impl Sim {
         out
     }
 
+    /// React bonus mods summed once; non-zero contributions also go into `sources`
+    /// (Go `TraceReactBonus`).
+    pub fn react_bonus_traced(&self, idx: usize, ai: &AttackInfo, mut sources: Option<&mut serde_json::Map<String, serde_json::Value>>) -> f64 {
+        let mut amt = 0.0;
+        for m in &self.chars[idx].mods {
+            if let ModKind::ReactBonus(f) = &m.kind {
+                if m.active(self.f) {
+                    let v = f(self, idx, ai);
+                    if v != 0.0 {
+                        if let Some(s) = sources.as_deref_mut() {
+                            let cur = s.get(&m.key).and_then(|x| x.as_f64()).unwrap_or(0.0);
+                            s.insert(m.key.clone(), serde_json::json!(cur + v));
+                        }
+                    }
+                    amt += v;
+                }
+            }
+        }
+        amt
+    }
+
     pub fn react_bonus(&self, idx: usize, ai: &AttackInfo) -> f64 {
         let c = &self.chars[idx];
         let mut amt = 0.0;
@@ -639,6 +660,9 @@ impl Sim {
 
     // ---- superconduct ----
     fn try_superconduct(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_conduct_enabled(e, ae, false) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR {
             return false;
         }
@@ -675,6 +699,9 @@ impl Sim {
     }
 
     fn try_frozen_superconduct(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_conduct_enabled(e, ae, true) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR {
             return false;
         }
@@ -860,12 +887,13 @@ impl Sim {
         let atk_dur = Self::calc_swirl_atk_durability(rd, ae.info.durability);
         ae.info.durability -= rd;
         ae.reacted = true;
-        ae.trace_reactions.push("swirl-electro".to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
+        ae.trace_reactions.push("swirl-electro".to_string());
         self.record_reaction(actor, "swirl-electro", &abil, key, sf);
+        self.emit(Event::SwirlElectro { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].swirl_electro_gcd == -1 || self.f >= self.enemies[e].swirl_electro_gcd {
             self.enemies[e].swirl_electro_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-electro", Element::Electro, tag::SWIRL_ELECTRO, icd_tag::SWIRL_ELECTRO, atk_dur, actor);
@@ -899,6 +927,9 @@ impl Sim {
     }
 
     fn try_swirl_cryo(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_swirl_enabled(e, ae, mod_key::CRYO) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR || self.enemies[e].aura_dura(mod_key::CRYO) < ZERO_DUR {
             return false;
         }
@@ -942,6 +973,9 @@ impl Sim {
     }
 
     fn try_swirl_frozen(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_swirl_enabled(e, ae, mod_key::FROZEN) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR || self.enemies[e].aura_dura(mod_key::FROZEN) < ZERO_DUR {
             return false;
         }
@@ -1002,6 +1036,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "aggravate", &abil, key, sf);
+        self.emit(Event::Aggravate { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1024,6 +1059,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "spread", &abil, key, sf);
+        self.emit(Event::Spread { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1127,6 +1163,13 @@ impl Sim {
                 ele: Element::Dendro,
                 earliest_pickup: 0,
                 shield_hp: 0.0,
+                typ: 0,
+                think_interval: 0,
+                since_last_think: 0,
+                on_think: None,
+                on_kill: None,
+                on_expiry: None,
+                stellar: None,
             };
             let expiry = sim.f + duration;
             sim.add_gadget(g);
@@ -1297,6 +1340,7 @@ impl Sim {
             let abil = ae.info.abil.clone();
             let sf = ae.source_frame;
             self.record_reaction(actor, "burning", &abil, key, sf);
+            self.emit(Event::Burning { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
             self.calc_burning_dmg(e, ae);
             if self.enemies[e].burning_tick_src == -1 {
                 let src = self.f;
@@ -1681,6 +1725,13 @@ impl Sim {
                 ele: ele_out,
                 earliest_pickup: earliest,
                 shield_hp: 0.0,
+                typ: 0,
+                think_interval: 0,
+                since_last_think: 0,
+                on_think: None,
+                on_kill: None,
+                on_expiry: None,
+                stellar: None,
             };
             sim.add_gadget(g);
             if sim.debug {

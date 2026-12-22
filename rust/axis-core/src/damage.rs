@@ -877,11 +877,13 @@ impl Sim {
         };
         damage *= resmod;
         let precritdmg = damage;
-        let is_crit = if ae.info.hit_weak_point {
+        let rolled = if ae.info.hit_weak_point {
             true
         } else {
             self.rng.float64() <= ae.snapshot.stats[CR]
         };
+        // Hits in a crit group share the first roll made against that target.
+        let is_crit = ae.info.crit_group_resolve(self.enemies[e].key, rolled);
         if is_crit {
             damage *= 1.0 + ae.snapshot.stats[CD];
         }
@@ -998,6 +1000,8 @@ impl Sim {
     }
 
     fn enemy_calc_direct(&mut self, e: usize, ae: &mut AttackEvent, grp_mult: f64, calc_idx: usize, log_idx: usize) -> (f64, bool) {
+        // Go calcDirectReaction: no DMG% bonus; EM and reaction bonus scale the
+        // multiplier damage only, flat damage is added afterwards.
         let info = &ae.info;
         let a = if info.use_hp {
             stats_max_hp(&ae.snapshot.stats)
@@ -1009,16 +1013,34 @@ impl Sim {
             stats_total_atk(&ae.snapshot.stats)
         };
         let mut damage = info.mult * a * (1.0 + info.base_dmg_bonus);
-        let mult = match info.attack_tag {
-            tag::DIRECT_LUNAR_CHARGED => 3.0,
-            tag::DIRECT_LUNAR_CRYSTALLIZE => 1.6,
-            _ => 1.0,
-        };
-        damage *= mult;
+        // Direct stellar hits scale with the attacker's Polestar Field stacks (or the
+        // Stellar Swirl bonus); the lunar coefficients are kept for parity.
+        let mut reaction_mult = 1.0;
+        let mut trace_stacks: Option<i32> = None;
+        match info.attack_tag {
+            tag::DIRECT_LUNAR_CHARGED => reaction_mult = 3.0,
+            tag::DIRECT_LUNAR_CRYSTALLIZE => reaction_mult = 1.6,
+            tag::DIRECT_STELLAR_CONDUCT => {
+                let actor = info.actor_index;
+                let stacks = if self.mod_active(actor, crate::stellar::POLESTAR_FIELD_KEY) {
+                    self.chars[actor].tags.get(crate::stellar::POLESTAR_FIELD_STACKS_KEY).copied().unwrap_or(0)
+                } else {
+                    0
+                };
+                if self.tracing {
+                    trace_stacks = Some(stacks);
+                }
+                reaction_mult = crate::stellar::STELLARCONDUCT_MULT[stacks.clamp(0, 12) as usize];
+            }
+            tag::DIRECT_STELLAR_SWIRL => reaction_mult = 1.0 + self.custom(crate::stellar::STELLAR_SWIRL_BONUS_MULT_KEY),
+            _ => {}
+        }
+        damage *= reaction_mult;
         let base = damage;
         let em = ae.snapshot.stats[EM];
         let em_bonus = (6.0 * em) / (2000.0 + em);
-        let react_bonus = self.react_bonus(ae.info.actor_index, &ae.info);
+        let mut sources = self.tracing.then(serde_json::Map::new);
+        let react_bonus = self.react_bonus_traced(ae.info.actor_index, &ae.info, sources.as_mut());
         let preampdmg = damage;
         damage *= 1.0 + em_bonus + react_bonus;
         damage += ae.info.flat_dmg;
@@ -1045,7 +1067,8 @@ impl Sim {
         };
         damage *= resmod;
         damage *= grp_mult;
-        damage *= 1.0 + ae.info.elevation;
+        let elevation = ae.info.elevation;
+        damage *= 1.0 + elevation;
         if ae.snapshot.stats[CR] < 0.0 {
             ae.snapshot.stats[CR] = 0.0;
         }
@@ -1053,11 +1076,13 @@ impl Sim {
             ae.snapshot.stats[CR] = 1.0;
         }
         let precritdmg = damage;
-        let is_crit = if ae.info.hit_weak_point {
+        let rolled = if ae.info.hit_weak_point {
             true
         } else {
             self.rng.float64() <= ae.snapshot.stats[CR]
         };
+        // Hits in a crit group share the first roll made against that target.
+        let is_crit = ae.info.crit_group_resolve(self.enemies[e].key, rolled);
         if is_crit {
             damage *= 1.0 + ae.snapshot.stats[CD];
         }
@@ -1066,14 +1091,24 @@ impl Sim {
             let info = ae.info.clone();
             let target_key = self.enemies[e].key;
             let target_lvl = self.enemies[e].level;
-            let cr = snap.stats[CR];
-            let cd = snap.stats[CD];
-            let avg = (1.0 - cr) * precritdmg + cr * precritdmg * (1.0 + cd);
             let l = calc_idx;
             let w = |sim: &mut Sim, k: &str, v: serde_json::Value| sim.log_w(l, k, v);
-            w(self, "reaction_coefficient", serde_json::json!(mult));
-            w(self, "polestar_stacks", serde_json::Value::Null);
-            w(self, "reaction_mods", serde_json::json!(self.react_bonus_sources(info.actor_index, &info)));
+            let flat_sources = if info.trace_flat.is_empty() {
+                serde_json::Value::Null
+            } else {
+                serde_json::json!(info.trace_flat.iter().map(|s| s.to_value()).collect::<Vec<_>>())
+            };
+            w(self, "reaction_coefficient", serde_json::json!(reaction_mult));
+            w(self, "polestar_stacks", trace_stacks.map(|v| serde_json::json!(v)).unwrap_or(serde_json::Value::Null));
+            w(
+                self,
+                "reaction_mods",
+                match &sources {
+                    Some(s) => serde_json::Value::Object(s.clone()),
+                    None => serde_json::Value::Null,
+                },
+            );
+            w(self, "flat_sources", flat_sources);
             w(self, "src_frame", serde_json::json!(ae.source_frame));
             w(self, "damage_grp_mult", serde_json::json!(grp_mult));
             w(self, "damage", serde_json::json!(damage));
@@ -1106,21 +1141,28 @@ impl Sim {
             w(self, "def_mod", serde_json::json!(defmod));
             w(self, "res", serde_json::json!(res));
             w(self, "res_mod", serde_json::json!(resmod));
-            w(self, "elevation_bonus", serde_json::json!(info.elevation));
+            w(self, "elevation_bonus", serde_json::json!(elevation));
+            let cr = snap.stats[CR];
+            let cd = snap.stats[CD];
             w(self, "cr", serde_json::json!(cr));
             w(self, "cd", serde_json::json!(cd));
             w(self, "pre_crit_dmg", serde_json::json!(precritdmg));
             w(self, "dmg_if_crit", serde_json::json!(precritdmg * (1.0 + cd)));
-            w(self, "avg_crit_dmg", serde_json::json!(avg));
+            w(self, "avg_crit_dmg", serde_json::json!((1.0 - cr) * precritdmg + cr * precritdmg * (1.0 + cd)));
             w(self, "is_crit", serde_json::json!(is_crit));
             w(self, "pre_amp_dmg", serde_json::json!(preampdmg));
             w(self, "reaction_type", serde_json::json!(info.amp_type));
-            w(self, "melt_vape", serde_json::json!(false));
-            w(self, "react_mult", serde_json::json!(0));
+            w(self, "melt_vape", serde_json::json!(info.amped));
+            w(self, "react_mult", serde_json::json!(info.amp_mult));
+            w(self, "em", serde_json::json!(em));
             w(self, "em_bonus", serde_json::json!(em_bonus));
             w(self, "react_bonus", serde_json::json!(react_bonus));
-            w(self, "amp_mult_total", serde_json::json!(0));
+            w(self, "amp_mult_total", serde_json::json!(0.0));
             w(self, "react_base_dmg_bonus", serde_json::json!(info.base_dmg_bonus));
+            w(self, "pre_crit_dmg_react", serde_json::json!(0.0));
+            w(self, "dmg_if_crit_react", serde_json::json!(0.0));
+            w(self, "avg_crit_dmg_react", serde_json::json!(0.0));
+            w(self, "target", serde_json::json!(target_key));
             w(self, "base_damage_mods", serde_json::json!(info.trace_base_mods));
             let base_inputs: Vec<serde_json::Value> = info
                 .trace_base_inputs
@@ -1131,23 +1173,34 @@ impl Sim {
                 })
                 .collect();
             w(self, "base_damage_inputs", serde_json::Value::Array(base_inputs));
-            w(self, "target", serde_json::json!(target_key));
-            let st = info.element.dmg_stat();
-            let src_ae = AttackEvent {
-                info: info.clone(),
-                pattern: AttackPattern::single_target(0),
-                snapshot: snap.clone(),
-                source_frame: ae.source_frame,
-                callbacks: Vec::new(),
-                reacted: ae.reacted,
-                trace_reactions: Vec::new(),
-                attack_sequence: 0,
-                attack_id: 0,
-                special_reaction: None,
-            };
-            self.write_trace_sources(l, &src_ae, st);
+            self.log_crit_and_elevation(l, &snap, &info.trace_elevation);
         }
         (damage, is_crit)
+    }
+
+    /// Go writes the elevation and crit-rate/crit-dmg source lists of a hit's calc log.
+    pub(crate) fn log_crit_and_elevation(&mut self, log_idx: usize, snapshot: &Snapshot, elevation: &[TraceSource]) {
+        if log_idx == crate::log::NO_LOG {
+            return;
+        }
+        if !elevation.is_empty() {
+            self.log_w(log_idx, "elevation_sources", serde_json::json!(elevation.iter().map(|s| s.to_value()).collect::<Vec<_>>()));
+        }
+        let mut cr = Vec::new();
+        let mut cd = Vec::new();
+        for row in &snapshot.trace_bonuses {
+            if row.column == CR {
+                cr.push(row.to_value());
+            } else if row.column == CD {
+                cd.push(row.to_value());
+            }
+        }
+        if !cr.is_empty() {
+            self.log_w(log_idx, "cr_sources", serde_json::json!(cr));
+        }
+        if !cd.is_empty() {
+            self.log_w(log_idx, "cd_sources", serde_json::json!(cd));
+        }
     }
 
     // ---- special reaction attacks (Lunar-Charged, Lunar-Crystallize) ----

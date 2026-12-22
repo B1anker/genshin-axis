@@ -51,6 +51,17 @@ pub const EVENT_KINDS: &[&str] = &[
     "crystallize_pyro",
     "crystallize_cryo",
     "crystallize_electro",
+    "swirl_electro",
+    "aggravate",
+    "spread",
+    "hyperbloom",
+    "stellar_conduct",
+    "stellar_swirl",
+    "stellar_vortex",
+    "stellar_vortex_detonate",
+    "burning",
+    "shielded",
+    "shield_break",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -93,6 +104,17 @@ pub const EV_CRYSTALLIZE_HYDRO: usize = 36;
 pub const EV_CRYSTALLIZE_PYRO: usize = 37;
 pub const EV_CRYSTALLIZE_CRYO: usize = 38;
 pub const EV_CRYSTALLIZE_ELECTRO: usize = 39;
+pub const EV_SWIRL_ELECTRO: usize = 40;
+pub const EV_AGGRAVATE: usize = 41;
+pub const EV_SPREAD: usize = 42;
+pub const EV_HYPERBLOOM: usize = 43;
+pub const EV_STELLAR_CONDUCT: usize = 44;
+pub const EV_STELLAR_SWIRL: usize = 45;
+pub const EV_STELLAR_VORTEX: usize = 46;
+pub const EV_STELLAR_VORTEX_DETONATE: usize = 47;
+pub const EV_BURNING: usize = 48;
+pub const EV_SHIELDED: usize = 49;
+pub const EV_SHIELD_BREAK: usize = 50;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -154,6 +176,25 @@ pub enum Event {
     CrystallizePyro { enemy: usize, actor: usize },
     CrystallizeCryo { enemy: usize, actor: usize },
     CrystallizeElectro { enemy: usize, actor: usize },
+    /// Snezhnaya: Swirl Electro, Aggravate, Spread and Hyperbloom carry the triggering attack.
+    SwirlElectro { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Aggravate { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Spread { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Hyperbloom { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    /// Stellar Conduct replaced a Superconduct on `enemy` (Go `OnStellarConduct`).
+    StellarConduct { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    /// Stellar Swirl of a Cryo or Frozen aura (Go `OnStellarSwirl`).
+    StellarSwirl { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    /// A Stellar Vortex gadget was created; `gadget` is its index in `Sim::gadgets`.
+    StellarVortex { gadget: usize },
+    /// A Stellar Vortex detonated; `owner` is the character credited for the blast.
+    StellarVortexDetonate { owner: usize, gadget: usize },
+    /// Burning was triggered on `enemy` (Go `OnBurning`).
+    Burning { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    /// A shield of type `typ` was added for `target` (-1 = active only); Go `OnShielded`.
+    Shielded { typ: i32, target: i32 },
+    /// A shield of type `typ` expired or broke; Go `OnShieldBreak`.
+    ShieldBreak { typ: i32 },
 }
 
 impl Event {
@@ -199,6 +240,17 @@ impl Event {
             Event::CrystallizePyro { .. } => EV_CRYSTALLIZE_PYRO,
             Event::CrystallizeCryo { .. } => EV_CRYSTALLIZE_CRYO,
             Event::CrystallizeElectro { .. } => EV_CRYSTALLIZE_ELECTRO,
+            Event::SwirlElectro { .. } => EV_SWIRL_ELECTRO,
+            Event::Aggravate { .. } => EV_AGGRAVATE,
+            Event::Spread { .. } => EV_SPREAD,
+            Event::Hyperbloom { .. } => EV_HYPERBLOOM,
+            Event::StellarConduct { .. } => EV_STELLAR_CONDUCT,
+            Event::StellarSwirl { .. } => EV_STELLAR_SWIRL,
+            Event::StellarVortex { .. } => EV_STELLAR_VORTEX,
+            Event::StellarVortexDetonate { .. } => EV_STELLAR_VORTEX_DETONATE,
+            Event::Burning { .. } => EV_BURNING,
+            Event::Shielded { .. } => EV_SHIELDED,
+            Event::ShieldBreak { .. } => EV_SHIELD_BREAK,
         }
     }
 }

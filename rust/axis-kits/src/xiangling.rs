@@ -122,6 +122,13 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
         ele: Element::NoElement,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        typ: 0,
+        think_interval: 0,
+        since_last_think: 0,
+        on_think: None,
+        on_kill: None,
+        on_expiry: None,
+        stellar: None,
     };
     sim.add_gadget(g);
     sim.add_status(idx, "xianglingguoba", duration, false);
