@@ -1,0 +1,41 @@
+options iteration=1 duration=45 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=300,600 amount=1;
+hurt every interval=300,600 amount=100,900 element=physical;
+mika char lvl=90/90 cons=0 talent=9,9,9;
+mika add weapon="fracturedhalo" refine=5 lvl=90/90;
+mika add set="aubadeofmorningstarandmoon" count=4;
+mika add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+eula char lvl=90/90 cons=0 talent=9,9,9;
+eula add weapon="luxurioussealord" refine=5 lvl=90/90;
+eula add set="berserker" count=4;
+eula add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+mona char lvl=90/90 cons=0 talent=9,9,9;
+mona add weapon="memoryofdust" refine=5 lvl=90/90;
+mona add set="blizzardstrayer" count=4;
+mona add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+albedo char lvl=90/90 cons=0 talent=9,9,9;
+albedo add weapon="lionsroar" refine=5 lvl=90/90;
+albedo add set="bloodstainedchivalry" count=4;
+albedo add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active mika;
+while 1 {
+  mika skill;
+  if .mika.burst.ready { mika burst; }
+  mika attack:3;
+  mika dash; mika attack; mika charge;
+  mika dash;
+  mika attack:2;
+  eula skill;
+  if .eula.burst.ready { eula burst; }
+  eula attack:2;
+  mona skill;
+  if .mona.burst.ready { mona burst; }
+  mona attack:2;
+  mika attack:2;
+  mika skill;
+  albedo skill;
+  if .albedo.burst.ready { albedo burst; }
+  albedo attack:2;
+}

@@ -44,8 +44,8 @@ fn max_shield(sim: &Sim, idx: usize) -> f64 {
 }
 
 fn gen_shield(sim: &mut Sim, idx: usize, amount: f64, stack: bool) {
-    if sim.chars[idx].ascension >= 1
-        && !sim.mod_active(idx, "thoma-a1-icd")
+    // A1's shield strength waits on a tag nothing sets in Go, so only its statuses show.
+    if !sim.mod_active(idx, "thoma-a1-icd")
         && sim.ivar(idx, "thoma_a1_stacks") < 5
     {
         let stacks = sim.ivar(idx, "thoma_a1_stacks") + 1;
@@ -53,19 +53,12 @@ fn gen_shield(sim: &mut Sim, idx: usize, amount: f64, stack: bool) {
         sim.add_status(idx, "thoma-a1-icd", 18, true);
         sim.add_status(idx, "thoma-a1", 360, true);
     }
-    let existing = if sim.mod_active(idx, "thoma-shield") {
-        sim.var(idx, "shield_hp")
-    } else {
-        0.0
-    };
-    let hp = if stack {
-        amount + existing
-    } else {
-        amount.max(existing)
+    let mut hp = amount;
+    if let Some(existing) = sim.shield_of_type(shield_type::THOMA_SKILL).map(|s| s.hp) {
+        hp = if stack { hp + existing } else { hp.max(existing) }.min(max_shield(sim, idx));
     }
-    .min(max_shield(sim, idx));
-    sim.set_var(idx, "shield_hp", hp);
-    sim.add_status(idx, "thoma-shield", 480, true);
+    let name = if stack { "Thoma Burst" } else { "Thoma Skill" };
+    sim.add_task(Box::new(move |sim| sim.add_shield(idx, shield_type::THOMA_SKILL, name, -1, hp, 480, Element::Pyro)), 1);
     if sim.chars[idx].cons >= 6 {
         for ci in 0..sim.chars.len() {
             sim.add_attack_mod(

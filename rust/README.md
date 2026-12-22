@@ -17,7 +17,7 @@ Gaming and both Hydro Traveler variants are also covered. Fixtures exercise reac
 absorption, multiple targets and boosted plunges where the Go kit supports them.
 Xianyun's kit is integrated from the Liyue migration; the Fontaine fixtures
 verify her burst and teammate plunge paths. These fixtures do not establish
-parity for every possible team or rotation. Chiori and Sethos do not have Rust kits yet.
+parity for every possible team or rotation.
 
 Stellar Conduct and Stellar Swirl use the shared reaction engine. The
 `wriothesley-mitya-c*.txt` fixtures exercise Wriothesley with Mitya enabling a
@@ -70,6 +70,14 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 `options iteration=1` reaction fixtures; the batch gate is covered by
 `docs/engine/inputs/01.txt`.
 
+To replay many fixtures at once, `compare-rust-bulk.ts` runs both engines in
+parallel and prints the first difference per fixture. It skips the panel,
+formula and batch checks, so it does not replace `compare:rust`:
+
+```sh
+bun scripts/compare-rust-bulk.ts --seeds 1,2 rust/fixtures rust/fixtures/inazuma
+```
+
 The Xianyun team fixtures exercise the real C0 burst and boosted-jump path.
 For isolated plunge checks, build the Go and Rust test-only oracles, then run
 the parity tests. Both oracles seed the status granted by Xianyun; this setup
@@ -118,7 +126,8 @@ the 3x gate needs an optimization pass before switching engines.
 - Registered kits include the Mondstadt (all 24 characters, including Hexerei
   support), Liyue, Inazuma, Sumeru, Fontaine, Natlan, Nod-Krai and Snezhnaya
   batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs` lists accepted characters.
-  Weapons and sets are limited to those listed in the Rust parser and catalog.
+  All 255 weapons and 57 artifact sets are ported; `rust/fixtures/gear/` holds
+  each of them at least once.
 - Mondstadt kits are gated per character by `rust/fixtures/mondstadt-<name>.txt`
   (`bun test test/rust-prototype.test.ts` discovers every `mondstadt-*.txt`).
 - Sumeru C0 fixtures (`rust/fixtures/sumeru-<key>.txt`) total 27: the base
@@ -135,9 +144,8 @@ the 3x gate needs an optimization pass before switching engines.
   match Go on panels, damage and hit timing, sample formulas, energy and
   cooldowns. The 14 fixtures predating the stellar adaptation retain the replay
   metadata exclusions documented above. These cover one fixed script per
-  character; they do not establish full Go parity. Shields expose status and
-  `shield_hp` state but do not absorb incoming damage, particularly limiting
-  Kirara and Thoma. Mizuki's snacks use timed automatic triggers rather than
+  character; they do not establish full Go parity. Kirara, Thoma and Citlali
+  still track their shields as statuses, so those do not absorb damage. Mizuki's snacks use timed automatic triggers rather than
   full collision and pickup mechanics.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),

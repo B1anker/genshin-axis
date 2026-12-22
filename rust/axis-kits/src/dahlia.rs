@@ -139,8 +139,9 @@ fn gen_shield(sim: &mut Sim, idx: usize) {
         typ: shield_type::DAHLIA_BURST,
         hp,
         // QueueCharTask in Burst handles expiry because it is hitlag-affected.
-        expiry: i32::MAX,
+        expiry: -1,
         ele: Element::Hydro,
+        em_bonus: 0.0,
     });
 }
 

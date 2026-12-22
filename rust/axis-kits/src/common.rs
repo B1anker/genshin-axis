@@ -107,11 +107,9 @@ pub fn char_talent(sim: &Sim, idx: usize, which: usize) -> usize {
     sim.chars[idx].talent_lvl(which)
 }
 
-pub fn make_ability(action: Action) -> Result<ActionInfo, String> {
-    Err(format!(
-        "action {} not implemented for prototype team",
-        action.name()
-    ))
+/// Fallback for actions a kit does not define; see `UNHANDLED_ACTION`.
+pub fn make_ability(_action: Action) -> Result<ActionInfo, String> {
+    Err(UNHANDLED_ACTION.into())
 }
 
 /// Standard one-particle-generation-per-skill callback used by the ported kits.
@@ -234,4 +232,20 @@ pub fn set_infusion(sim: &mut Sim, idx: usize, key: &str, element: Element, dura
         ignore_override: false,
         can_be_overridden: true,
     });
+}
+
+/// Shared sprint passive: 20% less dash stamina while its owner is alive. The key is shared, so
+/// two owners do not stack.
+pub fn utility_dash(sim: &mut Sim, idx: usize) {
+    sim.add_stam_percent_mod(
+        "utility-dash",
+        -1,
+        Box::new(move |sim, a| {
+            if a == Action::Dash && sim.chars[idx].hp_ratio > 0.0 {
+                (-0.2, false)
+            } else {
+                (0.0, false)
+            }
+        }),
+    );
 }

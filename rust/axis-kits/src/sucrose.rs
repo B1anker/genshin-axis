@@ -108,25 +108,6 @@ fn burst_a4_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn absorb_check_at(sim: &Sim, pat: &AttackPattern) -> Element {
-    for ele in [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo] {
-        for e in 0..sim.enemies.len() {
-            if !sim.attack_will_land_enemy(e, pat) {
-                continue;
-            }
-            let en = &sim.enemies[e];
-            // Go AuraContains counts Burning as Pyro and Frozen as Cryo.
-            // shortcut: gadgets/player auras are not checked because the core exposes neither.
-            let hit = en.has_aura(ele)
-                || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR)
-                || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR);
-            if hit {
-                return ele;
-            }
-        }
-    }
-    Element::NoElement
-}
 
 fn c4_cb(idx: usize) -> AttackCallback {
     let done = Rc::new(Cell::new(false));
@@ -242,7 +223,7 @@ fn schedule_absorb_check(
             if count == maxcount {
                 return;
             }
-            let ele = absorb_check_at(sim, &pat);
+            let ele = sim.absorb_check(idx, &pat, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]).unwrap_or(Element::NoElement);
             if ele != Element::NoElement {
                 absorb.set(ele);
                 if sim.chars[idx].cons >= 6 {

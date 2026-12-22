@@ -331,6 +331,8 @@ pub struct Enemy {
     pub particle_drop_threshold: f64,
     pub particle_drop_count: f64,
     pub particle_element: Element,
+    /// Stand-in for the auras of a gadget or the player: never alive, so never a target.
+    pub proxy: bool,
 }
 
 impl Enemy {
@@ -345,6 +347,7 @@ impl Enemy {
             return false;
         }
         (0..mod_key::END).any(|k| mod_key::element_of(k) == ele && self.aura_dura(k) > ZERO_DUR)
+            || (ele == Element::Cryo && self.aura_dura(mod_key::FROZEN) > ZERO_DUR)
     }
 }
 
@@ -369,6 +372,7 @@ pub struct Gadget {
     pub ele: Element,
     pub earliest_pickup: i32,
     pub shield_hp: f64,
+    pub shield_em_bonus: f64,
     pub on_hit: Option<Rc<RefCell<dyn FnMut(&mut Sim, usize, &mut AttackEvent)>>>,
     pub on_tick: Option<Rc<RefCell<dyn FnMut(&mut Sim, usize)>>>,
     /// Go `info.GadgetTyp`.
@@ -385,6 +389,8 @@ pub struct Gadget {
     pub stellar: Option<crate::stellar::StellarGadget>,
     /// Nilou A1 Bountiful Core (shorter fuse, larger AoE, no hyperbloom/burgeon).
     pub bountiful: bool,
+    /// Index in `Sim::enemies` of the stand-in that holds this gadget's auras.
+    pub proxy: Option<usize>,
 }
 
 impl Gadget {
@@ -410,6 +416,7 @@ impl Gadget {
             ele: Element::NoElement,
             earliest_pickup: 0,
             shield_hp: 0.0,
+            shield_em_bonus: 0.0,
             on_hit: None,
             on_tick: None,
             typ,
@@ -420,6 +427,7 @@ impl Gadget {
             on_expiry: None,
             stellar: None,
             bountiful: false,
+            proxy: None,
         }
     }
 }
@@ -476,6 +484,14 @@ pub struct Construct {
     pub src: i32,
 }
 
+/// What just happened to a shield, for `Sim::on_shield`.
+#[derive(Clone, Copy, Debug)]
+pub enum ShieldHook {
+    Expire,
+    Overwrite,
+    Damage { dmg: f64, broke: bool },
+}
+
 /// Go `shield.Type` (iota order).
 pub mod shield_type {
     pub const CRYSTALLIZE: i32 = 0;
@@ -508,6 +524,13 @@ pub mod shield_type {
     pub const DANICA_SKILL: i32 = 27;
 }
 
+pub struct StamMod {
+    pub key: String,
+    pub expiry: i32,
+    pub amount: Box<dyn Fn(&Sim, Action) -> (f64, bool)>,
+    pub done: std::cell::Cell<bool>,
+}
+
 pub struct ShieldBonusMod {
     pub key: String,
     pub expiry: i32,
@@ -525,6 +548,8 @@ pub struct Shield {
     pub hp: f64,
     pub expiry: i32,
     pub ele: Element,
+    /// Crystallize shields snapshot an EM strength bonus.
+    pub em_bonus: f64,
 }
 
 pub struct Sim {
@@ -537,10 +562,17 @@ pub struct Sim {
     pub flags: Flags,
     pub custom_flags: HashMap<String, f64>,
     pub events: EventBus,
+    /// Weapon and artifact `Init` callbacks, run right after their holder's kit init.
+    pub gear_init: Vec<Vec<Box<dyn FnOnce(&mut Sim)>>>,
+    /// Attack tag and element of the attack whose reactions are being resolved.
+    pub react_ctx: (i32, Element),
     pub enemy_hit_hooks: Vec<EnemyHitHook>,
     pub statuses: HashMap<String, StatusEntry>,
     pub constructs: Vec<Construct>,
     pub shields: Vec<Shield>,
+    shield_hooks: HashMap<i32, std::rc::Rc<dyn Fn(&mut Sim, ShieldHook)>>,
+    /// Damage sequence counters for hits on the player: (char, tag, group) -> count.
+    pub player_dmg_counter: HashMap<(usize, u32, usize), usize>,
     pub shield_bonus_mods: Vec<ShieldBonusMod>,
     pub verdant_dew: i32,
     pub moonridge_dew: i32,
@@ -559,8 +591,10 @@ pub struct Sim {
     pub player_pos: Point,
     pub player_radius: f64,
     pub player_dir: Point,
-    pub player_aura: [f64; mod_key::END],
-    pub player_aura_decay: [f64; mod_key::END],
+    /// Index in `enemies` of the stand-in that holds the player's own auras.
+    pub player_proxy: Option<usize>,
+    /// Set while a stand-in reacts: listeners only care about real enemies.
+    pub proxy_reacting: bool,
     pub stam: f64,
     pub last_stam_use: i32,
     pub swap_cd: i32,
@@ -572,6 +606,8 @@ pub struct Sim {
     pub anim_state_expiry: i32,
     pub anim_state_started: i32,
     pub anim_state_char: i32,
+    /// Set by a kit when the action it returns continues the previous charged attack.
+    pub next_segmented: bool,
     pub anim_last_act: Action,
     pub last_action: LastAction,
     pub total_damage: f64,
@@ -592,7 +628,7 @@ pub struct Sim {
     /// Per character `JumpModified`: a jump upgraded mid-air by a Stellar Vortex.
     pub jump_modified: Vec<i32>,
     /// Go `Player.stamPercentMod`: (modifier, done flag).
-    pub stam_percent_mods: Vec<(Box<dyn Fn(Action) -> (f64, bool)>, Rc<std::cell::Cell<bool>>)>,
+    pub stam_percent_mods: Vec<StamMod>,
     pub star_resonance: bool,
     pub electro_res_next: i32,
     pub ended: bool,
@@ -677,10 +713,14 @@ impl Sim {
             flags,
             custom_flags,
             events: EventBus::new(),
+            gear_init: (0..n).map(|_| Vec::new()).collect(),
+            react_ctx: (0, Element::NoElement),
             enemy_hit_hooks: Vec::new(),
             statuses: HashMap::new(),
             constructs: Vec::new(),
             shields: Vec::new(),
+            shield_hooks: HashMap::new(),
+            player_dmg_counter: HashMap::new(),
             shield_bonus_mods: Vec::new(),
             verdant_dew: 0,
             moonridge_dew: 0,
@@ -699,8 +739,8 @@ impl Sim {
             player_pos,
             player_radius,
             player_dir,
-            player_aura: [0.0; mod_key::END],
-            player_aura_decay: [0.0; mod_key::END],
+            player_proxy: None,
+            proxy_reacting: false,
             stam: 240.0,
             last_stam_use: 0,
             swap_cd: 0,
@@ -712,6 +752,7 @@ impl Sim {
             anim_state_expiry: 0,
             anim_state_started: 0,
             anim_state_char: -1,
+            next_segmented: false,
             anim_last_act: Action::Invalid,
             last_action: LastAction { used_at: 0, kind: Action::Invalid, char_idx: 0 },
             total_damage: 0.0,
@@ -823,13 +864,19 @@ impl Sim {
 
     // ---- events ----
     pub fn subscribe<F: FnMut(&mut Sim, &Event) + 'static>(&mut self, ev: usize, key: &str, f: F) {
-        self.events.subscribe(ev, key, Rc::new(RefCell::new(f)));
+        let f = RefCell::new(f);
+        self.events.subscribe(ev, key, Rc::new(move |s, e| (f.borrow_mut())(s, e)));
+    }
+    /// Re-entrant subscription: `f` keeps its state in cells.
+    pub fn on<F: Fn(&mut Sim, &Event) + 'static>(&mut self, ev: usize, key: &str, f: F) {
+        self.events.subscribe(ev, key, Rc::new(f));
     }
     pub fn unsubscribe(&mut self, ev: usize, key: &str) {
         self.events.unsubscribe(ev, key);
     }
     pub fn subscribe_apply_attack<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
-        self.events.subscribe_apply_attack(key, Rc::new(RefCell::new(f)));
+        let f = RefCell::new(f);
+        self.events.subscribe_apply_attack(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
     }
     pub fn unsubscribe_apply_attack(&mut self, key: &str) {
         self.events.unsubscribe_apply_attack(key);
@@ -887,13 +934,13 @@ impl Sim {
             .collect();
         for (k, h) in hooks {
             self.trace_hook_around(&k, "event", ae, |sim, ae| {
-                let mut cb = h.borrow_mut();
-                cb(sim, enemy, ae);
+                h(sim, enemy, ae);
             });
         }
     }
     pub fn subscribe_special_contrib<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
-        self.events.subscribe_special_contrib(key, Rc::new(RefCell::new(f)));
+        let f = RefCell::new(f);
+        self.events.subscribe_special_contrib(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
     }
     pub fn unsubscribe_special_contrib(&mut self, key: &str) {
         self.events.unsubscribe_special_contrib(key);
@@ -907,13 +954,13 @@ impl Sim {
             .collect();
         for (k, h) in hooks {
             self.trace_hook_around(&k, "event", ae, |sim, ae| {
-                let mut cb = h.borrow_mut();
-                cb(sim, enemy, ae);
+                h(sim, enemy, ae);
             });
         }
     }
     pub fn subscribe_enemy_hit<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
-        self.events.subscribe_enemy_hit(key, Rc::new(RefCell::new(f)));
+        let f = RefCell::new(f);
+        self.events.subscribe_enemy_hit(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
     }
     pub fn unsubscribe_enemy_hit(&mut self, key: &str) {
         self.events.unsubscribe_enemy_hit(key);
@@ -927,8 +974,7 @@ impl Sim {
             .collect();
         for (k, h) in hooks {
             self.trace_hook_around(&k, "event", ae, |sim, ae| {
-                let mut cb = h.borrow_mut();
-                cb(sim, enemy, ae);
+                h(sim, enemy, ae);
             });
         }
     }
@@ -1052,37 +1098,48 @@ impl Sim {
     }
 
     // ---- shields ----
-    /// Keyed shield (Nod-Krai kits): an untyped shield refreshed under the same key.
-    pub fn add_shield(&mut self, key: &str, target: i32, hp: f64, dur: i32, ele: Element) {
-        let expiry = self.f + dur;
-        if let Some(s) = self.shields.iter_mut().find(|s| s.key == key) {
-            s.target = target;
-            s.hp = hp;
-            s.expiry = expiry;
-            s.ele = ele;
-        } else {
-            self.shields.push(Shield { key: key.to_string(), target, owner: self.active, typ: -1, hp, expiry, ele });
-        }
+    /// `add_typed_shield` with the common fields spelled out; `dur` counts from this frame.
+    pub fn add_shield(&mut self, owner: usize, typ: i32, key: &str, target: i32, hp: f64, dur: i32, ele: Element) {
+        self.add_typed_shield(Shield { key: key.to_string(), target, owner, typ, hp, expiry: self.f + dur, ele, em_bonus: 0.0 });
     }
     /// Go `Shields.Add`: a typed shield replaces the previous shield of the same type
     /// and target, then every OnShielded listener runs.
     pub fn add_typed_shield(&mut self, shd: Shield) {
         let typ = shd.typ;
         let target = shd.target;
-        match self.shields.iter().position(|s| s.typ == typ && s.target == target) {
-            Some(i) => self.shields[i] = shd,
+        let owner = shd.owner;
+        let old = self.shields.iter().position(|s| s.typ == typ && s.target == target);
+        if self.debug {
+            let i = self.log_new("shield", -1, if old.is_some() { "shield overridden" } else { "shield added" });
+            self.log_w(i, "overwrite", old.is_some());
+            self.log_w(i, "name", shd.key.clone());
+            self.log_w(i, "hp", shd.hp);
+            self.log_w(i, "ele", shd.ele as i32);
+            self.log_w(i, "expiry", shd.expiry);
+        }
+        match old {
+            Some(i) => {
+                self.shield_hook(typ, ShieldHook::Overwrite);
+                self.shields[i] = shd;
+            }
             None => self.shields.push(shd),
         }
-        self.emit(Event::Shielded { typ, target });
+        self.emit(Event::Shielded { typ, target, owner });
+    }
+    /// React to what happens to shields of `typ` (Go: a kit's own `Shield` implementation).
+    pub fn on_shield(&mut self, typ: i32, f: impl Fn(&mut Sim, ShieldHook) + 'static) {
+        self.shield_hooks.insert(typ, std::rc::Rc::new(f));
+    }
+    fn shield_hook(&mut self, typ: i32, what: ShieldHook) {
+        if let Some(f) = self.shield_hooks.get(&typ).cloned() {
+            f(self, what);
+        }
     }
     pub fn shield_of_type(&self, typ: i32) -> Option<&Shield> {
         self.shields.iter().find(|s| s.typ == typ)
     }
     pub fn character_is_shielded(&self, char: usize, active: usize) -> bool {
-        let f = self.f;
-        self.shields.iter().any(|s| {
-            s.expiry > f && s.hp > 0.0 && ((s.target == -1 && char == active) || s.target == char as i32)
-        })
+        self.shields.iter().any(|s| (s.target == -1 && char == active) || s.target == char as i32)
     }
     pub fn player_is_shielded(&self) -> bool {
         self.character_is_shielded(self.active, self.active)
@@ -1095,16 +1152,89 @@ impl Sim {
         let hp = self.gadgets[g].shield_hp;
         let actor = self.gadgets[g].owner;
         self.gadgets[g].alive = false;
-        self.add_shield("crystallize", -1, hp, 906, ele);
+        self.add_typed_shield(Shield {
+            key: "crystallize".into(),
+            target: -1,
+            owner: actor,
+            typ: shield_type::CRYSTALLIZE,
+            hp,
+            expiry: self.f + 906,
+            ele: if ele == Element::Frozen { Element::Cryo } else { ele },
+            em_bonus: self.gadgets[g].shield_em_bonus,
+        });
         self.emit(Event::CrystallizePickup { actor, element: ele });
         true
     }
-    pub fn tick_shields(&mut self) {
-        let f = self.f;
-        let expired: Vec<i32> = self.shields.iter().filter(|s| s.expiry <= f || s.hp <= 0.0).map(|s| s.typ).collect();
-        self.shields.retain(|s| s.expiry > f && s.hp > 0.0);
-        for typ in expired.into_iter().filter(|t| *t >= 0) {
+    /// Go `Shields.OnDamage`: every shield covering `char` takes the hit; the best one decides
+    /// how much gets through.
+    pub fn shields_on_damage(&mut self, char: usize, dmg: f64, ele: Element) -> f64 {
+        let bonus = self.shield_bonus();
+        let mut min_taken = dmg;
+        let mut broken = Vec::new();
+        for i in 0..self.shields.len() {
+            let s = &mut self.shields[i];
+            if (s.target == -1 && char != self.active) || (s.target != -1 && char as i32 != s.target) {
+                continue;
+            }
+            let mut same = 1.0;
+            if ele == s.ele { same = 2.5; }
+            if ele == Element::Geo { same = 1.5; }
+            let previous = s.hp;
+            let block = s.hp * same * (1.0 + (bonus + s.em_bonus));
+            s.hp -= s.hp * (dmg / block);
+            if s.hp < 0.0 { s.hp = 0.0; }
+            let taken = (dmg - block).max(0.0);
+            min_taken = min_taken.min(taken);
+            let broke = s.hp == 0.0;
+            let (typ, target) = (s.typ, s.target);
+            self.shield_hook(typ, ShieldHook::Damage { dmg, broke });
+            if self.debug {
+                let s = &self.shields[i];
+                let (name, ele, hp, expiry) = (s.key.clone(), s.ele as i32, s.hp, s.expiry);
+                let l = self.log_new("shield", -1, "shield taking damage");
+                self.log_w(l, "name", name.clone());
+                self.log_w(l, "ele", ele);
+                self.log_w(l, "dmg", dmg);
+                self.log_w(l, "previous_hp", previous);
+                self.log_w(l, "dmg_after_shield", taken);
+                self.log_w(l, "current_hp", hp);
+                self.log_w(l, "expiry", expiry);
+                if broke {
+                    let l = self.log_new("shield", -1, "shield broken");
+                    self.log_w(l, "name", name);
+                    self.log_w(l, "ele", ele);
+                    self.log_w(l, "expiry", expiry);
+                }
+            }
+            if broke { broken.push((typ, target)); }
+        }
+        self.drop_shields(broken);
+        min_taken
+    }
+    fn drop_shields(&mut self, gone: Vec<(i32, i32)>) {
+        self.shields.retain(|s| !gone.contains(&(s.typ, s.target)));
+        for (typ, _) in gone {
             self.emit(Event::ShieldBreak { typ });
+        }
+    }
+    pub fn tick_shields(&mut self) {
+        let mut gone = Vec::new();
+        for i in 0..self.shields.len() {
+            if self.shields[i].expiry != self.f {
+                continue;
+            }
+            let (typ, target) = (self.shields[i].typ, self.shields[i].target);
+            self.shield_hook(typ, ShieldHook::Expire);
+            if self.debug {
+                let (name, hp) = (self.shields[i].key.clone(), self.shields[i].hp);
+                let l = self.log_new("shield", -1, "shield expired");
+                self.log_w(l, "name", name);
+                self.log_w(l, "hp", hp);
+            }
+            gone.push((typ, target));
+        }
+        if !gone.is_empty() {
+            self.drop_shields(gone);
         }
     }
     /// Go `ShieldBonus`: active shield strength mods; a mod that reports done is dropped.
@@ -1140,7 +1270,20 @@ impl Sim {
 
     // ---- target queries ----
     pub fn primary_target(&self) -> usize {
-        self.enemies.iter().position(|e| e.key == self.default_target_key && e.alive).unwrap_or(0)
+        self.enemies.iter().position(|e| e.key == self.default_target_key).unwrap_or(0)
+    }
+    /// Go `Enemy.Kill`: the default target moves on to the enemy closest to the player.
+    pub fn kill_enemy(&mut self, e: usize) {
+        self.enemies[e].alive = false;
+        if self.enemies[e].key != self.default_target_key {
+            return;
+        }
+        if let Some(n) = self.closest_enemy_to(self.player_pos) {
+            self.default_target_key = self.enemies[n].key;
+            self.log_new("warnings", -1, "default target changed on enemy death");
+            let pos = self.enemies[n].pos;
+            self.player_dir = calc_direction(self.player_pos, pos);
+        }
     }
     pub fn enemies_within_area(&self, p: &AttackPattern) -> Vec<usize> {
         let mut out = Vec::new();
@@ -1163,12 +1306,153 @@ impl Sim {
     // ---- infusions & enemy status/def mods ----
     pub fn apply_self_infusion(&mut self, ele: Element, durability: f64, frames: i32) {
         let Some(key) = mod_key::from_element(ele) else { return; };
-        if self.player_aura[key] > ZERO_DUR {
-            self.player_aura[key] = self.player_aura[key].max(durability);
-        } else {
-            self.player_aura[key] = durability;
-            self.player_aura_decay[key] = durability / frames as f64;
+        let p = self.player_reactable();
+        let have = self.enemies[p].aura_dura(key);
+        let active = self.active;
+        if have > ZERO_DUR {
+            if have < durability {
+                self.set_aura_durability(p, key, durability, active);
+            }
+            return;
         }
+        self.set_aura_durability(p, key, durability, active);
+        self.set_aura_decay_rate(p, key, durability / frames as f64);
+    }
+    fn add_reactable(&mut self, key: i32, pos: Point, radius: f64) -> usize {
+        // Stand-ins of gadgets that are gone can be used again.
+        let used: Vec<usize> =
+            self.gadgets.iter().filter(|g| g.alive).filter_map(|g| g.proxy).chain(self.player_proxy).collect();
+        let slot = (0..self.enemies.len()).find(|e| self.enemies[*e].proxy && !used.contains(e) && self.enemies[*e].live == 0);
+        let mut en = enemy_from_config(&self.cfg.targets[0], key);
+        en.proxy = true;
+        en.alive = false;
+        en.pos = pos;
+        en.radius = radius;
+        en.freeze_resist = 0.0;
+        if let Some(e) = slot {
+            self.enemies[e] = en;
+            return e;
+        }
+        self.enemies.push(en);
+        self.enemy_queues.push(TaskQueue::new());
+        self.enemies.len() - 1
+    }
+    /// The stand-in for the player's auras, created on first use.
+    pub fn player_reactable(&mut self) -> usize {
+        if let Some(p) = self.player_proxy {
+            return p;
+        }
+        let p = self.add_reactable(0, self.player_pos, self.player_radius);
+        self.player_proxy = Some(p);
+        p
+    }
+    /// The stand-in for a gadget's auras, created on first use.
+    pub fn gadget_reactable(&mut self, g: usize) -> usize {
+        if let Some(p) = self.gadgets[g].proxy {
+            return p;
+        }
+        let (key, pos, radius) = (self.gadgets[g].key, self.gadgets[g].pos, self.gadgets[g].radius);
+        let p = self.add_reactable(key, pos, radius);
+        self.gadgets[g].proxy = Some(p);
+        p
+    }
+    /// `react` for a stand-in.
+    pub fn react_proxy(&mut self, p: usize, ae: &mut AttackEvent) {
+        self.proxy_reacting = true;
+        self.react(p, ae);
+        self.proxy_reacting = false;
+    }
+    /// Go `Player.ReactWithSelf`.
+    pub fn react_with_self(&mut self, ae: &mut AttackEvent) {
+        let Some(p) = self.player_proxy else { return };
+        if (0..mod_key::END).all(|k| self.enemies[p].aura_dura(k) <= ZERO_DUR) {
+            return;
+        }
+        let existing = self.active_aura_string(p);
+        let applied = ae.info.durability;
+        self.react_proxy(p, ae);
+        if self.debug {
+            let after = self.active_aura_string(p);
+            let i = self.log_new("element", ae.info.actor_index as i32, "self reaction occured");
+            self.log_w(i, "attack_tag", ae.info.attack_tag);
+            self.log_w(i, "applied_ele", ae.info.element.name());
+            self.log_w(i, "dur", applied);
+            self.log_w(i, "abil", ae.info.abil.clone());
+            self.log_w(i, "target", 0);
+            self.log_w(i, "existing", existing);
+            self.log_w(i, "after", after);
+        }
+    }
+    /// Elemental part of a hit on a gadget that can carry auras; only Cryo sticks to it.
+    pub fn gadget_apply_element(&mut self, g: usize, ae: &mut AttackEvent, label: serde_json::Value) {
+        let p = self.gadget_reactable(g);
+        self.proxy_reacting = true;
+        self.poise_dmg_check(p, ae);
+        self.shatter_check(p, ae);
+        self.proxy_reacting = false;
+        if ae.info.durability > 0.0 {
+            ae.info.durability *= self.will_apply_ele(p, ae.info.icd_tag, ae.info.icd_group, ae.info.actor_index);
+            if ae.info.durability > 0.0 && ae.info.element != Element::Physical {
+                let existing = self.active_aura_string(p);
+                let applied = ae.info.durability;
+                self.react_proxy(p, ae);
+                if ae.reacted {
+                    self.log_gadget_application(p, ae, applied, existing, label.clone());
+                }
+            }
+        }
+        if ae.info.element != Element::Cryo || ae.info.durability < ZERO_DUR || ae.reacted {
+            return;
+        }
+        let mut ae = ae.clone();
+        self.add_task(
+            Box::new(move |s: &mut Sim| {
+                let existing = s.active_aura_string(p);
+                let applied = ae.info.durability;
+                s.proxy_reacting = true;
+                s.attach_or_refill(p, &mut ae);
+                s.proxy_reacting = false;
+                s.log_gadget_application(p, &ae, applied, existing, label);
+            }),
+            0,
+        );
+    }
+    fn log_gadget_application(&mut self, p: usize, ae: &AttackEvent, applied: f64, existing: serde_json::Value, label: serde_json::Value) {
+        let i = self.logs.len();
+        self.log_application(p, ae.info.actor_index, ae.info.attack_tag, ae.info.element, applied, &ae.info.abil, existing);
+        if self.debug {
+            self.log_write(i, "target", label);
+        }
+    }
+    /// Go `AbsorbCheck`: the first element of `prio` found on something `pat` touches.
+    pub fn absorb_check(&mut self, idx: usize, pat: &AttackPattern, prio: &[Element]) -> Option<Element> {
+        for &ele in prio {
+            for e in 0..self.enemies.len() {
+                if self.attack_will_land_enemy(e, pat) && self.enemies[e].has_aura(ele) {
+                    let i = self.log_new("element", idx as i32, format!("infusion check (e) picked up {}", ele.name()));
+                    self.log_w(i, "source", "enemy");
+                    self.log_w(i, "key", self.enemies[e].key);
+                    return Some(ele);
+                }
+            }
+            for g in 0..self.gadgets.len() {
+                let Some(p) = self.gadgets[g].proxy else { continue };
+                if self.attack_will_land_gadget(g, pat) && self.enemies[p].has_aura(ele) {
+                    let i = self.log_new("element", -1, format!("infusion check (g) picked up {}", ele.name()));
+                    self.log_w(i, "source", "gadget");
+                    self.log_w(i, "key", self.gadgets[g].key);
+                    return Some(ele);
+                }
+            }
+            if let Some(p) = self.player_proxy {
+                if pat.hits_circle(self.player_pos, self.player_radius) && self.enemies[p].has_aura(ele) {
+                    let i = self.log_new("element", -1, format!("infusion check (p) picked up {}", ele.name()));
+                    self.log_w(i, "source", "player");
+                    return Some(ele);
+                }
+            }
+        }
+        None
     }
     pub fn add_char_infusion(&mut self, idx: usize, key: &str, ele: Element, tags: Vec<i32>, dur: i32, can_be_overridden: bool) {
         if let Some(current) = &self.infusions[idx] {
@@ -1229,13 +1513,21 @@ impl Sim {
         }
     }
     pub fn emit(&mut self, ev: Event) {
+        // Gear counts reactions on gadgets too; everything else only looks at enemies.
+        if self.proxy_reacting && !matches!(ev, Event::React { .. }) {
+            return;
+        }
+        if let Event::AuraAdded { enemy, .. } | Event::AuraDepleted { enemy, .. } = &ev {
+            if self.enemies[*enemy].proxy {
+                return;
+            }
+        }
         let ev_idx = ev.kind();
         // stats/state updates that mirror Go's stats collector subscriptions
         self.on_event_record(ev_idx, &ev);
         let hooks = self.events.emit_hooks(ev_idx);
         for h in hooks {
-            let mut cb = h.borrow_mut();
-            cb(self, &ev);
+            h(self, &ev);
         }
     }
 
@@ -1401,6 +1693,10 @@ impl Sim {
     pub fn add_attack_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: AttackFn) {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Attack(amount), "attack");
+    }
+    pub fn add_heal_bonus_mod_for(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: HealFn) {
+        let expiry = if dur == -1 { -1 } else { self.f + dur };
+        self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::HealBonus(amount), "heal-bonus");
     }
     pub fn add_heal_bonus_mod(&mut self, idx: usize, key: &str, amount: HealFn) {
         self.upsert_mod(idx, key, -1, false, -1, ModKind::HealBonus(amount), "heal-bonus");
@@ -2058,26 +2354,35 @@ impl Sim {
         }
     }
     pub fn abil_stam_cost(&self, idx: usize, action: Action, p: &HashMap<String, i32>) -> f64 {
-        // Go Player.AbilStamCost: the kit cost times the active stamina percent mods.
+        self.stam_percent(action) * self.action_stam(idx, action, p)
+    }
+    /// Multiplier the active stamina percent mods apply to `action` (never negative).
+    pub fn stam_percent(&self, action: Action) -> f64 {
         let mut pct = 0.0;
-        for (f, done) in self.stam_percent_mods.iter() {
-            if !done.get() {
-                let (amt, d) = f(action);
+        for m in self.stam_percent_mods.iter() {
+            if !m.done.get() && (m.expiry == -1 || m.expiry > self.f) {
+                let (amt, d) = (m.amount)(self, action);
                 pct += amt;
                 if d {
-                    done.set(true);
+                    m.done.set(true);
                 }
             }
         }
-        (1.0 + pct - if action == Action::Dash && self.chars.iter().any(|c| matches!(c.key.as_str(), "kaeya" | "chevreuse")) { 0.2 } else { 0.0 }) * self.action_stam(idx, action, p)
+        (1.0 + pct).max(0.0)
     }
     /// Go `Player.UseStam`: spend stamina for an action outside the default dash/charge path.
-    pub fn use_stam(&mut self, v: f64, _a: Action) {
+    pub fn use_stam(&mut self, v: f64, action: Action) {
         self.stam = (self.stam - v).max(0.0);
         self.last_stam_use = self.f;
+        self.emit(Event::StamUse { action });
     }
-    pub fn add_stam_percent_mod(&mut self, f: Box<dyn Fn(Action) -> (f64, bool)>) {
-        self.stam_percent_mods.push((f, Rc::new(std::cell::Cell::new(false))));
+    pub fn add_stam_percent_mod(&mut self, key: &str, dur: i32, amount: Box<dyn Fn(&Sim, Action) -> (f64, bool)>) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        let m = StamMod { key: key.to_string(), expiry, amount, done: std::cell::Cell::new(false) };
+        match self.stam_percent_mods.iter().position(|x| x.key == key) {
+            Some(i) => self.stam_percent_mods[i] = m,
+            None => self.stam_percent_mods.push(m),
+        }
     }
 
     // ---- animation / action execution ----
@@ -2086,7 +2391,8 @@ impl Sim {
         if let Some(old) = self.ani.take() {
             let _ = old;
         }
-        self.emit(Event::StateChange { prev, next: info.state });
+        let segmented = std::mem::take(&mut self.next_segmented);
+        self.emit(Event::StateChange { prev, next: info.state, segmented });
         self.anim_state_char = char_idx as i32;
         self.anim_state_started = self.f;
         self.anim_state_expiry = self.f.saturating_add(info.animation_length);
@@ -2158,7 +2464,7 @@ impl Sim {
         }
         if finished {
             let prev = self.anim_state;
-            self.emit(Event::StateChange { prev, next: AnimState::Idle });
+            self.emit(Event::StateChange { prev, next: AnimState::Idle, segmented: false });
             self.anim_state = AnimState::Idle;
             self.anim_state_started = self.f;
             self.ani = None;
@@ -2282,36 +2588,8 @@ impl Sim {
             }
             Action::Charge => {
                 let req = self.abil_stam_cost(idx, action, params);
-                self.stam = (self.stam - req).max(0.0);
-                self.last_stam_use = self.f;
+                self.use_stam(req, action);
                 self.use_ability(action, params)?;
-            }
-            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "navia" | "furina" | "emilie" | "arlecchino" | "escoffier" | "wriothesley" | "xianyun") => {
-                let boosted = self.mod_active(idx, "xianyun-airborne-buff");
-                let (low, high) = match self.chars[idx].weapon_class {
-                    WeaponClass::Sword | WeaponClass::Spear => (5, 9),
-                    _ => (4, 8),
-                };
-                let mut frames = if boosted {
-                    self.airborne = AirborneSource::Xianyun;
-                    init_abil_slice(60)
-                } else {
-                    let duration = if self.last_action.kind == Action::Dash {
-                        match self.chars[idx].body.as_str() { "BODY_GIRL" | "BODY_BOY" => 34, _ => 37 }
-                    } else {
-                        match self.chars[idx].body.as_str() {
-                            "BODY_BOY" | "BODY_GIRL" => 31, "BODY_MALE" => 28,
-                            "BODY_LADY" => 32, "BODY_LOLI" => 29, _ => 30,
-                        }
-                    };
-                    let mut f = init_abil_slice(duration);
-                    f[INVALID] = 60;
-                    f
-                };
-                if boosted { frames[LOW_PLUNGE] = low; frames[HIGH_PLUNGE] = high; }
-                let info = ActionInfo::abil(frames, low, AnimState::Jump);
-                self.set_action_used(idx, action, info);
-                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
             }
             Action::HighPlunge | Action::LowPlunge => {
                 let result = self.use_ability(action, params);
@@ -2375,16 +2653,26 @@ impl Sim {
             self.log_w(eidx, "stam_post", self.stam);
             self.log_w(eidx, "swap_cd_post", self.swap_cd);
         }
+        if let Some(d) = params.get("movement") {
+            self.emit(Event::Movement { distance: *d as f64 });
+        }
         self.emit(Event::ActionExec { char_idx: idx, action });
         Ok(())
     }
 
     fn use_ability(&mut self, action: Action, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
-        if action == Action::Skill {
-            self.emit(Event::Skill { char_idx: idx });
-        } else if action == Action::Burst {
-            self.emit(Event::Burst { char_idx: idx });
+        match action {
+            // Mitya's core switch is a recast that is not a skill use.
+            Action::Skill if self.chars[idx].key == "mitya" && params.get("recast").copied().unwrap_or(0) != 0 => {}
+            Action::Skill => self.emit(Event::Skill { char_idx: idx }),
+            Action::Burst => self.emit(Event::Burst { char_idx: idx }),
+            Action::Attack => self.emit(Event::Attack { char_idx: idx }),
+            Action::Charge => self.emit(Event::ChargeAttack { char_idx: idx }),
+            Action::LowPlunge | Action::HighPlunge => self.emit(Event::Plunge { char_idx: idx }),
+            Action::Aim => self.emit(Event::AimShoot { char_idx: idx }),
+            Action::Dash => self.emit(Event::Dash { char_idx: idx }),
+            _ => {}
         }
         let mut kit = self.chars[idx]
             .kit
@@ -2392,7 +2680,14 @@ impl Sim {
             .ok_or_else(|| format!("no kit for {}", self.chars[idx].key))?;
         let res = kit.action(self, idx, action, params);
         self.chars[idx].kit = Some(kit);
-        let mut info = res?;
+        let mut info = match res {
+            Err(e) if e == UNHANDLED_ACTION => match action {
+                Action::Dash => self.default_dash(idx, params),
+                Action::Jump => self.default_jump(idx),
+                _ => return Err(format!("{}: action {} not implemented", self.chars[idx].key, action.name())),
+            },
+            other => other?,
+        };
         if info.paused_char.is_none() {
             info.paused_char = Some(idx);
         }
@@ -2401,6 +2696,10 @@ impl Sim {
         Ok(())
     }
 }
+
+/// Error a kit returns for actions it does not define. Dash and jump then use the shared
+/// implementation; anything else is an error, as in Go's character template.
+pub const UNHANDLED_ACTION: &str = "unhandled action";
 
 pub enum ReadyResult {
     Ready,
@@ -2422,7 +2721,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         weapon_key: cc.weapon.key.clone(),
         weapon_class: WeaponClass::Sword,
         body: String::new(),
-        zone: String::new(),
+        zone: axis_data::character(&cc.key).map(|d| d.region.to_string()).unwrap_or_default(),
         level: cc.level,
         max_level: cc.max_level,
         ascension: 0,
@@ -2516,6 +2815,7 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
         particle_drop_threshold: t.particle_drop_threshold,
         particle_drop_count: t.particle_drop_count,
         particle_element: t.particle_element,
+        proxy: false,
     }
 }
 
@@ -2685,17 +2985,23 @@ impl Sim {
         self.default_target_key
     }
     pub fn add_gadget(&mut self, mut g: Gadget) -> i32 {
-        if g.kind == 2 || g.kind == 5 || g.kind == 6 || g.kind == 7 {
-            let limit = if g.kind == 2 { 3 } else { 12 };
-            let shards: Vec<usize> = self.gadgets.iter().enumerate()
-                .filter(|(_, existing)| existing.alive && existing.kind == g.kind)
-                .map(|(i, _)| i).collect();
-            if shards.len() >= limit {
-                if let Some(oldest) = shards.into_iter().min_by_key(|&i| self.gadgets[i].src) {
-                    let key = self.gadgets[oldest].key;
-                    for existing in &mut self.gadgets {
-                        if existing.key == key { existing.alive = false; }
-                    }
+        // Only so many gadgets of a kind can exist: the oldest one gives way (Go `gadgetLimits`).
+        let limit = match g.kind {
+            1 => 5,
+            2 => 3,
+            5..=7 => 12,
+            _ => match g.typ { 3 => 1, 7 => 2, 8 => 3, 11..=13 => 12, _ => 0 },
+        };
+        if limit > 0 {
+            let same: Vec<usize> = (0..self.gadgets.len())
+                .filter(|&i| {
+                    let o = &self.gadgets[i];
+                    o.alive && o.kind == g.kind && o.typ == g.typ
+                })
+                .collect();
+            if same.len() >= limit {
+                if let Some(&oldest) = same.iter().min_by_key(|&&i| self.gadgets[i].src) {
+                    self.kill_gadget(oldest);
                 }
             }
         }
@@ -2721,6 +3027,8 @@ impl Sim {
         let key = self.gadgets[g].key;
         if let Some(cb) = self.gadgets[g].on_kill.take() {
             cb(self, key);
+        } else if self.gadgets[g].kind == 1 {
+            self.explode_core(g, "dendro core killed");
         }
     }
     pub fn gadget_index_by_key(&self, key: i32) -> Option<usize> {
@@ -2738,14 +3046,14 @@ impl Sim {
         let b = 1.0 + heal_bonus + bonus;
         let heal_amt = src * b;
         if !self.chars[target].kit.as_ref().map(|k| k.can_receive_heal(target, caller, message)).unwrap_or(true) {
-            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0 });
+            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0, before_debt: heal_amt });
             return;
         }
         let mut kit = self.chars[target].kit.take();
         let intercepted = kit.as_mut().map(|k| k.intercept_heal(self, target, caller, message, heal_amt)).unwrap_or(false);
         self.chars[target].kit = kit;
         if intercepted {
-            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0 });
+            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0, before_debt: heal_amt });
             return;
         }
         let debt = self.chars[target].hp_debt;
@@ -2759,14 +3067,45 @@ impl Sim {
         let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, heal);
         let overheal = (self.current_hp(target) + heal - max_hp).max(0.0);
         let ratio = (new_hp / max_hp).clamp(0.0, 1.0);
+        let prev_ratio = self.chars[target].hp_ratio;
         self.chars[target].hp_ratio = ratio;
-        self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: heal, overheal });
+        if self.debug {
+            let i = self.log_new("heal", target as i32, message);
+            self.log_w(i, "previous_hp_ratio", prev_ratio);
+            self.log_w(i, "previous_hp", prev_ratio * max_hp);
+            self.log_w(i, "previous_hp_debt", debt);
+            self.log_w(i, "base amount", src);
+            self.log_w(i, "bonus", b);
+            self.log_w(i, "final amount", heal_amt);
+            self.log_w(i, "received amount", heal);
+            self.log_w(i, "overheal", overheal);
+            self.log_w(i, "current_hp_ratio", ratio);
+            self.log_w(i, "current_hp", ratio * max_hp);
+            self.log_w(i, "current_hp_debt", self.chars[target].hp_debt);
+            self.log_w(i, "max_hp", max_hp);
+        }
+        self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: heal, overheal, before_debt: heal_amt });
     }
+    /// HP a character spends or loses to its own kit.
     pub fn drain_hp(&mut self, target: usize, ability: &str, amount: f64) {
+        self.drain_hp_from(target, ability, amount, false);
+    }
+    pub fn drain_hp_from(&mut self, target: usize, ability: &str, amount: f64, external: bool) {
         let max_hp = self.char_max_hp(target);
-        let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, -amount);
-        self.chars[target].hp_ratio = (new_hp / max_hp).clamp(0.0, 1.0);
-        self.emit(Event::HpDrain { target, ability: ability.to_owned(), amount });
+        let prev_ratio = self.chars[target].hp_ratio;
+        let new_hp = prev_ratio.mul_add(max_hp, -amount);
+        let ratio = (new_hp / max_hp).clamp(0.0, 1.0);
+        self.chars[target].hp_ratio = ratio;
+        if self.debug {
+            let i = self.log_new("hurt", target as i32, ability);
+            self.log_w(i, "previous_hp_ratio", prev_ratio);
+            self.log_w(i, "previous_hp", prev_ratio * max_hp);
+            self.log_w(i, "amount", amount);
+            self.log_w(i, "current_hp_ratio", ratio);
+            self.log_w(i, "current_hp", ratio * max_hp);
+            self.log_w(i, "max_hp", max_hp);
+        }
+        self.emit(Event::HpDrain { target, ability: ability.to_owned(), amount, external });
     }
     pub fn modify_hp_debt(&mut self, target: usize, amount: f64) {
         if amount == 0.0 { return; }
@@ -2834,8 +3173,7 @@ impl Sim {
         self.add_task(
             Box::new(move |s| {
                 let req = s.abil_stam_cost(idx, Action::Dash, &p);
-                s.stam = (s.stam - req).max(0.0);
-                s.last_stam_use = s.f;
+                s.use_stam(req, Action::Dash);
             }),
             len - 1,
         );
@@ -2853,6 +3191,10 @@ impl Sim {
             fr[HIGH_PLUNGE] = high_plunge;
             ActionInfo::abil(fr, low_plunge, AnimState::Jump)
         };
+        if self.mod_active(idx, "xianyun-airborne-buff") {
+            self.airborne = AirborneSource::Xianyun;
+            return boosted();
+        }
         // A vortex that detonated in the last 5s upgrades this jump.
         if self.core_status_duration(crate::stellar::STELLAR_SWIRL_AIRBORNE_BUFF) > 0 {
             self.airborne = AirborneSource::StellarSwirl;

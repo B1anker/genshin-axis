@@ -69,6 +69,13 @@ impl Element {
             Element::Quicken => "quicken",
         }
     }
+    /// Inverse of [`Element::name`].
+    pub fn parse(s: &str) -> Option<Self> {
+        use Element::*;
+        [NoElement, Pyro, Hydro, Dendro, Electro, Cryo, Anemo, Geo, Physical, Frozen, Quicken]
+            .into_iter()
+            .find(|e| e.name() == s)
+    }
     pub fn from_data_name(s: &str) -> Option<Self> {
         match s {
             "Fire" => Some(Element::Pyro),
@@ -344,31 +351,78 @@ pub fn canonical_char(name: &str) -> Option<&'static str> {
     None
 }
 
-pub const KNOWN_WEAPONS: [&str; 19] = [
-    "engulfinglightning",
-    "sacrificialsword",
-    "skywardblade",
-    "thecatch",
-    "dullblade",
-    "huntersbow",
-    "magicguide",
-    "ravenbow",
-    "apprenticesnotes",
-    "athousandblazingsuns",
-    "favoniussword",
-    "sacrificialfragments",
-    "wastergreatsword",
-    "beginnersprotector",
-    "silversword",
-    "ironpoint",
-    "blacktassel",
-    "oldmercspal",
-    "talkingstick",
+pub const KNOWN_WEAPONS: &[&str] = &[
+    "absolution", "akuoumaru", "alleyhunter", "amenomakageuchi", "amosbow", "angelosheptades",
+    "apprenticesnotes", "aquasimulacra", "aquilafavonia", "ashgravendrinkinghorn",
+    "astralvulturescrimsonplumage", "ateaspoonoftranscendence", "athameartis",
+    "athousandblazingsuns", "athousandfloatingdreams", "azurelight", "balladoftheboundlessblue",
+    "balladofthefjords", "beaconofthereedsea", "beginnersprotector", "beyondthechrysalis",
+    "blackcliffagate", "blackclifflongsword", "blackcliffpole", "blackcliffslasher",
+    "blackcliffwarbow", "blackmarrowlantern", "blacktassel", "bladeofatonement",
+    "bloodsoakedruins", "bloodtaintedgreatsword", "breezebornerefrain", "calamityofeshu",
+    "calamityqueller", "cashflowsupervision", "chainbreaker", "cinnabarspindle", "clashofkings",
+    "cloudforged", "compoundbow", "coolsteel", "covenantoffrostandsnow", "cranesechoingcall",
+    "crescentpike", "crimsonmoonssemblance", "darkironsword", "dawningfrost", "deathmatch",
+    "debateclub", "dialoguesofthedesertsages", "disasterandremorse", "dodocotales", "dragonsbane",
+    "dragonspinespear", "dullblade", "earthshaker", "echoesoftheheart", "elegyfortheend",
+    "emberwell", "emeraldorb", "endoftheline", "engulfinglightning", "etherlightspindlelute",
+    "everlastingmoonglow", "exaiphanesblade", "eyeofperception", "fadingtwilight",
+    "fangofthemountainking", "favoniuscodex", "favoniusgreatsword", "favoniuslance",
+    "favoniussword", "favoniuswarbow", "ferrousshadow", "festeringdesire", "filletblade",
+    "finaleofthedeep", "flameforgedinsight", "fleuvecendreferryman", "flowerwreathedfeathers",
+    "flowingpurity", "fluteofezpitzal", "footprintoftherainbow", "forestregalia",
+    "forgedbythegoldenmelody", "fracturedhalo", "freedomsworn", "frostbearer", "frostbreath",
+    "fruitfulhook", "fruitoffulfillment", "gestofthemightywolf", "goldenfrostboundoath",
+    "hakushinring", "halberd", "hamayumi", "harangeppakufutsu", "harbingerofdawn",
+    "hereticsmoltenblade", "huntersbow", "hunterspath", "hymnofthemaelstrom", "ibispiercer",
+    "ironpoint", "ironsting", "jadefallssplendor", "jadevista", "kagotsurubeisshin",
+    "kagurasverity", "katsuragikirinagamasa", "keyofkhajnisut", "kingssquire", "kitaincrossspear",
+    "lightbearingmoonshard", "lightoffoliarincision", "lionsroar", "lithicblade", "lithicspear",
+    "lostprayertothesacredwinds", "lumidouceelegy", "luxurioussealord", "magicguide",
+    "mailedflower", "makhairaaquamarine", "mappamare", "masterkey", "memoryofdust", "messenger",
+    "missivewindspear", "mistsplitterreforged", "mitternachtswaltz", "moonpiercer",
+    "moonweaversdawn", "mountainbracingbolt", "mouunsmoon", "newbough", "nightweaverslookingglass",
+    "nocturnescurtaincall", "oathsworneye", "oldmercspal", "otherworldlystory", "peakpatrolsong",
+    "pocketgrimoire", "polarstar", "portablepowersaw", "predator", "primordialjadecutter",
+    "primordialjadewingedspear", "prospectorsdrill", "prospectorsshovel", "prototypeamber",
+    "prototypearchaic", "prototypecrescent", "prototyperancour", "prototypestarglitter",
+    "rainbowserpentsrainbow", "rainslasher", "rangegauge", "ravenbow", "recurvebow",
+    "redhornstonethresher", "reliquaryoftruth", "rightfulreward", "ringofyaxche", "royalbow",
+    "royalgreatsword", "royalgrimoire", "royallongsword", "royalspear", "rust", "sacrificersstaff",
+    "sacrificialbow", "sacrificialfragments", "sacrificialgreatsword", "sacrificialjade",
+    "sacrificialsword", "sapwoodblade", "scionoftheblazingsun", "seasonedhuntersbow",
+    "sequenceofsolitude", "serenityscall", "serpentspine", "sharpshootersoath", "silverdawn",
+    "silverlight", "silvershowerheartstrings", "silversword", "skyridergreatsword",
+    "skyridersword", "skywardatlas", "skywardblade", "skywardharp", "skywardpride", "skywardspine",
+    "slingshot", "snarehook", "snowtombedstarsilver", "solarpearl", "songofbrokenpines",
+    "songofstillness", "songofthevigil", "splendoroftranquilwaters", "staffofhoma",
+    "staffofthescarletsands", "starcallerswatch", "starsealededict", "sturdybone", "summitshaper",
+    "sunnymorningsleepin", "surfsup", "swordofdescension", "swordofnarzissenkreuz",
+    "symphonistofscents", "talkingstick", "tamayurateinoohanashi", "thealleyflash", "thebell",
+    "theblacksword", "thecatch", "thedaybreakchronicles", "thedockhandsassistant",
+    "thefirstgreatmagic", "theflute", "thestringless", "theunforged", "theviridescenthunt",
+    "thewidsith", "thrillingtalesofdragonslayers", "thunderingpulse", "tidalshadow",
+    "tomeoftheeternalflow", "torrentsofspring", "toukaboushigure", "travelershandysword",
+    "tulaytullahsremembrance", "twinnephrite", "ultimateoverlordsmegamagicsword", "urakumisugiri",
+    "verdict", "vividnotions", "vortexvanquisher", "wanderingevenstar", "wastergreatsword",
+    "wavebreakersfin", "waveridingwhirl", "whiteblind", "whiteirongreatsword",
+    "whitelakefrostfeather", "whitetassel", "windblumeode", "wineandsong", "wintersheavyheart",
+    "wolffang", "wolfsgravestone", "xiphosmoonlight",
 ];
 
-pub const KNOWN_SETS: [&str; 4] = [
-    "emblemofseveredfate",
-    "noblesseoblige",
-    "obsidiancodex",
-    "scrolloftheheroofcindercity",
+pub const KNOWN_SETS: &[&str] = &[
+    "adaycarvedfromrisingwinds", "archaicpetra", "aubadeofmorningstarandmoon", "berserker",
+    "blizzardstrayer", "bloodstainedchivalry", "braveheart", "celestialgift",
+    "crimsonwitchofflames", "deepwoodmemories", "defenderswill", "desertpavilionchronicle",
+    "disenchantmentindeepshadow", "echoesofanoffering", "emblemofseveredfate", "empyreansojourn",
+    "epochaladvent", "finaleofthedeepgalleries", "flowerofparadiselost",
+    "fragmentofharmonicwhimsy", "gambler", "gildeddreams", "gladiatorsfinale", "goldentroupe",
+    "heartofdepth", "heartofthefurnace", "huskofopulentdreams", "instructor", "lavawalker",
+    "longnightsoath", "maidenbeloved", "marechausseehunter", "martialartist",
+    "nightoftheskysunveiling", "nighttimewhispersintheechoingwoods", "noblesseoblige",
+    "nymphsdream", "obsidiancodex", "oceanhuedclam", "paleflame", "resolutionofsojourner",
+    "retracingbolide", "scarletproof", "scholar", "scrolloftheheroofcindercity",
+    "shimenawasreminiscence", "silkenmoonsserenade", "songofdayspast", "tenacityofthemillelith",
+    "theexile", "thunderingfury", "thundersoother", "unfinishedreverie", "vermillionhereafter",
+    "viridescentvenerer", "vourukashasglow", "wandererstroupe",
 ];

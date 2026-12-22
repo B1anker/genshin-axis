@@ -223,7 +223,7 @@ impl CharacterKit for ArlecchinoKit {
         });
         if s.chars[idx].ascension >= 1 {
             s.subscribe(EV_TARGET_DIED, "arlecchino-a1-kill", move |s, e| {
-                let Event::TargetDied { enemy } = e else {
+                let Event::TargetDied { enemy, .. } = e else {
                     return;
                 };
                 if s.enemy_status_active(*enemy, "directive") {

@@ -500,3 +500,16 @@ for (const name of mondstadtFixtures) {
     120_000,
   )
 }
+
+test.skipIf(!existsSync(rust))(
+  'Rust gear fixtures cover every weapon and artifact set and match Go',
+  () => {
+    const out = execFileSync('bun', ['scripts/compare-rust-bulk.ts', 'rust/fixtures/gear'], {
+      cwd: root,
+      encoding: 'utf8',
+      timeout: 120_000,
+    })
+    if (!/^64\/64 replays match$/m.test(out)) throw Error(out)
+  },
+  120_000,
+)

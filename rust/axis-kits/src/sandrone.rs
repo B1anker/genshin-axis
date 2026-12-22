@@ -488,7 +488,7 @@ impl CharacterKit for SandroneKit {
         if sim.chars[idx].ascension >= 4 {
             let amt: StatFn = Box::new(move |s, ci| {
                 let mut st = new_stats();
-                st[EM] = (total_atk(s, ci) * A4_SCALE).min(A4_MAX);
+                st[EM] = (total_atk_non_extra(s, ci) * A4_SCALE).min(A4_MAX);
                 Some(st)
             });
             sim.add_stat_mod(idx, "sandrone-a4", -1, false, EM, true, amt, None);

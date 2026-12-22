@@ -219,7 +219,7 @@ impl CharacterKit for SigewinneKit {
             }
         });
         s.subscribe(EV_STATE_CHANGE, "sigewinne-end-shield", move |s, e| {
-            if let Event::StateChange { prev, next } = e {
+            if let Event::StateChange { prev, next, .. } = e {
                 if s.anim_state_char != idx as i32
                     || !matches!(prev, AnimState::Skill | AnimState::Burst)
                 {
@@ -441,8 +441,7 @@ impl CharacterKit for SigewinneKit {
                     s.add_attack_mod(idx, "sigewinne-a1", 1080, true, m);
                 }
                 if s.chars[idx].cons >= 2 {
-                    s.add_shield(
-                        "sigewinne-c2",
+                    s.add_shield(idx, shield_type::SIGEWINNE_C2, "sigewinne-c2",
                         idx as i32,
                         0.3 * s.char_max_hp(idx),
                         900,
@@ -477,8 +476,7 @@ impl CharacterKit for SigewinneKit {
                 s.set_cd_with_delay(idx, Action::Burst, 1080, 1);
                 s.consume_energy(idx, 5);
                 if s.chars[idx].cons >= 2 {
-                    s.add_shield(
-                        "sigewinne-c2",
+                    s.add_shield(idx, shield_type::SIGEWINNE_C2, "sigewinne-c2",
                         idx as i32,
                         0.3 * s.char_max_hp(idx),
                         900,

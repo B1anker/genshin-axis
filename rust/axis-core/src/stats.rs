@@ -334,6 +334,13 @@ impl Sim {
                 reaction: reaction.to_string(),
             });
         }
+        // Gear subscribes before any kit does in Go, so it hears about the reaction first.
+        // Hyperbloom and burgeon raise React when the core is hit, before their damage is queued.
+        if let Some(kind) = crate::events::REACT_KINDS.iter().copied().find(|k| *k == reaction) {
+            let enemy = self.enemies.iter().position(|e| e.key == target_key && !e.proxy);
+            let (attack_tag, element) = self.react_ctx;
+            self.emit(crate::events::Event::React { kind, enemy, actor, attack_tag, element });
+        }
         self.emit(crate::events::Event::Reaction {
             actor,
             reaction: reaction.to_string(),

@@ -1,0 +1,41 @@
+options iteration=1 duration=45 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=300,600 amount=1;
+hurt every interval=300,600 amount=100,900 element=physical;
+klee char lvl=90/90 cons=0 talent=9,9,9;
+klee add weapon="tomeoftheeternalflow" refine=5 lvl=90/90;
+klee add set="shimenawasreminiscence" count=4;
+klee add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+amber char lvl=90/90 cons=0 talent=9,9,9;
+amber add weapon="snarehook" refine=5 lvl=90/90;
+amber add set="silkenmoonsserenade" count=4;
+amber add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+emilie char lvl=90/90 cons=0 talent=9,9,9;
+emilie add weapon="staffofhoma" refine=5 lvl=90/90;
+emilie add set="songofdayspast" count=4;
+emilie add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+razor char lvl=90/90 cons=0 talent=9,9,9;
+razor add weapon="tidalshadow" refine=5 lvl=90/90;
+razor add set="tenacityofthemillelith" count=4;
+razor add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active klee;
+while 1 {
+  klee skill;
+  if .klee.burst.ready { klee burst; }
+  klee attack:3;
+  klee dash; klee attack; klee charge;
+  klee dash;
+  klee attack:2;
+  amber skill;
+  if .amber.burst.ready { amber burst; }
+  amber attack:2;
+  emilie skill;
+  if .emilie.burst.ready { emilie burst; }
+  emilie attack:2;
+  klee attack:2;
+  klee skill;
+  razor skill;
+  if .razor.burst.ready { razor burst; }
+  razor attack:2;
+}

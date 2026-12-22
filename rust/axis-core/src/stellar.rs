@@ -346,9 +346,13 @@ impl Sim {
         // Go: int(recorded) + int(bonus), capped at sscMaxStacks.
         let recorded = self.custom(SSC_RECORD_KEY) as i32;
         let bonus = self.custom(POLESTAR_FIELD_BONUS_STACKS_KEY) as i32;
+        let old_stacks = self.custom(POLESTAR_FIELD_STACKS_KEY) as i32;
         let new_stacks = (recorded + bonus).min(SSC_MAX_STACKS);
         self.set_custom(POLESTAR_FIELD_STACKS_KEY, new_stacks as f64);
         self.set_custom(SSC_RECORD_KEY, 0.0);
+        let i = self.log_new("element", -1, "Updating polestar field buff stacks");
+        self.log_w(i, "old_stacks", old_stacks);
+        self.log_w(i, "new_stacks", new_stacks);
         let buff = STELLAR_CONDUCT_BUFF[new_stacks as usize];
         for e in self.enemies_within_area(&area) {
             self.add_enemy_resist_mod(e, STELLAR_CONDUCT_SHRED_KEY, Element::Physical, -0.40, SSC_BUFF_DUR, true);

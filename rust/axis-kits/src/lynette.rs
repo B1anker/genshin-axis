@@ -229,32 +229,9 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
             Element::Hydro,
             Element::Electro,
         ] {
-            if s.enemies.iter().enumerate().any(|(e, en)| {
-                s.attack_will_land_enemy(e, &pat)
-                    && (en.has_aura(ele)
-                        || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR)
-                        || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR))
-            }) {
+            if s.absorb_check(idx, &pat, &[ele]).is_some() {
                 absorb(s, g, ele, travel);
                 return;
-            }
-            if ele == Element::Pyro
-                && s.gadgets.iter().enumerate().any(|(other, gadget)| {
-                    gadget.kind == 0
-                        && gadget.timer >= 103
-                        && gadget.timer <= 413
-                        && (3..=13).contains(&(gadget.timer % 100))
-                        && s.attack_will_land_gadget(other, &pat)
-                })
-            {
-                absorb(s, g, ele, travel);
-                return;
-            }
-            if let Some(key) = mod_key::from_element(ele) {
-                if pat.hits_circle(s.player_pos, s.player_radius) && s.player_aura[key] > ZERO_DUR {
-                    absorb(s, g, ele, travel);
-                    return;
-                }
             }
         }
     }));
@@ -279,6 +256,7 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
         ele: Element::NoElement,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        shield_em_bonus: 0.0,
         on_hit: Some(on_hit),
         on_tick: Some(on_tick),
         typ: 0,
@@ -289,6 +267,7 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        proxy: None,
     };
     sim.add_gadget(g);
 }

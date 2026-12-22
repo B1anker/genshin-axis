@@ -102,7 +102,7 @@ fn update_shield(sim: &mut Sim, idx: usize, level: i32, def_factor: f64) {
             T::SHIELDLEVEL3FLAT[talent] + T::SHIELDLEVEL3[talent] * def_factor
         }
     };
-    sim.add_shield(SHIELD_KEY, -1, hp, 720, Element::Pyro);
+    sim.add_shield(idx, shield_type::XINYAN_SKILL, SHIELD_KEY, -1, hp, 720, Element::Pyro);
 }
 
 impl CharacterKit for XinyanKit {

@@ -151,6 +151,7 @@ fn skill_cb(idx: usize, holding: bool, arkhe_delay: i32) -> AttackCallback {
 }
 impl CharacterKit for ChevreuseKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        crate::common::utility_dash(sim, idx);
         let has_pyro = sim.chars.iter().any(|c| c.element == Element::Pyro);
         let has_electro = sim.chars.iter().any(|c| c.element == Element::Electro);
         let only = sim.chars[idx].ascension >= 1

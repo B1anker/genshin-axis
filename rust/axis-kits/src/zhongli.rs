@@ -103,7 +103,7 @@ fn particle_cb(idx: usize) -> AttackCallback {
 fn add_jade_shield(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 1);
     let hp = T::SHIELDBASE[talent] + T::SHIELDPER[talent] * sim.char_max_hp(idx);
-    sim.add_shield(SHIELD_KEY, -1, hp, 1200, Element::Geo);
+    sim.add_shield(idx, shield_type::ZHONGLI_JADE_SHIELD, SHIELD_KEY, -1, hp, 1200, Element::Geo);
     sim.chars[idx].tags.insert("shielded".to_string(), 1);
     let mut i = 0;
     while i <= 1200 {
@@ -202,6 +202,7 @@ fn new_stele(sim: &mut Sim, idx: usize, dur: i32) {
         ele: Element::Geo,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        shield_em_bonus: 0.0,
         on_hit: None,
         on_tick: None,
         typ: 0,
@@ -212,6 +213,7 @@ fn new_stele(sim: &mut Sim, idx: usize, dur: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        proxy: None,
     };
     sim.add_gadget(g);
     sim.add_task(

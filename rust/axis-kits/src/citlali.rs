@@ -221,7 +221,7 @@ impl CharacterKit for CitlaliKit {
                     if s.active != ci {
                         return None;
                     }
-                    if !s.mod_active(idx, "citlali-shield") && !s.ns_has_blessing(idx) {
+                    if s.shield_of_type(shield_type::CITLALI_SKILL).is_none() && !s.ns_has_blessing(idx) {
                         return None;
                     }
                     let mut st = new_stats();
@@ -366,7 +366,9 @@ impl CharacterKit for CitlaliKit {
                 sim.queue_char_task(
                     idx,
                     Box::new(move |s| {
-                        s.add_status(idx, "citlali-shield", 20 * 60, false);
+                        let t = char_talent(s, idx, 1);
+                        let hp = T::SHIELDEM[t] * s.stat(idx, EM) + T::SHIELDFLAT[t];
+                        s.add_shield(idx, shield_type::CITLALI_SKILL, "Dawnfrost Darkstar (Shield)", -1, hp, 20 * 60, Element::Cryo);
                     }),
                     37,
                 );

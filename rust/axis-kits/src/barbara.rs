@@ -126,23 +126,7 @@ fn activate_a1(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension < 1 {
         return;
     }
-    let prev = sim.ivar(idx, "barb_a1_mod_idx");
-    if prev >= 0 {
-        if let Some((_, done)) = sim.stam_percent_mods.get(prev as usize) {
-            done.set(true);
-        }
-    }
-    let mod_idx = sim.stam_percent_mods.len();
-    sim.add_stam_percent_mod(Box::new(|_| (-0.12, false)));
-    sim.set_var(idx, "barb_a1_mod_idx", mod_idx as f64);
-    sim.add_task(
-        Box::new(move |sim| {
-            if let Some((_, done)) = sim.stam_percent_mods.get(mod_idx) {
-                done.set(true);
-            }
-        }),
-        SKILL_DURATION,
-    );
+    sim.add_stam_percent_mod("barb-a1-stam", SKILL_DURATION, Box::new(|_, _| (-0.12, false)));
 }
 
 fn activate_c2(sim: &mut Sim, idx: usize) {
@@ -204,7 +188,6 @@ fn plunge_collision(sim: &mut Sim, idx: usize, delay: i32) {
 
 impl CharacterKit for BarbaraKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        sim.set_var(idx, "barb_a1_mod_idx", -1.0);
         if sim.chars[idx].ascension >= 4 {
             sim.subscribe(EV_PARTICLE_RECEIVED, "barbara-a4", move |sim, _| {
                 if sim.core_status_duration(BARB_SKILL_KEY) == 0 {

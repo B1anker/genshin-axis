@@ -21,21 +21,33 @@ enum Phase {
     SkipUntilCanQueue,
 }
 
+/// Guoba carries Pyro this long after each breath starts; the last frame counts.
+const GUOBA_INFUSE_WINDOW: i32 = 31;
+pub const GUOBA_INFUSE_DURABILITY: f64 = 20.0;
+
 impl Sim {
     pub fn core_tick(&mut self) {
         self.tick_constructs();
         self.tick_shields();
-        for key in 0..mod_key::END {
-            self.player_aura[key] = (self.player_aura[key] - self.player_aura_decay[key]).max(0.0);
+        if let Some(p) = self.player_proxy {
+            self.proxy_tick(p);
         }
         for e in 0..self.enemies.len() {
-            self.enemy_tick(e);
+            if !self.enemies[e].proxy {
+                self.enemy_tick(e);
+            }
         }
         for g in 0..self.gadgets.len() {
             self.gadget_tick(g);
         }
         self.player_tick();
         self.run_core_tasks();
+    }
+
+    fn proxy_tick(&mut self, p: usize) {
+        self.proxy_reacting = true;
+        self.enemy_react_tick(p);
+        self.proxy_reacting = false;
     }
 
     fn enemy_tick(&mut self, e: usize) {
@@ -57,6 +69,9 @@ impl Sim {
             if !self.gadgets[g].alive { return; }
         }
         let kind = self.gadgets[g].kind;
+        if let Some(p) = self.gadgets[g].proxy {
+            self.proxy_tick(p);
+        }
         // Gadget.Tick(): think interval first, then duration decrement / expiry
         if self.gadgets[g].think_interval > 0 && self.gadgets[g].on_think.is_some() {
             let interval = self.gadgets[g].think_interval;
@@ -94,36 +109,7 @@ impl Sim {
                 cb(self, key);
             }
             if kind == 1 {
-                let actor = self.gadgets[g].core_actor;
-                let pos = self.gadgets[g].pos;
-                let src = self.gadgets[g].core_src;
-                let bountiful = self.gadgets[g].bountiful;
-                let fnow = self.f;
-                self.tasks.add(Box::new(move |sim: &mut Sim| {
-                    let mut ai = AttackInfo::new(actor, "bloom", tag::BLOOM, Element::Dendro);
-                    ai.icd_tag = if bountiful { icd_tag::BOUNTIFUL_CORE_DAMAGE } else { icd_tag::BLOOM_DAMAGE };
-                    ai.icd_group = icd_group::REACTION_A;
-                    ai.ignore_def_percent = 1.0;
-                    let lvl = sim.chars[actor].level;
-                    let em = sim.stat(actor, EM);
-                    let (flat, snap, mut terms) = sim.reaction_dmg(lvl, actor, &ai, em);
-                    ai.flat_dmg = 2.0 * flat;
-                    terms.insert("reaction_coefficient".into(), serde_json::json!(2.0));
-                    terms.insert("reaction_flat".into(), serde_json::json!(ai.flat_dmg));
-                    ai.trace_transform = Some(terms);
-                    if sim.debug && !bountiful {
-                        let eidx = sim.log_new("element", actor as i32, "dendro core expired");
-                        sim.log_w(eidx, "src", src);
-                    }
-                    let radius = if bountiful { 6.5 } else { 5.0 };
-                    let pat = AttackPattern::new_circle(pos, radius, default_direction(), 360.0);
-                    sim.queue_attack_with_snap(ai.clone(), snap.clone(), pat.clone(), 0, Vec::new());
-                    let mut self_ai = ai;
-                    self_ai.abil.push_str(" (self damage)");
-                    self_ai.flat_dmg *= 0.02;
-                    let sp = AttackPattern { skip_player: false, skip_enemy: true, skip_gadget: true, ..pat };
-                    sim.queue_attack_with_snap(self_ai, snap, sp, 0, Vec::new());
-                }), 1, fnow);
+                self.explode_core(g, "dendro core expired");
             }
         }
         self.gadgets[g].timer += 1;
@@ -136,10 +122,20 @@ impl Sim {
             if self.debug {
                 let owner = self.gadgets[g].owner;
                 let eidx = self.log_new("element", owner as i32, "guoba self infusion applied");
-                let infuse_window = 10;
-                self.log_set_ended(eidx, self.f + infuse_window + 1);
-                let _ = infuse_window;
+                self.log_set_ended(eidx, self.f + GUOBA_INFUSE_WINDOW);
             }
+            // While infused, Guoba can be swirled and absorbed.
+            let p = self.gadget_reactable(g);
+            self.set_aura_durability(p, mod_key::PYRO, GUOBA_INFUSE_DURABILITY, 0);
+            let key = self.gadgets[g].key;
+            self.add_task(
+                Box::new(move |s: &mut Sim| {
+                    if s.enemies[p].proxy && s.enemies[p].key == key {
+                        s.set_aura_durability(p, mod_key::PYRO, 0.0, 0);
+                    }
+                }),
+                GUOBA_INFUSE_WINDOW,
+            );
             // SetDirectionToClosestEnemy()
             let pos = self.gadgets[g].pos;
             let mut dir = default_direction();
@@ -165,6 +161,40 @@ impl Sim {
         }
     }
 
+    /// A dendro core that expired or was pushed out by a newer one blooms on the next frame.
+    pub fn explode_core(&mut self, g: usize, reason: &'static str) {
+        let actor = self.gadgets[g].core_actor;
+        let pos = self.gadgets[g].pos;
+        let src = self.gadgets[g].core_src;
+        let bountiful = self.gadgets[g].bountiful;
+        let fnow = self.f;
+        self.tasks.add(Box::new(move |sim: &mut Sim| {
+            let mut ai = AttackInfo::new(actor, "bloom", tag::BLOOM, Element::Dendro);
+            ai.icd_tag = if bountiful { icd_tag::BOUNTIFUL_CORE_DAMAGE } else { icd_tag::BLOOM_DAMAGE };
+            ai.icd_group = icd_group::REACTION_A;
+            ai.ignore_def_percent = 1.0;
+            let lvl = sim.chars[actor].level;
+            let em = sim.stat(actor, EM);
+            let (flat, snap, mut terms) = sim.reaction_dmg(lvl, actor, &ai, em);
+            ai.flat_dmg = 2.0 * flat;
+            terms.insert("reaction_coefficient".into(), serde_json::json!(2.0));
+            terms.insert("reaction_flat".into(), serde_json::json!(ai.flat_dmg));
+            ai.trace_transform = Some(terms);
+            if sim.debug && !bountiful {
+                let eidx = sim.log_new("element", actor as i32, reason);
+                sim.log_w(eidx, "src", src);
+            }
+            let radius = if bountiful { 6.5 } else { 5.0 };
+            let pat = AttackPattern::new_circle(pos, radius, default_direction(), 360.0);
+            sim.queue_attack_with_snap(ai.clone(), snap.clone(), pat.clone(), 0, Vec::new());
+            let mut self_ai = ai;
+            self_ai.abil.push_str(" (self damage)");
+            self_ai.flat_dmg *= 0.02;
+            let sp = AttackPattern { skip_player: false, skip_enemy: true, skip_gadget: true, ..pat };
+            sim.queue_attack_with_snap(self_ai, snap, sp, 0, Vec::new());
+        }), 1, fnow);
+    }
+
     fn player_tick(&mut self) {
         if self.stam < 240.0 && self.f - self.last_stam_use > 90 {
             self.stam += 25.0 / 60.0;
@@ -187,6 +217,74 @@ impl Sim {
         }
     }
 
+    /// Config `energy` rows: particles without an element.
+    fn drop_energy(&mut self) {
+        let e = self.cfg.energy;
+        if !e.active || !(e.once || self.f - e.last >= e.start) {
+            return;
+        }
+        let (src, delay) = if e.once {
+            self.cfg.energy.active = false;
+            ("enemy", e.start)
+        } else {
+            let f = self.rng.intn(e.end - e.start);
+            self.cfg.energy.last = self.f + f;
+            ("drop", f)
+        };
+        let task = move |s: &mut Sim| s.distribute_particle(src, e.amount as f64, Element::NoElement);
+        self.add_task(Box::new(task), delay);
+        if self.debug {
+            let e = self.cfg.energy;
+            let cfg = serde_json::json!({
+                "active": e.active, "once": e.once, "start": e.start, "end": e.end, "amount": e.amount,
+                "last_energy_drop": e.last,
+            });
+            let idx = self.log_new("energy", -1, if e.once { "energy queued (once)" } else { "energy queued" });
+            self.log_w(idx, "last", e.last);
+            self.log_w(idx, "cfg", cfg);
+            self.log_w(idx, "amt", e.amount);
+            self.log_w(idx, "energy_frame", self.f + delay);
+        }
+    }
+
+    /// Config `hurt` rows: damage to whoever is on field.
+    fn hurt_active(&mut self) {
+        let h = self.cfg.hurt;
+        if !h.active || !(h.once || self.f - h.last >= h.start) {
+            return;
+        }
+        let delay = if h.once { h.start } else { self.rng.intn(h.end - h.start) };
+        let amount = h.min + self.rng.float64() * (h.max - h.min);
+        if h.once {
+            self.cfg.hurt.active = false;
+        } else {
+            self.cfg.hurt.last = self.f + delay;
+        }
+        let task = move |s: &mut Sim| {
+            let mut ai = AttackInfo::new(s.active, "Hurt", tag::NONE, h.element);
+            ai.flat_dmg = amount;
+            ai.ignore_def_percent = 1.0;
+            let mut pat = AttackPattern::new_circle(s.player_pos, 0.0, default_direction(), 360.0);
+            pat.skip_player = false;
+            pat.skip_enemy = true;
+            pat.skip_gadget = true;
+            s.queue_attack(ai, pat, -1, 0, Vec::new());
+        };
+        self.add_task(Box::new(task), delay);
+        if self.debug {
+            let h = self.cfg.hurt;
+            let cfg = serde_json::json!({
+                "active": h.active, "once": h.once, "start": h.start, "end": h.end, "min": h.min, "max": h.max,
+                "element": h.element.name(), "last_hurt": h.last,
+            });
+            let idx = self.log_new("hurt", -1, if h.once { "hurt queued (once)" } else { "hurt queued" });
+            self.log_w(idx, "last", h.last);
+            self.log_w(idx, "cfg", cfg);
+            self.log_w(idx, "amt", amount);
+            self.log_w(idx, "hurt_frame", self.f + delay);
+        }
+    }
+
     fn next_frame(&mut self) -> Result<bool, String> {
         if self.tracing {
             if let Some(mut tr) = self.trace.take() {
@@ -196,6 +294,8 @@ impl Sim {
         }
         self.f += 1;
         self.core_tick();
+        self.drop_energy();
+        self.hurt_active();
         if self.events.has_hooks(EV_TICK) {
             self.emit(Event::Tick);
         }

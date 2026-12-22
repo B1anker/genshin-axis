@@ -151,20 +151,6 @@ fn windup_frames(sim: &Sim, idx: usize) -> i32 {
     windup
 }
 
-fn stam_percent_mod(sim: &Sim, action: Action) -> f64 {
-    let mut pct = 0.0;
-    for (f, done) in sim.stam_percent_mods.iter() {
-        if !done.get() {
-            let (amt, d) = f(action);
-            pct += amt;
-            if d {
-                done.set(true);
-            }
-        }
-    }
-    pct
-}
-
 fn ca_stamina_task(sim: &mut Sim, idx: usize, src: i32) {
     const TICK_INTERVAL: f64 = 0.3;
     let delay = (60.0 * TICK_INTERVAL) as i32;
@@ -178,7 +164,7 @@ fn ca_stamina_task(sim: &mut Sim, idx: usize, src: i32) {
                 sim.set_var(idx, "ca_ended", 1.0);
                 return;
             }
-            let r = (1.0 + stam_percent_mod(sim, Action::Charge)).max(0.0);
+            let r = sim.stam_percent(Action::Charge);
             sim.use_stam((40.0 * r) * TICK_INTERVAL, Action::Charge);
             ca_stamina_task(sim, idx, src);
         }),
@@ -339,7 +325,7 @@ impl CharacterKit for NoelleKit {
                     }
                 }),
             );
-            sim.add_stam_percent_mod(Box::new(|a| {
+            sim.add_stam_percent_mod("noelle-c2-stam", -1, Box::new(|_, a| {
                 if a == Action::Charge {
                     (-0.20, false)
                 } else {
@@ -350,7 +336,7 @@ impl CharacterKit for NoelleKit {
 
         // Clear Charge Attack state and cancel pending CA sub-actions on exiting ChargeAttackState.
         sim.subscribe(EV_STATE_CHANGE, "noelle-ca-state", move |sim, ev| {
-            if let Event::StateChange { prev, next } = ev {
+            if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::ChargeAttack && *next != AnimState::ChargeAttack {
                     reset_ca_state(sim, idx);
                     let seq = sim.ivar(idx, "ca_seq") + 1;
@@ -593,6 +579,7 @@ impl CharacterKit for NoelleKit {
 
                 sim.set_var(idx, "ca_counter", ((ca_counter + 1) % CHARGE_HIT_NUM) as f64);
 
+                sim.next_segmented = ca_start_f != 0;
                 Ok(ActionInfo {
                     frames,
                     animation_length: anim_len,
@@ -636,6 +623,7 @@ impl CharacterKit for NoelleKit {
                     hp: shield_hp,
                     expiry: sim.f + 720,
                     ele: Element::Geo,
+                    em_bonus: 0.0,
                 });
 
                 // Activate shield timer, on expiry explode (C4).

@@ -490,7 +490,7 @@ impl CharacterKit for FischlKit {
 
         // Mirror Go's Burst OnRemoved: spawn short Oz if Fischl's burst is swap-cancelled.
         sim.subscribe(EV_STATE_CHANGE, "fischl-burst-on-removed", move |sim, ev| {
-            let Event::StateChange { prev, next } = ev else {
+            let Event::StateChange { prev, next, .. } = ev else {
                 return;
             };
             if *prev == AnimState::Burst

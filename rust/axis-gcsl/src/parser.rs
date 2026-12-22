@@ -26,6 +26,8 @@ pub struct CharConfig {
     pub talents: [i32; 3],
     pub weapon: WeaponConfig,
     pub sets: Vec<(String, i32)>,
+    /// `+params` of each set, by set name.
+    pub set_params: HashMap<String, HashMap<String, i32>>,
     pub stats: [f64; STAT_COUNT],
     pub params: HashMap<String, i32>,
 }
@@ -79,6 +81,36 @@ impl Default for Settings {
     }
 }
 
+/// `energy once|every interval=.. amount=..`: elemental particles dropped by enemies.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EnergySettings {
+    pub active: bool,
+    pub once: bool,
+    pub start: i32,
+    pub end: i32,
+    pub amount: i32,
+    pub last: i32,
+}
+
+/// `hurt once|every interval=.. amount=min,max element=..`: damage taken by the active character.
+#[derive(Clone, Copy, Debug)]
+pub struct HurtSettings {
+    pub active: bool,
+    pub once: bool,
+    pub start: i32,
+    pub end: i32,
+    pub min: f64,
+    pub max: f64,
+    pub element: Element,
+    pub last: i32,
+}
+
+impl Default for HurtSettings {
+    fn default() -> Self {
+        HurtSettings { active: false, once: false, start: 0, end: 0, min: 0.0, max: 0.0, element: Element::NoElement, last: 0 }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct TargetConfig {
     pub level: i32,
@@ -115,6 +147,8 @@ impl Default for TargetConfig {
 #[derive(Clone, Debug)]
 pub struct Config {
     pub settings: Settings,
+    pub energy: EnergySettings,
+    pub hurt: HurtSettings,
     pub targets: Vec<TargetConfig>,
     pub characters: Vec<CharConfig>,
     pub initial_char: Option<String>,
@@ -140,6 +174,7 @@ fn default_char(key: &str) -> CharConfig {
             params: HashMap::new(),
         },
         sets: Vec::new(),
+        set_params: HashMap::new(),
         stats: [0.0; STAT_COUNT],
         params: HashMap::new(),
     }
@@ -362,6 +397,61 @@ impl Parser {
         }
     }
 
+    /// `energy` and `hurt` rows; `once` takes one interval frame, `every` a range.
+    fn parse_drops(&mut self, hurt: bool) -> PResult<()> {
+        if self.peek_at(0) == &Tok::Semi {
+            self.next();
+            return Ok(());
+        }
+        let once = match self.take_ident()?.as_str() {
+            "once" => true,
+            "every" => false,
+            other => return Err(format!("unrecognized option specified: {other}")),
+        };
+        if hurt {
+            self.cfg.hurt = HurtSettings { active: true, once, element: Element::NoElement, ..self.cfg.hurt };
+        } else {
+            self.cfg.energy = EnergySettings { active: true, once, ..self.cfg.energy };
+        }
+        loop {
+            let key = match self.next() {
+                Tok::Semi => return Ok(()),
+                Tok::Ident(k) => k,
+                n => return Err(format!("unrecognized token parsing drop event: {}", n.describe())),
+            };
+            self.expect(&Tok::Assign)?;
+            match (key.as_str(), hurt) {
+                ("interval", _) => {
+                    let start = self.take_int()?;
+                    let end = if once {
+                        None
+                    } else {
+                        self.expect(&Tok::Comma)?;
+                        Some(self.take_int()?)
+                    };
+                    let (s, e) = if hurt {
+                        (&mut self.cfg.hurt.start, &mut self.cfg.hurt.end)
+                    } else {
+                        (&mut self.cfg.energy.start, &mut self.cfg.energy.end)
+                    };
+                    *s = start;
+                    *e = end.unwrap_or(*e);
+                }
+                ("amount", false) => self.cfg.energy.amount = self.take_int()?,
+                ("amount", true) => {
+                    self.cfg.hurt.min = self.take_number()?;
+                    self.expect(&Tok::Comma)?;
+                    self.cfg.hurt.max = self.take_number()?;
+                }
+                ("element", true) => {
+                    let e = self.take_ident()?;
+                    self.cfg.hurt.element = Element::parse(&e).ok_or_else(|| format!("bad element: {e}"))?;
+                }
+                _ => return Err(format!("unrecognized drop option specified: {key}")),
+            }
+        }
+    }
+
     fn parse_active(&mut self) -> PResult<()> {
         let name = self.take_ident()?;
         let key = canonical_char(&name).ok_or_else(|| format!("unknown character {name}"))?;
@@ -551,7 +641,8 @@ impl Parser {
                 Tok::Plus => {
                     self.expect_ident("params")?;
                     self.expect(&Tok::Assign)?;
-                    let _ = self.parse_int_map()?;
+                    let params = self.parse_int_map()?;
+                    self.cfg.characters[idx].set_params.insert(name.clone(), params);
                 }
                 n => return Err(format!("unexpected token in set: {}", n.describe())),
             }
@@ -907,6 +998,8 @@ pub fn parse(input: &str) -> PResult<Config> {
         pos: 0,
         cfg: Config {
             settings: Settings::default(),
+            energy: EnergySettings::default(),
+            hurt: HurtSettings::default(),
             targets: Vec::new(),
             characters: Vec::new(),
             initial_char: None,
@@ -934,7 +1027,8 @@ pub fn parse(input: &str) -> PResult<Config> {
                     p.next();
                     p.parse_active()?;
                 } else if k == "energy" || k == "hurt" {
-                    return Err(format!("{k} settings are not supported by the prototype"));
+                    p.next();
+                    p.parse_drops(k == "hurt")?;
                 } else if canonical_char(&k).is_some()
                     && matches!(p.peek_at(1), Tok::Ident(x) if x == "char" || x == "add")
                 {

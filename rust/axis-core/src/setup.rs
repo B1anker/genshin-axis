@@ -187,7 +187,7 @@ impl Sim {
                     });
                 }
                 Element::Anemo => {
-                    self.add_stam_percent_mod(Box::new(|_a| (-0.15, false)));
+                    self.add_stam_percent_mod("anemo-res-stam", -1, Box::new(|_, _| (-0.15, false)));
                     for idx in 0..self.chars.len() {
                         self.add_cooldown_mod(idx, "anemo-res-cd", -1, false, Box::new(|_a| -0.05));
                     }
@@ -196,45 +196,58 @@ impl Sim {
                     for idx in 0..self.chars.len() {
                         self.add_stat_mod(idx, "dendro-res-50", -1, false, EM, false, dendro_em_mod(50.0), None);
                     }
-                    // Burning, Bloom, Lunar Bloom and Quicken: +30 EM; Aggravate and Spread: +20 EM.
-                    let two_el = move |sim: &mut Sim, ev: &crate::events::Event| {
-                        match ev {
-                            crate::events::Event::Burning { .. }
-                            | crate::events::Event::Bloom { .. }
-                            | crate::events::Event::LunarBloom { .. }
-                            | crate::events::Event::Quicken { .. } => {}
-                            _ => return,
-                        }
+                    // Reactions on enemies are seen through `Reaction`, which is raised before every
+                    // kit listener; gear hears `React` first. Both match Go's subscription order.
+                    let grant = |sim: &mut Sim, key: &str, em: f64| {
                         for idx in 0..sim.chars.len() {
-                            sim.add_stat_mod(idx, "dendro-res-30", 6 * 60, true, EM, false, dendro_em_mod(30.0), None);
+                            sim.add_stat_mod(idx, key, 6 * 60, true, EM, false, dendro_em_mod(em), None);
                         }
                     };
-                    for ev in [crate::events::EV_BURNING, crate::events::EV_BLOOM, crate::events::EV_LUNAR_BLOOM, crate::events::EV_QUICKEN] {
-                        self.subscribe(ev, "dendro-res", two_el);
-                    }
-                    let three_el = move |sim: &mut Sim, ev: &crate::events::Event| {
-                        match ev {
-                            crate::events::Event::Aggravate { .. } | crate::events::Event::Spread { .. } => {}
-                            _ => return,
+                    self.subscribe(crate::events::EV_REACTION, "dendro-res", move |sim, ev| {
+                        let crate::events::Event::Reaction { reaction, .. } = ev else { return };
+                        match reaction.as_str() {
+                            "burning" | "bloom" | "lunarbloom" | "quicken" => grant(sim, "dendro-res-30", 30.0),
+                            "aggravate" | "spread" => grant(sim, "dendro-res-20", 20.0),
+                            _ => {}
                         }
-                        for idx in 0..sim.chars.len() {
-                            sim.add_stat_mod(idx, "dendro-res-20", 6 * 60, true, EM, false, dendro_em_mod(20.0), None);
+                    });
+                    // Hyperbloom and Burgeon count when the core is hit.
+                    self.subscribe(crate::events::EV_HYPERBLOOM, "dendro-res", move |sim, _| grant(sim, "dendro-res-20", 20.0));
+                    self.subscribe(crate::events::EV_REACT, "dendro-res", move |sim, ev| {
+                        if matches!(ev, crate::events::Event::React { kind: "burgeon", .. }) {
+                            grant(sim, "dendro-res-20", 20.0);
                         }
-                    };
-                    for ev in [crate::events::EV_AGGRAVATE, crate::events::EV_SPREAD] {
-                        self.subscribe(ev, "dendro-res", three_el);
-                    }
+                    });
                 }
                 Element::Geo => {
-                    let geo_active = |sim: &Sim| -> bool {
-                        if sim.player_is_shielded() {
-                            return true;
+                    // Polled each second and on every swap or shield change, so it can lag behind.
+                    const KEY: &str = "geo-res";
+                    fn update(sim: &mut Sim, src: std::rc::Rc<std::cell::Cell<i32>>, own: i32) {
+                        if src.get() != own {
+                            return;
                         }
                         let ppos = sim.player_pos;
-                        sim.constructs_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE)
-                            .iter()
-                            .any(|c| ppos.distance(c.pos) < 20.0)
-                    };
+                        let on = sim.player_is_shielded()
+                            || sim.constructs_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE).iter().any(|c| ppos.distance(c.pos) < 16.0);
+                        sim.set_custom(KEY, on as i32 as f64);
+                        let active = sim.active;
+                        sim.queue_char_task(active, Box::new(move |sim| update(sim, src, own)), 60);
+                    }
+                    let geo_active = |sim: &Sim| sim.custom(KEY) == 1.0;
+                    let src = std::rc::Rc::new(std::cell::Cell::new(0));
+                    for (ev, key) in [
+                        (crate::events::EV_CHARACTER_SWAP, "geo-res-on-swap"),
+                        (crate::events::EV_SHIELDED, "geo-res-on-shielded"),
+                        (crate::events::EV_SHIELD_BREAK, "geo-res-on-shield-break"),
+                    ] {
+                        let src = src.clone();
+                        self.subscribe(ev, key, move |sim, _| {
+                            src.set(sim.f);
+                            let f = sim.f;
+                            update(sim, src.clone(), f);
+                        });
+                    }
+                    self.add_shield_bonus_mod(KEY, -1, Box::new(|| (0.15, true)));
                     self.subscribe(crate::events::EV_ENEMY_DAMAGE, "geo res", move |sim, ev| {
                         let (e, actor) = match ev {
                             crate::events::Event::EnemyDamage { enemy, actor, .. } => (*enemy, *actor),
@@ -442,6 +455,9 @@ impl Sim {
                 let r = kit.init(self, i);
                 self.chars[i].kit = Some(kit);
                 r?;
+            }
+            for f in std::mem::take(&mut self.gear_init[i]) {
+                f(self);
             }
         }
         for i in 0..self.chars.len() {

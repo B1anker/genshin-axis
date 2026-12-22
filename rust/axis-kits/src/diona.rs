@@ -109,24 +109,6 @@ fn get_radiance(sim: &Sim, idx: usize) -> RadianceState {
     RadianceState::None
 }
 
-fn dynamic_normal_attack_info(
-    idx: usize,
-    table: &'static [[i32; FRAMES_LEN]],
-    row: usize,
-    hitmark: i32,
-) -> ActionInfo {
-    ActionInfo {
-        frames: Frames::Dynamic(Rc::new(move |sim, next| {
-            atk_spd_adjust(table[row][next.index()], sim.stat(idx, ATK_SPD))
-        })),
-        animation_length: table[row][INVALID],
-        can_queue_after: hitmark,
-        state: AnimState::NormalAttack,
-        queued: Vec::new(),
-        paused_char: None,
-    }
-}
-
 fn arrow_box_pat(sim: &Sim) -> AttackPattern {
     let ei = sim.primary_enemy_idx();
     let dir = calc_direction(sim.player_pos, sim.enemies[ei].pos);
@@ -200,6 +182,7 @@ fn paws_pew_pew(sim: &mut Sim, idx: usize, f: i32, travel: i32, paw_count: i32) 
                     hp: shd_hp,
                     expiry: sim.f + dur,
                     ele: Element::Cryo,
+                    em_bonus: 0.0,
                 }
             };
 
@@ -363,7 +346,7 @@ impl CharacterKit for DionaKit {
                     }
                 }
             });
-            sim.add_stam_percent_mod(Box::new(move |_| {
+            sim.add_stam_percent_mod("diona-a1", -1, Box::new(move |_, _| {
                 if has_shield.get() {
                     (-0.1, false)
                 } else {
@@ -441,7 +424,7 @@ impl CharacterKit for DionaKit {
                 let pat = arrow_box_pat(sim);
                 sim.queue_attack(ai, pat, hm, hm + travel, Vec::new());
 
-                let info = dynamic_normal_attack_info(idx, &ATTACK_FRAMES, n, hm);
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, hm);
                 advance_normal(sim, idx);
                 Ok(info)
             }

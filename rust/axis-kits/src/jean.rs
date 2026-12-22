@@ -293,7 +293,6 @@ impl CharacterKit for JeanKit {
                 }
 
                 // Duration is ~10.6s, first tick starts at frame 100, +60 each.
-                // Note: player self-swirl (ReactWithSelf) is not yet modeled in axis-core.
                 for i in (100..=600 + BURST_START).step_by(60) {
                     let area_tick = burst_area.clone();
                     sim.add_task(
@@ -301,6 +300,21 @@ impl CharacterKit for JeanKit {
                             if sim.player_in_shape(&area_tick) {
                                 let active = sim.active;
                                 sim.heal(idx, active, "Dandelion Field", heal_dot, hpplus);
+                                let mut ai = AttackInfo::new(idx, "Dandelion Breeze (Self Swirl)", tag::NONE, Element::Anemo);
+                                ai.durability = 25.0;
+                                let mut ae = AttackEvent {
+                                    info: ai,
+                                    pattern: AttackPattern::single_target(0),
+                                    snapshot: Snapshot::empty(),
+                                    source_frame: sim.f,
+                                    callbacks: Vec::new(),
+                                    reacted: false,
+                                    trace_reactions: Vec::new(),
+                                    attack_sequence: 0,
+                                    attack_id: 0,
+                                    special_reaction: None,
+                                };
+                                sim.react_with_self(&mut ae);
                             }
                             if sim.chars[idx].cons >= 4 {
                                 apply_c4(sim, &area_tick);

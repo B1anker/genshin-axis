@@ -21,7 +21,6 @@ const HOLD_PARTICLE_ICD_KEY: &str = "razor-hold-particle-icd";
 const HEXEREI_ICD_KEY: &str = "razor-hexerei-icd";
 const HEXEREI_C6_BUFF_KEY: &str = "razor-hexerei-c6-buff";
 const C6_ICD_KEY: &str = "razor-c6-icd";
-const UTILITY_DASH_KEY: &str = "utility-dash";
 
 const VAR_SIGILS: &str = "razor_sigils";
 
@@ -409,17 +408,7 @@ impl CharacterKit for RazorKit {
             );
         }
 
-        // Utility dash stamina reduction (-20%, non-stacking via global status guard).
-        if sim.status_duration(UTILITY_DASH_KEY) == 0 {
-            sim.status_add(UTILITY_DASH_KEY, -1);
-            sim.add_stam_percent_mod(Box::new(|a| {
-                if a == Action::Dash {
-                    (-0.2, false)
-                } else {
-                    (0.0, false)
-                }
-            }));
-        }
+        utility_dash(sim, idx);
 
         // C1: Picking up an Elemental Orb or Particle increases Razor's DMG by 10% for 8s.
         if sim.chars[idx].cons >= 1 {

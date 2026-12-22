@@ -5,6 +5,7 @@ use std::rc::Rc;
 use axis_core::action::*;
 use axis_core::combat::*;
 use axis_core::geometry::*;
+use axis_core::runner::GUOBA_INFUSE_DURABILITY;
 use axis_core::sim::*;
 use axis_data::talents::xiangling as T;
 use axis_gcsl::attr::*;
@@ -101,6 +102,23 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
     if sim.chars[idx].cons >= 1 {
         cbs.insert(0, c1_cb(idx));
     }
+    // Only Sucrose's skill and Faruzan's vortex can swirl Guoba, and only while he is infused.
+    let on_hit: Rc<RefCell<dyn FnMut(&mut Sim, usize, &mut AttackEvent)>> = Rc::new(RefCell::new(|s: &mut Sim, g: usize, ae: &mut AttackEvent| {
+        let p = s.gadget_reactable(g);
+        let old = s.enemies[p].aura_dura(mod_key::PYRO);
+        if ae.info.attack_tag != tag::ELEMENTAL_ART || old <= ZERO_DUR {
+            return;
+        }
+        match s.chars[ae.info.actor_index].key.as_str() {
+            "sucrose" => {}
+            "faruzan" if ae.info.abil == "Pressurized Collapse" => {}
+            _ => return,
+        }
+        ae.info.durability = 50.0;
+        s.set_aura_durability(p, mod_key::PYRO, GUOBA_INFUSE_DURABILITY, 0);
+        s.react_proxy(p, ae);
+        s.set_aura_durability(p, mod_key::PYRO, old, 0);
+    }));
     let g = Gadget {
         key: 0,
         owner: idx,
@@ -122,8 +140,9 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
         ele: Element::NoElement,
         earliest_pickup: 0,
         shield_hp: 0.0,
-                on_hit: None,
-                on_tick: None,
+        shield_em_bonus: 0.0,
+        on_hit: Some(on_hit),
+        on_tick: None,
         typ: 0,
         think_interval: 0,
         since_last_think: 0,
@@ -132,6 +151,7 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        proxy: None,
     };
     sim.add_gadget(g);
     sim.add_status(idx, "xianglingguoba", duration, false);

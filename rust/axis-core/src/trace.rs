@@ -148,6 +148,9 @@ impl TraceRecorder {
         }
         for e in 0..sim.enemies.len() {
             let enemy = &sim.enemies[e];
+            if enemy.proxy {
+                continue;
+            }
             let id = enemy.key;
             let mods = enemy_trace_modifiers(enemy, f);
             let arr = self.enemies.entry(id).or_default();

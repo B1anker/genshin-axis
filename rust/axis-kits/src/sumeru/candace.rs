@@ -255,6 +255,7 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
         hp: shield_hp,
         expiry: sim.f + hitmark,
         ele: Element::Hydro,
+        em_bonus: 0.0,
     });
     let mut cd = [360, 540][charge_level];
     if sim.chars[idx].cons >= 4 {

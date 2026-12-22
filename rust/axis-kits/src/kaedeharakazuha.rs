@@ -52,6 +52,7 @@ fn from_code(v: f64) -> Element {
 }
 impl CharacterKit for KaedeharaKazuhaKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        crate::common::utility_dash(sim, idx);
         sim.subscribe(EV_ENEMY_DAMAGE, "kazuha-a4", move |sim, ev| {
             let Event::EnemyDamage {
                 actor, attack_tag, ..
