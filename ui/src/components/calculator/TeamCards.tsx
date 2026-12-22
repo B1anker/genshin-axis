@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
 import { cn } from '@/lib/utils'
-import { elementNames } from '@public/ui.ts'
+import { localizeElement, useLocale, useT } from '@/lib/i18n'
 
 function MemberPortraitImg({ char }) {
   const [hidden, setHidden] = useState(false)
@@ -22,11 +22,13 @@ function MemberPortraitImg({ char }) {
 
 export function TeamCards({ db, state, members, starts, panelsState, onEdit, onSwap, onMove, onPanel, onRetry }) {
   const [dragIdx, setDragIdx] = useState<number | null>(null)
+  const [locale] = useLocale()
+  const t = useT()
   const findSet = (id) => db.sets.find((s) => s.id === id)
 
   function setSummaryText(sets) {
     const [a, b] = (sets ?? []).filter(Boolean)
-    if (!a) return { text: '无套装', icons: [] }
+    if (!a) return { text: t('card.noSet'), icons: [] }
     const sA = findSet(a)
     if (a === b) return { text: `${sA?.name ?? a} ×4`, icons: sA ? [sA] : [] }
     if (b) {
@@ -38,7 +40,7 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
 
   return (
     <section
-      aria-label="四人配装与初始面板"
+      aria-label={t('card.sectionAria')}
       className="lab-team grid grid-cols-2 gap-3 min-[880px]:grid-cols-4 lg:gap-4"
     >
       {state.team.map((b, i) => {
@@ -67,7 +69,7 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
           >
             <button
               type="button"
-              aria-label={`配置${c.name}`}
+              aria-label={t('card.configAria', { name: c.name })}
               onClick={() => onEdit(i)}
               className="portrait-banner group relative block h-[106px] sm:h-[122px] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
@@ -78,24 +80,30 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
               <span className="lab-profile relative z-10 flex h-full flex-col items-start justify-center gap-0.5 pl-3 sm:pl-3.5">
                 <span className="lab-level flex flex-wrap items-center gap-1 text-[11px] font-semibold text-[var(--tone)]">
                   <span>
-                    {elementNames[c.element]} Lv.{b.level} · {b.cons}命
+                    {localizeElement(c.element, locale)} Lv.{b.level} · {t('card.consShort', { cons: b.cons })}
                   </span>
-                  {isDriver && <span className="rounded bg-[var(--tone)] px-1 text-[9px] text-white">站场</span>}
-                  {isZero && <span className="rounded bg-[#b64429] px-1 text-[9px] text-white">零能</span>}
+                  {isDriver && (
+                    <span className="rounded bg-[var(--tone)] px-1 text-[9px] text-white">{t('card.driverBadge')}</span>
+                  )}
+                  {isZero && (
+                    <span className="rounded bg-[#b64429] px-1 text-[9px] text-white">{t('card.zeroBadge')}</span>
+                  )}
                 </span>
                 <strong className="max-w-full truncate leading-snug tracking-wide text-foreground" title={c.name}>
                   {compactName(c.name)}
                 </strong>
                 <span
-                  title={`${w?.name ?? ''} 精炼 ${b.refine} 阶`}
+                  title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })}
                   className="flex max-w-full items-center gap-1 text-[11px] text-muted-foreground"
                 >
                   <GearImage item={w} className="!w-[20px] rounded-md" />
                   <span className="truncate">{w?.name}</span>
-                  <span className="shrink-0 font-semibold text-foreground/80">精{b.refine}</span>
+                  <span className="shrink-0 font-semibold text-foreground/80">
+                    {t('card.refineShort', { refine: b.refine })}
+                  </span>
                 </span>
                 <span
-                  title={`${setInfo.text} · 天赋 ${b.talents.join('/')}`}
+                  title={t('card.setTitle', { set: setInfo.text, talents: b.talents.join('/') })}
                   className="flex max-w-full items-center gap-1 text-[10.5px] text-muted-foreground"
                 >
                   {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} className="!w-[16px] rounded-sm" />}
@@ -108,7 +116,7 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
             <button
               type="button"
               disabled={panelsState.status === 'loading' && !panel}
-              aria-label={`查看${c.name}初始面板`}
+              aria-label={t('card.viewPanelAria', { name: c.name })}
               onClick={() => {
                 if (panelsState.status === 'error') {
                   onRetry()
@@ -126,24 +134,24 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
             >
               {panelsState.status === 'idle' ? (
                 <span className="flex items-center justify-between font-medium text-[var(--tone)]">
-                  查看初始面板 <ChevronRight className="size-3.5" />
+                  {t('card.viewPanel')} <ChevronRight className="size-3.5" />
                 </span>
               ) : panelsState.status === 'loading' && !panel ? (
-                <span className="text-muted-foreground">正在读取初始面板…</span>
+                <span className="text-muted-foreground">{t('card.loadingPanel')}</span>
               ) : panelsState.status === 'error' && !panel ? (
                 <>
-                  <span className="block font-medium text-destructive">初始面板读取失败 · 重试</span>
+                  <span className="block font-medium text-destructive">{t('card.panelError')}</span>
                   <span className="mt-1 block text-muted-foreground">{panelsState.error}</span>
                 </>
               ) : panel ? (
                 <>
                   <span className="mb-1.5 flex items-center text-xs font-semibold text-foreground">
-                    初始面板
+                    {t('card.initialPanel')}
                     {panelsState.status === 'loading' && (
                       <Loader2 className="ml-1.5 size-3 animate-spin text-muted-foreground" />
                     )}
                     <span className="ml-auto flex items-center gap-0.5 text-[11px] font-medium text-[var(--tone)]">
-                      详情 <ChevronRight className="size-3.5" />
+                      {t('common.details')} <ChevronRight className="size-3.5" />
                     </span>
                   </span>
                   <StatGrid char={c} panel={panel} className="lab-stats-grid" />
@@ -156,8 +164,8 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                 variant="ghost"
                 size="icon-xs"
                 disabled={i === 0}
-                title="向左移动站位"
-                aria-label={`将${c.name}左移`}
+                title={t('card.moveLeftTitle')}
+                aria-label={t('card.moveLeftAria', { name: c.name })}
                 onClick={() => onMove(i, i - 1)}
                 className="size-6 text-muted-foreground"
               >
@@ -166,30 +174,30 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
               <Button
                 variant="ghost"
                 size="xs"
-                aria-label={`编辑${c.name}配装`}
+                aria-label={t('card.editBuildAria', { name: c.name })}
                 onClick={() => onEdit(i)}
                 className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-[var(--tone)]"
               >
                 <Pencil className="size-3" />
-                配装
+                {t('card.build')}
               </Button>
               <span className="h-3.5 w-px bg-border" aria-hidden="true" />
               <Button
                 variant="ghost"
                 size="xs"
-                aria-label={`替换${c.name}`}
+                aria-label={t('card.swapAria', { name: c.name })}
                 onClick={() => onSwap(i)}
                 className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-[var(--tone)]"
               >
                 <ArrowLeftRight className="size-3" />
-                换人
+                {t('card.swap')}
               </Button>
               <Button
                 variant="ghost"
                 size="icon-xs"
                 disabled={i === 3}
-                title="向右移动站位"
-                aria-label={`将${c.name}右移`}
+                title={t('card.moveRightTitle')}
+                aria-label={t('card.moveRightAria', { name: c.name })}
                 onClick={() => onMove(i, i + 1)}
                 className="size-6 text-muted-foreground"
               >

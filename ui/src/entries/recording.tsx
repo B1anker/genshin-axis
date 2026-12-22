@@ -12,6 +12,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { AuditHeader } from '@/components/common/AuditHeader'
+import { useDocumentTitle, useT } from '@/lib/i18n'
 import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@public/recording.ts'
 import { evidence, gapReport, crossReport } from '@public/recording-events.ts'
 import { elementNames, fmt, reactions } from '@public/ui.ts'
@@ -442,6 +443,8 @@ function TimingReview({ base, data }) {
 }
 
 function RecordingApp({ base, cross, checks, catalog, timing }) {
+  const t = useT()
+  useDocumentTitle('page.title.recording')
   const hasScenarios = Boolean(base.calibrated && base.revised)
   const scenarioList = useMemo(() => {
     if (!hasScenarios) return []
@@ -628,20 +631,20 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
     <div className="min-h-screen flex flex-col">
       <AuditHeader>
         <Button variant="ghost" size="sm" asChild className="text-primary">
-          <a href="/video.html">零命录像核验</a>
+          <a href="/video.html">{t('audit.videoLink')}</a>
         </Button>
         <Button variant="ghost" size="sm" asChild className="text-primary">
-          <a href="/">返回计算器</a>
+          <a href="/">{t('common.backToCalc')}</a>
         </Button>
         <Button size="sm" asChild>
-          <a href="/?preset=recording">载入录像配装</a>
+          <a href="/?preset=recording">{t('common.load')}</a>
         </Button>
       </AuditHeader>
 
       <main className="mx-auto w-[min(1152px,93%)] flex-1 space-y-4 pb-6">
         {/* Title bar & quick downloads */}
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <h1 className="text-[22px] font-semibold">木桩原片核验</h1>
+          <h1 className="text-[22px] font-semibold">{t('audit.recordingTitle')}</h1>
           <nav className="ml-auto flex flex-wrap items-center gap-2">
             {timing && (
               <Button variant="outline" size="sm" asChild>

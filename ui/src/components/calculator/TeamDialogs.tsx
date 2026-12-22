@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
+import { useT } from '@/lib/i18n'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
@@ -15,6 +16,7 @@ import { startFlags, startSettings } from '@public/settings.ts'
 import { build } from '@public/builds.ts'
 
 export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existingNames = [], onSave }) {
+  const t = useT()
   const [name, setName] = useState(defaultName)
   const inputRef = useRef(null)
 
@@ -41,7 +43,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,460px)]">
         <DialogHeader>
-          <DialogTitle>保存队伍</DialogTitle>
+          <DialogTitle>{t('dlg.save.title')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <DialogBody className="space-y-3">
@@ -94,6 +96,7 @@ export function ArchiveDialog({
   onPinBaseline,
   onImportArchives,
 }) {
+  const t = useT()
   const [confirmIdx, setConfirmIdx] = useState(null)
   const [query, setQuery] = useState('')
   const [editingIdx, setEditingIdx] = useState(null)
@@ -148,7 +151,9 @@ export function ArchiveDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,640px)]">
         <DialogHeader>
-          <DialogTitle>我的队伍 ({list.length})</DialogTitle>
+          <DialogTitle>
+            {t('dlg.archive.title')} ({list.length})
+          </DialogTitle>
           <Button size="sm" onClick={onSaveCurrent}>
             保存当前队伍
           </Button>
@@ -304,11 +309,12 @@ export function ArchiveDialog({
 }
 
 export function HelpDialog({ open, onOpenChange, db }) {
+  const t = useT()
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,640px)]">
         <DialogHeader>
-          <DialogTitle>计算说明</DialogTitle>
+          <DialogTitle>{t('dlg.help.title')}</DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-4 text-sm leading-7 text-[#455d70]">
           <section>
@@ -412,6 +418,7 @@ const weaponTypeLabels = {
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 
 export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db, roster = {}, onPick }) {
+  const t = useT()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('')
   const [weaponFilter, setWeaponFilter] = useState('')
@@ -487,7 +494,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,720px)]">
         <DialogHeader>
-          <DialogTitle>替换队员 · 第 {slotIndex + 1} 位</DialogTitle>
+          <DialogTitle>{t('dlg.picker.title', { slot: slotIndex + 1 })}</DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-3 pt-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -686,6 +693,7 @@ export function validateBattleSettings(form) {
 }
 
 export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply }) {
+  const t = useT()
   const keys = Object.keys(elementNames)
   const [form, setForm] = useState(null)
   const [submitError, setSubmitError] = useState('')
@@ -779,7 +787,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,640px)]">
         <DialogHeader>
-          <DialogTitle>战斗设置</DialogTitle>
+          <DialogTitle>{t('dlg.settings.title')}</DialogTitle>
         </DialogHeader>
         <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <DialogBody className="space-y-4">

@@ -14,6 +14,7 @@ import { HitAuditSection } from '@/components/video/HitAuditSection'
 import { IceComparisonSection } from '@/components/video/IceComparisonSection'
 import { VideoEnergySection } from '@/components/video/VideoEnergySection'
 import { AuditHeader } from '@/components/common/AuditHeader'
+import { useDocumentTitle, useT } from '@/lib/i18n'
 import { abilityName } from '@public/ability-names.ts'
 import { sameTrials } from '@public/video-comparison.ts'
 import { withAdaptiveRun } from '@public/video-energy.ts'
@@ -249,6 +250,8 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
 }
 
 function VideoApp({ results, catalog }) {
+  const t = useT()
+  useDocumentTitle('page.title.video')
   const people = useMemo(
     () => new Map<string, any>(catalog.characters.map((c: any) => [c.id, c])),
     [catalog.characters],
@@ -648,16 +651,16 @@ function VideoApp({ results, catalog }) {
     <div className="min-h-screen flex flex-col">
       <AuditHeader>
         <Button variant="ghost" size="sm" asChild className="text-primary">
-          <a href="/recording.html">六命冰神打桩核验</a>
+          <a href="/recording.html">{t('audit.recordingLink')}</a>
         </Button>
         <Button variant="ghost" size="sm" asChild className="text-primary">
-          <a href="/">返回计算器</a>
+          <a href="/">{t('common.backToCalc')}</a>
         </Button>
       </AuditHeader>
 
       <main className="mx-auto w-[min(1152px,93%)] flex-1 space-y-4 pb-6">
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <h1 className="text-[22px] font-semibold">实机核验</h1>
+          <h1 className="text-[22px] font-semibold">{t('audit.videoTitle')}</h1>
           <nav className="ml-auto flex flex-wrap items-center gap-2">
             <Button variant="secondary" size="sm" asChild>
               <a href={`/?video=${encodeURIComponent(team.id)}`}>在计算器中载入此队</a>

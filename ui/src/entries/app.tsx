@@ -52,9 +52,19 @@ import { CharacterEditDialog } from '@/components/calculator/CharacterEditDialog
 import { PanelDetailDialog } from '@/components/calculator/PanelDetailDialog'
 import { ImportDialog } from '@/components/calculator/ImportDialog'
 import { useTheme } from '@/lib/theme'
+import {
+  LanguageSwitcher,
+  localizePreset,
+  localizeReaction,
+  localizeTechnique,
+  localizeTier,
+  useDocumentTitle,
+  useLocale,
+  useT,
+} from '@/lib/i18n'
 import { coverage, enablesStellarConduct } from '@public/mechanics.ts'
 import { initial, presets, startFlags, techniques } from '@public/settings.ts'
-import { dec, elementNames, fmt, reactions } from '@public/ui.ts'
+import { dec, elementNames, fmt } from '@public/ui.ts'
 import { parseImport } from '@public/importer.ts'
 import { applyTeamTier, teamTierPresets } from '@public/quick-build.ts'
 import '@/styles/shadcn.css'
@@ -200,6 +210,9 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
 }
 
 function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
+  const [locale] = useLocale()
+  const t = useT()
+  useDocumentTitle('page.title.app')
   const [client] = useState(() =>
     wasm ? createWasmClient(runtime.wasm) : { panel: fetchPanel, simulate: fetchSimulationStream },
   )
@@ -540,23 +553,28 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const msgs = []
     if (result.failed.length) {
       msgs.push(
-        `${result.failed.length} 个候选执行失败，未计入排名。${result.failed
-          .map((x) => `${findChar(x.driver)?.name ?? x.driver} · ${x.title} ${x.error}`)
-          .join(' / ')}`,
+        t('notice.failedCandidates', {
+          count: result.failed.length,
+          details: result.failed.map((x) => `${findChar(x.driver)?.name ?? x.driver} · ${x.title} ${x.error}`).join(' / '),
+        }),
       )
     }
     if (result.best.incomplete.length) {
-      msgs.push(`${result.best.incomplete.map((id) => findChar(id)?.name || id).join('、')}的部分机制尚未实现。`)
+      msgs.push(
+        t('notice.incompleteChars', {
+          names: result.best.incomplete.map((id) => findChar(id)?.name || id).join(locale === 'en' ? ', ' : '、'),
+        }),
+      )
     }
     if (baseline && baseline.conditions && baseline.conditions !== conditionsKey) {
-      msgs.push('两组的战斗条件或排轴设置不同，也会影响 DPS 差异。')
+      msgs.push(t('notice.diffConditions'))
     }
     if (hasBaselineEngineMismatch(baseline, result)) {
-      const baseLabel = baseline.engine || baseline.engineId || '历史引擎'
-      msgs.push(`对照组使用 ${baseLabel}，当前使用 ${result.engine}，引擎或构建版本差异也可能影响结果。`)
+      const baseLabel = baseline.engine || baseline.engineId || t('notice.legacyEngine')
+      msgs.push(t('notice.engineMismatch', { base: baseLabel, current: result.engine }))
     }
     return msgs
-  }, [simStatus, result, isStale, baseline, conditionsKey, findChar])
+  }, [simStatus, result, isStale, baseline, conditionsKey, findChar, locale])
 
   const progressPct = simProgress?.total ? Math.min(100, Math.round((100 * simProgress.done) / simProgress.total)) : 0
 
@@ -566,65 +584,79 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         <div className="lab-mast">
           <header className="lab-header">
             <h1>
-              <img src="/yuanzhou-dark.svg" alt="原轴" width="1178" height="632" />
+              <img src="/yuanzhou-dark.svg" alt={t('brand.name')} width="1178" height="632" />
             </h1>
             <Select
               value={presetName || '__custom__'}
               onValueChange={(val) => {
                 if (val === '__custom__') return
                 if (val === recordingName) {
-                  commitChange(structuredClone(recording), true, `已载入「${recordingName}」`)
+                  commitChange(
+                    structuredClone(recording),
+                    true,
+                    t('toast.loadedRecording', { name: localizePreset(recordingName, locale) }),
+                  )
                   return
                 }
                 const next = initial(db, val)
-                commitChange({ ...state, team: next.team, emptyById: {}, driver: '' }, true, `已切换示例「${val}」`)
+                commitChange(
+                  { ...state, team: next.team, emptyById: {}, driver: '' },
+                  true,
+                  t('toast.switchedPreset', { name: localizePreset(val, locale) }),
+                )
               }}
             >
-              <SelectTrigger size="sm" aria-label="切换示例队伍" className="lab-preset">
+              <SelectTrigger size="sm" aria-label={t('nav.presetAria')} className="lab-preset">
                 <ElementIcon element={members[0].element} />
-                <SelectValue data-slot="select-value" placeholder="自定义队伍" />
+                <SelectValue data-slot="select-value" placeholder={t('nav.customTeam')} />
               </SelectTrigger>
               <SelectContent>
                 {!presetName && (
                   <SelectItem value="__custom__" disabled>
-                    自定义队伍
+                    {t('nav.customTeam')}
                   </SelectItem>
                 )}
-                <SelectItem value={recordingName}>{recordingName}</SelectItem>
+                <SelectItem value={recordingName}>{localizePreset(recordingName, locale)}</SelectItem>
                 {Object.keys(presets).map((k) => (
                   <SelectItem key={k} value={k}>
-                    {k}
+                    {localizePreset(k, locale)}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <nav aria-label="原轴工具">
+            <nav aria-label={t('nav.toolsAria')}>
               <button
                 type="button"
-                aria-label="角色库"
-                title="导入 / 角色库"
+                aria-label={t('nav.roster')}
+                title={t('nav.rosterTitle')}
                 onClick={() => {
                   setImportTab('roster')
                   setImportOpen(true)
                 }}
               >
                 <UserRound />
-                <span>角色库</span>
+                <span>{t('nav.roster')}</span>
               </button>
-              <button type="button" aria-label="我的队伍" title="我的队伍" onClick={() => setArchiveOpen(true)}>
+              <button
+                type="button"
+                aria-label={t('nav.myTeams')}
+                title={t('nav.myTeams')}
+                onClick={() => setArchiveOpen(true)}
+              >
                 <Layers />
-                <span>我的队伍</span>
+                <span>{t('nav.myTeams')}</span>
               </button>
+              <LanguageSwitcher className="text-white/90 hover:text-white hover:bg-white/10" />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" aria-label="原轴设置" title="原轴设置">
+                  <button type="button" aria-label={t('nav.settings')} title={t('nav.settings')}>
                     <Settings />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem onSelect={() => setSaveOpen(true)}>
                     <Save />
-                    保存队伍
+                    {t('nav.saveTeam')}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onSelect={() => {
@@ -633,40 +665,40 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                     }}
                   >
                     <Upload />
-                    导入配装
+                    {t('nav.importBuild')}
                   </DropdownMenuItem>
                   <DropdownMenuItem disabled={!undoStack.length} onSelect={handleUndo}>
                     <RotateCcw />
-                    撤销
+                    {t('common.undo')}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   {runtime.wasm && runtime.mode === 'native' && (
                     <DropdownMenuItem asChild>
                       <a href={switchUrl.href}>
                         <Cpu />
-                        {wasm ? '切换到原生引擎' : '切换到浏览器 WASM'}
+                        {wasm ? t('nav.switchToNative') : t('nav.switchToWasm')}
                       </a>
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem asChild>
                     <a href="/video.html">
                       <BookOpen />
-                      实机核验
+                      {t('nav.videoAudit')}
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <a href="/recording.html">
                       <Film />
-                      木桩原片
+                      {t('nav.recordingAudit')}
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => setHelpOpen(true)}>
                     <HelpCircle />
-                    计算说明
+                    {t('nav.help')}
                   </DropdownMenuItem>
                   <DropdownMenuItem onSelect={toggleTheme}>
                     {dark ? <Sun /> : <Moon />}
-                    {dark ? '切换浅色主题' : '切换深色主题'}
+                    {dark ? t('theme.toLight') : t('theme.toDark')}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -676,11 +708,11 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         <main>
           <section className="lab-details" aria-labelledby="party-title">
             <div className="lab-team-tools flex flex-wrap items-center gap-3 mb-3">
-              <h2 id="party-title">队伍配置</h2>
+              <h2 id="party-title">{t('party.title')}</h2>
               {wasm && (
                 <Badge variant="muted">
                   <Cpu />
-                  {runtime.wasm.split ? 'WASM 分片试验' : '浏览器 WASM'}
+                  {runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')}
                 </Badge>
               )}
               {/* Team-wide standard tier preset */}
@@ -689,19 +721,23 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   value=""
                   onValueChange={(tierId) => {
                     if (!tierId) return
-                    const tier = teamTierPresets.find((t) => t.id === tierId)
+                    const tier = teamTierPresets.find((tItem) => tItem.id === tierId)
                     const nextTeam = applyTeamTier(state.team, tierId, db)
-                    commitChange({ ...state, team: nextTeam }, false, `已应用「${tier?.label}」`)
+                    commitChange(
+                      { ...state, team: nextTeam },
+                      false,
+                      t('toast.appliedTier', { label: localizeTier(tierId, tier?.label ?? tierId, locale) }),
+                    )
                   }}
                 >
-                  <SelectTrigger size="sm" aria-label="一键统一全队练度" className="text-xs">
+                  <SelectTrigger size="sm" aria-label={t('party.tierAria')} className="text-xs">
                     <Sparkles className="size-3.5 text-primary shrink-0" />
-                    <SelectValue>统一练度档位</SelectValue>
+                    <SelectValue>{t('party.tierPlaceholder')}</SelectValue>
                   </SelectTrigger>
                   <SelectContent>
-                    {teamTierPresets.map((t) => (
-                      <SelectItem key={t.id} value={t.id}>
-                        {t.label}
+                    {teamTierPresets.map((tier) => (
+                      <SelectItem key={tier.id} value={tier.id}>
+                        {localizeTier(tier.id, tier.label, locale)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -709,34 +745,34 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               </div>
 
               <label
-                title="全队切换，逐人设置请打开战斗设置"
+                title={t('party.zeroTitle')}
                 className="flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85 whitespace-nowrap select-none"
               >
                 <Switch
-                  aria-label="全队零能量开局"
+                  aria-label={t('party.zeroAria')}
                   checked={zeroChecked}
                   indeterminate={zeroIndeterminate}
                   onCheckedChange={(checked) => {
                     commitChange({ ...state, empty: checked, emptyById: {} }, true)
                   }}
                 />
-                <span>{zeroIndeterminate ? `零能量 ${zerosCount}/4` : '零能量开局'}</span>
+                <span>{zeroIndeterminate ? t('party.zeroPartial', { count: zerosCount }) : t('party.zeroLabel')}</span>
               </label>
               <div className="ml-auto flex items-center gap-1.5">
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={!undoStack.length}
-                  title="撤销上一步修改 (Ctrl/Cmd+Z)"
-                  aria-label="撤销"
+                  title={t('party.undoTitle')}
+                  aria-label={t('common.undo')}
                   onClick={handleUndo}
                 >
                   <RotateCcw className="size-3.5" />
-                  <span className="hidden sm:inline">撤销</span>
+                  <span className="hidden sm:inline">{t('common.undo')}</span>
                 </Button>
                 <Button variant="outline" size="sm" onClick={() => setSaveOpen(true)}>
                   <Save className="size-4" />
-                  保存队伍
+                  {t('nav.saveTeam')}
                 </Button>
               </div>
             </div>
@@ -761,10 +797,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             />
 
             {/* Team Mechanics */}
-            <section aria-label="配队加成与机制" className="mt-3 space-y-2">
+            <section aria-label={t('party.mechanicsAria')} className="mt-3 space-y-2">
               {(mechanicsInfo.info.labels.length > 0 || mechanicsInfo.info.reactions.length > 0) && (
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
-                  <b className="font-semibold text-foreground">配队机制</b>
+                  <b className="font-semibold text-foreground">{t('party.mechanics')}</b>
                   {mechanicsInfo.info.labels.map((label, idx) => {
                     const inactive = label.includes('未') || label.includes('缺少')
                     return (
@@ -775,13 +811,13 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   })}
                   {mechanicsInfo.info.reactions.map(({ key, mean }) => {
                     const countText = !mechanicsInfo.best
-                      ? '可触发'
+                      ? t('party.reactionCanTrigger')
                       : mean > 0
-                        ? `平均 ${mean < 0.05 ? '不足 0.1' : dec(mean)} 次`
-                        : '本轮未触发'
+                        ? t('party.reactionAvg', { val: mean < 0.05 ? t('party.reactionLt01') : dec(mean) })
+                        : t('party.reactionNone')
                     return (
                       <Badge key={key} variant={mean === 0 ? 'muted' : 'default'}>
-                        {reactions[key]} · {countText}
+                        {localizeReaction(key, locale)} · {countText}
                       </Badge>
                     )
                   })}
@@ -802,13 +838,13 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   const other = state.driver && state.driver !== c.id
                   const description =
                     c.id === 'mavuika'
-                      ? '进阶手法用两次闪避衔接转圈和终结劈。目标在前方 1.5 米。'
+                      ? t('tech.desc.mavuika')
                       : c.technique === 'fiveThree'
-                        ? '五次普攻后闪避，接三次普攻、重击和闪避。'
-                        : '进阶手法用闪避取消普攻后摇，重击吸收虚境裂隙。'
+                        ? t('tech.desc.skirkFiveThree')
+                        : t('tech.desc.skirkChargeCancel')
                   return (
                     <div key={c.id} className="flex flex-wrap items-center gap-3">
-                      <span className="text-[13px] font-semibold whitespace-nowrap">{name}手法</span>
+                      <span className="text-[13px] font-semibold whitespace-nowrap">{t('tech.title', { name })}</span>
                       <div className="w-56">
                         <Select
                           value={c.technique ?? 'standard'}
@@ -820,21 +856,26 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                             commitChange({ ...state, team: nextTeam, driver: nextDriver }, true)
                           }}
                         >
-                          <SelectTrigger size="sm" aria-label={`${name}手法`} className="text-primary font-medium">
+                          <SelectTrigger
+                            size="sm"
+                            aria-label={t('tech.title', { name })}
+                            className="text-primary font-medium"
+                          >
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
                             {Object.entries<string>(techniques[c.id]).map(([k, label]) => (
                               <SelectItem key={k} value={k}>
-                                {label}
+                                {localizeTechnique(c.id, k, label, locale)}
                               </SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
                       </div>
                       <span className="text-xs text-muted-foreground">
-                        {other ? `当前由${findChar(state.driver).name}站场。` : ''}
-                        {description} 选择进阶时自动指定{name}站场。
+                        {other ? t('tech.currentDriver', { name: findChar(state.driver).name }) : ''}
+                        {description}
+                        {t('tech.autoDriver', { name })}
                       </span>
                     </div>
                   )
@@ -847,61 +888,65 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               type="button"
               className="lab-conditions"
               onClick={() => setSettingsOpen(true)}
-              title={`战斗设置 · Lv.${state.enemy.level} · ${state.enemy.count} 个目标`}
+              title={t('cmd.battleSettingsTitle', { level: state.enemy.level, count: state.enemy.count })}
             >
               <span>
                 <Settings />
-                战斗设置
+                {t('cmd.battleSettings')}
               </span>
               <span>
                 <Target />
-                {['', '单体', '双目标', '三目标'][state.enemy.count]}
-                {state.enemy.count > 1 && ` · ${state.enemy.spacing ?? 1.5} 米`}
+                {['', t('cmd.target1'), t('cmd.target2'), t('cmd.target3')][state.enemy.count]}
+                {state.enemy.count > 1 && t('cmd.spacing', { spacing: state.enemy.spacing ?? 1.5 })}
               </span>
               <span>
                 <Clock />
-                {state.duration} 秒
+                {t('cmd.seconds', { duration: state.duration })}
                 {state.polestarMs && state.polestarMs !== 4000 && enablesStellarConduct(state.team)
-                  ? ` · 辉域 ${state.polestarMs} 毫秒`
+                  ? t('cmd.polestar', { ms: state.polestarMs })
                   : ''}
               </span>
               <span>
                 <Repeat />
-                {state.iterations} 次
+                {t('cmd.iterations', { count: state.iterations })}
               </span>
               <span>
                 <Wand2 />
-                {state.driver ? `${findChar(state.driver).name}站场` : state.deep ? '深度排轴' : '自动排轴'}
+                {state.driver
+                  ? t('cmd.driverMode', { name: findChar(state.driver).name })
+                  : state.deep
+                    ? t('cmd.deepMode')
+                    : t('cmd.autoMode')}
               </span>
             </button>
             <button
               type="button"
               className="lab-dps"
               disabled={!result}
-              title="查看伤害贡献与对照"
+              title={t('cmd.viewContrib')}
               onClick={() => setReportTab('overview')}
             >
-              <span>{isStale ? '上次' : '队伍平均'} DPS</span>
+              <span>{isStale ? t('cmd.lastDps') : t('cmd.avgDps')}</span>
               <strong>{result ? fmt(result.best.dps) : '—'}</strong>
               {result && <DpsAreaChart best={result.best} compact />}
             </button>
             {simStatus === 'running' ? (
               <button type="button" className="lab-start" onClick={cancelSimulation}>
                 <Square />
-                取消模拟
+                {t('cmd.cancelSim')}
               </button>
             ) : (
               <button type="button" className="lab-start" onClick={() => runSimulation(state)}>
                 <Play />
-                {isStale ? '重新模拟' : '开始模拟'}
+                {isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
               </button>
             )}
           </div>
           {isRecording && (
             <p className="mb-3 text-xs text-muted-foreground">
-              本页按整秒自动排轴。
+              {t('cmd.recordingNote')}
               <a href="/recording.html" className="ml-1 text-primary underline underline-offset-2">
-                查看原片 73.29 秒固定手法与逐击误差
+                {t('cmd.recordingLink')}
               </a>
             </p>
           )}
@@ -914,14 +959,14 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               <Card className="mb-4 px-5 py-4 space-y-2.5 border-primary/35">
                 <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-primary">
                   <Loader2 className="size-4 animate-spin shrink-0" />
-                  <span>{simProgress?.label || '正在计算手法…'}</span>
+                  <span>{simProgress?.label || t('cmd.computing')}</span>
                   {simProgress?.total > 0 && (
                     <span className="text-xs text-muted-foreground">
                       ({simProgress.done} / {simProgress.total})
                     </span>
                   )}
                   {simProgress?.bestDps != null && (
-                    <Badge className="ml-auto">当前最高 {fmt(simProgress.bestDps)} DPS</Badge>
+                    <Badge className="ml-auto">{t('cmd.bestSoFar', { dps: fmt(simProgress.bestDps) })}</Badge>
                   )}
                   {simProgress?.elapsedMs != null && (
                     <span className="text-xs text-muted-foreground">{(simProgress.elapsedMs / 1000).toFixed(1)}s</span>
@@ -934,14 +979,14 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   />
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  每套模拟 {state.iterations} 次 · 时长 {state.duration} 秒 · 随时可点「取消模拟」中断。
+                  {t('cmd.progressHint', { iterations: state.iterations, duration: state.duration })}
                 </div>
               </Card>
             )}
 
             {simStatus === 'error' && (
               <Alert variant="destructive" className="mb-4">
-                模拟未完成。{simError}
+                {t('cmd.simError', { error: simError })}
               </Alert>
             )}
 
@@ -976,7 +1021,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         </main>
 
         <footer className="py-5 text-center text-xs text-muted-foreground">
-          非官方模拟工具 ·{' '}
+          {t('footer.prefix')}
           <a
             href="https://github.com/genshinsim/gcsim/releases/tag/v2.52.1"
             target="_blank"
@@ -993,8 +1038,8 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             className="underline underline-offset-2 hover:text-foreground"
           >
             KQMSim
-          </a>{' '}
-          本地扩展 · 模拟结果受手法与目标设置影响
+          </a>
+          {t('footer.suffix')}
         </footer>
 
         {/* Dialogs */}
@@ -1022,7 +1067,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             if (persist('saved', next)) {
               setSavedList(next)
               setSaveOpen(false)
-              showToast(`已保存存档「${name}」`, false)
+              showToast(t('toast.savedArchive', { name }), false)
             }
           }}
         />
@@ -1035,7 +1080,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             setArchiveOpen(false)
             setSaveOpen(true)
           }}
-          onLoad={(loadedState) => commitChange(loadedState, true, '已载入存档队伍')}
+          onLoad={(loadedState) => commitChange(loadedState, true, t('toast.loadedArchive'))}
           onDelete={(idx) => {
             const next = savedList.filter((_, i) => i !== idx)
             if (persist('saved', next)) setSavedList(next)
@@ -1048,7 +1093,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             const next = item.summary ?? { names: item.name, dps: item.dps }
             setBaseline(next)
             persist('baseline', next)
-            showToast(`已将「${item.name}」设为对照组`, false)
+            showToast(t('toast.pinnedBaseline', { name: item.name }), false)
           }}
           onImportArchives={(entries) => {
             const next = [...entries, ...savedList]
@@ -1065,7 +1110,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           roster={roster}
           onSaveRoster={(entries) => {
             saveRosterEntries(entries)
-            showToast(`已保存 ${entries.length} 名角色至我的角色库`, false)
+            showToast(t('toast.savedRoster', { count: entries.length }), false)
           }}
           onDeleteRosterChar={(id) => {
             setRoster((prev) => {
@@ -1089,10 +1134,15 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             if (opts?.enemyLevel) {
               patch.enemy = { ...state.enemy, level: opts.enemyLevel }
             }
-            commitChange({ ...state, ...patch }, true, '已导入配装并应用到当前队伍')
+            commitChange({ ...state, ...patch }, true, t('toast.importedTeam'))
           }}
           onAssignSlot={(slotIdx, buildObj) => {
-            replaceMember(slotIdx, buildObj, false, `已将 ${findChar(buildObj.id)?.name} 放入第 ${slotIdx + 1} 位`)
+            replaceMember(
+              slotIdx,
+              buildObj,
+              false,
+              t('toast.assignedSlot', { name: findChar(buildObj.id)?.name ?? buildObj.id, slot: slotIdx + 1 }),
+            )
           }}
         />
 
@@ -1129,7 +1179,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               .filter((b, idx) => JSON.stringify(b) !== JSON.stringify(state.team[idx]))
               .map((b) => ({ id: b.id, build: b, source: '自定义配装' }))
             if (changedEntries.length) saveRosterEntries(changedEntries)
-            commitChange({ ...state, team: nextTeam }, andRun, '已更新角色配装')
+            commitChange({ ...state, team: nextTeam }, andRun, t('toast.updatedBuild'))
           }}
         />
 

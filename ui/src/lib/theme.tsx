@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useT } from '@/lib/i18n'
 
 const THEME_KEY = 'teyvat.v1.theme'
 
@@ -40,12 +41,13 @@ export function useTheme() {
 
 export function ThemeToggleButton({ className = '' }: { className?: string }) {
   const [dark, toggle] = useTheme()
+  const t = useT()
   return (
     <Button
       variant="ghost"
       size="icon-sm"
-      aria-label={dark ? '切换浅色主题' : '切换深色主题'}
-      title={dark ? '切换浅色主题' : '切换深色主题'}
+      aria-label={dark ? t('theme.toLight') : t('theme.toDark')}
+      title={dark ? t('theme.toLight') : t('theme.toDark')}
       onClick={toggle}
       className={className}
     >

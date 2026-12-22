@@ -13,7 +13,8 @@ import { TimelineView } from './TimelineView'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@public/ability-names.ts'
-import { dec, fmt, reactions } from '@public/ui.ts'
+import { dec, fmt } from '@public/ui.ts'
+import { localizeReaction, useLocale, useT } from '@/lib/i18n'
 
 const warningNames = {
   swap_cd: '切人冷却',
@@ -36,6 +37,8 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
 }
 
 export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compact = false }) {
+  const [locale] = useLocale()
+  const t = useT()
   const [hoverIdx, setHoverIdx] = useState(null)
   const damage = useMemo(() => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [], [best])
   const baseDamage = useMemo(
@@ -63,7 +66,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       viewBox="0 0 600 108"
       preserveAspectRatio="none"
       role="img"
-      aria-label={`逐秒平均伤害，峰值 ${fmt(max)}`}
+      aria-label={t('report.chartAria', { max: fmt(max) })}
       className={compact ? 'lab-spark' : 'block h-[87px] w-full overflow-visible'}
     >
       <defs>
@@ -102,10 +105,10 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
   return (
     <div className="mt-2">
       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-        <span>逐秒平均伤害 · 峰值 {fmt(max)}</span>
+        <span>{t('report.chartHeader', { max: fmt(max) })}</span>
         <span className="flex items-center gap-2">
-          {basePath && <span className="text-[#c57d28]">--- 对照组</span>}
-          {onJumpSecond && <span>点击跳至时间轴</span>}
+          {basePath && <span className="text-[#c57d28]">{t('report.baselineLegend')}</span>}
+          {onJumpSecond && <span>{t('report.clickToTimeline')}</span>}
         </span>
       </div>
       <div
@@ -140,7 +143,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
               }}
             >
               {hoverIdx}–{hoverIdx + 1}s · {fmt(damage[hoverIdx])}
-              {baseDamage ? `（对照 ${fmt(baseDamage[hoverIdx])}）` : ''}
+              {baseDamage ? t('report.baselineTooltip', { val: fmt(baseDamage[hoverIdx]) }) : ''}
             </div>
           </>
         )}
@@ -150,21 +153,31 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
 }
 
 function SearchNoteBanner({ data }) {
+  const [locale] = useLocale()
+  const t = useT()
   const { optimization: o, firstPass, best: b } = data
   const gain = b.dps - firstPass
   const close = gain < (2 * Math.hypot(o.initial.sd, b.sd)) / Math.sqrt(b.iterations)
   const score =
-    gain > 0 ? `首轮最佳 ${fmt(firstPass)} → ${fmt(b.dps)} DPS${close ? '，差距较小' : ''}` : '保留首轮最佳手法'
+    gain > 0
+      ? t('report.searchImproved', {
+          first: fmt(firstPass),
+          best: fmt(b.dps),
+          close: close ? t('report.searchClose') : '',
+        })
+      : t('report.searchKept')
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[13px] font-medium text-primary">
-      <span>配装不变 · {data.ranking.length} 套手法</span>
-      {o.reserveGuard && <span>达妮卡优先上盾</span>}
+      <span>{t('report.searchCount', { count: data.ranking.length })}</span>
+      {o.reserveGuard && <span>{t('report.reserveGuard')}</span>}
       <span className="text-foreground">{score}</span>
     </div>
   )
 }
 
 function StatsTab({ best, chars }) {
+  const [locale] = useLocale()
+  const t = useT()
   const totals = {}
   for (const c of best.characters) {
     for (const [key, v] of Object.entries(c.reactions)) {
@@ -172,27 +185,25 @@ function StatsTab({ best, chars }) {
     }
   }
   const fields: [string, number, boolean?][] = [
-    ['攻击力', 5],
-    ['生命值', 3],
-    ['防御力', 2],
-    ['元素精通', 8],
-    ['暴击率', 9, true],
-    ['暴击伤害', 10, true],
-    ['元素充能效率', 7, true],
+    [t('stat.atk'), 5],
+    [t('stat.hp'), 3],
+    [t('stat.def'), 2],
+    [t('stat.em'), 8],
+    [t('stat.cr'), 9, true],
+    [t('stat.cd'), 10, true],
+    [t('stat.er'), 7, true],
   ]
 
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">元素反应</h3>
-        <p className="text-xs text-muted-foreground">
-          每格是对应角色在 {best.duration} 秒内的平均触发次数。绽放和后续引爆分开统计。
-        </p>
+        <h3 className="text-[15px] font-semibold">{t('report.reactions')}</h3>
+        <p className="text-xs text-muted-foreground">{t('report.reactionsDesc', { duration: best.duration })}</p>
         {Object.keys(totals).length ? (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>反应 / 合计</TableHead>
+                <TableHead>{t('report.reactionHeader')}</TableHead>
                 {chars.map((c) => (
                   <TableHead key={c.id}>{c.name}</TableHead>
                 ))}
@@ -204,7 +215,8 @@ function StatsTab({ best, chars }) {
                 .map(([key, v]) => (
                   <TableRow key={key}>
                     <TableCell>
-                      {reactions[key] ?? '其他反应'} · {dec(v)}
+                      {localizeReaction(key, locale) === key ? t('report.otherReaction') : localizeReaction(key, locale)}{' '}
+                      · {dec(v)}
                     </TableCell>
                     {best.characters.map((c) => (
                       <TableCell key={c.id}>{c.reactions[key] ? dec(c.reactions[key]) : '—'}</TableCell>
@@ -214,16 +226,16 @@ function StatsTab({ best, chars }) {
             </TableBody>
           </Table>
         ) : (
-          <p className="text-sm text-muted-foreground">此手法未触发元素反应。</p>
+          <p className="text-sm text-muted-foreground">{t('report.noReactions')}</p>
         )}
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">技能与初始面板</h3>
+        <h3 className="text-[15px] font-semibold">{t('report.skillsAndPanels')}</h3>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>统计项</TableHead>
+              <TableHead>{t('report.statItem')}</TableHead>
               {chars.map((c) => (
                 <TableHead key={c.id}>{c.name}</TableHead>
               ))}
@@ -231,22 +243,26 @@ function StatsTab({ best, chars }) {
           </TableHeader>
           <TableBody>
             <TableRow>
-              <TableCell>战技次数</TableCell>
+              <TableCell>{t('report.skillUses')}</TableCell>
               {best.characters.map((c) => (
                 <TableCell key={c.id}>{dec(c.actions.skill)}</TableCell>
               ))}
             </TableRow>
             <TableRow>
-              <TableCell>爆发次数</TableCell>
+              <TableCell>{t('report.burstUses')}</TableCell>
               {best.characters.map((c) => (
                 <TableCell key={c.id}>{dec(c.actions.burst)}</TableCell>
               ))}
             </TableRow>
             <TableRow>
-              <TableCell>平均结束能量</TableCell>
+              <TableCell>{t('report.endEnergy')}</TableCell>
               {best.characters.map((c) => (
                 <TableCell key={c.id}>
-                  {c.id === 'mavuika' ? '使用战意' : c.id === 'skirk' ? '使用蛇之狡谋' : dec(c.energy)}
+                  {c.id === 'mavuika'
+                    ? t('report.usesFightingSpirit')
+                    : c.id === 'skirk'
+                      ? t('report.usesSerpentsSubtlety')
+                      : dec(c.energy)}
                 </TableCell>
               ))}
             </TableRow>
@@ -260,13 +276,11 @@ function StatsTab({ best, chars }) {
             ))}
           </TableBody>
         </Table>
-        <p className="text-xs text-muted-foreground">
-          这里按入选手法的起手角色计算。上方角色卡按队伍首位在前台计算。命中时的动态加成可在逐击详情中查看。
-        </p>
+        <p className="text-xs text-muted-foreground">{t('report.snapshotNote')}</p>
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">伤害来源 · DPS</h3>
+        <h3 className="text-[15px] font-semibold">{t('report.damageSources')}</h3>
         <div className="divide-y divide-border rounded-xl border border-border bg-white">
           {best.characters.map((c, i) => (
             <CharacterSourceBreakdown key={c.id} char={chars[i]} charStats={c} />
@@ -278,6 +292,7 @@ function StatsTab({ best, chars }) {
 }
 
 function CharacterSourceBreakdown({ char, charStats }) {
+  const [locale] = useLocale()
   const [open, setOpen] = useState(false)
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
@@ -297,7 +312,11 @@ function CharacterSourceBreakdown({ char, charStats }) {
                 key={k}
                 className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5"
               >
-                <span className="truncate">{reactions[k] ?? abilityName(charStats.id, k, undefined)}</span>
+                <span className="truncate">
+                  {localizeReaction(k, locale) !== k
+                    ? localizeReaction(k, locale)
+                    : abilityName(charStats.id, k, undefined)}
+                </span>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                   <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.min(100, pct)}%` }} />
                 </div>
@@ -312,6 +331,7 @@ function CharacterSourceBreakdown({ char, charStats }) {
 }
 
 function RankingTab({ data, chars }) {
+  const [locale] = useLocale()
   const [copied, setCopied] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
   const nameOf = (id) => chars.find((c) => c.id === id)?.name ?? id
@@ -393,7 +413,7 @@ function RankingTab({ data, chars }) {
                     {keys.length
                       ? keys.map((k) => (
                           <span key={k} className="mr-3.5 inline-block whitespace-nowrap">
-                            {reactions[k] ?? k} {pair(prev.reactions[k], c.reactions[k])}
+                            {localizeReaction(k, locale)} {pair(prev.reactions[k], c.reactions[k])}
                           </span>
                         ))
                       : '—'}
@@ -502,22 +522,32 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
   const high = carry.meta
   const rivalDiff = rival ? b.dps - rival.dps : 0
   const similar = rival && rivalDiff < (2 * Math.hypot(rival.sd, b.sd)) / Math.sqrt(b.iterations)
+  const [locale] = useLocale()
+  const t = useT()
   const comparison = rival
-    ? `与${chars.find((c) => c.id === rival.driver).name}站场的最佳候选相比，队伍平均 DPS 高 ${fmt(rivalDiff)}。${similar ? '两者很接近，排名可能随抽样变化。' : ''}`
+    ? t('report.rivalCompare', {
+        name: chars.find((c) => c.id === rival.driver).name,
+        diff: fmt(rivalDiff),
+        similar: similar ? t('report.rivalSimilar') : '',
+      })
     : ''
-  const focus = high.id !== driver.id ? `${high.name}贡献了全队 ${percentage(carry.dps, b.dps)} 的伤害。` : ''
+  const focus =
+    high.id !== driver.id ? t('report.carryShare', { name: high.name, share: percentage(carry.dps, b.dps) }) : ''
   const warns = Object.keys(b.warnings)
     .filter((k) => b.warnings[k] === true)
-    .map((k) => warningNames[k] ?? k)
+    .map((k) => {
+      const key = `report.warn.${k}` as const
+      return warningNames[k] ? t(key as any) : k
+    })
 
   const tabLabels = {
-    overview: '伤害总览',
-    timeline: '输出时间轴',
-    energy: '能量与爆发',
-    aura: '元素底与反应',
-    stats: '反应与面板',
-    ranking: '手法对比',
-    hits: '逐击详情',
+    overview: t('report.tabOverview'),
+    timeline: t('report.tabTimeline'),
+    energy: t('report.tabEnergy'),
+    aura: t('report.tabAura'),
+    stats: t('report.tabStats'),
+    ranking: t('report.tabRanking'),
+    hits: t('report.tabHits'),
   }
 
   const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'timeline' : tab
@@ -542,7 +572,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
     <section className="lab-report">
       <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
         <div className="lab-reports-bar">
-          <TabsList aria-label="模拟结果" className="lab-tabs">
+          <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
             {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map((key) => (
               <TabsTrigger key={key} value={key}>
                 {activeTab === key && <img src="/lab-star.webp" alt="" />}
@@ -553,7 +583,12 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
           </TabsList>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="lab-more" aria-label="更多分析" title="更多分析">
+              <button
+                type="button"
+                className="lab-more"
+                aria-label={t('report.moreAnalysis')}
+                title={t('report.moreAnalysis')}
+              >
                 <Ellipsis />
               </button>
             </DropdownMenuTrigger>
@@ -571,7 +606,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
               <Card className="px-5 py-4.5">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[17px] font-semibold">队伍平均 DPS</h2>
+                  <h2 className="text-[17px] font-semibold">{t('cmd.avgDps')}</h2>
                   <Button
                     variant={baseline ? 'secondary' : 'outline'}
                     size="xs"
@@ -579,7 +614,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     className="ml-auto text-xs"
                   >
                     <Pin className="size-3.5" />
-                    {baseline ? '清除对照' : '设为对照'}
+                    {baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
                   </Button>
                 </div>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
@@ -600,13 +635,13 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     )}
                   </div>
                   <div className="ml-auto text-xs text-muted-foreground">
-                    总伤害 <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
+                    {t('report.totalDamage')} <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
                   </div>
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {baseline
-                    ? `对照组 ${baseline.names} · ${fmt(baseline.dps)} DPS`
-                    : `${b.iterations} 次均值　中间 50% 的结果为 ${fmt(b.q1)} – ${fmt(b.q3)}`}
+                    ? t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })
+                    : t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
                 </div>
                 <DpsAreaChart
                   best={b}
@@ -617,18 +652,18 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
               <Card className="px-5 py-4.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[17px] font-semibold">伤害贡献</h2>
+                  <h2 className="text-[17px] font-semibold">{t('report.contribution')}</h2>
                   <span className="ml-auto text-xs text-muted-foreground">
-                    {driver.meta.name}站场 · {b.title}
+                    {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <div className="min-w-[330px]">
                     <div className="mt-2.5 grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 text-xs text-muted-foreground h-7">
-                      <span>角色</span>
-                      <span className="text-right">站场</span>
-                      <span>伤害占比</span>
-                      <span className="text-right">DPS</span>
+                      <span>{t('card.driverBadge')}</span>
+                      <span className="text-right">{t('report.fieldTime')}</span>
+                      <span>{t('report.share')}</span>
+                      <span className="text-right">{t('report.charDps')}</span>
                     </div>
                     {ranked.map((c) => {
                       const share = percentage(c.dps, b.dps)
@@ -711,7 +746,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {b.reason} 时间轴取自单次模拟，实际施放会随能量和冷却变化。
+                    {t('report.timelineReplayNote', { reason: b.reason })}
                   </p>
                 </div>
                 {jumpReq?.fromTab && (
@@ -725,14 +760,14 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     }}
                   >
                     <ArrowLeft className="size-3.5" />
-                    返回「{tabLabels[jumpReq.fromTab]}」
+                    {t('common.back')} · {tabLabels[jumpReq.fromTab]}
                   </Button>
                 )}
               </div>
               <SearchNoteBanner data={data} />
               {warns.length > 0 && (
                 <p className="text-xs text-muted-foreground">
-                  引擎记录到等待或限制（{warns.join('、')}），耗时已计入。
+                  {t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}
                 </p>
               )}
             </div>
@@ -751,7 +786,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
           {traceAvailable && (
             <TabsContent value="aura" className="space-y-3">
-              <h3 className="text-base font-semibold">元素底与反应</h3>
+              <h3 className="text-base font-semibold">{t('report.tabAura')}</h3>
               <AuraLogView
                 hits={data.sample.hits}
                 chars={chars}
