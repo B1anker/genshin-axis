@@ -19,10 +19,9 @@ Xianyun's C0 burst provides the plunge boost; her other actions and constellatio
 are not implemented. These fixtures do not establish parity for every possible
 team or rotation. Chiori and Sethos do not have Rust kits yet.
 
-Stellar-Conduct field and direct-damage paths are exercised by
-`scripts/compare-stellar.sh`, which supplies the same field-enabling test hook
-to temporary copies of both engines. A character that enables the field in a
-normal rotation has not yet been migrated; Stellar Swirl remains unsupported.
+Stellar Conduct and Stellar Swirl use the shared reaction engine. The
+`wriothesley-mitya-c*.txt` fixtures exercise Wriothesley with Mitya enabling a
+real Polestar Field and compare the resulting attacks against Go.
 
 The 16-iteration `charlotte-team-c6-batch.txt` and
 `freminet-freeze-c6-batch.txt` fixtures currently fail the strict batch gate:
@@ -114,22 +113,15 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 42 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
-  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`, `chevreuse`, `lynette`, `gaming`, `navia`, `lyney`, `furina`, `neuvillette`, `emilie`, `clorinde`, `arlecchino`, `sigewinne`, `wriothesley`, `escoffier`,
-  `aino`, `columbina`, `flins`, `illuga`, `ineffa`, `jahoda`, `lauma`, `linnea`, `zibai`,
-  `chasca`, `citlali`, `iansan`, `ifa`, `kinich`, `mavuika`, `mualani`, `ororon`, `varesa`, `xilonen`),
-  plus Xianyun's C0 burst-only support, and 14 weapons (7 with
-  passives: `engulfinglightning`, `sacrificialsword`, `skywardblade`,
-  `thecatch`, `athousandblazingsuns`, `favoniussword`, `sacrificialfragments`;
-  7 passive-less placeholders: `dullblade`, `apprenticesnotes`, `huntersbow`,
-  `magicguide`, `ravenbow`, `wastergreatsword`, `beginnersprotector`), and 4 sets
-  (`emblemofseveredfate`, `noblesseoblige`, `obsidiancodex`, `scrolloftheheroofcindercity`).
-  Other inputs fail to parse or report an unknown kit.
+- Registered kits include the Fontaine, Natlan, Nod-Krai and Snezhnaya
+  batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs` lists accepted characters.
+  Xianyun currently supports C0 burst and its plunge assistance only. Weapons
+  and sets are limited to those listed in the Rust parser and catalog.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
   burning, quicken/aggravate/spread, and lunar-charged, lunar-bloom and
-  lunar-crystallize, plus Stellar-Conduct fields and direct damage. Stellar Swirl is not ported.
+  lunar-crystallize, Stellar Conduct and Stellar Swirl.
 - Replay emits the UI log streams used by `parseSample`/formula:
   `action`, `damage`, `calc`, `snapshot`, `character`, `status`, `energy`,
   `cooldown`, `element` and `weapon`. `damage`/`calc`/`snapshot`/`status`
@@ -155,8 +147,8 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Next steps (plan phases 2-4)
 
-1. Complete remaining core mechanics and Stellar Swirl, and close the remaining UI log gaps where the
-   timeline needs them.
+1. Port remaining core mechanics (constructs, remaining gadgets) and close
+   the remaining UI log gaps where the timeline needs them.
 2. Optimize the Rust batch/replay hot path so the browser batch gate returns to
    >= 3x Go.
 3. Generate all data tables in `axis-data` from the existing generated sources

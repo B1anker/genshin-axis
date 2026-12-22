@@ -10,6 +10,8 @@ use crate::geometry::*;
 use crate::sim::*;
 use crate::trace::*;
 
+pub(crate) const DEFAULT_CHARGE_RULE_ERROR: &str = "need to use attack right before charge";
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Phase {
     Queue,
@@ -55,7 +57,26 @@ impl Sim {
             if !self.gadgets[g].alive { return; }
         }
         let kind = self.gadgets[g].kind;
-        // Gadget.Tick(): duration decrement / expiry
+        // Gadget.Tick(): think interval first, then duration decrement / expiry
+        if self.gadgets[g].think_interval > 0 && self.gadgets[g].on_think.is_some() {
+            let interval = self.gadgets[g].think_interval;
+            if self.gadgets[g].since_last_think < interval {
+                self.gadgets[g].since_last_think += 1;
+            }
+            if self.gadgets[g].since_last_think == interval {
+                self.gadgets[g].since_last_think = 0;
+                let mut cb = self.gadgets[g].on_think.take();
+                if let Some(f) = cb.as_mut() {
+                    f(self, self.gadgets[g].key);
+                }
+                if self.gadgets[g].alive {
+                    self.gadgets[g].on_think = cb;
+                }
+            }
+        }
+        if !self.gadgets[g].alive {
+            return;
+        }
         let mut expired = false;
         {
             let gd = &mut self.gadgets[g];
@@ -68,8 +89,9 @@ impl Sim {
         }
         if expired {
             self.gadgets[g].alive = false;
-            if kind == 7 && !self.gadgets.iter().any(|other| other.alive && other.kind==7) {
-                self.custom_flags.insert("polestar-field-recorded".into(),0.0);
+            if let Some(cb) = self.gadgets[g].on_expiry.take() {
+                let key = self.gadgets[g].key;
+                cb(self, key);
             }
             if kind == 1 {
                 let actor = self.gadgets[g].core_actor;
@@ -103,7 +125,8 @@ impl Sim {
             }
         }
         self.gadgets[g].timer += 1;
-        if kind != 0 {
+        // Only Guoba-like gadgets flame on a timer; stellar gadgets just sit there.
+        if kind != 0 || self.gadgets[g].stellar.is_some() {
             return;
         }
         let timer = self.gadgets[g].timer;
@@ -265,12 +288,32 @@ impl Sim {
                     }
                     let q = self.queue[0].clone();
                     let active = self.active;
-                    let next_normal = self.chars[active].normal_counter;
-                    if q.action == Action::Charge {
-                        let c = &self.chars[active];
-                        let allow = c.kit.as_ref().map(|k| k.allow_charge_without_normal(self, active)).unwrap_or(false);
-                        if !allow && matches!(c.weapon_class, WeaponClass::Sword | WeaponClass::Spear) && next_normal == 0 {
-                            return Err(format!("{}: need to use attack right before charge", c.key));
+                    // Go run.go: swapping away from Anastasya while the target carries her
+                    // doom-ready status first casts her skill to unseal that ally.
+                    if q.action == Action::Swap && self.chars[active].key == "anastasya" {
+                        if let Some(ci) = self.char_index_by_key(&q.char_key) {
+                            if self.mod_duration(ci, "anastasya-doom-ready") > 0 {
+                                let mut params = HashMap::new();
+                                params.insert("unseal".to_string(), ci as i32 + 1);
+                                let cast = EvalAction {
+                                    char_key: self.chars[active].key.clone(),
+                                    action: Action::Skill,
+                                    params,
+                                };
+                                self.queue.insert(0, cast);
+                                continue;
+                            }
+                        }
+                    }
+                    // Go NextQueueItemIsValid (kit override, then the sword/polearm charge rule).
+                    let allow_charge = q.action == Action::Charge
+                        && self.chars[active].kit.as_ref().map(|k| k.allow_charge_without_normal(self, active)).unwrap_or(false);
+                    if let Err(e) = self.next_queue_item_valid(&q.char_key, q.action) {
+                        if !allow_charge {
+                            if e == DEFAULT_CHARGE_RULE_ERROR {
+                                return Err(format!("{}: {e}", self.chars[active].key));
+                            }
+                            return Err(e);
                         }
                     }
                     match self.ready_check(q.action, &q.char_key, &q.params) {

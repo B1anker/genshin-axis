@@ -212,7 +212,7 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 43] = [
+pub const KNOWN_CHARS: [CharMeta; 54] = [
     CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
     CharMeta { key: "xingqiu", aliases: &[] },
     CharMeta { key: "bennett", aliases: &[] },
@@ -256,6 +256,17 @@ pub const KNOWN_CHARS: [CharMeta; 43] = [
     CharMeta { key: "lauma", aliases: &[] },
     CharMeta { key: "linnea", aliases: &[] },
     CharMeta { key: "zibai", aliases: &[] },
+    CharMeta { key: "sandrone", aliases: &[] },
+    CharMeta { key: "odette", aliases: &[] },
+    CharMeta { key: "vesna", aliases: &[] },
+    CharMeta { key: "mitya", aliases: &[] },
+    CharMeta { key: "anastasya", aliases: &[] },
+    CharMeta { key: "danica", aliases: &[] },
+    CharMeta { key: "alyosha", aliases: &[] },
+    CharMeta { key: "vodyanitsa", aliases: &[] },
+    CharMeta { key: "valeriy", aliases: &[] },
+    CharMeta { key: "yaemiko", aliases: &["yae"] },
+    CharMeta { key: "yumemizukimizuki", aliases: &["mizuki"] },
 ];
 
 pub fn canonical_char(name: &str) -> Option<&'static str> {
@@ -267,7 +278,7 @@ pub fn canonical_char(name: &str) -> Option<&'static str> {
     None
 }
 
-pub const KNOWN_WEAPONS: [&str; 14] = [
+pub const KNOWN_WEAPONS: [&str; 19] = [
     "engulfinglightning",
     "sacrificialsword",
     "skywardblade",
@@ -282,6 +293,11 @@ pub const KNOWN_WEAPONS: [&str; 14] = [
     "sacrificialfragments",
     "wastergreatsword",
     "beginnersprotector",
+    "silversword",
+    "ironpoint",
+    "blacktassel",
+    "oldmercspal",
+    "talkingstick",
 ];
 
 pub const KNOWN_SETS: [&str; 4] = [

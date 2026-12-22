@@ -54,6 +54,17 @@ CHAR_KEYS = [
     "lauma",
     "linnea",
     "zibai",
+    "sandrone",
+    "odette",
+    "vesna",
+    "mitya",
+    "anastasya",
+    "danica",
+    "alyosha",
+    "vodyanitsa",
+    "valeriy",
+    "yaemiko",
+    "yumemizukimizuki",
 ]
 
 WEAPON_KEYS = [
@@ -71,6 +82,11 @@ WEAPON_KEYS = [
     "sacrificialfragments",
     "wastergreatsword",
     "beginnersprotector",
+    "silversword",
+    "ironpoint",
+    "blacktassel",
+    "oldmercspal",
+    "talkingstick",
 ]
 
 

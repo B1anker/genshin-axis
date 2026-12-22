@@ -135,6 +135,13 @@ fn spawn_hat(s: &mut Sim, idx: usize, pos: Point, drained: bool, dur: i32) {
         shield_hp: 0.0,
         on_hit: None,
         on_tick: Some(on_tick),
+        typ: 0,
+        think_interval: 0,
+        since_last_think: 0,
+        on_think: None,
+        on_kill: None,
+        on_expiry: None,
+        stellar: None,
     };
     s.add_gadget(g);
 }

@@ -281,6 +281,13 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
         shield_hp: 0.0,
         on_hit: Some(on_hit),
         on_tick: Some(on_tick),
+        typ: 0,
+        think_interval: 0,
+        since_last_think: 0,
+        on_think: None,
+        on_kill: None,
+        on_expiry: None,
+        stellar: None,
     };
     sim.add_gadget(g);
 }
