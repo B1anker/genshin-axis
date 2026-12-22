@@ -215,6 +215,7 @@ pub struct Char {
     pub skill_con: i32,
     pub burst_con: i32,
     pub moonsign: i32,
+    pub is_hexerei: bool,
     pub tags: HashMap<String, i32>,
     pub mods: Vec<Mod>,
     pub cooldowns: Vec<CooldownState>,
@@ -935,6 +936,9 @@ impl Sim {
     // ---- moonsign & verdant dew ----
     pub fn get_moonsign_level(&self) -> i32 {
         self.chars.iter().map(|c| c.moonsign).sum()
+    }
+    pub fn get_hexerei_count(&self) -> i32 {
+        self.chars.iter().filter(|c| c.is_hexerei).count() as i32
     }
     pub fn verdant_dew_tick(&mut self) {
         const MAX_PARTIAL_DEW: i32 = 146;
@@ -1689,14 +1693,25 @@ impl Sim {
     }
 
     // ---- cooldowns ----
-    pub fn cd_reduction(&self, idx: usize, action: Action, dur: i32) -> i32 {
+    pub fn cd_reduction(&mut self, idx: usize, action: Action, dur: i32) -> i32 {
         let mut cd = 1.0;
+        let mut logs: Vec<(String, f64, i32)> = Vec::new();
         for m in &self.chars[idx].mods {
             if let ModKind::Cooldown(f) = &m.kind {
                 if m.active(self.f) {
-                    cd += f(action);
+                    let amt = f(action);
+                    if self.debug {
+                        logs.push((m.key.clone(), amt, m.exp()));
+                    }
+                    cd += amt;
                 }
             }
+        }
+        for (key, amt, exp) in logs {
+            let eidx = self.log_new("cooldown", idx as i32, "applying cooldown modifier");
+            self.log_w(eidx, "key", key);
+            self.log_w(eidx, "modifier", amt);
+            self.log_w(eidx, "expiry", exp);
         }
         (dur as f64 * cd) as i32
     }
@@ -1724,9 +1739,9 @@ impl Sim {
             );
         }
         if self.debug {
+            let expiry = self.raw_cooldown(idx, action);
             let cd = &self.chars[idx].cooldowns[a];
             let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
-            let expiry = self.cooldown(idx, action);
             let charges_remain = cd.charges;
             let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown triggered", action.name()));
             self.log_w(eidx, "type", action.name());
@@ -1791,17 +1806,20 @@ impl Sim {
             );
         }
     }
+    pub fn raw_cooldown(&self, idx: usize, action: Action) -> i32 {
+        let cd = &self.chars[idx].cooldowns[action.index()];
+        if cd.queue.is_empty() {
+            return 0;
+        }
+        cd.started + cd.queue[0] - self.f
+    }
     pub fn cooldown(&self, idx: usize, action: Action) -> i32 {
         if let Some(k) = &self.chars[idx].kit {
             if let Some(v) = k.cooldown(self, idx, action) {
                 return v;
             }
         }
-        let cd = &self.chars[idx].cooldowns[action.index()];
-        if cd.queue.is_empty() {
-            return 0;
-        }
-        cd.started + cd.queue[0] - self.f
+        self.raw_cooldown(idx, action)
     }
     pub fn charges(&self, idx: usize, action: Action) -> i32 {
         if let Some(k) = &self.chars[idx].kit {
@@ -1878,13 +1896,7 @@ impl Sim {
             self.reset_action_cooldown(idx, action);
             return;
         }
-        let (delay, token) = {
-            let cd = &mut self.chars[idx].cooldowns[a];
-            cd.queue[0] = remain - v;
-            cd.started = self.f;
-            cd.token += 1;
-            (cd.queue[0], cd.token)
-        };
+        self.chars[idx].cooldowns[a].queue[0] = remain - v;
         if self.debug {
             let cd = &self.chars[idx].cooldowns[a];
             let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
@@ -1895,12 +1907,93 @@ impl Sim {
             self.log_w(eidx, "charges_remain", charges);
             self.log_w(eidx, "cooldown_queue", queue);
         }
+        let (delay, token) = {
+            let cd = &mut self.chars[idx].cooldowns[a];
+            cd.started = self.f;
+            cd.token += 1;
+            (cd.queue[0], cd.token)
+        };
         let fnow = self.f;
         self.tasks.add(
             Box::new(move |sim: &mut Sim| sim.cd_worker_fire(idx, a, token)),
             delay,
             fnow,
         );
+    }
+
+    pub fn increase_action_cooldown(&mut self, idx: usize, action: Action, v: i32) {
+        let a = action.index();
+        if v <= 0 || self.chars[idx].cooldowns[a].queue.is_empty() {
+            return;
+        }
+        let cur = self.raw_cooldown(idx, action);
+        let (delay, token) = {
+            let cd = &mut self.chars[idx].cooldowns[a];
+            cd.queue[0] = cur + v;
+            cd.started = self.f;
+            cd.token += 1;
+            (cd.queue[0], cd.token)
+        };
+        let fnow = self.f;
+        self.tasks.add(
+            Box::new(move |sim: &mut Sim| sim.cd_worker_fire(idx, a, token)),
+            delay,
+            fnow,
+        );
+        if self.debug {
+            let expiry = self.raw_cooldown(idx, action);
+            let cd = &self.chars[idx].cooldowns[a];
+            let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
+            let charges = cd.charges;
+            let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown forcefully increased", action.name()));
+            self.log_w(eidx, "type", action.name());
+            self.log_w(eidx, "expiry", expiry);
+            self.log_w(eidx, "charges_remain", charges);
+            self.log_w(eidx, "cooldown_queue", queue);
+        }
+    }
+
+    pub fn discard_action_cooldown(&mut self, idx: usize, action: Action, dur: i32) {
+        let a = action.index();
+        {
+            let cd = &self.chars[idx].cooldowns[a];
+            if cd.charges == 1 + cd.additional || cd.queue.is_empty() {
+                return;
+            }
+        }
+        {
+            let cd = &mut self.chars[idx].cooldowns[a];
+            cd.queue.remove(0);
+            cd.started = self.f;
+            cd.token += 1;
+        }
+        let modified = self.cd_reduction(idx, action, dur);
+        let (delay, token) = {
+            let cd = &mut self.chars[idx].cooldowns[a];
+            cd.queue.push(modified);
+            cd.started = self.f;
+            cd.token += 1;
+            (cd.queue[0], cd.token)
+        };
+        let fnow = self.f;
+        self.tasks.add(
+            Box::new(move |sim: &mut Sim| sim.cd_worker_fire(idx, a, token)),
+            delay,
+            fnow,
+        );
+        if self.debug {
+            let expiry = self.raw_cooldown(idx, action);
+            let cd = &self.chars[idx].cooldowns[a];
+            let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
+            let charges = cd.charges;
+            let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown forcefully discarded", action.name()));
+            self.log_w(eidx, "type", action.name());
+            self.log_w(eidx, "expiry", expiry);
+            self.log_w(eidx, "original_cd", dur);
+            self.log_w(eidx, "modified_cd_by_cdr", modified);
+            self.log_w(eidx, "charges_remain", charges);
+            self.log_w(eidx, "cooldown_queue", queue);
+        }
     }
 
     // ---- action readiness ----
@@ -2354,6 +2447,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         skill_con: -1,
         burst_con: -1,
         moonsign: 0,
+        is_hexerei: false,
         tags: HashMap::new(),
         mods: Vec::new(),
         cooldowns,
@@ -2471,7 +2565,24 @@ impl Sim {
             ("linnea", "yelan-n0") => 5,
             ("zibai", "xingqiu-n0") => 18,
             ("zibai", "yelan-n0") => 7,
-            ("kaeya", "xingqiu-n0") => 6,
+            ("kaeya" | "jean", "xingqiu-n0") => 6,
+            ("amber", "xingqiu-n0") => 8,
+            ("rosaria" | "mika" | "dahlia", "xingqiu-n0") => 10,
+            ("dahlia", "yelan-n0") => 0,
+            ("diona" | "fischl" | "venti" | "albedo", "xingqiu-n0") => 9,
+            ("durin", "xingqiu-n0") => 11,
+            ("diluc", "xingqiu-n0") => 15,
+            ("lohen", "xingqiu-n0") => 16,
+            ("razor", "xingqiu-n0") => 18,
+            ("varka", "xingqiu-n0") => 21,
+            ("varka", "yelan-n0") => 4,
+            ("eula", "xingqiu-n0") => 22,
+            ("prune", "xingqiu-n0") => 23,
+            ("prune", "yelan-n0") => 9,
+            ("lisa", "xingqiu-n0") => 5,
+            ("lisa", "yelan-n0") => 4,
+            ("noelle", "xingqiu-n0") => 24,
+            ("noelle", "yelan-n0") => 18,
             ("collei", "xingqiu-n0") => 11,
             // Go ningguang `xingqiuN0Delay`: depends on the previous jade attack type.
             ("ningguang", "xingqiu-n0") => match self.ivar(idx, "prev_attack") {

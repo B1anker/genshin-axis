@@ -1,0 +1,39 @@
+options iteration=1 duration=15 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 pos=0,0 radius=0.75;
+
+fischl char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+fischl add weapon="huntersbow" refine=1 lvl=70/70;
+fischl add set="emblemofseveredfate" count=4;
+fischl add stats hp=4780 atk=311 atk%=0.466 cd=0.854 cr=0.641 er=0.33 electro%=0.466;
+
+mona char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+mona add weapon="apprenticesnotes" refine=1 lvl=70/70;
+mona add set="noblesseoblige" count=4;
+mona add stats hp=4780 atk=311 atk%=0.466 cd=0.854 cr=0.641 er=0.518 hydro%=0.466;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+xingqiu add weapon="dullblade" refine=1 lvl=70/70;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats hp=4780 atk=311 atk%=0.466 cd=0.854 cr=0.641 er=0.518 hydro%=0.466;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+bennett add weapon="dullblade" refine=1 lvl=70/70;
+bennett add set="noblesseoblige" count=4;
+bennett add stats hp=4780 hp%=0.466 er=0.518 atk=311 cr=0.311 cd=0.622 pyro%=0.466;
+
+active fischl;
+fischl skill, aim[hold=1], attack:3;
+bennett skill, burst;
+xingqiu skill, burst;
+mona skill, burst;
+fischl burst;
+xingqiu attack:3;
+fischl skill[recast=1];
+while 1 {
+  if .fischl.skill.ready { fischl skill; }
+  if .fischl.burst.ready { fischl burst; }
+  if .bennett.skill.ready { bennett skill; }
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .mona.skill.ready { mona skill; }
+  fischl attack:3;
+}

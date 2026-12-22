@@ -10,7 +10,7 @@ use crate::geometry::*;
 use crate::sim::*;
 use crate::trace::*;
 
-pub(crate) const DEFAULT_CHARGE_RULE_ERROR: &str = "need to use attack right before charge";
+pub const DEFAULT_CHARGE_RULE_ERROR: &str = "need to use attack right before charge";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Phase {

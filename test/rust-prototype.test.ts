@@ -482,3 +482,21 @@ for (const name of sumeruFixtures) {
     120_000,
   )
 }
+
+const mondstadtFixtures = existsSync(join(root, 'rust/fixtures'))
+  ? readdirSync(join(root, 'rust/fixtures'))
+      .filter((f) => f.startsWith('mondstadt-') && f.endsWith('.txt'))
+      .map((f) => f.slice(0, -4))
+      .sort()
+  : []
+
+for (const name of mondstadtFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Mondstadt fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}

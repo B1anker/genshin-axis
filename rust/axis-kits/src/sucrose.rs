@@ -152,12 +152,78 @@ fn sucrose_c6(sim: &mut Sim, ele: Element) {
         return;
     }
     for ci in 0..sim.chars.len() {
-        let amount: StatFn = Box::new(move |_, _| {
+        let amount: StatFn = Box::new(move |sim, _| {
             let mut st = new_stats();
             st[stat] = 0.20;
+            if sim.chars[ci].is_hexerei {
+                st[stat] += 0.085714;
+            }
             Some(st)
         });
         sim.add_stat_mod(ci, "sucrose-c6", 600, true, stat, false, amount, None);
+    }
+}
+
+fn hex_on_skill(sim: &mut Sim, idx: usize) {
+    if !sim.chars[idx].is_hexerei || sim.get_hexerei_count() < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        sim.add_attack_mod(
+            ci,
+            "sucrose-hexerei-skill",
+            15 * 60,
+            true,
+            Box::new(|_, _, info, _, _| {
+                if !matches!(
+                    info.attack_tag,
+                    tag::NORMAL
+                        | tag::EXTRA
+                        | tag::PLUNGE
+                        | tag::ELEMENTAL_ART
+                        | tag::ELEMENTAL_ART_HOLD
+                        | tag::ELEMENTAL_BURST
+                ) {
+                    return None;
+                }
+                let mut st = new_stats();
+                st[DMG_P] = 0.0571428;
+                Some(st)
+            }),
+        );
+    }
+}
+
+fn hex_on_burst(sim: &mut Sim, idx: usize) {
+    if !sim.chars[idx].is_hexerei || sim.get_hexerei_count() < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        if !sim.chars[ci].is_hexerei {
+            continue;
+        }
+        sim.add_attack_mod(
+            ci,
+            "sucrose-hexerei-burst",
+            20 * 60,
+            true,
+            Box::new(|_, _, info, _, _| {
+                if !matches!(
+                    info.attack_tag,
+                    tag::NORMAL
+                        | tag::EXTRA
+                        | tag::PLUNGE
+                        | tag::ELEMENTAL_ART
+                        | tag::ELEMENTAL_ART_HOLD
+                        | tag::ELEMENTAL_BURST
+                ) {
+                    return None;
+                }
+                let mut st = new_stats();
+                st[DMG_P] = 0.0714285;
+                Some(st)
+            }),
+        );
     }
 }
 
@@ -259,6 +325,8 @@ fn setup_a1(sim: &mut Sim, idx: usize) {
 
 impl CharacterKit for SucroseKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        let hex = sim.chars[idx].params.get("hexerei").copied().unwrap_or(1);
+        sim.chars[idx].is_hexerei = hex != 0;
         if sim.chars[idx].cons >= 1 {
             let cd = &mut sim.chars[idx].cooldowns[Action::Skill.index()];
             cd.additional = 1;
@@ -348,6 +416,7 @@ impl CharacterKit for SucroseKit {
                 let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 5.0)), 6.0);
                 sim.queue_attack(ai, ap, 0, 42, vec![skill_a4_cb(idx), particle_cb(idx)]);
                 sim.set_cd_with_delay(idx, Action::Skill, 900, 9);
+                hex_on_skill(sim, idx);
                 Ok(ActionInfo::abil(SKILL_FRAMES, SKILL_FRAMES[DASH], AnimState::Skill))
             }
             Action::Burst => {
@@ -415,6 +484,7 @@ impl CharacterKit for SucroseKit {
                 }
                 sim.set_cd_with_delay(idx, Action::Burst, 1200, 18);
                 sim.consume_energy(idx, 21);
+                hex_on_burst(sim, idx);
                 Ok(ActionInfo::abil(BURST_FRAMES, BURST_FRAMES[DASH], AnimState::Burst))
             }
             other => make_ability(other),
