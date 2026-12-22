@@ -396,9 +396,7 @@ function VideoApp({ results, catalog }) {
           </div>
           <div className="flex items-baseline gap-3 text-primary font-semibold">
             <strong className="text-4xl font-bold tracking-tight">{fmt(b.meanDps)}</strong>
-            <span className={warnCls(b.errorPct)}>
-              {t('audit.video.vsObservedPct', { pct: percent(b.errorPct) })}
-            </span>
+            <span className={warnCls(b.errorPct)}>{t('audit.video.vsObservedPct', { pct: percent(b.errorPct) })}</span>
           </div>
           {bars.map(([label, v, err, kind]) => (
             <div key={label} className="grid min-h-8 grid-cols-[54px_1fr_65px_64px] items-center gap-2.5 text-right">
@@ -425,9 +423,7 @@ function VideoApp({ results, catalog }) {
 
         <Card className="p-5 space-y-2 text-[13px]">
           <div className="flex items-center">
-            <h2 className="text-[17px] font-semibold">
-              {t('audit.video.personalDmgTitle', { prefix: fixedPrefix })}
-            </h2>
+            <h2 className="text-[17px] font-semibold">{t('audit.video.personalDmgTitle', { prefix: fixedPrefix })}</h2>
             <span className="ml-auto text-xs text-muted-foreground">{t('audit.video.qMeanMeta')}</span>
           </div>
           <div className="grid grid-cols-[minmax(120px,1.45fr)_1fr_1fr_.8fr_1fr] items-center gap-2.5 py-1 text-right text-xs text-muted-foreground">
@@ -484,9 +480,7 @@ function VideoApp({ results, catalog }) {
               key={id}
               className="col-span-full flex flex-wrap gap-x-5 gap-y-1.5 px-4 py-2.5 text-[13px] text-muted-foreground"
             >
-              <b className="text-foreground">
-                {t('audit.video.qCountAndDps', { who: whoName(people, id, t) })}
-              </b>
+              <b className="text-foreground">{t('audit.video.qCountAndDps', { who: whoName(people, id, t) })}</b>
               {b.characters[id].bursts.map((g, i) => (
                 <span key={i}>
                   {t('audit.video.qGroupItem', { n: g.n })}　<strong className="text-primary">{fmt(g.meanDps)}</strong>

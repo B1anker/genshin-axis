@@ -1106,9 +1106,7 @@ export function PixiRotationCanvas({
       return from + diff * animFactor
     }
     const snappedTurn =
-      hovered?.kind === 'turn' && hovered.action
-        ? { turn: hovered.turn, action: hovered.action }
-        : stickySnap
+      hovered?.kind === 'turn' && hovered.action ? { turn: hovered.turn, action: hovered.action } : stickySnap
     const activeTurnForAnim = snappedTurn?.turn ?? null
     const sameAnimTurn = Boolean(activeTurnForAnim && anim.turn === activeTurnForAnim)
     if (!activeTurnForAnim) {
@@ -1173,9 +1171,7 @@ export function PixiRotationCanvas({
         const visibleActions = g.actions.filter((a) => a.frame >= winStart && a.frame < winEnd)
         const moves = visibleActions.length > 0 ? collapseActions(visibleActions) : []
         const activeTokenIdx =
-          hoveredAction && moves.length > 0
-            ? moves.findIndex((m) => m.frames.includes(hoveredAction.frame))
-            : -1
+          hoveredAction && moves.length > 0 ? moves.findIndex((m) => m.frames.includes(hoveredAction.frame)) : -1
         const token = (text: string, idx: number) => {
           const tier = tokenTier(text)
           const isBurst = tier === 'burst'
@@ -1190,8 +1186,7 @@ export function PixiRotationCanvas({
         const tokens = turnLabel(g, winStart, winEnd).split(' ').filter(Boolean)
         let specs = tokens.map((text, idx) => token(text, idx))
         const available = w - (w < 20 ? 2 : 4)
-        const measure = (gap: number) =>
-          specs.reduce((sum, sp) => sum + sp.txt.width, gap * (specs.length - 1))
+        const measure = (gap: number) => specs.reduce((sum, sp) => sum + sp.txt.width, gap * (specs.length - 1))
         const tight = measure(5) > available
         const gap = tight ? 2 : 5
         const minScale = 10 / barFontSize
@@ -1792,11 +1787,7 @@ export function PixiRotationCanvas({
         const target = hitTest(x, y)
         const sb = stickyBoundsRef.current
         const insideSticky =
-          sb != null &&
-          x >= sb.boxX - 4 &&
-          x <= sb.boxX + sb.boxW + 4 &&
-          y >= sb.barTop &&
-          y <= sb.boxY + sb.boxH + 4
+          sb != null && x >= sb.boxX - 4 && x <= sb.boxX + sb.boxW + 4 && y >= sb.barTop && y <= sb.boxY + sb.boxH + 4
         if (target?.kind === 'turn' && target.action) {
           setStickySnap((prev) =>
             prev?.turn === target.turn && prev?.action === target.action

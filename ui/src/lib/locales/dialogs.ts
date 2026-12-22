@@ -225,7 +225,8 @@ const zhCN = {
   'import.putInTeam': '放入队伍…',
   'import.replaceSlot': '替换 {slot} 位 ({name})',
   'import.removeAria': '移除{name}',
-  'import.emptyRosterFull': '角色库还是空的。你可以从「导入配装」导入 GOOD / Enka / gcsim 数据，或编辑任意角色配装自动记入。',
+  'import.emptyRosterFull':
+    '角色库还是空的。你可以从「导入配装」导入 GOOD / Enka / gcsim 数据，或编辑任意角色配装自动记入。',
 
   // CharacterEditDialog.tsx
   'slot.0': '生之花',
@@ -311,8 +312,10 @@ const zhCN = {
   'rank.missingTrace': '其中 {count} 套领先手法缺少逐帧记录，只用了常规统计。',
   'rank.refinedExtra': '，调整连段与技能后增加 {count} 套',
   'rank.title': '固定配装下的手法优化',
-  'rank.summary1': '首轮 {initial} 套{strategy}，再根据元素附着、反应和能量循环比较 {timed} 套。{missing}每套使用同一组随机种子模拟 {iters} 次，每次 {duration} 秒。',
-  'rank.adaptiveSummary': '其中 {count} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高 {adaptiveDps} DPS，原手法最高 {origDps} DPS。',
+  'rank.summary1':
+    '首轮 {initial} 套{strategy}，再根据元素附着、反应和能量循环比较 {timed} 套。{missing}每套使用同一组随机种子模拟 {iters} 次，每次 {duration} 秒。',
+  'rank.adaptiveSummary':
+    '其中 {count} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高 {adaptiveDps} DPS，原手法最高 {origDps} DPS。',
   'rank.policySummary': '排轴器 V2 另比较了 {count} 套起手、增益、站场和收尾策略。',
   'rank.policyImproved': '最高平均 DPS 从 {from} 提高到 {to}。',
   'rank.policyKept': '保留前一阶段的最佳手法。',
@@ -513,7 +516,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'bs.depthDeep': 'Deep · Order & Combos',
   'bs.depthDesc':
     'Both modes keep current builds and ER, tuning rotations by aura, reaction ownership, and burst readiness. Deep search also compares teammate order, combo lengths, and skill trade-offs.',
-  'bs.depthDanicaHint': 'When teammates cannot provide an opening shield, Danica prioritizes shielding. Select Danica as driver to use her on-field combo.',
+  'bs.depthDanicaHint':
+    'When teammates cannot provide an opening shield, Danica prioritizes shielding. Select Danica as driver to use her on-field combo.',
   'bs.durationLabel': 'Duration (20 – 120 s)',
   'bs.delayLabel': 'Swap Delay (60 frames = 1 s)',
   'bs.particleDelayLabel': 'Particle Travel Frames (1–180)',
@@ -528,7 +532,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'bs.resourceFull': 'Full',
   'bs.particleNote1':
     'Particles default to 100 frames (at 60 fps), affecting skills, Favonius, and Electro resonance that use character travel time. Energy gain uses on/off-field status and ER at catch time.',
-  'bs.particleNote2': 'Mavuika uses Fighting Spirit; Skirk uses Serpent’s Subtlety. Flat energy from skills/gear ignores the recipient’s ER.',
+  'bs.particleNote2':
+    'Mavuika uses Fighting Spirit; Skirk uses Serpent’s Subtlety. Flat energy from skills/gear ignores the recipient’s ER.',
   'bs.enemySection': 'Enemy Stats',
   'bs.enemyPresetLabel': 'Base RES Preset',
   'bs.enemyCustom': 'Custom',
@@ -538,7 +543,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'bs.freezeYes': 'Freezable',
   'bs.freezeNo': 'Immune to Freeze',
   'bs.spacingLabel': 'Adjacent Target Spacing (m)',
-  'bs.spacingNote': 'Default spacing is 1.5 m. Two targets flank the character; three place the primary target in the center. Spacing affects hitboxes.',
+  'bs.spacingNote':
+    'Default spacing is 1.5 m. Two targets flank the character; three place the primary target in the center. Spacing affects hitboxes.',
   'bs.resLabel': '{elem} RES %',
   'bs.enemyNote':
     'Presets only fill base resistances. Targets stay stationary without attacking. Set particle threshold to 0 to disable drops. Multi-target totals all damage.',
@@ -585,7 +591,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'import.putInTeam': 'Put in Team…',
   'import.replaceSlot': 'Replace Slot {slot} ({name})',
   'import.removeAria': 'Remove {name}',
-  'import.emptyRosterFull': 'Your roster is empty. Import GOOD / Enka / gcsim data or edit any character build to save it here.',
+  'import.emptyRosterFull':
+    'Your roster is empty. Import GOOD / Enka / gcsim data or edit any character build to save it here.',
 
   // CharacterEditDialog.tsx
   'slot.0': 'Flower',
@@ -627,7 +634,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'edit.levelLabel': 'Level',
   'edit.hpLabel': 'Start HP',
   'edit.talentHelpAria': 'Talent level info',
-  'edit.talentHelpText': 'Base levels range from 1–10. Effective levels include constellation and teammate bonuses (assumed ascended).',
+  'edit.talentHelpText':
+    'Base levels range from 1–10. Effective levels include constellation and teammate bonuses (assumed ascended).',
   'edit.baseLevel': 'Base',
   'edit.effectiveLevel': 'Effective',
   'edit.talentFix': 'Effective Lv.{effective}? Use base Lv.{base}',
@@ -671,8 +679,10 @@ const en: Record<keyof typeof zhCN, string> = {
   'rank.missingTrace': '{count} leading rotation(s) lacked frame traces and used summary stats only. ',
   'rank.refinedExtra': ', plus {count} refined combo/skill variants',
   'rank.title': 'Rotation Optimization (Fixed Builds)',
-  'rank.summary1': 'Initial pass: {initial} rotation(s){strategy}, then {timed} compared by aura, reactions, and energy. {missing}Each simulated {iters} times ({duration} s) with shared seeds.',
-  'rank.adaptiveSummary': '{count} rotation(s) adapt dynamically to energy, Favonius CD, and in-flight particles. Adaptive best: {adaptiveDps} DPS; static best: {origDps} DPS.',
+  'rank.summary1':
+    'Initial pass: {initial} rotation(s){strategy}, then {timed} compared by aura, reactions, and energy. {missing}Each simulated {iters} times ({duration} s) with shared seeds.',
+  'rank.adaptiveSummary':
+    '{count} rotation(s) adapt dynamically to energy, Favonius CD, and in-flight particles. Adaptive best: {adaptiveDps} DPS; static best: {origDps} DPS.',
   'rank.policySummary': 'Scheduler V2 tested {count} extra opening, buff, driver, and finisher strategies. ',
   'rank.policyImproved': 'Best average DPS improved from {from} to {to}.',
   'rank.policyKept': 'Kept the previous best rotation.',
@@ -682,7 +692,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'rank.avgTriggers': 'Avg Triggers per Character',
   'rank.rankingHeading': 'Ranking by Average DPS',
   'rank.closeWarning': 'The top two are within ~2× combined standard error; ranking may vary with sampling. ',
-  'rank.rankingNote': 'Results reflect only this round’s candidates. Listed order is the loop order; see timeline for exact openings.',
+  'rank.rankingNote':
+    'Results reflect only this round’s candidates. Listed order is the loop order; see timeline for exact openings.',
   'rank.danicaNote': ' Danica’s skill count includes automatic switch-in casts.',
   'rank.colDriver': 'Driver',
   'rank.colStrategy': 'Strategy',
@@ -900,8 +911,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'bs.spacingLabel': '인접 대상 간격 (m)',
   'bs.spacingNote': '기본 간격은 1.5m입니다. 2명은 좌우, 3명은 중앙이 주 대상이며 간격은 판정에 영향을 줍니다.',
   'bs.resLabel': '{elem} 내성 %',
-  'bs.enemyNote':
-    '템플릿은 기본 내성만 채웁니다. 대상은 정지 상태이며 간격을 0으로 두면 입자 드롭이 꺼집니다.',
+  'bs.enemyNote': '템플릿은 기본 내성만 채웁니다. 대상은 정지 상태이며 간격을 0으로 두면 입자 드롭이 꺼집니다.',
   'bs.applyOnly': '적용만',
   'bs.applyAndRun': '적용 및 시뮬레이션',
 
@@ -945,7 +955,8 @@ const ko: Record<keyof typeof zhCN, string> = {
   'import.putInTeam': '파티에 배치…',
   'import.replaceSlot': '{slot}번 교체 ({name})',
   'import.removeAria': '{name} 제거',
-  'import.emptyRosterFull': '캐릭터함이 비어 있습니다. GOOD / Enka / gcsim 데이터를 가져오거나 캐릭터를 편집해 저장하세요.',
+  'import.emptyRosterFull':
+    '캐릭터함이 비어 있습니다. GOOD / Enka / gcsim 데이터를 가져오거나 캐릭터를 편집해 저장하세요.',
 
   // CharacterEditDialog.tsx
   'slot.0': '꽃',
@@ -1031,8 +1042,10 @@ const ko: Record<keyof typeof zhCN, string> = {
   'rank.missingTrace': '선두 {count}개 사이클은 프레임 기록이 없어 일반 통계만 사용했습니다. ',
   'rank.refinedExtra': ', 콤보/스킬 조정으로 {count}개 추가',
   'rank.title': '고정 세팅 사이클 최적화',
-  'rank.summary1': '1차 {initial}개{strategy}, 이후 원소 부착·반응·에너지로 {timed}개 비교. {missing}각각 {iters}회({duration}초) 동일 시드로 시뮬레이션.',
-  'rank.adaptiveSummary': '{count}개는 실시간 에너지/페보니우스/입자에 맞춰 동작합니다. 동적 최고 {adaptiveDps} DPS, 기존 최고 {origDps} DPS.',
+  'rank.summary1':
+    '1차 {initial}개{strategy}, 이후 원소 부착·반응·에너지로 {timed}개 비교. {missing}각각 {iters}회({duration}초) 동일 시드로 시뮬레이션.',
+  'rank.adaptiveSummary':
+    '{count}개는 실시간 에너지/페보니우스/입자에 맞춰 동작합니다. 동적 최고 {adaptiveDps} DPS, 기존 최고 {origDps} DPS.',
   'rank.policySummary': '스케줄러 V2가 {count}개의 오프닝/버프/마무리 전략을 추가로 비교했습니다. ',
   'rank.policyImproved': '최고 평균 DPS가 {from}에서 {to}(으)로 상승했습니다.',
   'rank.policyKept': '이전 단계 최고 사이클을 유지했습니다.',
@@ -1391,8 +1404,10 @@ const ja: Record<keyof typeof zhCN, string> = {
   'rank.missingTrace': '上位{count}件はフレーム記録がなく通常統計のみ使用しました。',
   'rank.refinedExtra': '、コンボ・スキル調整で{count}件追加',
   'rank.title': '固定装備でのローテ最適化',
-  'rank.summary1': '初回{initial}件{strategy}、その後付着・反応・エネルギーで{timed}件を比較。{missing}各{iters}回（{duration}秒）同一シードで計算。',
-  'rank.adaptiveSummary': '{count}件はリアルタイムのエネルギー・西風・粒子に動的対応。動的最高 {adaptiveDps} DPS、通常最高 {origDps} DPS。',
+  'rank.summary1':
+    '初回{initial}件{strategy}、その後付着・反応・エネルギーで{timed}件を比較。{missing}各{iters}回（{duration}秒）同一シードで計算。',
+  'rank.adaptiveSummary':
+    '{count}件はリアルタイムのエネルギー・西風・粒子に動的対応。動的最高 {adaptiveDps} DPS、通常最高 {origDps} DPS。',
   'rank.policySummary': 'スケジューラV2で{count}件の開始・バフ・締め戦略を追加比較。',
   'rank.policyImproved': '最高平均DPSが {from} から {to} へ向上。',
   'rank.policyKept': '前段階の最良ローテを維持。',

@@ -695,7 +695,12 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
               })}
             </div>
             <DialogClose asChild>
-              <Button variant="ghost" size="icon-sm" aria-label={t('common.close')} className="shrink-0 text-muted-foreground">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t('common.close')}
+                className="shrink-0 text-muted-foreground"
+              >
                 <X className="size-4.5" />
               </Button>
             </DialogClose>
@@ -736,7 +741,10 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
           <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
             <DialogBody className="divide-y divide-border px-4 py-0 sm:px-6">
               <div className="grid divide-y divide-border min-[840px]:grid-cols-2 min-[840px]:divide-x min-[840px]:divide-y-0 min-[840px]:py-5">
-                <section aria-label={t('edit.charSection')} className="min-w-0 space-y-3 py-4 min-[840px]:py-0 min-[840px]:pr-6">
+                <section
+                  aria-label={t('edit.charSection')}
+                  className="min-w-0 space-y-3 py-4 min-[840px]:py-0 min-[840px]:pr-6"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                     <SectionTitle icon={UserRound}>{t('edit.charSection')}</SectionTitle>
                     {unlocks.length > 0 && (
@@ -790,7 +798,8 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-2">
                         <Label htmlFor="ed-hp">
-                          {t('edit.hpLabel')}<span className="sr-only"> %</span>
+                          {t('edit.hpLabel')}
+                          <span className="sr-only"> %</span>
                         </Label>
                         <span id="ed-hp-range" className="text-[11px] text-muted-foreground max-[360px]:sr-only">
                           1–100%
@@ -902,9 +911,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                             <CircleHelp className="size-3.5" />
                           </button>
                         </TooltipTrigger>
-                        <TooltipContent className="max-w-60">
-                          {t('edit.talentHelpText')}
-                        </TooltipContent>
+                        <TooltipContent className="max-w-60">{t('edit.talentHelpText')}</TooltipContent>
                       </Tooltip>
                     </div>
                     <span>{t('edit.baseLevel')}</span>
@@ -1076,9 +1083,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                   <div className="space-y-2.5">
                     {currentSelectedSets.map((id, i) => {
                       const label =
-                        setState.mode === 'mixed'
-                          ? t('edit.twoPieceSlot', { n: i + 1 })
-                          : t(`setMode.${setState.mode}`)
+                        setState.mode === 'mixed' ? t('edit.twoPieceSlot', { n: i + 1 }) : t(`setMode.${setState.mode}`)
                       const item = db.sets.find((s) => s.id === id)
                       const info = setDetails[i].data ? { ...item, ...setDetails[i].data } : item
                       const count = setState.mode === 'four' ? 4 : 2
@@ -1115,9 +1120,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                             )}
                           >
                             {!id ? (
-                              <span>
-                                {setState.mode === 'mixed' ? t('edit.pickTwoSets') : t('edit.pickOneSet')}
-                              </span>
+                              <span>{setState.mode === 'mixed' ? t('edit.pickTwoSets') : t('edit.pickOneSet')}</span>
                             ) : setDetails[i].status ? (
                               setDetails[i].status
                             ) : !bonuses?.length ? (

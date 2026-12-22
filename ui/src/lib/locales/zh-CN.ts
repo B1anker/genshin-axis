@@ -247,14 +247,16 @@ export const zhCN = {
   'panel.talentNote': '天赋等级含命座与队友加成。技能倍率在出招时结算。',
   'panel.dmgAndSpeed': '伤害与攻速加成',
   'panel.sourcesTitle': '开场属性来源',
-  'panel.sourcesNote': '{name}在前台，尚未行动。攻击白值包含武器。下列加成已计入上方面板，需出招、命中或触发反应的效果另算。',
+  'panel.sourcesNote':
+    '{name}在前台，尚未行动。攻击白值包含武器。下列加成已计入上方面板，需出招、命中或触发反应的效果另算。',
   'panel.editBuild': '编辑配装',
   'panel.weaponInfo': '{name} Lv.{lvl} · 精炼 {refine}',
 
   // Report remaining
   'report.tabsAria': '模拟结果',
   'report.moreAnalysis': '更多分析',
-  'report.snapshotNote': '这里按入选手法的起手角色计算。上方角色卡按队伍首位在前台计算。命中时的动态加成可在逐击详情中查看。',
+  'report.snapshotNote':
+    '这里按入选手法的起手角色计算。上方角色卡按队伍首位在前台计算。命中时的动态加成可在逐击详情中查看。',
   'report.damageSources': '伤害来源 · DPS',
   'report.rankingTitle': '候选手法对比',
   'report.waitNote': '引擎记录到等待或限制（{warns}），耗时已计入。',

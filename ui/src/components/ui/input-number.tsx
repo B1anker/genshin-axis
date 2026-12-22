@@ -79,7 +79,9 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
         <button
           type="button"
           tabIndex={-1}
-          aria-label={decrementLabel ?? (ariaLabel ? t('input.decrementLabel', { label: ariaLabel }) : t('input.decrement'))}
+          aria-label={
+            decrementLabel ?? (ariaLabel ? t('input.decrementLabel', { label: ariaLabel }) : t('input.decrement'))
+          }
           disabled={atMin}
           onClick={() => handleStep(-1)}
           className={cn(
@@ -112,7 +114,9 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
         <button
           type="button"
           tabIndex={-1}
-          aria-label={incrementLabel ?? (ariaLabel ? t('input.incrementLabel', { label: ariaLabel }) : t('input.increment'))}
+          aria-label={
+            incrementLabel ?? (ariaLabel ? t('input.incrementLabel', { label: ariaLabel }) : t('input.increment'))
+          }
           disabled={atMax}
           onClick={() => handleStep(1)}
           className={cn(

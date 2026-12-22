@@ -190,9 +190,7 @@ export function timelineHitLabel(hit: Hit, char: { id: string }) {
   const label = (element ?? '') + hitSourceLabel(hit, char)
   const state = critState(hit)
   const crit =
-    state === 'neutral'
-      ? sharedHitNote(hit)
-      : translate(locale, state ? 'analysis.crit' : 'analysis.nonCrit')
+    state === 'neutral' ? sharedHitNote(hit) : translate(locale, state ? 'analysis.crit' : 'analysis.nonCrit')
   return [label, fmt(hit.damage), crit].filter(Boolean).join(' · ')
 }
 

@@ -226,9 +226,7 @@ export function HitEvidencePanel({
         <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-0.5 tabular-nums text-muted-foreground">
           {t('analysis.atFrame', { frame: hit.frame })}
           {hit.sourceFrame != null && hit.sourceFrame !== hit.frame && (
-            <span className="ml-1 text-muted-foreground">
-              {t('hitEv.snapshotFrame', { frame: hit.sourceFrame })}
-            </span>
+            <span className="ml-1 text-muted-foreground">{t('hitEv.snapshotFrame', { frame: hit.sourceFrame })}</span>
           )}
         </span>
 
@@ -340,9 +338,11 @@ export function HitEvidencePanel({
                           {t('hitEv.weight', { pct: Number.isFinite(p.mult) ? percent(p.mult) : '—' })}
                         </span>
                         <span className="text-[11px] tabular-nums text-muted-foreground">
-                          {Number.isFinite(p.em) ? t('hitEv.emShort', { val: numeric.format(p.em) }) : t('hitEv.emMissing')} ·{' '}
-                          {Number.isFinite(p.cr) ? t('hitEv.crShort', { pct: percent(p.cr) }) : t('hitEv.crMissing')} ·{' '}
-                          {Number.isFinite(p.cd) ? t('hitEv.cdShort', { pct: percent(p.cd) }) : t('hitEv.cdMissing')}
+                          {Number.isFinite(p.em)
+                            ? t('hitEv.emShort', { val: numeric.format(p.em) })
+                            : t('hitEv.emMissing')}{' '}
+                          · {Number.isFinite(p.cr) ? t('hitEv.crShort', { pct: percent(p.cr) }) : t('hitEv.crMissing')}{' '}
+                          · {Number.isFinite(p.cd) ? t('hitEv.cdShort', { pct: percent(p.cd) }) : t('hitEv.cdMissing')}
                         </span>
                         <span className="ml-auto inline-flex items-center gap-1.5 tabular-nums font-semibold text-primary">
                           {p.crit && (

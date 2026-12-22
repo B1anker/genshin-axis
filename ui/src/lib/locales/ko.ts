@@ -147,7 +147,8 @@ export const ko: Messages = {
   'notice.failedCandidates': '후보 {count}개 실행 실패로 순위에서 제외됨. {details}',
   'notice.incompleteChars': '{names}의 일부 메커니즘이 아직 구현되지 않았습니다.',
   'notice.diffConditions': '전투 조건 또는 로테이션 설정이 대조군과 달라 DPS에 영향을 줄 수 있습니다.',
-  'notice.engineMismatch': '대조군은 {base}, 현재는 {current}을(를) 사용 중이며 엔진 차이가 결과에 영향을 줄 수 있습니다.',
+  'notice.engineMismatch':
+    '대조군은 {base}, 현재는 {current}을(를) 사용 중이며 엔진 차이가 결과에 영향을 줄 수 있습니다.',
   'notice.legacyEngine': '구버전 엔진',
   'boot.wasmUnavailable': 'WASM 엔진을 사용할 수 없습니다. `bun run build:wasm` 실행 후 새로고침하세요.',
   'boot.runtimeError': '엔진 버전을 읽을 수 없습니다. 로컬 서버를 확인하고 새로고침하세요.',
@@ -249,18 +250,21 @@ export const ko: Messages = {
   'panel.talentNote': '특성 레벨은 별자리 및 파티 보너스를 포함합니다. 배율은 발동 시 계산됩니다.',
   'panel.dmgAndSpeed': '피해 및 공격 속도 보너스',
   'panel.sourcesTitle': '시작 스탯 출처',
-  'panel.sourcesNote': '{name}이(가) 행동 전 온필드 상태입니다. 기초 공격력은 무기를 포함하며 동적 버프는 별도 계산됩니다.',
+  'panel.sourcesNote':
+    '{name}이(가) 행동 전 온필드 상태입니다. 기초 공격력은 무기를 포함하며 동적 버프는 별도 계산됩니다.',
   'panel.editBuild': '세팅 편집',
   'panel.weaponInfo': '{name} Lv.{lvl} · {refine}재련',
 
   // Report remaining
   'report.tabsAria': '시뮬레이션 결과',
   'report.moreAnalysis': '더 보기',
-  'report.snapshotNote': '선택된 로테이션 시작 캐릭터 기준입니다. 상단 카드는 1번 슬롯 기준이며 동적 버프는 피해 상세에서 확인하세요.',
+  'report.snapshotNote':
+    '선택된 로테이션 시작 캐릭터 기준입니다. 상단 카드는 1번 슬롯 기준이며 동적 버프는 피해 상세에서 확인하세요.',
   'report.damageSources': '피해 출처 · DPS',
   'report.rankingTitle': '로테이션 비교',
   'report.waitNote': '엔진이 대기/제한을 기록했습니다 ({warns}). 소요 시간이 포함되었습니다.',
-  'report.timelineReplayNote': '{reason} 타임라인은 단일 시뮬레이션 결과이며 실제 시전은 에너지와 쿨타임에 따라 달라집니다.',
+  'report.timelineReplayNote':
+    '{reason} 타임라인은 단일 시뮬레이션 결과이며 실제 시전은 에너지와 쿨타임에 따라 달라집니다.',
   'report.baselineSummary': '대조군 {names} · {dps} DPS',
   'report.iterSummary': '{count}회 평균 · 중앙 50% {q1} – {q3}',
   'report.rivalCompare': '{name} 온필드 최고 후보보다 파티 평균 DPS가 {diff} 높습니다.{similar}',

@@ -216,7 +216,9 @@ function StatsTab({ best, chars }) {
                 .map(([key, v]) => (
                   <TableRow key={key}>
                     <TableCell>
-                      {localizeReaction(key, locale) === key ? t('report.otherReaction') : localizeReaction(key, locale)}{' '}
+                      {localizeReaction(key, locale) === key
+                        ? t('report.otherReaction')
+                        : localizeReaction(key, locale)}{' '}
                       · {dec(v)}
                     </TableCell>
                     {best.characters.map((c) => (
@@ -489,7 +491,8 @@ function RankingTab({ data, chars }) {
         </div>
         <p className="text-xs text-muted-foreground">
           {data.engine} · {t('rank.version')} <code title={data.version}>{data.version?.slice(0, 12)}</code>
-          {' · '}{t('rank.firstSeed')} {data.optimization?.firstSeed} · {t('rank.sampleSeed')} {data.sample?.seed}
+          {' · '}
+          {t('rank.firstSeed')} {data.optimization?.firstSeed} · {t('rank.sampleSeed')} {data.sample?.seed}
         </p>
         {data.optimization?.diagnostics?.length > 0 && (
           <details className="text-xs text-muted-foreground">
@@ -501,9 +504,7 @@ function RankingTab({ data, chars }) {
                   {d.failed ? t('rank.diagFailed') : !d.traced ? t('rank.diagNoTrace') : ''}
                 </li>
               ))}
-              <li>
-                {t('rank.diagSample', { dps: fmt(data.sample.dps), total: fmt(data.sample.totalDamage) })}
-              </li>
+              <li>{t('rank.diagSample', { dps: fmt(data.sample.dps), total: fmt(data.sample.totalDamage) })}</li>
             </ul>
           </details>
         )}

@@ -38,7 +38,9 @@ function stageTooltip(stage: any, idx: number, hit: any) {
   const lines = [`${stage.label}：${idx === 0 ? exact : `${stage.op}${exact}`}`]
   if (c) {
     if (stage.label === '普通增伤' && Number.isFinite(c.ele_per) && Number.isFinite(c.bonus_dmg)) {
-      const elem = elementNames[hit.element] ? localizeElement(hit.element, locale) : translate(locale, 'hit.elemPrefix')
+      const elem = elementNames[hit.element]
+        ? localizeElement(hit.element, locale)
+        : translate(locale, 'hit.elemPrefix')
       lines.push(
         translate(locale, 'hitCard.tipDmgBonus', {
           elem,

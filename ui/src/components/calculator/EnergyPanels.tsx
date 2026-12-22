@@ -267,8 +267,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
   }
 
   const missed = filtered.filter(isPending).length
-  const scope =
-    actor === '' ? t('energy.scope.all') : t('energy.scope.one', { name: chars[Number(actor)].name })
+  const scope = actor === '' ? t('energy.scope.all') : t('energy.scope.one', { name: chars[Number(actor)].name })
 
   function reset() {
     setKind('')
@@ -417,7 +416,9 @@ const qLabel = (mode) => translate(getLocale(), `timeline.q.${mode}`)
 const independentQ = (mode) => mode === 'symphony' || mode === 'apex'
 const cdOf = (q) => Math.max(0, q.until - q.frame)
 const shortfall = (q) =>
-  q.value < q.need ? translate(getLocale(), 'timeline.q.shortfall', { amount: Math.ceil((q.need - q.value) * 100) / 100 }) : ''
+  q.value < q.need
+    ? translate(getLocale(), 'timeline.q.shortfall', { amount: Math.ceil((q.need - q.value) * 100) / 100 })
+    : ''
 const reasonOf = (q) => {
   const locale = getLocale()
   const waiting = q.charges < 1 && !independentQ(q.mode)
@@ -654,7 +655,11 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                       {q.cast && (
                         <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[#607582]">
                           {q.drain != null && (
-                            <QJumpBtn frame={q.drain} text={t('energy.burst.drain', { time: seconds(q.drain) })} onJump={onJump} />
+                            <QJumpBtn
+                              frame={q.drain}
+                              text={t('energy.burst.drain', { time: seconds(q.drain) })}
+                              onJump={onJump}
+                            />
                           )}
                           {q.cdStart != null ? (
                             <>

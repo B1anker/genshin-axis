@@ -179,9 +179,7 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
           )}
         >
           <span className="col-span-2 text-left text-xs text-muted-foreground md:col-span-1">
-            {r.t == null
-              ? t('audit.rec.simPrefix', { t: seconds(r.simT ?? r.before?.simT, t) })
-              : seconds(r.t, t)}
+            {r.t == null ? t('audit.rec.simPrefix', { t: seconds(r.simT ?? r.before?.simT, t) }) : seconds(r.t, t)}
           </span>
           <span className="col-span-4 row-start-1 text-left md:col-span-1 md:row-start-auto">
             <b className={cn('transition-colors', open ? 'text-primary' : 'group-hover:text-primary')}>{r.name}</b>{' '}
@@ -229,7 +227,9 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
             {delta == null ? t('audit.rec.status.' + status) : signed(Math.round(delta))}
           </span>
           <span className="col-span-2 row-start-2 flex items-center justify-end gap-1.5 text-xs text-muted-foreground md:col-span-1 md:row-start-auto">
-            <span>{averageMode && r.observed != null ? t('audit.rec.pairedRunsCount', { counts }) : critText(r, t)}</span>
+            <span>
+              {averageMode && r.observed != null ? t('audit.rec.pairedRunsCount', { counts }) : critText(r, t)}
+            </span>
             <ChevronRight className={cn('size-3.5 shrink-0 transition-transform duration-150', open && 'rotate-90')} />
           </span>
         </button>
@@ -855,9 +855,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-2">
                 {[
                   { label: t('audit.rec.barVideoRead'), val: reported, type: 'video' },
-                  ...(before
-                    ? [{ label: t('audit.rec.barBeforeNatural'), val: before.mean, type: 'previous' }]
-                    : []),
+                  ...(before ? [{ label: t('audit.rec.barBeforeNatural'), val: before.mean, type: 'previous' }] : []),
                   { label: t('audit.rec.barNatural', { label: afterLabel }), val: mean, type: 'natural' },
                 ].map((item) => {
                   const diff = relative(item.val, reported)
@@ -1197,7 +1195,9 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => downloadCsv(probeCsv((base.legacy ?? base).rows, checks), t('audit.rec.gapsCsvName'))}
+                      onClick={() =>
+                        downloadCsv(probeCsv((base.legacy ?? base).rows, checks), t('audit.rec.gapsCsvName'))
+                      }
                     >
                       <Download className="size-3.5" />
                       {t('audit.rec.gapsExportBtn')}
@@ -1301,7 +1301,9 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               size="sm"
               className="ml-auto"
               disabled={!selectedRows.length}
-              onClick={() => downloadCsv(rowsCsv(selectedRows, scenarioName), t('audit.rec.hitsCsvName', { name: scenarioName }))}
+              onClick={() =>
+                downloadCsv(rowsCsv(selectedRows, scenarioName), t('audit.rec.hitsCsvName', { name: scenarioName }))
+              }
             >
               <Download className="size-3.5" />
               {t('audit.rec.exportFilteredCsv')}

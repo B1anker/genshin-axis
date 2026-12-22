@@ -74,7 +74,11 @@ export function HitDetailRow({
       }
       add(t('hit.math.auraAfter'), auraText(after), String)
       if (triggers.length) {
-        add(t('hit.math.triggers'), `${names[hit.index]} · ${triggers.map(reactionName).join(t('timeline.scope.listSep'))}`, String)
+        add(
+          t('hit.math.triggers'),
+          `${names[hit.index]} · ${triggers.map(reactionName).join(t('timeline.scope.listSep'))}`,
+          String,
+        )
       }
     }
     if (!c) return rows

@@ -511,7 +511,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     commitChange(
       { ...state, team: nextTeam, driver: nextDriver, ...(nextEmptyById ? { emptyById: nextEmptyById } : {}) },
       andRun,
-      label || (prev.id !== buildCopy.id ? t('app.replacedSlot', { slot: slotIndex + 1, name: findChar(buildCopy.id)?.name ?? '' }) : ''),
+      label ||
+        (prev.id !== buildCopy.id
+          ? t('app.replacedSlot', { slot: slotIndex + 1, name: findChar(buildCopy.id)?.name ?? '' })
+          : ''),
     )
   }
 
@@ -561,7 +564,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
       msgs.push(
         t('notice.failedCandidates', {
           count: result.failed.length,
-          details: result.failed.map((x) => `${findChar(x.driver)?.name ?? x.driver} · ${x.title} ${x.error}`).join(' / '),
+          details: result.failed
+            .map((x) => `${findChar(x.driver)?.name ?? x.driver} · ${x.title} ${x.error}`)
+            .join(' / '),
         }),
       )
     }
@@ -1215,9 +1220,7 @@ async function boot() {
   if (!runtime || runtime.error || (wasm && !runtime.wasm)) {
     document.getElementById('root').textContent =
       runtime?.error ||
-      (wasm
-        ? translate(getLocale(), 'boot.wasmUnavailable')
-        : translate(getLocale(), 'boot.runtimeError'))
+      (wasm ? translate(getLocale(), 'boot.wasmUnavailable') : translate(getLocale(), 'boot.runtimeError'))
     return
   }
   let videoTeam = null

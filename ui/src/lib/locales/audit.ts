@@ -90,11 +90,13 @@ const zhCN: Record<string, string> = {
   'audit.ice.rangeNote': '自然暴击 P10–P90 范围　固定轴 {fixed} DPS，动态轴 {adaptive} DPS。',
   'audit.ice.ciNote': '同种子配对，动态轴与固定轴的平均 DPS 差为 {diff}，95% 置信区间为 {lo} 至 {hi}。',
   'audit.ice.ciIncludesZero': '区间含 0，尚无法确定哪种手法更高。',
-  'audit.ice.holdoutNote': '另用 {count} 组新种子复测，固定轴平均 {fixed} DPS，动态轴平均 {adaptive} DPS，差值 {diff}。',
+  'audit.ice.holdoutNote':
+    '另用 {count} 组新种子复测，固定轴平均 {fixed} DPS，动态轴平均 {adaptive} DPS，差值 {diff}。',
   'audit.ice.holdout6QNote': '冰神开出 6 次 Q 的场数从 {from} 场变为 {to} 场。',
   'audit.ice.downloadPolicyJson': '下载动态对照数据',
   'audit.ice.missesToggle': '查看动态轴仍漏掉的 {n} 次 Q',
-  'audit.ice.missesNote': '下表取该轮最后一次尝试开 Q 的模拟帧。西风次数统计本轮开始至该帧，后续满能时间只追踪到本轮结束。',
+  'audit.ice.missesNote':
+    '下表取该轮最后一次尝试开 Q 的模拟帧。西风次数统计本轮开始至该帧，后续满能时间只追踪到本轮结束。',
   'audit.ice.colSeed': '种子',
   'audit.ice.colCycle': '轮次',
   'audit.ice.colCheckFrame': '检查帧',
@@ -170,7 +172,8 @@ const zhCN: Record<string, string> = {
     '录像 30 帧/秒，模拟 60 帧/秒。按木桩计时对齐，F 为各自从 0 起算的帧号。录像中的西风触发根据在场暴击和冷却推断，技能每批 5 颗按角色机制估算。画面无法核实每颗球的到达帧、接球人和能量变化。',
   'audit.energy.supportFavTitle': '辅助 Q 录像帧与模拟西风判定（前台 {n} 击）',
   'audit.energy.supportFavVideo': '录像 · {alyosha} Q 首次显示冷却 F{af}　{danica} Q 特写 F{df}',
-  'audit.energy.supportFavNote': '模拟只列西风持有者在前台时的命中。两把精 5 西风各有 6 秒冷却，每把武器同帧多击只可触发一次。',
+  'audit.energy.supportFavNote':
+    '模拟只列西风持有者在前台时的命中。两把精 5 西风各有 6 秒冷却，每把武器同帧多击只可触发一次。',
   'audit.energy.colSimHit': '模拟命中',
   'audit.energy.colSkillDmgCrit': '技能 · 伤害 · 暴击',
   'audit.energy.colFavVerdict': '西风判定',
@@ -281,7 +284,8 @@ const zhCN: Record<string, string> = {
   'audit.hits.colVerifiedDmg': '复核伤害',
   'audit.hits.panelEvidenceFrame': '面板证据帧 {frame}',
   'audit.hits.fieldTitle': '极星辉域 · {same} / {total} 个周期层数相同',
-  'audit.hits.fieldNote': '按第几次刷新配对。原片为 30 帧/秒，模拟为 60 帧/秒。相邻两次层数不变时只列取样帧。增伤栏可晚于图标刷新，不能直接当作生效时刻。',
+  'audit.hits.fieldNote':
+    '按第几次刷新配对。原片为 30 帧/秒，模拟为 60 帧/秒。相邻两次层数不变时只列取样帧。增伤栏可晚于图标刷新，不能直接当作生效时刻。',
   'audit.hits.colIconFrame': '原片图标帧',
   'audit.hits.colStatFrame': '增伤栏帧',
   'audit.hits.colSimFrame': '模拟帧',
@@ -393,7 +397,8 @@ const zhCN: Record<string, string> = {
   'audit.video.outliersLabel': '仅看误差 ≥ 5% 或未匹配',
   'audit.video.hitsExplain':
     '按同角色、技能和序号比对，冰神 Q 按前后 2 秒内唯一命中匹配。仅按已标注的暴击状态换算非共享单击，整队 DPS 保留原始结果。帧差按 {fps} 帧/秒换算，正数表示较晚，偏移超过 {maxOffset} 秒标记错位。展开可看原始值。',
-  'audit.video.iceHitsNote': '下表为固定轴角色修正前后对照。录像开场达妮卡攻击力 2,837，战报面板为 2,473。模拟从零能量、无前轮增益开始。',
+  'audit.video.iceHitsNote':
+    '下表为固定轴角色修正前后对照。录像开场达妮卡攻击力 2,837，战报面板为 2,473。模拟从零能量、无前轮增益开始。',
   'audit.video.viewEnergyLink': '查看每轮 Q 前的逐帧充能',
   'audit.video.colVideoCrit': '视频判暴',
   'audit.video.colFrameDelta': '帧差',
@@ -407,7 +412,8 @@ const zhCN: Record<string, string> = {
   'audit.video.sourceVideo': '原视频',
   'audit.video.teamSwitchAria': '切换实测队伍',
   'audit.video.legacyExperimentsToggle': '手法优化实验（旧版基线）',
-  'audit.video.legacyExperimentsNote': '以下实验沿用旧引擎和旧版录像读数。多场平均 DPS 只用于比较手法，命中时间和伤害以上方原片标注为准。',
+  'audit.video.legacyExperimentsNote':
+    '以下实验沿用旧引擎和旧版录像读数。多场平均 DPS 只用于比较手法，命中时间和伤害以上方原片标注为准。',
   'audit.video.downloadFixedAxis': '下载固定轴',
   'audit.video.footerNote': '非官方模拟工具 · 基于公开录像复现，配装与按键时机可能存在误差 · ',
   'audit.video.downloadResults': '下载录像对照数据',
@@ -489,7 +495,8 @@ const zhCN: Record<string, string> = {
   'audit.rec.colTrialLayers': '校时层数',
   'audit.rec.normalCryoDmg': '普通冰伤',
   'audit.rec.timing4992Lead': '49.92 秒仍有偏差。',
-  'audit.rec.timing4992Body': '将解封判定再提前 4 个模拟帧，这一击会变成 {val}。但第三轮解封会更早，和录像偏差更大，未采用。',
+  'audit.rec.timing4992Body':
+    '将解封判定再提前 4 个模拟帧，这一击会变成 {val}。但第三轮解封会更早，和录像偏差更大，未采用。',
   'audit.rec.timingSummaryNote':
     '按每击双暴计算的期望为 {expected} DPS，三次六命追击全暴的 {c6Count} 场平均为 {c6Mean} DPS。校时后，{hitCount} 次共同命中的加权绝对误差为 {wape}%（沿用先前推断的暴击档，其余按种子 1）。共 {complete}/{total} 场放出全部大招。',
   'audit.rec.timingBlockedNote': '第 {seed} 场在第 {frame} 帧仅有 {val}/{need} 能量，少开一次大招，仍计入均值。',
@@ -504,7 +511,8 @@ const zhCN: Record<string, string> = {
   'audit.rec.scen.cal.note': '保持严格版的动作与时机，仅把辉域计时改为录像测得的 3,910 毫秒。',
   'audit.rec.scen.rev.name': '复核手法',
   'audit.rec.scen.rev.dur': '3,910 毫秒',
-  'audit.rec.scen.rev.note': '沿用校准后的辉域计时，补记一次第五段普攻起手取消，另有 5 处输入时机各校正 4 个模拟帧。差异包含手法变化。',
+  'audit.rec.scen.rev.note':
+    '沿用校准后的辉域计时，补记一次第五段普攻起手取消，另有 5 处输入时机各校正 4 个模拟帧。差异包含手法变化。',
   'audit.rec.scen.leg.name': '交叉验证前',
   'audit.rec.scen.leg.dur': '4 秒',
   'audit.rec.scen.leg.note': '保留上次的原轴与旧引擎结果，便于复核当时三击全暴的 38 场。下载的配置与严格复现相同。',
@@ -512,8 +520,10 @@ const zhCN: Record<string, string> = {
     '只统计各版三次六命追击全暴的场次。{beforePart}{afterPrefix}{count} 场，入选种子可能不同。每击按配对场次求均值，额外命中仅列种子 1。',
   'audit.rec.legend.c6Before': '修前 {count} 场、',
   'audit.rec.legend.c6AfterPrefix': '修后 ',
-  'audit.rec.legend.avg': '每击仅统计 {iterations} 场中与原片配对成功的场次，分母逐击变化，不能相加还原全队均值。额外命中仍按单场列出。',
-  'audit.rec.legend.tier': '自然单场取种子 {seed}，{beforePart}{seedDps} DPS。表内按{mode}档位诊断，未判断时保留自然单场值。',
+  'audit.rec.legend.avg':
+    '每击仅统计 {iterations} 场中与原片配对成功的场次，分母逐击变化，不能相加还原全队均值。额外命中仍按单场列出。',
+  'audit.rec.legend.tier':
+    '自然单场取种子 {seed}，{beforePart}{seedDps} DPS。表内按{mode}档位诊断，未判断时保留自然单场值。',
   'audit.rec.legend.tierBefore': '修前 {dps}、修后 ',
   'audit.rec.legend.tierSame': '同一',
   'audit.rec.legend.tierDmg': '伤害',
@@ -559,13 +569,15 @@ const zhCN: Record<string, string> = {
   'audit.rec.hitsBreakdown': '逐击对照',
   'audit.rec.hitsObserved': '原片 {count} 跳。',
   'audit.rec.hitsBeforeSummary': '修前配对 {paired}，缺失 {missing}，额外 {extra}。',
-  'audit.rec.hitsAfterSummary': '{label}配对 {paired}，缺失 {missing}，额外 {extra}。其中 {inferred} 跳可推断是否暴击，{unresolved} 跳未判断。',
+  'audit.rec.hitsAfterSummary':
+    '{label}配对 {paired}，缺失 {missing}，额外 {extra}。其中 {inferred} 跳可推断是否暴击，{unresolved} 跳未判断。',
   'audit.rec.wapeTitle': '逐击加权绝对误差',
   'audit.rec.wapeBothPaired': '两版均配对 {n} 跳　',
   'audit.rec.wapeFixedTier': '其中固定暴击档位 {n} 跳　',
   'audit.rec.wapeExplain': '修前 → 修后。各击诊断伤害与原片差值的绝对值之和 ÷ 同组原片伤害之和。',
   'audit.rec.burstCountTitle': '大招次数',
-  'audit.rec.burstCountNote': '{label} {complete} / {total} 场与录像一致，这些场次平均 {mean} DPS。自然均值保留所有场次。',
+  'audit.rec.burstCountNote':
+    '{label} {complete} / {total} 场与录像一致，这些场次平均 {mean} DPS。自然均值保留所有场次。',
   'audit.rec.notesToggle': '核验说明与限制',
   'audit.rec.keyHitsTitle': '关键命中',
   'audit.rec.viewHudBtn': '查看 {n} 处画面对照',
@@ -588,7 +600,8 @@ const zhCN: Record<string, string> = {
   'audit.rec.gapsCsvName': '原片与独立实验逐击对照',
   'audit.rec.gapsExportBtn': '导出独立实验逐击对照',
   'audit.rec.gapsEvidenceToggle': '查看原片战报和图标变化',
-  'audit.rec.gapsLogNote': '战报按从左到右、从上到下排列。原片帧依次为 917、938、1,001、1,087、1,666、1,834、1,877、2,408。右栏是反应记录，同一击可以出现两条反应。',
+  'audit.rec.gapsLogNote':
+    '战报按从左到右、从上到下排列。原片帧依次为 917、938、1,001、1,087、1,666、1,834、1,877、2,408。右栏是反应记录，同一击可以出现两条反应。',
   'audit.rec.gapsLogAlt': '八个时刻的伤害和反应战报',
   'audit.rec.gapsClockNote': '第 1,802、1,803、1,806、1,807、1,825、1,842 帧。星形图标先从 4 变 5，面板随后变为 33%。',
   'audit.rec.gapsClockAlt': '六帧辉域图标与增伤面板',
@@ -605,7 +618,8 @@ const zhCN: Record<string, string> = {
   'audit.rec.basis.c6': '三击全暴组',
   'audit.rec.hitsCsvName': '原片逐击对照-{name}',
   'audit.rec.exportFilteredCsv': '导出筛选结果 CSV',
-  'audit.rec.legendTail': '偏差以原片为基准，{defaultPart}最低伤害优先取原片。展开可看原片日志出现的帧，帧号从 0 起，不能视为起手帧。',
+  'audit.rec.legendTail':
+    '偏差以原片为基准，{defaultPart}最低伤害优先取原片。展开可看原片日志出现的帧，帧号从 0 起，不能视为起手帧。',
   'audit.rec.legendDefaultAfter': '筛选与排序默认看修后，',
   'audit.rec.filterSource': '伤害来源',
   'audit.rec.allSources': '全部来源',
@@ -712,11 +726,13 @@ const en: Record<string, string> = {
   'audit.ice.rowFixed': 'Fixed',
   'audit.ice.rowAdaptive': 'Adaptive',
   'audit.ice.pairedIntro': 'Adaptive vs fixed: ',
-  'audit.ice.pairedBody': '. Of the {missed} runs that missed a Q, {recovered} recovered to 6Q; of the {full} full runs, {lostText}.',
+  'audit.ice.pairedBody':
+    '. Of the {missed} runs that missed a Q, {recovered} recovered to 6Q; of the {full} full runs, {lostText}.',
   'audit.ice.pairedLost': '{lost} dropped below 6Q',
   'audit.ice.pairedKeptAll': 'all stayed at 6Q',
   'audit.ice.pairedRemaining': 'Others: {text}.',
-  'audit.ice.adaptiveCaveat': 'The adaptive rotation alters action and funnel timing, so differences from a single recording are not model error.',
+  'audit.ice.adaptiveCaveat':
+    'The adaptive rotation alters action and funnel timing, so differences from a single recording are not model error.',
   'audit.ice.pairedMissing': 'Adaptive comparison has not been generated or does not match this fixed-rotation batch.',
   'audit.ice.whyGap': 'Why do fixed rotation and live recording differ?',
   'audit.ice.gapIntro': 'The Cryo Archon cast 6 Qs in the recording. Favonius procs and funnel timing vary.',
@@ -727,7 +743,8 @@ const en: Record<string, string> = {
   'audit.ice.groupUnder6': 'Under 6 Q · {n} runs',
   'audit.ice.group6': 'Full 6 Q · {n} runs',
   'audit.ice.groupFilm': 'Film crit-matched · 1 run',
-  'audit.ice.filmNote': 'Only this run matches the crit outcomes of {n} hits from the recording; excluded from the natural mean.',
+  'audit.ice.filmNote':
+    'Only this run matches the crit outcomes of {n} hits from the recording; excluded from the natural mean.',
   'audit.ice.filmMissing': 'Crit-matched replay does not match the current config or is not generated yet.',
   'audit.ice.compareSeedLink': 'Compare fixed vs adaptive frame by frame · Seed {seed}',
   'audit.ice.downloadAdaptive': 'Download Adaptive',
@@ -738,7 +755,8 @@ const en: Record<string, string> = {
   'audit.ice.rangeNote': 'Natural-crit P10–P90 range: Fixed {fixed} DPS, Adaptive {adaptive} DPS.',
   'audit.ice.ciNote': 'Paired on identical seeds, adaptive minus fixed averages {diff} DPS (95% CI: {lo} to {hi}).',
   'audit.ice.ciIncludesZero': 'The interval includes 0, so it is inconclusive which rotation is higher.',
-  'audit.ice.holdoutNote': 'Holdout check on {count} new seeds: Fixed {fixed} DPS, Adaptive {adaptive} DPS (diff {diff}).',
+  'audit.ice.holdoutNote':
+    'Holdout check on {count} new seeds: Fixed {fixed} DPS, Adaptive {adaptive} DPS (diff {diff}).',
   'audit.ice.holdout6QNote': '6Q runs changed from {from} to {to}.',
   'audit.ice.downloadPolicyJson': 'Download policy JSON',
   'audit.ice.missesToggle': 'Show {n} missed Qs in adaptive rotation',
@@ -818,7 +836,8 @@ const en: Record<string, string> = {
     'Recording is 30 FPS; simulation is 60 FPS. Aligned to dummy timer with F counted from 0. Live Favonius procs are inferred from on-field crits and cooldown; skill batches of 5 are estimated by kit rules. Exact particle arrival frame, catcher, and energy deltas cannot be verified from video.',
   'audit.energy.supportFavTitle': 'Support Q frames & simulated Favonius checks ({n} on-field hits)',
   'audit.energy.supportFavVideo': 'Live · {alyosha} Q CD first visible F{af}  {danica} Q zoom F{df}',
-  'audit.energy.supportFavNote': 'Lists only hits while a Favonius holder is on field. Both R5 Favonius weapons have a 6s CD; multiple same-frame hits can proc once.',
+  'audit.energy.supportFavNote':
+    'Lists only hits while a Favonius holder is on field. Both R5 Favonius weapons have a 6s CD; multiple same-frame hits can proc once.',
   'audit.energy.colSimHit': 'Sim hit',
   'audit.energy.colSkillDmgCrit': 'Skill · Damage · CRIT',
   'audit.energy.colFavVerdict': 'Favonius',
@@ -829,7 +848,8 @@ const en: Record<string, string> = {
   'audit.energy.simDetails': 'Sim ledger',
   'audit.energy.charEnergyAria': 'Inspect character energy',
   'audit.energy.cycleEnergyRange': 'Start {open} → End {close}',
-  'audit.energy.receiptNote': 'Dummy time {from} to {to}. Grouped by settlement time; expand for full team energy. On-field column shows field state and ER for the selected character.',
+  'audit.energy.receiptNote':
+    'Dummy time {from} to {to}. Grouped by settlement time; expand for full team energy. On-field column shows field state and ER for the selected character.',
   'audit.energy.checksAndSwapsTitle': '{who} Q checks & casts ({qCount}) · Team swaps ({swapCount})',
   'audit.energy.whoOnField': '{who} on-field',
   'audit.energy.colPickupSettle': 'Catch / Settle',
@@ -903,7 +923,8 @@ const en: Record<string, string> = {
   'audit.hits.wapeBefore': 'Before {val}',
   'audit.hits.totalBiasAfter': 'Total DMG bias (after)',
   'audit.hits.comparableNote': 'Compares only hits matched in both versions with matching CRIT state.',
-  'audit.hits.wapeExplain': 'WAPE sums absolute per-hit errors divided by comparable live total. Total bias lets opposite errors cancel.',
+  'audit.hits.wapeExplain':
+    'WAPE sums absolute per-hit errors divided by comparable live total. Total bias lets opposite errors cancel.',
   'audit.hits.fullRunTitle': 'Full-Run Hits & Damage',
   'audit.hits.fullRunMeta': '{duration}s · Includes unmatched hits',
   'audit.hits.colRecordedExpected': 'Logged / Total',
@@ -914,7 +935,8 @@ const en: Record<string, string> = {
   'audit.hits.pillMatched': 'Matched',
   'audit.hits.pillVideoOnly': 'Live only',
   'audit.hits.pillSimOnly': 'Sim only',
-  'audit.hits.alyoshaNote': 'Only this audit restores the 2 residual Alyosha ATK stacks observed on the opening active character.',
+  'audit.hits.alyoshaNote':
+    'Only this audit restores the 2 residual Alyosha ATK stacks observed on the opening active character.',
   'audit.hits.burstsTitle': 'Archon {countWord} Q · Panel Audit',
   'audit.hits.sixWord': '6×',
   'audit.hits.burstsNote':
@@ -927,7 +949,8 @@ const en: Record<string, string> = {
   'audit.hits.colVerifiedDmg': 'Verified DMG',
   'audit.hits.panelEvidenceFrame': 'HUD frame {frame}',
   'audit.hits.fieldTitle': 'Polestar Field · {same} / {total} cycles match',
-  'audit.hits.fieldNote': 'Paired by refresh order. Video is 30 FPS; simulation is 60 FPS. Unchanged consecutive readings show sampled frames only.',
+  'audit.hits.fieldNote':
+    'Paired by refresh order. Video is 30 FPS; simulation is 60 FPS. Unchanged consecutive readings show sampled frames only.',
   'audit.hits.colIconFrame': 'Icon frame',
   'audit.hits.colStatFrame': 'Stat frame',
   'audit.hits.colSimFrame': 'Sim frame',
@@ -935,7 +958,8 @@ const en: Record<string, string> = {
   'audit.hits.colSimStacks': 'Sim stacks',
   'audit.hits.sampleSuffix': ' (sample)',
   'audit.hits.sensitivityTitle': 'Impact of each mechanic fix on per-hit WAPE',
-  'audit.hits.sensitivityNote': 'Reverts one fix at a time on common matched hits. Effects interact and do not sum linearly.',
+  'audit.hits.sensitivityNote':
+    'Reverts one fix at a time on common matched hits. Effects interact and do not sum linearly.',
   'audit.hits.hitsUnit': '{n} hits',
   'audit.hits.withoutLabel': 'Without {val}',
   'audit.hits.withLabel': 'With {val}',
@@ -991,7 +1015,8 @@ const en: Record<string, string> = {
   'audit.video.cryoShort': ' (Cryo)',
   'audit.video.actionCount': '{prefix}After · Seed {seed} · {count} actions',
   'audit.video.fixedPrefix': 'Fixed · ',
-  'audit.video.actionsNote': 'Times are simulated input seconds from rotation start. Actions depend on energy and cooldown, so hits may land later.',
+  'audit.video.actionsNote':
+    'Times are simulated input seconds from rotation start. Actions depend on energy and cooldown, so hits may land later.',
   'audit.video.noActions': 'No actions recorded',
   'audit.video.initialNote': 'Frame 0 · Talents include constellation bonuses. Gear restored from video stat totals.',
   'audit.video.warmupNote': 'Includes {frames} warmup frames (60 FPS) before rotation start.',
@@ -1029,7 +1054,8 @@ const en: Record<string, string> = {
   'audit.video.qGroupCount': ' ({count} runs)',
   'audit.video.medianText': 'Showing {shown} / {total} · Median abs error {median}',
   'audit.video.legacySummaryToggle': 'Fixed · Before/After, personal DMG & Q count',
-  'audit.video.legacySummaryNote': 'Compares character kit/damage fixes only, using the same energy model and fixed rotation.',
+  'audit.video.legacySummaryNote':
+    'Compares character kit/damage fixes only, using the same energy model and fixed rotation.',
   'audit.video.tabsAria': 'Replay data',
   'audit.video.tabHits': 'Hit Comparison',
   'audit.video.tabActions': 'Action Timeline',
@@ -1038,23 +1064,27 @@ const en: Record<string, string> = {
   'audit.video.outliersLabel': 'Error ≥ 5% or unmatched only',
   'audit.video.hitsExplain':
     'Matched by character, skill, and ordinal; Archon Q matches uniquely within ±2s. Only marked non-shared hits are normalized by crit. Frame delta uses {fps} FPS (positive = later, >{maxOffset}s = timing mismatch).',
-  'audit.video.iceHitsNote': 'Compares fixed-rotation before/after fixes. Recording opened with Danica ATK 2,837 vs report 2,473. Simulation starts with 0 energy and no prior buffs.',
+  'audit.video.iceHitsNote':
+    'Compares fixed-rotation before/after fixes. Recording opened with Danica ATK 2,837 vs report 2,473. Simulation starts with 0 energy and no prior buffs.',
   'audit.video.viewEnergyLink': 'View frame-by-frame energy before each Q',
   'audit.video.colVideoCrit': 'Video CRIT',
   'audit.video.colFrameDelta': 'Delta',
   'audit.video.emptyHits': 'No annotations match the current filter',
   'audit.video.extraBuildTitle': 'Recording builds & opening stats',
   'audit.video.extraReplayTitle': 'Fixed replay · {actions} actions · {casts} Qs',
-  'audit.video.extraReplayNote': 'Inputs inferred from recording. Seed {seed} reproduces the same burst count. Energy, CD, and animation locks are enforced by the engine.',
+  'audit.video.extraReplayNote':
+    'Inputs inferred from recording. Seed {seed} reproduces the same burst count. Energy, CD, and animation locks are enforced by the engine.',
   'audit.video.loadInCalc': 'Load in Calculator',
   'audit.video.downloadAudit': 'Download hit JSON',
   'audit.video.downloadConfig': 'Download config',
   'audit.video.sourceVideo': 'Source Video',
   'audit.video.teamSwitchAria': 'Switch validated team',
   'audit.video.legacyExperimentsToggle': 'Rotation experiments (legacy baseline)',
-  'audit.video.legacyExperimentsNote': 'Uses legacy engine and older readings. Multi-run mean DPS compares rotations only; prefer the hit audit above for exact hits.',
+  'audit.video.legacyExperimentsNote':
+    'Uses legacy engine and older readings. Multi-run mean DPS compares rotations only; prefer the hit audit above for exact hits.',
   'audit.video.downloadFixedAxis': 'Download fixed axis',
-  'audit.video.footerNote': 'Unofficial simulation tool · Reconstructed from public recordings; gear and timing may have errors · ',
+  'audit.video.footerNote':
+    'Unofficial simulation tool · Reconstructed from public recordings; gear and timing may have errors · ',
   'audit.video.downloadResults': 'Download comparison JSON',
   'audit.video.loading': 'Loading validation data…',
   'audit.video.loadError': 'Failed to load validation data. Run `bun run validate:video` and refresh.',
@@ -1096,7 +1126,8 @@ const en: Record<string, string> = {
   'audit.rec.hudAtk': 'HUD ATK',
   'audit.rec.hudCd': 'CRIT DMG',
   'audit.rec.unresolvedCritNote': 'CRIT undecided for this hit; diagnostic keeps natural single value.',
-  'audit.rec.trialDisclaimer': 'Simulated CRIT/non-CRIT tiers are for diagnosis only and cannot confirm live CRIT state.',
+  'audit.rec.trialDisclaimer':
+    'Simulated CRIT/non-CRIT tiers are for diagnosis only and cannot confirm live CRIT state.',
   'audit.rec.onlyVideoLayersNatural': 'Using natural single',
   'audit.rec.onlyVideoLayersInferred': 'Using inferred CRIT tier',
   'audit.rec.onlyVideoLayersBody': ', swapping only live stack count: ',
@@ -1119,7 +1150,8 @@ const en: Record<string, string> = {
   'audit.rec.timingGroupAria': 'Timing calibration variant',
   'audit.rec.timingBtnCancel': 'Calibrated · Add N5 cancel',
   'audit.rec.timingBtnOrig': 'Calibrated · Original 95 steps',
-  'audit.rec.timingSwitchNote': 'Switches this section only. Keeps original builds and 95 input times; calibrated parameters apply only to this recording.',
+  'audit.rec.timingSwitchNote':
+    'Switches this section only. Keeps original builds and 95 input times; calibrated parameters apply only to this recording.',
   'audit.rec.kpiLiveDps': 'Live DPS',
   'audit.rec.kpiOrigMean': 'Original 160-run mean',
   'audit.rec.kpiTrialMean': 'Calibrated 160-run mean',
@@ -1133,22 +1165,27 @@ const en: Record<string, string> = {
   'audit.rec.colTrialLayers': 'Cal stacks',
   'audit.rec.normalCryoDmg': 'Normal Cryo',
   'audit.rec.timing4992Lead': '49.92s still differs. ',
-  'audit.rec.timing4992Body': 'Advancing Unseal by 4 more sim frames changes this hit to {val}, but shifts cycle 3 too early, so it was not adopted.',
+  'audit.rec.timing4992Body':
+    'Advancing Unseal by 4 more sim frames changes this hit to {val}, but shifts cycle 3 too early, so it was not adopted.',
   'audit.rec.timingSummaryNote':
     'Expected DPS assuming full double-crit is {expected}; the {c6Count} all-3-C6-crit runs average {c6Mean} DPS. After calibration, {hitCount} common hits have {wape}% WAPE (using inferred tiers, seed 1 otherwise). {complete}/{total} runs cast all bursts.',
-  'audit.rec.timingBlockedNote': 'Run #{seed} had only {val}/{need} energy at F{frame}, missing one burst (still included in mean).',
+  'audit.rec.timingBlockedNote':
+    'Run #{seed} had only {val}/{need} energy at F{frame}, missing one burst (still included in mean).',
   'audit.rec.timingEvidenceToggle': 'View frame-by-frame evidence & buff shifts',
   'audit.rec.timingEvidenceBody':
     'Frame 1691 shows weapon buff expired (ATK 5,002.65 → 4,792.02). After 49.92s freeze, +210.63 returned while Unseal buff expired (−216.62), net −5.99. Frame 1707 shows 4,786.03 ATK and −46.8% CRIT DMG. HUD lags behind damage logs.',
   'audit.rec.scen.strict.name': 'Strict replay',
   'audit.rec.scen.strict.dur': '4s',
-  'audit.rec.scen.strict.note': 'Keeps original rotation and 4s Polestar timer to isolate mechanic fixes under identical inputs.',
+  'audit.rec.scen.strict.note':
+    'Keeps original rotation and 4s Polestar timer to isolate mechanic fixes under identical inputs.',
   'audit.rec.scen.cal.name': 'Calibrated field',
   'audit.rec.scen.cal.dur': '3,910 ms',
-  'audit.rec.scen.cal.note': 'Keeps strict actions and timing, changing only the Polestar timer to the measured 3,910 ms.',
+  'audit.rec.scen.cal.note':
+    'Keeps strict actions and timing, changing only the Polestar timer to the measured 3,910 ms.',
   'audit.rec.scen.rev.name': 'Reviewed rotation',
   'audit.rec.scen.rev.dur': '3,910 ms',
-  'audit.rec.scen.rev.note': 'Uses calibrated Polestar timer, adds the missed N5 startup cancel, and adjusts 5 input timings by 4 sim frames each.',
+  'audit.rec.scen.rev.note':
+    'Uses calibrated Polestar timer, adds the missed N5 startup cancel, and adjusts 5 input timings by 4 sim frames each.',
   'audit.rec.scen.leg.name': 'Pre-cross-check',
   'audit.rec.scen.leg.dur': '4s',
   'audit.rec.scen.leg.note': 'Preserves previous axis and engine output for comparing the earlier 38 all-3-crit runs.',
@@ -1156,8 +1193,10 @@ const en: Record<string, string> = {
     'Includes only runs where all three C6 follow-ups crit. {beforePart}{afterPrefix}{count} runs; seeds may differ. Per-hit uses mean of paired runs; extras show seed 1.',
   'audit.rec.legend.c6Before': 'Before {count}, ',
   'audit.rec.legend.c6AfterPrefix': 'After ',
-  'audit.rec.legend.avg': 'Each hit averages only the runs (of {iterations}) that paired with the recording, so denominators vary per hit. Extras show a single run.',
-  'audit.rec.legend.tier': 'Natural single uses seed {seed} ({beforePart}{seedDps} DPS). Table shows {mode} tier diagnostic, keeping natural value when undecided.',
+  'audit.rec.legend.avg':
+    'Each hit averages only the runs (of {iterations}) that paired with the recording, so denominators vary per hit. Extras show a single run.',
+  'audit.rec.legend.tier':
+    'Natural single uses seed {seed} ({beforePart}{seedDps} DPS). Table shows {mode} tier diagnostic, keeping natural value when undecided.',
   'audit.rec.legend.tierBefore': 'Before {dps}, After ',
   'audit.rec.legend.tierSame': 'shared',
   'audit.rec.legend.tierDmg': 'damage',
@@ -1177,8 +1216,10 @@ const en: Record<string, string> = {
   'audit.rec.c6VsLive': 'vs live {val}',
   'audit.rec.c6P10P90': '10th–90th percentile',
   'audit.rec.c6AtOrAbove': 'At or above live',
-  'audit.rec.c6Note': 'Filtered by engine-recorded C6 follow-up crits; other hits roll normally. Both Archon bursts in the recording were near non-CRIT tier.',
-  'audit.rec.c6DoubleMiss': 'Only {n} runs in this group also missed both burst crits, averaging {mean} DPS ({pct}). Tiny sample, for reference only.',
+  'audit.rec.c6Note':
+    'Filtered by engine-recorded C6 follow-up crits; other hits roll normally. Both Archon bursts in the recording were near non-CRIT tier.',
+  'audit.rec.c6DoubleMiss':
+    'Only {n} runs in this group also missed both burst crits, averaging {mean} DPS ({pct}). Tiny sample, for reference only.',
   'audit.rec.simCountMeta': '{duration} · {each}{count} sims',
   'audit.rec.eachPrefix': 'each ',
   'audit.rec.meanVsLive': '{label}mean vs live {pct}',
@@ -1197,19 +1238,22 @@ const en: Record<string, string> = {
   'audit.rec.actorGear': '{weapon} R{refine} · {set}',
   'audit.rec.diagTitle': 'Single-run tier diagnostic DPS',
   'audit.rec.diagNote': 'The recording does not label every hit crit. After pairing by source, element, and time, ',
-  'audit.rec.diagBoth': 'both versions share the pre-fix inferred crit tier. Undecided hits keep their natural single value.',
+  'audit.rec.diagBoth':
+    'both versions share the pre-fix inferred crit tier. Undecided hits keep their natural single value.',
   'audit.rec.diagSingle': 'crit is inferred from damage tier; undecided hits keep natural value.',
   'audit.rec.diagTail': ' For diagnostics only; includes extra sim hits, does not impute missing damage.',
   'audit.rec.hitsBreakdown': 'Hit comparison',
   'audit.rec.hitsObserved': 'Live {count} hits. ',
   'audit.rec.hitsBeforeSummary': 'Before: paired {paired}, missing {missing}, extra {extra}. ',
-  'audit.rec.hitsAfterSummary': '{label}Paired {paired}, missing {missing}, extra {extra}. {inferred} crit-inferred, {unresolved} undecided.',
+  'audit.rec.hitsAfterSummary':
+    '{label}Paired {paired}, missing {missing}, extra {extra}. {inferred} crit-inferred, {unresolved} undecided.',
   'audit.rec.wapeTitle': 'Per-hit WAPE',
   'audit.rec.wapeBothPaired': 'Common paired {n} hits  ',
   'audit.rec.wapeFixedTier': 'Fixed CRIT tier {n} hits  ',
   'audit.rec.wapeExplain': 'Before → After. Sum of |diag - live| divided by sum of live DMG.',
   'audit.rec.burstCountTitle': 'Burst count',
-  'audit.rec.burstCountNote': '{label}{complete} / {total} runs match live burst count (mean {mean} DPS). Natural mean keeps all runs.',
+  'audit.rec.burstCountNote':
+    '{label}{complete} / {total} runs match live burst count (mean {mean} DPS). Natural mean keeps all runs.',
   'audit.rec.notesToggle': 'Notes & limitations',
   'audit.rec.keyHitsTitle': 'Key hits',
   'audit.rec.viewHudBtn': 'View {n} HUD comparisons',
@@ -1220,22 +1264,27 @@ const en: Record<string, string> = {
   'audit.rec.fieldCheckBody':
     'At {time}, live icon showed {videoLayers} stacks vs {label} {simLayers}. Keeping inferred CRIT tier and swapping only the field mult: {compared} × {target} ÷ {field} ≈ {estimate}, ~{diff} from live {observed}. Not counted in DPS.',
   'audit.rec.freezeToggle': 'View cycle 2 freeze & ATK shift',
-  'audit.rec.freezeNote1': 'The video shows Frozen, Stellar Conduct + Wet, then Frozen again. These icons alone cannot prove exact same-frame aura order.',
+  'audit.rec.freezeNote1':
+    'The video shows Frozen, Stellar Conduct + Wet, then Frozen again. These icons alone cannot prove exact same-frame aura order.',
   'audit.rec.freezeImgAlt': 'Recording crops showing Frozen, Stellar Conduct + Wet, and Frozen again',
   'audit.rec.freezeCap1': 'Frame 1,531 · Frozen',
   'audit.rec.freezeCap2': 'Frame 1,625 · Wet',
   'audit.rec.freezeCap3': 'Frame 1,699 · Frozen',
-  'audit.rec.freezeNote2': 'From frame 1,690 to 1,707, Archon ATK dropped 5,002.65 → 4,792.02 → 4,786.03, and CRIT DMG 320.04% → 273.24%. HUD refresh lags.',
+  'audit.rec.freezeNote2':
+    'From frame 1,690 to 1,707, Archon ATK dropped 5,002.65 → 4,792.02 → 4,786.03, and CRIT DMG 320.04% → 273.24%. HUD refresh lags.',
   'audit.rec.crossAria': 'Cross validation',
   'audit.rec.gapsToggle': 'Historical · 5 missed hits, 2 extras & field drop pre-cross-check',
   'audit.rec.gapsCsvName': 'live-vs-independent-experiments',
   'audit.rec.gapsExportBtn': 'Export experiment hit comparison',
   'audit.rec.gapsEvidenceToggle': 'View live log & icon sequence',
-  'audit.rec.gapsLogNote': 'Ordered left-to-right, top-to-bottom. Frames: 917, 938, 1,001, 1,087, 1,666, 1,834, 1,877, 2,408.',
+  'audit.rec.gapsLogNote':
+    'Ordered left-to-right, top-to-bottom. Frames: 917, 938, 1,001, 1,087, 1,666, 1,834, 1,877, 2,408.',
   'audit.rec.gapsLogAlt': 'Damage and reaction logs at eight timestamps',
-  'audit.rec.gapsClockNote': 'Frames 1,802, 1,803, 1,806, 1,807, 1,825, 1,842. Star icon changed 4 → 5 before panel reached 33%.',
+  'audit.rec.gapsClockNote':
+    'Frames 1,802, 1,803, 1,806, 1,807, 1,825, 1,842. Star icon changed 4 → 5 before panel reached 33%.',
   'audit.rec.gapsClockAlt': 'Six frames of Polestar icon and DMG bonus panel',
-  'audit.rec.gapsElemNote': '53.40s Cryo hit applied 1U. 54.24s single Electro hit logged two Stellar Conduct reactions.',
+  'audit.rec.gapsElemNote':
+    '53.40s Cryo hit applied 1U. 54.24s single Electro hit logged two Stellar Conduct reactions.',
   'audit.rec.gapsElemAlt': 'Live Cryo application and Stellar Conduct logs',
   'audit.rec.actionsToggle': 'Rotation & action frames',
   'audit.rec.actionsBadge': '{n} actions',
@@ -1248,7 +1297,8 @@ const en: Record<string, string> = {
   'audit.rec.basis.c6': 'All-3-crit',
   'audit.rec.hitsCsvName': 'recording-hits-{name}',
   'audit.rec.exportFilteredCsv': 'Export filtered CSV',
-  'audit.rec.legendTail': 'Bias is relative to live. {defaultPart}Minimum damage prioritizes live value. Expand for log frame (0-indexed).',
+  'audit.rec.legendTail':
+    'Bias is relative to live. {defaultPart}Minimum damage prioritizes live value. Expand for log frame (0-indexed).',
   'audit.rec.legendDefaultAfter': 'Filters/sort default to After. ',
   'audit.rec.filterSource': 'Source',
   'audit.rec.allSources': 'All sources',
@@ -1355,14 +1405,17 @@ const ko: Record<string, string> = {
   'audit.ice.rowFixed': '고정 사이클',
   'audit.ice.rowAdaptive': '동적 사이클',
   'audit.ice.pairedIntro': '동적 vs 고정: ',
-  'audit.ice.pairedBody': '. Q가 부족했던 {missed}회 중 {recovered}회가 6회로 복구되었고, 원래 6회였던 {full}회 중 {lostText}.',
+  'audit.ice.pairedBody':
+    '. Q가 부족했던 {missed}회 중 {recovered}회가 6회로 복구되었고, 원래 6회였던 {full}회 중 {lostText}.',
   'audit.ice.pairedLost': '{lost}회는 미달',
   'audit.ice.pairedKeptAll': '모두 유지',
   'audit.ice.pairedRemaining': '나머지 {text}.',
-  'audit.ice.adaptiveCaveat': '동적 사이클은 행동과 입자 수급 타이밍을 바꾸므로 단일 영상과의 차이는 모델 오차와 같지 않습니다.',
+  'audit.ice.adaptiveCaveat':
+    '동적 사이클은 행동과 입자 수급 타이밍을 바꾸므로 단일 영상과의 차이는 모델 오차와 같지 않습니다.',
   'audit.ice.pairedMissing': '동적 비교 데이터가 생성되지 않았거나 현재 고정 배치와 맞지 않습니다.',
   'audit.ice.whyGap': '고정 사이클과 실전은 왜 차이가 날까요?',
-  'audit.ice.gapIntro': '영상에서 얼음 신은 Q를 6회 사용했습니다. 페보니우스 발동과 입자 수급 타이밍에 변동이 있습니다.',
+  'audit.ice.gapIntro':
+    '영상에서 얼음 신은 Q를 6회 사용했습니다. 페보니우스 발동과 입자 수급 타이밍에 변동이 있습니다.',
   'audit.ice.gapWithMissedPrefix': 'Q가 부족한 ',
   'audit.ice.gapWithMissedLower': '를 포함하면 평균이 6Q 그룹보다 {gap} DPS 낮습니다.',
   'audit.ice.gapWithMissedHigher': '를 포함하면 평균이 6Q 그룹보다 {gap} DPS 높습니다.',
@@ -1375,7 +1428,8 @@ const ko: Record<string, string> = {
   'audit.ice.compareSeedLink': '고정 vs 동적 프레임 비교 · 시드 {seed}',
   'audit.ice.downloadAdaptive': '동적 사이클 다운로드',
   'audit.ice.viewAdaptiveDetails': '동적 규칙 및 재검증 결과 보기',
-  'audit.ice.trainingNote': '별도의 {count}개 시드에서 평균 파티 DPS 기준으로 {candidates}개 후보 중 하나를 선택했습니다.',
+  'audit.ice.trainingNote':
+    '별도의 {count}개 시드에서 평균 파티 DPS 기준으로 {candidates}개 후보 중 하나를 선택했습니다.',
   'audit.ice.meanQNote': '평균 얼음 신 Q: 고정 {fixed}회, 동적 {adaptive}회.',
   'audit.ice.rangeNote': '자연 치명타 P10–P90 범위: 고정 {fixed} DPS, 동적 {adaptive} DPS.',
   'audit.ice.ciNote': '동일 시드 쌍 비교 차이 {diff} DPS (95% CI: {lo} ~ {hi}).',
@@ -1675,7 +1729,8 @@ const ko: Record<string, string> = {
   'audit.video.tabInitial': '초기 스탯',
   'audit.video.filterCharAria': '캐릭터별 필터',
   'audit.video.outliersLabel': '오차 ≥ 5% 또는 미일치만',
-  'audit.video.hitsExplain': '동일 캐릭터, 스킬, 순번으로 비교합니다. 프레임 차이는 {fps}fps 기준, {maxOffset}초 초과 시 시차 표시.',
+  'audit.video.hitsExplain':
+    '동일 캐릭터, 스킬, 순번으로 비교합니다. 프레임 차이는 {fps}fps 기준, {maxOffset}초 초과 시 시차 표시.',
   'audit.video.iceHitsNote': '고정 사이클 수정 전후 비교입니다. 에너지 0에서 시작합니다.',
   'audit.video.viewEnergyLink': '각 Q 전 프레임별 에너지 보기',
   'audit.video.colVideoCrit': '영상 치명타',
@@ -1749,9 +1804,11 @@ const ko: Record<string, string> = {
   'audit.rec.timingCsvKey': '프레임재검토-핵심타격',
   'audit.rec.timingCsvKeyBtn': '핵심 타격',
   'audit.rec.timingCard1Title': '10.68초 · 갱신이 추격보다 빠름',
-  'audit.rec.timingCard1Body': '원본 513프레임 6중첩, 516프레임 피해. 기존 F{origHit} 명중 후 F{origPulse} 갱신(4중첩). {period}초 주기 적용 시 F{trialPulse} 정산으로 계수 1.60 → 1.70.',
+  'audit.rec.timingCard1Body':
+    '원본 513프레임 6중첩, 516프레임 피해. 기존 F{origHit} 명중 후 F{origPulse} 갱신(4중첩). {period}초 주기 적용 시 F{trialPulse} 정산으로 계수 1.60 → 1.70.',
   'audit.rec.timingCard2Title': '50.19–51.51초 · 해봉 시작 지연',
-  'audit.rec.timingCard2Body': 'F1449 스킬로 5타 취소. 보완 시 해봉이 F{origUnseal} → F{motionUnseal}로 당겨져 8초 버프 종료가 {origEnd} → {motionEnd}로 이동.',
+  'audit.rec.timingCard2Body':
+    'F1449 스킬로 5타 취소. 보완 시 해봉이 F{origUnseal} → F{motionUnseal}로 당겨져 8초 버프 종료가 {origEnd} → {motionEnd}로 이동.',
   'audit.rec.timingGroupAria': '보정 사이클 선택',
   'audit.rec.timingBtnCancel': '보정 · 5타 시작 추가',
   'audit.rec.timingBtnOrig': '보정 · 기존 95단계',
@@ -1770,10 +1827,12 @@ const ko: Record<string, string> = {
   'audit.rec.normalCryoDmg': '일반 얼음',
   'audit.rec.timing4992Lead': '49.92초 편차 유지. ',
   'audit.rec.timing4992Body': '해봉을 4프레임 앞당기면 {val}가 되나 3라운드가 너무 빨라져 미채택.',
-  'audit.rec.timingSummaryNote': '쌍치명 기대 {expected} DPS, 3연 치명타 {c6Count}회 평균 {c6Mean} DPS. {hitCount}타 WAPE {wape}%. {complete}/{total}회 전 궁극기 시전.',
+  'audit.rec.timingSummaryNote':
+    '쌍치명 기대 {expected} DPS, 3연 치명타 {c6Count}회 평균 {c6Mean} DPS. {hitCount}타 WAPE {wape}%. {complete}/{total}회 전 궁극기 시전.',
   'audit.rec.timingBlockedNote': '{seed}번 시드 F{frame} 에너지 {val}/{need}로 Q 1회 누락.',
   'audit.rec.timingEvidenceToggle': '원본 프레임 증거 및 버프 변화 보기',
-  'audit.rec.timingEvidenceBody': '1691프레임 무기 버프 만료(5,002.65 → 4,792.02). 1707프레임 4,786.03, 치피 46.8% 하락.',
+  'audit.rec.timingEvidenceBody':
+    '1691프레임 무기 버프 만료(5,002.65 → 4,792.02). 1707프레임 4,786.03, 치피 46.8% 하락.',
   'audit.rec.scen.strict.name': '엄격 재현',
   'audit.rec.scen.strict.dur': '4초',
   'audit.rec.scen.strict.note': '기존 사이클과 4초 휘역 타이머 유지.',
@@ -1836,7 +1895,8 @@ const ko: Record<string, string> = {
   'audit.rec.hitsBreakdown': '타격 비교',
   'audit.rec.hitsObserved': '원본 {count}타. ',
   'audit.rec.hitsBeforeSummary': '수정 전 매칭 {paired}, 누락 {missing}, 추가 {extra}. ',
-  'audit.rec.hitsAfterSummary': '{label}매칭 {paired}, 누락 {missing}, 추가 {extra}. 추정 {inferred}, 미판단 {unresolved}.',
+  'audit.rec.hitsAfterSummary':
+    '{label}매칭 {paired}, 누락 {missing}, 추가 {extra}. 추정 {inferred}, 미판단 {unresolved}.',
   'audit.rec.wapeTitle': '타격별 가중 절대 오차',
   'audit.rec.wapeBothPaired': '양쪽 매칭 {n}타  ',
   'audit.rec.wapeFixedTier': '고정 치명타 {n}타  ',
@@ -1850,7 +1910,8 @@ const ko: Record<string, string> = {
   'audit.rec.fieldLine': '휘역  원본 {video} · 시뮬 {before}{after}',
   'audit.rec.unresolvedShort': '치명타 미판단, 자연값 유지',
   'audit.rec.fieldCheckToggle': '극성 휘역 중첩 영향 확인 방법',
-  'audit.rec.fieldCheckBody': '{time}: 원본 {videoLayers} vs {label} {simLayers}. {compared} × {target} ÷ {field} ≈ {estimate}, 원본 {observed}와 {diff} 차이.',
+  'audit.rec.fieldCheckBody':
+    '{time}: 원본 {videoLayers} vs {label} {simLayers}. {compared} × {target} ÷ {field} ≈ {estimate}, 원본 {observed}와 {diff} 차이.',
   'audit.rec.freezeToggle': '2라운드 빙결 및 공격력 변화 보기',
   'audit.rec.freezeNote1': '빙결 → 성 초전도+습기 → 재빙결 순으로 표시됩니다.',
   'audit.rec.freezeImgAlt': '빙결, 성 초전도 및 습기, 재빙결 원본 캡처',
@@ -1987,11 +2048,13 @@ const ja: Record<string, string> = {
   'audit.ice.rowFixed': '固定軸',
   'audit.ice.rowAdaptive': '動的軸',
   'audit.ice.pairedIntro': '動的軸 vs 固定軸：',
-  'audit.ice.pairedBody': '。Q不足だった{missed}回のうち{recovered}回が6回に回復、満タンだった{full}回のうち{lostText}。',
+  'audit.ice.pairedBody':
+    '。Q不足だった{missed}回のうち{recovered}回が6回に回復、満タンだった{full}回のうち{lostText}。',
   'audit.ice.pairedLost': '{lost}回は未達',
   'audit.ice.pairedKeptAll': 'すべて維持',
   'audit.ice.pairedRemaining': '残り {text}。',
-  'audit.ice.adaptiveCaveat': '動的軸は行動と粒子回収タイミングを変えるため、単一動画との差はモデル誤差ではありません。',
+  'audit.ice.adaptiveCaveat':
+    '動的軸は行動と粒子回収タイミングを変えるため、単一動画との差はモデル誤差ではありません。',
   'audit.ice.pairedMissing': '動的比較データが未生成、または現在の固定軸バッチと一致しません。',
   'audit.ice.whyGap': '固定軸と実機に差が出る理由',
   'audit.ice.gapIntro': '動画では氷神が6回Qを発動しています。西風発動と粒子回収タイミングに揺れがあります。',
@@ -2381,9 +2444,11 @@ const ja: Record<string, string> = {
   'audit.rec.timingCsvKey': 'フレーム再検証-重要命中',
   'audit.rec.timingCsvKeyBtn': '重要命中',
   'audit.rec.timingCard1Title': '10.68秒 · 更新が追撃より先行',
-  'audit.rec.timingCard1Body': '動画F513で6層、F516でダメ。原軸F{origHit}→F{origPulse}（4層）。{period}秒周期でF{trialPulse}決済、係数1.60→1.70。',
+  'audit.rec.timingCard1Body':
+    '動画F513で6層、F516でダメ。原軸F{origHit}→F{origPulse}（4層）。{period}秒周期でF{trialPulse}決済、係数1.60→1.70。',
   'audit.rec.timingCard2Title': '50.19–51.51秒 · 解封開始が遅延',
-  'audit.rec.timingCard2Body': 'F1449スキルで5段中断。補完でF{origUnseal}→F{motionUnseal}、8秒バフ終了 {origEnd}→{motionEnd}。',
+  'audit.rec.timingCard2Body':
+    'F1449スキルで5段中断。補完でF{origUnseal}→F{motionUnseal}、8秒バフ終了 {origEnd}→{motionEnd}。',
   'audit.rec.timingGroupAria': '校正手法切替',
   'audit.rec.timingBtnCancel': '校正 · 5段開始追加',
   'audit.rec.timingBtnOrig': '校正 · 原95手順',
@@ -2402,7 +2467,8 @@ const ja: Record<string, string> = {
   'audit.rec.normalCryoDmg': '通常氷ダメ',
   'audit.rec.timing4992Lead': '49.92秒に偏差あり。',
   'audit.rec.timing4992Body': '4F早めると{val}ですが3巡目がズレるため不採用。',
-  'audit.rec.timingSummaryNote': '両会心期待 {expected} DPS、3連会心 {c6Count}回平均 {c6Mean} DPS。{hitCount}撃 WAPE {wape}%。{complete}/{total}回全爆発。',
+  'audit.rec.timingSummaryNote':
+    '両会心期待 {expected} DPS、3連会心 {c6Count}回平均 {c6Mean} DPS。{hitCount}撃 WAPE {wape}%。{complete}/{total}回全爆発。',
   'audit.rec.timingBlockedNote': 'シード{seed} F{frame} エネルギー {val}/{need} で1回不足。',
   'audit.rec.timingEvidenceToggle': '動画フレーム証拠とバフ変化',
   'audit.rec.timingEvidenceBody': 'F1691で武器バフ終了（5,002.65→4,792.02）。F1707で4,786.03、会心ダメ46.8%低下。',
@@ -2482,7 +2548,8 @@ const ja: Record<string, string> = {
   'audit.rec.fieldLine': '輝域  動画{video} · シミュ{before}{after}',
   'audit.rec.unresolvedShort': '未判定、自然値維持',
   'audit.rec.fieldCheckToggle': '極星輝域層数の影響確認方法',
-  'audit.rec.fieldCheckBody': '{time}：動画{videoLayers}層 vs {label}{simLayers}層。{compared} × {target} ÷ {field} ≈ {estimate}（動画{observed}と{diff}差）。',
+  'audit.rec.fieldCheckBody':
+    '{time}：動画{videoLayers}層 vs {label}{simLayers}層。{compared} × {target} ÷ {field} ≈ {estimate}（動画{observed}と{diff}差）。',
   'audit.rec.freezeToggle': '2巡目の凍結と攻撃力変化を見る',
   'audit.rec.freezeNote1': '凍結 → 星超電導＋湿潤 → 再凍結の順に表示。',
   'audit.rec.freezeImgAlt': '凍結、星超電導と湿潤、再凍結の切り抜き',

@@ -127,7 +127,8 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
           </div>
           {renderCompareRow(t('audit.ice.rowLive'), actual, '1 / 1', 'real')}
           {renderCompareRow(t('audit.ice.rowFixed'), fixed.meanDps, `${fixedSix} / ${count}`, 'old')}
-          {dynamic && renderCompareRow(t('audit.ice.rowAdaptive'), dynamic.meanDps, `${six(dynamic)} / ${count}`, 'now')}
+          {dynamic &&
+            renderCompareRow(t('audit.ice.rowAdaptive'), dynamic.meanDps, `${six(dynamic)} / ${count}`, 'now')}
 
           {paired ? (
             <>
@@ -138,7 +139,9 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
                   missed: count - six(policy.baseline),
                   recovered: paired.recovered,
                   full: six(policy.baseline),
-                  lostText: paired.lost ? t('audit.ice.pairedLost', { lost: paired.lost }) : t('audit.ice.pairedKeptAll'),
+                  lostText: paired.lost
+                    ? t('audit.ice.pairedLost', { lost: paired.lost })
+                    : t('audit.ice.pairedKeptAll'),
                 })}
                 {remainingText ? t('audit.ice.pairedRemaining', { text: remainingText }) : ''}
               </p>

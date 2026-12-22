@@ -207,12 +207,8 @@ export function ImportDialog({
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="text-sm font-semibold text-foreground">
-                      {t('import.dropTitle')}
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      {t('import.dropDesc')}
-                    </p>
+                    <div className="text-sm font-semibold text-foreground">{t('import.dropTitle')}</div>
+                    <p className="text-xs text-muted-foreground">{t('import.dropDesc')}</p>
                   </div>
                   <input
                     ref={fileRef}
@@ -263,9 +259,7 @@ export function ImportDialog({
               <div className="rounded-xl border border-border bg-card p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <Globe className="size-4 text-primary" />
-                  <strong className="text-xs font-semibold text-foreground">
-                    {t('import.enkaTitle')}
-                  </strong>
+                  <strong className="text-xs font-semibold text-foreground">{t('import.enkaTitle')}</strong>
                   <Badge variant="secondary" className="text-[11px]">
                     {t('import.enkaBadge')}
                   </Badge>
@@ -288,9 +282,7 @@ export function ImportDialog({
                     {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
                     {fetchingUid ? t('import.fetching') : t('import.fetchShowcase')}
                   </Button>
-                  <span className="text-[11px] text-muted-foreground">
-                    {t('import.enkaNote')}
-                  </span>
+                  <span className="text-[11px] text-muted-foreground">{t('import.enkaNote')}</span>
                 </div>
               </div>
 
@@ -357,7 +349,8 @@ export function ImportDialog({
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                               <strong className="text-sm text-foreground">{c.name}</strong>
                               <span className="text-muted-foreground">
-                                Lv.{entry.build.level} · {t('card.consShort', { cons: entry.build.cons })} · {entry.build.talents.join('/')}
+                                Lv.{entry.build.level} · {t('card.consShort', { cons: entry.build.cons })} ·{' '}
+                                {entry.build.talents.join('/')}
                               </span>
                               <span className="text-foreground/85">
                                 {entry.weaponName} {t('card.refineShort', { refine: entry.build.refine })}
@@ -413,9 +406,7 @@ export function ImportDialog({
                   onChange={(e) => setRosterQuery(e.target.value)}
                   className="h-8 max-w-xs"
                 />
-                <span className="text-xs text-muted-foreground">
-                  {t('import.rosterHint')}
-                </span>
+                <span className="text-xs text-muted-foreground">{t('import.rosterHint')}</span>
                 {rosterEntries.length > 0 && (
                   <Button
                     variant="ghost"
@@ -444,14 +435,13 @@ export function ImportDialog({
                               {entry.source || t('import.customSource')}
                             </Badge>
                             {inTeamIdx >= 0 && (
-                              <Badge className="text-[10px]">
-                                {t('import.inTeamSlot', { slot: inTeamIdx + 1 })}
-                              </Badge>
+                              <Badge className="text-[10px]">{t('import.inTeamSlot', { slot: inTeamIdx + 1 })}</Badge>
                             )}
                           </div>
                           <div className="flex flex-wrap gap-x-2.5 text-muted-foreground">
                             <span>
-                              Lv.{entry.build.level} · {t('card.consShort', { cons: entry.build.cons })} · {entry.build.talents.join('/')}
+                              Lv.{entry.build.level} · {t('card.consShort', { cons: entry.build.cons })} ·{' '}
+                              {entry.build.talents.join('/')}
                             </span>
                             <span>
                               {w?.name} {t('card.refineShort', { refine: entry.build.refine })}

@@ -256,7 +256,8 @@ export const ja: Messages = {
   // Report remaining
   'report.tabsAria': '計算結果',
   'report.moreAnalysis': 'その他の分析',
-  'report.snapshotNote': '採用されたローテの先頭キャラ基準です。上段カードは1番目基準で、動的バフはダメージ明細で確認できます。',
+  'report.snapshotNote':
+    '採用されたローテの先頭キャラ基準です。上段カードは1番目基準で、動的バフはダメージ明細で確認できます。',
   'report.damageSources': 'ダメージ内訳 · DPS',
   'report.rankingTitle': 'ローテーション比較',
   'report.waitNote': '待機・制限が記録されました（{warns}）。所要時間は合計に含まれます。',

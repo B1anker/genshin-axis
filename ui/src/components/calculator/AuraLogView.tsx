@@ -312,7 +312,9 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 <span className="text-primary group-hover:underline">
                   {(h.frame / 60).toFixed(2)}s · {t('analysis.target', { id: h.target })}
                 </span>
-                <span className="text-muted-foreground">{t('aura.sunfell.before', { aura: auraText(h.aura?.before) })}</span>
+                <span className="text-muted-foreground">
+                  {t('aura.sunfell.before', { aura: auraText(h.aura?.before) })}
+                </span>
                 <b className={melted ? 'text-primary' : 'text-[#9b501d]'}>
                   {tag} · {fmt(h.damage)}
                 </b>
@@ -458,7 +460,9 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 </span>
                 <strong className="text-right font-semibold">
                   {fmt(h.damage)}
-                  {h.crit && <small className="block text-[11px] font-normal text-[#9b501d]">{t('analysis.crit')}</small>}
+                  {h.crit && (
+                    <small className="block text-[11px] font-normal text-[#9b501d]">{t('analysis.crit')}</small>
+                  )}
                 </strong>
               </button>
             )

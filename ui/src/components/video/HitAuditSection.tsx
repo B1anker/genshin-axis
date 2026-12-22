@@ -176,7 +176,9 @@ function AuditShotRow({ row: r, people }) {
         {r.mods?.length > 0 && (
           <div>
             {t('audit.hits.simMods', {
-              mods: r.mods.map((m) => (t('audit.hits.mod.' + m) !== 'audit.hits.mod.' + m ? t('audit.hits.mod.' + m) : m)).join(t('audit.common.listSep')),
+              mods: r.mods
+                .map((m) => (t('audit.hits.mod.' + m) !== 'audit.hits.mod.' + m ? t('audit.hits.mod.' + m) : m))
+                .join(t('audit.common.listSep')),
             })}
           </div>
         )}

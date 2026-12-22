@@ -106,8 +106,8 @@ function VideoEnergyReceipt({ e, r, who }) {
           <div key={i}>
             {who(x.id)}
             {x.active != null &&
-              `（${t(x.active ? 'audit.energy.onField' : 'audit.energy.offField')} · ${percent(x.er)}）`}　
-            {precise(x.pre)} → {precise(x.post)}　
+              `（${t(x.active ? 'audit.energy.onField' : 'audit.energy.offField')} · ${percent(x.er)}）`}
+            　{precise(x.pre)} → {precise(x.post)}　
             {t('audit.energy.receiptDetail', {
               amount: precise(x.amount),
               delta: precise(x.delta),
@@ -288,7 +288,9 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
             >
               <div className="flex items-baseline gap-1.5">
                 <span className="font-medium">{r.title}</span>
-                <small className="ml-auto text-xs text-muted-foreground">{t('audit.energy.totalQ', { n: count })}</small>
+                <small className="ml-auto text-xs text-muted-foreground">
+                  {t('audit.energy.totalQ', { n: count })}
+                </small>
               </div>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <b className="text-[22px] leading-tight">{fixed(w?.value)}</b>

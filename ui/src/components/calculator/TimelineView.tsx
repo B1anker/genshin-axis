@@ -618,15 +618,7 @@ const defaultCritExamples: HitExample[] = [
   ['moon', '', 'electro'],
 ]
 
-function CritExample({
-  state,
-  dark,
-  items,
-}: {
-  state: CritState
-  dark: boolean
-  items?: HitExample[]
-}) {
+function CritExample({ state, dark, items }: { state: CritState; dark: boolean; items?: HitExample[] }) {
   const visible = items && items.length > 0 ? items : defaultCritExamples
   return (
     <span className="inline-flex items-center gap-1">
@@ -822,10 +814,13 @@ export function TimelineView({
         const baseShape = s === 'hyperbloom' || s === 'burgeon' ? 'bloom' : s
         hasShapes.add(baseShape)
         if (s === 'bar' && hit.element) barElems.add(hit.element)
-        if (s === 'dot' && !firstDot) firstDot = [hit.element || 'pyro', hit.transformReaction || hit.reaction || 'overload']
+        if (s === 'dot' && !firstDot)
+          firstDot = [hit.element || 'pyro', hit.transformReaction || hit.reaction || 'overload']
         if (s === 'star' && hit.element) starElems.add(hit.element)
         if (s === 'moon') {
-          const rx = hit.reaction || (hit.element === 'dendro' ? 'lunarbloom' : hit.element === 'geo' ? 'lunarcrystallize' : 'lunarcharged')
+          const rx =
+            hit.reaction ||
+            (hit.element === 'dendro' ? 'lunarbloom' : hit.element === 'geo' ? 'lunarcrystallize' : 'lunarcharged')
           if (!moonEntries.has(rx)) moonEntries.set(rx, hit.element || 'electro')
         }
       }
@@ -1758,7 +1753,9 @@ export function TimelineView({
               <div className="flex min-w-[200px] flex-1 items-center gap-1.5">
                 <span className="shrink-0 font-semibold tabular-nums text-primary">
                   {clock(f)}{' '}
-                  <small className="font-normal text-muted-foreground">{t('analysis.frameCompact', { frame: f })}</small>
+                  <small className="font-normal text-muted-foreground">
+                    {t('analysis.frameCompact', { frame: f })}
+                  </small>
                 </span>
                 <Button
                   variant="outline"
@@ -2279,7 +2276,11 @@ export function TimelineView({
                           </button>
                         </HintTooltip>
                       </div>
-                      <div role="group" aria-label={t('timeline.buffKind.aria')} className="inline-flex flex-wrap items-center">
+                      <div
+                        role="group"
+                        aria-label={t('timeline.buffKind.aria')}
+                        className="inline-flex flex-wrap items-center"
+                      >
                         {buffKindChoices.map(([k, label]) => (
                           <button
                             key={k}
@@ -2823,101 +2824,99 @@ export function TimelineView({
                   {/* Live Burst status */}
                   {sample.energy && (
                     <div className="border-t border-border/70 pt-0.5">
-                      {[
-                        t('timeline.q.labelResource'),
-                        t('timeline.q.labelCd'),
-                        t('timeline.q.labelStatus'),
-                      ].map((rowLabel, rowKind) => (
-                        <div
-                          key={rowLabel}
-                          className="grid min-h-6 grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center border-b border-border/50 px-1.5 text-right"
-                        >
-                          <span className="text-left text-muted-foreground">{rowLabel}</span>
-                          {chars.map((c, i) => {
-                            const q = atFrame(trace.bursts[i], f)
-                            const inCast = sample.energy.players[i].pending.some(
-                              ([a, b]: [number, number]) => f >= a && f < b,
-                            )
-                            const small = qIndependent(q.mode)
-                            const seal = seals.find((e: any) => e.recipient === i && e.start <= f && f < e.end)
-                            if (rowKind === 0) {
-                              return (
-                                <span
-                                  key={c.id}
-                                  title={t('timeline.q.resourceTitle', {
-                                    resource: qResource(c.id),
-                                    value: Number(q.value.toFixed(2)),
-                                    max: q.max,
-                                    mode: qLabel(q.mode),
-                                    need: q.need,
-                                  })}
-                                  className="whitespace-nowrap pl-1 font-medium"
-                                >
-                                  <span>
-                                    {qCurrent(q)}/{q.max}
+                      {[t('timeline.q.labelResource'), t('timeline.q.labelCd'), t('timeline.q.labelStatus')].map(
+                        (rowLabel, rowKind) => (
+                          <div
+                            key={rowLabel}
+                            className="grid min-h-6 grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center border-b border-border/50 px-1.5 text-right"
+                          >
+                            <span className="text-left text-muted-foreground">{rowLabel}</span>
+                            {chars.map((c, i) => {
+                              const q = atFrame(trace.bursts[i], f)
+                              const inCast = sample.energy.players[i].pending.some(
+                                ([a, b]: [number, number]) => f >= a && f < b,
+                              )
+                              const small = qIndependent(q.mode)
+                              const seal = seals.find((e: any) => e.recipient === i && e.start <= f && f < e.end)
+                              if (rowKind === 0) {
+                                return (
+                                  <span
+                                    key={c.id}
+                                    title={t('timeline.q.resourceTitle', {
+                                      resource: qResource(c.id),
+                                      value: Number(q.value.toFixed(2)),
+                                      max: q.max,
+                                      mode: qLabel(q.mode),
+                                      need: q.need,
+                                    })}
+                                    className="whitespace-nowrap pl-1 font-medium"
+                                  >
+                                    <span>
+                                      {qCurrent(q)}/{q.max}
+                                    </span>
+                                    <div className="mt-0.5 h-[3px] w-full overflow-hidden rounded-full bg-muted">
+                                      <div
+                                        className={cn(
+                                          'h-full rounded-full transition-[width]',
+                                          q.value >= q.need
+                                            ? 'bg-emerald-600 dark:bg-emerald-400'
+                                            : 'bg-muted-foreground/50',
+                                        )}
+                                        style={{
+                                          width: `${Math.min(100, Math.max(0, (q.value / (q.max || 1)) * 100))}%`,
+                                        }}
+                                      />
+                                    </div>
                                   </span>
-                                  <div className="mt-0.5 h-[3px] w-full overflow-hidden rounded-full bg-muted">
-                                    <div
-                                      className={cn(
-                                        'h-full rounded-full transition-[width]',
-                                        q.value >= q.need
-                                          ? 'bg-emerald-600 dark:bg-emerald-400'
-                                          : 'bg-muted-foreground/50',
-                                      )}
-                                      style={{
-                                        width: `${Math.min(100, Math.max(0, (q.value / (q.max || 1)) * 100))}%`,
-                                      }}
-                                    />
-                                  </div>
-                                </span>
-                              )
-                            }
-                            if (rowKind === 1) {
+                                )
+                              }
+                              if (rowKind === 1) {
+                                return (
+                                  <span
+                                    key={c.id}
+                                    title={t('timeline.q.cdTitle', {
+                                      independent: small ? t('timeline.q.cdIndependent') : '',
+                                      endsAt: q.until > f ? t('timeline.q.cdEndsAt', { time: clock(q.until) }) : '',
+                                    })}
+                                    className="whitespace-nowrap font-medium"
+                                  >
+                                    {inCast ? t('timeline.q.pendingCd') : q.until > f ? clock(q.until - f) : '0s'}
+                                  </span>
+                                )
+                              }
+                              let statusText = inCast
+                                ? t('timeline.q.casting')
+                                : q.ready
+                                  ? q.mode === 'flash'
+                                    ? t('timeline.q.flashReady')
+                                    : small
+                                      ? t('timeline.q.smallReady')
+                                      : t('timeline.q.ready')
+                                  : q.charges < 1 && !small
+                                    ? t('timeline.q.cooling')
+                                    : qShortfall(q) || t('timeline.q.notReady')
+                              let statusCls =
+                                !inCast && q.ready
+                                  ? 'text-emerald-700 dark:text-emerald-400'
+                                  : !inCast && q.value < q.need
+                                    ? 'text-amber-700 dark:text-amber-400'
+                                    : ''
+                              if (seal) {
+                                const meter = atFrame(trace.seal ?? [], f)
+                                statusText = meter
+                                  ? t('timeline.q.sealedProgress', { progress: meter.progress, total: meter.total })
+                                  : t('timeline.q.sealed')
+                                statusCls = 'text-amber-700 dark:text-amber-400'
+                              }
                               return (
-                                <span
-                                  key={c.id}
-                                  title={t('timeline.q.cdTitle', {
-                                    independent: small ? t('timeline.q.cdIndependent') : '',
-                                    endsAt: q.until > f ? t('timeline.q.cdEndsAt', { time: clock(q.until) }) : '',
-                                  })}
-                                  className="whitespace-nowrap font-medium"
-                                >
-                                  {inCast ? t('timeline.q.pendingCd') : q.until > f ? clock(q.until - f) : '0s'}
+                                <span key={c.id} className={cn('whitespace-nowrap font-medium', statusCls)}>
+                                  {statusText}
                                 </span>
                               )
-                            }
-                            let statusText = inCast
-                              ? t('timeline.q.casting')
-                              : q.ready
-                                ? q.mode === 'flash'
-                                  ? t('timeline.q.flashReady')
-                                  : small
-                                    ? t('timeline.q.smallReady')
-                                    : t('timeline.q.ready')
-                                : q.charges < 1 && !small
-                                  ? t('timeline.q.cooling')
-                                  : qShortfall(q) || t('timeline.q.notReady')
-                            let statusCls =
-                              !inCast && q.ready
-                                ? 'text-emerald-700 dark:text-emerald-400'
-                                : !inCast && q.value < q.need
-                                  ? 'text-amber-700 dark:text-amber-400'
-                                  : ''
-                            if (seal) {
-                              const meter = atFrame(trace.seal ?? [], f)
-                              statusText = meter
-                                ? t('timeline.q.sealedProgress', { progress: meter.progress, total: meter.total })
-                                : t('timeline.q.sealed')
-                              statusCls = 'text-amber-700 dark:text-amber-400'
-                            }
-                            return (
-                              <span key={c.id} className={cn('whitespace-nowrap font-medium', statusCls)}>
-                                {statusText}
-                              </span>
-                            )
-                          })}
-                        </div>
-                      ))}
+                            })}
+                          </div>
+                        ),
+                      )}
                     </div>
                   )}
 
@@ -3057,7 +3056,9 @@ export function TimelineView({
                             'rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold not-italic tabular-nums text-foreground/85',
                           )}
                         >
-                          {t(`timeline.type.${k === 'energy' || k === 'aura' || (typeKeys as readonly string[]).includes(k) ? k : 'all'}`)}{' '}
+                          {t(
+                            `timeline.type.${k === 'energy' || k === 'aura' || (typeKeys as readonly string[]).includes(k) ? k : 'all'}`,
+                          )}{' '}
                           {count}
                         </i>
                       ))}
@@ -3099,11 +3100,7 @@ export function TimelineView({
                                     item.recipient != null && item.recipient !== item.source
                                       ? chars[item.recipient]?.name
                                       : ''
-                                  return [
-                                    by,
-                                    dst,
-                                    item.target != null ? t('analysis.target', { id: item.target }) : '',
-                                  ]
+                                  return [by, dst, item.target != null ? t('analysis.target', { id: item.target }) : '']
                                     .filter(Boolean)
                                     .join(' → ')
                                 })
@@ -3116,9 +3113,7 @@ export function TimelineView({
                                 ? (e.source != null ? chars[e.source].name + ' → ' : '') + t('timeline.scope.fullTeam')
                                 : [...effectNames].join(t('timeline.scope.listSep'))
                             const timeStr =
-                              e.end - e.start === 1
-                                ? t('timeline.live.instant')
-                                : `${clock(e.start)} – ${clock(e.end)}`
+                              e.end - e.start === 1 ? t('timeline.live.instant') : `${clock(e.start)} – ${clock(e.end)}`
                             return (
                               <button
                                 key={i}

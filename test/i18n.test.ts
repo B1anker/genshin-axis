@@ -27,8 +27,7 @@ afterEach(() => {
   setLocale('zh-CN', false)
 })
 
-const placeholders = (text: string) =>
-  [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
 test('all locale bundles share identical keys, non-empty values, and matching placeholders', () => {
   const bundles = [
@@ -95,7 +94,11 @@ test('domain localizers cover elements, reactions, presets, and tiers', () => {
 
   for (const tier of teamTierPresets) {
     for (const code of ['en', 'ko', 'ja'] as const) {
-      assert.notEqual(localizeTier(tier.id, tier.label, code), tier.label, `missing tier translation ${code}:${tier.id}`)
+      assert.notEqual(
+        localizeTier(tier.id, tier.label, code),
+        tier.label,
+        `missing tier translation ${code}:${tier.id}`,
+      )
     }
   }
 })

@@ -307,7 +307,11 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
         </div>
 
         {item.effects.length > 1 && (
-          <div className="flex items-center gap-1.5 text-xs text-[#506978]" role="group" aria-label={t('gear.refineGroupAria')}>
+          <div
+            className="flex items-center gap-1.5 text-xs text-[#506978]"
+            role="group"
+            aria-label={t('gear.refineGroupAria')}
+          >
             <span>{t('gear.refine')}</span>
             {item.effects.map((_, i) => {
               const r = i + 1

@@ -121,15 +121,18 @@ const zhCN = {
   'timeline.legend.burgeon': '烈绽放',
   'timeline.legend.keyIntro': '上排是直伤和物理伤害，下排是反应伤害。颜色表示伤害元素或反应类型。',
   'timeline.legend.keyCrit': '未暴击用浅色填充，暴击用实色或渐变。点击对应按钮可突出显示，再点一次还原。',
-  'timeline.legend.keyNote': '冰星扩散与冰星超导同色。绽放和丰穰之核都用种子表示。直伤中心的小点表示融化、蒸发、超激化或蔓激化。',
+  'timeline.legend.keyNote':
+    '冰星扩散与冰星超导同色。绽放和丰穰之核都用种子表示。直伤中心的小点表示融化、蒸发、超激化或蔓激化。',
   'timeline.legend.btnAria': '图例与操作说明',
   'timeline.legend.btnLabel': '图例',
   'timeline.legend.btnTip': '命中图例与快捷操作',
   'timeline.legend.popoverTitle': '命中标记图例',
-  'timeline.legend.stackNote': '浅色叠影表示多段命中。悬停查看段数和总伤害，点击露出的部分可选中对应命中。同帧有三段及以上时，点击叠影可查看该帧详情。',
+  'timeline.legend.stackNote':
+    '浅色叠影表示多段命中。悬停查看段数和总伤害，点击露出的部分可选中对应命中。同帧有三段及以上时，点击叠影可查看该帧详情。',
   'timeline.legend.sealNote': '冰晶封存框：安娜丝塔夏 Q 封存区间（无法切入，右端星标为解封帧）',
   'timeline.legend.gesturesLabel': '操作手势：',
-  'timeline.legend.gesturesPart1': '标尺滚轮或 Ctrl/⌘+滚轮（双指捏合）缩放；左键拖拽或横滑平移；普通滚轮正常纵滚轨道列表。快捷键：',
+  'timeline.legend.gesturesPart1':
+    '标尺滚轮或 Ctrl/⌘+滚轮（双指捏合）缩放；左键拖拽或横滑平移；普通滚轮正常纵滚轨道列表。快捷键：',
   'timeline.legend.keyStepFrame': '逐帧、',
   'timeline.legend.keyStep15': '15帧、',
   'timeline.legend.keyStepHit': '上下命中。',
@@ -264,7 +267,8 @@ const zhCN = {
   'timeline.live.atkSpd': '攻速加成',
   'timeline.live.elemDmgBonus': '{elem}伤加成',
   'timeline.live.moreStats': '全部元素伤害、生命上限与防御',
-  'timeline.live.legendTitle': '绿色、橙色表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。— 表示本轮未涉及或缺少记录。',
+  'timeline.live.legendTitle':
+    '绿色、橙色表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。— 表示本轮未涉及或缺少记录。',
   'timeline.live.up': '绿升',
   'timeline.live.down': '橙降',
   'timeline.live.legendSuffix': '（较开场）· — 表示未涉及',
@@ -278,7 +282,8 @@ const zhCN = {
   'timeline.live.dynamicEffects': '当前活跃波动项 ({count})',
   'timeline.live.instant': '瞬时',
   'timeline.live.alwaysSummary': '常驻加成摘要 ({count})',
-  'timeline.live.footerNote': '面板取单轮样本每帧结束时的数值，每秒 60 帧。悬停或锁定下方轨道可在主轴背景投射生效区间；点击「完整公式」核对命中时的快照、增益和实际伤害。',
+  'timeline.live.footerNote':
+    '面板取单轮样本每帧结束时的数值，每秒 60 帧。悬停或锁定下方轨道可在主轴背景投射生效区间；点击「完整公式」核对命中时的快照、增益和实际伤害。',
   'timeline.live.stellarBonus': '星反应增伤',
   'timeline.live.lunarBonus': '月反应增伤',
   'timeline.live.notInvolved': '本轮未涉及或缺少记录',
@@ -385,7 +390,8 @@ const zhCN = {
   'energy.panel.col.firstFull': '首次满',
   'energy.panel.col.firstReady': '首次就绪',
   'energy.panel.col.casts': '实放 Q',
-  'energy.panel.note': '产球含角色与其装备生成的微粒。就绪只看资源和冷却，出招还受切人和动作限制。点击时间可回到输出轴。',
+  'energy.panel.note':
+    '产球含角色与其装备生成的微粒。就绪只看资源和冷却，出招还受切人和动作限制。点击时间可回到输出轴。',
   'energy.tab.burst': 'Q 判定',
   'energy.tab.produce': '产球统计',
   'energy.tab.energy': '回能明细',
@@ -409,7 +415,8 @@ const zhCN = {
   'energy.burst.cdBase': '（基础 {time}）',
   'energy.burst.cdMissing': '截至 {time} 未记录冷却起算',
   'energy.burst.empty': '这套手法没有检查或施放该角色的爆发。',
-  'energy.produce.note': '按本次回放的产球来源分组。每批列出产生时间和数量，点击可核对触发时的动作。接球与溢出见「回能明细」。',
+  'energy.produce.note':
+    '按本次回放的产球来源分组。每批列出产生时间和数量，点击可核对触发时的动作。接球与溢出见「回能明细」。',
   'energy.produce.group': '{elem}微粒 {count} 颗 · {batches} 批',
   'energy.produce.unknownTime': '时间未知 ×{count}',
   'energy.produce.uncaughtSuffix': '（未接到）',
@@ -456,7 +463,8 @@ const zhCN = {
   'aura.bike.gaps': '同段间隔 {gaps}',
   'aura.bike.gapItem': '{frames} 帧 × {count}',
   'aura.bike.gapSep': '、',
-  'aura.bike.note': '转一圈约 45 帧（0.75 秒）。间隔按同目标同段循环命中的实际帧差计算，终结、冲刺、跨段另列。引擎未给循环重击设置自身卡肉时长。',
+  'aura.bike.note':
+    '转一圈约 45 帧（0.75 秒）。间隔按同目标同段循环命中的实际帧差计算，终结、冲刺、跨段另列。引擎未给循环重击设置自身卡肉时长。',
   'aura.countHint': '{count} 条命中 · 点击定位。{hint}',
   'aura.noMatch': '没有符合条件的命中。',
   'aura.col.time': '时间',
@@ -747,17 +755,23 @@ const en: Record<Key, string> = {
   'timeline.legend.bloom': 'Bloom',
   'timeline.legend.hyperbloom': 'Hyperbloom',
   'timeline.legend.burgeon': 'Burgeon',
-  'timeline.legend.keyIntro': 'Top row: direct and physical hits. Bottom row: reaction hits. Color indicates element or reaction type.',
-  'timeline.legend.keyCrit': 'Non-CRIT uses a light fill; CRIT uses a solid fill or gradient. Click a button to highlight, click again to reset.',
-  'timeline.legend.keyNote': 'Cryo Stellar Swirl and Conduct share a color. Bloom and Bountiful Core share the seed glyph. A dot inside direct hits marks Melt, Vaporize, Aggravate, or Spread.',
+  'timeline.legend.keyIntro':
+    'Top row: direct and physical hits. Bottom row: reaction hits. Color indicates element or reaction type.',
+  'timeline.legend.keyCrit':
+    'Non-CRIT uses a light fill; CRIT uses a solid fill or gradient. Click a button to highlight, click again to reset.',
+  'timeline.legend.keyNote':
+    'Cryo Stellar Swirl and Conduct share a color. Bloom and Bountiful Core share the seed glyph. A dot inside direct hits marks Melt, Vaporize, Aggravate, or Spread.',
   'timeline.legend.btnAria': 'Legend and controls',
   'timeline.legend.btnLabel': 'Legend',
   'timeline.legend.btnTip': 'Hit legend and shortcuts',
   'timeline.legend.popoverTitle': 'Hit marker legend',
-  'timeline.legend.stackNote': 'Stacked shadows indicate multi-hit clusters. Hover for count and total DMG; click an exposed edge to pick a hit. For 3+ hits on the same frame, click the stack for details.',
-  'timeline.legend.sealNote': 'Frost Seal box: Anastasia Q seal interval (cannot swap in; right star marks release frame).',
+  'timeline.legend.stackNote':
+    'Stacked shadows indicate multi-hit clusters. Hover for count and total DMG; click an exposed edge to pick a hit. For 3+ hits on the same frame, click the stack for details.',
+  'timeline.legend.sealNote':
+    'Frost Seal box: Anastasia Q seal interval (cannot swap in; right star marks release frame).',
   'timeline.legend.gesturesLabel': 'Gestures: ',
-  'timeline.legend.gesturesPart1': 'Wheel on ruler or Ctrl/⌘+wheel (pinch) to zoom; drag or horizontal swipe to pan; normal wheel scrolls tracks. Shortcuts: ',
+  'timeline.legend.gesturesPart1':
+    'Wheel on ruler or Ctrl/⌘+wheel (pinch) to zoom; drag or horizontal swipe to pan; normal wheel scrolls tracks. Shortcuts: ',
   'timeline.legend.keyStepFrame': '1 frame, ',
   'timeline.legend.keyStep15': '15 frames, ',
   'timeline.legend.keyStepHit': 'prev/next hit.',
@@ -822,7 +836,8 @@ const en: Record<Key, string> = {
   'timeline.collapsed.aura': 'Aura {aura}',
   'timeline.buffScope.aria': 'Buff scope',
   'timeline.buffScope.overview': 'All',
-  'timeline.buffScope.thisHitTip': 'Show buffs actually applied to the selected hit, including always-on and snapshotted',
+  'timeline.buffScope.thisHitTip':
+    'Show buffs actually applied to the selected hit, including always-on and snapshotted',
   'timeline.buffScope.thisHitCount': 'Hit {count}',
   'timeline.buffScope.visibleCount': ' · {count} visible',
   'timeline.buffKind.aria': 'Buff category',
@@ -861,7 +876,8 @@ const en: Record<Key, string> = {
 
   'timeline.summary.label': 'Sample · 1st triggers',
   'timeline.recovery.title': 'Adjustments · {count}',
-  'timeline.recovery.desc': 'Click to lock the decision frame. Energy is shown before the action; in-flight particles assume on-field catch.',
+  'timeline.recovery.desc':
+    'Click to lock the decision frame. Energy is shown before the action; in-flight particles assume on-field catch.',
   'timeline.recovery.favoniusNote': 'Allies low on energy may also trigger extra Favonius normals.',
   'timeline.recovery.energy': 'Energy {now} / {max}',
   'timeline.recovery.incoming': 'In-flight {val}',
@@ -887,7 +903,8 @@ const en: Record<Key, string> = {
   'timeline.live.atkSpd': 'ATK SPD',
   'timeline.live.elemDmgBonus': '{elem} DMG%',
   'timeline.live.moreStats': 'All elemental DMG, Max HP & DEF',
-  'timeline.live.legendTitle': 'Green/orange mark increases/decreases vs opening. Stellar/Lunar bonuses are listed separately. — means unused or unrecorded.',
+  'timeline.live.legendTitle':
+    'Green/orange mark increases/decreases vs opening. Stellar/Lunar bonuses are listed separately. — means unused or unrecorded.',
   'timeline.live.up': 'Up',
   'timeline.live.down': 'Down',
   'timeline.live.legendSuffix': ' (vs opening) · — unused',
@@ -901,7 +918,8 @@ const en: Record<Key, string> = {
   'timeline.live.dynamicEffects': 'Dynamic effects ({count})',
   'timeline.live.instant': 'Instant',
   'timeline.live.alwaysSummary': 'Always-on summary ({count})',
-  'timeline.live.footerNote': 'Snapshots reflect the end of each frame (60 fps) in a single sample run. Hover or lock a track below to project its duration; click Full Formula to audit a hit.',
+  'timeline.live.footerNote':
+    'Snapshots reflect the end of each frame (60 fps) in a single sample run. Hover or lock a track below to project its duration; click Full Formula to audit a hit.',
   'timeline.live.stellarBonus': 'Stellar DMG',
   'timeline.live.lunarBonus': 'Lunar DMG',
   'timeline.live.notInvolved': 'Not involved or unrecorded',
@@ -987,8 +1005,10 @@ const en: Record<Key, string> = {
   'energy.more': 'Show more · {count} left',
   'energy.cdLabel': 'CD {time}',
   'energy.condNotMet': 'Condition not met',
-  'energy.explain.mavuika': 'Fighting Spirit caps at 200; Q requires 100. Gained from Nightsoul consumption and Normal Attacks.',
-  'energy.explain.skirk': "Serpent's Subtlety caps at 100; normal Q requires 50. Seven-Phase Flash enables enhanced Q, sharing CD.",
+  'energy.explain.mavuika':
+    'Fighting Spirit caps at 200; Q requires 100. Gained from Nightsoul consumption and Normal Attacks.',
+  'energy.explain.skirk':
+    "Serpent's Subtlety caps at 100; normal Q requires 50. Seven-Phase Flash enables enhanced Q, sharing CD.",
   'energy.explain.flins': 'Normal Q costs 80 Energy. Special state mini Q costs 30 Energy and ignores normal Q CD.',
   'energy.explain.varesa': 'Normal Q costs 70 Energy. Special state mini Q costs 30 Energy and ignores normal Q CD.',
   'energy.jumpToFrameTitle': 'Jump to frame {frame}',
@@ -1005,7 +1025,8 @@ const en: Record<Key, string> = {
   'energy.panel.col.firstFull': 'First Full',
   'energy.panel.col.firstReady': 'First Ready',
   'energy.panel.col.casts': 'Q Casts',
-  'energy.panel.note': 'Includes particles from both characters and equipment. Readiness reflects resource and CD only; casting also depends on swaps and actions.',
+  'energy.panel.note':
+    'Includes particles from both characters and equipment. Readiness reflects resource and CD only; casting also depends on swaps and actions.',
   'energy.tab.burst': 'Q Checks',
   'energy.tab.produce': 'Particles',
   'energy.tab.energy': 'Energy Log',
@@ -1029,7 +1050,8 @@ const en: Record<Key, string> = {
   'energy.burst.cdBase': ' (base {time})',
   'energy.burst.cdMissing': 'No CD start recorded by {time}',
   'energy.burst.empty': 'No burst checks or casts for this character.',
-  'energy.produce.note': 'Grouped by particle source in this replay. Click a timestamp to inspect the spawning action. See Energy Log for catches and overflow.',
+  'energy.produce.note':
+    'Grouped by particle source in this replay. Click a timestamp to inspect the spawning action. See Energy Log for catches and overflow.',
   'energy.produce.group': '{elem} × {count} · {batches} batches',
   'energy.produce.unknownTime': 'Unknown ×{count}',
   'energy.produce.uncaughtSuffix': ' (uncaught)',
@@ -1075,7 +1097,8 @@ const en: Record<Key, string> = {
   'aura.bike.gaps': 'Same-chain gaps {gaps}',
   'aura.bike.gapItem': '{frames}f × {count}',
   'aura.bike.gapSep': ', ',
-  'aura.bike.note': 'One spin ≈ 45f (0.75s). Gaps measure frame delta between cyclic hits on the same target and chain.',
+  'aura.bike.note':
+    'One spin ≈ 45f (0.75s). Gaps measure frame delta between cyclic hits on the same target and chain.',
   'aura.countHint': '{count} hits · Click to jump. {hint}',
   'aura.noMatch': 'No matching hits.',
   'aura.col.time': 'Time',
@@ -1141,7 +1164,8 @@ const en: Record<Key, string> = {
   'hit.evidenceToggle': 'Buffs, stats & aura at hit',
   'hit.evidenceBuffCount': '· {count} buffs',
   'hit.empty': 'No hits recorded in this run.',
-  'hit.note': 'Single sample · Hover to preview formula and buffs; click to inspect substitutions or jump to the timeline.',
+  'hit.note':
+    'Single sample · Hover to preview formula and buffs; click to inspect substitutions or jump to the timeline.',
   'hit.filter.search': 'Search ability',
   'hit.filter.searchPlaceholder': 'e.g. Sunfell, Hyperbloom…',
   'hit.filter.actor': 'Actor',
@@ -1359,17 +1383,22 @@ const ko: Record<Key, string> = {
   'timeline.legend.bloom': '개화',
   'timeline.legend.hyperbloom': '만개',
   'timeline.legend.burgeon': '발화',
-  'timeline.legend.keyIntro': '윗줄은 직접/물리 피해, 아랫줄은 반응 피해입니다. 색상은 원소 또는 반응 유형을 나타냅니다.',
-  'timeline.legend.keyCrit': '비치명타는 연한 색, 치명타는 진한 색/그라데이션으로 표시됩니다. 버튼을 눌러 강조하거나 해제할 수 있습니다.',
-  'timeline.legend.keyNote': '얼음 성 확산과 성 초전도는 같은 색입니다. 개화와 풍요의 핵은 씨앗 모양으로 표시됩니다. 직접 피해 중앙의 점은 융해/증발/촉진/발산입니다.',
+  'timeline.legend.keyIntro':
+    '윗줄은 직접/물리 피해, 아랫줄은 반응 피해입니다. 색상은 원소 또는 반응 유형을 나타냅니다.',
+  'timeline.legend.keyCrit':
+    '비치명타는 연한 색, 치명타는 진한 색/그라데이션으로 표시됩니다. 버튼을 눌러 강조하거나 해제할 수 있습니다.',
+  'timeline.legend.keyNote':
+    '얼음 성 확산과 성 초전도는 같은 색입니다. 개화와 풍요의 핵은 씨앗 모양으로 표시됩니다. 직접 피해 중앙의 점은 융해/증발/촉진/발산입니다.',
   'timeline.legend.btnAria': '범례 및 조작 안내',
   'timeline.legend.btnLabel': '범례',
   'timeline.legend.btnTip': '타격 범례 및 단축키',
   'timeline.legend.popoverTitle': '타격 표시 범례',
-  'timeline.legend.stackNote': '겹친 그림자는 다단 타격을 뜻합니다. 마우스를 올리면 타수와 합계 피해가 표시됩니다. 동일 프레임 3타 이상은 겹침을 클릭해 상세 확인하세요.',
+  'timeline.legend.stackNote':
+    '겹친 그림자는 다단 타격을 뜻합니다. 마우스를 올리면 타수와 합계 피해가 표시됩니다. 동일 프레임 3타 이상은 겹침을 클릭해 상세 확인하세요.',
   'timeline.legend.sealNote': '얼음 봉인 상자: 아나스타샤 Q 봉인 구간(교체 불가, 오른쪽 별은 해제 프레임).',
   'timeline.legend.gesturesLabel': '조작: ',
-  'timeline.legend.gesturesPart1': '눈금자 휠 또는 Ctrl/⌘+휠(핀치)로 확대/축소, 드래그 또는 가로 스와이프로 이동. 단축키: ',
+  'timeline.legend.gesturesPart1':
+    '눈금자 휠 또는 Ctrl/⌘+휠(핀치)로 확대/축소, 드래그 또는 가로 스와이프로 이동. 단축키: ',
   'timeline.legend.keyStepFrame': '1프레임, ',
   'timeline.legend.keyStep15': '15프레임, ',
   'timeline.legend.keyStepHit': '이전/다음 타격.',
@@ -1473,7 +1502,8 @@ const ko: Record<Key, string> = {
 
   'timeline.summary.label': '샘플 · 첫 발동',
   'timeline.recovery.title': '동적 조정 · {count}회',
-  'timeline.recovery.desc': '기록을 클릭해 결정 프레임으로 이동합니다. 에너지는 행동 전 수치이며 비행 중 입자는 온필드 수급 기준입니다.',
+  'timeline.recovery.desc':
+    '기록을 클릭해 결정 프레임으로 이동합니다. 에너지는 행동 전 수치이며 비행 중 입자는 온필드 수급 기준입니다.',
   'timeline.recovery.favoniusNote': '아군 에너지 부족 시 페보니우스 평타가 추가될 수 있습니다.',
   'timeline.recovery.energy': '에너지 {now} / {max}',
   'timeline.recovery.incoming': '수급 중 {val}',
@@ -1513,7 +1543,8 @@ const ko: Record<Key, string> = {
   'timeline.live.dynamicEffects': '변동 효과 ({count})',
   'timeline.live.instant': '순간',
   'timeline.live.alwaysSummary': '상시 효과 요약 ({count})',
-  'timeline.live.footerNote': '각 프레임 종료(60fps) 시점의 단일 샘플 수치입니다. 트랙에 올리면 적용 구간이 표시됩니다.',
+  'timeline.live.footerNote':
+    '각 프레임 종료(60fps) 시점의 단일 샘플 수치입니다. 트랙에 올리면 적용 구간이 표시됩니다.',
   'timeline.live.stellarBonus': '성 반응 피해',
   'timeline.live.lunarBonus': '달 반응 피해',
   'timeline.live.notInvolved': '미해당 또는 기록 없음',
@@ -1973,15 +2004,18 @@ const ja: Record<Key, string> = {
   'timeline.legend.burgeon': '烈開花',
   'timeline.legend.keyIntro': '上段は直接・物理ダメージ、下段は反応ダメージ。色は元素や反応種別を示します。',
   'timeline.legend.keyCrit': '非会心は淡色、会心は濃色またはグラデーション。ボタンで強調・解除できます。',
-  'timeline.legend.keyNote': '氷星拡散と氷星超電導は同色。開花と豊穣の核は種で表示。直接ヒット中央の点は溶解・蒸発・超激化・草激化を示します。',
+  'timeline.legend.keyNote':
+    '氷星拡散と氷星超電導は同色。開花と豊穣の核は種で表示。直接ヒット中央の点は溶解・蒸発・超激化・草激化を示します。',
   'timeline.legend.btnAria': '凡例と操作説明',
   'timeline.legend.btnLabel': '凡例',
   'timeline.legend.btnTip': 'ヒット凡例とショートカット',
   'timeline.legend.popoverTitle': 'ヒットマーカー凡例',
-  'timeline.legend.stackNote': '淡い重なりは多段ヒット。ホバーで段数と合計を表示。同一フレーム3段以上はクリックで詳細確認できます。',
+  'timeline.legend.stackNote':
+    '淡い重なりは多段ヒット。ホバーで段数と合計を表示。同一フレーム3段以上はクリックで詳細確認できます。',
   'timeline.legend.sealNote': '氷晶封印枠：アナスタシア Q 封印区間（交代不可、右端の星は解除フレーム）。',
   'timeline.legend.gesturesLabel': '操作：',
-  'timeline.legend.gesturesPart1': 'ルーラー上のホイールまたは Ctrl/⌘+ホイールでズーム、ドラッグで移動。ショートカット：',
+  'timeline.legend.gesturesPart1':
+    'ルーラー上のホイールまたは Ctrl/⌘+ホイールでズーム、ドラッグで移動。ショートカット：',
   'timeline.legend.keyStepFrame': '1F、',
   'timeline.legend.keyStep15': '15F、',
   'timeline.legend.keyStepHit': '前後ヒット。',
