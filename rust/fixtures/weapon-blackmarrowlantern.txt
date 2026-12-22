@@ -1,0 +1,22 @@
+options iteration=1 duration=15 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+lauma char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100,hexerei=0];
+lauma add weapon="blackmarrowlantern" refine=1 lvl=90/90;
+lauma add set="braveheart" count=1;
+lauma add stats hp=4780 atk=344 atk%=0.763 def=19 em=61 er=0.33 cr=0.641 cd=0.854 dendro%=0.466;
+
+mona char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100,hexerei=0];
+mona add weapon="apprenticesnotes" refine=1 lvl=90/90;
+mona add set="braveheart" count=1;
+mona add stats hp=4780 atk=344 atk%=0.763 def=19 em=61 er=0.33 cr=0.641 cd=0.854 hydro%=0.466;
+
+active lauma;
+mona skill;
+while 1 {
+  lauma attack:2;
+  if .lauma.skill.ready { lauma skill; }
+  if .lauma.burst.ready { lauma burst; }
+  lauma attack:2;
+  if .mona.skill.ready { mona skill; }
+}
