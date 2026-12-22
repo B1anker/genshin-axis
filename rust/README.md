@@ -51,6 +51,7 @@ mirror the Go frame states, and `math/rand`'s rngSource is ported bit-for-bit.
 ```sh
 bun run build:rust     # cargo release CLI -> .engine/axis-rust (+ wasm if target installed)
 bun run compare:rust   # differential gate vs Go .engine/axis on team 01
+bun run compare:sumeru # all rust/fixtures/sumeru-*.txt fixtures (seed 1, replay logs)
 bun run bench:rust     # native/WASM size and speed vs Go (writes .engine/rust-bench.json)
 bun test test/rust-prototype.test.ts
 (cd rust && cargo test -p axis-data -p axis-gcsl -p axis-core -p axis-kits)
@@ -85,7 +86,8 @@ AXIS_PLUNGE_RUST_ORACLE="$PWD/rust/target/debug/examples/plunge_oracle" \
 ## Parity and measurements
 
 Measured on the local M1 Pro with Node 24 (Bun 1.4.5), `bun run compare:rust`
-and `bun run bench:rust`:
+and `bun run bench:rust` (WASM sizes re-measured after the Sumeru/Inazuma merge;
+speed rows are from the earlier prototype benchmark):
 
 - Team 01 reaches exact agreement across seeds 1,2,3,42,160: 265 hits per replay,
   matching frames, abilities, crits, reactions and damage; UI sample, hit
@@ -98,9 +100,9 @@ and `bun run bench:rust`:
 
 | Metric | Go Axis | Rust prototype | Ratio |
 |---|---:|---:|---:|
-| WASM raw | 63,353,523 B | 546,049 B | ~116x smaller |
-| WASM Brotli 6 | 7,253,058 B | 193,967 B | ~37x smaller |
-| WASM Brotli 11 | 6,013,241 B | 176,251 B | ~34x smaller |
+| WASM raw | 63,353,523 B | 1,518,249 B | ~42x smaller |
+| WASM Brotli 6 | 7,253,058 B | 497,587 B | ~15x smaller |
+| WASM Brotli 11 | 6,013,241 B | 440,669 B | ~14x smaller |
 | WASM batch 160 (Node, incl. JSON.parse) | ~906 ms | ~439 ms | ~2.1x faster |
 | WASM replay seed 1 (Node, incl. JSON.parse) | ~149 ms | ~39 ms | ~3.8x faster |
 | Native batch 160 (Go 2 workers, Rust 1 thread) | ~155 ms | ~463 ms | ~3x slower |
@@ -113,10 +115,28 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits include the Fontaine, Natlan, Nod-Krai and Snezhnaya
-  batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs` lists accepted characters.
-  Weapons
-  and sets are limited to those listed in the Rust parser and catalog.
+- Registered kits include the Liyue, Inazuma, Sumeru, Fontaine, Natlan,
+  Nod-Krai and Snezhnaya batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs`
+  lists accepted characters. Weapons and sets are limited to those listed in
+  the Rust parser and catalog.
+- Sumeru C0 fixtures (`rust/fixtures/sumeru-<key>.txt`) total 27: the base
+  fixture for each of the 13 characters plus targeted differential fixtures
+  (`cyno-stellar`, `cyno-dash`, `faruzan-aim`, `tighnari-aim`, `sethos-aim`,
+  `wanderer-charge`, `wanderer-mobility`, `layla-team`, `candace-hold`,
+  `dehya-recast`, `nahida-burning`, `dori-reaction`, `sethos-quicken`,
+  `kaveh-bloom`) covering stellar bolts, aimed shots, mobility, typed shields,
+  field recast, burning/quicken reactions, reaction cooldown refunds, Kaveh
+  core rupture/A1 and Nilou Bountiful Cores. `bun run compare:sumeru` runs all
+  27 (seed 1, replay logs). Details and remaining `shortcut:` notes are in
+  `rust/axis-kits/src/sumeru/<key>.rs`.
+- All 17 Inazuma characters have cons 0, single-character, seed 1 fixtures that
+  match Go on panels, damage and hit timing, sample formulas, energy and
+  cooldowns. The 14 fixtures predating the stellar adaptation retain the replay
+  metadata exclusions documented above. These cover one fixed script per
+  character; they do not establish full Go parity. Shields expose status and
+  `shield_hp` state but do not absorb incoming damage, particularly limiting
+  Kirara and Thoma. Mizuki's snacks use timed automatic triggers rather than
+  full collision and pickup mechanics.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
@@ -144,6 +164,8 @@ the 3x gate needs an optimization pass before switching engines.
   target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
   and has no JS loader/worker replacement in `ui/` yet.
+- Snezhnaya kits are gated per character by `rust/fixtures/snez-<name>.txt`
+  and `rust/fixtures/stellar-core.txt`; their fixtures cover C0 only.
 
 ## Next steps (plan phases 2-4)
 

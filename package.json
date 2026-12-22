@@ -12,6 +12,7 @@
     "build:wasm": "bun scripts/build-wasm.ts",
     "build:rust": "bun scripts/build-rust.ts",
     "compare:rust": "bun scripts/compare-rust.ts",
+    "compare:sumeru": "bun scripts/compare-sumeru.ts",
     "bench:rust": "bun scripts/bench-rust.ts",
     "start:wasm:split": "bun run build:wasm && bun run build && bun server.ts --wasm-split",
     "start:wasm": "bun run build:wasm && bun run build && bun server.ts --wasm",

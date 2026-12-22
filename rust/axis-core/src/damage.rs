@@ -12,6 +12,9 @@ impl Sim {
     }
 
     pub fn make_snapshot(&mut self, idx: usize, ai: &mut AttackInfo) -> Snapshot {
+        if let Some(kit) = self.chars[idx].kit.as_ref() {
+            kit.snapshot(self, idx, ai);
+        }
         let orig_ele = ai.element;
         let snap_log = if self.debug {
             let evt = self.log_new("snapshot", idx as i32, ai.abil.clone());
@@ -154,11 +157,24 @@ impl Sim {
         dmg_delay: i32,
         callbacks: Vec<AttackCallback>,
     ) {
+        let source_frame = self.f;
+        self.queue_attack_with_snap_source(a, s, p, dmg_delay, callbacks, source_frame);
+    }
+
+    pub fn queue_attack_with_snap_source(
+        &mut self,
+        a: AttackInfo,
+        s: Snapshot,
+        p: AttackPattern,
+        dmg_delay: i32,
+        callbacks: Vec<AttackCallback>,
+        source_frame: i32,
+    ) {
         let ae = AttackEvent {
             info: a,
             pattern: p,
             snapshot: s,
-            source_frame: self.f,
+            source_frame,
             callbacks,
             reacted: false,
             trace_reactions: Vec::new(),
@@ -178,6 +194,14 @@ impl Sim {
     }
 
     pub fn player_handle_attack(&mut self, ae: &AttackEvent) {
+        self.emit(Event::PlayerHit {
+            target: self.active,
+            actor: ae.info.actor_index,
+            attack_tag: ae.info.attack_tag,
+            element: ae.info.element,
+            abil: ae.info.abil.clone(),
+            source_frame: ae.source_frame,
+        });
         let info = &ae.info;
         let st = info.element.dmg_stat();
         let ele_per = if st != NO_STAT { ae.snapshot.stats[st] } else { 0.0 };
@@ -399,7 +423,7 @@ impl Sim {
             (handler.borrow_mut())(self, g, atk);
             return;
         }
-        if self.gadgets[g].kind != 1 {
+        if self.gadgets[g].kind != 1 || self.gadgets[g].bountiful {
             return;
         }
         if atk.info.durability < ZERO_DUR {
@@ -411,7 +435,20 @@ impl Sim {
         let core_src = self.gadgets[g].core_src;
         match atk.info.element {
             Element::Electro => {
+                let trigger_abil = atk.info.abil.clone();
+                let trigger_sf = atk.source_frame;
                 self.gadgets[g].alive = false;
+                let (hb_enemy, hb_key) = match self.closest_enemy_within(core_pos, 15.0) {
+                    Some(e) => (e, self.enemies[e].key),
+                    None => (0, 0),
+                };
+                self.emit(Event::Hyperbloom {
+                    enemy: hb_enemy,
+                    enemy_key: hb_key,
+                    actor,
+                    abil: trigger_abil,
+                    source_frame: trigger_sf,
+                });
                 if self.debug {
                     let eidx = self.log_new("element", actor as i32, "hyperbloom triggered");
                     self.log_w(eidx, "dendro_core_char", core_char as i64);

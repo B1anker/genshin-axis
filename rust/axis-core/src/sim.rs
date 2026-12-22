@@ -145,12 +145,13 @@ pub trait CharacterKit {
     fn condition(&mut self, _sim: &Sim, _idx: usize, _fields: &[String]) -> Option<Result<f64, String>> {
         None
     }
-    fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn on_enemy_hit_event(&mut self, _sim: &mut Sim, _idx: usize, _atk: &mut AttackEvent, _enemy: usize) {}
-    fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
         None
     }
+    fn snapshot(&self, _sim: &Sim, _idx: usize, _ai: &mut AttackInfo) {}
+    fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
+    fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
     }
@@ -381,6 +382,8 @@ pub struct Gadget {
     pub on_expiry: Option<Box<dyn FnOnce(&mut Sim, i32)>>,
     /// Stellar reaction gadgets (Polestar Field, Stellar Vortex); see `stellar.rs`.
     pub stellar: Option<crate::stellar::StellarGadget>,
+    /// Nilou A1 Bountiful Core (shorter fuse, larger AoE, no hyperbloom/burgeon).
+    pub bountiful: bool,
 }
 
 impl Gadget {
@@ -415,6 +418,7 @@ impl Gadget {
             on_kill: None,
             on_expiry: None,
             stellar: None,
+            bountiful: false,
         }
     }
 }

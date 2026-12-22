@@ -173,6 +173,9 @@ pub mod icd_tag {
     pub const NEUVILLETTE_C6: u32 = 52;
     pub const EMILIE_LUMIDOUCE: u32 = 53;
     pub const TRAVELER_DEWDROP: u32 = 54;
+    pub const BOUNTIFUL_CORE_DAMAGE: u32 = 55;
+    pub const NAHIDA_SKILL: u32 = 56;
+    pub const NILOU_TRANQUILITY_AURA: u32 = 57;
 }
 
 pub mod icd_group {
@@ -220,7 +223,15 @@ pub mod icd_group {
     pub const ESCOFFIER_SKILL: usize = 41;
     pub const TRAVELER_BURST: usize = 42;
     pub const TRAVELER_DEWDROP: usize = 43;
-    pub const COUNT: usize = 44;
+    pub const TIGHNARI: usize = 44;
+    pub const ALHAITHAM_EXTRA_ATTACK: usize = 45;
+    pub const ALHAITHAM_PROJECTION_ATTACK: usize = 46;
+    pub const CYNO_BOLT: usize = 47;
+    pub const DORI_BURST: usize = 48;
+    pub const LAYLA: usize = 49;
+    pub const NAHIDA_SKILL: usize = 50;
+    pub const NILOU: usize = 51;
+    pub const COUNT: usize = 52;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -269,6 +280,14 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::YELAN_BREAKTHROUGH => 18,
         icd_group::YAOYAO_RADISH_SKILL => 150,
         icd_group::YAOYAO_RADISH_BURST => 90,
+        icd_group::TIGHNARI => 150,
+        icd_group::ALHAITHAM_EXTRA_ATTACK => 120,
+        icd_group::ALHAITHAM_PROJECTION_ATTACK => 720,
+        icd_group::CYNO_BOLT => 150,
+        icd_group::DORI_BURST => 180,
+        icd_group::LAYLA => 180,
+        icd_group::NAHIDA_SKILL => 60,
+        icd_group::NILOU => 114,
         _ => 150,
     }
 }
@@ -347,6 +366,25 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = (val as usize).min(SEQ.len() - 1);
             SEQ[i]
         }
+        icd_group::TIGHNARI | icd_group::NILOU => {
+            const SEQ: [f64; 12] = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::ALHAITHAM_EXTRA_ATTACK
+        | icd_group::CYNO_BOLT
+        | icd_group::DORI_BURST => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::ALHAITHAM_PROJECTION_ATTACK => {
+            if val < 24 && val % 2 == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::LAYLA => {
+            if val < 12 && (val == 0 || val == 7) { 1.0 } else { 0.0 }
+        }
+        icd_group::NAHIDA_SKILL => {
+            if val == 0 { 1.5 } else { 0.0 }
+        }
         _ => 1.0,
     }
 }
@@ -367,6 +405,9 @@ pub fn damage_seq(group: usize, val: i32) -> f64 {
         }
         icd_group::REACTION_B => {
             if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::CYNO_BOLT => {
+            if val < 3 { 1.0 } else { 0.0 }
         }
         // Snezhnaya groups: every hit deals damage (sequences of all ones).
         icd_group::ALYOSHA_BURST

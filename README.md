@@ -72,7 +72,7 @@ bun start
 
 ### Rust 引擎原型（阶段 0-1）
 
-`rust/` 按迁移方案完成了阶段 0-1 原型：核心帧循环、gcsl 子集、雷神国家队（雷电将军、行秋、班尼特、香菱及对应武器与绝缘之旗印/昔日宗室之仪）、传统反应核心与 UI 回放日志已移植到 Rust，并加入凯亚、砂糖、凝光、柯莱做 Go 端到端差分；Go 引擎仍是默认引擎和差分基准。运行 `bun run build:rust` 构建 `.engine/axis-rust` 和 WASM，`bun run compare:rust` 对固定种子/批量统计做差分校验（反应fixtures 用 `--input rust/fixtures/reactions-<name>.txt --seeds 1 --skip-batch`），`bun run bench:rust` 复测体积与速度。原型实测 Brotli 11 约 176 KB（Go 整包约 6.0 MB）、Node WASM Batch 约 439 ms（Go 约 906 ms，较阶段 0 回落，待优化）；范围、限制和后续阶段见 [rust/README.md](rust/README.md)。
+`rust/` 按迁移方案完成了阶段 0-1 原型：核心帧循环、gcsl 子集、雷神国家队（雷电将军、行秋、班尼特、香菱及对应武器与绝缘之旗印/昔日宗室之仪）、传统反应核心与 UI 回放日志已移植到 Rust，并加入凯亚、砂糖、凝光、柯莱做 Go 端到端差分；须弥批次补齐其余 13 名须弥角色（提纳里、莱依拉、珐露珊、多莉、坎蒂丝、卡维、赛索斯、迪希雅、艾尔海森、赛诺、纳西妲、妮露、流浪者），同时合入 18 名璃月角色、全部 17 名稻妻角色、Natlan/Nod-Krai 批次及 9 名至冬角色，`KNOWN_CHARS` 注册 83 名角色；`axis-data` 按需生成已注册角色、武器和成长曲线表（83 角色 / 19 武器 / 15 条曲线）。Go 引擎仍是默认引擎和差分基准。运行 `bun run build:rust` 构建 `.engine/axis-rust` 和 WASM，`bun run compare:rust` 对固定种子/批量统计做差分校验，`bun run compare:sumeru` 跑全部 27 个须弥 fixture（反应 fixtures 用 `--input rust/fixtures/reactions-<name>.txt --seeds 1 --skip-batch`），`bun run bench:rust` 复测体积与速度。当前实测 WASM 原始 1,518,249 字节、Brotli 6 497,587 字节、Brotli 11 440,669 字节（Go 整包约 63 MB / Brotli 11 6.01 MB），须弥及后续缺口见 [rust/README.md](rust/README.md)。
 
 ## 新角色与引擎
 

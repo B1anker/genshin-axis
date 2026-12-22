@@ -408,6 +408,41 @@ for (const name of snezhnayaFixtures) {
   )
 }
 
+const legacyInazumaFixtures = [
+  'aratakiitto',
+  'chiori',
+  'gorou',
+  'kaedeharakazuha',
+  'kamisatoayaka',
+  'kamisatoayato',
+  'kirara',
+  'kujousara',
+  'kukishinobu',
+  'sangonomiyakokomi',
+  'sayu',
+  'shikanoinheizou',
+  'thoma',
+  'yoimiya',
+]
+
+for (const name of legacyInazumaFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Inazuma fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare([
+        '--input',
+        `rust/fixtures/inazuma/${name}.txt`,
+        '--seeds',
+        '1',
+        '--skip-batch',
+        '--skip-replay-metadata',
+      ])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
 const inazumaFixtures = ['yaemiko', 'yumemizukimizuki']
 
 for (const name of inazumaFixtures) {
@@ -424,6 +459,24 @@ for (const name of inazumaFixtures) {
     `Rust stellar fixture stellar-${name} matches Go replay logs, sample, formula and energy`,
     () => {
       const out = compare(['--input', `rust/fixtures/stellar-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+const sumeruFixtures = existsSync(join(root, 'rust/fixtures'))
+  ? readdirSync(join(root, 'rust/fixtures'))
+      .filter((f) => f.startsWith('sumeru-') && f.endsWith('.txt'))
+      .map((f) => f.slice(0, -4))
+      .sort()
+  : []
+
+for (const name of sumeruFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Sumeru fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/${name}.txt`, '--seeds', '1', '--skip-batch'])
       if (!out.includes('sample/formula/energy OK')) throw Error(out)
     },
     120_000,

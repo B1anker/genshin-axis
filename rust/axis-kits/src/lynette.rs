@@ -288,6 +288,7 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
         on_kill: None,
         on_expiry: None,
         stellar: None,
+        bountiful: false,
     };
     sim.add_gadget(g);
 }

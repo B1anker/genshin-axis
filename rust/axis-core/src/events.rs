@@ -67,6 +67,8 @@ pub const EVENT_KINDS: &[&str] = &[
     "hp_drain",
     "crystallize_pickup",
     "hp_debt",
+    "player_hit",
+    "dendro_core",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -125,6 +127,8 @@ pub const EV_APPLY_ATTACK: usize = 52;
 pub const EV_HP_DRAIN: usize = 53;
 pub const EV_CRYSTALLIZE_PICKUP: usize = 54;
 pub const EV_HP_DEBT: usize = 55;
+pub const EV_PLAYER_HIT: usize = 56;
+pub const EV_DENDRO_CORE: usize = 57;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -157,7 +161,7 @@ pub enum Event {
     Vaporize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
     Frozen { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
     ElectroCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Quicken { enemy: usize },
+    Quicken { enemy: usize, actor: usize, abil: String, source_frame: i32 },
     Bloom { enemy: usize },
     CharacterSwap { prev: usize, next: usize },
     ParticleReceived { element: Element, num: f64 },
@@ -210,6 +214,10 @@ pub enum Event {
     HpDrain { target: usize, ability: String, amount: f64 },
     CrystallizePickup { actor: usize, element: Element },
     HpDebt { target: usize, change: f64 },
+    /// Active character was hit (self-damage or enemy attack); Go `OnPlayerHit`.
+    PlayerHit { target: usize, actor: usize, attack_tag: i32, element: Element, abil: String, source_frame: i32 },
+    /// A dendro core gadget spawned; `gadget` is its index in `Sim::gadgets`.
+    DendroCore { gadget: usize, actor: usize },
 }
 
 impl Event {
@@ -271,6 +279,8 @@ impl Event {
             Event::HpDrain { .. } => EV_HP_DRAIN,
             Event::CrystallizePickup { .. } => EV_CRYSTALLIZE_PICKUP,
             Event::HpDebt { .. } => EV_HP_DEBT,
+            Event::PlayerHit { .. } => EV_PLAYER_HIT,
+            Event::DendroCore { .. } => EV_DENDRO_CORE,
         }
     }
 }

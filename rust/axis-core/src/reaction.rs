@@ -1093,7 +1093,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::QUICKEN, &abil, key, sf);
-        self.emit(Event::Quicken { enemy: e });
+        self.emit(Event::Quicken { enemy: e, actor, abil, source_frame: sf });
         self.attach_quicken(e, consumed, actor);
         if self.enemies[e].aura_dura(mod_key::HYDRO) >= ZERO_DUR {
             let fnow = self.f;
@@ -1173,9 +1173,11 @@ impl Sim {
                 on_kill: None,
                 on_expiry: None,
                 stellar: None,
+                bountiful: false,
             };
             let expiry = sim.f + duration;
-            sim.add_gadget(g);
+            let gi = sim.add_gadget_indexed(g);
+            sim.emit(Event::DendroCore { gadget: gi, actor });
             if sim.debug {
                 let eidx = sim.log_new("element", actor as i32, "dendro core spawned");
                 sim.log_w(eidx, "src", src);
@@ -1737,6 +1739,7 @@ impl Sim {
                 on_kill: None,
                 on_expiry: None,
                 stellar: None,
+                bountiful: false,
             };
             sim.add_gadget(g);
             if sim.debug {

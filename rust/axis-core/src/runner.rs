@@ -97,10 +97,11 @@ impl Sim {
                 let actor = self.gadgets[g].core_actor;
                 let pos = self.gadgets[g].pos;
                 let src = self.gadgets[g].core_src;
+                let bountiful = self.gadgets[g].bountiful;
                 let fnow = self.f;
                 self.tasks.add(Box::new(move |sim: &mut Sim| {
                     let mut ai = AttackInfo::new(actor, "bloom", tag::BLOOM, Element::Dendro);
-                    ai.icd_tag = icd_tag::BLOOM_DAMAGE;
+                    ai.icd_tag = if bountiful { icd_tag::BOUNTIFUL_CORE_DAMAGE } else { icd_tag::BLOOM_DAMAGE };
                     ai.icd_group = icd_group::REACTION_A;
                     ai.ignore_def_percent = 1.0;
                     let lvl = sim.chars[actor].level;
@@ -110,11 +111,12 @@ impl Sim {
                     terms.insert("reaction_coefficient".into(), serde_json::json!(2.0));
                     terms.insert("reaction_flat".into(), serde_json::json!(ai.flat_dmg));
                     ai.trace_transform = Some(terms);
-                    if sim.debug {
+                    if sim.debug && !bountiful {
                         let eidx = sim.log_new("element", actor as i32, "dendro core expired");
                         sim.log_w(eidx, "src", src);
                     }
-                    let pat = AttackPattern::new_circle(pos, 5.0, default_direction(), 360.0);
+                    let radius = if bountiful { 6.5 } else { 5.0 };
+                    let pat = AttackPattern::new_circle(pos, radius, default_direction(), 360.0);
                     sim.queue_attack_with_snap(ai.clone(), snap.clone(), pat.clone(), 0, Vec::new());
                     let mut self_ai = ai;
                     self_ai.abil.push_str(" (self damage)");

@@ -57,6 +57,7 @@ pub(crate) fn add_drop_kind(s: &mut Sim, idx: usize, pos: Point, kind: i32) {
         on_kill: None,
         on_expiry: None,
         stellar: None,
+        bountiful: false,
     };
     s.add_gadget(g);
 }

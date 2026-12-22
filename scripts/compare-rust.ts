@@ -15,13 +15,14 @@ const args = process.argv.slice(2)
 const inputPath = args.includes('--input') ? args[args.indexOf('--input') + 1] : join(root, 'docs/engine/inputs/01.txt')
 const seeds = (args.includes('--seeds') ? args[args.indexOf('--seeds') + 1] : '1,2,3,42,160').split(',').map(Number)
 const skipBatch = args.includes('--skip-batch')
+const skipReplayMetadata = args.includes('--skip-replay-metadata')
 const allow = args.includes('--max-rel') ? Number(args[args.indexOf('--max-rel') + 1]) : 1e-9
 const goBin = axisExecutable()
 const rustBin = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
 // --rust-bin points the gate at a specific build (e.g. a separate cargo target dir)
 const rustPath = args.includes('--rust-bin')
   ? resolve(args[args.indexOf('--rust-bin') + 1])
-  : join(engineDir(), rustBin)
+  : (process.env.AXIS_RUST_BIN ?? join(engineDir(), rustBin))
 const config = await readFile(inputPath, 'utf8')
 const maxFailures: string[] = []
 
@@ -173,22 +174,19 @@ for (const seed of seeds) {
   try {
     const go = await run(goBin, 'replay', seed)
     const ru = await run(rustPath, 'replay', seed)
-    for (const key of [
+    const replayKeys = [
       'frames',
       'initial_character',
       'character_details',
       'target_details',
       'active',
-      'auras',
-      'enemies',
-      'decisions',
-      'statMods',
       'total_damage',
       'dps',
-    ]) {
-      compare('replay', go[key], ru[key], `replay[${seed}].${key}`)
+    ]
+    if (!skipReplayMetadata) {
+      replayKeys.push('auras', 'enemies', 'decisions', 'statMods', 'players', 'bursts')
     }
-    for (const key of ['players', 'bursts']) {
+    for (const key of replayKeys) {
       compare('replay', go[key], ru[key], `replay[${seed}].${key}`)
     }
     const gh = damageRows(go)
