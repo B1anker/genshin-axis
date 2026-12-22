@@ -40,10 +40,7 @@ pub const ELES: [Element; 7] = [
 
 /// Every reaction in Go's `ReactionEventStartDelim..ReactionEventEndDelim`.
 pub const ALL_REACTIONS: &[&str] = &["*"];
-pub const SWIRLS: &[&str] = &["swirl-hydro", "swirl-cryo", "swirl-electro", "swirl-pyro"];
 pub const STELLAR_KINDS: &[&str] = &["stellar-conduct", "stellar-swirl"];
-pub const CRYSTALLIZES: &[&str] =
-    &["crystallize-hydro", "crystallize-cryo", "crystallize-electro", "crystallize-pyro"];
 
 /// The holder of a passive.
 #[derive(Clone, Copy)]
@@ -188,7 +185,6 @@ pub struct Hit {
     pub actor: usize,
     pub tag: i32,
     pub ele: Element,
-    pub strike: StrikeType,
     pub dmg: f64,
     pub crit: bool,
     pub dur: f64,
@@ -204,14 +200,13 @@ impl Hit {
 /// `OnEnemyDamage` for any attacker.
 pub fn on_any_dmg(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, &Hit) + 'static) {
     s.on(EV_ENEMY_DAMAGE, key, move |s, ev| {
-        if let Event::EnemyDamage { enemy, enemy_key, actor, attack_tag, element, strike_type, dmg, crit, durability, weak_point, total_atk, .. } = ev {
+        if let Event::EnemyDamage { enemy, enemy_key, actor, attack_tag, element, dmg, crit, durability, weak_point, total_atk, .. } = ev {
             let h = Hit {
                 enemy: *enemy,
                 enemy_key: *enemy_key,
                 actor: *actor,
                 tag: *attack_tag,
                 ele: *element,
-                strike: *strike_type,
                 dmg: *dmg,
                 crit: *crit,
                 dur: *durability,
@@ -358,15 +353,14 @@ pub struct Reacted {
     pub enemy: Option<usize>,
     pub actor: usize,
     pub tag: i32,
-    pub ele: Element,
 }
 /// Reactions in `kinds` (or `ALL_REACTIONS`) triggered by anyone.
 pub fn on_react(s: &mut Sim, kinds: &'static [&'static str], key: &str, f: impl Fn(&mut Sim, Reacted) + 'static) {
     let key = format!("{key}@{}", kinds.join(","));
     s.on(EV_REACT, &key, move |s, ev| {
-        if let Event::React { kind, enemy, actor, attack_tag, element } = ev {
+        if let Event::React { kind, enemy, actor, attack_tag, .. } = ev {
             if kinds == ALL_REACTIONS || kinds.contains(kind) {
-                f(s, Reacted { kind, enemy: *enemy, actor: *actor, tag: *attack_tag, ele: *element });
+                f(s, Reacted { kind, enemy: *enemy, actor: *actor, tag: *attack_tag });
             }
         }
     });

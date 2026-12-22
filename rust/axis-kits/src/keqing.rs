@@ -2,12 +2,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
 use axis_data::talents::keqing as T;
-use axis_gcsl::attr::*;
 
 use crate::kit::*;
 

@@ -125,7 +125,6 @@ impl CharacterKit for GanyuKit {
                 ai.strike_type = StrikeType::Pierce;
                 ai.durability = 25.0;
                 ai.mult = T::ATTACK[nc][talent];
-                let primary = sim.primary_enemy_idx();
                 let ap = crate::kit::arrow(sim);
                 let hm = ATTACK_HITMARKS[nc];
                 sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
@@ -186,7 +185,6 @@ impl CharacterKit for GanyuKit {
                         AIMED_HITMARKS[2] - skip,
                     );
                 } else {
-                    let primary = sim.primary_enemy_idx();
                     let ap = crate::kit::arrow(sim);
                     let hm = AIMED_HITMARKS[hold as usize];
                     sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());

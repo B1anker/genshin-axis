@@ -303,7 +303,7 @@ impl State {
                 pos = Point::new(pos.x + s.enemies[e].radius * dir.x, pos.y + s.enemies[e].radius * dir.y);
             }
         }
-        let mut jitter = |s: &mut Sim| {
+        let jitter = |s: &mut Sim| {
             let by = s.rng.float64();
             if s.rng.float64() > 0.5 { -by } else { by }
         };
