@@ -231,5 +231,6 @@ pub fn set_infusion(sim: &mut Sim, idx: usize, key: &str, element: Element, dura
         ele: element,
         tags: vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
         expiry: (sim.f + duration) as f64,
+        ignore_override: false,
     });
 }
