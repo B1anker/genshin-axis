@@ -127,8 +127,9 @@ function genConfig(trial: number): string {
     const t2 = int(1, 10)
     const t3 = int(1, 10)
     const startHp = rand() < 0.2 ? int(30, 80) : 100
+    const startEnergy = rand() < 0.5 ? `,start_energy=${pick([0, 0, 20, 45])}` : ''
     lines.push(
-      `${c.id} char lvl=${lvl}/${maxLvl} cons=${cons} talent=${t1},${t2},${t3} +params=[start_hp%=${startHp}];`,
+      `${c.id} char lvl=${lvl}/${maxLvl} cons=${cons} talent=${t1},${t2},${t3} +params=[start_hp%=${startHp}${startEnergy}];`,
     )
 
     const wPool = weaponsByType.get(c.weaponType)!

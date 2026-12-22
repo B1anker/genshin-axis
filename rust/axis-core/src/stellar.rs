@@ -84,6 +84,9 @@ pub struct StellarVortex {
     pub contributors: [bool; 4],
     pub upgraded: bool,
     pub exploded: bool,
+    /// Set while the blast resolves. Go drops the gadget from the field only
+    /// after this, so the blast still sees its own vortex as present.
+    pub detonating: bool,
 }
 
 impl StellarVortex {
@@ -497,6 +500,7 @@ impl Sim {
                     contributors,
                     upgraded,
                     exploded: false,
+                    detonating: false,
                 }));
                 g.on_kill = Some(Box::new(|sim, key| {
                     if let Some(gi) = sim.gadget_index_by_key(key) {
@@ -547,6 +551,7 @@ impl Sim {
             return;
         }
         v.exploded = true;
+        v.detonating = true;
         let owner = v.owner;
         let contributors = v.contributors;
         let level = v.level();
@@ -581,5 +586,8 @@ impl Sim {
             }
         }
         self.emit(Event::StellarVortexDetonate { owner, gadget: gi });
+        if let Some(StellarGadget::Vortex(v)) = self.gadgets[gi].stellar.as_mut() {
+            v.detonating = false;
+        }
     }
 }

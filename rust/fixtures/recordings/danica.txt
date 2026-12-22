@@ -1,0 +1,148 @@
+options iteration=160 duration=124 workers=2 swap_delay=6;
+target lvl=110 pyro=0.1 hydro=0.1 cryo=0.1 electro=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 pos=0,1 radius=0.75;
+
+danica char lvl=90/90 cons=1 talent=1,10,10 +params=[start_hp%=100,start_energy=0];
+danica add weapon="forgedbythegoldenmelody" refine=1 lvl=90/90 +params=[buff_type=2];
+danica add set="disenchantmentindeepshadow" count=4;
+danica add stats hp=5736 atk=1263 def=19 em=77 er=0.045 cr=0.3654 cd=1.694;
+
+odette char lvl=90/90 cons=2 talent=1,10,5 +params=[start_hp%=100,start_energy=0];
+odette add weapon="newbough" refine=3 lvl=90/90;
+odette add set="disenchantmentindeepshadow" count=4;
+odette add stats hp=4780 atk=1225.1 def=125 em=44 er=0.045 cr=0.657 cd=1.1657;
+
+anastasya char lvl=90/90 cons=0 talent=1,7,9 +params=[start_hp%=100,start_energy=0];
+anastasya add weapon="breezebornerefrain" refine=1 lvl=90/90;
+anastasya add set="tenacityofthemillelith" count=4;
+anastasya add stats hp=5822 atk=1399.6 def=64.5 er=0.518 cr=0.4864 cd=0.971;
+
+alyosha char lvl=81/90 cons=6 talent=1,10,1 +params=[start_hp%=100,start_energy=0];
+alyosha add weapon="favoniuslance" refine=5 lvl=90/90;
+alyosha add set="heartofthefurnace" count=4;
+alyosha add stats hp=7562 atk=496.4 def=401 em=70 cr=0.688 cd=0.272 er=0.887;
+
+active anastasya;
+set_particle_delay("alyosha",80);
+
+wait(232 - f()); anastasya skill;
+wait(272 - f()); alyosha swap;
+wait(286 - f()); alyosha skill;
+wait(326 - f()); alyosha attack:2;
+wait(392 - f()); if .alyosha.burst.ready {alyosha burst;}
+wait(448 - f()); odette skill:2;
+wait(584 - f()); danica skill,attack:2,dash,attack:2;
+if .danica.will>=100 {danica skill;}
+wait(850 - f()); if .danica.burst.ready {danica burst; wait(7);}
+for let k=0; k<12; k=k+1 {
+  if .danica.will>=100 && .danica.skill.ready {
+    danica skill;
+  } else if .danica.purges==2 && .danica.will==0 {
+    wait(26); danica attack[cut=1],dash;
+    wait(28); danica attack[cut=1];
+  } else {
+    if .danica.purges==3 {wait(12);}
+    danica attack;
+  }
+  if .danica.purges>=4 || .danica.status.danica-skill==0 {break;}
+}
+wait(1326 - f()); anastasya skill;
+wait(1372 - f()); if .anastasya.burst.ready {anastasya burst;}
+wait(1512 - f()); odette skill:2;
+wait(1610 - f()); alyosha swap; if .alyosha.burst.ready {alyosha burst;} alyosha skill;
+wait(1700 - f()); danica swap; if .danica.purges==4 {danica attack,skill;}
+danica skill,attack:2;
+wait(1944 - f()); for let b=0; b<18; b=b+1 { if .danica.burst.ready {danica burst; break;} wait(2); }
+danica attack:2;
+for let k=0; k<12; k=k+1 {
+  if .danica.will>=100 && .danica.skill.ready {
+    danica skill;
+  } else if .danica.purges==2 && .danica.will==0 {
+    wait(26); danica attack[cut=1],dash;
+    wait(28); danica attack[cut=1];
+  } else {
+    if .danica.purges==3 {wait(12);}
+    danica attack;
+  }
+  if .danica.purges>=4 || .danica.status.danica-skill==0 {break;}
+}
+wait(2532 - f()); anastasya skill;
+wait(2600 - f()); if .anastasya.burst.ready {anastasya burst;}
+wait(2736 - f()); odette skill:2;
+wait(2842 - f()); alyosha swap; if .alyosha.burst.ready {alyosha burst;} alyosha skill;
+wait(2942 - f()); danica swap; if .danica.purges==4 {danica attack,skill;}
+danica skill,attack:2;
+wait(3180 - f()); for let b=0; b<18; b=b+1 { if .danica.burst.ready {danica burst; break;} wait(2); }
+danica attack:2;
+for let k=0; k<12; k=k+1 {
+  if .danica.will>=100 && .danica.skill.ready {
+    danica skill;
+  } else if .danica.purges==2 && .danica.will==0 {
+    wait(26); danica attack[cut=1],dash;
+    wait(28); danica attack[cut=1];
+  } else {
+    if .danica.purges==3 {wait(12);}
+    danica attack;
+  }
+  if .danica.purges>=4 || .danica.status.danica-skill==0 {break;}
+}
+wait(3764 - f()); anastasya skill;
+wait(3836 - f()); if .anastasya.burst.ready {anastasya burst;}
+wait(3952 - f()); odette skill:2;
+wait(4076 - f()); alyosha swap; if .alyosha.burst.ready {alyosha burst;} alyosha skill;
+wait(4174 - f()); danica swap; if .danica.purges==4 {danica attack,skill;}
+danica skill,attack:2;
+wait(4406 - f()); for let b=0; b<18; b=b+1 { if .danica.burst.ready {danica burst; break;} wait(2); }
+danica attack:2;
+for let k=0; k<12; k=k+1 {
+  if .danica.will>=100 && .danica.skill.ready {
+    danica skill;
+  } else if .danica.purges==2 && .danica.will==0 {
+    wait(26); danica attack[cut=1],dash;
+    wait(28); danica attack[cut=1];
+  } else {
+    if .danica.purges==3 {wait(12);}
+    danica attack;
+  }
+  if .danica.purges>=4 || .danica.status.danica-skill==0 {break;}
+}
+wait(4988 - f()); anastasya skill;
+wait(5064 - f()); if .anastasya.burst.ready {anastasya burst;}
+wait(5196 - f()); odette skill:2;
+wait(5312 - f()); alyosha swap; if .alyosha.burst.ready {alyosha burst;} alyosha skill;
+wait(5402 - f()); danica swap; if .danica.purges==4 {danica attack,skill;}
+danica skill,attack:2;
+wait(5642 - f()); for let b=0; b<18; b=b+1 { if .danica.burst.ready {danica burst; break;} wait(2); }
+danica attack:2;
+for let k=0; k<12; k=k+1 {
+  if .danica.will>=100 && .danica.skill.ready {
+    danica skill;
+  } else if .danica.purges==2 && .danica.will==0 {
+    wait(26); danica attack[cut=1],dash;
+    wait(28); danica attack[cut=1];
+  } else {
+    if .danica.purges==3 {wait(12);}
+    danica attack;
+  }
+  if .danica.purges>=4 || .danica.status.danica-skill==0 {break;}
+}
+wait(6224 - f()); anastasya skill;
+wait(6296 - f()); odette skill:2;
+wait(6432 - f()); alyosha swap; if .alyosha.burst.ready {alyosha burst;} alyosha skill;
+wait(6522 - f()); danica swap; if .danica.purges==4 {danica attack,skill;}
+danica skill,attack:2;
+wait(6776 - f()); for let b=0; b<18; b=b+1 { if .danica.burst.ready {danica burst; break;} wait(2); }
+danica attack:2;
+for let k=0; k<12; k=k+1 {
+  if .danica.will>=100 && .danica.skill.ready {
+    danica skill;
+  } else if .danica.purges==2 && .danica.will==0 {
+    wait(26); danica attack[cut=1],dash;
+    wait(28); danica attack[cut=1];
+  } else {
+    if .danica.purges==3 {wait(12);}
+    danica attack;
+  }
+  if .danica.purges>=3 || .danica.status.danica-skill==0 {break;}
+}
+danica attack;
+wait(7290 - f()); odette skill:2;

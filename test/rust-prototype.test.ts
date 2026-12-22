@@ -540,3 +540,24 @@ test.skipIf(!existsSync(rust))(
   },
   120_000,
 )
+
+// Rotations transcribed from real gameplay footage (examples/validation). They cover
+// start_energy=0, cancelled strings and long scripts that random fuzzing never reached.
+test.skipIf(!existsSync(rust))(
+  'Rust replays the recorded real-gameplay rotations exactly like Go',
+  () => {
+    const out = execFileSync(
+      'bun',
+      [
+        'scripts/compare-rust-bulk.ts',
+        '--seeds',
+        '1,2,3',
+        'rust/fixtures/recordings',
+        'rust/fixtures/raiden-burst-charge.txt',
+      ],
+      { cwd: root, encoding: 'utf8', timeout: 120_000 },
+    )
+    if (!/^18\/18 replays match$/m.test(out)) throw Error(out)
+  },
+  120_000,
+)

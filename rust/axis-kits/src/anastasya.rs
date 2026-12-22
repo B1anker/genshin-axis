@@ -741,7 +741,8 @@ fn attack_honor_queue_hits(sim: &mut Sim, idx: usize, ai: &AttackInfo, nc: usize
     for (i, &mark) in marks.iter().enumerate() {
         let delay = mark - elapsed;
         let mut ai = ai.clone();
-        if i == marks.len() - 1 {
+        // Only the uncut string's final hit turns Stellar; `cut` can drop it.
+        if i == ATTACK_HONOR_HITMARKS[nc].len() - 1 {
             let ssc = T::SKILLATTACKSSC[nc][t] * (1.0 + c2mb);
             let ssw = T::SKILLATTACKSSW[nc][t] * (1.0 + c2mb);
             to_stellar(sim, idx, &mut ai, ssc, ssw);

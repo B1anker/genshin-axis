@@ -7,7 +7,7 @@ use axis_core::combat::*;
 use axis_core::events::{Event, EV_STELLAR_VORTEX, EV_STELLAR_VORTEX_DETONATE};
 use axis_core::geometry::Point;
 use axis_core::sim::*;
-use axis_core::stellar::{gadget_typ, STELLAR_SWIRL_BONUS_DUR_KEY};
+use axis_core::stellar::{gadget_typ, StellarGadget, STELLAR_SWIRL_BONUS_DUR_KEY};
 use axis_data::talents::vodyanitsa as T;
 use axis_gcsl::attr::*;
 
@@ -100,8 +100,10 @@ fn recent_wandering(sim: &Sim, idx: usize) -> bool {
     if sim.f < sim.ivar(idx, "vodyanitsa-wandering-exp") {
         return true;
     }
+    // A detonating vortex is already !alive here, but still counts as present.
     for g in &sim.gadgets {
-        if g.alive && g.typ == gadget_typ::WANDERING_VORTEX {
+        let detonating = matches!(&g.stellar, Some(StellarGadget::Vortex(v)) if v.detonating);
+        if (g.alive || detonating) && g.typ == gadget_typ::WANDERING_VORTEX {
             return true;
         }
     }

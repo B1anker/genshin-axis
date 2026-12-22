@@ -516,12 +516,12 @@ fn raiden_sword_charge(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> 
             ai.hitlag_factor = 0.01;
             ai.can_be_defense_halted = true;
         }
-        let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.1)), 7.5, 8.0);
         let cbs = vec![burst_restore_cb(idx), c6_cb(idx)];
         let hitmark = [24, 32][i];
         sim.queue_char_task(
             idx,
             Box::new(move |sim| {
+                let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.1)), 7.5, 8.0);
                 sim.queue_attack(ai, ap, 0, 0, cbs);
             }),
             hitmark,
