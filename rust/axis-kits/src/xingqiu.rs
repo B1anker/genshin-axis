@@ -4,7 +4,6 @@ use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
-use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::xingqiu as T;

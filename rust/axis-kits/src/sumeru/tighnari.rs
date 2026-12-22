@@ -1,10 +1,6 @@
 use std::collections::HashMap;
 
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::sim::*;
 use axis_data::talents::tighnari;
-use axis_gcsl::attr::*;
 
 use super::particle_cb;
 use crate::kit::*;

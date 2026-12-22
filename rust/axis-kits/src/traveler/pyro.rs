@@ -187,7 +187,7 @@ impl CharacterKit for Kit {
     }
     fn action(&mut self, s: &mut Sim, i: usize, a: Action, p: &Params) -> Acted {
         Ok(match a {
-            Action::Attack => attack(s, i, |s, ai| drop(c6(s, i, ai)), Vec::new()),
+            Action::Attack => attack(s, i, |s, ai| { let _ = c6(s, i, ai); }, Vec::new()),
             Action::Charge => {
                 let lumine = gender(s, i) == 1;
                 let tweak = |s: &Sim, ai: &mut AttackInfo, _: &mut AttackPattern| {
