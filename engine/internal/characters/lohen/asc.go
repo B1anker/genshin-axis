@@ -37,6 +37,9 @@ func (c *char) a1BonusWill(dmg float64) float64 {
 }
 
 func (c *char) a4Init() {
+	if c.Base.Ascension < 4 {
+		return
+	}
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.ATKP] = 0.15
 	statMod := character.StatMod{

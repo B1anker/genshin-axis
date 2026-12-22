@@ -547,43 +547,45 @@ impl CharacterKit for LohenKit {
         });
 
         // A4: Cryo reactions triggered by other party members grant +15% ATK to both Lohen and triggerer for 8s.
-        sim.subscribe(EV_REACTION, "lohen-a4", move |sim, ev| {
-            let Event::Reaction { actor, reaction, .. } = ev else {
-                return;
-            };
-            if *actor == idx {
-                return;
-            }
-            if !matches!(
-                reaction.as_str(),
-                "swirl-cryo"
-                    | "crystallize-cryo"
-                    | "superconduct"
-                    | "freeze"
-                    | "melt"
-                    | "stellar-swirl"
-                    | "stellar-conduct"
-            ) {
-                return;
-            }
-            let other = *actor;
-            for target in [other, idx] {
-                sim.add_stat_mod(
-                    target,
-                    A4_KEY,
-                    8 * 60,
-                    true,
-                    ATKP,
-                    false,
-                    Box::new(|_, _| {
-                        let mut st = new_stats();
-                        st[ATKP] = 0.15;
-                        Some(st)
-                    }),
-                    None,
-                );
-            }
-        });
+        if sim.chars[idx].ascension >= 4 {
+            sim.subscribe(EV_REACTION, "lohen-a4", move |sim, ev| {
+                let Event::Reaction { actor, reaction, .. } = ev else {
+                    return;
+                };
+                if *actor == idx {
+                    return;
+                }
+                if !matches!(
+                    reaction.as_str(),
+                    "swirl-cryo"
+                        | "crystallize-cryo"
+                        | "superconduct"
+                        | "freeze"
+                        | "melt"
+                        | "stellar-swirl"
+                        | "stellar-conduct"
+                ) {
+                    return;
+                }
+                let other = *actor;
+                for target in [other, idx] {
+                    sim.add_stat_mod(
+                        target,
+                        A4_KEY,
+                        8 * 60,
+                        true,
+                        ATKP,
+                        false,
+                        Box::new(|_, _| {
+                            let mut st = new_stats();
+                            st[ATKP] = 0.15;
+                            Some(st)
+                        }),
+                        None,
+                    );
+                }
+            });
+        }
 
         Ok(())
     }

@@ -47,6 +47,7 @@ func (c *char) c2() {
 		if c.StatusIsActive(c2ICDKey) {
 			return
 		}
+		c.AddStatus(c2ICDKey, 90, true)
 		// if buff no longer active, reset stack back to 0
 		if !c.StatModIsActive(c2BuffKey) {
 			c.c2stack = 0

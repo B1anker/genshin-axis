@@ -122,6 +122,7 @@ impl CharacterKit for DilucKit {
             let stacks = var(0);
             on_player_hit(sim, "diluc-c2", move |sim, target| {
                 if target == idx && !on(sim, idx, "diluc-c2-icd") {
+                    st(sim, idx, "diluc-c2-icd", 90);
                     let n = stack(sim, idx, "diluc-c2", &stacks, 3) as f64;
                     stat(sim, idx, "diluc-c2", 600, &[(ATKP, 0.1 * n), (ATK_SPD, 0.05 * n)]);
                 }
