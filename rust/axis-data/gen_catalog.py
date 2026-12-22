@@ -81,6 +81,20 @@ CHAR_KEYS = [
     "yoimiya",
     "yaemiko",
     "yumemizukimizuki",
+    "alhaitham",
+    "candace",
+    "cyno",
+    "dehya",
+    "dori",
+    "faruzan",
+    "kaveh",
+    "layla",
+    "nahida",
+    "nilou",
+    "sethos",
+    "tighnari",
+    "wanderer",
+
 ]
 
 WEAPON_KEYS = [

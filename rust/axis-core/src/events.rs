@@ -62,6 +62,8 @@ pub const EVENT_KINDS: &[&str] = &[
     "burning",
     "shielded",
     "shield_break",
+    "player_hit",
+    "dendro_core",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -115,6 +117,8 @@ pub const EV_STELLAR_VORTEX_DETONATE: usize = 47;
 pub const EV_BURNING: usize = 48;
 pub const EV_SHIELDED: usize = 49;
 pub const EV_SHIELD_BREAK: usize = 50;
+pub const EV_PLAYER_HIT: usize = 51;
+pub const EV_DENDRO_CORE: usize = 52;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -147,7 +151,7 @@ pub enum Event {
     Vaporize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
     Frozen { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
     ElectroCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Quicken { enemy: usize },
+    Quicken { enemy: usize, actor: usize, abil: String, source_frame: i32 },
     Bloom { enemy: usize },
     CharacterSwap { prev: usize, next: usize },
     ParticleReceived { element: Element, num: f64 },
@@ -195,6 +199,10 @@ pub enum Event {
     Shielded { typ: i32, target: i32 },
     /// A shield of type `typ` expired or broke; Go `OnShieldBreak`.
     ShieldBreak { typ: i32 },
+    /// Active character was hit (self-damage or enemy attack); Go `OnPlayerHit`.
+    PlayerHit { target: usize, actor: usize, attack_tag: i32, element: Element, abil: String, source_frame: i32 },
+    /// A dendro core gadget spawned; `gadget` is its index in `Sim::gadgets`.
+    DendroCore { gadget: usize, actor: usize },
 }
 
 impl Event {
@@ -251,6 +259,8 @@ impl Event {
             Event::Burning { .. } => EV_BURNING,
             Event::Shielded { .. } => EV_SHIELDED,
             Event::ShieldBreak { .. } => EV_SHIELD_BREAK,
+            Event::PlayerHit { .. } => EV_PLAYER_HIT,
+            Event::DendroCore { .. } => EV_DENDRO_CORE,
         }
     }
 }

@@ -81,6 +81,19 @@ SOURCES = {
     "alyosha": "engine/internal/characters/alyosha/zz_alyosha.dm.go",
     "vodyanitsa": "engine/internal/characters/vodyanitsa/zz_vodyanitsa.dm.go",
     "valeriy": "engine/internal/characters/valeriy/zz_valeriy.dm.go",
+    "alhaitham": "engine/internal/characters/alhaitham/zz_alhaitham.dm.go",
+    "candace": "engine/internal/characters/candace/zz_candace.dm.go",
+    "cyno": "engine/internal/characters/cyno/zz_cyno.dm.go",
+    "dehya": "engine/internal/characters/dehya/zz_dehya.dm.go",
+    "dori": "engine/internal/characters/dori/zz_dori.dm.go",
+    "faruzan": "engine/internal/characters/faruzan/zz_faruzan.dm.go",
+    "kaveh": "engine/internal/characters/kaveh/zz_kaveh.dm.go",
+    "layla": "engine/internal/characters/layla/zz_layla.dm.go",
+    "nahida": "engine/internal/characters/nahida/zz_nahida.dm.go",
+    "nilou": "engine/internal/characters/nilou/zz_nilou.dm.go",
+    "sethos": "engine/internal/characters/sethos/zz_sethos.dm.go",
+    "tighnari": "engine/internal/characters/tighnari/zz_tighnari.dm.go",
+    "wanderer": "engine/internal/characters/wanderer/zz_wanderer.dm.go",
 }
 
 

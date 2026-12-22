@@ -234,7 +234,7 @@ fn subscribe_passives(sim: &mut Sim, idx: usize) {
         });
     }
     sim.subscribe(EV_QUICKEN, &format!("collei-quicken-{idx}"), move |sim, ev| {
-        if let Event::Quicken { enemy } = ev {
+        if let Event::Quicken { enemy, .. } = ev {
             let actor = if sim.chars[idx].ascension >= 4 {
                 last_applier(sim, idx, *enemy)
             } else {

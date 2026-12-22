@@ -32,6 +32,7 @@ mirror the Go frame states, and `math/rand`'s rngSource is ported bit-for-bit.
 ```sh
 bun run build:rust     # cargo release CLI -> .engine/axis-rust (+ wasm if target installed)
 bun run compare:rust   # differential gate vs Go .engine/axis on team 01
+bun run compare:sumeru # all rust/fixtures/sumeru-*.txt fixtures (seed 1, replay logs)
 bun run bench:rust     # native/WASM size and speed vs Go (writes .engine/rust-bench.json)
 bun test test/rust-prototype.test.ts
 (cd rust && cargo test -p axis-data -p axis-gcsl -p axis-core -p axis-kits)
@@ -53,7 +54,8 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 ## Parity and measurements
 
 Measured on the local M1 Pro with Node 24 (Bun 1.4.5), `bun run compare:rust`
-and `bun run bench:rust`:
+and `bun run bench:rust` (WASM sizes re-measured after the Sumeru/Inazuma merge;
+speed rows are from the earlier prototype benchmark):
 
 - Team 01 reaches exact agreement across seeds 1,2,3,42,160: 265 hits per replay,
   matching frames, abilities, crits, reactions and damage; UI sample, hit
@@ -66,9 +68,9 @@ and `bun run bench:rust`:
 
 | Metric | Go Axis | Rust prototype | Ratio |
 |---|---:|---:|---:|
-| WASM raw | 63,353,523 B | 546,049 B | ~116x smaller |
-| WASM Brotli 6 | 7,253,058 B | 193,967 B | ~37x smaller |
-| WASM Brotli 11 | 6,013,241 B | 176,251 B | ~34x smaller |
+| WASM raw | 63,353,523 B | 1,518,249 B | ~42x smaller |
+| WASM Brotli 6 | 7,253,058 B | 497,587 B | ~15x smaller |
+| WASM Brotli 11 | 6,013,241 B | 440,669 B | ~14x smaller |
 | WASM batch 160 (Node, incl. JSON.parse) | ~906 ms | ~439 ms | ~2.1x faster |
 | WASM replay seed 1 (Node, incl. JSON.parse) | ~149 ms | ~39 ms | ~3.8x faster |
 | Native batch 160 (Go 2 workers, Rust 1 thread) | ~155 ms | ~463 ms | ~3x slower |
@@ -81,15 +83,30 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: the 8 prototype characters (`raidenshogun`, `xingqiu`,
-  `bennett`, `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), the
-  Natlan (Nightsoul) and Nod-Krai (lunar reaction) batches, the 9 Snezhnaya
-  characters (`sandrone`, `odette`, `vesna`, `mitya`, `anastasya`, `danica`,
-  `alyosha`, `vodyanitsa`, `valeriy`) and all 17 Inazuma characters
-  (`KNOWN_CHARS` in `axis-gcsl/src/attr.rs` is the full list). Tartaglia and
-  Arlecchino are tagged FATUI in the catalog and are not ported. Weapons and
-  sets are mostly stat sticks; `KNOWN_WEAPONS` lists the accepted keys. Other
-  inputs fail to parse or report an unknown kit.
+- Registered kits: 83 characters in `KNOWN_CHARS` (`axis-gcsl/src/attr.rs` is
+  the full list): the 8 prototype characters (`raidenshogun`, `xingqiu`,
+  `bennett`, `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), the 13
+  Sumeru characters (`alhaitham`, `candace`, `cyno`, `dehya`, `dori`, `faruzan`,
+  `kaveh`, `layla`, `nahida`, `nilou`, `sethos`, `tighnari`, `wanderer`), the 18
+  Liyue characters (`baizhu`, `beidou`, `chongyun`, `gaming`, `ganyu`, `hutao`,
+  `keqing`, `lanyan`, `qiqi`, `shenhe`, `xianyun`, `xiao`, `xinyan`, `yanfei`,
+  `yaoyao`, `yelan`, `yunjin`, `zhongli`), the Natlan (Nightsoul) and Nod-Krai
+  (lunar reaction) batches, the 9 Snezhnaya characters (`sandrone`, `odette`,
+  `vesna`, `mitya`, `anastasya`, `danica`, `alyosha`, `vodyanitsa`, `valeriy`)
+  and all 17 Inazuma characters. Tartaglia and Arlecchino are tagged FATUI in
+  the catalog and are not ported. Weapons and sets are mostly stat sticks;
+  `KNOWN_WEAPONS` lists the accepted keys. Other inputs fail to parse or report
+  an unknown kit.
+- Sumeru C0 fixtures (`rust/fixtures/sumeru-<key>.txt`) total 27: the base
+  fixture for each of the 13 characters plus targeted differential fixtures
+  (`cyno-stellar`, `cyno-dash`, `faruzan-aim`, `tighnari-aim`, `sethos-aim`,
+  `wanderer-charge`, `wanderer-mobility`, `layla-team`, `candace-hold`,
+  `dehya-recast`, `nahida-burning`, `dori-reaction`, `sethos-quicken`,
+  `kaveh-bloom`) covering stellar bolts, aimed shots, mobility, typed shields,
+  field recast, burning/quicken reactions, reaction cooldown refunds, Kaveh
+  core rupture/A1 and Nilou Bountiful Cores. `bun run compare:sumeru` runs all
+  27 (seed 1, replay logs). Details and remaining `shortcut:` notes are in
+  `rust/axis-kits/src/sumeru/<key>.rs`.
 - All 17 Inazuma characters have cons 0, single-character, seed 1 fixtures that
   match Go on panels, damage and hit timing, sample formulas, energy and
   cooldowns. The 14 fixtures predating the stellar adaptation retain the replay
@@ -125,10 +142,11 @@ the 3x gate needs an optimization pass before switching engines.
   discovers every `snez-*.txt`). Fixtures are cons 0 with stat-stick weapons;
   constellations above 0 and team combinations outside the fixtures are not
   differentially verified.
-- Plunge/dash/aim/walk actions, random substats, energy/hurt settings and
-  target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
-  or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
-  and has no JS loader/worker replacement in `ui/` yet.
+- Kit actions not implemented by a character fail with `unsupported`; random
+  substats, energy/hurt settings and target `type=` remain unsupported. Batch
+  runs seeds sequentially (no worker pool or sharding); the WASM artifact is
+  loaded through the raw ABI in `axis-wasm` and has no JS loader/worker
+  replacement in `ui/` yet.
 
 ## Next steps (plan phases 2-4)
 
