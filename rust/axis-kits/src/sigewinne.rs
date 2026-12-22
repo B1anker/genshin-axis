@@ -62,14 +62,19 @@ fn collect_drops(s: &mut Sim, idx: usize, limit: Option<usize>) {
         .enumerate()
         .filter(|(_, g)| {
             g.alive
-                && matches!(g.kind, 5 | 6)
+                && matches!(g.kind, 5 | 6 | 7)
                 && (rect.shape.point_in_shape(g.pos) || fan.shape.point_in_shape(g.pos))
         })
         .map(|(i, _)| i)
         .collect();
     let count = limit.unwrap_or(drops.len()).min(drops.len());
     for i in s.rng.perm(count) {
-        s.gadgets[drops[i]].alive = false;
+        let key = s.gadgets[drops[i]].key;
+        for drop in &mut s.gadgets {
+            if drop.key == key {
+                drop.alive = false;
+            }
+        }
         s.modify_hp_debt(idx, 0.1 * s.char_max_hp(idx));
     }
 }

@@ -26,6 +26,8 @@ CHAR_KEYS = [
     "lyney",
     "furina",
     "neuvillette",
+    "aetherhydro",
+    "luminehydro",
     "escoffier",
     "wriothesley",
     "sigewinne",

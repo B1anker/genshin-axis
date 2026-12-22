@@ -2006,7 +2006,7 @@ impl Sim {
             None => return false,
             Some(a) => a,
         };
-        let paused = self.chars[a.char_idx].frozen_frames > 0;
+        let paused = a.info.state != AnimState::Swap && self.chars[a.char_idx].frozen_frames > 0;
         if paused {
             return true;
         }
@@ -2017,7 +2017,7 @@ impl Sim {
         let mut queued_actions: Vec<ActionQueued> = Vec::new();
         if let Some(a) = self.ani.as_mut() {
             a.normalized += 1.0;
-            let paused = self.chars[a.char_idx].frozen_frames > 0;
+            let paused = a.info.state != AnimState::Swap && self.chars[a.char_idx].frozen_frames > 0;
             if !paused {
                 a.time_passed += 1.0;
             }
@@ -2422,6 +2422,8 @@ impl Sim {
             ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
             ("navia", "xingqiu-n0" | "yelan-n0") => 19,
             ("escoffier", "xingqiu-n0") => 11,
+            ("aetherhydro", "xingqiu-n0") => 8,
+            ("luminehydro", "xingqiu-n0") => 7,
             ("wriothesley", "xingqiu-n0") => 12,
             ("wriothesley", "yelan-n0") => 4,
             ("sigewinne", "xingqiu-n0") => 13,
@@ -2549,14 +2551,17 @@ impl Sim {
         self.default_target_key
     }
     pub fn add_gadget(&mut self, mut g: Gadget) -> i32 {
-        if g.kind == 2 || g.kind == 5 || g.kind == 6 {
+        if g.kind == 2 || g.kind == 5 || g.kind == 6 || g.kind == 7 {
             let limit = if g.kind == 2 { 3 } else { 12 };
             let shards: Vec<usize> = self.gadgets.iter().enumerate()
                 .filter(|(_, existing)| existing.alive && existing.kind == g.kind)
                 .map(|(i, _)| i).collect();
             if shards.len() >= limit {
                 if let Some(oldest) = shards.into_iter().min_by_key(|&i| self.gadgets[i].src) {
-                    self.gadgets[oldest].alive = false;
+                    let key = self.gadgets[oldest].key;
+                    for existing in &mut self.gadgets {
+                        if existing.key == key { existing.alive = false; }
+                    }
                 }
             }
         }

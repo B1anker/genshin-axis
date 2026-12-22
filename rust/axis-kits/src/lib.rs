@@ -3,6 +3,7 @@ pub mod arlecchino;
 pub mod clorinde;
 pub mod sigewinne;
 pub mod wriothesley;
+pub mod travelerhydro;
 pub mod escoffier;
 pub mod alyosha;
 pub mod anastasya;
@@ -209,6 +210,10 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(escoffier::EscoffierKit));
+            }
+            "aetherhydro" | "luminehydro" => {
+                travelerhydro::register_story(&mut sim, i);
+                sim.chars[i].energy_max=80.0; sim.chars[i].normal_hit_num=5; sim.chars[i].skill_con=3; sim.chars[i].burst_con=5; sim.chars[i].particle_delay=100; sim.chars[i].kit=Some(Box::new(travelerhydro::TravelerHydroKit));
             }
             "wriothesley" => {
                 sim.chars[i].energy_max = 60.0;

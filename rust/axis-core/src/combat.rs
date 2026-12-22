@@ -168,6 +168,7 @@ pub mod icd_tag {
     pub const FURINA_USHER: u32 = 47;
     pub const NEUVILLETTE_C6: u32 = 48;
     pub const EMILIE_LUMIDOUCE: u32 = 49;
+    pub const TRAVELER_DEWDROP: u32 = 50;
 }
 
 pub mod icd_group {
@@ -209,7 +210,9 @@ pub mod icd_group {
     pub const SIGEWINNE: usize = 35;
     pub const SIGEWINNE_BURST: usize = 36;
     pub const ESCOFFIER_SKILL: usize = 37;
-    pub const COUNT: usize = 38;
+    pub const TRAVELER_BURST: usize = 38;
+    pub const TRAVELER_DEWDROP: usize = 39;
+    pub const COUNT: usize = 40;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -231,6 +234,8 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::SIGEWINNE => 120,
         icd_group::SIGEWINNE_BURST => 114,
         icd_group::ESCOFFIER_SKILL => 90,
+        icd_group::TRAVELER_BURST => 480,
+        icd_group::TRAVELER_DEWDROP => 90,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -266,7 +271,7 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = if (val as usize) < SEQ.len() { val as usize } else { SEQ.len() - 1 };
             SEQ[i]
         }
-        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING | icd_group::LYNEY_EXTRA | icd_group::EMILIE_LUMIDOUCE | icd_group::CLORINDE_ART | icd_group::SIGEWINNE | icd_group::SIGEWINNE_BURST | icd_group::ESCOFFIER_SKILL => {
+        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING | icd_group::LYNEY_EXTRA | icd_group::EMILIE_LUMIDOUCE | icd_group::CLORINDE_ART | icd_group::SIGEWINNE | icd_group::SIGEWINNE_BURST | icd_group::ESCOFFIER_SKILL | icd_group::TRAVELER_DEWDROP => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         icd_group::CHASCA_BURST | icd_group::CHASCA_SHINING => {
@@ -294,6 +299,7 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         icd_group::ORORON_BURST => {
             if val == 0 { 1.0 } else { 0.0 }
         }
+        icd_group::TRAVELER_BURST => if matches!(val, 0 | 4 | 8) { 1.0 } else { 0.0 },
         icd_group::CHARLOTTE_KAMERA => {
             if val == 0 || val == 4 { 1.0 } else { 0.0 }
         }

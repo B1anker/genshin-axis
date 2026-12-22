@@ -74,7 +74,7 @@ fn droplets(s: &Sim, c6: bool) -> Vec<usize> {
         .enumerate()
         .filter(|(_, g)| {
             g.alive
-                && (g.kind == DROP || g.kind == 6)
+                && (g.kind == DROP || g.kind == 6 || g.kind == 7)
                 && if c6 {
                     circle.shape.point_in_shape(g.pos)
                 } else {
@@ -85,10 +85,12 @@ fn droplets(s: &Sim, c6: bool) -> Vec<usize> {
         .collect()
 }
 fn consume(s: &mut Sim, idx: usize, g: usize) {
-    if !s.gadgets[g].alive {
-        return;
+    let key = s.gadgets[g].key;
+    for drop in &mut s.gadgets {
+        if drop.key == key {
+            drop.alive = false;
+        }
     }
-    s.gadgets[g].alive = false;
     s.queue_char_task(
         idx,
         Box::new(move |s| {
@@ -218,9 +220,12 @@ fn wave(s: &mut Sim, idx: usize) {
     ai.strike_type = StrikeType::Pierce;
     ai.durability = 25.0;
     ai.flat_dmg = if s.chars[idx].ascension >= 1 {
-        t::CHARGEJUDGEMENT[char_talent(s, idx, 0)] * s.char_max_hp(idx)
+        t::CHARGEJUDGEMENT[char_talent(s, idx, 0)]
+            * s.char_max_hp(idx)
             * [1.0, 1.1, 1.25, 1.6][stacks(s, idx) as usize]
-    } else { s.var(idx, "neuv-charge-flat") };
+    } else {
+        s.var(idx, "neuv-charge-flat")
+    };
     let pat = s.pat_box_on_player(None, 3.5, 15.0);
     s.queue_attack(
         ai,

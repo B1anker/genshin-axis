@@ -13,7 +13,7 @@ production engine and the differential oracle; nothing in `lib/`, `ui/` or
 The current Fontaine roster from the Go catalog is registered with C0-C6
 fixtures: Charlotte, Chevreuse, Clorinde, Emilie, Escoffier, Freminet, Furina,
 Lynette, Lyney, Navia, Neuvillette, Sigewinne and Wriothesley. Arlecchino and
-Gaming are also covered. Fixtures exercise reactions, healing, elemental
+Gaming and both Hydro Traveler variants are also covered. Fixtures exercise reactions, healing, elemental
 absorption, multiple targets and boosted plunges where the Go kit supports them.
 Xianyun's C0 burst provides the plunge boost; her other actions and constellations
 are not implemented. These fixtures do not establish parity for every possible
