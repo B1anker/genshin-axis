@@ -8,6 +8,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { dec, elementNames } from '@public/ui.ts'
 import { productionGroups } from '@public/energy.ts'
+import { getLocale, localizeElement, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 const seconds = (f) => (f / 60).toFixed(2) + 's'
 const amount = (v) => Number(v.toFixed(2))
@@ -18,16 +20,9 @@ const sumKey = (rows, key) => rows.reduce((v, row) => v + (row[key] ?? 0), 0)
 const isParticle = (e) => e.type === 'particle'
 const isPending = (e) => isParticle(e) && !e.recipients.length
 
-const sourcesMap = {
-  skill: '技能与天赋',
-  team: '共鸣',
-  equipment: '装备',
-  enemy: '敌人掉落',
-  normal: '普通回能',
-  other: '其他',
-}
+const sourceKeys = ['skill', 'team', 'equipment', 'enemy', 'normal', 'other'] as const
 const sourceKind = (kind) =>
-  kind === 'set' || kind === 'weapon' ? 'equipment' : Object.hasOwn(sourcesMap, kind) ? kind : 'other'
+  kind === 'set' || kind === 'weapon' ? 'equipment' : (sourceKeys as readonly string[]).includes(kind) ? kind : 'other'
 
 function batches(events) {
   const rows = []
@@ -50,49 +45,61 @@ function batches(events) {
   return rows
 }
 
-function JumpStampButton({ frame, label, total, onJump }) {
+function JumpStampButton({ frame, label, total, onJump, badge = '' }) {
+  const t = useT()
   if (!Number.isInteger(frame) || frame < 0 || frame >= total) return null
   return (
     <button
       type="button"
-      title={`${label} · 第 ${frame} 帧`}
-      aria-label={`跳到${label} ${seconds(frame)}，第 ${frame} 帧`}
+      title={t('energy.jumpTitle', { label, frame })}
+      aria-label={t('energy.jumpAria', { label, time: seconds(frame), frame })}
       onClick={() => onJump(frame)}
       className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-xs text-primary transition-colors hover:bg-[#dcf0ed] hover:underline"
     >
-      {(label === '产球' || label === '接球') && <span className="text-[11px] text-[#586f7e]">{label[0]}</span>}
+      {badge && <span className="text-[11px] text-[#586f7e]">{badge}</span>}
       {seconds(frame)}
     </button>
   )
 }
 
 function EnergyLogEntry({ entry: e, chars, total, onJump }) {
+  const t = useT()
+  const locale = getLocale()
   const [open, setOpen] = useState(false)
   const pending = isPending(e)
   const particle = isParticle(e)
   const isElement = Object.hasOwn(elementNames, e.element)
   const tag = particle
-    ? (isElement ? elementNames[e.element] : '无元素') + '微粒 × ' + numberFmt(e.count)
-    : (e.resource ?? (e.type === 'drain' ? '扣能' : '直充'))
+    ? t('energy.particleTag', {
+        elem: isElement ? localizeElement(e.element, locale) : t('analysis.noElement'),
+        count: numberFmt(e.count),
+      })
+    : (e.resource ?? (e.type === 'drain' ? t('energy.drain') : t('energy.direct')))
 
   const rows = e.recipients
   const target =
-    rows.length === 1 ? chars[rows[0].index]?.name : rows.length === chars.length ? '全队' : `${rows.length} 人`
+    rows.length === 1
+      ? chars[rows[0].index]?.name
+      : rows.length === chars.length
+        ? t('timeline.scope.fullTeam')
+        : t('energy.peopleCount', { count: rows.length })
   const actual = sumKey(rows, 'delta')
   const lost = sumKey(rows.filter(overflows), 'overflow')
 
   const notes = []
   if (particle) {
-    notes.push(e.produced != null ? `产球第 ${e.produced} 帧` : '产球时刻未记录')
+    notes.push(
+      e.produced != null ? t('energy.note.producedAt', { frame: e.produced }) : t('energy.note.producedUnknown'),
+    )
     if (pending) {
-      notes.push(`预计 ${seconds(e.frame)} 抵达，已超出模拟时长，未计入回能`)
+      notes.push(t('energy.note.pending', { time: seconds(e.frame) }))
     } else {
-      notes.push(`接球第 ${e.frame} 帧`)
-      if (e.produced != null) notes.push(`间隔 ${e.frame - e.produced} 帧`)
-      if (e.active != null) notes.push(`前台 ${chars[e.active].name}`)
+      notes.push(t('energy.note.caughtAt', { frame: e.frame }))
+      if (e.produced != null) notes.push(t('energy.note.gap', { frames: e.frame - e.produced }))
+      if (e.active != null) notes.push(t('energy.note.onField', { name: chars[e.active].name }))
     }
   } else {
-    notes.push(`${e.resource ?? '元素能量'} · 第 ${e.frame} 帧`)
+    notes.push(t('energy.note.directAt', { resource: e.resource ?? t('timeline.q.resource.default'), frame: e.frame }))
   }
 
   return (
@@ -107,15 +114,32 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
       <div className="flex flex-wrap items-center gap-0.5 py-2">
         {particle && e.produced !== e.frame ? (
           <>
-            <JumpStampButton frame={e.produced} label="产球" total={total} onJump={onJump} />
+            <JumpStampButton
+              frame={e.produced}
+              label={t('energy.label.produced')}
+              badge={locale === 'zh-CN' ? '产' : 'P'}
+              total={total}
+              onJump={onJump}
+            />
             {pending ? (
-              <small className="ml-1 text-xs text-[#a75016]">未接球</small>
+              <small className="ml-1 text-xs text-[#a75016]">{t('energy.uncaught')}</small>
             ) : (
-              <JumpStampButton frame={e.frame} label="接球" total={total} onJump={onJump} />
+              <JumpStampButton
+                frame={e.frame}
+                label={t('energy.label.caught')}
+                badge={locale === 'zh-CN' ? '接' : 'C'}
+                total={total}
+                onJump={onJump}
+              />
             )}
           </>
         ) : (
-          <JumpStampButton frame={e.frame} label={particle ? '产球与接球' : '结算'} total={total} onJump={onJump} />
+          <JumpStampButton
+            frame={e.frame}
+            label={particle ? t('energy.label.both') : t('energy.label.settle')}
+            total={total}
+            onJump={onJump}
+          />
         )}
       </div>
 
@@ -125,10 +149,14 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
           <small className={cn(isElement && e.element, 'mt-0.5 block text-xs text-[var(--tone,#586f7e)]')}>{tag}</small>
         </span>
         <span className="hidden md:block text-left">
-          {pending ? '模拟结束' : target}
+          {pending ? t('energy.simEnd') : target}
           {particle && e.active != null && (
             <small className="mt-0.5 block text-xs text-[#586f7e]">
-              {rows.length === 1 ? (e.active === rows[0].index ? '前台' : '后台') : `前台 ${chars[e.active].name}`}
+              {rows.length === 1
+                ? e.active === rows[0].index
+                  ? t('energy.onField')
+                  : t('energy.offField')
+                : t('energy.note.onField', { name: chars[e.active].name })}
             </small>
           )}
         </span>
@@ -151,12 +179,12 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
         {!pending && (
           <>
             <div className="hidden md:grid grid-cols-[minmax(104px,1fr)_.7fr_minmax(155px,1.25fr)_.7fr_.65fr_.6fr] gap-2.5 py-1.5 text-right text-[#586f7e]">
-              <span className="text-left">角色</span>
-              <span>充能效率</span>
-              <span>结算前 → 结算后 / 上限</span>
-              <span>计入上限前</span>
-              <span>实际变化</span>
-              <span>溢出</span>
+              <span className="text-left">{t('energy.col.char')}</span>
+              <span>{t('energy.col.er')}</span>
+              <span>{t('energy.col.beforeAfter')}</span>
+              <span>{t('energy.col.beforeCap')}</span>
+              <span>{t('energy.col.delta')}</span>
+              <span>{t('energy.col.overflow')}</span>
             </div>
             {rows.map((r, idx) => (
               <div
@@ -172,13 +200,13 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
                         r.active ? 'font-semibold text-primary' : 'text-[#586f7e]',
                       )}
                     >
-                      {r.active ? '前台' : '后台'}
+                      {r.active ? t('energy.onField') : t('energy.offField')}
                     </small>
                   )}
                 </strong>
                 {!e.resource && r.max === 0 ? (
                   <span className="col-span-full md:col-span-5 text-left md:text-right text-[#586f7e]">
-                    该角色不使用元素能量
+                    {t('timeline.recovery.noEnergy')}
                   </span>
                 ) : (
                   <>
@@ -203,6 +231,7 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
 }
 
 export function EnergyLogView({ events, chars, totalFrames, onJump }) {
+  const t = useT()
   const [kind, setKind] = useState('')
   const [actor, setActor] = useState('')
   const [type, setType] = useState('')
@@ -211,10 +240,14 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
 
   const rows = useMemo(() => batches(events ?? []), [events])
   const typesMap = useMemo(() => {
-    const map = { particle: '微粒', direct: '直充', drain: '扣能' }
+    const map: Record<string, string> = {
+      particle: t('energy.particle'),
+      direct: t('energy.direct'),
+      drain: t('energy.drain'),
+    }
     for (const e of rows) if (e.resource) map[e.resource] = e.resource
     return map
-  }, [rows])
+  }, [rows, t])
 
   const filtered = useMemo(() => {
     const out = []
@@ -230,11 +263,12 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
   }, [rows, kind, actor, type, onlyOverflow])
 
   if (!events?.length) {
-    return <div className="py-2 text-xs text-[#586f7e]">本轮没有可显示的资源变化记录。</div>
+    return <div className="py-2 text-xs text-[#586f7e]">{t('energy.empty')}</div>
   }
 
   const missed = filtered.filter(isPending).length
-  const scope = actor === '' ? '多人的变化按行合计' : `仅统计${chars[Number(actor)].name}`
+  const scope =
+    actor === '' ? t('energy.scope.all') : t('energy.scope.one', { name: chars[Number(actor)].name })
 
   function reset() {
     setKind('')
@@ -248,7 +282,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
     <div className="space-y-3 text-[13px]">
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,185px))_auto_auto] items-end">
         <div className="space-y-1">
-          <Label>来源类型</Label>
+          <Label>{t('energy.filter.source')}</Label>
           <Select
             value={kind}
             onValueChange={(v) => {
@@ -256,14 +290,14 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
               setLimit(24)
             }}
           >
-            <SelectTrigger size="sm" aria-label="来源类型">
-              <SelectValue placeholder="全部来源" />
+            <SelectTrigger size="sm" aria-label={t('energy.filter.source')}>
+              <SelectValue placeholder={t('energy.filter.allSources')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">全部来源</SelectItem>
-              {Object.entries(sourcesMap).map(([v, t]) => (
+              <SelectItem value="">{t('energy.filter.allSources')}</SelectItem>
+              {sourceKeys.map((v) => (
                 <SelectItem key={v} value={v}>
-                  {t}
+                  {t(`energy.source.${v}`)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -271,7 +305,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
         </div>
 
         <div className="space-y-1">
-          <Label>受益角色</Label>
+          <Label>{t('energy.filter.actor')}</Label>
           <Select
             value={actor}
             onValueChange={(v) => {
@@ -279,11 +313,11 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
               setLimit(24)
             }}
           >
-            <SelectTrigger size="sm" aria-label="受益角色">
-              <SelectValue placeholder="全部角色" />
+            <SelectTrigger size="sm" aria-label={t('energy.filter.actor')}>
+              <SelectValue placeholder={t('analysis.allChars')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">全部角色</SelectItem>
+              <SelectItem value="">{t('analysis.allChars')}</SelectItem>
               {chars.map((c, i) => (
                 <SelectItem key={i} value={String(i)}>
                   {c.name}
@@ -294,7 +328,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
         </div>
 
         <div className="space-y-1">
-          <Label>变化方式</Label>
+          <Label>{t('energy.filter.type')}</Label>
           <Select
             value={type}
             onValueChange={(v) => {
@@ -302,14 +336,14 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
               setLimit(24)
             }}
           >
-            <SelectTrigger size="sm" aria-label="变化方式">
-              <SelectValue placeholder="全部方式" />
+            <SelectTrigger size="sm" aria-label={t('energy.filter.type')}>
+              <SelectValue placeholder={t('energy.filter.allTypes')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">全部方式</SelectItem>
-              {Object.entries(typesMap).map(([v, t]) => (
+              <SelectItem value="">{t('energy.filter.allTypes')}</SelectItem>
+              {Object.entries(typesMap).map(([v, label]) => (
                 <SelectItem key={v} value={v}>
-                  {t}
+                  {label}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -318,38 +352,38 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
 
         <label className="flex h-8 cursor-pointer items-center gap-2 text-xs text-foreground/85 select-none">
           <Checkbox
-            aria-label="仅看溢出"
+            aria-label={t('energy.filter.onlyOverflow')}
             checked={onlyOverflow}
             onCheckedChange={(v) => {
               setOnlyOverflow(Boolean(v))
               setLimit(24)
             }}
           />
-          仅看溢出
+          {t('energy.filter.onlyOverflow')}
         </label>
 
         <Button variant="outline" size="sm" onClick={reset} className="text-primary">
           <RotateCcw className="size-3.5" />
-          重置
+          {t('analysis.reset')}
         </Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#586f7e]" aria-live="polite">
         <b className="text-[13px] text-primary">
-          {filtered.length ? `${filtered.length} 条记录` : '没有符合条件的记录'}
+          {filtered.length ? t('energy.count', { count: filtered.length }) : t('energy.noMatch')}
         </b>
-        {missed > 0 && <span className="text-[#a75016]">{missed} 批未接球</span>}
-        {filtered.length > 0 && <span>{scope}。点击时间定位，展开查看明细。</span>}
+        {missed > 0 && <span className="text-[#a75016]">{t('energy.missedCount', { count: missed })}</span>}
+        {filtered.length > 0 && <span>{t('energy.countHint', { scope })}</span>}
       </div>
 
       {filtered.length > 0 && (
         <div className="rounded-xl border border-border bg-white overflow-hidden">
           <div className="hidden md:grid grid-cols-[146px_minmax(0,1fr)_minmax(94px,.55fr)_78px_66px_14px] gap-2.5 bg-muted px-3 py-2 text-right text-xs font-medium text-[#586f7e]">
-            <span className="text-left">产球 / 结算时间</span>
-            <span className="text-left">来源与方式</span>
-            <span className="text-left">受益角色</span>
-            <span>实际变化</span>
-            <span>溢出</span>
+            <span className="text-left">{t('energy.col.time')}</span>
+            <span className="text-left">{t('energy.col.source')}</span>
+            <span className="text-left">{t('energy.filter.actor')}</span>
+            <span>{t('energy.col.delta')}</span>
+            <span>{t('energy.col.overflow')}</span>
             <span />
           </div>
           {filtered.slice(0, limit).map((e, i) => (
@@ -366,36 +400,35 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
 
       {filtered.length > limit && (
         <Button variant="outline" className="w-full text-primary" onClick={() => setLimit((n) => n + 24)}>
-          查看更多 · 还剩 {filtered.length - limit} 条
+          {t('energy.more', { count: filtered.length - limit })}
         </Button>
       )}
     </div>
   )
 }
 
-const resourceName = (id) => (id === 'mavuika' ? '战意' : id === 'skirk' ? '蛇之狡谋' : '元素能量')
-const qLabels = {
-  normal: '普通 Q',
-  spirit: '战意 Q',
-  subtlety: '伤害 Q',
-  flash: '强化 Q',
-  symphony: '特殊 Q',
-  apex: '特殊 Q',
+const resourceName = (id) => {
+  const locale = getLocale()
+  if (id === 'mavuika') return translate(locale, 'timeline.q.resource.mavuika')
+  if (id === 'skirk') return translate(locale, 'timeline.q.resource.skirk')
+  return translate(locale, 'timeline.q.resource.default')
 }
+const qLabel = (mode) => translate(getLocale(), `timeline.q.${mode}`)
 const independentQ = (mode) => mode === 'symphony' || mode === 'apex'
 const cdOf = (q) => Math.max(0, q.until - q.frame)
-const shortfall = (q) => (q.value < q.need ? '缺 ' + Math.ceil((q.need - q.value) * 100) / 100 : '')
+const shortfall = (q) =>
+  q.value < q.need ? translate(getLocale(), 'timeline.q.shortfall', { amount: Math.ceil((q.need - q.value) * 100) / 100 }) : ''
 const reasonOf = (q) => {
+  const locale = getLocale()
   const waiting = q.charges < 1 && !independentQ(q.mode)
-  return [shortfall(q), waiting ? '冷却 ' + seconds(cdOf(q)) : ''].filter(Boolean).join(' · ') || '条件未满足'
+  return (
+    [shortfall(q), waiting ? translate(locale, 'energy.cdLabel', { time: seconds(cdOf(q)) }) : '']
+      .filter(Boolean)
+      .join(' · ') || translate(locale, 'energy.condNotMet')
+  )
 }
 
-const explainText = {
-  mavuika: '战意上限 200，达到 100 才能开 Q，来源包括消耗夜魂值和普攻命中。',
-  skirk: '蛇之狡谋上限 100，普通爆发至少需要 50。七相一闪中可直接施放强化 Q，两种 Q 共用冷却。',
-  flins: '普通 Q 需要 80 点能量。特殊状态下的小 Q 只需 30 点，不受普通 Q 冷却限制。',
-  varesa: '普通 Q 需要 70 点能量。特殊状态下的小 Q 只需 30 点，不受普通 Q 冷却限制。',
-}
+const explainIds = new Set(['mavuika', 'skirk', 'flins', 'varesa'])
 
 function QJumpBtn({
   frame,
@@ -408,11 +441,12 @@ function QJumpBtn({
   onJump: (frame: number) => void
   subtleBg?: boolean
 }) {
+  const t = useT()
   if (frame == null) return <span className="text-[#788896]">—</span>
   return (
     <button
       type="button"
-      title={`跳至第 ${frame} 帧`}
+      title={t('energy.jumpToFrameTitle', { frame })}
       onClick={() => onJump(frame)}
       className={cn(
         'inline-block cursor-pointer rounded px-1.5 py-0.5 text-xs font-medium text-[#086f69] underline decoration-dotted decoration-[#86b7b4] underline-offset-3 transition-colors',
@@ -425,6 +459,8 @@ function QJumpBtn({
 }
 
 export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
+  const t = useT()
+  const locale = getLocale()
   const [subTab, setSubTab] = useState('burst')
   const [who, setWho] = useState('')
 
@@ -436,13 +472,15 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
     [players],
   )
   const castCount = decisions.filter((q) => q.cast).length
-  const notes = chars.map((c) => (explainText[c.id] ? `${c.name} · ${explainText[c.id]}` : '')).filter(Boolean)
+  const notes = chars
+    .map((c) => (explainIds.has(c.id) ? `${c.name} · ${t(`energy.explain.${c.id}`)}` : ''))
+    .filter(Boolean)
   const opening = trace.bursts.map((s) => s[0].data)
   const mode = opening.every((q) => q.value === 0)
-    ? '全队零资源'
+    ? t('energy.mode.zero')
     : opening.every((q) => q.value === q.max)
-      ? '全队满资源'
-      : '逐人设置'
+      ? t('energy.mode.full')
+      : t('energy.mode.custom')
 
   const whoIdx = who === '' ? null : Number(who)
   const selectedPlayer = whoIdx != null ? players[whoIdx] : null
@@ -452,10 +490,14 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
   return (
     <div className={cn('text-[13px] space-y-3', !standalone && 'mt-5 border-t border-border pt-5')} id="energyPanel">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <h3 className="text-base font-semibold text-foreground">能量与爆发</h3>
-        <span>{mode}开局</span>
+        <h3 className="text-base font-semibold text-foreground">{t('energy.panel.title')}</h3>
+        <span>{t('energy.panel.mode', { mode })}</span>
         <span className={cn('ml-auto font-medium', warnings.length ? 'text-[#a65618]' : 'text-[#08765d]')}>
-          {warnings.length ? '需要核对' : castCount ? `${castCount} 次 Q 已核验` : '本轮未施放 Q'}
+          {warnings.length
+            ? t('energy.panel.check')
+            : castCount
+              ? t('energy.panel.verified', { count: castCount })
+              : t('energy.panel.noCast')}
         </span>
       </div>
 
@@ -468,12 +510,12 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
       <div className="overflow-x-auto rounded-xl border border-border bg-white">
         <div className="min-w-[460px]">
           <div className="grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center bg-[#f4f8f8] px-2.5 py-2 text-center text-xs text-[#526c7d]">
-            <span className="text-left">角色</span>
-            <span>开局资源</span>
-            <span>产球</span>
-            <span>首次满</span>
-            <span>首次就绪</span>
-            <span>实放 Q</span>
+            <span className="text-left">{t('energy.col.char')}</span>
+            <span>{t('energy.panel.col.opening')}</span>
+            <span>{t('energy.panel.col.produced')}</span>
+            <span>{t('energy.panel.col.firstFull')}</span>
+            <span>{t('energy.panel.col.firstReady')}</span>
+            <span>{t('energy.panel.col.casts')}</span>
           </div>
           {players.map((p, i) => {
             const q = opening[i]
@@ -505,9 +547,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        产球含角色与其装备生成的微粒。就绪只看资源和冷却，出招还受切人和动作限制。点击时间可回到输出轴。
-      </p>
+      <p className="text-xs text-muted-foreground">{t('energy.panel.note')}</p>
       {notes.map((s, i) => (
         <p key={i} className="text-xs text-muted-foreground">
           {s}
@@ -516,9 +556,9 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
 
       <div className="flex flex-wrap items-center gap-1.5 pt-2">
         {[
-          ['burst', 'Q 判定'],
-          ['produce', '产球统计'],
-          ['energy', '回能明细'],
+          ['burst', t('energy.tab.burst')],
+          ['produce', t('energy.tab.produce')],
+          ['energy', t('energy.tab.energy')],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -537,11 +577,11 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         {subTab === 'burst' && (
           <div className="ml-auto w-36">
             <Select value={who} onValueChange={setWho}>
-              <SelectTrigger size="sm" aria-label="筛选爆发角色">
-                <SelectValue placeholder="全部角色" />
+              <SelectTrigger size="sm" aria-label={t('energy.burst.filterAria')}>
+                <SelectValue placeholder={t('analysis.allChars')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">全部角色</SelectItem>
+                <SelectItem value="">{t('analysis.allChars')}</SelectItem>
                 {chars.map((c, i) => (
                   <SelectItem key={i} value={String(i)}>
                     {c.name}
@@ -558,23 +598,23 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
           {selectedPlayer && (
             <div className="space-y-1 rounded-lg bg-[#f5f9fa] px-3 py-2 text-xs text-[#425668]">
               <div className="flex flex-wrap items-center gap-2">
-                <span>资源已满</span>
+                <span>{t('energy.burst.full')}</span>
                 {selectedPlayer.full.length
-                  ? selectedPlayer.full.map((t, i) => <QJumpBtn key={i} frame={t} onJump={onJump} />)
-                  : '未满'}
+                  ? selectedPlayer.full.map((tF, i) => <QJumpBtn key={i} frame={tF} onJump={onJump} />)
+                  : t('energy.burst.notFull')}
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <span>Q 就绪</span>
+                <span>{t('energy.burst.ready')}</span>
                 {selectedPlayer.windows.length
                   ? selectedPlayer.windows.map((w, i) => (
                       <QJumpBtn
                         key={i}
                         frame={w.start}
-                        text={`${qLabels[w.mode]} ${seconds(w.start)} – ${seconds(w.end)}`}
+                        text={`${qLabel(w.mode)} ${seconds(w.start)} – ${seconds(w.end)}`}
                         onJump={onJump}
                       />
                     ))
-                  : '无持续窗口'}
+                  : t('energy.burst.noWindow')}
               </div>
             </div>
           )}
@@ -583,12 +623,12 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
             {burstRows.length ? (
               burstRows.map((q, idx) => {
                 const c = chars[q.index]
-                const label = qLabels[q.mode]
+                const label = qLabel(q.mode)
                 const meter = `${resourceName(c.id)} ${amount(q.value)} / ${q.max}`
-                const cost = q.mode === 'flash' ? '七相一闪中免消耗' : `需要 ${q.need}`
+                const cost = q.mode === 'flash' ? t('energy.burst.flashFree') : t('energy.burst.need', { need: q.need })
                 const actual = independentQ(q.mode)
-                  ? `特殊 Q 独立 · 普通 Q 冷却 ${seconds(cdOf(q))}`
-                  : `按下前冷却 ${seconds(cdOf(q))}`
+                  ? t('energy.burst.independentCd', { time: seconds(cdOf(q)) })
+                  : t('energy.burst.preCd', { time: seconds(cdOf(q)) })
                 const duration = q.cdEnd != null ? q.cdEnd - q.cdStart : q.appliedCD
                 return (
                   <div
@@ -604,7 +644,9 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                     <b className="text-[var(--tone)]">{c.name}</b>
                     <div>
                       <strong className={cn('mr-2.5', q.cast ? 'text-[#08765d]' : 'text-[#a65618]')}>
-                        {q.cast ? `施放 ${label}` : `${label} 未就绪 · ${reasonOf(q)}`}
+                        {q.cast
+                          ? t('energy.burst.cast', { label })
+                          : t('energy.burst.skip', { label, reason: reasonOf(q) })}
                       </strong>
                       <span className="text-[#536879]">
                         {meter}（{cost}）{q.cast ? ` · ${actual}` : ''}
@@ -612,28 +654,38 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                       {q.cast && (
                         <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[#607582]">
                           {q.drain != null && (
-                            <QJumpBtn frame={q.drain} text={`扣除 ${seconds(q.drain)}`} onJump={onJump} />
+                            <QJumpBtn frame={q.drain} text={t('energy.burst.drain', { time: seconds(q.drain) })} onJump={onJump} />
                           )}
                           {q.cdStart != null ? (
                             <>
                               <span>·</span>
-                              <QJumpBtn frame={q.cdStart} text={`起算 ${seconds(q.cdStart)}`} onJump={onJump} />
+                              <QJumpBtn
+                                frame={q.cdStart}
+                                text={t('energy.burst.cdStart', { time: seconds(q.cdStart) })}
+                                onJump={onJump}
+                              />
                               {q.cdEnd != null ? (
                                 <>
                                   <span>·</span>
-                                  <QJumpBtn frame={q.cdEnd} text={`冷却结束 ${seconds(q.cdEnd)}`} onJump={onJump} />
+                                  <QJumpBtn
+                                    frame={q.cdEnd}
+                                    text={t('energy.burst.cdEnd', { time: seconds(q.cdEnd) })}
+                                    onJump={onJump}
+                                  />
                                 </>
                               ) : (
-                                <span>· 结束时仍在冷却</span>
+                                <span>· {t('energy.burst.cdOngoing')}</span>
                               )}
                               <span>
-                                · {q.cdEnd != null ? '实际 ' : '初始 '}
+                                · {q.cdEnd != null ? t('energy.burst.cdActual') : t('energy.burst.cdInit')}
                                 {seconds(duration)}
-                                {duration !== q.baseCD ? `（基础 ${seconds(q.baseCD)}）` : ''}
+                                {duration !== q.baseCD ? t('energy.burst.cdBase', { time: seconds(q.baseCD) }) : ''}
                               </span>
                             </>
                           ) : (
-                            !independentQ(q.mode) && <span>截至 {seconds(trace.frames)} 未记录冷却起算</span>
+                            !independentQ(q.mode) && (
+                              <span>{t('energy.burst.cdMissing', { time: seconds(trace.frames) })}</span>
+                            )
                           )}
                         </div>
                       )}
@@ -642,7 +694,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                 )
               })
             ) : (
-              <div className="py-4 text-xs text-muted-foreground">这套手法没有检查或施放该角色的爆发。</div>
+              <div className="py-4 text-xs text-muted-foreground">{t('energy.burst.empty')}</div>
             )}
           </div>
         </div>
@@ -650,26 +702,29 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
 
       {subTab === 'produce' && (
         <div className="space-y-2">
-          <div className="text-xs text-muted-foreground">
-            按本次回放的产球来源分组。每批列出产生时间和数量，点击可核对触发时的动作。接球与溢出见「回能明细」。
-          </div>
+          <div className="text-xs text-muted-foreground">{t('energy.produce.note')}</div>
           {groups.length ? (
             <div className="divide-y divide-[#edf1f3]">
               {groups.map((g, idx) => (
                 <div key={idx} className="py-2.5 text-[13px] text-[#475e70]">
-                  <b>{g.label}</b> · {elementNames[g.element] ?? '无色'}微粒 {dec(g.count)} 颗 · {g.batches.length} 批
+                  <b>{g.label}</b> ·{' '}
+                  {t('energy.produce.group', {
+                    elem: elementNames[g.element] ? localizeElement(g.element, locale) : t('analysis.clear'),
+                    count: dec(g.count),
+                    batches: g.batches.length,
+                  })}
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {g.batches.map((e, j) =>
                       e.produced == null ? (
                         <span key={j} className="text-xs">
-                          时间未知 ×{e.count}
+                          {t('energy.produce.unknownTime', { count: e.count })}
                         </span>
                       ) : (
                         <QJumpBtn
                           key={j}
                           frame={e.produced}
                           subtleBg
-                          text={`${seconds(e.produced)} ×${e.count}${e.recipients.length ? '' : '（未接到）'}`}
+                          text={`${seconds(e.produced)} ×${e.count}${e.recipients.length ? '' : t('energy.produce.uncaughtSuffix')}`}
                           onJump={onJump}
                         />
                       ),
@@ -679,7 +734,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">本轮没有产球记录。</p>
+            <p className="text-xs text-muted-foreground">{t('energy.produce.empty')}</p>
           )}
         </div>
       )}

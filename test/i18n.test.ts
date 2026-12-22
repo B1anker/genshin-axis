@@ -19,6 +19,9 @@ import {
   setLocale,
   translate,
 } from '../ui/src/lib/i18n.tsx'
+import { dialogsBundle } from '../ui/src/lib/locales/dialogs.ts'
+import { analysisBundle } from '../ui/src/lib/locales/analysis.ts'
+import { auditBundle } from '../ui/src/lib/locales/audit.ts'
 
 afterEach(() => {
   setLocale('zh-CN', false)
@@ -27,19 +30,27 @@ afterEach(() => {
 const placeholders = (text: string) =>
   [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
-test('all locales share identical keys, non-empty values, and matching placeholders', () => {
-  const baseKeys = Object.keys(dictionaries['zh-CN']).sort()
-  for (const { code } of LOCALES) {
-    const dict = dictionaries[code]
-    const keys = Object.keys(dict).sort()
-    assert.deepEqual(keys, baseKeys, `key mismatch for locale ${code}`)
-    for (const key of baseKeys) {
-      assert.ok(typeof dict[key] === 'string' && dict[key].length > 0, `empty string for ${code}:${key}`)
-      assert.deepEqual(
-        placeholders(dict[key]),
-        placeholders(dictionaries['zh-CN'][key]),
-        `placeholder mismatch for ${code}:${key}`,
-      )
+test('all locale bundles share identical keys, non-empty values, and matching placeholders', () => {
+  const bundles = [
+    ['core', dictionaries],
+    ['dialogs', dialogsBundle],
+    ['analysis', analysisBundle],
+    ['audit', auditBundle],
+  ] as const
+  for (const [name, bundle] of bundles) {
+    const baseKeys = Object.keys(bundle['zh-CN']).sort()
+    for (const { code } of LOCALES) {
+      const dict = bundle[code]
+      const keys = Object.keys(dict).sort()
+      assert.deepEqual(keys, baseKeys, `key mismatch for ${name}:${code}`)
+      for (const key of baseKeys) {
+        assert.ok(typeof dict[key] === 'string' && dict[key].length > 0, `empty string for ${name}:${code}:${key}`)
+        assert.deepEqual(
+          placeholders(dict[key]),
+          placeholders(bundle['zh-CN'][key]),
+          `placeholder mismatch for ${name}:${code}:${key}`,
+        )
+      }
     }
   }
 })

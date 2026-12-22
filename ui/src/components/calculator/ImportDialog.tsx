@@ -8,6 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Alert } from '@/components/ui/alert'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
@@ -58,37 +59,37 @@ export function ImportDialog({
     try {
       const res = parseImport(content, db)
       if (!res.characters.length) {
-        throw new Error('未在文件中找到本目录收录的角色。')
+        throw new Error(t('import.err.noChars'))
       }
       setParsed(res)
       setSelectedIds(res.characters.map((c) => c.id))
     } catch (e) {
       setParsed(null)
       setSelectedIds([])
-      setParseError(e.message || '解析失败')
+      setParseError(e.message || t('import.err.parseFailed'))
     }
   }
 
   function handleFile(file) {
     if (!file) return
     if (file.size > MAX_IMPORT_BYTES) {
-      setParseError('文件超过 5 MB 上限，请导出精简数据或确认文件格式。')
+      setParseError(t('import.err.tooLarge'))
       return
     }
     const reader = new FileReader()
     reader.onload = () => {
       const text = String(reader.result ?? '')
-      setRawText(text.length > 60000 ? text.slice(0, 60000) + '\n…（文件较大，已直接解析完整内容）' : text)
+      setRawText(text.length > 60000 ? text.slice(0, 60000) + t('import.truncated') : text)
       runParse(text)
     }
-    reader.onerror = () => setParseError('文件读取失败')
+    reader.onerror = () => setParseError(t('import.err.readFailed'))
     reader.readAsText(file)
   }
 
   async function handleFetchEnka() {
     const clean = uid.trim()
     if (!/^\d{9,10}$/.test(clean)) {
-      setParseError('请输入 9–10 位数字 UID。')
+      setParseError(t('import.err.invalidUid'))
       return
     }
     setFetchingUid(true)
@@ -96,11 +97,11 @@ export function ImportDialog({
     try {
       const res = await fetch(`/import/enka?uid=${encodeURIComponent(clean)}`)
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error || '拉取失败')
+      if (!res.ok) throw new Error(data.error || t('import.err.fetchFailed'))
       setRawText('')
       runParse(data)
     } catch (e) {
-      setParseError(e.message || '无法连接 Enka，可改用离线粘贴 JSON。')
+      setParseError(e.message || t('import.err.enkaOffline'))
     } finally {
       setFetchingUid(false)
     }
@@ -158,7 +159,7 @@ export function ImportDialog({
 
   function setLabel(sets) {
     const [a, b] = (sets ?? []).filter(Boolean)
-    if (!a) return '无套装'
+    if (!a) return t('card.noSet')
     if (a === b) return `${findSet(a)?.name ?? a} ×4`
     if (b) return `${findSet(a)?.name ?? a} + ${findSet(b)?.name ?? b}`
     return `${findSet(a)?.name ?? a} ×2`
@@ -176,11 +177,11 @@ export function ImportDialog({
             <TabsList>
               <TabsTrigger value="import">
                 <Upload className="size-3.5" />
-                导入配装
+                {t('import.tabImport')}
               </TabsTrigger>
               <TabsTrigger value="roster">
                 <Users className="size-3.5" />
-                我的角色库 ({Object.keys(roster ?? {}).length})
+                {t('import.tabRosterCount', { count: Object.keys(roster ?? {}).length })}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -207,10 +208,10 @@ export function ImportDialog({
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="text-sm font-semibold text-foreground">
-                      离线导入 GOOD JSON / Enka JSON / gcsim 配置
+                      {t('import.dropTitle')}
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      拖入或选择本地文件（≤ 5 MB），或在下方直接粘贴文本。纯本地解析，不上传任何账号信息。
+                      {t('import.dropDesc')}
                     </p>
                   </div>
                   <input
@@ -225,14 +226,14 @@ export function ImportDialog({
                   />
                   <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
                     <Upload className="size-3.5" />
-                    选择文件
+                    {t('import.chooseFile')}
                   </Button>
                 </div>
 
                 <div className="mt-3 flex gap-2">
                   <Textarea
                     rows={3}
-                    placeholder="粘贴 GOOD JSON、Enka.Network 展柜 JSON 或 gcsim 配置文本…"
+                    placeholder={t('import.pastePlaceholder')}
                     value={rawText}
                     onChange={(e) => setRawText(e.target.value)}
                     className="min-h-[72px] flex-1"
@@ -249,11 +250,11 @@ export function ImportDialog({
                         setParseError('')
                       }}
                     >
-                      清空
+                      {t('import.clear')}
                     </Button>
                   )}
                   <Button size="sm" disabled={!rawText.trim()} onClick={() => runParse(rawText)}>
-                    解析文本
+                    {t('import.parseText')}
                   </Button>
                 </div>
               </div>
@@ -263,10 +264,10 @@ export function ImportDialog({
                 <div className="flex flex-wrap items-center gap-2">
                   <Globe className="size-4 text-primary" />
                   <strong className="text-xs font-semibold text-foreground">
-                    可选：通过 UID 拉取 Enka.Network 角色展柜
+                    {t('import.enkaTitle')}
                   </strong>
                   <Badge variant="secondary" className="text-[11px]">
-                    需联网 · 仅读公开展柜
+                    {t('import.enkaBadge')}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -274,8 +275,8 @@ export function ImportDialog({
                     value={uid}
                     onChange={(e) => setUid(e.target.value.replace(/[^\d]/g, '').slice(0, 10))}
                     onKeyDown={(e) => e.key === 'Enter' && handleFetchEnka()}
-                    placeholder="输入 9–10 位数字 UID"
-                    aria-label="原神 UID"
+                    placeholder={t('import.uidInputPlaceholder')}
+                    aria-label={t('import.uidAria')}
                     className="h-8 w-48"
                   />
                   <Button
@@ -285,10 +286,10 @@ export function ImportDialog({
                     onClick={handleFetchEnka}
                   >
                     {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-                    {fetchingUid ? '拉取中…' : '拉取展柜'}
+                    {fetchingUid ? t('import.fetching') : t('import.fetchShowcase')}
                   </Button>
                   <span className="text-[11px] text-muted-foreground">
-                    仅向 enka.network 请求公开展柜，UID 不会写入存档或导出。网络不通时请使用上方离线粘贴。
+                    {t('import.enkaNote')}
                   </span>
                 </div>
               </div>
@@ -304,11 +305,13 @@ export function ImportDialog({
                 <div className="space-y-3 rounded-xl border border-border bg-card p-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge>{parsed.label}</Badge>
-                    <strong className="text-sm">识别到 {parsed.characters.length} 名角色</strong>
+                    <strong className="text-sm">{t('import.recognized', { count: parsed.characters.length })}</strong>
                     {parsed.skipped.length > 0 && (
                       <span className="text-xs text-muted-foreground">
-                        （跳过未收录：{parsed.skipped.slice(0, 5).join('、')}
-                        {parsed.skipped.length > 5 ? '…' : ''}）
+                        {t('import.skipped', {
+                          list: parsed.skipped.slice(0, 5).join('、'),
+                          ellipsis: parsed.skipped.length > 5 ? '…' : '',
+                        })}
                       </span>
                     )}
                     <div className="ml-auto flex items-center gap-2 text-xs">
@@ -317,14 +320,14 @@ export function ImportDialog({
                         onClick={() => setSelectedIds(parsed.characters.map((c) => c.id))}
                         className="text-primary hover:underline"
                       >
-                        全选
+                        {t('import.selectAll')}
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedIds([])}
                         className="text-muted-foreground hover:underline"
                       >
-                        取消全选
+                        {t('import.deselectAll')}
                       </button>
                     </div>
                   </div>
@@ -354,14 +357,14 @@ export function ImportDialog({
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                               <strong className="text-sm text-foreground">{c.name}</strong>
                               <span className="text-muted-foreground">
-                                Lv.{entry.build.level} · {entry.build.cons}命 · {entry.build.talents.join('/')}
+                                Lv.{entry.build.level} · {t('card.consShort', { cons: entry.build.cons })} · {entry.build.talents.join('/')}
                               </span>
                               <span className="text-foreground/85">
-                                {entry.weaponName} 精{entry.build.refine}
+                                {entry.weaponName} {t('card.refineShort', { refine: entry.build.refine })}
                               </span>
                               <span className="text-primary font-medium">{setLabel(entry.build.sets)}</span>
                               <span className="ml-auto text-muted-foreground">
-                                副词条 {metrics.subCv}分 · ~{metrics.totalRolls}词条
+                                {t('import.subStats', { cv: metrics.subCv, rolls: metrics.totalRolls })}
                               </span>
                             </div>
                             {entry.warnings.length > 0 && (
@@ -384,16 +387,16 @@ export function ImportDialog({
                       onClick={() => handleImportAction('roster')}
                     >
                       <Check className="size-3.5" />
-                      存入角色库 ({chosenEntries.length})
+                      {t('import.saveRosterCount', { count: chosenEntries.length })}
                     </Button>
                     {teamMatchedCount > 0 && (
                       <Button size="sm" variant="secondary" onClick={() => handleImportAction('sync')}>
-                        更新当前队伍中 {teamMatchedCount} 名匹配角色
+                        {t('import.syncTeam', { count: teamMatchedCount })}
                       </Button>
                     )}
                     {canLoadAsTeam && (
                       <Button size="sm" onClick={() => handleImportAction('team')} className="ml-auto">
-                        直接载入为当前 4 人队伍
+                        {t('import.loadAsTeam')}
                       </Button>
                     )}
                   </div>
@@ -405,13 +408,13 @@ export function ImportDialog({
               <div className="flex flex-wrap items-center gap-2">
                 <Input
                   type="search"
-                  placeholder="搜索我的角色库…"
+                  placeholder={t('import.searchRosterPlaceholder')}
                   value={rosterQuery}
                   onChange={(e) => setRosterQuery(e.target.value)}
                   className="h-8 max-w-xs"
                 />
                 <span className="text-xs text-muted-foreground">
-                  在「换人」时自动优先使用这里保存的自定义或导入配装。
+                  {t('import.rosterHint')}
                 </span>
                 {rosterEntries.length > 0 && (
                   <Button
@@ -420,7 +423,7 @@ export function ImportDialog({
                     onClick={onClearRoster}
                     className="ml-auto text-destructive hover:text-destructive"
                   >
-                    清空角色库
+                    {t('import.clearRoster')}
                   </Button>
                 )}
               </div>
@@ -438,19 +441,23 @@ export function ImportDialog({
                           <div className="flex flex-wrap items-center gap-x-2">
                             <strong className="text-sm text-foreground">{entry.char.name}</strong>
                             <Badge variant="muted" className="text-[10px]">
-                              {entry.source || '自定义'}
+                              {entry.source || t('import.customSource')}
                             </Badge>
-                            {inTeamIdx >= 0 && <Badge className="text-[10px]">当前 {inTeamIdx + 1} 号位</Badge>}
+                            {inTeamIdx >= 0 && (
+                              <Badge className="text-[10px]">
+                                {t('import.inTeamSlot', { slot: inTeamIdx + 1 })}
+                              </Badge>
+                            )}
                           </div>
                           <div className="flex flex-wrap gap-x-2.5 text-muted-foreground">
                             <span>
-                              Lv.{entry.build.level} · {entry.build.cons}命 · {entry.build.talents.join('/')}
+                              Lv.{entry.build.level} · {t('card.consShort', { cons: entry.build.cons })} · {entry.build.talents.join('/')}
                             </span>
                             <span>
-                              {w?.name} 精{entry.build.refine}
+                              {w?.name} {t('card.refineShort', { refine: entry.build.refine })}
                             </span>
                             <span>{setLabel(entry.build.sets)}</span>
-                            <span>副词条 {metrics.subCv}分</span>
+                            <span>{t('import.subCv', { cv: metrics.subCv })}</span>
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -463,7 +470,7 @@ export function ImportDialog({
                                 onOpenChange(false)
                               }}
                             >
-                              应用到队伍
+                              {t('import.applyToTeam')}
                             </Button>
                           ) : (
                             <Select
@@ -475,12 +482,12 @@ export function ImportDialog({
                               }}
                             >
                               <SelectTrigger size="sm" className="h-7 w-28 text-xs">
-                                <SelectValue placeholder="放入队伍…" />
+                                <SelectValue placeholder={t('import.putInTeam')} />
                               </SelectTrigger>
                               <SelectContent>
                                 {team.map((m, idx) => (
                                   <SelectItem key={idx} value={String(idx)}>
-                                    替换 {idx + 1} 位 ({findChar(m.id)?.name})
+                                    {t('import.replaceSlot', { slot: idx + 1, name: findChar(m.id)?.name })}
                                   </SelectItem>
                                 ))}
                               </SelectContent>
@@ -489,7 +496,7 @@ export function ImportDialog({
                           <Button
                             variant="ghost"
                             size="icon-xs"
-                            aria-label={`移除${entry.char.name}`}
+                            aria-label={t('import.removeAria', { name: entry.char.name })}
                             onClick={() => onDeleteRosterChar(entry.id)}
                             className="text-muted-foreground hover:text-destructive"
                           >
@@ -502,7 +509,7 @@ export function ImportDialog({
                 </div>
               ) : (
                 <div className="rounded-xl border border-dashed border-border py-12 text-center text-xs text-muted-foreground">
-                  角色库还是空的。你可以从「导入配装」导入 GOOD / Enka / gcsim 数据，或编辑任意角色配装自动记入。
+                  {t('import.emptyRosterFull')}
                 </div>
               )}
             </TabsContent>
@@ -510,7 +517,7 @@ export function ImportDialog({
 
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              关闭
+              {t('common.close')}
             </Button>
           </DialogFooter>
         </Tabs>

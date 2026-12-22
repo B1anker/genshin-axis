@@ -1,5 +1,7 @@
 import type { WasmRuntime } from '../../../lib/wasm.ts'
 import type formulaData from '../../../lib/formula-data.ts'
+import { getLocale, translate } from '../lib/i18n'
+import '../lib/locales/audit'
 
 // Only registration IDs affect the module. Levels, rolls, counts and slot
 // order are still inputs to the same Go instance.
@@ -45,9 +47,9 @@ export function transformFunctionTable(bytes: Uint8Array, table: number, count: 
     pc = step(at, pc)
     offset = step(at + 4, offset)
     const row = table + offset
-    if (row < nextRow || row + 8 > bytes.length) throw Error('Go 函数记录越界')
+    if (row < nextRow || row + 8 > bytes.length) throw Error(translate(getLocale(), 'engine.wasmParts.funcRecordOob'))
     entry = step(row, entry)
-    if (entry !== pc) throw Error('Go 函数入口不匹配')
+    if (entry !== pc) throw Error(translate(getLocale(), 'engine.wasmParts.funcEntryMismatch'))
     name = step(row + 4, name)
     nextRow = row + 8
   }
@@ -64,19 +66,20 @@ export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeo
   for (const part of parts) {
     const data = new DataView(part.buffer, part.byteOffset, part.byteLength)
     const start = 4 + data.getUint32(0, true)
-    if (start >= part.length) throw Error('WASM 分片头错误')
+    if (start >= part.length) throw Error(translate(getLocale(), 'engine.wasmParts.partHeaderError'))
     if (formulas && start > 4) {
       const [kind, id, value] = JSON.parse(new TextDecoder().decode(part.subarray(4, start)))
       if (kind === 'char') formulas.characters[id] = value
       else if (kind === 'weapon') formulas.weapons[id] = value
-      else throw Error('未识别的伤害数据')
+      else throw Error(translate(getLocale(), 'engine.wasmParts.unknownFormulaData'))
     }
     for (let p = start; p < part.length; ) {
       const at = data.getUint32(p, true)
       const remove = data.getUint32(p + 4, true)
       const length = data.getUint32(p + 8, true)
       p += 12
-      if (p + length > part.length || at + remove > base.length) throw Error('WASM 分片长度错误')
+      if (p + length > part.length || at + remove > base.length)
+        throw Error(translate(getLocale(), 'engine.wasmParts.partLengthError'))
       patches.push({ at, remove, code: part.subarray(p, p + length) })
       delta += length - remove
       p += length
@@ -86,7 +89,7 @@ export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeo
   let src = 0,
     dest = 0
   for (const { at, remove, code } of patches.sort((a, b) => a.at - b.at)) {
-    if (at < src) throw Error('WASM 分片重叠')
+    if (at < src) throw Error(translate(getLocale(), 'engine.wasmParts.partOverlap'))
     result.set(base.subarray(src, at), dest)
     dest += at - src
     result.set(code, dest)
@@ -102,9 +105,9 @@ export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeo
 export async function compileTeam(runtime: WasmRuntime, input: any, formulas: typeof formulaData) {
   const [core, ...pieces] = await Promise.all(
     ['core', ...teamParts(input)].map(async (key) => {
-      if (!/^[a-z0-9-]+$/.test(key)) throw Error('无效的 WASM 分片名称')
+      if (!/^[a-z0-9-]+$/.test(key)) throw Error(translate(getLocale(), 'engine.wasmParts.invalidPartName'))
       const res = await fetch('/axis-parts/' + runtime.buildId + '/' + key + '.bin')
-      if (!res.ok) throw Error('无法加载 ' + key + '，请刷新后重试')
+      if (!res.ok) throw Error(translate(getLocale(), 'engine.wasmParts.loadPartFailed', { key }))
       return new Uint8Array(await res.arrayBuffer())
     }),
   )

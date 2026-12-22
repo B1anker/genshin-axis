@@ -11,15 +11,20 @@ import { abilityName } from '@public/ability-names.ts'
 import { auraText } from '@public/aura-log.ts'
 import { bonusHtml } from '@public/bonuses.ts'
 import { elementNames, reactions } from '@public/ui.ts'
+import { getLocale, localizeElement, localizeReaction, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 import { FormulaPanel, FormulaPreviewLine } from './FormulaPanel'
 import { HitEvidencePanel, countHitBuffs } from './HitEvidencePanel'
 
 const numeric = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
-const attackTypes = ['', '普攻', '重击', '下落攻击', '战技', '长按战技', '爆发', '圣遗物', '武器']
 const secondsAt = (hit) => Number((hit.frame / 60).toFixed(2))
 const percent = (n) => numeric.format(n * 100) + '%'
 const factor = (n) => '×' + Number(n.toFixed(4))
-const reactionName = (r) => reactions[r] || (r ? '其他反应' : '—')
+const reactionName = (r) => {
+  const locale = getLocale()
+  if (r && reactions[r]) return localizeReaction(r, locale)
+  return r ? translate(locale, 'analysis.otherReaction') : '—'
+}
 
 export function HitDetailRow({
   hit,
@@ -34,15 +39,19 @@ export function HitDetailRow({
   defaultOpen?: boolean
   onJumpToFrame?: (frame: number, hit: any) => void
 }) {
+  const t = useT()
+  const locale = getLocale()
   const [open, setOpen] = useState(defaultOpen)
   const [hovered, setHovered] = useState(false)
   const [flipUp, setFlipUp] = useState(false)
 
-  const time = secondsAt(hit).toFixed(2) + '秒'
-  const element = elementNames[hit.element] || '其他'
-  const type = attackTypes[hit.tag]
-  const title = reactions[hit.ability] || abilityName(charId, hit.ability, hit.tag)
-  const ability = type && !title.startsWith(type) && title !== '元素' + type ? `${type} · ${title}` : title
+  const time = t('hit.timeSec', { sec: secondsAt(hit).toFixed(2) })
+  const element = elementNames[hit.element] ? localizeElement(hit.element, locale) : t('analysis.other')
+  const type = hit.tag >= 1 && hit.tag <= 8 ? t(`hit.attack.${hit.tag}`) : ''
+  const title = reactions[hit.ability]
+    ? localizeReaction(hit.ability, locale)
+    : abilityName(charId, hit.ability, hit.tag)
+  const ability = type && !title.startsWith(type) && title !== t('hit.elemPrefix') + type ? `${type} · ${title}` : title
 
   const previewMarkup = useMemo(() => (hovered && !open ? bonusHtml(hit, names) : ''), [hovered, open, hit, names])
   const buffCount = useMemo(() => countHitBuffs(hit), [hit])
@@ -54,48 +63,57 @@ export function HitDetailRow({
     const add = (label, value, fmtFn = numeric.format) => {
       if (value != null) rows.push([label, fmtFn(value)])
     }
-    add('命中帧', hit.frame)
-    add('来源帧', hit.sourceFrame)
-    add('目标编号', hit.target)
+    add(t('hit.math.hitFrame'), hit.frame)
+    add(t('hit.math.sourceFrame'), hit.sourceFrame)
+    add(t('hit.math.target'), hit.target)
     if (hit.aura) {
       const { before, after, applied, attempted, triggers } = hit.aura
-      add('处理前元素底', auraText(before), String)
+      add(t('hit.math.auraBefore'), auraText(before), String)
       if (hit.element !== 'physical' && attempted > 0) {
-        add('本击附着量', applied ? numeric.format(applied / 25) + 'U' : '未通过附着冷却', String)
+        add(t('hit.math.applied'), applied ? numeric.format(applied / 25) + 'U' : t('hit.math.icdFail'), String)
       }
-      add('处理后元素底', auraText(after), String)
+      add(t('hit.math.auraAfter'), auraText(after), String)
       if (triggers.length) {
-        add('本击触发', `${names[hit.index]} · ${triggers.map(reactionName).join('、')}`, String)
+        add(t('hit.math.triggers'), `${names[hit.index]} · ${triggers.map(reactionName).join(t('timeline.scope.listSep'))}`, String)
       }
     }
     if (!c) return rows
-    add('角色等级', c.char_lvl)
-    add('目标等级', c.target_lvl)
-    add('元素精通', c.em)
+    add(t('hit.math.charLvl'), c.char_lvl)
+    add(t('hit.math.targetLvl'), c.target_lvl)
+    add(t('hit.math.em'), c.em)
     if (c.talent) {
-      add('技能倍率', c.talent, percent)
-      add(c.use_def ? '防御力' : c.use_hp ? '生命上限' : c.use_em ? '精通基数' : '攻击力', c.total_scaling)
+      add(t('hit.math.talent'), c.talent, percent)
+      add(
+        c.use_def
+          ? t('hit.math.def')
+          : c.use_hp
+            ? t('hit.math.hp')
+            : c.use_em
+              ? t('hit.math.emBase')
+              : t('hit.math.atk'),
+        c.total_scaling,
+      )
     }
-    if (c.flat_dmg) add('附加基础伤害', c.flat_dmg)
-    add(hit.shared ? '加权基础伤害' : '基础伤害', c.base_dmg)
-    add('暴击率', c.cr, percent)
-    add('暴击伤害', c.cd, percent)
-    add('无视防御', c.ignore_def, percent)
-    if (!(c.ignore_def >= 1)) add('防御修正', c.def_adj, percent)
-    add('防御区系数', c.def_mod, factor)
-    add('实际抗性', c.res, percent)
-    add('抗性区系数', c.res_mod, factor)
+    if (c.flat_dmg) add(t('hit.math.flatDmg'), c.flat_dmg)
+    add(hit.shared ? t('hit.math.weightedBaseDmg') : t('hit.math.baseDmg'), c.base_dmg)
+    add(t('hit.math.cr'), c.cr, percent)
+    add(t('hit.math.cd'), c.cd, percent)
+    add(t('hit.math.ignoreDef'), c.ignore_def, percent)
+    if (!(c.ignore_def >= 1)) add(t('hit.math.defAdj'), c.def_adj, percent)
+    add(t('hit.math.defMod'), c.def_mod, factor)
+    add(t('hit.math.res'), c.res, percent)
+    add(t('hit.math.resMod'), c.res_mod, factor)
     if (c.amp_mult_total) {
-      add('基础反应倍率', c.react_mult, factor)
-      add('精通增幅', c.em_bonus, percent)
-      add('额外反应加成', c.react_bonus, percent)
-      add('总增幅倍率', c.amp_mult_total, factor)
+      add(t('hit.math.reactMult'), c.react_mult, factor)
+      add(t('hit.math.emBonus'), c.em_bonus, percent)
+      add(t('hit.math.reactBonus'), c.react_bonus, percent)
+      add(t('hit.math.ampTotal'), c.amp_mult_total, factor)
     }
-    if (c.elevation_bonus) add('提升加成', c.elevation_bonus, percent)
-    if (c.damage_grp_mult !== 1) add('伤害组系数', c.damage_grp_mult, factor)
-    add('本次伤害', hit.damage)
+    if (c.elevation_bonus) add(t('hit.math.elevation'), c.elevation_bonus, percent)
+    if (c.damage_grp_mult !== 1) add(t('hit.math.grpMult'), c.damage_grp_mult, factor)
+    add(t('hit.math.damage'), hit.damage)
     return rows
-  }, [open, hit, names, c])
+  }, [open, hit, names, c, t])
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="relative border-b border-[#e7edf1] transition-colors">
@@ -130,8 +148,8 @@ export function HitDetailRow({
         <span className="text-xs text-muted-foreground">{element}</span>
         <span className="hidden md:inline text-xs text-primary">{reactionName(hit.reaction)}</span>
         <strong className="text-right font-semibold text-foreground">
-          {hit.shared && <span className="mr-1.5 text-[11px] font-medium text-primary">共算</span>}
-          {hit.crit && <span className="mr-1.5 text-[11px] font-medium text-[#ac5818]">暴击</span>}
+          {hit.shared && <span className="mr-1.5 text-[11px] font-medium text-primary">{t('hit.sharedBadge')}</span>}
+          {hit.crit && <span className="mr-1.5 text-[11px] font-medium text-[#ac5818]">{t('analysis.crit')}</span>}
           {Math.round(hit.damage).toLocaleString('zh-CN')}
         </strong>
         <ChevronDown
@@ -160,8 +178,8 @@ export function HitDetailRow({
           <div className="flex justify-end">
             <Button variant="outline" size="xs" onClick={() => onJumpToFrame(hit.frame, hit)} className="text-primary">
               <Crosshair className="size-3.5" />
-              {hit.damage > 0 ? '在输出时间轴定位' : '零伤害，仅定位帧'} ({secondsAt(hit).toFixed(2)}s · 第 {hit.frame}{' '}
-              帧)
+              {hit.damage > 0 ? t('hit.jumpOnTimeline') : t('hit.jumpZero')} ({secondsAt(hit).toFixed(2)}s ·{' '}
+              {t('analysis.atFrame', { frame: hit.frame })})
             </Button>
           </div>
         )}
@@ -170,8 +188,12 @@ export function HitDetailRow({
         <Collapsible>
           <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs font-medium text-primary hover:underline [&[data-state=open]>svg]:rotate-180">
             <ChevronDown className="size-3.5 transition-transform duration-150" />
-            命中时的增益、属性与元素附着
-            {buffCount > 0 && <span className="font-normal text-muted-foreground">· {buffCount} 项增益</span>}
+            {t('hit.evidenceToggle')}
+            {buffCount > 0 && (
+              <span className="font-normal text-muted-foreground">
+                {t('hit.evidenceBuffCount', { count: buffCount })}
+              </span>
+            )}
           </CollapsibleTrigger>
           <CollapsibleContent>
             <HitEvidencePanel hit={hit} names={names} mathRows={mathRows} />
@@ -183,6 +205,7 @@ export function HitDetailRow({
 }
 
 export function HitListView({ sample, names, chars, onJumpToFrame }) {
+  const t = useT()
   const [actor, setActor] = useState('')
   const [reaction, setReaction] = useState('')
   const [skillQuery, setSkillQuery] = useState('')
@@ -196,8 +219,8 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
   const hits = sample?.hits ?? []
 
-  const reactionOptions = useMemo(() => {
-    const ids = [...new Set(hits.map((h) => h.reaction).filter(Boolean))]
+  const reactionOptions = useMemo<[string, string][]>(() => {
+    const ids = [...new Set<string>(hits.map((h: any) => h.reaction).filter(Boolean))]
     return ids.map((id) => [id, reactionName(id)])
   }, [hits])
 
@@ -236,7 +259,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
   }, [hits, actor, reaction, skillQuery, critFilter, targetFilter, sortBy, fromStr, toStr, includeZero, chars, names])
 
   if (!hits.length) {
-    return <p className="text-sm text-muted-foreground">本轮没有命中记录。</p>
+    return <p className="text-sm text-muted-foreground">{t('hit.empty')}</p>
   }
 
   const loVal = fromStr === '' ? 0 : Number(fromStr) || 0
@@ -259,19 +282,17 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
   return (
     <section className="space-y-4">
-      <p className="text-xs text-muted-foreground">
-        单轮样本 · 悬停预览本击算式与增益，点击展开代入过程、复算差值，或直接跳至时间轴对应帧。
-      </p>
+      <p className="text-xs text-muted-foreground">{t('hit.note')}</p>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6 items-end">
         <div className="col-span-2 space-y-1">
-          <Label htmlFor="hit-skill-q">搜索技能名</Label>
+          <Label htmlFor="hit-skill-q">{t('hit.filter.search')}</Label>
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="hit-skill-q"
               type="search"
-              placeholder="如 坠日斩、超绽放、裁灭…"
+              placeholder={t('hit.filter.searchPlaceholder')}
               value={skillQuery}
               onChange={(e) => {
                 setSkillQuery(e.target.value)
@@ -283,7 +304,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         </div>
 
         <div className="space-y-1">
-          <Label>伤害归属</Label>
+          <Label>{t('hit.filter.actor')}</Label>
           <Select
             value={actor}
             onValueChange={(v) => {
@@ -291,11 +312,11 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               setLimit(60)
             }}
           >
-            <SelectTrigger aria-label="伤害归属">
-              <SelectValue placeholder="全部角色" />
+            <SelectTrigger aria-label={t('hit.filter.actor')}>
+              <SelectValue placeholder={t('analysis.allChars')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">全部角色</SelectItem>
+              <SelectItem value="">{t('analysis.allChars')}</SelectItem>
               {names.map((name, i) => (
                 <SelectItem key={i} value={String(i)}>
                   {name}
@@ -306,7 +327,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         </div>
 
         <div className="space-y-1">
-          <Label>伤害反应</Label>
+          <Label>{t('hit.filter.reaction')}</Label>
           <Select
             value={reaction}
             onValueChange={(v) => {
@@ -314,12 +335,12 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               setLimit(60)
             }}
           >
-            <SelectTrigger aria-label="伤害反应">
-              <SelectValue placeholder="全部反应" />
+            <SelectTrigger aria-label={t('hit.filter.reaction')}>
+              <SelectValue placeholder={t('hit.filter.allReactions')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">全部反应</SelectItem>
-              <SelectItem value="none">无标记</SelectItem>
+              <SelectItem value="">{t('hit.filter.allReactions')}</SelectItem>
+              <SelectItem value="none">{t('hit.filter.noReaction')}</SelectItem>
               {reactionOptions.map(([id, label]) => (
                 <SelectItem key={id} value={id}>
                   {label}
@@ -330,7 +351,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         </div>
 
         <div className="space-y-1">
-          <Label>暴击筛选</Label>
+          <Label>{t('hit.filter.crit')}</Label>
           <Select
             value={critFilter}
             onValueChange={(v) => {
@@ -338,19 +359,19 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               setLimit(60)
             }}
           >
-            <SelectTrigger aria-label="暴击筛选">
-              <SelectValue placeholder="全部命中" />
+            <SelectTrigger aria-label={t('hit.filter.crit')}>
+              <SelectValue placeholder={t('hit.filter.allHits')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">全部命中</SelectItem>
-              <SelectItem value="crit">仅暴击</SelectItem>
-              <SelectItem value="noncrit">仅未暴击</SelectItem>
+              <SelectItem value="">{t('hit.filter.allHits')}</SelectItem>
+              <SelectItem value="crit">{t('hit.filter.critOnly')}</SelectItem>
+              <SelectItem value="noncrit">{t('hit.filter.nonCritOnly')}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <div className="space-y-1">
-          <Label>排序方式</Label>
+          <Label>{t('hit.filter.sort')}</Label>
           <Select
             value={sortBy}
             onValueChange={(v) => {
@@ -358,20 +379,20 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               setLimit(60)
             }}
           >
-            <SelectTrigger aria-label="排序方式">
+            <SelectTrigger aria-label={t('hit.filter.sort')}>
               <ArrowDownWideNarrow className="size-3.5 text-primary shrink-0" />
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="time">按时间先后</SelectItem>
-              <SelectItem value="damage">按伤害降序</SelectItem>
+              <SelectItem value="time">{t('hit.filter.sortTime')}</SelectItem>
+              <SelectItem value="damage">{t('hit.filter.sortDamage')}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         {targetOptions.length > 1 && (
           <div className="space-y-1">
-            <Label>目标</Label>
+            <Label>{t('hit.filter.target')}</Label>
             <Select
               value={targetFilter}
               onValueChange={(v) => {
@@ -379,14 +400,14 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
                 setLimit(60)
               }}
             >
-              <SelectTrigger aria-label="按目标筛选">
-                <SelectValue placeholder="全部目标" />
+              <SelectTrigger aria-label={t('hit.filter.targetAria')}>
+                <SelectValue placeholder={t('analysis.allTargets')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">全部目标</SelectItem>
-                {targetOptions.map((t) => (
-                  <SelectItem key={t} value={String(t)}>
-                    目标 {t}
+                <SelectItem value="">{t('analysis.allTargets')}</SelectItem>
+                {targetOptions.map((tId) => (
+                  <SelectItem key={tId} value={String(tId)}>
+                    {t('analysis.target', { id: tId })}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -395,7 +416,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         )}
 
         <div className="space-y-1">
-          <Label htmlFor="hit-from">起始秒数</Label>
+          <Label htmlFor="hit-from">{t('hit.filter.from')}</Label>
           <Input
             id="hit-from"
             type="number"
@@ -411,13 +432,13 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="hit-to">结束秒数</Label>
+          <Label htmlFor="hit-to">{t('hit.filter.to')}</Label>
           <Input
             id="hit-to"
             type="number"
             min={0}
             step="any"
-            placeholder="不限"
+            placeholder={t('hit.filter.toPlaceholder')}
             value={toStr}
             onChange={(e) => {
               setToStr(e.target.value)
@@ -428,38 +449,41 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
         <label className="flex h-9 cursor-pointer items-center gap-2 text-xs text-foreground/85 select-none">
           <Checkbox
-            aria-label="含零伤害"
+            aria-label={t('hit.filter.includeZero')}
             checked={includeZero}
             onCheckedChange={(v) => {
               setIncludeZero(Boolean(v))
               setLimit(60)
             }}
           />
-          含零伤害
+          {t('hit.filter.includeZero')}
         </label>
 
         <Button variant="outline" size="sm" onClick={handleReset} className="h-9 text-primary">
           <RotateCcw className="size-3.5" />
-          重置
+          {t('analysis.reset')}
         </Button>
       </div>
 
       <div className="text-sm font-semibold text-primary" aria-live="polite">
         {loVal > hiVal
-          ? '结束秒数需大于或等于起始秒数'
+          ? t('hit.rangeError')
           : filtered.length
-            ? `${filtered.length} 条记录 · 合计 ${Math.round(totalDamage).toLocaleString('zh-CN')} 伤害`
-            : '没有符合条件的记录'}
+            ? t('hit.summary', {
+                count: filtered.length,
+                damage: Math.round(totalDamage).toLocaleString('zh-CN'),
+              })
+            : t('hit.noMatch')}
       </div>
 
       <div className="rounded-xl border border-border bg-white overflow-visible">
         <div className="hidden md:grid grid-cols-[72px_84px_minmax(0,1fr)_36px_72px_110px_18px] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
-          <span>时间</span>
-          <span>角色</span>
-          <span>伤害来源</span>
-          <span>属性</span>
-          <span>反应</span>
-          <span className="text-right">伤害</span>
+          <span>{t('hit.col.time')}</span>
+          <span>{t('hit.col.char')}</span>
+          <span>{t('hit.col.source')}</span>
+          <span>{t('hit.col.element')}</span>
+          <span>{t('hit.col.reaction')}</span>
+          <span className="text-right">{t('hit.col.damage')}</span>
           <span />
         </div>
         <div>
@@ -477,7 +501,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
       {filtered.length > limit && (
         <Button variant="outline" className="w-full text-primary" onClick={() => setLimit((n) => n + 60)}>
-          展开更多 · 还剩 {filtered.length - limit} 条
+          {t('hit.more', { count: filtered.length - limit })}
         </Button>
       )}
     </section>

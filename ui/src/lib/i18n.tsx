@@ -114,13 +114,21 @@ export function useLocale(): [Locale, (next: Locale) => void] {
   return [locale, setLocale]
 }
 
-export function translate(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
+export function registerLocaleBundle(bundle: Record<Locale, Record<string, string>>) {
+  for (const { code } of LOCALES) {
+    if (bundle[code]) {
+      i18n.addResourceBundle(code, 'translation', bundle[code], true, true)
+    }
+  }
+}
+
+export function translate(locale: Locale, key: string, vars?: Record<string, string | number>): string {
   return i18n.getFixedT(locale)(key, vars)
 }
 
 export function useT() {
   const { t } = useTranslation(undefined, { i18n })
-  return (key: MessageKey, vars?: Record<string, string | number>): string => t(key, vars)
+  return (key: string, vars?: Record<string, string | number>): string => t(key, vars)
 }
 
 export function useDocumentTitle(key: MessageKey) {

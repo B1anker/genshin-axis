@@ -15,6 +15,7 @@ import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@public/ability-names.ts'
 import { dec, fmt } from '@public/ui.ts'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 
 const warningNames = {
   swap_cd: '切人冷却',
@@ -332,12 +333,13 @@ function CharacterSourceBreakdown({ char, charStats }) {
 
 function RankingTab({ data, chars }) {
   const [locale] = useLocale()
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
   const nameOf = (id) => chars.find((c) => c.id === id)?.name ?? id
-  const missing = o.traced < o.leaders ? `其中 ${o.leaders - o.traced} 套领先手法缺少逐帧记录，只用了常规统计。` : ''
+  const missing = o.traced < o.leaders ? t('rank.missingTrace', { count: o.leaders - o.traced }) : ''
   const refined = data.refined - o.timed
-  const strategy = refined ? `，调整连段与技能后增加 ${refined} 套` : ''
+  const strategy = refined ? t('rank.refinedExtra', { count: refined }) : ''
   const recovery = rows.find((r) => r.kind === 'adaptive')
   const original = rows.find((r) => r.kind !== 'adaptive' && r.kind !== 'policy')
   const prior = rows.find((r) => r.kind !== 'policy')
@@ -371,22 +373,33 @@ function RankingTab({ data, chars }) {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-[15px] font-semibold">固定配装下的手法优化</h3>
+      <h3 className="text-[15px] font-semibold">{t('rank.title')}</h3>
       <SearchNoteBanner data={data} />
       <p className="text-xs leading-relaxed text-muted-foreground">
-        首轮 {o.initialCount} 套{strategy}，再根据元素附着、反应和能量循环比较 {o.timed - (o.policy ?? 0)} 套。
-        {missing}每套使用同一组随机种子模拟 {b.iterations} 次，每次 {b.duration} 秒。
+        {t('rank.summary1', {
+          initial: o.initialCount,
+          strategy,
+          timed: o.timed - (o.policy ?? 0),
+          missing,
+          iters: b.iterations,
+          duration: b.duration,
+        })}
       </p>
       {recovery && (
         <p className="text-sm">
-          其中 {o.adaptive} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高 {fmt(recovery.dps)} DPS，原手法最高{' '}
-          {fmt(original.dps)} DPS。
+          {t('rank.adaptiveSummary', {
+            count: o.adaptive,
+            adaptiveDps: fmt(recovery.dps),
+            origDps: fmt(original.dps),
+          })}
         </p>
       )}
       {o.policy > 0 && prior && (
         <p className="text-sm">
-          排轴器 V2 另比较了 {o.policy} 套起手、增益、站场和收尾策略。
-          {b.dps > prior.dps ? `最高平均 DPS 从 ${fmt(prior.dps)} 提高到 ${fmt(b.dps)}。` : '保留前一阶段的最佳手法。'}
+          {t('rank.policySummary', { count: o.policy })}
+          {b.dps > prior.dps
+            ? t('rank.policyImproved', { from: fmt(prior.dps), to: fmt(b.dps) })
+            : t('rank.policyKept')}
         </p>
       )}
 
@@ -394,10 +407,10 @@ function RankingTab({ data, chars }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>首轮最佳 → 入选</TableHead>
-              <TableHead>E 次数</TableHead>
-              <TableHead>Q 次数</TableHead>
-              <TableHead className="text-left whitespace-normal">各角色平均触发次数</TableHead>
+              <TableHead>{t('rank.diffHeader')}</TableHead>
+              <TableHead>{t('rank.eCount')}</TableHead>
+              <TableHead>{t('rank.qCount')}</TableHead>
+              <TableHead className="text-left whitespace-normal">{t('rank.avgTriggers')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -426,21 +439,21 @@ function RankingTab({ data, chars }) {
       )}
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">按整场平均 DPS 排名</h3>
+        <h3 className="text-[15px] font-semibold">{t('rank.rankingHeading')}</h3>
         <p className="text-xs text-muted-foreground">
-          {data.close ? '前两名差距在约两倍合并标准误内，排名可能随抽样改变。' : ''}
-          结果只代表本轮候选。表中列出循环中的队友顺序，开局动作和实际回切以时间轴为准。
-          {chars.some((c) => c.id === 'danica') && '达妮卡的战技次数包含切入时自动触发的护持之志。'}
+          {data.close ? t('rank.closeWarning') : ''}
+          {t('rank.rankingNote')}
+          {chars.some((c) => c.id === 'danica') && t('rank.danicaNote')}
         </p>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>站场角色</TableHead>
-              <TableHead>策略</TableHead>
-              <TableHead>队友顺序</TableHead>
-              <TableHead>平均 DPS</TableHead>
-              <TableHead>落后首位</TableHead>
-              <TableHead>单轮标准差</TableHead>
+              <TableHead>{t('rank.colDriver')}</TableHead>
+              <TableHead>{t('rank.colStrategy')}</TableHead>
+              <TableHead>{t('rank.colOrder')}</TableHead>
+              <TableHead>{t('rank.colAvgDps')}</TableHead>
+              <TableHead>{t('rank.colGap')}</TableHead>
+              <TableHead>{t('rank.colSd')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -462,34 +475,34 @@ function RankingTab({ data, chars }) {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[15px] font-semibold">选中手法的配置</h3>
+          <h3 className="text-[15px] font-semibold">{t('rank.configHeading')}</h3>
           <div className="ml-auto flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleCopy}>
               {copied ? <Check className="size-3.5 text-primary" /> : <Copy className="size-3.5" />}
-              {copied ? '已复制' : '复制配置'}
+              {copied ? t('common.copied') : t('rank.copyConfig')}
             </Button>
             <Button variant="outline" size="sm" onClick={handleExport}>
               <Download className="size-3.5" />
-              导出配置
+              {t('rank.exportConfig')}
             </Button>
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          {data.engine} · 版本 <code title={data.version}>{data.version?.slice(0, 12)}</code>
-          {' · '}批量首种子 {data.optimization?.firstSeed} · 单场种子 {data.sample?.seed}
+          {data.engine} · {t('rank.version')} <code title={data.version}>{data.version?.slice(0, 12)}</code>
+          {' · '}{t('rank.firstSeed')} {data.optimization?.firstSeed} · {t('rank.sampleSeed')} {data.sample?.seed}
         </p>
         {data.optimization?.diagnostics?.length > 0 && (
           <details className="text-xs text-muted-foreground">
-            <summary className="cursor-pointer">排轴诊断种子与单场结果</summary>
+            <summary className="cursor-pointer">{t('rank.diagSummary')}</summary>
             <ul className="mt-1 space-y-1">
               {data.optimization.diagnostics.map((d) => (
                 <li key={d.driver}>
                   {chars.find((c) => c.id === d.driver)?.name ?? d.driver} · {d.seed}
-                  {d.failed ? '（诊断失败）' : !d.traced ? '（无完整记录）' : ''}
+                  {d.failed ? t('rank.diagFailed') : !d.traced ? t('rank.diagNoTrace') : ''}
                 </li>
               ))}
               <li>
-                时间轴单场 DPS {fmt(data.sample.dps)} · 总伤害 {fmt(data.sample.totalDamage)}
+                {t('rank.diagSample', { dps: fmt(data.sample.dps), total: fmt(data.sample.totalDamage) })}
               </li>
             </ul>
           </details>
@@ -737,7 +750,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               <div className="flex flex-wrap items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-semibold">
-                    {driver.meta.name}站场 · {b.title}
+                    {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </h3>
                   {(comparison || focus) && (
                     <p className="text-xs text-muted-foreground mt-0.5">

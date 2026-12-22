@@ -3,6 +3,8 @@ import type { WasmRuntime } from '../../../lib/wasm.ts'
 import { compileTeam } from './wasm-parts.ts'
 import formulas from '../../../lib/active-formulas.ts'
 import capabilities from '../../../engine/cmd/axis/capabilities.json' with { type: 'json' }
+import { getLocale, translate } from '../lib/i18n'
+import '../lib/locales/audit'
 
 declare const Go: new () => {
   importObject: WebAssembly.Imports
@@ -52,7 +54,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     let module = compiled
     if (!module) {
       const response = await fetch('/axis-rust-' + runtime.buildId + '.wasm')
-      if (!response.ok) throw Error('请重新构建 Rust WASM 并刷新页面')
+      if (!response.ok) throw Error(translate(getLocale(), 'engine.worker.rebuildRustWasm'))
       const [m, snapshot] = await Promise.all([
         WebAssembly.compileStreaming(response),
         import('../../../lib/formula-data.ts'),
@@ -64,7 +66,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     bindRustWasm(instance)
     const info = JSON.parse(invokeWasm('version'))
     if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
-      throw Error('WASM 版本或能力表不匹配，请刷新页面')
+      throw Error(translate(getLocale(), 'engine.worker.versionMismatch'))
     }
     return module
   }
@@ -73,7 +75,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     if (compiled) return compiled
     if (runtime.split) return compileTeam(runtime, input, formulas)
     const response = await fetch('/axis-' + runtime.buildId + '.wasm')
-    if (!response.ok) throw Error('请重新构建 WASM 并刷新页面')
+    if (!response.ok) throw Error(translate(getLocale(), 'engine.worker.rebuildWasm'))
     const [module, snapshot] = await Promise.all([
       WebAssembly.compileStreaming(response),
       import('../../../lib/formula-data.ts'),
@@ -86,13 +88,13 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
   const instance = await WebAssembly.instantiate(module, go.importObject)
   // Go registers axisRun synchronously and keeps its event loop alive.
   go.run(instance).then(
-    () => postMessage({ fatal: 'WASM 引擎已退出' }),
+    () => postMessage({ fatal: translate(getLocale(), 'engine.worker.exited') }),
     (err) => postMessage({ fatal: err.message }),
   )
   invokeWasm = (mode, config, seed) => axisRun(mode, config, seed)
   const info = JSON.parse(invokeWasm('version'))
   if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
-    throw Error('WASM 版本或能力表不匹配，请刷新页面')
+    throw Error(translate(getLocale(), 'engine.worker.versionMismatch'))
   }
   return module
 }
@@ -165,7 +167,7 @@ self.onmessage = async ({ data: { id, runtime, job, input, module } }) => {
   try {
     compiled = await (ready ??= load(runtime, input, module))
   } catch (err) {
-    postMessage({ fatal: 'WASM 引擎加载失败，' + err.message })
+    postMessage({ fatal: translate(getLocale(), 'engine.worker.loadFailed', { message: err.message }) })
     return
   }
   try {

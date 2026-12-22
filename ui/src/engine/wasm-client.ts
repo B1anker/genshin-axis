@@ -1,5 +1,7 @@
 import type { WasmRuntime } from '../../../lib/wasm.ts'
 import { teamParts } from './wasm-parts.ts'
+import { getLocale, translate } from '../lib/i18n'
+import '../lib/locales/audit'
 
 type Job = 'panel' | 'simulate'
 type Pending = {
@@ -52,10 +54,11 @@ export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
       else task?.finish(data.error ? Error(data.error) : undefined, data.result)
     }
     w.onmessageerror = () => {
-      if (w === session.worker) stop(session, Error('无法读取 WASM 结果，请重试'))
+      if (w === session.worker) stop(session, Error(translate(getLocale(), 'engine.client.readResultFailed')))
     }
     w.onerror = (event) => {
-      if (w === session.worker) stop(session, Error(event.message || '无法启动 WASM 引擎，请刷新页面重试'))
+      if (w === session.worker)
+        stop(session, Error(event.message || translate(getLocale(), 'engine.client.startFailed')))
     }
     return w
   }

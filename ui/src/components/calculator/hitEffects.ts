@@ -1,6 +1,8 @@
 import { abilityName } from '@public/ability-names.ts'
 import { hitKind, hitLabel } from '@public/bonuses.ts'
 import { reactions } from '@public/ui.ts'
+import { getLocale, translate } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 type Character = { id?: string; name?: string }
 type Applied = {
@@ -35,7 +37,12 @@ export function hitActionLabel(hit: any, char?: Character) {
   const suffix = ' · ' + reaction
   const action = reaction && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
   const segment = /^第 (\d+) 段$/.exec(action)
-  if (segment) return '普攻第' + ('〇一二三四五六七八九十'[Number(segment[1])] ?? segment[1]) + '段'
+  if (segment) {
+    const locale = getLocale()
+    const num = Number(segment[1])
+    const seg = locale === 'zh-CN' ? ('〇一二三四五六七八九十'[num] ?? segment[1]) : segment[1]
+    return translate(locale, 'timeline.hit.normalSeg', { seg })
+  }
   return action === '未分类伤害' && reaction ? reaction : action
 }
 

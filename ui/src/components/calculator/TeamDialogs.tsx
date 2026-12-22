@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
-import { useT } from '@/lib/i18n'
+import { getLocale, localizeElement, translate, useLocale, useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
@@ -48,7 +49,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
         <form onSubmit={handleSubmit}>
           <DialogBody className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="save-team-name">队伍名称</Label>
+              <Label htmlFor="save-team-name">{t('save.nameLabel')}</Label>
               <Input
                 ref={inputRef}
                 id="save-team-name"
@@ -59,25 +60,25 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
               />
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              队员、配装和战斗设置都保存在此浏览器。
-              {result ? `本次平均 DPS 为 ${fmt(result.best.dps)}。` : ''}
+              {t('save.browserHint')}
+              {result ? t('save.dpsHint', { dps: fmt(result.best.dps) }) : ''}
             </p>
             {duplicateIndex >= 0 && (
               <p className="rounded-lg bg-accent/50 px-2.5 py-1.5 text-xs text-primary">
-                已有同名存档「{trimmed}」，可直接覆盖原存档，或另存为新条目。
+                {t('save.duplicateHint', { name: trimmed })}
               </p>
             )}
           </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              取消
+              {t('common.cancel')}
             </Button>
             {duplicateIndex >= 0 && (
               <Button variant="secondary" onClick={() => onSave(trimmed, 'new')}>
-                另存为新档
+                {t('save.saveAsNew')}
               </Button>
             )}
-            <Button type="submit">{duplicateIndex >= 0 ? '覆盖保存' : '保存'}</Button>
+            <Button type="submit">{duplicateIndex >= 0 ? t('save.overwrite') : t('common.save')}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -135,13 +136,13 @@ export function ArchiveDialog({
       try {
         const parsed = JSON.parse(String(reader.result ?? ''))
         const entries = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.saved) ? parsed.saved : null
-        if (!entries) throw new Error('无效的存档备份文件')
+        if (!entries) throw new Error(t('archive.invalidBackup'))
         const valid = entries.filter((e) => e?.name && Array.isArray(e?.state?.team) && e.state.team.length === 4)
-        if (!valid.length) throw new Error('备份文件中没有有效队伍')
+        if (!valid.length) throw new Error(t('archive.noValidTeams'))
         onImportArchives?.(valid)
-        setImportMsg(`已导入 ${valid.length} 支队伍存档。`)
+        setImportMsg(t('archive.importedCount', { count: valid.length }))
       } catch (e) {
-        setImportMsg(e.message || '导入失败')
+        setImportMsg(e.message || t('archive.importFailed'))
       }
     }
     reader.readAsText(file)
@@ -155,14 +156,14 @@ export function ArchiveDialog({
             {t('dlg.archive.title')} ({list.length})
           </DialogTitle>
           <Button size="sm" onClick={onSaveCurrent}>
-            保存当前队伍
+            {t('dlg.archive.saveCurrent')}
           </Button>
         </DialogHeader>
         <DialogBody className="space-y-3 pt-4">
           {list.length > 0 && (
             <Input
               type="search"
-              placeholder="搜索存档名称或队员…"
+              placeholder={t('archive.searchPlaceholder')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="h-8"
@@ -210,8 +211,8 @@ export function ArchiveDialog({
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        title="直接设为对照组"
-                        aria-label={`将${item.name}设为对照`}
+                        title={t('archive.pinTitle')}
+                        aria-label={t('archive.pinAria', { name: item.name })}
                         onClick={() => {
                           onPinBaseline(item)
                           onOpenChange(false)
@@ -225,8 +226,8 @@ export function ArchiveDialog({
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        title="重命名"
-                        aria-label={`重命名${item.name}`}
+                        title={t('common.rename')}
+                        aria-label={t('archive.renameAria', { name: item.name })}
                         onClick={() => {
                           setEditingIdx(idx)
                           setEditName(item.name)
@@ -244,7 +245,7 @@ export function ArchiveDialog({
                         onOpenChange(false)
                       }}
                     >
-                      载入
+                      {t('common.load')}
                     </Button>
                     {confirmIdx === idx ? (
                       <Button
@@ -255,13 +256,13 @@ export function ArchiveDialog({
                           setConfirmIdx(null)
                         }}
                       >
-                        确认删除
+                        {t('archive.confirmDelete')}
                       </Button>
                     ) : (
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        aria-label="删除存档"
+                        aria-label={t('archive.deleteAria')}
                         onClick={() => setConfirmIdx(idx)}
                         className="text-muted-foreground hover:text-destructive"
                       >
@@ -274,7 +275,7 @@ export function ArchiveDialog({
             </div>
           ) : (
             <p className="py-6 text-center text-sm text-muted-foreground">
-              {list.length ? '没有匹配的存档。' : '还没有存档。点击「保存队伍」可以保留当前配置。'}
+              {list.length ? t('archive.noMatch') : t('archive.empty')}
             </p>
           )}
         </DialogBody>
@@ -292,15 +293,15 @@ export function ArchiveDialog({
             />
             <Button variant="outline" size="sm" onClick={() => importFileRef.current?.click()}>
               <Upload className="size-3.5" />
-              导入备份
+              {t('archive.importBackup')}
             </Button>
             <Button variant="outline" size="sm" disabled={!list.length} onClick={handleExportAll}>
               <Download className="size-3.5" />
-              导出备份
+              {t('archive.exportBackup')}
             </Button>
           </div>
           <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            关闭
+            {t('common.close')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -318,89 +319,55 @@ export function HelpDialog({ open, onOpenChange, db }) {
         </DialogHeader>
         <DialogBody className="space-y-4 text-sm leading-7 text-[#455d70]">
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样找到新角色</h3>
-            <p>
-              点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。 当前全站使用 Genshin
-              Axis。可在「手法对比」查看引擎版本和导出配置。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s1.title')}</h3>
+            <p>{t('help.s1.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">如何找到站场角色</h3>
-            <p>
-              自动模式比较站场人选，按逐击记录调整挂元素、接球、技能顺序和切人时机。其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。想让她站场输出，可在战斗设置中指定。
-              Q
-              需要就绪才能施放，等待也占战斗时间。深度优化还会比较队友顺序、连段和技能取舍。所有候选沿用当前配装，按整场平均
-              DPS 排名。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s2.title')}</h3>
+            <p>{t('help.s2.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">配队机制</h3>
-            <p>
-              在顶栏下方的「队伍配置」中，可以直接查看各角色的初始面板、共鸣、月兆、魔导人数和元素匹配的月、星反应。模拟后显示入选手法的平均触发次数，技能直接造成的月、星伤害可在逐击详情查看。魔导课业、部分角色的星反应强化和旅行者剧情加成默认开启，可在对应角色的「配装」中关闭。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s3.title')}</h3>
+            <p>{t('help.s3.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">试试只换圣遗物</h3>
-            <p>
-              选择「雷神绫人 · 常规」，计算后点队伍平均 DPS，选择「设为对照」，再选「雷神绫人 ·
-              三精通」。后者只把雷电将军的沙、杯、冠改成精通主词条，并将冲突的精通副词条清零。看站场人选、超绽放次数和队伍总伤分别怎么变。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s4.title')}</h3>
+            <p>{t('help.s4.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">核对输出时间轴</h3>
-            <p>
-              点击或拖动时间轴查看四人面板，按左右箭头逐帧对照。E 为元素战技，Q 为元素爆发，A
-              为普通攻击。在「草行久超绽放」里点击「深林的记忆 4件」查看目标草抗，再点「摩耶之殿 ·
-              精通分享」查看前台精通变化。点击命中记录可查看该击的实际计算。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s5.title')}</h3>
+            <p>{t('help.s5.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">为什么还不能开 Q</h3>
-            <p>
-              「零能量开局」切换全队，战斗设置可逐人选择。打开「能量与爆发」查看首次满能、就绪和施放时间。点「Q
-              判定」核对施放前的资源和冷却，再到「回能明细」看每批微粒由谁产生、谁在前台接球、实际回能和溢出量。双雷共鸣、西风武器和雷电将军的直接回能可按来源筛选。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s6.title')}</h3>
+            <p>{t('help.s6.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样判断谁打出了融化</h3>
-            <p>
-              选择「火神融化」，在「元素底与反应」中按目标查看。冰底上挂火，玛薇卡触发融化的基础倍率为 2
-              倍。火底上挂冰，茜特菈莉触发的基础倍率为 1.5
-              倍。反应后可能残留旧元素，也可能清空。逐击记录按结算顺序显示，时间轴色条显示帧末状态。附着冷却中的攻击仍能造成伤害。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s7.title')}</h3>
+            <p>{t('help.s7.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">如何比较手法</h3>
-            <p>
-              先在「战斗设置」指定站场人，模拟后点击队伍平均 DPS
-              设为对照，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A
-              闪与重击收裂隙」或「5A 闪接 3A 重闪」。A、重、闪分别表示普攻、重击和闪避。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s8.title')}</h3>
+            <p>{t('help.s8.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样读结果</h3>
-            <p>
-              每次战斗都从当前设置的初始状态开始。DPS
-              等于全队对所有敌人的总伤害除以模拟秒数。时间轴与逐击明细来自额外一轮独立样本。若结果接近，建议提高模拟次数、延长时间后再比较。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s9.title')}</h3>
+            <p>{t('help.s9.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">计算边界</h3>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s10.title')}</h3>
             <p>
-              本版收录 {db.characters.length} 条角色记录（含不同旅行者形态）、
-              {db.weapons.length} 把武器和 {db.sets.length}
-              套圣遗物。引擎负责计算技能倍率、附着冷却、元素反应、伤害、产球和增益。默认配装仅作示例，允许试算假想词条，不校验实际强化次数或稀有度组合。
+              {t('help.s10.body1', {
+                chars: db.characters.length,
+                weapons: db.weapons.length,
+                sets: db.sets.length,
+              })}
             </p>
-            <p className="mt-2">
-              目标按静止训练靶处理，模板只读取基础抗性。未模拟走位、打断、转阶段或全部怪物特性。部分角色使用通用手法，候选范围有限，最高均值不保证全局最优。
-            </p>
+            <p className="mt-2">{t('help.s10.body2')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">数据与隐私</h3>
-            <p>
-              计算在本机完成，最近的配置自动保存。角色、技能、命座和装备图标使用仓库里的本地素材。角色和图标权利归原权利人。gcsim
-              与 KQMSim 使用 AGPL-3.0 许可。
-            </p>
+            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s11.title')}</h3>
+            <p>{t('help.s11.body')}</p>
           </section>
         </DialogBody>
       </DialogContent>
@@ -408,16 +375,11 @@ export function HelpDialog({ open, onOpenChange, db }) {
   )
 }
 
-const weaponTypeLabels = {
-  sword: '单手剑',
-  claymore: '双手剑',
-  polearm: '长柄武器',
-  bow: '弓',
-  catalyst: '法器',
-}
+const weaponTypeKeys = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 
 export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db, roster = {}, onPick }) {
+  const [locale] = useLocale()
   const t = useT()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('')
@@ -447,12 +409,16 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
   const filterTabs = useMemo(
     () =>
       Object.entries({
-        '': '全部',
-        ...(rosterCount ? { roster: `角色库 (${rosterCount})` } : {}),
-        recent: '新角色',
-        ...elementNames,
-      }).filter(([k]) => k !== 'physical'),
-    [rosterCount],
+        '': t('common.all'),
+        ...(rosterCount ? { roster: t('picker.tabRoster', { count: rosterCount }) } : {}),
+        recent: t('picker.tabRecent'),
+        ...Object.fromEntries(
+          Object.keys(elementNames)
+            .filter((k) => k !== 'physical')
+            .map((k) => [k, localizeElement(k, locale)]),
+        ),
+      }),
+    [rosterCount, locale, t],
   )
 
   const list = useMemo(() => {
@@ -501,8 +467,8 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
             <Input
               ref={inputRef}
               type="search"
-              placeholder="搜索角色名、英文名或别称（如冰神）"
-              aria-label="搜索角色名、英文名或别称"
+              placeholder={t('picker.searchPlaceholder')}
+              aria-label={t('picker.searchAria')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -521,7 +487,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
             {rosterCount > 0 && (
               <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground select-none whitespace-nowrap">
                 <Checkbox checked={preferRoster} onCheckedChange={(v) => setPreferRoster(Boolean(v))} />
-                优先用角色库配装
+                {t('picker.preferRoster')}
               </label>
             )}
           </div>
@@ -550,14 +516,14 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-28">
               <Select value={weaponFilter} onValueChange={setWeaponFilter}>
-                <SelectTrigger size="sm" aria-label="按武器筛选" className="h-7 text-xs">
-                  <SelectValue placeholder="全部武器" />
+                <SelectTrigger size="sm" aria-label={t('picker.weaponFilterAria')} className="h-7 text-xs">
+                  <SelectValue placeholder={t('dlg.picker.allWeapons')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">全部武器</SelectItem>
-                  {Object.entries(weaponTypeLabels).map(([k, n]) => (
+                  <SelectItem value="">{t('dlg.picker.allWeapons')}</SelectItem>
+                  {weaponTypeKeys.map((k) => (
                     <SelectItem key={k} value={k}>
-                      {n}
+                      {t(`weaponType.${k}`)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -565,30 +531,30 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
             </div>
             <div className="w-24">
               <Select value={rarityFilter} onValueChange={setRarityFilter}>
-                <SelectTrigger size="sm" aria-label="按星级筛选" className="h-7 text-xs">
-                  <SelectValue placeholder="全部星级" />
+                <SelectTrigger size="sm" aria-label={t('picker.rarityFilterAria')} className="h-7 text-xs">
+                  <SelectValue placeholder={t('picker.allRarities')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">全部星级</SelectItem>
-                  <SelectItem value="5">5 星</SelectItem>
-                  <SelectItem value="4">4 星</SelectItem>
+                  <SelectItem value="">{t('picker.allRarities')}</SelectItem>
+                  <SelectItem value="5">{t('gear.star', { n: 5 })}</SelectItem>
+                  <SelectItem value="4">{t('gear.star', { n: 4 })}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="w-28">
               <Select value={mechFilter} onValueChange={setMechFilter}>
-                <SelectTrigger size="sm" aria-label="按机制筛选" className="h-7 text-xs">
-                  <SelectValue placeholder="全部机制" />
+                <SelectTrigger size="sm" aria-label={t('picker.mechFilterAria')} className="h-7 text-xs">
+                  <SelectValue placeholder={t('picker.allMechs')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">全部机制</SelectItem>
-                  <SelectItem value="stellar">星反应</SelectItem>
-                  <SelectItem value="moonsign">月兆</SelectItem>
-                  <SelectItem value="hexerei">魔导</SelectItem>
+                  <SelectItem value="">{t('picker.allMechs')}</SelectItem>
+                  <SelectItem value="stellar">{t('picker.mechStellar')}</SelectItem>
+                  <SelectItem value="moonsign">{t('picker.mechMoonsign')}</SelectItem>
+                  <SelectItem value="hexerei">{t('picker.mechHexerei')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            <span className="ml-auto text-xs text-muted-foreground">{list.length} 名角色</span>
+            <span className="ml-auto text-xs text-muted-foreground">{t('picker.count', { count: list.length })}</span>
           </div>
           <div
             ref={gridRef}
@@ -616,10 +582,10 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                   >
                     {hasSaved && (
                       <span
-                        title="已在我的角色库中保存配装"
+                        title={t('picker.savedTitle')}
                         className="absolute top-1 right-1 rounded bg-primary/90 px-1 text-[9px] font-medium text-primary-foreground"
                       >
-                        已存
+                        {t('picker.savedBadge')}
                       </span>
                     )}
                     <Avatar char={c} lazy className="size-14 text-base" />
@@ -628,7 +594,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                 )
               })
             ) : (
-              <p className="col-span-full py-12 text-center text-sm text-muted-foreground">未找到角色</p>
+              <p className="col-span-full py-12 text-center text-sm text-muted-foreground">{t('picker.empty')}</p>
             )}
           </div>
         </DialogBody>
@@ -652,40 +618,41 @@ function parseBattleFinite(raw: string | number): number | null {
 }
 
 export function validateBattleSettings(form) {
+  const locale = getLocale()
   const errors: Record<string, string> = {}
   const resErrors: Record<string, string> = {}
   const keys = Object.keys(elementNames)
 
   const duration = parseBattleInt(form.duration)
   if (duration === null || duration < 20 || duration > 120) {
-    errors.duration = '战斗时长应为 20 至 120 的整数'
+    errors.duration = translate(locale, 'bs.err.duration')
   }
   const delay = parseBattleInt(form.delay)
   if (delay === null || delay < 1 || delay > 60) {
-    errors.delay = '切人延迟应为 1 至 60 的整数'
+    errors.delay = translate(locale, 'bs.err.delay')
   }
   const particleDelay = parseBattleInt(form.particleDelay)
   if (particleDelay === null || particleDelay < 1 || particleDelay > 180) {
-    errors.particleDelay = '微粒飞行帧数应为 1 至 180 的整数'
+    errors.particleDelay = translate(locale, 'bs.err.particleDelay')
   }
   const particles = parseBattleInt(form.particles)
   if (particles === null || particles < 0 || particles > 5000000) {
-    errors.particles = '掉球间隔应为 0 至 5000000 的整数'
+    errors.particles = translate(locale, 'bs.err.particles')
   }
   const enemyLvl = parseBattleInt(form.enemyLvl)
   if (enemyLvl === null || enemyLvl < 1 || enemyLvl > 200) {
-    errors.enemyLvl = '敌人等级应为 1 至 200 的整数'
+    errors.enemyLvl = translate(locale, 'bs.err.enemyLvl')
   }
   if (String(form.count) !== '1') {
     const spacing = parseBattleFinite(form.spacing)
     if (spacing === null || spacing < 1.5 || spacing > 12) {
-      errors.spacing = '目标间距应在 1.5 至 12 米之间'
+      errors.spacing = translate(locale, 'bs.err.spacing')
     }
   }
   for (const k of keys) {
     const r = parseBattleFinite(form.res?.[k])
     if (r === null || r < -100 || r > 300) {
-      resErrors[k] = `${elementNames[k]}抗性应在 -100 至 300 之间`
+      resErrors[k] = translate(locale, 'bs.err.res', { elem: localizeElement(k, locale) })
     }
   }
   const firstError = Object.values(errors)[0] ?? Object.values(resErrors)[0] ?? ''
@@ -693,6 +660,7 @@ export function validateBattleSettings(form) {
 }
 
 export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply }) {
+  const [locale] = useLocale()
   const t = useT()
   const keys = Object.keys(elementNames)
   const [form, setForm] = useState(null)
@@ -793,13 +761,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
           <DialogBody className="space-y-4">
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label>站场策略</Label>
+                <Label>{t('bs.driverLabel')}</Label>
                 <Select value={form.driver} onValueChange={(v) => setForm((f) => ({ ...f, driver: v }))}>
-                  <SelectTrigger aria-label="站场策略">
+                  <SelectTrigger aria-label={t('bs.driverLabel')}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">自动选择站场角色</SelectItem>
+                    <SelectItem value="">{t('bs.driverAuto')}</SelectItem>
                     {teamMembers.map((c) => (
                       <SelectItem key={c.id} value={c.id}>
                         {c.name}
@@ -810,42 +778,39 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               </div>
 
               <div className="space-y-1.5">
-                <Label>每套手法模拟次数</Label>
+                <Label>{t('bs.iterationsLabel')}</Label>
                 <Select value={form.iterations} onValueChange={(v) => setForm((f) => ({ ...f, iterations: v }))}>
-                  <SelectTrigger aria-label="每套手法模拟次数">
+                  <SelectTrigger aria-label={t('bs.iterationsLabel')}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="16">16 次 · 快速</SelectItem>
-                    <SelectItem value="48">48 次 · 标准</SelectItem>
-                    <SelectItem value="128">128 次 · 精细</SelectItem>
+                    <SelectItem value="16">{t('bs.iter16')}</SelectItem>
+                    <SelectItem value="48">{t('bs.iter48')}</SelectItem>
+                    <SelectItem value="128">{t('bs.iter128')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-1.5">
-                <Label>搜索范围</Label>
+                <Label>{t('bs.depthLabel')}</Label>
                 <Select value={form.depth} onValueChange={(v) => setForm((f) => ({ ...f, depth: v }))}>
-                  <SelectTrigger aria-label="搜索范围">
+                  <SelectTrigger aria-label={t('bs.depthLabel')}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="quick">自动优化 · 反应与循环</SelectItem>
-                    <SelectItem value="deep">深度优化 · 队友顺序与连段</SelectItem>
+                    <SelectItem value="quick">{t('bs.depthQuick')}</SelectItem>
+                    <SelectItem value="deep">{t('bs.depthDeep')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">
-                两种模式都保留当前配装和充能效率，按元素附着、反应归属和 Q
-                就绪时机调整手法。深度优化还会比较队友顺序、连段长短和技能取舍。
-                {teamMembers.some((c) => c.id === 'danica') &&
-                  !form.driver &&
-                  '其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。指定达妮卡站场可改用清扫者手法。'}
+                {t('bs.depthDesc')}
+                {teamMembers.some((c) => c.id === 'danica') && !form.driver && t('bs.depthDanicaHint')}
               </p>
 
               <div className="space-y-1.5">
-                <Label htmlFor="bs-duration">战斗时长（20 – 120 秒）</Label>
+                <Label htmlFor="bs-duration">{t('bs.durationLabel')}</Label>
                 <Input
                   id="bs-duration"
                   type="number"
@@ -864,7 +829,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="bs-delay">切人延迟（60 帧 = 1 秒）</Label>
+                <Label htmlFor="bs-delay">{t('bs.delayLabel')}</Label>
                 <Input
                   id="bs-delay"
                   type="number"
@@ -883,7 +848,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="bs-pdelay">微粒飞行帧数（1–180）</Label>
+                <Label htmlFor="bs-pdelay">{t('bs.particleDelayLabel')}</Label>
                 <Input
                   id="bs-pdelay"
                   type="number"
@@ -902,21 +867,21 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               </div>
 
               <div className="space-y-1.5">
-                <Label>起始能量</Label>
+                <Label>{t('bs.energyModeLabel')}</Label>
                 <Select value={form.energyMode} onValueChange={(v) => setForm((f) => ({ ...f, energyMode: v }))}>
-                  <SelectTrigger aria-label="起始能量">
+                  <SelectTrigger aria-label={t('bs.energyModeLabel')}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="full">满能量</SelectItem>
-                    <SelectItem value="empty">从零开始</SelectItem>
-                    <SelectItem value="mixed">逐人设置</SelectItem>
+                    <SelectItem value="full">{t('bs.energyFull')}</SelectItem>
+                    <SelectItem value="empty">{t('bs.energyEmpty')}</SelectItem>
+                    <SelectItem value="mixed">{t('bs.energyMixed')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="bs-particles">每造成多少伤害掉 1 颗无色微粒</Label>
+                <Label htmlFor="bs-particles">{t('bs.particlesLabel')}</Label>
                 <Input
                   id="bs-particles"
                   type="number"
@@ -941,7 +906,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   <div key={c.id} className="space-y-1.5">
                     <Label>
                       {c.name}
-                      {c.id === 'mavuika' ? ' · 战意' : c.id === 'skirk' ? ' · 蛇之狡谋' : ''}
+                      {c.id === 'mavuika' ? t('bs.mavuikaResource') : c.id === 'skirk' ? t('bs.skirkResource') : ''}
                     </Label>
                     <Select
                       value={form.starts[i]}
@@ -953,12 +918,12 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                         })
                       }
                     >
-                      <SelectTrigger aria-label={`${c.name}起始资源`}>
+                      <SelectTrigger aria-label={t('bs.charStartAria', { name: c.name })}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="full">满资源</SelectItem>
-                        <SelectItem value="empty">从零开始</SelectItem>
+                        <SelectItem value="full">{t('bs.resourceFull')}</SelectItem>
+                        <SelectItem value="empty">{t('bs.energyEmpty')}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -967,25 +932,22 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
             )}
 
             <div className="space-y-1 text-xs leading-relaxed text-muted-foreground">
-              <p>
-                微粒默认飞行 100 帧，按 60
-                帧每秒估算。影响采用角色飞行时间的技能、西风和双雷共鸣。接球时按前后台和当时的充能效率结算。敌人掉球与部分技能有独立延迟。
-              </p>
-              <p>玛薇卡使用战意，丝柯克使用蛇之狡谋。技能、装备直接回能按来源结算，不再乘受益者的充能效率。</p>
+              <p>{t('bs.particleNote1')}</p>
+              <p>{t('bs.particleNote2')}</p>
             </div>
 
             <div className="border-t border-border pt-3">
-              <h3 className="mb-3 text-[15px] font-semibold text-foreground">敌人属性</h3>
+              <h3 className="mb-3 text-[15px] font-semibold text-foreground">{t('bs.enemySection')}</h3>
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label>基础抗性模板</Label>
+                  <Label>{t('bs.enemyPresetLabel')}</Label>
                   <Select value={form.enemyPreset} onValueChange={handleEnemyPreset}>
-                    <SelectTrigger aria-label="基础抗性模板">
+                    <SelectTrigger aria-label={t('bs.enemyPresetLabel')}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="custom">自定义</SelectItem>
-                      <SelectItem value="default">标准训练靶</SelectItem>
+                      <SelectItem value="custom">{t('bs.enemyCustom')}</SelectItem>
+                      <SelectItem value="default">{t('bs.enemyDefault')}</SelectItem>
                       {db.enemies.map((m) => (
                         <SelectItem key={m.id} value={m.id}>
                           {m.name}
@@ -996,21 +958,21 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label>目标数量</Label>
+                  <Label>{t('bs.enemyCountLabel')}</Label>
                   <Select value={form.count} onValueChange={(v) => setForm((f) => ({ ...f, count: v }))}>
-                    <SelectTrigger aria-label="目标数量">
+                    <SelectTrigger aria-label={t('bs.enemyCountLabel')}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="1">单体</SelectItem>
-                      <SelectItem value="2">双目标</SelectItem>
-                      <SelectItem value="3">三目标</SelectItem>
+                      <SelectItem value="1">{t('cmd.target1')}</SelectItem>
+                      <SelectItem value="2">{t('cmd.target2')}</SelectItem>
+                      <SelectItem value="3">{t('cmd.target3')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="bs-elvl">敌人等级</Label>
+                  <Label htmlFor="bs-elvl">{t('dlg.settings.enemyLevel')}</Label>
                   <Input
                     id="bs-elvl"
                     type="number"
@@ -1029,14 +991,14 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label>冻结</Label>
+                  <Label>{t('bs.freezeLabel')}</Label>
                   <Select value={form.freeze} onValueChange={(v) => setForm((f) => ({ ...f, freeze: v }))}>
-                    <SelectTrigger aria-label="冻结">
+                    <SelectTrigger aria-label={t('bs.freezeLabel')}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="y">可以冻结</SelectItem>
-                      <SelectItem value="n">免疫冻结</SelectItem>
+                      <SelectItem value="y">{t('bs.freezeYes')}</SelectItem>
+                      <SelectItem value="n">{t('bs.freezeNo')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -1045,7 +1007,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               {form.count !== '1' && (
                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 items-end">
                   <div className="space-y-1.5">
-                    <Label htmlFor="bs-spacing">相邻目标间距（米）</Label>
+                    <Label htmlFor="bs-spacing">{t('bs.spacingLabel')}</Label>
                     <Input
                       id="bs-spacing"
                       type="number"
@@ -1063,16 +1025,14 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       <p className="text-[11px] leading-tight text-destructive">{validation.errors.spacing}</p>
                     )}
                   </div>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    默认间距 1.5 米。拉开双目标时分列角色左右，三目标以中间为主目标。间距也会影响攻击能否命中。
-                  </p>
+                  <p className="text-xs leading-relaxed text-muted-foreground">{t('bs.spacingNote')}</p>
                 </div>
               )}
 
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {keys.map((k) => (
                   <div key={k} className="space-y-1">
-                    <Label htmlFor={`bs-res-${k}`}>{elementNames[k]}抗性 %</Label>
+                    <Label htmlFor={`bs-res-${k}`}>{t('bs.resLabel', { elem: localizeElement(k, locale) })}</Label>
                     <Input
                       id={`bs-res-${k}`}
                       type="number"
@@ -1097,10 +1057,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 ))}
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                模板只填入基础抗性。目标原地不动，不主动攻击，防御区由敌我等级和减防等效果决定。掉球间隔填 0
-                可关闭敌人掉球。多目标统计合计伤害。
-              </p>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t('bs.enemyNote')}</p>
               {(submitError || validation.firstError) && (
                 <p role="alert" className="mt-3 text-xs font-medium text-destructive">
                   {submitError || validation.firstError}
@@ -1110,14 +1067,14 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
           </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              取消
+              {t('common.cancel')}
             </Button>
             <Button variant="secondary" onClick={() => commitSettings(false)}>
-              仅应用
+              {t('bs.applyOnly')}
             </Button>
             <Button type="submit">
               <Play className="size-3.5 fill-current" />
-              应用并模拟
+              {t('bs.applyAndRun')}
             </Button>
           </DialogFooter>
         </form>

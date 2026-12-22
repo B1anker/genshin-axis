@@ -65,9 +65,10 @@ import {
   turns,
 } from '@public/timeline.ts'
 import { dec, elementNames, fmt, reactions } from '@public/ui.ts'
+import { getLocale, i18n, localizeElement, localizeReaction, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
-const typesMap = { skill: '技能', set: '圣遗物', weapon: '武器', team: '队伍' }
-const kindBadges = { skill: '技', set: '圣', weapon: '武', team: '队', energy: '能', aura: '底' }
+const typeKeys = ['skill', 'set', 'weapon', 'team'] as const
 const PINNED_ROW_H = 24
 const MAX_PINNED_ROWS = 3
 
@@ -216,38 +217,48 @@ export function describeRowScope(
   const offOnlyRatio = hasActiveInfo ? offFieldOnlyFrames / knownActiveFrames : 0
   const avgConcurrent = recipientSumFrames / totalFrames
 
-  if (fullTeamFrames / totalFrames >= 0.7) return '全队'
+  const locale = getLocale()
+  if (fullTeamFrames / totalFrames >= 0.7) return translate(locale, 'timeline.scope.fullTeam')
   if (teammatesFrames / totalFrames >= 0.7) {
-    return hasActiveInfo && offOnlyRatio >= 0.85 ? '后台队友' : '其余队友'
+    return translate(
+      locale,
+      hasActiveInfo && offOnlyRatio >= 0.85 ? 'timeline.scope.offFieldTeammates' : 'timeline.scope.otherTeammates',
+    )
   }
 
   const allRecipients = [...recipientSet].sort((a, b) => a - b)
   if (allRecipients.length >= 2) {
     if (hasActiveInfo && hasOnRatio >= 0.7 && (onOnlyRatio >= 0.45 || avgConcurrent <= 1.5)) {
-      return '前台角色'
+      return translate(locale, 'timeline.scope.onFieldChar')
     }
     if (hasActiveInfo && offOnlyRatio >= 0.85) {
-      return '后台角色'
+      return translate(locale, 'timeline.scope.offFieldChar')
     }
     const label = allRecipients
       .map((idx) => compactName(chars[idx]?.name ?? ''))
       .filter(Boolean)
-      .join('、')
+      .join(translate(locale, 'timeline.scope.listSep'))
     if (!label) return ''
-    if (hasActiveInfo && onOnlyRatio >= 0.99) return `前台 · ${label}`
-    if (hasActiveInfo && offOnlyRatio >= 0.99) return `后台 · ${label}`
+    if (hasActiveInfo && onOnlyRatio >= 0.99) return translate(locale, 'timeline.scope.onFieldLabel', { label })
+    if (hasActiveInfo && offOnlyRatio >= 0.99) return translate(locale, 'timeline.scope.offFieldLabel', { label })
     return label
   }
 
   const only = allRecipients[0]
   if (only === row.source) {
-    if (hasActiveInfo && onOnlyRatio >= 0.99) return '自身（前台）'
-    if (hasActiveInfo && offOnlyRatio >= 0.99) return '自身（后台）'
-    return '自身'
+    if (hasActiveInfo && onOnlyRatio >= 0.99) return translate(locale, 'timeline.scope.selfOnField')
+    if (hasActiveInfo && offOnlyRatio >= 0.99) return translate(locale, 'timeline.scope.selfOffField')
+    return translate(locale, 'timeline.scope.self')
   }
   const recName = compactName(chars[only]?.name ?? '')
-  if (hasActiveInfo && onOnlyRatio >= 0.99) return recName ? `前台 · ${recName}` : '前台角色'
-  if (hasActiveInfo && offOnlyRatio >= 0.99) return recName ? `后台 · ${recName}` : '后台角色'
+  if (hasActiveInfo && onOnlyRatio >= 0.99)
+    return recName
+      ? translate(locale, 'timeline.scope.onFieldLabel', { label: recName })
+      : translate(locale, 'timeline.scope.onFieldChar')
+  if (hasActiveInfo && offOnlyRatio >= 0.99)
+    return recName
+      ? translate(locale, 'timeline.scope.offFieldLabel', { label: recName })
+      : translate(locale, 'timeline.scope.offFieldChar')
   return recName
 }
 
@@ -347,17 +358,18 @@ function openingHit(hits: any[]) {
   return first.find((h) => h.reaction && h.damage >= peak / 3) ?? first[0]
 }
 
-const qLabels = {
-  normal: '普通 Q',
-  spirit: '战意 Q',
-  subtlety: '伤害 Q',
-  flash: '强化 Q',
-  symphony: '特殊 Q',
-  apex: '特殊 Q',
-}
+const qLabel = (mode: string) => translate(getLocale(), `timeline.q.${mode}`)
 const qIndependent = (mode: string) => mode === 'symphony' || mode === 'apex'
-const qResource = (id: string) => (id === 'mavuika' ? '战意' : id === 'skirk' ? '蛇之狡谋' : '元素能量')
-const qShortfall = (q: any) => (q.value < q.need ? '缺 ' + Math.ceil((q.need - q.value) * 100) / 100 : '')
+const qResource = (id: string) => {
+  const locale = getLocale()
+  if (id === 'mavuika') return translate(locale, 'timeline.q.resource.mavuika')
+  if (id === 'skirk') return translate(locale, 'timeline.q.resource.skirk')
+  return translate(locale, 'timeline.q.resource.default')
+}
+const qShortfall = (q: any) =>
+  q.value < q.need
+    ? translate(getLocale(), 'timeline.q.shortfall', { amount: Math.ceil((q.need - q.value) * 100) / 100 })
+    : ''
 
 function qCurrent(v: any) {
   const rounded = dec(v.value)
@@ -384,10 +396,10 @@ function auraTracks(sample: any, chars: any[], total: number) {
             key,
             source: null,
             target: +id,
-            label: `目标 ${id} · ${name}底`,
+            label: translate(getLocale(), 'timeline.aura.label', { id, name }),
             start: frame,
             end: total,
-            detail: '帧末附着',
+            detail: translate(getLocale(), 'timeline.aura.endOfFrame'),
           }
           open.set(key, span)
           tracks.push(span)
@@ -413,13 +425,7 @@ function auraTracks(sample: any, chars: any[], total: number) {
   return tracks.sort((a, b) => a.start - b.start)
 }
 
-const decisionsLabel = {
-  favonius: '西风可触发，补 A',
-  finish: '接近满能，补 A',
-  swap: '提前切人接球',
-  pickup: '开 Q 前等球',
-  cd: '能量已满，等 Q 冷却',
-}
+const decisionLabel = (kind: string) => translate(getLocale(), `timeline.decision.${kind}`)
 
 export function summarizeRowDetail(row: any, f: number, isLedger: boolean, energyEvents?: any[]): string {
   const items = Array.isArray(row.items) ? row.items : []
@@ -494,7 +500,12 @@ function buildRowMeta(
       scope,
       detail,
       kind: row.kind,
-      kindBadge: kindBadges[row.kind] ?? '效',
+      kindBadge: translate(
+        getLocale(),
+        ['skill', 'set', 'weapon', 'team', 'energy', 'aura'].includes(row.kind)
+          ? `timeline.badge.${row.kind}`
+          : 'timeline.badge.effect',
+      ),
       tone,
       tintKey,
       isLit,
@@ -508,22 +519,22 @@ function buildRowMeta(
 
 type HitExample = [shape: HitShape, label: string, element: string, reaction?: string]
 
-const reactionLegend: HitExample[] = [
-  ['star', '冰星超导', 'cryo'],
-  ['star', '雷星超导', 'electro'],
-  ['star', '风星扩散', 'anemo'],
-  ['moon', '月感电', 'electro'],
-  ['moon', '月绽放', 'dendro'],
-  ['moon', '月结晶', 'geo'],
-  ['dot', '超载', 'pyro', 'overload'],
-  ['dot', '超导', 'cryo', 'superconduct'],
-  ['dot', '感电', 'electro', 'electrocharged'],
-  ['dot', '燃烧', 'pyro', 'burning'],
-  ['dot', '碎冰', 'physical', 'shatter'],
-  ['swirl', '扩散', 'anemo'],
-  ['bloom', '绽放', 'dendro', 'bloom'],
-  ['hyperbloom', '超绽放', 'dendro', 'hyperbloom'],
-  ['burgeon', '烈绽放', 'dendro', 'burgeon'],
+const reactionLegendKeys: [shape: HitShape, key: string, element: string, reaction?: string][] = [
+  ['star', 'timeline.legend.cryoStellarConduct', 'cryo'],
+  ['star', 'timeline.legend.electroStellarConduct', 'electro'],
+  ['star', 'timeline.legend.anemoStellarSwirl', 'anemo'],
+  ['moon', 'timeline.legend.lunarCharged', 'electro'],
+  ['moon', 'timeline.legend.lunarBloom', 'dendro'],
+  ['moon', 'timeline.legend.lunarCrystallize', 'geo'],
+  ['dot', 'timeline.legend.overload', 'pyro', 'overload'],
+  ['dot', 'timeline.legend.superconduct', 'cryo', 'superconduct'],
+  ['dot', 'timeline.legend.electrocharged', 'electro', 'electrocharged'],
+  ['dot', 'timeline.legend.burning', 'pyro', 'burning'],
+  ['dot', 'timeline.legend.shatter', 'physical', 'shatter'],
+  ['swirl', 'timeline.legend.swirl', 'anemo'],
+  ['bloom', 'timeline.legend.bloom', 'dendro', 'bloom'],
+  ['hyperbloom', 'timeline.legend.hyperbloom', 'dendro', 'hyperbloom'],
+  ['burgeon', 'timeline.legend.burgeon', 'dendro', 'burgeon'],
 ]
 
 function HitGradient({ id, stops }: { id: string; stops: { offset: number; color: string }[] }) {
@@ -597,8 +608,8 @@ function HitMark({
 }
 
 const critOptions = [
-  [false, '未暴击'],
-  [true, '暴击'],
+  [false, 'analysis.nonCrit'],
+  [true, 'analysis.crit'],
 ] as const
 
 const defaultCritExamples: HitExample[] = [
@@ -646,9 +657,10 @@ const TimelineLegend = React.memo(function TimelineLegend({
   critItems: HitExample[]
 }) {
   const dark = useDarkClass()
+  const t = useT()
   return (
     <div
-      aria-label="伤害类型与暴击标记"
+      aria-label={t('timeline.legend.aria')}
       role="group"
       className="@container flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-border/65 px-2 py-1 text-[11px] font-medium sm:text-xs xl:text-[13px]"
     >
@@ -664,10 +676,14 @@ const TimelineLegend = React.memo(function TimelineLegend({
         ))}
       </div>
       <div className="inline-flex gap-0.5 rounded-lg bg-muted/60 p-0.5">
-        {critOptions.map(([state, label]) => {
+        {critOptions.map(([state, key]) => {
+          const label = t(key)
           const pressed = focus === state
           return (
-            <HintTooltip key={label} content={pressed ? '再次点击显示全部命中' : `突出显示${label}的命中`}>
+            <HintTooltip
+              key={key}
+              content={pressed ? t('timeline.legend.resetCrit') : t('timeline.legend.focusCrit', { label })}
+            >
               <button
                 type="button"
                 aria-pressed={pressed}
@@ -687,35 +703,37 @@ const TimelineLegend = React.memo(function TimelineLegend({
 
 function DamageKey() {
   const dark = useDarkClass()
+  const t = useT()
+  const locale = getLocale()
   return (
     <>
-      <p>上排是直伤和物理伤害，下排是反应伤害。颜色表示伤害元素或反应类型。</p>
+      <p>{t('timeline.legend.keyIntro')}</p>
       <div className="flex flex-wrap justify-between">
         {Object.keys(damageColors).map((element) => (
           <span key={element} className="inline-flex items-center">
             <HitMark shape={element === 'physical' ? 'physical' : 'bar'} element={element} dark={dark} />
-            {elementNames[element]}
+            {localizeElement(element, locale)}
           </span>
         ))}
       </div>
       <div className="grid grid-cols-3 gap-y-1 rounded-md bg-muted/60 py-2 px-1.5">
-        {reactionLegend.map(([shape, label, element, reaction]) => (
-          <span key={label} className="inline-flex items-center gap-1">
+        {reactionLegendKeys.map(([shape, key, element, reaction]) => (
+          <span key={key} className="inline-flex items-center gap-1">
             <HitMark shape={shape} element={element} reaction={reaction} dark={dark} />
-            {label}
+            {t(key)}
           </span>
         ))}
       </div>
       <div className="flex justify-around">
-        {critOptions.map(([state, label]) => (
-          <span key={label} className="flex flex-col items-center gap-0.5">
+        {critOptions.map(([state, key]) => (
+          <span key={key} className="flex flex-col items-center gap-0.5">
             <CritExample state={state} dark={dark} />
-            {label}
+            {t(key)}
           </span>
         ))}
       </div>
-      <p>未暴击用浅色填充，暴击用实色或渐变。点击对应按钮可突出显示，再点一次还原。</p>
-      <p>冰星扩散与冰星超导同色。绽放和丰穰之核都用种子表示。直伤中心的小点表示融化、蒸发、超激化或蔓激化。</p>
+      <p>{t('timeline.legend.keyCrit')}</p>
+      <p>{t('timeline.legend.keyNote')}</p>
     </>
   )
 }
@@ -729,6 +747,8 @@ export function TimelineView({
   onOpenLedgerTab = null,
   shares = {} as Record<string, number>,
 }) {
+  const t = useT()
+  const locale = getLocale()
   const { trace, actions } = sample
   const total = seconds * 60
   const limit = Math.max(0, total - 1)
@@ -814,16 +834,19 @@ export function TimelineView({
     const crits: HitExample[] = []
     for (const elem of Object.keys(damageColors)) {
       if (elem === 'physical' || !barElems.has(elem)) continue
-      legend.push(['bar', (elementNames[elem] ?? elem) + '伤', elem])
+      const localized = elementNames[elem] ? localizeElement(elem, locale) : elem
+      legend.push(['bar', t('timeline.legend.elemDmg', { elem: localized }), elem])
       crits.push(['bar', '', elem])
     }
     if (hasShapes.has('physical')) {
-      legend.push(['physical', '物理', 'physical'])
+      legend.push(['physical', t('timeline.legend.physical'), 'physical'])
     }
     const starOrder = ['cryo', 'electro', 'anemo']
     for (const elem of starOrder) {
       if (!starElems.has(elem)) continue
-      const label = (elementNames[elem] ?? '') + (elem === 'anemo' ? '星扩散' : '星超导')
+      const localized = elementNames[elem] ? localizeElement(elem, locale) : ''
+      const label =
+        localized + t(elem === 'anemo' ? 'timeline.legend.stellarSwirlSuffix' : 'timeline.legend.stellarConductSuffix')
       legend.push(['star', label, elem])
       crits.push(['star', '', elem])
     }
@@ -831,20 +854,20 @@ export function TimelineView({
     for (const rx of moonOrder) {
       const elem = moonEntries.get(rx)
       if (!elem) continue
-      legend.push(['moon', reactions[rx] ?? '月反应', elem, rx])
+      legend.push(['moon', reactions[rx] ? localizeReaction(rx, locale) : t('timeline.legend.lunarFallback'), elem, rx])
       crits.push(['moon', '', elem, rx])
     }
     if (hasShapes.has('dot')) {
-      legend.push(['dot', '剧变', firstDot?.[0] ?? 'pyro', firstDot?.[1] ?? 'overload'])
+      legend.push(['dot', t('timeline.legend.transform'), firstDot?.[0] ?? 'pyro', firstDot?.[1] ?? 'overload'])
     }
     if (hasShapes.has('swirl')) {
-      legend.push(['swirl', '扩散', 'anemo'])
+      legend.push(['swirl', t('timeline.legend.swirl'), 'anemo'])
     }
     if (hasShapes.has('bloom')) {
-      legend.push(['bloom', '草原核', 'dendro', 'bloom'])
+      legend.push(['bloom', t('timeline.legend.core'), 'dendro', 'bloom'])
     }
     return { legendItems: legend, critItems: crits.length > 0 ? crits : defaultCritExamples.slice(0, 1) }
-  }, [hitFrames])
+  }, [hitFrames, locale, t])
   const peakHit = useMemo(
     () => sample.hits.reduce((best, h) => (h.damage > (best?.damage ?? 0) ? h : best), null),
     [sample.hits],
@@ -875,7 +898,7 @@ export function TimelineView({
             e.frame >= 0 &&
             e.frame < total &&
             chars[e.index] &&
-            Object.hasOwn(decisionsLabel, e.kind),
+            Object.hasOwn(i18n.getResourceBundle('zh-CN', 'translation'), `timeline.decision.${e.kind}`),
         )
         .sort((a: any, b: any) => a.frame - b.frame),
     [sample.recovery, total, chars],
@@ -935,7 +958,7 @@ export function TimelineView({
     } else {
       setLens('buff')
       setHitOnly(false)
-      setOverviewKind(code in typesMap ? code : 'all')
+      setOverviewKind((typeKeys as readonly string[]).includes(code) ? code : 'all')
     }
   }
 
@@ -1122,9 +1145,9 @@ export function TimelineView({
 
   const tabCounts: Record<string, number> = { all: scopedRows.length }
   for (const m of scopedRows) tabCounts[m.kind] = (tabCounts[m.kind] ?? 0) + 1
-  const buffKindChoices = Object.entries({ all: '全部', ...typesMap }).filter(
-    ([k]) => k === 'all' || k === buffKind || tabCounts[k],
-  )
+  const buffKindChoices = (['all', ...typeKeys] as const)
+    .filter((k) => k === 'all' || k === buffKind || tabCounts[k])
+    .map((k) => [k, t(`timeline.type.${k}`)] as const)
   const pinnedRowsMeta = useMemo(
     () => pinnedKeys.map((k) => allMetaByKey.get(k)).filter((m): m is NonNullable<typeof m> => Boolean(m)),
     [pinnedKeys, allMetaByKey],
@@ -1350,29 +1373,33 @@ export function TimelineView({
   const liveStatMeta = useMemo(() => {
     if (!available) return { main: [], more: [] }
     const fields = reactionBonusRows.some(([, k]) => k === 'stellar-conduct')
-      ? [['极星辉域', 'stellar-conduct-coefficient', false, 'stellar']]
+      ? [[t('timeline.live.stellarField'), 'stellar-conduct-coefficient', false, 'stellar']]
       : []
     const main = [
-      ['攻击力', 5],
-      ['元素精通', 8],
-      ['暴击率', 9, true],
-      ['暴击伤害', 10, true],
-      ['普通元素增伤', 'own', true],
-      ['通用增伤', 21, true],
+      [t('timeline.live.atk'), 5],
+      [t('timeline.live.em'), 8],
+      [t('timeline.live.cr'), 9, true],
+      [t('timeline.live.cd'), 10, true],
+      [t('timeline.live.ownElemDmg'), 'own', true],
+      [t('timeline.live.allDmg'), 21, true],
       ...fields,
       ...reactionBonusRows,
-      ['充能效率', 7, true],
-      ['当前生命', 'hp'],
+      [t('timeline.live.er'), 7, true],
+      [t('timeline.live.curHp'), 'hp'],
     ]
     const more = [
-      ['生命上限', 3],
-      ['防御力', 2],
-      ['治疗加成', 11, true],
-      ['攻速加成', 20, true],
-      ...Object.entries(elementSlot).map(([e, i]) => [elementNames[e] + '伤加成', i, true]),
+      [t('timeline.live.maxHp'), 3],
+      [t('timeline.live.def'), 2],
+      [t('timeline.live.hb'), 11, true],
+      [t('timeline.live.atkSpd'), 20, true],
+      ...Object.entries(elementSlot).map(([e, i]) => [
+        t('timeline.live.elemDmgBonus', { elem: localizeElement(e, locale) }),
+        i,
+        true,
+      ]),
     ]
     return { main, more }
-  }, [available, reactionBonusRows])
+  }, [available, reactionBonusRows, locale, t])
 
   const initialPlayers = useMemo(() => (available ? trace.players.map((s: any) => s[0].data) : []), [available, trace])
   const currentPlayers = useMemo(
@@ -1453,9 +1480,9 @@ export function TimelineView({
     const countOnly = cov.instantCount > 0 && !cov.uptimePct
     const coverage = !meta.inViewport ? '—' : countOnly ? '×' + cov.instantCount : cov.uptimePct + '%'
     const summary = match
-      ? (match.isSnapshot ? '快照' : '本击') + ' ' + match.detail
+      ? t(match.isSnapshot ? 'timeline.fx.snapshot' : 'timeline.fx.thisHit') + ' ' + match.detail
       : currentHit && showValue
-        ? '本击未记录'
+        ? t('timeline.fx.notRecorded')
         : meta.detail
     return (
       <div
@@ -1498,12 +1525,13 @@ export function TimelineView({
                     match.isSnapshot ? 'text-purple-300' : 'text-amber-300',
                   )}
                 >
-                  本击生效{match.isSnapshot ? '（锁面板快照）' : ''}
+                  {t('timeline.fx.hitActive')}
+                  {match.isSnapshot ? t('timeline.fx.snapshotSuffix') : ''}
                   {match.detail ? `：${match.detail}` : ''}
                 </div>
               )}
               <div className="border-t border-white/12 pt-1 text-[10.5px] text-slate-300/85">
-                单击锁定投影生效区间 · 双击跳至最近触发点
+                {t('timeline.fx.clickHint')}
               </div>
             </>
           }
@@ -1540,7 +1568,7 @@ export function TimelineView({
                     : 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
                 )}
               >
-                {match.isSnapshot ? '快照' : '本击'}
+                {t(match.isSnapshot ? 'timeline.fx.snapshot' : 'timeline.fx.thisHit')}
               </span>
             )}
           </button>
@@ -1548,8 +1576,8 @@ export function TimelineView({
         <div className="hidden shrink-0 items-center group-hover:flex group-focus-within:flex">
           <button
             type="button"
-            aria-label={'定位 ' + label + ' 触发点'}
-            title="定位最近的触发点，再次点击循环"
+            aria-label={t('timeline.fx.locateAria', { label })}
+            title={t('timeline.fx.locateTitle')}
             onClick={() => jumpToRowSpan(meta)}
             className="inline-grid size-5 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-primary"
           >
@@ -1559,9 +1587,9 @@ export function TimelineView({
         {!pinned && (
           <button
             type="button"
-            aria-label={'置顶 ' + label}
+            aria-label={t('timeline.fx.pinAria', { label })}
             disabled={capped}
-            title={capped ? '已置顶 3 条，请先取消一条' : '置顶到主轴下方，切换视角时保留'}
+            title={capped ? t('timeline.fx.pinCapTitle') : t('timeline.fx.pinTitle')}
             onClick={() => togglePin(rowKey)}
             className="hidden size-5 shrink-0 place-items-center rounded text-muted-foreground group-hover:grid group-focus-within:grid hover:bg-muted hover:text-primary disabled:opacity-40"
           >
@@ -1579,13 +1607,13 @@ export function TimelineView({
               >
                 {match.details.length > 1
                   ? match.details.map((v) => v.replace('攻击力 ', '攻').replace('暴击伤害 ', '暴伤')).join(' ')
-                  : match.detail || '本击'}
+                  : match.detail || t('timeline.fx.thisHit')}
               </button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-64 space-y-1.5 p-3 text-xs">
               <strong>{title}</strong>
               <div className="text-muted-foreground">
-                {match.isSnapshot ? '锁面板快照' : '本击生效'} · {clock(f)}
+                {t(match.isSnapshot ? 'timeline.fx.snapshotLabel' : 'timeline.fx.hitActive')} · {clock(f)}
               </div>
               {match.details.map((value) => (
                 <div key={value} className="font-medium">
@@ -1595,7 +1623,7 @@ export function TimelineView({
             </PopoverContent>
           </Popover>
         ) : pinned && !ledger && currentHit ? (
-          <span className="fx-hit-value text-[10px] text-muted-foreground">本击未记录</span>
+          <span className="fx-hit-value text-[10px] text-muted-foreground">{t('timeline.fx.notRecorded')}</span>
         ) : (
           !ledger && (
             <span
@@ -1613,8 +1641,8 @@ export function TimelineView({
         {pinned && (
           <button
             type="button"
-            aria-label={'取消置顶 ' + label}
-            title="取消置顶"
+            aria-label={t('timeline.fx.unpinAria', { label })}
+            title={t('timeline.fx.unpinTitle')}
             onClick={() => togglePin(rowKey)}
             className="inline-grid size-5 shrink-0 place-items-center rounded text-primary hover:bg-muted"
           >
@@ -1662,7 +1690,7 @@ export function TimelineView({
         <div ref={dockRef} className="timeline-dock">
           <div
             {...keyboardInteraction}
-            aria-label="角色动作与增益时间轴"
+            aria-label={t('timeline.aria')}
             className="timeline-dock-shell focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {/* Unified Single-Row Control Toolbar */}
@@ -1674,18 +1702,20 @@ export function TimelineView({
                     if (v !== '__custom__') zoomTo(Number(v))
                   }}
                 >
-                  <SelectTrigger size="sm" aria-label="时间轴缩放" className="h-7 bg-card text-xs">
+                  <SelectTrigger size="sm" aria-label={t('timeline.zoomAria')} className="h-7 bg-card text-xs">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {matchedZoomStep == null && (
                       <SelectItem value="__custom__" disabled>
-                        {Number((effectiveSpan / 60).toFixed(1))} 秒
+                        {t('timeline.secondsUnit', { val: Number((effectiveSpan / 60).toFixed(1)) })}
                       </SelectItem>
                     )}
                     {zoomSteps.map((step) => (
                       <SelectItem key={step} value={String(step)}>
-                        {step === total ? `全场 (${seconds}s)` : `${step / 60} 秒`}
+                        {step === total
+                          ? t('timeline.fullMatch', { seconds })
+                          : t('timeline.secondsUnit', { val: step / 60 })}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1693,11 +1723,11 @@ export function TimelineView({
               </div>
 
               <div className="flex items-center gap-0.5 whitespace-nowrap">
-                <HintTooltip content="向左平移半屏">
+                <HintTooltip content={t('timeline.panLeftTip')}>
                   <Button
                     variant="outline"
                     size="icon-xs"
-                    aria-label="向左平移视口"
+                    aria-label={t('timeline.panLeftAria')}
                     disabled={start === 0}
                     onClick={() => pan(-1)}
                     className="size-7 bg-card"
@@ -1708,11 +1738,11 @@ export function TimelineView({
                 <b className="min-w-[74px] text-center text-[11.5px] font-semibold tabular-nums text-foreground">
                   {Number((start / 60).toFixed(1))}–{Number((end / 60).toFixed(1))}s
                 </b>
-                <HintTooltip content="向右平移半屏">
+                <HintTooltip content={t('timeline.panRightTip')}>
                   <Button
                     variant="outline"
                     size="icon-xs"
-                    aria-label="向右平移视口"
+                    aria-label={t('timeline.panRightAria')}
                     disabled={end >= total}
                     onClick={() => pan(1)}
                     className="size-7 bg-card"
@@ -1727,12 +1757,13 @@ export function TimelineView({
               {/* Integrated Frame Scrubber */}
               <div className="flex min-w-[200px] flex-1 items-center gap-1.5">
                 <span className="shrink-0 font-semibold tabular-nums text-primary">
-                  {clock(f)} <small className="font-normal text-muted-foreground">{f}帧</small>
+                  {clock(f)}{' '}
+                  <small className="font-normal text-muted-foreground">{t('analysis.frameCompact', { frame: f })}</small>
                 </span>
                 <Button
                   variant="outline"
                   size="icon-xs"
-                  aria-label="上一帧"
+                  aria-label={t('timeline.prevFrameAria')}
                   disabled={f === 0}
                   onClick={() => inspectFrame(f - 1)}
                   className="size-6 bg-card"
@@ -1740,7 +1771,7 @@ export function TimelineView({
                   <ChevronLeft className="size-3.5" />
                 </Button>
                 <Slider
-                  aria-label="选中帧"
+                  aria-label={t('timeline.selectFrameAria')}
                   min={0}
                   max={limit}
                   step={1}
@@ -1751,7 +1782,7 @@ export function TimelineView({
                 <Button
                   variant="outline"
                   size="icon-xs"
-                  aria-label="下一帧"
+                  aria-label={t('timeline.nextFrameAria')}
                   disabled={f === limit}
                   onClick={() => inspectFrame(f + 1)}
                   className="size-6 bg-card"
@@ -1762,8 +1793,8 @@ export function TimelineView({
                   <Input
                     value={jumpInput}
                     onChange={(e) => setJumpInput(e.target.value)}
-                    placeholder="秒 / F帧"
-                    aria-label="跳转至指定秒数或帧号"
+                    placeholder={t('timeline.jumpPlaceholder')}
+                    aria-label={t('timeline.jumpAria')}
                     className="h-7 w-18 bg-card px-2 text-xs"
                   />
                 </form>
@@ -1772,7 +1803,7 @@ export function TimelineView({
               {/* Quick actions + Hover Follow + Legend Popover */}
               <div className="flex flex-wrap items-center gap-1">
                 {peakHit && (
-                  <HintTooltip content={`跳至本场最高单次伤害 (${fmt(peakHit.damage)})`}>
+                  <HintTooltip content={t('timeline.peakHitTip', { damage: fmt(peakHit.damage) })}>
                     <Button
                       variant="ghost"
                       size="xs"
@@ -1780,23 +1811,23 @@ export function TimelineView({
                       className="h-7 px-2 text-xs text-primary"
                     >
                       <Crosshair className="size-3.5" />
-                      最高伤 {clock(peakHit.frame)}
+                      {t('timeline.peakHit', { time: clock(peakHit.frame) })}
                     </Button>
                   </HintTooltip>
                 )}
                 {firstSkippedQ && (
-                  <HintTooltip content={`跳至首次 Q 未就绪 (${chars[firstSkippedQ.index]?.name})`}>
+                  <HintTooltip content={t('timeline.firstSkippedQTip', { name: chars[firstSkippedQ.index]?.name })}>
                     <Button
                       variant="ghost"
                       size="xs"
                       onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
                       className="h-7 px-2 text-xs text-amber-700 dark:text-amber-400"
                     >
-                      首次漏Q {clock(firstSkippedQ.frame)}
+                      {t('timeline.firstSkippedQ', { time: clock(firstSkippedQ.frame) })}
                     </Button>
                   </HintTooltip>
                 )}
-                <HintTooltip content="开启后鼠标移动自动跟随帧；关闭时拖动平移、点击锁定帧">
+                <HintTooltip content={t('timeline.hoverFollowTip')}>
                   <Button
                     variant={hoverFollow ? 'secondary' : 'outline'}
                     size="xs"
@@ -1805,7 +1836,9 @@ export function TimelineView({
                     className={cn('h-7 px-2 text-xs', !hoverFollow && 'bg-card')}
                   >
                     <MousePointer className="size-3" />
-                    <span className="hidden sm:inline">{hoverFollow ? '悬停跟随' : '点击定位'}</span>
+                    <span className="hidden sm:inline">
+                      {t(hoverFollow ? 'timeline.hoverFollow' : 'timeline.clickToLock')}
+                    </span>
                   </Button>
                 </HintTooltip>
                 <Popover>
@@ -1815,26 +1848,24 @@ export function TimelineView({
                         <Button
                           variant="outline"
                           size="xs"
-                          aria-label="图例与操作说明"
+                          aria-label={t('timeline.legend.btnAria')}
                           className="h-7 bg-card px-2 text-xs text-muted-foreground hover:text-foreground"
                         >
                           <HelpCircle className="size-3.5" />
-                          <span className="hidden lg:inline">图例</span>
+                          <span className="hidden lg:inline">{t('timeline.legend.btnLabel')}</span>
                         </Button>
                       </PopoverTrigger>
                     </TooltipTrigger>
-                    <TooltipContent side="top">命中图例与快捷操作</TooltipContent>
+                    <TooltipContent side="top">{t('timeline.legend.btnTip')}</TooltipContent>
                   </Tooltip>
                   <PopoverContent
                     align="end"
                     className="max-h-[var(--radix-popover-content-available-height)] w-80 max-w-[calc(100vw-1rem)] space-y-2.5 overflow-y-auto p-3.5 text-xs"
                   >
-                    <div className="font-semibold text-foreground">命中标记图例</div>
+                    <div className="font-semibold text-foreground">{t('timeline.legend.popoverTitle')}</div>
                     <div className="space-y-1.5 text-[11.5px] text-muted-foreground">
                       <DamageKey />
-                      <p>
-                        浅色叠影表示多段命中。悬停查看段数和总伤害，点击露出的部分可选中对应命中。同帧有三段及以上时，点击叠影可查看该帧详情。
-                      </p>
+                      <p>{t('timeline.legend.stackNote')}</p>
                       {seals.length > 0 && (
                         <div className="flex items-center gap-2">
                           <svg viewBox="0 0 36 16" className="h-4 w-9 shrink-0" aria-hidden="true">
@@ -1851,14 +1882,16 @@ export function TimelineView({
                               strokeWidth="0.6"
                             />
                           </svg>
-                          <span>冰晶封存框：安娜丝塔夏 Q 封存区间（无法切入，右端星标为解封帧）</span>
+                          <span>{t('timeline.legend.sealNote')}</span>
                         </div>
                       )}
                     </div>
                     <div className="border-t border-border pt-2 text-[11px] leading-relaxed text-muted-foreground">
-                      <b className="text-foreground">操作手势：</b>标尺滚轮或
-                      Ctrl/⌘+滚轮（双指捏合）缩放；左键拖拽或横滑平移；普通滚轮正常纵滚轨道列表。快捷键：<kbd>←/→</kbd>{' '}
-                      逐帧、<kbd>Shift+←/→</kbd> 15帧、<kbd>[/]</kbd> 上下命中。
+                      <b className="text-foreground">{t('timeline.legend.gesturesLabel')}</b>
+                      {t('timeline.legend.gesturesPart1')}
+                      <kbd>←/→</kbd> {t('timeline.legend.keyStepFrame')}
+                      <kbd>Shift+←/→</kbd> {t('timeline.legend.keyStep15')}
+                      <kbd>[/]</kbd> {t('timeline.legend.keyStepHit')}
                     </div>
                   </PopoverContent>
                 </Popover>
@@ -1873,29 +1906,38 @@ export function TimelineView({
               >
                 {activeSeal ? (
                   <div className="timeline-seal-status absolute inset-0">
-                    <button type="button" title="定位封存轨道" onClick={() => inspectSeal(f, activeSealKey)}>
+                    <button
+                      type="button"
+                      title={t('timeline.seal.locateAria')}
+                      onClick={() => inspectSeal(f, activeSealKey)}
+                    >
                       <Snowflake className="size-3.5" />
-                      冰封{' '}
-                      {sealMeterAtF ? sealMeterAtF.progress + '/' + sealMeterAtF.total : activeSealByChar.size + '人'}
+                      {t('timeline.seal.sealedLabel')}{' '}
+                      {sealMeterAtF
+                        ? sealMeterAtF.progress + '/' + sealMeterAtF.total
+                        : t('timeline.seal.people', { count: activeSealByChar.size })}
                     </button>
                     {activeSeal.end < total ? (
                       <button
                         type="button"
-                        title="跳至解封帧"
+                        title={t('timeline.seal.jumpReleaseTitle')}
                         onClick={() => inspectSeal(activeSeal.end, activeSealKey)}
                       >
-                        解封 {clock(activeSeal.end)} <ChevronRight className="size-3" />
+                        {t('timeline.seal.jumpRelease', { time: clock(activeSeal.end) })}{' '}
+                        <ChevronRight className="size-3" />
                       </button>
                     ) : (
-                      <span>持续至结束</span>
+                      <span>{t('timeline.seal.untilEnd')}</span>
                     )}
                   </div>
                 ) : (
                   <span className="truncate font-[family-name:var(--lab-font)] text-sm font-bold text-foreground xl:text-base">
-                    角色动作与命中
+                    {t('timeline.header.title')}
                   </span>
                 )}
-                {!activeSeal && <span className="hidden text-[10.5px] opacity-75 lg:inline">点击角色筛选</span>}
+                {!activeSeal && (
+                  <span className="hidden text-[10.5px] opacity-75 lg:inline">{t('timeline.header.filterHint')}</span>
+                )}
               </div>
               <PixiEffectsRuler
                 total={total}
@@ -1935,7 +1977,9 @@ export function TimelineView({
                       !isSelectedChar && !activeSeal && isOwnerHl && 'bg-primary/[0.07]',
                     )}
                   >
-                    {activeSeal && <FrostSealFrame label={selfSeal ? '慈爱自封中' : '冰封封存中'} />}
+                    {activeSeal && (
+                      <FrostSealFrame label={t(selfSeal ? 'timeline.seal.self' : 'timeline.seal.other')} />
+                    )}
                     <HintTooltip
                       side="top"
                       align="start"
@@ -1944,13 +1988,22 @@ export function TimelineView({
                         <>
                           {activeSeal && (
                             <div className="font-medium text-sky-200">
-                              {selfSeal ? '慈爱自封中' : '冰封封存中'}（{clock(activeSeal.start)} –{' '}
+                              {t(selfSeal ? 'timeline.seal.self' : 'timeline.seal.other')}（{clock(activeSeal.start)} –{' '}
                               {clock(activeSeal.end)}
-                              {sealMeterAtF ? `，解封 ${sealMeterAtF.progress}/${sealMeterAtF.total}` : ''}）
+                              {sealMeterAtF
+                                ? t('timeline.seal.tooltipProgress', {
+                                    progress: sealMeterAtF.progress,
+                                    total: sealMeterAtF.total,
+                                  })
+                                : ''}
+                              ）
                             </div>
                           )}
                           <div className="text-[11px] text-slate-200">
-                            点击筛选 {c.name} 相关轨道{isSelectedChar ? '（再次点击取消）' : ''}
+                            {t('timeline.char.filterTip', {
+                              name: c.name,
+                              cancel: isSelectedChar ? t('timeline.char.filterCancel') : '',
+                            })}
                           </div>
                         </>
                       }
@@ -1971,7 +2024,7 @@ export function TimelineView({
                             <span className="truncate">{compactName(c.name)}</span>
                             {isSelectedChar && (
                               <span className="rotation-filter-badge shrink-0 rounded bg-primary/15 px-1 text-[10px] font-sans font-semibold text-primary">
-                                筛
+                                {t('timeline.char.filterBadge')}
                               </span>
                             )}
                           </strong>
@@ -1996,7 +2049,7 @@ export function TimelineView({
                   )}
                   style={{ height: sharedLaneHeight + 'px' }}
                 >
-                  共算反应
+                  {t('timeline.sharedLane')}
                 </div>
               )}
 
@@ -2109,15 +2162,15 @@ export function TimelineView({
               {/* Level 1: Diagnostic Lens */}
               <div
                 role="group"
-                aria-label="附属轨道视角"
+                aria-label={t('timeline.lens.aria')}
                 className="inline-flex shrink-0 items-center rounded-lg border border-border/80 bg-background/80 p-0.5"
               >
                 {[
-                  ['buff', '增益效果'] as [LensMode, string],
+                  ['buff', t('timeline.lens.buff')] as [LensMode, string],
                   ...(available
                     ? ([
-                        ['energy', '能量'],
-                        ['aura', '元素底'],
+                        ['energy', t('timeline.lens.energy')],
+                        ['aura', t('timeline.lens.aura')],
                       ] as [LensMode, string][])
                     : []),
                 ].map(([k, label]) => {
@@ -2148,7 +2201,7 @@ export function TimelineView({
               {selectedCharFilter != null && (
                 <button
                   type="button"
-                  aria-label={'取消角色筛选 ' + names[selectedCharFilter]}
+                  aria-label={t('timeline.charFilter.clearAria', { name: names[selectedCharFilter] })}
                   onClick={() => setSelectedCharFilter(null)}
                   className="inline-flex shrink-0 items-center gap-0.5 rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-foreground hover:brightness-95"
                 >
@@ -2166,7 +2219,7 @@ export function TimelineView({
                   className="flex min-w-0 flex-1 items-center gap-2 truncate text-left text-[11.5px] text-muted-foreground hover:text-foreground"
                 >
                   <span className="shrink-0 font-medium text-foreground">
-                    本帧 {activeDynamicEffects.length} 项波动生效
+                    {t('timeline.collapsed.dynamicCount', { count: activeDynamicEffects.length })}
                   </span>
                   {activeDynamicEffects.slice(0, 3).map((list, idx) => (
                     <span
@@ -2178,7 +2231,7 @@ export function TimelineView({
                   ))}
                   {firstEnemyAura && firstEnemyAura !== '无' && (
                     <span className="hidden shrink-0 rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-foreground md:inline-block">
-                      元素底 {firstEnemyAura}
+                      {t('timeline.collapsed.aura', { aura: firstEnemyAura })}
                     </span>
                   )}
                 </button>
@@ -2189,7 +2242,7 @@ export function TimelineView({
                     <div className="flex flex-wrap items-center gap-1">
                       <div
                         role="group"
-                        aria-label="增益范围"
+                        aria-label={t('timeline.buffScope.aria')}
                         className="inline-flex items-center rounded-lg border border-border/80 bg-background/80 p-0.5"
                       >
                         <button
@@ -2203,9 +2256,9 @@ export function TimelineView({
                               : 'text-muted-foreground hover:text-foreground',
                           )}
                         >
-                          总览
+                          {t('timeline.buffScope.overview')}
                         </button>
-                        <HintTooltip content="查看此帧选中命中实际采用的增益，包括常驻与快照">
+                        <HintTooltip content={t('timeline.buffScope.thisHitTip')}>
                           <button
                             type="button"
                             aria-pressed={isHitView}
@@ -2217,14 +2270,16 @@ export function TimelineView({
                                 : 'text-muted-foreground hover:text-foreground',
                             )}
                           >
-                            本击 {matchedHitMap.size}
+                            {t('timeline.buffScope.thisHitCount', { count: matchedHitMap.size })}
                             {!isHitView && matchedHitMap.size > visibleMatches && (
-                              <span className="text-amber-800 dark:text-amber-300"> · 可见 {visibleMatches}</span>
+                              <span className="text-amber-800 dark:text-amber-300">
+                                {t('timeline.buffScope.visibleCount', { count: visibleMatches })}
+                              </span>
                             )}
                           </button>
                         </HintTooltip>
                       </div>
-                      <div role="group" aria-label="增益类型" className="inline-flex flex-wrap items-center">
+                      <div role="group" aria-label={t('timeline.buffKind.aria')} className="inline-flex flex-wrap items-center">
                         {buffKindChoices.map(([k, label]) => (
                           <button
                             key={k}
@@ -2245,7 +2300,7 @@ export function TimelineView({
                         ))}
                       </div>
                       {!isHitView && (
-                        <HintTooltip content="切换轨道排序方式：按角色分组 / 按覆盖率升序 / 按首次触发时间">
+                        <HintTooltip content={t('timeline.sort.tip')}>
                           <button
                             type="button"
                             onClick={() =>
@@ -2253,7 +2308,7 @@ export function TimelineView({
                             }
                             className="cursor-pointer rounded-md border border-border/80 bg-card px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
                           >
-                            排序：{sortMode === 'char' ? '按角色' : sortMode === 'uptime' ? '覆盖率↑' : '按时间'}
+                            {t('timeline.sort.label', { mode: t(`timeline.sort.${sortMode}`) })}
                           </button>
                         </HintTooltip>
                       )}
@@ -2278,7 +2333,7 @@ export function TimelineView({
                                 hideAlways ? 'bg-primary' : 'bg-muted-foreground/50',
                               )}
                             />
-                            隐藏常驻
+                            {t('timeline.always.hide')}
                           </button>
                           {hideAlways && (
                             <Popover>
@@ -2287,21 +2342,21 @@ export function TimelineView({
                                   type="button"
                                   className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
                                 >
-                                  常驻生效 ({alwaysRows.length})
+                                  {t('timeline.always.chip', { count: alwaysRows.length })}
                                   <ChevronDown className="size-3 text-muted-foreground" />
                                 </button>
                               </PopoverTrigger>
                               <PopoverContent align="start" className="w-80 space-y-2 p-3 text-xs">
                                 <div className="flex items-center justify-between">
                                   <span className="font-semibold text-foreground">
-                                    全场常驻生效 ({alwaysRows.length})
+                                    {t('timeline.always.popoverTitle', { count: alwaysRows.length })}
                                   </span>
                                   <button
                                     type="button"
                                     onClick={() => setHideAlways(false)}
                                     className="text-[11px] font-medium text-primary hover:underline"
                                   >
-                                    在轨道中展开
+                                    {t('timeline.always.expand')}
                                   </button>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
@@ -2362,16 +2417,14 @@ export function TimelineView({
 
                   {isLedgerLens && (
                     <span className="text-[11px] text-muted-foreground">
-                      {activeLens === 'energy'
-                        ? 'Q 就绪窗口与微粒飞行 · 菱形标施放/接球'
-                        : '目标帧末元素底 · 菱形标反应触发'}
+                      {activeLens === 'energy' ? t('timeline.ledger.energyHint') : t('timeline.ledger.auraHint')}
                       {currentHit && (
                         <button
                           type="button"
                           className="ml-2 font-medium text-primary hover:underline"
                           onClick={() => showScope(true)}
                         >
-                          查看本击 {matchedHitMap.size} ›
+                          {t('timeline.ledger.viewHit', { count: matchedHitMap.size })}
                         </button>
                       )}
                     </span>
@@ -2383,24 +2436,18 @@ export function TimelineView({
               <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 {cabinMode !== 'collapsed' && (
                   <span className="hidden text-[11px] tabular-nums text-muted-foreground md:inline">
-                    {pinnedInScope > 0 && '已置顶 ' + pinnedInScope + ' · '}
+                    {pinnedInScope > 0 && t('timeline.rows.pinnedPrefix', { count: pinnedInScope })}
                     {activeInViewCount < displayedFxRows.length
-                      ? `${activeInViewCount}/${displayedFxRows.length} 行`
-                      : `${displayedFxRows.length} 行`}
+                      ? t('timeline.rows.filtered', { active: activeInViewCount, total: displayedFxRows.length })
+                      : t('timeline.rows.total', { total: displayedFxRows.length })}
                   </span>
                 )}
                 <div
                   role="group"
-                  aria-label="附属轨道高度"
+                  aria-label={t('timeline.cabin.aria')}
                   className="inline-flex items-center rounded-lg border border-border/80 bg-background/80 p-0.5"
                 >
-                  {(
-                    [
-                      ['collapsed', '收起'],
-                      ['compact', '紧凑'],
-                      ['expanded', '展开'],
-                    ] as const
-                  ).map(([mode, label]) => (
+                  {(['collapsed', 'compact', 'expanded'] as const).map((mode) => (
                     <button
                       key={mode}
                       type="button"
@@ -2416,7 +2463,7 @@ export function TimelineView({
                           : 'text-muted-foreground hover:text-foreground',
                       )}
                     >
-                      {label}
+                      {t(`timeline.cabin.${mode}`)}
                     </button>
                   ))}
                 </div>
@@ -2430,12 +2477,16 @@ export function TimelineView({
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border/60 bg-amber-500/[0.04] px-3 py-1 text-[11.5px]">
                     <span className="text-muted-foreground">
                       F{f}
-                      {activeIndex != null && activeIndex !== currentHit.index && ' · 前台 ' + names[activeIndex]}
+                      {activeIndex != null &&
+                        activeIndex !== currentHit.index &&
+                        t('timeline.hitBar.onField', { name: names[activeIndex] })}
                     </span>
                     <strong>
-                      {currentHit.shared ? '多人共算' : names[currentHit.index]}
+                      {currentHit.shared ? t('analysis.shared') : names[currentHit.index]}
                       {' · '}
-                      {reactions[currentHit.reaction] || hitActionLabel(currentHit, chars[currentHit.index])}
+                      {reactions[currentHit.reaction]
+                        ? localizeReaction(currentHit.reaction, locale)
+                        : hitActionLabel(currentHit, chars[currentHit.index])}
                     </strong>
                     {latestHits.length > 1 ? (
                       <FrameHitPicker
@@ -2455,12 +2506,12 @@ export function TimelineView({
                             type="button"
                             className="ml-auto inline-flex items-center gap-0.5 text-primary hover:underline"
                           >
-                            另有 {unmatched.length} 项无独立轨道
+                            {t('timeline.hitBar.unmatched', { count: unmatched.length })}
                             <ChevronDown className="size-3" />
                           </button>
                         </PopoverTrigger>
                         <PopoverContent align="end" className="w-80 space-y-1.5 p-3 text-xs">
-                          <strong>本击的其他加成</strong>
+                          <strong>{t('timeline.hitBar.unmatchedTitle')}</strong>
                           {unmatched.map((mod, i) => (
                             <div key={i} className="flex items-center justify-between gap-2">
                               <span>
@@ -2514,20 +2565,23 @@ export function TimelineView({
                     >
                       {isHitView && !currentHit ? (
                         <>
-                          <span>本帧无伤害</span>
+                          <span>{t('timeline.empty.noHit')}</span>
                           {selectedHitObj && (
                             <button
                               type="button"
                               className="font-medium text-primary hover:underline"
                               onClick={() => selectHit(selectedHitObj)}
                             >
-                              回看 F{selectedHitObj.frame} · {fmt(selectedHitObj.damage)}
+                              {t('timeline.empty.reviewHit', {
+                                frame: selectedHitObj.frame,
+                                damage: fmt(selectedHitObj.damage),
+                              })}
                             </button>
                           )}
                         </>
                       ) : isHitView && !matchedHitMap.size ? (
                         <>
-                          <span>本击没有可关联的时间轨道</span>
+                          <span>{t('timeline.empty.noTrack')}</span>
                           {unmatched.length === 1 && (
                             <strong>
                               {unmatched[0].label} · {unmatched[0].detail}
@@ -2535,10 +2589,10 @@ export function TimelineView({
                           )}
                         </>
                       ) : pinnedInScope > 0 ? (
-                        <span>匹配的 {pinnedInScope} 条轨道已在上方置顶</span>
+                        <span>{t('timeline.empty.allPinned', { count: pinnedInScope })}</span>
                       ) : (
                         <>
-                          <span>当前筛选条件下没有对应的轨道记录。</span>
+                          <span>{t('timeline.empty.noMatch')}</span>
                           {(buffKind !== 'all' || selectedCharFilter != null || alwaysRows.length > 0) && (
                             <button
                               type="button"
@@ -2549,7 +2603,7 @@ export function TimelineView({
                                 if (alwaysRows.length) setHideAlways(false)
                               }}
                             >
-                              重置筛选
+                              {t('timeline.empty.reset')}
                             </button>
                           )}
                         </>
@@ -2557,11 +2611,11 @@ export function TimelineView({
                     </div>
                   )}
                 </div>
-                <HintTooltip content="上下拖拽调整附属轨道高度">
+                <HintTooltip content={t('timeline.resize.tip')}>
                   <div
                     role="separator"
                     aria-orientation="horizontal"
-                    aria-label="拖拽调整附属轨道区高度"
+                    aria-label={t('timeline.resize.aria')}
                     onPointerDown={startCabinResize}
                     className="flex h-2.5 cursor-row-resize items-center justify-center border-t border-border/50 bg-muted/35 hover:bg-accent/60"
                   >
@@ -2584,13 +2638,13 @@ export function TimelineView({
             >
               {!latestHits || !selectedHitObj ? (
                 <div className="flex min-h-[76px] items-center justify-center gap-2 text-muted-foreground">
-                  <span>点击上方命中刻线查看伤害公式，悬停可跨轴对齐。</span>
+                  <span>{t('timeline.focus.prompt')}</span>
                   <button
                     type="button"
                     onClick={() => selectHit(hitFrames[0].data[0])}
                     className="cursor-pointer font-semibold text-primary hover:underline"
                   >
-                    首击 {clock(hitFrames[0].frame)} ›
+                    {t('timeline.focus.firstHit', { time: clock(hitFrames[0].frame) })}
                   </button>
                 </div>
               ) : (
@@ -2620,7 +2674,7 @@ export function TimelineView({
               <div className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
                 {summary.length > 0 && (
                   <>
-                    <span>本轮样本 · 首次触发</span>
+                    <span>{t('timeline.summary.label')}</span>
                     {summary.map((r, i) => (
                       <button
                         key={i}
@@ -2639,12 +2693,12 @@ export function TimelineView({
                       <ChevronDown
                         className={cn('size-3.5 transition-transform duration-150', recoveryOpen && 'rotate-180')}
                       />
-                      动态调整 · {recoveryRows.length} 次
+                      {t('timeline.recovery.title', { count: recoveryRows.length })}
                     </CollapsibleTrigger>
                     <CollapsibleContent className="mt-2 w-full space-y-2">
                       <div className="text-xs text-muted-foreground">
-                        点击记录锁定决策帧。能量为该角色出招前的数值，在途按前台接球预估，尚未到账。
-                        {recoveryRows.some((r: any) => r.kind === 'favonius') && '队友缺能也可能触发西风补 A。'}
+                        {t('timeline.recovery.desc')}
+                        {recoveryRows.some((r: any) => r.kind === 'favonius') && t('timeline.recovery.favoniusNote')}
                       </div>
                       <div className="max-h-56 space-y-1 overflow-y-auto rounded-xl border border-border bg-card p-1.5 thin-scrollbar">
                         {recoveryRows.map(({ frame, kind, index, energy, max, incoming }: any, idx: number) => {
@@ -2658,24 +2712,25 @@ export function TimelineView({
                               className="grid w-full cursor-pointer grid-cols-[90px_1fr] items-center gap-x-3 gap-y-0.5 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors odd:bg-muted/65 hover:bg-accent sm:grid-cols-[123px_1.3fr_1fr]"
                             >
                               <span className="font-medium text-primary">
-                                {clock(frame)} <small className="font-normal text-muted-foreground">{frame} 帧</small>
+                                {clock(frame)}{' '}
+                                <small className="font-normal text-muted-foreground">
+                                  {t('analysis.frame', { frame })}
+                                </small>
                               </span>
                               <span className="flex flex-wrap gap-x-2">
                                 <b className={cn(chars[index].element, 'min-w-[78px] text-[var(--tone)]')}>
                                   {compactName(chars[index].name)}
                                 </b>
-                                <span className="text-foreground">{decisionsLabel[kind]}</span>
+                                <span className="text-foreground">{decisionLabel(kind)}</span>
                               </span>
                               <span className="col-span-2 flex gap-3 text-muted-foreground sm:col-span-1">
                                 {max > 0 ? (
                                   <>
-                                    <span>
-                                      能量 {now} / {max}
-                                    </span>
-                                    <span>在途 {Number(incoming.toFixed(2))}</span>
+                                    <span>{t('timeline.recovery.energy', { now, max })}</span>
+                                    <span>{t('timeline.recovery.incoming', { val: Number(incoming.toFixed(2)) })}</span>
                                   </>
                                 ) : (
-                                  '不使用元素能量'
+                                  t('timeline.recovery.noEnergy')
                                 )}
                               </span>
                             </button>
@@ -2697,7 +2752,7 @@ export function TimelineView({
                       else energySectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
                     }}
                   >
-                    能量与爆发 {onOpenLedgerTab ? '→' : '↓'}
+                    {t('timeline.ledgerBtn.energy', { arrow: onOpenLedgerTab ? '→' : '↓' })}
                   </Button>
                   <Button
                     variant="secondary"
@@ -2707,7 +2762,7 @@ export function TimelineView({
                       else auraSectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
                     }}
                   >
-                    元素底与反应 {onOpenLedgerTab ? '→' : '↓'}
+                    {t('timeline.ledgerBtn.aura', { arrow: onOpenLedgerTab ? '→' : '↓' })}
                   </Button>
                 </div>
               )}
@@ -2719,20 +2774,22 @@ export function TimelineView({
             {/* Left Card: 4-Column Live Stats & Burst Panel */}
             <aside className="min-w-0 space-y-2.5 rounded-2xl border border-border bg-card p-4 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <strong className="text-[15px] font-semibold text-foreground">实时面板</strong>
+                <strong className="text-[15px] font-semibold text-foreground">{t('timeline.live.title')}</strong>
                 <b className="tabular-nums text-primary">
-                  {clock(f)} · {f} 帧
+                  {clock(f)} · {t('analysis.frame', { frame: f })}
                 </b>
                 <span className="ml-auto text-muted-foreground">
                   {chars[activeIndex]?.name ?? ''}　
-                  {currentAction ? `${clock(currentAction.frame)}　${actionTitle(currentAction, chars)}` : '开场'}
+                  {currentAction
+                    ? `${clock(currentAction.frame)}　${actionTitle(currentAction, chars)}`
+                    : t('timeline.live.opening')}
                 </span>
               </div>
 
               {available ? (
                 <div className="space-y-0.5">
                   <div className="grid grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center rounded-md bg-muted px-1.5 py-1 text-center font-semibold">
-                    <span className="text-left font-medium text-muted-foreground">角色</span>
+                    <span className="text-left font-medium text-muted-foreground">{t('timeline.live.charCol')}</span>
                     {chars.map((c, i) => (
                       <span
                         key={c.id}
@@ -2766,7 +2823,11 @@ export function TimelineView({
                   {/* Live Burst status */}
                   {sample.energy && (
                     <div className="border-t border-border/70 pt-0.5">
-                      {['Q 资源', 'Q 冷却', 'Q 状态'].map((rowLabel, rowKind) => (
+                      {[
+                        t('timeline.q.labelResource'),
+                        t('timeline.q.labelCd'),
+                        t('timeline.q.labelStatus'),
+                      ].map((rowLabel, rowKind) => (
                         <div
                           key={rowLabel}
                           className="grid min-h-6 grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center border-b border-border/50 px-1.5 text-right"
@@ -2783,7 +2844,13 @@ export function TimelineView({
                               return (
                                 <span
                                   key={c.id}
-                                  title={`${qResource(c.id)} ${Number(q.value.toFixed(2))} / ${q.max}，${qLabels[q.mode]} 需要 ${q.need}`}
+                                  title={t('timeline.q.resourceTitle', {
+                                    resource: qResource(c.id),
+                                    value: Number(q.value.toFixed(2)),
+                                    max: q.max,
+                                    mode: qLabel(q.mode),
+                                    need: q.need,
+                                  })}
                                   className="whitespace-nowrap pl-1 font-medium"
                                 >
                                   <span>
@@ -2809,24 +2876,27 @@ export function TimelineView({
                               return (
                                 <span
                                   key={c.id}
-                                  title={`普通 Q 冷却。${small ? '当前特殊 Q 独立结算。' : ''}${q.until > f ? `按当前冷却将于 ${clock(q.until)} 结束。` : ''}`}
+                                  title={t('timeline.q.cdTitle', {
+                                    independent: small ? t('timeline.q.cdIndependent') : '',
+                                    endsAt: q.until > f ? t('timeline.q.cdEndsAt', { time: clock(q.until) }) : '',
+                                  })}
                                   className="whitespace-nowrap font-medium"
                                 >
-                                  {inCast ? '待起算' : q.until > f ? clock(q.until - f) : '0s'}
+                                  {inCast ? t('timeline.q.pendingCd') : q.until > f ? clock(q.until - f) : '0s'}
                                 </span>
                               )
                             }
                             let statusText = inCast
-                              ? '施放中'
+                              ? t('timeline.q.casting')
                               : q.ready
                                 ? q.mode === 'flash'
-                                  ? '强化就绪'
+                                  ? t('timeline.q.flashReady')
                                   : small
-                                    ? '小Q就绪'
-                                    : '就绪'
+                                    ? t('timeline.q.smallReady')
+                                    : t('timeline.q.ready')
                                 : q.charges < 1 && !small
-                                  ? '冷却中'
-                                  : qShortfall(q) || '未就绪'
+                                  ? t('timeline.q.cooling')
+                                  : qShortfall(q) || t('timeline.q.notReady')
                             let statusCls =
                               !inCast && q.ready
                                 ? 'text-emerald-700 dark:text-emerald-400'
@@ -2835,7 +2905,9 @@ export function TimelineView({
                                   : ''
                             if (seal) {
                               const meter = atFrame(trace.seal ?? [], f)
-                              statusText = meter ? `封存 ${meter.progress}/${meter.total}` : '封存中'
+                              statusText = meter
+                                ? t('timeline.q.sealedProgress', { progress: meter.progress, total: meter.total })
+                                : t('timeline.q.sealed')
                               statusCls = 'text-amber-700 dark:text-amber-400'
                             }
                             return (
@@ -2852,7 +2924,7 @@ export function TimelineView({
                   <Collapsible open={moreStatsOpen} onOpenChange={setMoreStatsOpen} className="pt-1.5">
                     <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline">
                       <ChevronDown className={cn('size-3.5 transition-transform', moreStatsOpen && 'rotate-180')} />
-                      全部元素伤害、生命上限与防御
+                      {t('timeline.live.moreStats')}
                     </CollapsibleTrigger>
                     <CollapsibleContent className="pt-1">
                       {liveStatMeta.more.map(([label, k, rate, group], idx) => (
@@ -2872,16 +2944,21 @@ export function TimelineView({
 
                   <div
                     className="pt-1 text-[11px] leading-relaxed text-muted-foreground"
-                    title="绿色、橙色表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。— 表示本轮未涉及或缺少记录。"
+                    title={t('timeline.live.legendTitle')}
                   >
-                    <i className="not-italic font-semibold text-emerald-700 dark:text-emerald-400">绿升</i> /{' '}
-                    <em className="not-italic font-semibold text-amber-700 dark:text-amber-400">橙降</em>（较开场）· —
-                    表示未涉及
+                    <i className="not-italic font-semibold text-emerald-700 dark:text-emerald-400">
+                      {t('timeline.live.up')}
+                    </i>{' '}
+                    /{' '}
+                    <em className="not-italic font-semibold text-amber-700 dark:text-amber-400">
+                      {t('timeline.live.down')}
+                    </em>
+                    {t('timeline.live.legendSuffix')}
                   </div>
                 </div>
               ) : (
                 <div className="rounded-lg bg-amber-500/12 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
-                  {trace.warning ?? '本次回放缺少完整面板。'}
+                  {trace.warning ?? t('timeline.live.missingPanel')}
                 </div>
               )}
             </aside>
@@ -2894,7 +2971,10 @@ export function TimelineView({
                     const cur = atFrame(row, f)
                     const base = row[0].data
                     const changed = resistanceKeys.flatMap((e, i) => {
-                      const label = i === 0 ? '防御修正' : elementNames[e] + '抗'
+                      const label =
+                        i === 0
+                          ? t('timeline.live.defAdj')
+                          : t('timeline.live.resLabel', { elem: localizeElement(e, locale) })
                       if (Math.abs(cur[i] - base[i]) < 1e-7) return []
                       return [
                         {
@@ -2905,18 +2985,27 @@ export function TimelineView({
                       ]
                     })
                     const full = resistanceKeys
-                      .map((e, i) => (i === 0 ? '防御修正' : elementNames[e] + '抗') + ' ' + pct(cur[i]))
+                      .map(
+                        (e, i) =>
+                          (i === 0
+                            ? t('timeline.live.defAdj')
+                            : t('timeline.live.resLabel', { elem: localizeElement(e, locale) })) +
+                          ' ' +
+                          pct(cur[i]),
+                      )
                       .join('　')
-                    const bottom = trace.auras?.[id] ? auraText(atFrame(trace.auras[id], f)) : '未记录'
+                    const bottom = trace.auras?.[id]
+                      ? auraText(atFrame(trace.auras[id], f))
+                      : t('timeline.live.unrecorded')
                     return (
                       <div key={id} title={full} className="space-y-1.5 text-[11.5px]">
                         <div className="flex min-h-6 items-center gap-2">
-                          <span className="shrink-0 font-medium text-foreground">目标 {id}</span>
+                          <span className="shrink-0 font-medium text-foreground">{t('analysis.target', { id })}</span>
                           <span
-                            title={`元素底 ${bottom}`}
+                            title={t('timeline.collapsed.aura', { aura: bottom })}
                             className="min-w-0 truncate rounded bg-accent px-1.5 py-0.5 font-semibold tabular-nums text-accent-foreground"
                           >
-                            元素底 {bottom}
+                            {t('timeline.collapsed.aura', { aura: bottom })}
                           </span>
                         </div>
                         <div className="flex min-h-6 flex-nowrap items-center gap-1.5 overflow-x-auto thin-scrollbar">
@@ -2931,7 +3020,7 @@ export function TimelineView({
                               </span>
                             ))
                           ) : (
-                            <span className="shrink-0 text-muted-foreground">抗性与防御无变化</span>
+                            <span className="shrink-0 text-muted-foreground">{t('timeline.live.resUnchanged')}</span>
                           )}
                         </div>
                       </div>
@@ -2948,7 +3037,9 @@ export function TimelineView({
               {/* Current Frame Active Effects */}
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <strong className="text-[14px] font-semibold text-foreground">当前帧生效效果</strong>
+                  <strong className="text-[14px] font-semibold text-foreground">
+                    {t('timeline.live.activeEffects')}
+                  </strong>
                   <span className="text-xs tabular-nums text-muted-foreground">· {groupedActiveEffects.length}</span>
                   {groupedActiveEffects.length > 0 && (
                     <span className="ml-auto flex flex-wrap items-center gap-1">
@@ -2966,7 +3057,8 @@ export function TimelineView({
                             'rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold not-italic tabular-nums text-foreground/85',
                           )}
                         >
-                          {typesMap[k] ?? (k === 'energy' ? '能量' : '附着')} {count}
+                          {t(`timeline.type.${k === 'energy' || k === 'aura' || (typeKeys as readonly string[]).includes(k) ? k : 'all'}`)}{' '}
+                          {count}
                         </i>
                       ))}
                     </span>
@@ -2975,7 +3067,7 @@ export function TimelineView({
 
                 {groupedActiveEffects.length === 0 ? (
                   <div className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-muted-foreground">
-                    此帧没有记录到额外效果。
+                    {t('timeline.live.noEffects')}
                   </div>
                 ) : (
                   <>
@@ -2983,7 +3075,7 @@ export function TimelineView({
                       <div className="space-y-1.5">
                         {!isLedgerLens && activeAlwaysEffects.length > 0 && (
                           <div className="text-[11px] font-medium text-muted-foreground">
-                            当前活跃波动项 ({activeDynamicEffects.length})
+                            {t('timeline.live.dynamicEffects', { count: activeDynamicEffects.length })}
                           </div>
                         )}
                         <div className="max-h-72 space-y-1.5 overflow-y-auto pr-0.5 thin-scrollbar">
@@ -3007,7 +3099,11 @@ export function TimelineView({
                                     item.recipient != null && item.recipient !== item.source
                                       ? chars[item.recipient]?.name
                                       : ''
-                                  return [by, dst, item.target != null ? '目标 ' + item.target : '']
+                                  return [
+                                    by,
+                                    dst,
+                                    item.target != null ? t('analysis.target', { id: item.target }) : '',
+                                  ]
                                     .filter(Boolean)
                                     .join(' → ')
                                 })
@@ -3017,9 +3113,12 @@ export function TimelineView({
                               e.target == null &&
                               list.length >= 4 &&
                               new Set(list.map((x: any) => x.recipient)).size === 4
-                                ? (e.source != null ? chars[e.source].name + ' → ' : '') + '全队'
-                                : [...effectNames].join('、')
-                            const timeStr = e.end - e.start === 1 ? '瞬时' : `${clock(e.start)} – ${clock(e.end)}`
+                                ? (e.source != null ? chars[e.source].name + ' → ' : '') + t('timeline.scope.fullTeam')
+                                : [...effectNames].join(t('timeline.scope.listSep'))
+                            const timeStr =
+                              e.end - e.start === 1
+                                ? t('timeline.live.instant')
+                                : `${clock(e.start)} – ${clock(e.end)}`
                             return (
                               <button
                                 key={i}
@@ -3042,14 +3141,18 @@ export function TimelineView({
                                     fxElementTint[tintKey],
                                   )}
                                 >
-                                  {kindBadges[e.kind] ?? '效'}
+                                  {t(
+                                    ['skill', 'set', 'weapon', 'team', 'energy', 'aura'].includes(e.kind)
+                                      ? `timeline.badge.${e.kind}`
+                                      : 'timeline.badge.effect',
+                                  )}
                                 </span>
                                 <div className="min-w-0 flex-1 break-words">
                                   <div className="font-medium text-foreground">
                                     {e.label}
                                     {isHitMatch && (
                                       <span className="ml-1.5 rounded bg-amber-500/18 px-1 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
-                                        本击生效
+                                        {t('timeline.fx.hitActive')}
                                       </span>
                                     )}
                                     {e.detail && (
@@ -3073,7 +3176,7 @@ export function TimelineView({
                     {activeAlwaysEffects.length > 0 && (
                       <div className="space-y-1.5 border-t border-border/70 pt-2.5">
                         <div className="text-[11px] font-medium text-muted-foreground">
-                          常驻加成摘要 ({activeAlwaysEffects.length})
+                          {t('timeline.live.alwaysSummary', { count: activeAlwaysEffects.length })}
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {activeAlwaysEffects.map((list, i) => {
@@ -3121,10 +3224,7 @@ export function TimelineView({
             </section>
           </div>
 
-          <div className="text-xs leading-relaxed text-muted-foreground">
-            面板取单轮样本每帧结束时的数值，每秒 60
-            帧。悬停或锁定下方轨道可在主轴背景投射生效区间；点击「完整公式」核对命中时的快照、增益和实际伤害。
-          </div>
+          <div className="text-xs leading-relaxed text-muted-foreground">{t('timeline.live.footerNote')}</div>
 
           {available && embedLedgers && (
             <>
@@ -3133,7 +3233,7 @@ export function TimelineView({
               </div>
 
               <div ref={auraSectionRef} className="mt-5 space-y-3 border-t border-border pt-5">
-                <h3 className="text-base font-semibold">元素底与反应</h3>
+                <h3 className="text-base font-semibold">{t('timeline.auraSection.title')}</h3>
                 <AuraLogView
                   hits={sample.hits}
                   chars={chars}
@@ -3147,7 +3247,7 @@ export function TimelineView({
 
           {/* Action Sequence Breakdown */}
           <div className="space-y-2 pt-2">
-            <h3 className="text-[15px] font-semibold">动作明细</h3>
+            <h3 className="text-[15px] font-semibold">{t('timeline.actions.title')}</h3>
             <div className="divide-y divide-border/60">
               {pageGroups.map((g, gi) => {
                 const c = chars[g.index]
@@ -3162,7 +3262,9 @@ export function TimelineView({
                       'grid grid-cols-[56px_72px_1fr] items-center gap-y-1 py-2 text-[13px] sm:grid-cols-[78px_100px_1fr]',
                     )}
                   >
-                    <time className="text-muted-foreground">{g.start < start ? '延续' : clock(g.start)}</time>
+                    <time className="text-muted-foreground">
+                      {g.start < start ? t('timeline.actions.cont') : clock(g.start)}
+                    </time>
                     <strong className="text-[var(--tone)]">{c.name}</strong>
                     <div className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
                       {moves.length
@@ -3201,7 +3303,7 @@ export function TimelineView({
                               </React.Fragment>
                             )
                           })
-                        : '等待下一动作'}
+                        : t('timeline.actions.waiting')}
                     </div>
                     {moveNotice[gi] && (
                       <div className="col-start-3 text-xs text-muted-foreground">{moveNotice[gi]}</div>
@@ -3228,6 +3330,8 @@ export function TimelineView({
 }
 
 function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlayers }: any) {
+  const t = useT()
+  const locale = getLocale()
   const getVal = (p: any, i: number) =>
     group
       ? p.reactions?.[k]
@@ -3238,7 +3342,7 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
           : p[k]
   const formatVal = (v: number) => (rate ? pct(v) : k === 'energy' ? dec(v).toString() : fmt(v))
 
-  const title = group === 'stellar' ? '星反应增伤' : '月反应增伤'
+  const title = t(group === 'stellar' ? 'timeline.live.stellarBonus' : 'timeline.live.lunarBonus')
   const category = k && group && k !== 'stellar-conduct-coefficient'
   return (
     <div
@@ -3259,7 +3363,7 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
         const base = getVal(baseP, i)
         if (!Number.isFinite(v)) {
           return (
-            <b key={c.id} title="本轮未涉及或缺少记录" className="font-medium">
+            <b key={c.id} title={t('timeline.live.notInvolved')} className="font-medium">
               —
             </b>
           )
@@ -3267,8 +3371,8 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
         if (k === 'stellar-conduct-coefficient') {
           const stacks = cur.reactions.stacks
           return (
-            <b key={c.id} title={`${c.name} · 星超导独立倍率，不与增伤相加`} className="font-medium">
-              {(stacks == null ? '' : stacks + '层 ') + '×' + Number(v.toFixed(2))}
+            <b key={c.id} title={t('timeline.live.stellarCoeffTip', { name: c.name })} className="font-medium">
+              {(stacks == null ? '' : t('timeline.live.stacks', { count: stacks })) + '×' + Number(v.toFixed(2))}
             </b>
           )
         }
@@ -3281,12 +3385,14 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
             : 'font-semibold text-amber-700 dark:text-amber-400'
           : 'font-medium'
         const tip =
-          `${c.name} · ${label} ${displayed}` +
-          (Number.isFinite(base) ? `，开场 ${formatVal(base)}` : '') +
-          (changed ? `，变化 ${delta > 0 ? '+' : '−'}${formatVal(Math.abs(delta))}` : '')
+          t('timeline.live.statTipBase', { name: c.name, label, value: displayed }) +
+          (Number.isFinite(base) ? t('timeline.live.statTipOpening', { base: formatVal(base) }) : '') +
+          (changed
+            ? t('timeline.live.statTipDelta', { sign: delta > 0 ? '+' : '−', delta: formatVal(Math.abs(delta)) })
+            : '')
         return (
           <b key={c.id} title={tip} className={cn('whitespace-nowrap', cls)}>
-            {k === 'own' ? `${elementNames[c.element]} ${displayed}` : displayed}
+            {k === 'own' ? `${localizeElement(c.element, locale)} ${displayed}` : displayed}
           </b>
         )
       })}

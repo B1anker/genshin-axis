@@ -54,14 +54,17 @@ import { ImportDialog } from '@/components/calculator/ImportDialog'
 import { useTheme } from '@/lib/theme'
 import {
   LanguageSwitcher,
+  getLocale,
   localizePreset,
   localizeReaction,
   localizeTechnique,
   localizeTier,
+  translate,
   useDocumentTitle,
   useLocale,
   useT,
 } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 import { coverage, enablesStellarConduct } from '@public/mechanics.ts'
 import { initial, presets, startFlags, techniques } from '@public/settings.ts'
 import { dec, elementNames, fmt } from '@public/ui.ts'
@@ -95,7 +98,10 @@ function readSession(key, fallback) {
 export function makeBaselineSnapshot(result, members, partyLabel, conditionsKey, findChar) {
   const b = result.best
   return {
-    names: `${findChar(b.driver)?.name ?? b.driver}站场 · ${partyLabel}`,
+    names: translate(getLocale(), 'baseline.name', {
+      driver: findChar(b.driver)?.name ?? b.driver,
+      party: partyLabel,
+    }),
     dps: b.dps,
     total: b.total,
     q1: b.q1,
@@ -166,7 +172,7 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
   const ct = response.headers.get('content-type') || ''
   if (!response.ok) {
     const err = await response.json().catch(() => ({}))
-    throw Error(err.error || `请求失败 (${response.status})`)
+    throw Error(err.error || translate(getLocale(), 'app.reqFailed', { status: response.status }))
   }
   if (!ct.includes('text/event-stream') || !response.body) {
     return response.json()
@@ -189,7 +195,7 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
     const payload = JSON.parse(dataLines.join('\n'))
     if (eventName === 'progress') onProgress?.(payload)
     else if (eventName === 'done') finalResult = payload
-    else if (eventName === 'error') streamError = payload.error || '模拟失败'
+    else if (eventName === 'error') streamError = payload.error || translate(getLocale(), 'app.simFailed')
   }
 
   while (true) {
@@ -205,7 +211,7 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
   }
   if (buffer.trim()) processChunk(buffer)
   if (streamError) throw Error(streamError)
-  if (!finalResult) throw Error('模拟流提前结束，未收到完整结果')
+  if (!finalResult) throw Error(translate(getLocale(), 'app.streamEnded'))
   return finalResult
 }
 
@@ -315,7 +321,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
       setStorageNotice('')
       return true
     } catch {
-      setStorageNotice('浏览器存储不可用，请检查存储空间。')
+      setStorageNotice(t('app.storageUnavailable'))
       return false
     }
   }
@@ -326,7 +332,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
       const now = Date.now()
       for (const { id, build: b, source } of entries) {
         if (!id || !b) continue
-        next[id] = { build: structuredClone(b), source: source || '自定义', updatedAt: now }
+        next[id] = { build: structuredClone(b), source: source || t('app.customSource'), updatedAt: now }
       }
       persist('roster', next)
       return next
@@ -362,7 +368,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
       setSimError('')
       setSimProgress({
         stage: 'start',
-        label: wasm ? '准备浏览器 WASM 引擎…' : '准备模拟环境…',
+        label: wasm ? t('app.prepWasm') : t('app.prepSim'),
         done: 0,
         total: 1,
         bestDps: null,
@@ -414,7 +420,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     simCtrlRef.current = null
     setSimProgress(null)
     setSimStatus(simPack && simPack.stateKey === stateKey ? 'idle' : simPack ? 'dirty' : 'idle')
-    showToast('已取消当前模拟', false)
+    showToast(t('app.cancelled'), false)
   }
 
   // Initial mount: restore cached result if matching, avoid auto-locking UI on heavy deep search
@@ -466,7 +472,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const prevState = undoStack[undoStack.length - 1]
     setUndoStack((s) => s.slice(0, -1))
     setRedoStack((s) => [...s.slice(-19), state])
-    commitChange(prevState, false, '已撤销上一步修改', false)
+    commitChange(prevState, false, t('app.undone'), false)
   }, [undoStack, state])
 
   const handleRedo = useCallback(() => {
@@ -474,7 +480,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const nextState = redoStack[redoStack.length - 1]
     setRedoStack((s) => s.slice(0, -1))
     setUndoStack((s) => [...s.slice(-19), state])
-    commitChange(nextState, false, '已重做修改', false)
+    commitChange(nextState, false, t('app.redone'), false)
   }, [redoStack, state])
 
   // Global Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z keyboard shortcuts
@@ -505,7 +511,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     commitChange(
       { ...state, team: nextTeam, driver: nextDriver, ...(nextEmptyById ? { emptyById: nextEmptyById } : {}) },
       andRun,
-      label || (prev.id !== buildCopy.id ? `已将第 ${slotIndex + 1} 位更换为 ${findChar(buildCopy.id)?.name}` : ''),
+      label || (prev.id !== buildCopy.id ? t('app.replacedSlot', { slot: slotIndex + 1, name: findChar(buildCopy.id)?.name ?? '' }) : ''),
     )
   }
 
@@ -514,7 +520,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const nextTeam = [...state.team]
     const [moved] = nextTeam.splice(fromIdx, 1)
     nextTeam.splice(toIdx, 0, moved)
-    commitChange({ ...state, team: nextTeam }, false, `已调整站位顺序`)
+    commitChange({ ...state, team: nextTeam }, false, t('app.reordered'))
   }
 
   const result = simPack?.result ?? null
@@ -533,14 +539,14 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     info.labels.push('Genshin Axis')
     const limits = []
     const has = (id) => team.some((c) => c.id === id)
-    if (has('anastasya')) limits.push('冰神封存、裁灭可用期和荣勋转移可在时间轴查看')
-    if (has('danica')) limits.push('达妮卡强化普攻已对照实机打桩，命中停顿和特殊战技帧数仍为估算值')
+    if (has('anastasya')) limits.push(t('app.limit.anastasya'))
+    if (has('danica')) limits.push(t('app.limit.danica'))
     if (state.enemy.count > 1 && info.reactions.some((r) => r.key === 'stellar-swirl')) {
-      limits.push('按约 6 米的合并半径模拟风旋。可在战斗设置调整目标间距')
+      limits.push(t('app.limit.swirl'))
     }
-    if (limits.length) info.warnings.push(limits.join('。') + '。')
+    if (limits.length) info.warnings.push(limits.join(locale === 'en' ? '. ' : '。') + (locale === 'en' ? '.' : '。'))
     return { info, best }
-  }, [state, db, findChar, result, simStatus, isStale])
+  }, [state, db, findChar, result, simStatus, isStale, locale])
 
   const starts = startFlags(state)
   const zerosCount = starts.filter(Boolean).length
@@ -1177,7 +1183,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             // Auto-save edited characters to local roster for future swaps
             const changedEntries = nextTeam
               .filter((b, idx) => JSON.stringify(b) !== JSON.stringify(state.team[idx]))
-              .map((b) => ({ id: b.id, build: b, source: '自定义配装' }))
+              .map((b) => ({ id: b.id, build: b, source: t('app.customBuildSource') }))
             if (changedEntries.length) saveRosterEntries(changedEntries)
             commitChange({ ...state, team: nextTeam }, andRun, t('toast.updatedBuild'))
           }}
@@ -1210,8 +1216,8 @@ async function boot() {
     document.getElementById('root').textContent =
       runtime?.error ||
       (wasm
-        ? 'WASM 引擎不可用，请运行 bun run build:wasm 并刷新页面。'
-        : '无法读取引擎版本，请检查本地服务并刷新页面。')
+        ? translate(getLocale(), 'boot.wasmUnavailable')
+        : translate(getLocale(), 'boot.runtimeError'))
     return
   }
   let videoTeam = null

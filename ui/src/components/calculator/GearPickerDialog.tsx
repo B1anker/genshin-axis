@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useCatalogPart } from '@/lib/catalog'
+import { useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -24,9 +26,10 @@ export function GearPickerDialog({
   characterName = '',
   onChoose,
 }) {
+  const t = useT()
   const isWeapons = Boolean(items?.[0]?.weaponType)
-  const kind = isWeapons ? '武器' : '圣遗物套装'
-  const scope = isWeapons ? items[0].weaponTypeName : `${count} 件套`
+  const kind = isWeapons ? t('gear.kindWeapon') : t('gear.kindSet')
+  const scope = isWeapons ? items[0].weaponTypeName : t('gear.setCount', { count })
 
   const all = useMemo(
     () => orderedGear(items ?? [], selected, excluded, recommended),
@@ -35,17 +38,17 @@ export function GearPickerDialog({
 
   const filters = useMemo(
     () => [
-      ['', '全部'],
-      ['5', '5 星'],
-      ['4', '4 星'],
+      ['', t('common.all')],
+      ['5', t('gear.star', { n: 5 })],
+      ['4', t('gear.star', { n: 4 })],
       ...(isWeapons
         ? [
-            ['3', '3 星'],
-            ['low', '1–2 星'],
+            ['3', t('gear.star', { n: 3 })],
+            ['low', t('gear.starLow')],
           ]
         : []),
     ],
-    [isWeapons],
+    [isWeapons, t],
   )
 
   const [query, setQuery] = useState('')
@@ -107,7 +110,7 @@ export function GearPickerDialog({
         className="z-[60] h-[min(740px,92dvh)] w-[min(960px,96vw)] max-h-[92dvh]"
       >
         <DialogHeader className="flex-wrap gap-y-1">
-          <DialogTitle>选择{kind}</DialogTitle>
+          <DialogTitle>{t('gear.title', { kind })}</DialogTitle>
           <Badge variant="secondary">
             {!isWeapons && characterName && `${characterName} · `}
             {scope}
@@ -122,8 +125,8 @@ export function GearPickerDialog({
                 ref={inputRef}
                 type="search"
                 autoComplete="off"
-                aria-label={`搜索${kind}`}
-                placeholder={isWeapons ? '搜索武器、副属性或特效' : '搜索套装名称或效果，如精通、充能'}
+                aria-label={t('gear.searchAria', { kind })}
+                placeholder={isWeapons ? t('gear.searchWeaponPlaceholder') : t('gear.searchSetPlaceholder')}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -154,15 +157,16 @@ export function GearPickerDialog({
                 )
               })}
               <small className="ml-auto text-xs text-muted-foreground" role="status">
-                {shown.length}
-                {isWeapons ? ' 把' : ' 套'}
+                {isWeapons
+                  ? t('gear.countWeapon', { count: shown.length })
+                  : t('gear.countSet', { count: shown.length })}
               </small>
             </div>
 
             <div
               ref={gridRef}
               role="group"
-              aria-label={`${kind}列表`}
+              aria-label={t('gear.listAria', { kind })}
               className="grid flex-1 content-start grid-cols-3 gap-2 overflow-y-auto pb-4 pr-1 sm:grid-cols-4 thin-scrollbar"
             >
               {search.status ? (
@@ -180,7 +184,7 @@ export function GearPickerDialog({
                       type="button"
                       title={item.name}
                       aria-label={item.name}
-                      aria-description={suggested ? `${characterName}推荐套装` : undefined}
+                      aria-description={suggested ? t('gear.recommendedAria', { name: characterName }) : undefined}
                       aria-pressed={pressed}
                       onClick={() => setCurrentId(item.id)}
                       onDoubleClick={() => confirmSelection(item)}
@@ -196,7 +200,7 @@ export function GearPickerDialog({
                         <GearImage item={item} className="!h-[76px] !w-full !aspect-auto rounded-lg p-1.5" />
                         {suggested && (
                           <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
-                            推荐
+                            {t('gear.recommended')}
                           </span>
                         )}
                         {item.id === selected && (
@@ -206,7 +210,7 @@ export function GearPickerDialog({
                               suggested ? 'bottom-1' : 'top-1',
                             )}
                           >
-                            已装备
+                            {t('gear.equipped')}
                           </span>
                         )}
                         {pressed && (
@@ -217,16 +221,16 @@ export function GearPickerDialog({
                       </div>
                       <strong className="w-full truncate text-xs font-semibold leading-tight">{item.name}</strong>
                       <small className="w-full truncate text-[11px] font-normal text-[#607180]">
-                        {summary || '无副属性'}
+                        {summary || t('gear.noSubstat')}
                       </small>
                     </button>
                   )
                 })
               ) : (
                 <div className="col-span-full py-12 text-center text-xs leading-relaxed text-muted-foreground">
-                  没有匹配的装备
+                  {t('gear.emptyLine1')}
                   <br />
-                  试试其他关键词或星级
+                  {t('gear.emptyLine2')}
                 </div>
               )}
             </div>
@@ -234,7 +238,7 @@ export function GearPickerDialog({
 
           <aside
             ref={previewRef}
-            aria-label="装备详情"
+            aria-label={t('gear.detailAria')}
             aria-live="polite"
             className="overflow-y-auto border-t border-border bg-[#f6f8f8] p-4 md:border-t-0 md:border-l md:p-5 thin-scrollbar"
           >
@@ -249,20 +253,20 @@ export function GearPickerDialog({
                 onRefineChange={(r) => currentItem && setRefineState({ id: currentItem.id, rank: r })}
               />
             ) : (
-              <p className="py-12 text-center text-xs text-muted-foreground">没有可预览的装备</p>
+              <p className="py-12 text-center text-xs text-muted-foreground">{t('gear.noPreview')}</p>
             )}
           </aside>
         </div>
 
         <DialogFooter className="justify-between">
           <span className="mr-auto text-xs text-muted-foreground">
-            {excluded ? '另一套已从列表排除' : '点击预览，双击直接选用'}
+            {excluded ? t('gear.excludedHint') : t('gear.clickHint')}
           </span>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            取消
+            {t('common.cancel')}
           </Button>
           <Button disabled={!currentItem} onClick={() => confirmSelection(currentItem)}>
-            选用{isWeapons ? '武器' : '套装'}
+            {t('gear.choose', { kind: isWeapons ? t('gear.kindWeapon') : t('gear.kindSet') })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -271,6 +275,7 @@ export function GearPickerDialog({
 }
 
 function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
+  const t = useT()
   if (isWeapons) {
     const { level, atk, stat, value } = weaponInfo(item)
     const maxR = maxRefine(item)
@@ -290,7 +295,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
 
         <div className="grid grid-cols-2 gap-2">
           <div className="grid gap-0.5 text-xs text-muted-foreground">
-            <span>基础攻击力</span>
+            <span>{t('gear.baseAtk')}</span>
             <b className="text-lg font-bold text-foreground">{atk}</b>
           </div>
           {stat && (
@@ -302,8 +307,8 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
         </div>
 
         {item.effects.length > 1 && (
-          <div className="flex items-center gap-1.5 text-xs text-[#506978]" role="group" aria-label="选择精炼等级">
-            <span>精炼</span>
+          <div className="flex items-center gap-1.5 text-xs text-[#506978]" role="group" aria-label={t('gear.refineGroupAria')}>
+            <span>{t('gear.refine')}</span>
             {item.effects.map((_, i) => {
               const r = i + 1
               const pressed = rank === r
@@ -311,7 +316,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
                 <button
                   key={r}
                   type="button"
-                  aria-label={`精炼 ${r} 阶`}
+                  aria-label={t('gear.refineAria', { r })}
                   aria-pressed={pressed}
                   onClick={() => onRefineChange(r)}
                   className={cn(
@@ -330,14 +335,14 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
           <div>
             <h3 className="text-sm font-semibold text-[#086e63]">
               {item.passive}
-              <small className="ml-2 font-normal text-muted-foreground">精炼 {rank} 阶</small>
+              <small className="ml-2 font-normal text-muted-foreground">{t('gear.refineLabel', { r: rank })}</small>
             </h3>
             <p className="mt-1.5 whitespace-pre-line text-xs leading-7 text-[#435a6b]">
               {item.effects[rank - 1] ?? ''}
             </p>
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground">无武器特效</p>
+          <p className="text-xs text-muted-foreground">{t('gear.noPassive')}</p>
         )}
       </div>
     )
@@ -348,7 +353,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
       <div className="flex items-center gap-3.5 border-b border-border pb-4">
         <GearImage item={item} className="!w-20 rounded-xl" />
         <div className="min-w-0">
-          <small className="text-xs text-muted-foreground">圣遗物套装</small>
+          <small className="text-xs text-muted-foreground">{t('gear.kindSet')}</small>
           <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">{item.name}</h2>
           <RarityStars item={item} className="text-sm" />
         </div>
@@ -360,8 +365,8 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
           return (
             <section key={b.count}>
               <h3 className={cn('text-sm font-semibold', unused ? 'text-muted-foreground' : 'text-[#086e63]')}>
-                {b.count} 件套
-                {unused && <small className="ml-2 font-normal">当前组合未启用</small>}
+                {t('gear.setCount', { count: b.count })}
+                {unused && <small className="ml-2 font-normal">{t('gear.inactiveBonus')}</small>}
               </h3>
               <p
                 className={cn(
