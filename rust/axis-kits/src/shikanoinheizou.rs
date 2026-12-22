@@ -1,347 +1,201 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::sim::*;
 use axis_data::talents::shikanoinheizou as T;
-use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
-pub struct ShikanoinHeizouKit;
-
-const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 5] = {
-    let mut t = [[0; FRAMES_LEN]; 5];
-    t[0] = init_normal_cancel_slice(12, 21);
-    t[0][ATTACK] = 20;
-    t[1] = init_normal_cancel_slice(13, 21);
-    t[1][ATTACK] = 17;
-    t[2] = init_normal_cancel_slice(21, 46);
-    t[2][ATTACK] = 45;
-    t[3] = init_normal_cancel_slice(27, 38);
-    t[3][ATTACK] = 36;
-    t[4] = init_normal_cancel_slice(31, 66);
-    t
-};
-const ATTACK_HITMARKS: [&[i32]; 5] = [&[12], &[13], &[21], &[13, 19, 27], &[31]];
-
-fn add_declension(sim: &mut Sim, idx: usize) {
-    let stacks = (sim.ivar(idx, "declension") + 1).min(4);
-    sim.set_var(idx, "declension", stacks as f64);
+#[derive(Default)]
+pub struct ShikanoinHeizouKit {
+    /// Declension stacks, up to four.
+    stacks: Var,
 }
 
-fn skill_particle_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy || sim.mod_active(idx, "heizou-particle-icd") {
-            return;
-        }
-        sim.add_status(idx, "heizou-particle-icd", 12, true);
-        let count = match sim.ivar(idx, "declension") {
-            2 | 3 if sim.rng.float64() < 0.5 => 3.0,
-            4 => 3.0,
-            _ => 2.0,
-        };
-        let delay = sim.chars[idx].particle_delay;
-        sim.queue_particle("shikanoinheizou", count, Element::Anemo, delay);
-    }))
+const HITMARKS: [&[i32]; 5] = [&[12], &[13], &[21], &[13, 19, 27], &[31]];
+const HALT: [&[f64]; 5] = [&[0.03], &[0.03], &[0.06], &[0.0, 0.0, 0.09], &[0.12]];
+static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 5] = [
+    normal_frames(12, 21, [(ATTACK, 20)]),
+    normal_frames(13, 21, [(ATTACK, 17)]),
+    normal_frames(21, 46, [(ATTACK, 45)]),
+    normal_frames(27, 38, [(ATTACK, 36)]),
+    normal_frames(31, 66, []),
+];
+const SKILL_HITMARK: i32 = 20;
+const SKILL_CD_START: i32 = 18;
+
+fn add_stack(stacks: &Var) {
+    stacks.set((stacks.get() + 1).min(4));
 }
 
-fn skill_hit_cb(idx: usize) -> AttackCallback {
-    let done = Rc::new(Cell::new(false));
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        sim.set_var(idx, "declension", 0.0);
-        if !cb.target_is_enemy || done.get() {
-            return;
-        }
-        done.set(true);
-        if sim.chars[idx].ascension >= 4 {
-            add_team_stat(sim, idx, "heizou-a4", 600, EM, 80.0, false);
-        }
-    }))
-}
-
-fn burst_iris_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy || sim.ivar(idx, "burst_tagged") >= 4 {
-            return;
-        }
-        let enemy = (cb.target_key - 1).max(0) as usize;
-        let count = sim.ivar(idx, "burst_tagged") + 1;
-        sim.set_var(idx, "burst_tagged", count as f64);
-        if sim.chars[idx].cons >= 4 {
-            sim.add_energy(idx, "heizou-c4", if count == 1 { 9.0 } else { 1.5 });
-        }
-        let ele = [
-            Element::Pyro,
-            Element::Hydro,
-            Element::Electro,
-            Element::Cryo,
-        ]
-        .into_iter()
-        .find(|ele| sim.enemies[enemy].has_aura(*ele));
-        let Some(ele) = ele else {
-            return;
-        };
-        let talent = char_talent(sim, idx, 2);
-        let mut ai = attack_info(
-            idx,
-            "Windmuster Iris",
-            tag::ELEMENTAL_BURST,
-            ele,
-            T::BURSTIRIS[talent],
-        );
+fn iris(s: &mut Sim, i: usize, e: usize) {
+    let ele = [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo].into_iter().find(|&ele| s.enemies[e].has_aura(ele));
+    if let Some(ele) = ele {
+        let mut ai = attack_info(i, "Windmuster Iris", tag::ELEMENTAL_BURST, ele, T::BURSTIRIS[char_talent(s, i, 2)]);
         ai.icd_tag = icd_tag::NONE;
-        let ap = sim.pat_circle_on_enemy(enemy, 2.5);
-        sim.queue_attack(ai, ap, 0, 40, Vec::new());
-    }))
+        hit_enemy(s, ai, e, 2.5, 40);
+    }
+}
+
+impl ShikanoinHeizouKit {
+    fn release(&self, s: &mut Sim, i: usize, delay: i32) -> ActionInfo {
+        let stacks = self.stacks.clone();
+        core_later(s, SKILL_CD_START + delay, move |s| {
+            let (n, t) = (stacks.get(), char_talent(s, i, 1));
+            let mult = T::SKILL[t] + n as f64 * T::DECBONUS[t];
+            let mut ai = attack_info(i, "Heartstopper Strike", tag::ELEMENTAL_ART, Element::Anemo, mult);
+            ai.icd_tag = icd_tag::NONE;
+            ai.durability = 50.0;
+            hitlag(&mut ai, 0.09, 0.01, false);
+            let (mut w, mut h) = (3.0, 5.0);
+            if n == 4 {
+                ai.abil += " (Max Stacks)";
+                ai.mult += T::CONVICBONUS[t];
+                ai.hitlag_halt_frames = 0.12 * 60.0;
+                (w, h) = (w + 1.0, h + 1.0);
+            }
+            let mut snap = snap_for(s, i, &mut ai);
+            if s.chars[i].cons >= 6 {
+                snap.stats[CR] += 0.04 * n as f64;
+                snap.stats[CD] += if n == 4 { 0.32 } else { 0.0 };
+            }
+            let (spent, done) = (stacks.clone(), var(false));
+            let consume: AttackCallback = Rc::new(RefCell::new(move |s: &mut Sim, a: &AttackCB| {
+                spent.set(0);
+                if a.target_is_enemy && !done.replace(true) && s.chars[i].ascension >= 4 {
+                    for c in all(s).filter(|&c| c != i) {
+                        stat(s, c, "heizou-a4", 600, &[(EM, 80.0)]);
+                    }
+                }
+            }));
+            let particle = on_enemy_cb(move |s| {
+                if !icd(s, i, "heizou-particle-icd", 12) {
+                    return;
+                }
+                let count = match stacks.get() {
+                    2 | 3 if s.rng.float64() < 0.5 => 3.0,
+                    4 => 3.0,
+                    _ => 2.0,
+                };
+                let delay = s.chars[i].particle_delay;
+                s.queue_particle("shikanoinheizou", count, Element::Anemo, delay);
+            });
+            let ap = s.pat_box_on_player(Some(Point::new(0.0, if n == 0 { -0.4 } else { -0.3 })), w, h);
+            s.queue_attack_with_snap(ai, snap, ap, SKILL_HITMARK - SKILL_CD_START, vec![consume, particle]);
+            s.set_cd(i, Action::Skill, 600);
+        });
+        let frames = abil_frames(19, [(DASH, 10), (JUMP, 10), (SWAP, 10)]).map(|f| f + delay + SKILL_HITMARK);
+        ActionInfo::abil(frames, frames[DASH], AnimState::Skill)
+    }
 }
 
 impl CharacterKit for ShikanoinHeizouKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        if sim.chars[idx].ascension >= 1 {
-            sim.subscribe(EV_ENEMY_DAMAGE, "heizou-a1", move |sim, ev| {
-                let Event::EnemyDamage {
-                    actor, attack_tag, ..
-                } = ev
-                else {
-                    return;
-                };
-                if *actor != idx
-                    || sim.active != idx
-                    || sim.mod_active(idx, "heizou-a1-icd")
-                    || !matches!(
-                        *attack_tag,
-                        tag::SWIRL_PYRO | tag::SWIRL_HYDRO | tag::SWIRL_ELECTRO | tag::SWIRL_CRYO
-                    )
-                {
-                    return;
+    as_any!();
+
+    fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
+        utility_dash(s, i);
+        if s.chars[i].ascension >= 1 {
+            let stacks = self.stacks.clone();
+            on_any_dmg(s, "heizou-a1", move |s, h| {
+                let swirl = h.is(&[
+                    tag::SWIRL_PYRO,
+                    tag::SWIRL_HYDRO,
+                    tag::SWIRL_ELECTRO,
+                    tag::SWIRL_CRYO,
+                    tag::DIRECT_STELLAR_SWIRL,
+                    tag::REACTION_STELLAR_SWIRL,
+                ]);
+                if swirl && h.actor == i && s.active == i && icd(s, i, "heizou-a1-icd", 6) {
+                    add_stack(&stacks);
                 }
-                sim.add_status(idx, "heizou-a1-icd", 6, true);
-                add_declension(sim, idx);
             });
         }
-        if sim.chars[idx].cons >= 1 {
-            sim.subscribe(EV_CHARACTER_SWAP, "heizou-c1", move |sim, ev| {
-                let Event::CharacterSwap { next, .. } = ev else {
-                    return;
-                };
-                if *next != idx || sim.mod_active(idx, "heizou-c1-icd") {
-                    return;
+        if s.chars[i].cons >= 1 {
+            let stacks = self.stacks.clone();
+            on_swap(s, "heizou enter", move |s, _, next| {
+                if next == i && icd(s, i, "heizou-c1-icd", 600) {
+                    stat(s, i, "heizou-c1", 300, &[(ATK_SPD, 0.15)]);
+                    add_stack(&stacks);
                 }
-                add_stat(sim, idx, "heizou-c1", 300, ATK_SPD, 0.15);
-                add_declension(sim, idx);
-                sim.add_status(idx, "heizou-c1-icd", 600, true);
             });
         }
         Ok(())
     }
 
-    fn condition(
-        &mut self,
-        sim: &Sim,
-        idx: usize,
-        fields: &[String],
-    ) -> Option<Result<f64, String>> {
-        if fields.first().map(String::as_str) == Some("declension") {
-            Some(Ok(sim.var(idx, "declension")))
-        } else {
-            None
-        }
+    fn condition(&mut self, _s: &Sim, _i: usize, fields: &[String]) -> Option<Result<f64, String>> {
+        (fields.first()? == "declension").then(|| Ok(self.stacks.get() as f64))
     }
 
-    fn action_stam(
-        &self,
-        _sim: &Sim,
-        _idx: usize,
-        action: Action,
-        _p: &HashMap<String, i32>,
-    ) -> Option<f64> {
+    fn next_queue_item_is_valid(&self, s: &Sim, i: usize, action: Action) -> Option<Result<(), String>> {
+        (action == Action::Charge && s.chars[i].normal_counter == 0).then(|| Err(NEEDS_ATTACK.into()))
+    }
+
+    fn action_stam(&self, _s: &Sim, _i: usize, action: Action, _p: &Params) -> Option<f64> {
         (action == Action::Charge).then_some(25.0)
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
-    fn action(
-        &mut self,
-        sim: &mut Sim,
-        idx: usize,
-        action: Action,
-        params: &HashMap<String, i32>,
-    ) -> Result<ActionInfo, String> {
-        match action {
+    fn action(&mut self, s: &mut Sim, i: usize, action: Action, p: &Params) -> Acted {
+        Ok(match action {
             Action::Attack => {
-                let n = sim.chars[idx].normal_counter as usize;
-                let t = char_talent(sim, idx, 0);
-                const HITLAG: [&[f64]; 5] = [&[1.8], &[1.8], &[3.6], &[0.0, 0.0, 5.4], &[7.2]];
-                const DEF_HALT: [&[bool]; 5] = [
-                    &[true],
-                    &[true],
-                    &[true],
-                    &[false, false, true],
-                    &[true],
-                ];
-                const RADII: [f64; 5] = [2.0, 2.0, 2.2, 2.0, 2.4];
-                for i in 0..ATTACK_HITMARKS[n].len() {
-                    let mut ai = attack_info(
-                        idx,
-                        format!("Normal {n}"),
-                        tag::NORMAL,
-                        Element::Anemo,
-                        T::ATTACK[n][i][t],
-                    );
-                    ai.hitlag_factor = 0.01;
-                    ai.hitlag_halt_frames = HITLAG[n][i];
-                    ai.can_be_defense_halted = DEF_HALT[n][i];
-                    let ap = sim.pat_circle_player_to_primary(RADII[n]);
-                    let hm = ATTACK_HITMARKS[n][i];
-                    sim.queue_attack(ai, ap, hm, hm, Vec::new());
+                let n = s.chars[i].normal_counter as usize;
+                for (h, &hm) in HITMARKS[n].iter().enumerate() {
+                    let mut ai = attack_info(i, format!("Normal {n}"), tag::NORMAL, Element::Anemo, T::ATTACK[n][h][char_talent(s, i, 0)]);
+                    hitlag(&mut ai, HALT[n][h], 0.01, HALT[n][h] > 0.0);
+                    let ap = match n {
+                        2 => s.pat_circle_on_player(Some(Point::new(0.0, 1.1)), 2.2),
+                        4 => s.pat_circle_on_player(Some(Point::new(0.0, 1.1)), 2.4),
+                        _ => s.pat_box_on_player(Some(Point::new(0.0, -0.2)), 2.0, 3.0),
+                    };
+                    s.queue_attack(ai, ap, hm, hm, Vec::new());
                 }
-                let last = *ATTACK_HITMARKS[n].last().unwrap();
-                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
-                advance_normal(sim, idx);
-                Ok(info)
+                let info = normal_attack_info(s, i, &ATTACK_FRAMES, n, *HITMARKS[n].last().unwrap());
+                advance_normal(s, i);
+                info
             }
             Action::Charge => {
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = attack_info(
-                    idx,
-                    "Charge Attack",
-                    tag::EXTRA,
-                    Element::Anemo,
-                    T::CHARGE[talent],
-                );
+                let mut ai = attack_info(i, "Charge Attack", tag::EXTRA, Element::Anemo, T::CHARGE[char_talent(s, i, 0)]);
                 ai.icd_tag = icd_tag::NONE;
-                ai.hitlag_factor = 0.01;
-                ai.hitlag_halt_frames = 5.4;
-                let ap = sim.pat_box_on_player(
-                    Some(axis_core::geometry::Point::new(0.0, -1.2)),
-                    2.8,
-                    3.6,
-                );
-                sim.queue_attack(ai, ap, 24, 24, Vec::new());
-                let mut frames = simple_ability_frames(46, 24);
-                frames[ATTACK] = 38;
-                frames[SKILL] = 38;
-                frames[BURST] = 38;
-                Ok(ActionInfo::abil(frames, 24, AnimState::ChargeAttack))
+                hitlag(&mut ai, 0.09, 0.01, false);
+                let ap = s.pat_box_on_player(Some(Point::new(0.0, -1.2)), 2.8, 3.6);
+                s.queue_attack(ai, ap, 24, 24, Vec::new());
+                let frames = abil_frames(46, [(DASH, 24), (JUMP, 24), (ATTACK, 38), (SKILL, 38), (BURST, 38)]);
+                ActionInfo::abil(frames, 24, AnimState::ChargeAttack)
             }
+            Action::Skill if arg(p, "hold", 0) == 0 => self.release(s, i, 0),
+            // Holding at full stacks still takes 17 extra frames to release.
+            Action::Skill if self.stacks.get() == 4 => self.release(s, i, 17),
             Action::Skill => {
-                let hold = params.get("hold").copied().unwrap_or(0) != 0;
-                let current = sim.ivar(idx, "declension");
-                let delay = if hold && current == 4 {
-                    17
-                } else if hold {
-                    45 * (4 - current)
-                } else {
-                    0
-                };
-                if hold && current < 4 {
-                    for stack in current + 1..=4 {
-                        sim.add_task(
-                            Box::new(move |sim| add_declension(sim, idx)),
-                            45 * (stack - current),
-                        );
-                    }
+                let missing = 4 - self.stacks.get();
+                for n in 1..=missing {
+                    let stacks = self.stacks.clone();
+                    // Counted from the stacks held when the hold began.
+                    core_later(s, 45 * n, move |_| add_stack(&stacks));
                 }
-                sim.add_task(
-                    Box::new(move |sim| {
-                        let talent = char_talent(sim, idx, 1);
-                        let stacks = sim.ivar(idx, "declension");
-                        let mut mult = T::SKILL[talent] + stacks as f64 * T::DECBONUS[talent];
-                        if stacks == 4 {
-                            mult += T::CONVICBONUS[talent];
-                        }
-                        let mut ai = attack_info(
-                            idx,
-                            if stacks == 4 {
-                                "Heartstopper Strike (Max Stacks)"
-                            } else {
-                                "Heartstopper Strike"
-                            },
-                            tag::ELEMENTAL_ART,
-                            Element::Anemo,
-                            mult,
-                        );
-                        ai.icd_tag = icd_tag::NONE;
-                        ai.durability = 50.0;
-                        ai.hitlag_factor = 0.01;
-                        ai.hitlag_halt_frames = if stacks == 4 { 7.2 } else { 5.4 };
-                        let mut snap = snap_for(sim, idx, &mut ai);
-                        if sim.chars[idx].cons >= 6 {
-                            snap.stats[CR] += stacks as f64 * 0.04;
-                            if stacks == 4 {
-                                snap.stats[CD] += 0.32;
-                            }
-                        }
-                        let width = if stacks == 4 { 4.0 } else { 3.0 };
-                        let height = if stacks == 4 { 6.0 } else { 5.0 };
-                        let offset = if stacks == 0 { -0.4 } else { -0.3 };
-                        let ap = sim.pat_box_on_player(
-                            Some(axis_core::geometry::Point::new(0.0, offset)),
-                            width,
-                            height,
-                        );
-                        sim.queue_attack_with_snap(
-                            ai,
-                            snap,
-                            ap,
-                            2,
-                            vec![skill_hit_cb(idx), skill_particle_cb(idx)],
-                        );
-                        sim.set_cd(idx, Action::Skill, 600);
-                    }),
-                    18 + delay,
-                );
-                let animation = delay + 39;
-                let mut frames = simple_ability_frames(animation, delay + 30);
-                frames[DASH] = delay + 30;
-                frames[JUMP] = delay + 30;
-                frames[SWAP] = delay + 30;
-                Ok(ActionInfo::abil(frames, delay + 30, AnimState::Skill))
+                self.release(s, i, 45 * missing)
             }
             Action::Burst => {
-                sim.set_var(idx, "burst_tagged", 0.0);
-                let mut aura = attack_info(
-                    idx,
-                    "Windmuster Iris (Aura check)",
-                    tag::NONE,
-                    Element::Physical,
-                    0.0,
-                );
-                aura.icd_tag = icd_tag::NONE;
-                aura.durability = 0.0;
-                aura.no_impulse = true;
-                let ap = sim.pat_circle_player_to_primary(6.0);
-                sim.queue_attack(aura, ap, 34, 34, vec![burst_iris_cb(idx)]);
-                let talent = char_talent(sim, idx, 2);
-                let mut ai = attack_info(
-                    idx,
-                    "Fudou Style Vacuum Slugger",
-                    tag::ELEMENTAL_BURST,
-                    Element::Anemo,
-                    T::BURST[talent],
-                );
+                let mut check = attack_info(i, "Windmuster Iris (Aura check)", tag::NONE, Element::Physical, 0.0);
+                check.durability = 0.0;
+                check.no_impulse = true;
+                let tagged = var(0);
+                let cb = on_land(move |s, e, _| {
+                    if tagged.get() == 4 {
+                        return;
+                    }
+                    tagged.set(tagged.get() + 1);
+                    if s.chars[i].cons >= 4 {
+                        s.add_energy(i, "heizou c4", if tagged.get() == 1 { 9.0 } else { 1.5 });
+                    }
+                    iris(s, i, e);
+                });
+                let ap = s.pat_circle_player_to_primary(6.0);
+                let mut enemies_only = ap.clone();
+                enemies_only.skip_gadget = true;
+                s.queue_attack(check, enemies_only, 34, 34, vec![cb]);
+                let mut ai = attack_info(i, "Fudou Style Vacuum Slugger", tag::ELEMENTAL_BURST, Element::Anemo, T::BURST[char_talent(s, i, 2)]);
                 ai.icd_tag = icd_tag::NONE;
-                let ap = sim.pat_circle_player_to_primary(6.0);
-                sim.queue_attack(ai, ap, 34, 34, Vec::new());
-                sim.set_cd(idx, Action::Burst, 720);
-                sim.consume_energy(idx, 3);
-                let mut frames = simple_ability_frames(72, 69);
-                frames[ATTACK] = 71;
-                frames[SKILL] = 71;
-                frames[JUMP] = 70;
-                frames[SWAP] = 69;
-                Ok(ActionInfo::abil(frames, 69, AnimState::Burst))
+                s.queue_attack(ai, ap, 34, 34, Vec::new());
+                s.set_cd(i, Action::Burst, 720);
+                s.consume_energy(i, 3);
+                ActionInfo::abil(abil_frames(72, [(ATTACK, 71), (SKILL, 71), (JUMP, 70), (SWAP, 69)]), 69, AnimState::Burst)
             }
-            other => make_ability(other),
-        }
+            other => return make_ability(other),
+        })
     }
 }

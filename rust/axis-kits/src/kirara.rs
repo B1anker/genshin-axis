@@ -1,311 +1,230 @@
-use crate::common::*;
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::sim::*;
+use crate::kit::*;
 use axis_data::talents::kirara as T;
-use axis_gcsl::attr::*;
-use std::collections::HashMap;
-pub struct KiraraKit;
-const FRAMES: [[i32; FRAMES_LEN]; 4] = {
-    let mut t = [[0; FRAMES_LEN]; 4];
-    t[0] = init_normal_cancel_slice(13, 33);
-    t[0][ATTACK] = 20;
-    t[0][CHARGE] = 24;
-    t[1] = init_normal_cancel_slice(18, 35);
-    t[1][ATTACK] = 28;
-    t[1][CHARGE] = 28;
-    t[2] = init_normal_cancel_slice(39, 61);
-    t[2][ATTACK] = 54;
-    t[2][CHARGE] = 40;
-    t[3] = init_normal_cancel_slice(39, 63);
-    t[3][ATTACK] = 60;
-    t
-};
+
+#[derive(Default)]
+pub struct KiraraKit {
+    a1_stacks: Var,
+    cardamoms: Var,
+    mine_snap: Rc<RefCell<Option<Snapshot>>>,
+}
+
 const HITMARKS: [&[i32]; 4] = [&[13], &[18], &[17, 39], &[39]];
-fn shield(sim: &mut Sim, idx: usize) {
-    let t = char_talent(sim, idx, 1);
-    let hp = sim.char_max_hp(idx);
-    sim.set_var(idx, "shield_hp", T::SHIELDPP[t] * hp + T::SHIELDFLAT[t]);
-    sim.add_status(idx, "kirara-shield", 720, true);
-    if sim.chars[idx].cons >= 6 {
-        add_team_stat(sim, idx, "kirara-c6", 720, DMG_P, 0.12, true);
+static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = [
+    normal_frames(13, 33, [(ATTACK, 20), (CHARGE, 24)]),
+    normal_frames(18, 35, [(ATTACK, 28), (CHARGE, 28)]),
+    normal_frames(39, 61, [(ATTACK, 54), (CHARGE, 40)]),
+    normal_frames(39, 63, [(ATTACK, 60)]),
+];
+
+fn gen_shield(s: &mut Sim, i: usize, amount: f64) {
+    let t = char_talent(s, i, 1);
+    let max = T::MAXSHIELDPP[t] * s.char_max_hp(i) + T::MAXSHIELDFLAT[t];
+    let old = s.shield_of_type(shield_type::KIRARA_SKILL).map_or(0.0, |s| s.hp);
+    let hp = (amount + old).min(max);
+    core_later(s, 1, move |s| {
+        s.add_shield(i, shield_type::KIRARA_SKILL, "Shield of Safe Transport", -1, hp, 720, Element::Dendro);
+    });
+}
+fn shield_hp(s: &Sim, i: usize) -> f64 {
+    let t = char_talent(s, i, 1);
+    T::SHIELDPP[t] * s.char_max_hp(i) + T::SHIELDFLAT[t]
+}
+fn skill_shield(s: &mut Sim, i: usize) {
+    let hp = shield_hp(s, i);
+    gen_shield(s, i, hp);
+    s.apply_self_infusion(Element::Dendro, 25.0, 6);
+}
+fn c6(s: &mut Sim, i: usize) {
+    if s.chars[i].cons >= 6 {
+        let mut buff = all_ele(0.12);
+        buff[PHY_P] = 0.12;
+        for c in all(s) {
+            stat_v(s, c, "kirara-c6", 900, buff);
+        }
     }
 }
-impl CharacterKit for KiraraKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        if sim.chars[idx].ascension >= 4 {
-            for skill in [true, false] {
-                sim.add_attack_mod(
-                    idx,
-                    if skill {
-                        "kirara-a4-skill"
-                    } else {
-                        "kirara-a4-burst"
-                    },
-                    -1,
-                    false,
-                    Box::new(move |sim, ci, ai, _, _| {
-                        if (skill
-                            && !matches!(
-                                ai.attack_tag,
-                                tag::ELEMENTAL_ART | tag::ELEMENTAL_ART_HOLD
-                            ))
-                            || (!skill && ai.attack_tag != tag::ELEMENTAL_BURST)
-                        {
-                            return None;
-                        }
-                        let mut st = new_stats();
-                        st[DMG_P] = sim.char_max_hp(ci) * 0.001 * if skill { 0.004 } else { 0.003 };
-                        Some(st)
-                    }),
-                );
+fn kick_particles(i: usize) -> AttackCallback {
+    particles(i, "kirara-kick", Element::Dendro, "kirara-kick-particle-icd", 18, true, 3.0)
+}
+
+impl KiraraKit {
+    /// Rolling for `duration` frames and then the kick; `None` is the short hold.
+    fn hold(&self, s: &mut Sim, i: usize, duration: Option<i32>) -> ActionInfo {
+        let t = char_talent(s, i, 1);
+        let mut ai = attack_info(i, "Urgent Neko Parcel", tag::ELEMENTAL_ART_HOLD, Element::Dendro, T::CATDMG[t]);
+        ai.icd_tag = icd_tag::ELEMENTAL_ART_HOLD;
+        let snap = snap_for(s, i, &mut ai);
+        let mut cbs = vec![particles(i, "kirara-roll", Element::Dendro, "kirara-roll-particle-icd", 240, true, 1.0)];
+        if s.chars[i].ascension >= 1 {
+            let stacks = self.a1_stacks.clone();
+            cbs.push(on_enemy_cb(move |s| {
+                if stacks.get() < 3 && icd(s, i, "kirara-a1-icd", 30) {
+                    stacks.set(stacks.get() + 1);
+                }
+            }));
+        }
+        let ticks: Vec<i32> = match duration {
+            None => vec![17],
+            Some(d) => (16..=d + 12).step_by(30).collect(),
+        };
+        for delay in ticks {
+            let (ai, snap, cbs, cast) = (ai.clone(), snap.clone(), cbs.clone(), s.f);
+            core_later(s, delay, move |s| {
+                let ap = s.pat_circle_on_player(None, 3.0);
+                s.queue_attack_with_snap_source(ai, snap, ap, 0, cbs, cast);
+            });
+        }
+        let mut ai = attack_info(i, "Flipclaw Strike", tag::ELEMENTAL_ART, Element::Dendro, T::FLIPCLAWDMG[t]);
+        ai.icd_tag = icd_tag::NONE;
+        hitlag(&mut ai, 0.1, 0.01, true);
+        let snap = snap_for(s, i, &mut ai);
+        let ap = s.pat_circle_on_player(Some(Point::new(0.0, 0.5)), 2.6);
+        let (kick, cd_start, cd) = duration.map_or((48, 27, 492), |d| (36 + d, 14 + d, 480 + d / 30 * 12));
+        s.queue_attack_with_snap(ai, snap, ap, kick, vec![kick_particles(i)]);
+        if s.chars[i].ascension >= 1 {
+            let stacks = self.a1_stacks.clone();
+            let delay = if duration.is_some() { cd_start } else { cd_start - 1 };
+            later(s, i, delay, move |s| {
+                let hp = shield_hp(s, i) * 0.2 * stacks.get() as f64;
+                gen_shield(s, i, hp);
+            });
+        }
+        c6(s, i);
+        later(s, i, 14, move |s| skill_shield(s, i));
+        s.set_cd_with_delay(i, Action::Skill, cd, cd_start);
+        match duration {
+            None => {
+                let set = [(ATTACK, 72), (SKILL, 75), (BURST, 74), (DASH, 74), (JUMP, 74), (SWAP, 72)];
+                ActionInfo::abil(abil_frames(79, set), 72, AnimState::Skill)
             }
+            Some(d) => {
+                let set = [(ATTACK, 659), (SKILL, 662), (BURST, 663), (DASH, 662), (JUMP, 663), (SWAP, 663)];
+                ActionInfo::abil(abil_frames(668, set).map(|f| f - 600 + d), 59 + d, AnimState::Skill)
+            }
+        }
+    }
+}
+
+impl CharacterKit for KiraraKit {
+    as_any!();
+    fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
+        if s.chars[i].ascension >= 4 {
+            for (key, tags, ratio) in [("kirara-a4-skill", ART, 0.004), ("kirara-a4-burst", &[tag::ELEMENTAL_BURST][..], 0.003)] {
+                atk_fn(s, i, key, -1, move |s, ai, _| {
+                    tags.contains(&ai.attack_tag).then(|| sv(&[(DMG_P, s.char_max_hp(i) * 0.001 * ratio)]))
+                });
+            }
+        }
+        if s.chars[i].cons >= 4 {
+            on_any_dmg(s, "kirara-c4", move |s, h| {
+                if h.is(NACAPL)
+                    && !on(s, i, "kirara-c4-icd")
+                    && s.shield_of_type(shield_type::KIRARA_SKILL).is_some()
+                {
+                    let mut ai = attack_info(i, "Steed of Skanda", tag::ELEMENTAL_BURST, Element::Dendro, 2.0);
+                    ai.can_be_defense_halted = true;
+                    let ap = s.pat_circle_on_enemy(h.enemy, 2.0);
+                    s.queue_attack(ai, ap, 0, 0, Vec::new());
+                    s.add_status(i, "kirara-c4-icd", 228, true);
+                }
+            });
         }
         Ok(())
     }
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-    fn action(
-        &mut self,
-        sim: &mut Sim,
-        idx: usize,
-        action: Action,
-        params: &HashMap<String, i32>,
-    ) -> Result<ActionInfo, String> {
-        match action {
+    fn action(&mut self, s: &mut Sim, i: usize, action: Action, p: &Params) -> Acted {
+        Ok(match action {
             Action::Attack => {
-                let n = sim.chars[idx].normal_counter as usize;
-                let t = char_talent(sim, idx, 0);
-                const HITLAG: [&[f64]; 4] = [&[1.8], &[1.8], &[0.6, 3.0], &[3.6]];
-                const RADII: [f64; 4] = [2.0, 1.8, 2.0, 2.1];
+                const HALT: [&[f64]; 4] = [&[0.03], &[0.03], &[0.01, 0.05], &[0.06]];
                 const OFFSETS: [&[f64]; 4] = [&[0.6], &[-0.3], &[0.4, 0.9], &[1.0]];
-                for i in 0..HITMARKS[n].len() {
-                    let mut ai = attack_info(
-                        idx,
-                        format!("Normal {n}"),
-                        tag::NORMAL,
-                        Element::Physical,
-                        T::ATTACK[n][i][t],
-                    );
+                let n = s.chars[i].normal_counter as usize;
+                for (k, &hm) in HITMARKS[n].iter().enumerate() {
+                    let mult = T::ATTACK[n][k][char_talent(s, i, 0)];
+                    let mut ai = attack_info(i, format!("Normal {n}"), tag::NORMAL, Element::Physical, mult);
                     ai.strike_type = StrikeType::Slash;
-                    ai.hitlag_factor = 0.01;
-                    ai.hitlag_halt_frames = HITLAG[n][i];
-                    ai.can_be_defense_halted = true;
+                    hitlag(&mut ai, HALT[n][k], 0.01, true);
+                    let at = Some(Point::new(0.0, OFFSETS[n][k]));
                     let ap = if n == 1 {
-                        sim.pat_box_on_player(
-                            Some(axis_core::geometry::Point::new(0.0, OFFSETS[n][i])),
-                            RADII[n],
-                            3.8,
-                        )
+                        s.pat_box_on_player(at, 1.8, 3.8)
                     } else {
-                        sim.pat_circle_on_player(
-                            Some(axis_core::geometry::Point::new(0.0, OFFSETS[n][i])),
-                            RADII[n],
-                        )
+                        s.pat_circle_on_player(at, [2.0, 0.0, 2.0, 2.1][n])
                     };
-                    let hm = HITMARKS[n][i];
-                    sim.queue_char_task(
-                        idx,
-                        Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
-                        hm,
-                    );
+                    later(s, i, hm, move |s| s.queue_attack(ai, ap, 0, 0, Vec::new()));
                 }
-                let last = *HITMARKS[n].last().unwrap();
-                let info = normal_attack_info(sim, idx, &FRAMES, n, last);
-                advance_normal(sim, idx);
-                Ok(info)
+                let info = normal_attack_info(s, i, &ATTACK_FRAMES, n, *HITMARKS[n].last().unwrap());
+                advance_normal(s, i);
+                info
             }
             Action::Charge => {
-                let t = char_talent(sim, idx, 0);
-                for i in 0..3 {
-                    let mut ai = attack_info(
-                        idx,
-                        "Charge",
-                        tag::EXTRA,
-                        Element::Physical,
-                        T::CHARGE[i][t],
-                    );
+                for (k, hm) in [20, 27, 37].into_iter().enumerate() {
+                    let mult = T::CHARGE[k][char_talent(s, i, 0)];
+                    let mut ai = attack_info(i, format!("Charge {k}"), tag::EXTRA, Element::Physical, mult);
+                    ai.icd_tag = icd_tag::NORMAL_ATTACK;
                     ai.strike_type = StrikeType::Slash;
-                    let ap = sim.pat_circle_on_player(None, 2.0);
-                    sim.queue_attack(ai, ap, [20, 27, 37][i], [20, 27, 37][i], Vec::new());
-                }
-                Ok(ActionInfo::abil(
-                    init_abil_slice(52),
-                    37,
-                    AnimState::ChargeAttack,
-                ))
-            }
-            Action::Skill => {
-                let hold = params.get("hold").copied().unwrap_or(0);
-                let t = char_talent(sim, idx, 1);
-                if hold == 0 {
-                    let mut ai = attack_info(
-                        idx,
-                        "Tail-Flicking Flying Kick",
-                        tag::ELEMENTAL_ART,
-                        Element::Dendro,
-                        T::SKILLPRESS[t],
-                    );
-                    ai.icd_tag = icd_tag::NONE;
-                    ai.strike_type = StrikeType::Slash;
-                    ai.hitlag_factor = 0.01;
-                    ai.can_be_defense_halted = true;
-                    let ap = sim.pat_circle_on_player(None, 2.5);
-                    sim.queue_attack(
-                        ai,
-                        ap,
-                        14,
-                        14,
-                        vec![particle_cb(idx, "kirara-kick", Element::Dendro, 3.0, 18)],
-                    );
-                    sim.queue_char_task(idx, Box::new(move |sim| shield(sim, idx)), 14);
-                    sim.set_cd_with_delay(idx, Action::Skill, 480, 12);
-                    let mut frames = init_abil_slice(38);
-                    frames[ATTACK] = 34;
-                    frames[SKILL] = 34;
-                    frames[BURST] = 34;
-                    frames[DASH] = 35;
-                    frames[JUMP] = 35;
-                    frames[SWAP] = 33;
-                    Ok(ActionInfo::abil(frames, 33, AnimState::Skill))
-                } else {
-                    let duration = (hold * 60).clamp(1, 600);
-                    let ticks = (duration / 30).max(1);
-                    for i in 0..ticks {
-                        let ai = attack_info(
-                            idx,
-                            "Urgent Neko Parcel",
-                            tag::ELEMENTAL_ART_HOLD,
-                            Element::Dendro,
-                            T::CATDMG[t],
-                        );
-                        let ap = sim.pat_circle_on_player(None, 2.0);
-                        sim.queue_attack(
-                            ai,
-                            ap,
-                            36 + i * 30,
-                            36 + i * 30,
-                            vec![particle_cb(idx, "kirara", Element::Dendro, 1.0, 240)],
-                        );
+                    if k == 2 {
+                        hitlag(&mut ai, 0.1, 0.01, true);
                     }
-                    let hm = 36 + duration;
-                    let ai = attack_info(
-                        idx,
-                        "Flipclaw Strike",
-                        tag::ELEMENTAL_ART_HOLD,
-                        Element::Dendro,
-                        T::FLIPCLAWDMG[t],
-                    );
-                    let ap = sim.pat_circle_on_player(None, 3.5);
-                    sim.queue_attack(
-                        ai,
-                        ap,
-                        hm,
-                        hm,
-                        vec![particle_cb(idx, "kirara", Element::Dendro, 3.0, 18)],
-                    );
-                    sim.add_task(Box::new(move |sim| shield(sim, idx)), hm);
-                    sim.set_cd_with_delay(idx, Action::Skill, 492 + duration, hm);
-                    Ok(ActionInfo::abil(
-                        init_abil_slice(hm + 32),
-                        hm,
-                        AnimState::Skill,
-                    ))
+                    let ap = s.pat_circle_on_player(Some(Point::new(0.0, [1.0, 1.0, 1.5][k])), 2.8);
+                    s.queue_attack(ai, ap, hm, hm, Vec::new());
                 }
+                let set = [(ATTACK, 43), (SKILL, 43), (BURST, 43), (DASH, 38), (JUMP, 38), (SWAP, 37)];
+                ActionInfo::abil(abil_frames(52, set), 37, AnimState::ChargeAttack)
+            }
+            Action::Skill if arg(p, "short_hold", 0) != 0 => self.hold(s, i, None),
+            Action::Skill if arg(p, "hold", 0) > 0 => self.hold(s, i, Some(arg(p, "hold", 0).min(600))),
+            Action::Skill => {
+                let mult = T::SKILLPRESS[char_talent(s, i, 1)];
+                let mut ai = attack_info(i, "Tail-Flicking Flying Kick", tag::ELEMENTAL_ART, Element::Dendro, mult);
+                ai.icd_tag = icd_tag::NONE;
+                ai.strike_type = StrikeType::Slash;
+                hitlag(&mut ai, 0.0, 0.01, true);
+                let ap = s.pat_circle_fan_on_player(Some(Point::new(0.0, 0.5)), 2.5, 270.0);
+                s.queue_attack(ai, ap, 14, 14, vec![kick_particles(i)]);
+                c6(s, i);
+                later(s, i, 14, move |s| skill_shield(s, i));
+                s.set_cd_with_delay(i, Action::Skill, 480, 12);
+                let set = [(ATTACK, 34), (SKILL, 34), (BURST, 34), (DASH, 35), (JUMP, 35), (SWAP, 33)];
+                ActionInfo::abil(abil_frames(38, set), 33, AnimState::Skill)
             }
             Action::Burst => {
-                let t = char_talent(sim, idx, 2);
-                let mut ai = attack_info(
-                    idx,
-                    "Secret Art: Surprise Dispatch",
-                    tag::ELEMENTAL_BURST,
-                    Element::Dendro,
-                    T::BURST[t],
-                );
+                let t = char_talent(s, i, 2);
+                let mut ai = attack_info(i, "Secret Art: Surprise Dispatch", tag::ELEMENTAL_BURST, Element::Dendro, T::BURST[t]);
                 ai.icd_tag = icd_tag::NONE;
                 ai.durability = 50.0;
-                let ap = sim.pat_circle_on_player(None, 6.0);
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
-                    38,
-                );
-                let mut mine = attack_info(
-                    idx,
-                    "Cat Grass Cardamom Explosion",
-                    tag::ELEMENTAL_BURST,
-                    Element::Dendro,
-                    T::CARDAMOM[t],
-                );
+                let bonus = if s.chars[i].cons >= 1 { ((s.char_max_hp(i) / 8000.0) as i32).min(4) } else { 0 };
+                let left = self.cardamoms.clone();
+                left.set(6 + bonus);
+                let hits = arg(p, "hits", 2).min(left.get());
+                let mut mine = attack_info(i, "Cat Grass Cardamom Explosion", tag::ELEMENTAL_BURST, Element::Dendro, T::CARDAMOM[t]);
                 mine.can_be_defense_halted = true;
                 mine.is_deployable = true;
-                let cardamoms = if sim.chars[idx].cons >= 1 {
-                    6 + ((sim.char_max_hp(idx) / 8000.0) as i32).min(4)
-                } else {
-                    6
+                let snap = self.mine_snap.clone();
+                let (mut m, out) = (mine.clone(), snap.clone());
+                later(s, i, 34, move |s| *out.borrow_mut() = Some(snap_for(s, i, &mut m)));
+                let area = pat_circle_on_primary(s, None, 2.0);
+                let pos = calc_offset_point(s.player_pos, Point::new(0.0, 3.0), s.player_dir);
+                later(s, i, 38, move |s| {
+                    s.add_status(i, "kirara-cardamoms-expired", 720, true);
+                    s.queue_attack(ai, pat_circle_on_pos(pos, 6.0), 0, 0, Vec::new());
+                });
+                let explode = move |s: &mut Sim, n: i32, gap: i32| {
+                    let snap = snap.borrow().clone().unwrap_or_else(Snapshot::empty);
+                    for k in 0..n {
+                        s.queue_attack_with_snap(mine.clone(), snap.clone(), area.clone(), k * gap, Vec::new());
+                    }
                 };
-                let hits = params
-                    .get("hits")
-                    .copied()
-                    .unwrap_or(2)
-                    .clamp(0, cardamoms);
-                let delay = params.get("mine_delay").copied().unwrap_or(180);
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim| {
-                        let snap = snap_for(sim, idx, &mut mine);
-                        let initial_mine = mine.clone();
-                        let initial_snap = snap.clone();
-                        sim.queue_char_task(
-                            idx,
-                            Box::new(move |sim| {
-                                for _ in 0..hits {
-                                    let ap = sim.pat_circle_player_to_primary(2.0);
-                                    sim.queue_attack_with_snap(
-                                        initial_mine.clone(),
-                                        initial_snap.clone(),
-                                        ap,
-                                        0,
-                                        Vec::new(),
-                                    );
-                                }
-                            }),
-                            (delay - 34).max(0),
-                        );
-                        sim.queue_char_task(
-                            idx,
-                            Box::new(move |sim| {
-                                for i in 0..cardamoms - hits {
-                                    let ap = sim.pat_circle_player_to_primary(2.0);
-                                    sim.queue_attack_with_snap(
-                                        mine.clone(),
-                                        snap.clone(),
-                                        ap,
-                                        i * 18,
-                                        Vec::new(),
-                                    );
-                                }
-                            }),
-                            800 - 34,
-                        );
-                    }),
-                    34,
-                );
-                sim.set_cd(idx, Action::Burst, 900);
-                sim.consume_energy(idx, 7);
-                let mut frames = init_abil_slice(58);
-                frames[ATTACK] = 57;
-                frames[SKILL] = 57;
-                frames[DASH] = 52;
-                frames[JUMP] = 52;
-                frames[SWAP] = 57;
-                Ok(ActionInfo::abil(frames, 52, AnimState::Burst))
+                let (now, on_hit, count) = (explode.clone(), left.clone(), left);
+                later(s, i, arg(p, "mine_delay", 180), move |s| {
+                    now(s, hits, 0);
+                    on_hit.set((on_hit.get() - hits).max(0));
+                });
+                later(s, i, 800, move |s| explode(s, count.replace(0), 18));
+                c6(s, i);
+                s.set_cd(i, Action::Burst, 900);
+                s.consume_energy(i, 7);
+                let set = [(ATTACK, 57), (SKILL, 57), (DASH, 52), (JUMP, 52), (SWAP, 57)];
+                ActionInfo::abil(abil_frames(58, set), 52, AnimState::Burst)
             }
-            other => make_ability(other),
-        }
+            other => return make_ability(other),
+        })
     }
 }

@@ -1,19 +1,3 @@
-// Dehya C0 port.
-//
-// Implemented:
-// - Normal attack chain, Molten Inferno cast + Fiery Sanctum field ticks,
-//   Ranging Flame recast + pickup/extension, Leonine Bite burst state machine
-//   (Flame-Mane's Fist punches, Incineration Drive kick, field re-placement),
-//   field coordinated attacks and particles, A1 reduction status scaffolding.
-//
-// Approximations / known gaps:
-// - Redmane's Blood mitigation, self-DoT and A4 healing are not implemented
-//   (player damage mitigation is outside the current core model).
-// - Skill/Attack readiness overrides for field recast and burst/kick are wired
-//   through the core CharacterKit::action_ready hook.
-// - C1+ effects are not implemented (fixture uses cons=0).
-// - Charge attack is not implemented (matches the Go source TODO).
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -25,7 +9,7 @@ use axis_core::sim::*;
 use axis_data::talents::dehya as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 const FIELD_STATUS: &str = "dehya-field-status";
 const SKILL_ICD: &str = "dehya-skill-icd";
@@ -67,6 +51,9 @@ struct DehyaState {
     sanctum_icd: i32,
     burst_counter: i32,
     burst_hit_src: i32,
+    blood: f64,
+    dot_queued: bool,
+    c6_count: i32,
 }
 
 impl DehyaState {
@@ -82,6 +69,9 @@ impl DehyaState {
             sanctum_icd: 0,
             burst_counter: 0,
             burst_hit_src: 0,
+            blood: 0.0,
+            dot_queued: false,
+            c6_count: 0,
         }
     }
 }
@@ -151,7 +141,7 @@ fn add_field(sim: &mut Sim, idx: usize, dur: i32) {
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
     ai.mult = T::SKILLDOTATK[talent];
-    ai.flat_dmg = T::SKILLDOTHP[talent] * max_hp;
+    ai.flat_dmg = (c1_flat(sim, idx, 0.036) + T::SKILLDOTHP[talent]) * max_hp;
     ai.hitlag_halt_frames = 0.02 * 60.0;
     ai.hitlag_factor = 0.01;
     ai.is_deployable = true;
@@ -160,6 +150,106 @@ fn add_field(sim: &mut Sim, idx: usize, dur: i32) {
         st.skill_attack_info = Some(ai);
         st.skill_snapshot = Some(snap);
     });
+}
+
+const SELF_DOT: &str = "Redmane's Blood";
+
+fn a4_heal(sim: &mut Sim, idx: usize, ratio: f64) {
+    let src = ratio * sim.char_max_hp(idx);
+    let bonus = sim.stat(idx, HEAL);
+    sim.heal(idx, idx, "Stalwart and True (A4)", src, bonus);
+}
+fn a4_dot(sim: &mut Sim, idx: usize, left: i32) {
+    if left > 0 {
+        later(sim, idx, 120, move |sim| {
+            a4_heal(sim, idx, 0.06);
+            a4_dot(sim, idx, left - 1);
+        });
+    }
+}
+fn in_field(sim: &Sim, idx: usize) -> bool {
+    let (x, y) = read_state(idx, |st| (st.skill_area_x, st.skill_area_y));
+    sim.mod_active(idx, FIELD_STATUS) && sim.player_in_shape(&pat_circle_on_pos(Point::new(x, y), 10.0))
+}
+fn mitigate(sim: &mut Sim, idx: usize, d: &mut Drain) {
+    let blood = read_state(idx, |st| st.blood);
+    if !d.external || d.amount <= 0.0 || !in_field(sim, idx) || d.ability == SELF_DOT || blood >= 2.0 * sim.char_max_hp(idx) {
+        return;
+    }
+    let mitigation = d.amount * T::SKILLMITIGATION[char_talent(sim, idx, 1)];
+    d.amount = (d.amount - mitigation).max(0.0);
+    sim.add_status(idx, "dehya-redmanes-blood", 600, true);
+    let queued = update_state(idx, |st| {
+        st.blood += mitigation;
+        std::mem::replace(&mut st.dot_queued, true)
+    });
+    if !queued {
+        later(sim, idx, 6, move |sim| self_dot(sim, idx));
+    }
+}
+fn self_dot(sim: &mut Sim, idx: usize) {
+    if !sim.mod_active(idx, "dehya-redmanes-blood") {
+        update_state(idx, |st| st.dot_queued = false);
+        return;
+    }
+    later(sim, idx, 60, move |sim| self_dot(sim, idx));
+    if sim.active == idx && sim.anim_state == AnimState::Burst {
+        return;
+    }
+    let mut dmg = update_state(idx, |st| {
+        let dmg = st.blood * 0.1;
+        st.blood = (st.blood - dmg).max(0.0);
+        dmg
+    });
+    if sim.mod_active(idx, "dehya-a1-reduction") {
+        dmg *= 1.0 - 0.6;
+    }
+    let mut ai = attack_info(idx, SELF_DOT, tag::NONE, Element::Physical, 0.0);
+    snap_for(sim, idx, &mut ai);
+    let source_frame = sim.f;
+    sim.emit(Event::PlayerHit { target: idx, actor: idx, attack_tag: tag::NONE, element: Element::Physical, abil: SELF_DOT.into(), source_frame });
+    let left = sim.shields_on_damage(idx, dmg, Element::Physical);
+    if left > 0.0 {
+        sim.drain_hp_from(idx, SELF_DOT, left, true);
+    }
+}
+
+fn c1_flat(sim: &Sim, idx: usize, ratio: f64) -> f64 {
+    if sim.chars[idx].cons >= 1 { ratio } else { 0.0 }
+}
+fn c4_cb(sim: &Sim, idx: usize) -> Vec<AttackCallback> {
+    if sim.chars[idx].cons < 4 {
+        return Vec::new();
+    }
+    vec![on_enemy_cb(move |sim| {
+        if icd(sim, idx, "dehya-c4-icd", 12) {
+            sim.add_energy(idx, "dehya-c4", 1.5);
+            let src = 0.025 * sim.char_max_hp(idx);
+            let bonus = sim.stat(idx, HEAL);
+            sim.heal(idx, idx, "An Oath Abiding (C4)", src, bonus);
+        }
+    })]
+}
+fn cons_init(sim: &mut Sim, idx: usize) {
+    let cons = sim.chars[idx].cons;
+    if cons >= 1 {
+        stat(sim, idx, "dehya-c1", -1, &[(HPP, 0.2)]);
+    }
+    if cons >= 2 {
+        atk_fn(sim, idx, "dehya-sanctum-dot-c2", -1, move |_, ai, _| {
+            (ai.abil == "Molten Inferno (DoT)" && read_state(idx, |st| st.has_c2_damage_buff)).then(|| sv(&[(DMG_P, 0.5)]))
+        });
+        on_player_hit(sim, "dehya-c2", move |sim, target| {
+            if target == sim.active && in_field(sim, idx) {
+                update_state(idx, |st| st.has_c2_damage_buff = true);
+            }
+        });
+    }
+    if cons >= 6 {
+        atk_fn(sim, idx, "dehya-c6", -1, move |_, ai, _| {
+            (ai.attack_tag == tag::ELEMENTAL_BURST).then(|| sv(&[(CR, 0.1), (CD, 0.15 * read_state(idx, |st| st.c6_count) as f64)]))
+        });
+    }
 }
 
 fn burst_punch_func(sim: &mut Sim, idx: usize, src: i32) {
@@ -183,9 +273,18 @@ fn burst_punch_func(sim: &mut Sim, idx: usize, src: i32) {
     ai.poise_dmg = 50.0;
     ai.durability = 25.0;
     ai.mult = T::BURSTPUNCHATK[talent];
-    ai.flat_dmg = T::BURSTPUNCHHP[talent] * max_hp;
+    ai.flat_dmg = (c1_flat(sim, idx, 0.06) + T::BURSTPUNCHHP[talent]) * max_hp;
     let ap = sim.pat_box_on_player(Some(Point::new(0.0, -2.8)), 5.0, 7.8);
-    sim.queue_attack(ai, ap, 0, 0, Vec::new());
+    let mut cbs = c4_cb(sim, idx);
+    if sim.chars[idx].cons >= 6 {
+        cbs.push(Rc::new(RefCell::new(move |sim: &mut Sim, a: &AttackCB| {
+            if a.target_is_enemy && a.is_crit && read_state(idx, |st| st.c6_count) != 4 && icd(sim, idx, "dehya-c6-icd", 12) {
+                update_state(idx, |st| st.c6_count += 1);
+                sim.extend_status(idx, BURST_STATUS, 30);
+            }
+        })));
+    }
+    sim.queue_attack(ai, ap, 0, 0, cbs);
     if !sim.mod_active(idx, BURST_STATUS) {
         let new_src = update_state(idx, |st| {
             st.burst_hit_src += 1;
@@ -230,9 +329,10 @@ fn burst_kick_func(sim: &mut Sim, idx: usize, src: i32) {
     ai.poise_dmg = 100.0;
     ai.durability = 25.0;
     ai.mult = T::BURSTKICKATK[talent];
-    ai.flat_dmg = T::BURSTKICKHP[talent] * max_hp;
+    ai.flat_dmg = (c1_flat(sim, idx, 0.06) + T::BURSTKICKHP[talent]) * max_hp;
     let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 6.5);
-    sim.queue_attack(ai, ap, 0, 0, Vec::new());
+    let cbs = c4_cb(sim, idx);
+    sim.queue_attack(ai, ap, 0, 0, cbs);
     let saved = read_state(idx, |st| st.sanctum_saved_dur);
     if saved > 0 {
         update_state(idx, |st| st.sanctum_saved_dur = 0);
@@ -247,29 +347,19 @@ fn burst_kick_func(sim: &mut Sim, idx: usize, src: i32) {
     }
 }
 
+fn burst_kick(sim: &mut Sim, idx: usize, src: i32) -> ActionInfo {
+    core_later(sim, BURST_KICK_HITMARK, move |sim| burst_kick_func(sim, idx, src));
+    let frames = abil_frames(76, [(SKILL, 71), (DASH, 73), (JUMP, 73), (SWAP, BURST_KICK_HITMARK)]);
+    ActionInfo::abil(frames, BURST_KICK_HITMARK, AnimState::Idle)
+}
+
 fn use_burst_action(sim: &mut Sim, idx: usize) -> Option<ActionInfo> {
     let src = update_state(idx, |st| {
         st.burst_hit_src += 1;
         st.burst_hit_src
     });
     if sim.mod_active(idx, KICK_STATUS) {
-        sim.add_task(
-            Box::new(move |sim| burst_kick_func(sim, idx, src)),
-            BURST_KICK_HITMARK,
-        );
-        let mut fr = init_abil_slice(76);
-        fr[SKILL] = 71;
-        fr[DASH] = 73;
-        fr[JUMP] = 73;
-        fr[SWAP] = BURST_KICK_HITMARK;
-        return Some(ActionInfo {
-            frames: Frames::Abil(fr),
-            animation_length: 76,
-            can_queue_after: BURST_KICK_HITMARK,
-            state: AnimState::Idle,
-            queued: Vec::new(),
-            paused_char: None,
-        });
+        return Some(burst_kick(sim, idx, src));
     }
     if sim.mod_active(idx, BURST_STATUS) {
         let counter = read_state(idx, |st| st.burst_counter);
@@ -296,6 +386,7 @@ fn skill_recast(sim: &mut Sim, idx: usize) -> ActionInfo {
     ai.poise_dmg = 50.0;
     ai.durability = 25.0;
     ai.mult = T::SKILLREPOSITION[talent];
+    ai.flat_dmg = c1_flat(sim, idx, 0.036) * sim.char_max_hp(idx);
     ai.hitlag_halt_frames = 0.02 * 60.0;
     ai.hitlag_factor = 0.01;
 
@@ -313,6 +404,9 @@ fn skill_recast(sim: &mut Sim, idx: usize) -> ActionInfo {
     sim.queue_attack_with_snap(ai, snap, pat, SKILL_RECAST_HITMARK, Vec::new());
     sim.add_task(
         Box::new(move |sim| {
+            if sim.chars[idx].cons >= 2 {
+                update_state(idx, |st| st.sanctum_saved_dur += 360);
+            }
             let dur = read_state(idx, |st| st.sanctum_saved_dur);
             add_field(sim, idx, dur);
         }),
@@ -357,6 +451,16 @@ pub fn init(sim: &mut Sim, idx: usize) {
     STATES.with(|s| {
         s.borrow_mut().insert(idx, DehyaState::new());
     });
+    sim.pre_drain.push(Rc::new(move |sim, d| mitigate(sim, idx, d)));
+    if sim.chars[idx].ascension >= 4 {
+        on_drain(sim, "dehya-a4", move |sim, _, amount| {
+            if amount > 0.0 && sim.chars[idx].hp_ratio < 0.4 && icd(sim, idx, "dehya-a4-icd", 1200) {
+                a4_heal(sim, idx, 0.2);
+                a4_dot(sim, idx, 5);
+            }
+        });
+    }
+    cons_init(sim, idx);
     sim.subscribe(EV_CHARACTER_SWAP, "dehya-exit", move |sim, _ev| {
         let burst_or_kick = sim.mod_active(idx, BURST_STATUS) || sim.mod_active(idx, KICK_STATUS);
         if !burst_or_kick {
@@ -419,7 +523,7 @@ pub fn action(
     sim: &mut Sim,
     idx: usize,
     action: Action,
-    _params: &HashMap<String, i32>,
+    params: &HashMap<String, i32>,
 ) -> Result<ActionInfo, String> {
     match action {
         Action::Attack => {
@@ -456,6 +560,7 @@ pub fn action(
             ai.poise_dmg = 50.0;
             ai.durability = 25.0;
             ai.mult = T::SKILL[talent];
+            ai.flat_dmg = c1_flat(sim, idx, 0.036) * sim.char_max_hp(idx);
             let snap = sim.make_snapshot(idx, &mut ai);
             update_state(idx, |st| st.skill_snapshot = Some(snap.clone()));
             let skill_pos = calc_offset_point(sim.player_pos, Point::new(0.0, 0.8), sim.player_dir);
@@ -486,7 +591,10 @@ pub fn action(
             Ok(ActionInfo::abil(fr, fr[SWAP], AnimState::Skill))
         }
         Action::Burst => {
-            update_state(idx, |st| st.sanctum_saved_dur = 0);
+            update_state(idx, |st| {
+                st.sanctum_saved_dur = 0;
+                st.c6_count = 0;
+            });
             if sim.mod_active(idx, FIELD_STATUS) {
                 pick_up_field(sim, idx);
             }
@@ -511,6 +619,41 @@ pub fn action(
                 queued: Vec::new(),
                 paused_char: None,
             })
+        }
+        Action::Dash => {
+            let burst = sim.mod_active(idx, BURST_STATUS);
+            if burst {
+                sim.add_status(idx, "dehya-jump-kick-window", 17, false);
+            }
+            let mut info = sim.default_dash(idx, params);
+            let length = sim.dash_length(idx);
+            let queue = if burst { 7 } else { length };
+            info.frames = Frames::Dynamic(Rc::new(move |sim, next| {
+                if next == Action::Jump && sim.mod_active(idx, BURST_STATUS) { queue } else { length }
+            }));
+            info.animation_length = length;
+            info.can_queue_after = queue;
+            Ok(info)
+        }
+        Action::Jump if sim.mod_active(idx, BURST_STATUS) && sim.mod_active(idx, "dehya-jump-kick-window") => {
+            let src = update_state(idx, |st| {
+                st.burst_hit_src += 1;
+                st.burst_hit_src
+            });
+            sim.delete_mod(idx, "dehya-jump-kick-window");
+            Ok(burst_kick(sim, idx, src))
+        }
+        Action::Jump if sim.mod_active(idx, KICK_STATUS) => Err("can't jump cancel burst kick".into()),
+        Action::Jump if sim.mod_active(idx, BURST_STATUS) => {
+            let dur = update_state(idx, |st| {
+                st.burst_hit_src = -1;
+                std::mem::take(&mut st.sanctum_saved_dur)
+            });
+            sim.delete_mod(idx, BURST_STATUS);
+            if dur > 0 {
+                add_field(sim, idx, dur);
+            }
+            make_ability(action)
         }
         other => make_ability(other),
     }

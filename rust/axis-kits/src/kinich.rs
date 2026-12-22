@@ -250,6 +250,11 @@ impl CharacterKit for KinichKit {
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any { self }
     fn as_any(&self) -> &dyn std::any::Any { self }
 
+    fn next_queue_item_is_valid(&self, sim: &Sim, idx: usize, action: Action) -> Option<Result<(), String>> {
+        let grounded = matches!(action, Action::Charge | Action::LowPlunge | Action::HighPlunge);
+        (grounded && sim.ns_has_blessing(idx)).then(|| Err(NEEDS_ATTACK.into()))
+    }
+
     fn action_ready(&self, sim: &Sim, idx: usize, action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
         if action == Action::Skill && sim.ns_has_blessing(idx) {
             return Some((true, Failure::NoFailure));

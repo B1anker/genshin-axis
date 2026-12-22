@@ -205,7 +205,6 @@ fn fill_flask(sim: &mut Sim, idx: usize, src: i32, area: AttackPattern) {
         sim.set_var(idx, "flask_gauge", next as f64);
         if next >= FLASK_GAUGE_MAX {
             sim.add_task(Box::new(move |sim| drain_flask(sim, idx, src)), DRAIN_FLASK_HITMARK);
-            return;
         }
     }
     sim.queue_char_task(idx, Box::new(move |sim| fill_flask(sim, idx, src, area)), FLASK_FILL_INTERVAL);

@@ -1,22 +1,16 @@
-// Dori C0 port. Omitted: C1+ constellations; burst self Electro infusion
-// (player self-aura is not simulated). A1 reaction cooldown reduction covers
-// Overload/ElectroCharged/LunarCharged/Superconduct/StellarConduct/Quicken/
-// Aggravate/Hyperbloom/Crystallize-Electro/Swirl-Electro via the core reaction
-// events. Burst ticks use the core DoriBurst ICD group.
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
-use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::dori as T;
 use axis_gcsl::attr::*;
 
 use super::particle_cb;
-use crate::common::*;
+use crate::kit::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
@@ -35,41 +29,15 @@ pub fn init(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension < 1 {
         return;
     }
-    sim.subscribe(
-        EV_REACTION,
-        &format!("dori-a1-reaction-{idx}"),
-        move |sim, ev| {
-            if let Event::Reaction {
-                actor, reaction, ..
-            } = ev
-            {
-                let ok = matches!(
-                    reaction.as_str(),
-                    "overload"
-                        | "electrocharged"
-                        | "lunarcharged"
-                        | "superconduct"
-                        | "stellar-conduct"
-                        | "quicken"
-                        | "aggravate"
-                        | "crystallize-electro"
-                        | "swirl-electro"
-                );
-                if ok {
-                    dori_a1_try(sim, idx, *actor);
-                }
-            }
-        },
-    );
-    sim.subscribe(
-        EV_HYPERBLOOM,
-        &format!("dori-a1-hb-{idx}"),
-        move |sim, ev| {
-            if let Event::Hyperbloom { actor, .. } = ev {
-                dori_a1_try(sim, idx, *actor);
-            }
-        },
-    );
+    const KINDS: &[&str] = &[
+        "overload", "electrocharged", "lunarcharged", "superconduct", "stellarconduct",
+        "quicken", "aggravate", "hyperbloom", "crystallize-electro", "swirl-electro",
+    ];
+    on_react(sim, KINDS, "dori-a1", move |sim, r| {
+        if r.enemy.is_some() || r.kind == "hyperbloom" {
+            dori_a1_try(sim, idx, r.actor);
+        }
+    });
 }
 
 fn dori_a1_try(sim: &mut Sim, idx: usize, actor: usize) {
@@ -87,6 +55,16 @@ fn attack(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let n = sim.chars[idx].normal_counter as usize;
     let talent = char_talent(sim, idx, 0);
     let hitmarks = ATTACK_HITMARKS[n];
+    let mut cbs = Vec::new();
+    if sim.chars[idx].cons >= 6 && infused(sim, idx, "dori-c6") {
+        cbs.push(on_enemy_cb(move |sim| {
+            if sim.active == idx && infused(sim, idx, "dori-c6") && icd(sim, idx, "dori-c6-heal-icd", 6) {
+                let src = 0.04 * sim.char_max_hp(idx);
+                let bonus = sim.stat(idx, HEAL);
+                sim.heal_party(idx, "dori-c6-heal", src, bonus);
+            }
+        }));
+    }
     for (i, &hm) in hitmarks.iter().enumerate() {
         let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
         ai.icd_tag = icd_tag::NORMAL_ATTACK;
@@ -99,10 +77,11 @@ fn attack(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         ai.hitlag_halt_frames = ATTACK_HITLAG_HALT[n][i] * 60.0;
         ai.can_be_defense_halted = ATTACK_DEF_HALT[n][i];
         let ap = sim.pat_circle_on_player(Some(Point::new(0.0, ATTACK_OFFSETS[n])), 2.0);
+        let cbs = cbs.clone();
         sim.queue_char_task(
             idx,
             Box::new(move |sim: &mut Sim| {
-                sim.queue_attack(ai, ap, 0, 0, Vec::new());
+                sim.queue_attack(ai, ap, 0, 0, cbs);
             }),
             hm,
         );
@@ -174,6 +153,9 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     ai.mult = T::SKILL[talent];
     let ap = sim.pat_circle_player_to_primary(1.0);
 
+    if sim.chars[idx].cons >= 6 {
+        infuse(sim, idx, "dori-c6", Element::Electro, 228, true);
+    }
     let after_count = if sim.chars[idx].cons >= 1 { 3 } else { 2 };
     let mut cbs = vec![after_sales_cb(idx, talent, after_count)];
     if sim.chars[idx].ascension >= 4 {
@@ -200,7 +182,7 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     Ok(ActionInfo::abil(fr, 43, AnimState::Skill))
 }
 
-fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+fn burst(sim: &mut Sim, idx: usize, params: &Params) -> Result<ActionInfo, String> {
     let talent = char_talent(sim, idx, 2);
     let mut ai = AttackInfo::new(
         idx,
@@ -218,9 +200,13 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let burst_center = calc_offset_point(sim.player_pos, Point::new(0.0, 5.0), sim.player_dir);
     let burst_area = AttackPattern::new_circle(burst_center, 10.0, sim.player_dir, 360.0);
     let burst_pos = burst_center;
+    let icd_src = Rc::new(RefCell::new([i32::MIN / 2; 4]));
+    let (c2, c4) = (sim.chars[idx].cons >= 2, sim.chars[idx].cons >= 4);
+    let c2_travel = arg(params, "c2_travel", 10);
 
     for i in 0..32 {
         let ai_tick = ai.clone();
+        let icd_src = icd_src.clone();
         let snap_tick = snap.clone();
         let area = burst_area.clone();
         sim.add_task(
@@ -234,6 +220,21 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                 let spawn = calc_offset_point(burst_pos, Point::new(0.0, -distance), dir);
                 let pat = AttackPattern::new_box(spawn, 1.0, distance, dir);
                 sim.queue_attack_with_snap(ai_tick.clone(), snap_tick.clone(), pat, 0, Vec::new());
+                let active = sim.active;
+                sim.drain_hp_from(active, "Alcazarzaray's Exactitude: Connector DMG", 0.0, true);
+                if sim.f > icd_src.borrow()[active] + 180 {
+                    let dur = if sim.player_aura_count() == 0 { 20.0 } else { 25.0 };
+                    sim.apply_self_infusion(Element::Electro, dur, 570);
+                    icd_src.borrow_mut()[active] = sim.f;
+                }
+                if c4 {
+                    if sim.chars[active].hp_ratio < 0.5 {
+                        sim.add_heal_bonus_mod_for(active, "dori-c4-healbonus", 48, true, Box::new(|_, _| 0.5));
+                    }
+                    if sim.chars[active].energy / sim.chars[active].energy_max < 0.5 {
+                        stat(sim, active, "dori-c4-er-bonus", 48, &[(ER, 0.3)]);
+                    }
+                }
             }),
             24 * i + 28,
         );
@@ -247,6 +248,12 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
             Box::new(move |sim: &mut Sim| {
                 if !sim.player_in_shape(&area) {
                     return;
+                }
+                if c2 {
+                    let mut ai = attack_info(idx, "Special Franchise (C2)", tag::NONE, Element::Electro, 0.5);
+                    ai.icd_tag = icd_tag::DORI_C2;
+                    let ap = sim.pat_circle_player_to_primary(1.0);
+                    sim.queue_attack(ai, ap, 0, c2_travel, Vec::new());
                 }
                 let max_hp = sim.char_max_hp(idx);
                 let src = T::BURSTHEALPP[talent] * max_hp + T::BURSTHEALFLAT[talent];
@@ -288,7 +295,7 @@ pub fn action(
     match action {
         Action::Attack => attack(sim, idx),
         Action::Skill => skill(sim, idx, params),
-        Action::Burst => burst(sim, idx),
+        Action::Burst => burst(sim, idx, params),
         other => make_ability(other),
     }
 }

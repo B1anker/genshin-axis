@@ -4,6 +4,7 @@ use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
+use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::lanyan as T;
 use axis_gcsl::attr::*;
@@ -37,37 +38,89 @@ const LEAP_BACK_DUR: i32 = 66;
 const HIT_GEN_SHIELD: i32 = 11;
 const MISS_GEN_SHIELD: i32 = 15;
 const DETECT_HITMARK: i32 = 7;
-const SHIELD_KEY: &str = "lanyan-shield";
+const SHIELD_KEY: &str = "Swallow-Wisp Pinion Dance (Shield)";
 const BURST_HITMARKS: [i32; 3] = [30, 46, 51];
 
 fn gen_shield(sim: &mut Sim, idx: usize, ele: Element) {
     let talent = char_talent(sim, idx, 1);
     let hp = T::SHIELDAMT[talent] * total_atk(sim, idx) + T::SHIELDFLAT[talent];
-    sim.add_shield(SHIELD_KEY, -1, hp, 750, ele);
+    sim.add_shield(idx, shield_type::LANYAN_SHIELD, SHIELD_KEY, -1, hp, 750, ele);
 }
 
-fn absorb_a1(sim: &Sim, idx: usize) -> Element {
+/// C2: normal attacks restore 40% of the shield while it is up.
+fn restore_shield(sim: &mut Sim, idx: usize) {
+    let talent = char_talent(sim, idx, 1);
+    let max = T::SHIELDAMT[talent] * total_atk(sim, idx) + T::SHIELDFLAT[talent];
+    if let Some(mut shield) = sim.shield_of_type(shield_type::LANYAN_SHIELD).cloned() {
+        shield.hp = (max * 0.4 + shield.hp).min(max);
+        sim.add_typed_shield(shield);
+    }
+}
+
+/// Rings fly from enemy to enemy; with C1 a second volley follows the first.
+fn rings(sim: &mut Sim, idx: usize, name: &str, hitmarks: [i32; 3], absorbed: Element) {
+    let mut ai = attack_info(idx, name, tag::ELEMENTAL_ART, Element::Anemo, T::RING[char_talent(sim, idx, 1)]);
+    ai.icd_tag = icd_tag::LANYAN_RING_ATTACK;
+    ai.icd_group = icd_group::LANYAN_RING_ATTACK;
+    hitlag(&mut ai, 0.0, 0.01, true);
+    if sim.chars[idx].ascension >= 4 {
+        ai.flat_dmg = sim.stat(idx, EM) * 3.09;
+    }
+    let particles: AttackCallback = Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy || sim.ivar(idx, "particle_gen") != 0 {
+            return;
+        }
+        sim.set_var(idx, "particle_gen", 1.0);
+        let delay = sim.chars[idx].particle_delay;
+        sim.queue_particle("lanyan", 3.0, Element::Anemo, delay);
+    }));
+    let mut target = sim.primary_target();
+    for hitmark in hitmarks {
+        let ap = AttackPattern::single_target(sim.enemies[target].key);
+        sim.queue_attack(ai.clone(), ap.clone(), hitmark, hitmark, vec![particles.clone()]);
+        if sim.chars[idx].ascension >= 1 && absorbed != Element::Anemo {
+            let mut mixed = ai.clone();
+            mixed.abil = format!("{name} ({})", absorbed.name());
+            mixed.icd_tag = icd_tag::LANYAN_RING_ATTACK_MIX;
+            mixed.icd_group = icd_group::LANYAN_RING_ATTACK_MIX;
+            mixed.element = absorbed;
+            mixed.mult *= 0.5;
+            sim.queue_attack(mixed, ap, hitmark, hitmark, vec![particles.clone()]);
+        }
+        let area = pat_circle_on_pos(sim.enemies[target].pos, 8.0);
+        let near: Vec<usize> = sim.enemies_within_area(&area).into_iter().filter(|e| *e != target).collect();
+        if !near.is_empty() {
+            target = near[sim.rng.intn(near.len() as i32) as usize];
+        }
+    }
+}
+
+fn absorb_a1(sim: &mut Sim, idx: usize) -> Element {
     if sim.chars[idx].ascension < 1 {
         return Element::Anemo;
     }
     let pat = sim.pat_circle_on_player(None, 4.0);
-    for ele in [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo] {
-        for e in &sim.enemies {
-            if e.alive && pat.target_in_shape(e.pos, e.radius) && e.has_aura(ele) {
-                return ele;
-            }
-        }
-    }
-    Element::Anemo
+    sim.absorb_check(idx, &pat, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]).unwrap_or(Element::Anemo)
 }
 
 impl CharacterKit for LanyanKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.set_var(idx, "particle_gen", 0.0);
         sim.set_var(idx, "absorbed", Element::Anemo as i32 as f64);
+        if sim.chars[idx].cons >= 2 {
+            sim.enemy_hit_hooks.push(Rc::new(RefCell::new(move |sim: &mut Sim, ae: &mut AttackEvent, _: usize| {
+                if sim.shield_of_type(shield_type::LANYAN_SHIELD).is_some()
+                    && ae.info.actor_index == sim.active
+                    && ae.info.attack_tag == tag::NORMAL
+                    && !sim.mod_active(idx, "lanyan-c2-icd")
+                {
+                    sim.add_status(idx, "lanyan-c2-icd", 120, true);
+                    restore_shield(sim, idx);
+                }
+            })));
+        }
         if sim.chars[idx].cons >= 6 {
-            sim.chars[idx].cooldowns[Action::Skill.index()].max_charges = 2;
-            sim.chars[idx].cooldowns[Action::Skill.index()].charges = 2;
+            sim.set_num_charges(idx, Action::Skill, 2);
         }
         Ok(())
     }
@@ -94,6 +147,20 @@ impl CharacterKit for LanyanKit {
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
+            Action::Attack | Action::Skill if sim.mod_active(idx, LEAP_BACK_STATUS) => {
+                sim.delete_mod(idx, LEAP_BACK_STATUS);
+                let stored = sim.ivar(idx, "absorbed");
+                let absorbed = [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]
+                    .into_iter()
+                    .find(|e| *e as i32 == stored)
+                    .unwrap_or(Element::Anemo);
+                rings(sim, idx, "Feathermoon Ring", [38, 62, 85], absorbed);
+                if sim.chars[idx].cons >= 1 && sim.chars[idx].ascension >= 1 && absorbed != Element::Anemo {
+                    rings(sim, idx, "Feathermoon Ring (C1)", [38, 64, 90], absorbed);
+                }
+                let fr = abil_frames(41, [(ATTACK, 37), (BURST, 39), (DASH, 38), (JUMP, 39)]);
+                Ok(ActionInfo::abil(fr, 37, AnimState::Skill))
+            }
             Action::Attack => {
                 let nc = sim.chars[idx].normal_counter as usize;
                 let talent = char_talent(sim, idx, 0);
@@ -118,36 +185,6 @@ impl CharacterKit for LanyanKit {
                 Ok(info)
             }
             Action::Skill => {
-                if sim.mod_active(idx, LEAP_BACK_STATUS) {
-                    sim.delete_mod(idx, LEAP_BACK_STATUS);
-                    let talent = char_talent(sim, idx, 1);
-                    let mut ai = AttackInfo::new(idx, "Feathermoon Ring", tag::ELEMENTAL_ART, Element::Anemo);
-                    ai.icd_tag = icd_tag::ELEMENTAL_ART;
-                    ai.icd_group = icd_group::DEFAULT;
-                    ai.strike_type = StrikeType::Default;
-                    ai.durability = 25.0;
-                    ai.mult = T::RING[talent];
-                    if sim.chars[idx].ascension >= 4 {
-                        ai.flat_dmg = sim.stat(idx, EM) * 3.09;
-                    }
-                    let pcb: AttackCallback = Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-                        if !cb.target_is_enemy || sim.ivar(idx, "particle_gen") != 0 {
-                            return;
-                        }
-                        sim.set_var(idx, "particle_gen", 1.0);
-                        let delay = sim.chars[idx].particle_delay;
-                        sim.queue_particle("lanyan", 3.0, Element::Anemo, delay);
-                    }));
-                    let ap = sim.pat_circle_player_to_primary(1.5);
-                    for i in 0..3 {
-                        sim.queue_attack(ai.clone(), ap.clone(), 16 + i * 8, 16 + i * 8, vec![pcb.clone()]);
-                    }
-                    let mut fr = init_abil_slice(40);
-                    fr[DASH] = 28;
-                    fr[JUMP] = 28;
-                    fr[SWAP] = 35;
-                    return Ok(ActionInfo::abil(fr, fr[DASH], AnimState::Skill));
-                }
                 let hold = (*params.get("hold").unwrap_or(&0)).clamp(0, 610);
                 sim.set_var(idx, "particle_gen", 0.0);
                 sim.set_var(idx, "absorbed", Element::Anemo as i32 as f64);
@@ -237,6 +274,16 @@ impl CharacterKit for LanyanKit {
                 fr[DASH] = 72;
                 fr[SWAP] = 75;
                 Ok(ActionInfo::abil(fr, fr[DASH], AnimState::Burst))
+            }
+            Action::Charge => {
+                let mut ai = attack_info(idx, "Charged Attack", tag::EXTRA, Element::Anemo, T::CHARGE[char_talent(sim, idx, 0)]);
+                ai.icd_tag = icd_tag::EXTRA_ATTACK;
+                ai.is_deployable = true;
+                for hitmark in [42, 49, 56] {
+                    let ap = sim.pat_circle_player_to_primary(2.5);
+                    sim.queue_attack(ai.clone(), ap, hitmark, hitmark, Vec::new());
+                }
+                Ok(ActionInfo::abil(abil_frames(70, [(ATTACK, 41), (SKILL, 44), (BURST, 44), (DASH, 59), (WALK, 59), (SWAP, 45)]), 41, AnimState::ChargeAttack))
             }
             other => make_ability(other),
         }

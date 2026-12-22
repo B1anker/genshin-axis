@@ -104,6 +104,9 @@ impl CharacterKit for YunjinKit {
                 let pct = T::BURSTBUFF[talent] + a4_bonus(sim, idx);
                 let added = total_def(sim, idx) * pct;
                 ae.info.flat_dmg += added;
+                if sim.tracing {
+                    ae.info.trace_flat.push(TraceSource::base("yunjin-burst", "event", added));
+                }
                 sim.chars[actor].tags.insert(BURST_BUFF_KEY.to_string(), left - 1);
             })),
         );
@@ -192,7 +195,7 @@ impl CharacterKit for YunjinKit {
                 }));
                 sim.queue_attack(ai, ap, hit_delay, hit_delay, vec![pcb]);
                 let shield_hp = T::SKILLSHIELDPCT[talent] * sim.char_max_hp(idx) + T::SKILLSHIELDFLAT[talent];
-                sim.add_shield("yunjin-skill-shield", -1, shield_hp, hit_delay, Element::Geo);
+                sim.add_shield(idx, shield_type::YUNJIN_SKILL, "yunjin-skill-shield", idx as i32, shield_hp, hit_delay, Element::Geo);
                 let cd = if sim.chars[idx].cons >= 1 { 443 } else { 540 };
                 sim.set_cd_with_delay(idx, Action::Skill, cd, SKILL_CD_STARTS[anim_idx as usize]);
                 let fr = skill_frames(anim_idx as usize);
@@ -256,6 +259,11 @@ impl CharacterKit for YunjinKit {
                 fr[JUMP] = 41;
                 fr[SWAP] = 55;
                 Ok(ActionInfo::abil(fr, fr[JUMP], AnimState::Burst))
+            }
+            Action::Charge => {
+                let mult = T::CHARGE[char_talent(sim, idx, 0)];
+                let frames = abil_frames(59, [(SKILL, 58), (BURST, 58), (DASH, 29), (JUMP, 29), (SWAP, 57)]);
+                Ok(spear_charge(sim, idx, mult, 0.0, 0.0, 25, frames, 29))
             }
             other => make_ability(other),
         }

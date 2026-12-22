@@ -1,305 +1,139 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::sim::*;
 use axis_data::talents::thoma as T;
-use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
+#[derive(Default)]
 pub struct ThomaKit;
 
-const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
-    let mut t = [[0; FRAMES_LEN]; 4];
-    t[0] = init_normal_cancel_slice(13, 21);
-    t[0][ATTACK] = 20;
-    t[1] = init_normal_cancel_slice(18, 27);
-    t[1][CHARGE] = 25;
-    t[2] = init_normal_cancel_slice(23, 32);
-    t[2][ATTACK] = 31;
-    t[3] = init_normal_cancel_slice(20, 58);
-    t
-};
-const ATTACK_HITMARKS: [&[i32]; 4] = [&[13], &[18], &[10, 23], &[20]];
+const BURST_KEY: &str = "thoma-q";
+const BURST_ICD: &str = "thoma-q-icd";
+const HITMARKS: [&[i32]; 4] = [&[13], &[18], &[10, 23], &[20]];
+static FRAMES: [[i32; FRAMES_LEN]; 4] = [
+    normal_frames(13, 21, [(ATTACK, 20)]),
+    normal_frames(18, 27, [(CHARGE, 25)]),
+    normal_frames(23, 32, [(ATTACK, 31)]),
+    normal_frames(20, 58, []),
+];
 
-fn particle_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy || sim.mod_active(idx, "thoma-particle-icd") {
-            return;
-        }
-        sim.add_status(idx, "thoma-particle-icd", 18, true);
-        let count = if sim.rng.float64() < 0.5 { 4.0 } else { 3.0 };
-        let delay = sim.chars[idx].particle_delay;
-        sim.queue_particle("thoma", count, Element::Pyro, delay);
-    }))
-}
-
-fn max_shield(sim: &Sim, idx: usize) -> f64 {
-    let talent = char_talent(sim, idx, 1);
-    T::SHIELDPPMAX[talent] * sim.char_max_hp(idx) + T::SHIELDFLATMAX[talent]
-}
-
-fn gen_shield(sim: &mut Sim, idx: usize, amount: f64, stack: bool) {
-    if sim.chars[idx].ascension >= 1
-        && !sim.mod_active(idx, "thoma-a1-icd")
-        && sim.ivar(idx, "thoma_a1_stacks") < 5
-    {
-        let stacks = sim.ivar(idx, "thoma_a1_stacks") + 1;
-        sim.set_var(idx, "thoma_a1_stacks", stacks as f64);
-        sim.add_status(idx, "thoma-a1-icd", 18, true);
-        sim.add_status(idx, "thoma-a1", 360, true);
+fn gen_shield(s: &mut Sim, i: usize, name: &'static str, amount: f64, stack: bool) {
+    // A1's shield strength waits on a tag nothing sets in Go, so only its statuses show.
+    if !on(s, i, "thoma-a1-icd") && s.ivar(i, "thoma_a1_stacks") < 5 {
+        s.add_var(i, "thoma_a1_stacks", 1.0);
+        s.add_status(i, "thoma-a1-icd", 18, true);
+        s.add_status(i, "thoma-a1", 360, true);
     }
-    let existing = if sim.mod_active(idx, "thoma-shield") {
-        sim.var(idx, "shield_hp")
-    } else {
-        0.0
-    };
-    let hp = if stack {
-        amount + existing
-    } else {
-        amount.max(existing)
+    let mut hp = amount;
+    if let Some(existing) = s.shield_of_type(shield_type::THOMA_SKILL).map(|x| x.hp) {
+        let t = char_talent(s, i, 1);
+        let max = T::SHIELDPPMAX[t] * s.char_max_hp(i) + T::SHIELDFLATMAX[t];
+        hp = if stack { hp + existing } else { hp.max(existing) }.min(max);
     }
-    .min(max_shield(sim, idx));
-    sim.set_var(idx, "shield_hp", hp);
-    sim.add_status(idx, "thoma-shield", 480, true);
-    if sim.chars[idx].cons >= 6 {
-        for ci in 0..sim.chars.len() {
-            sim.add_attack_mod(
-                ci,
-                "thoma-c6",
-                360,
-                true,
-                Box::new(|_, _, ai, _, _| {
-                    if !matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA | tag::PLUNGE) {
-                        return None;
-                    }
-                    let mut st = new_stats();
-                    st[DMG_P] = 0.15;
-                    Some(st)
-                }),
-            );
+    core_later(s, 1, move |s| s.add_shield(i, shield_type::THOMA_SKILL, name, -1, hp, 480, Element::Pyro));
+    if s.chars[i].cons >= 6 {
+        for c in all(s) {
+            atk(s, c, "thoma-c6", 360, &[tag::NORMAL, tag::EXTRA, tag::PLUNGE], &[(DMG_P, 0.15)]);
         }
     }
 }
 
-fn fiery_collapse(sim: &mut Sim, idx: usize) {
-    let talent = char_talent(sim, idx, 2);
-    let mut ai = attack_info(
-        idx,
-        "Fiery Collapse",
-        tag::ELEMENTAL_BURST,
-        Element::Pyro,
-        T::BURSTPROC[talent],
-    );
-    if sim.chars[idx].ascension >= 4 {
-        ai.flat_dmg = sim.char_max_hp(idx) * 0.022;
+fn fiery_collapse(s: &mut Sim, i: usize) {
+    let mut ai = attack_info(i, "Fiery Collapse", tag::ELEMENTAL_BURST, Element::Pyro, T::BURSTPROC[char_talent(s, i, 2)]);
+    if s.chars[i].ascension >= 4 {
+        ai.flat_dmg = 0.022 * s.char_max_hp(i);
     }
-    let done = Rc::new(Cell::new(false));
-    let shield_cb: AttackCallback = Rc::new(RefCell::new(move |sim: &mut Sim, _cb: &AttackCB| {
-        if done.get() {
-            return;
+    let done = var(false);
+    let shield: AttackCallback = Rc::new(RefCell::new(move |s: &mut Sim, _: &AttackCB| {
+        if !done.replace(true) {
+            let t = char_talent(s, i, 2);
+            let hp = T::BURSTSHIELDPP[t] * s.char_max_hp(i) + T::BURSTSHIELDFLAT[t];
+            gen_shield(s, i, "Thoma Burst", hp, true);
         }
-        done.set(true);
-        let talent = char_talent(sim, idx, 2);
-        let amount = T::BURSTSHIELDPP[talent] * sim.char_max_hp(idx) + T::BURSTSHIELDFLAT[talent];
-        gen_shield(sim, idx, amount, true);
     }));
-    let ap = sim.pat_box_on_player(None, 4.5, 8.0);
-    sim.queue_attack(ai, ap, 0, 11, vec![shield_cb]);
-    sim.add_status(idx, "thoma-q-icd", 60, true);
-}
-
-fn burst_tick(sim: &mut Sim, idx: usize, src: i32) {
-    sim.queue_char_task(
-        idx,
-        Box::new(move |sim| {
-            if !sim.mod_active(idx, "thoma-q")
-                || sim.ivar(idx, "thoma-burst-tick-src") != src
-                || sim.anim_state != AnimState::NormalAttack
-            {
-                return;
-            }
-            if sim.chars[sim.active].normal_counter == 1
-                && sim.f - sim.current_state_start() < 11
-            {
-                return;
-            }
-            fiery_collapse(sim, idx);
-            burst_tick(sim, idx, src);
-        }),
-        60,
-    );
-}
-
-fn burst_state_check(sim: &mut Sim, idx: usize) {
-    if !sim.mod_active(idx, "thoma-q") || sim.mod_active(idx, "thoma-q-icd") {
-        return;
-    }
-    fiery_collapse(sim, idx);
-    let src = sim.f;
-    sim.set_var(idx, "thoma-burst-tick-src", src as f64);
-    burst_tick(sim, idx, src);
+    let ap = s.pat_box_on_player(None, 4.5, 8.0);
+    s.queue_attack(ai, ap, 0, 11, vec![shield]);
+    s.add_status(i, BURST_ICD, 60, true);
 }
 
 impl CharacterKit for ThomaKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        sim.subscribe(EV_STATE_CHANGE, "thoma-burst", move |sim, ev| {
-            if !matches!(
-                ev,
-                Event::StateChange {
-                    next: AnimState::NormalAttack,
-                    ..
-                }
-            ) {
-                return;
-            }
-            sim.add_task(Box::new(move |sim| burst_state_check(sim, idx)), 11);
-        });
-        if sim.chars[idx].ascension >= 1 {
-            sim.subscribe(EV_CHARACTER_SWAP, "thoma-a1-swap", move |sim, _ev| {
-                sim.set_var(idx, "thoma_a1_stacks", 0.0);
-            });
+    as_any!();
+
+    fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
+        if s.chars[i].ascension >= 1 {
+            on_swap(s, "thoma-a1-swap", move |s, _, _| s.set_var(i, "thoma_a1_stacks", 0.0));
         }
+        let watcher = Watcher { caster: i, status: BURST_KEY, icd: BURST_ICD, delay: StartDelay::Xingqiu, tick_on_active: false };
+        watcher.watch(s, "thoma-burst-state-change-hook", move |s| fiery_collapse(s, i));
         Ok(())
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
-    fn action(
-        &mut self,
-        sim: &mut Sim,
-        idx: usize,
-        action: Action,
-        _params: &HashMap<String, i32>,
-    ) -> Result<ActionInfo, String> {
-        match action {
+    fn action(&mut self, s: &mut Sim, i: usize, action: Action, _p: &Params) -> Acted {
+        Ok(match action {
             Action::Attack => {
-                let n = sim.chars[idx].normal_counter as usize;
-                let talent = char_talent(sim, idx, 0);
-                const HITLAG: [&[f64]; 4] = [&[3.6], &[5.4], &[0.0, 0.0], &[0.0]];
-                const DEF_HALT: [&[bool]; 4] = [&[true], &[true], &[false, false], &[false]];
-                for i in 0..ATTACK_HITMARKS[n].len() {
-                    let mut ai = attack_info(
-                        idx,
-                        format!("Normal {n}"),
-                        tag::NORMAL,
-                        Element::Physical,
-                        T::ATTACK[n][i][talent],
-                    );
+                let n = s.chars[i].normal_counter as usize;
+                for (h, &hm) in HITMARKS[n].iter().enumerate() {
+                    let mut ai = attack_info(i, format!("Normal {n}"), tag::NORMAL, Element::Physical, T::ATTACK[n][h][char_talent(s, i, 0)]);
                     ai.strike_type = if n == 3 { StrikeType::Spear } else { StrikeType::Slash };
-                    ai.hitlag_factor = 0.01;
-                    ai.hitlag_halt_frames = HITLAG[n][i];
-                    ai.can_be_defense_halted = DEF_HALT[n][i];
-                    let ap = if n < 2 {
-                        sim.pat_circle_player_to_primary(2.0)
-                    } else {
-                        sim.pat_box_on_player(
-                            Some(axis_core::geometry::Point::new(
-                                0.0,
-                                if n == 2 { -1.0 } else { 0.5 },
-                            )),
-                            if n == 2 { 2.6 } else { 2.2 },
-                            if n == 2 { 3.5 } else { 6.5 },
-                        )
+                    hitlag(&mut ai, [0.06, 0.09, 0.0, 0.0][n], 0.01, n < 2);
+                    let ap = match n {
+                        2 => s.pat_box_on_player(Some(Point::new(0.0, -1.0)), 2.6, 3.5),
+                        3 => s.pat_box_on_player(Some(Point::new(0.0, 0.5)), 2.2, 6.5),
+                        _ => s.pat_circle_fan_on_player(Some(Point::new(0.0, 0.8)), 2.0, 270.0),
                     };
-                    let hm = ATTACK_HITMARKS[n][i];
-                    sim.queue_char_task(
-                        idx,
-                        Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
-                        hm,
-                    );
+                    later(s, i, hm, move |s| s.queue_attack(ai, ap, 0, 0, Vec::new()));
                 }
-                let last = *ATTACK_HITMARKS[n].last().unwrap();
-                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
-                advance_normal(sim, idx);
-                Ok(info)
+                let info = normal_attack_info(s, i, &FRAMES, n, *HITMARKS[n].last().unwrap());
+                advance_normal(s, i);
+                info
             }
             Action::Charge => {
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = attack_info(
-                    idx,
-                    "Charge",
-                    tag::EXTRA,
-                    Element::Physical,
-                    T::CHARGED[talent],
-                );
+                let mut ai = attack_info(i, "Charge", tag::EXTRA, Element::Physical, T::CHARGED[char_talent(s, i, 0)]);
                 ai.icd_group = icd_group::POLE_EXTRA_ATTACK;
                 ai.strike_type = StrikeType::Spear;
-                let ap = sim.pat_circle_player_to_primary(0.8);
-                sim.queue_attack(ai, ap, 27, 27, Vec::new());
-                let mut frames = simple_ability_frames(64, 34);
-                frames[SWAP] = 63;
-                Ok(ActionInfo::abil(frames, 27, AnimState::ChargeAttack))
+                hitlag(&mut ai, 0.0, 0.01, true);
+                ai.is_deployable = true;
+                let ap = s.pat_circle_player_to_primary(0.8);
+                s.queue_attack(ai, ap, 27, 27, Vec::new());
+                ActionInfo::abil(abil_frames(64, [(DASH, 34), (JUMP, 34), (SWAP, 63)]), 27, AnimState::ChargeAttack)
             }
             Action::Skill => {
-                let talent = char_talent(sim, idx, 1);
-                let amount = T::SHIELDPP[talent] * sim.char_max_hp(idx) + T::SHIELDFLAT[talent];
-                sim.add_task(Box::new(move |sim| gen_shield(sim, idx, amount, false)), 9);
-                let mut ai = attack_info(
-                    idx,
-                    "Blazing Blessing",
-                    tag::ELEMENTAL_ART,
-                    Element::Pyro,
-                    T::SKILL[talent],
-                );
+                let t = char_talent(s, i, 1);
+                core_later(s, 9, move |s| {
+                    let hp = T::SHIELDPP[t] * s.char_max_hp(i) + T::SHIELDFLAT[t];
+                    gen_shield(s, i, "Thoma Skill", hp, false);
+                });
+                let mut ai = attack_info(i, "Blazing Blessing", tag::ELEMENTAL_ART, Element::Pyro, T::SKILL[t]);
                 ai.icd_tag = icd_tag::NONE;
                 ai.strike_type = StrikeType::Slash;
-                ai.hitlag_halt_frames = 3.6;
-                ai.hitlag_factor = 0.01;
-                ai.can_be_defense_halted = true;
-                let ap = sim.pat_circle_on_player(None, 3.0);
-                sim.queue_attack(ai, ap, 11, 11, vec![particle_cb(idx)]);
-                let cd = if sim.chars[idx].cons >= 1 { 720 } else { 900 };
-                sim.set_cd_with_delay(idx, Action::Skill, cd, 9);
-                let mut frames = simple_ability_frames(46, 32);
-                frames[SWAP] = 44;
-                Ok(ActionInfo::abil(frames, 32, AnimState::Skill))
+                hitlag(&mut ai, 0.06, 0.01, true);
+                let particle = on_enemy_cb(move |s| {
+                    if icd(s, i, "thoma-particle-icd", 18) {
+                        let count = if s.rng.float64() < 0.5 { 4.0 } else { 3.0 };
+                        let delay = s.chars[i].particle_delay;
+                        s.queue_particle("thoma", count, Element::Pyro, delay);
+                    }
+                });
+                let ap = s.pat_circle_fan_on_player(Some(Point::new(0.0, 1.0)), 3.0, 270.0);
+                s.queue_attack(ai, ap, 11, 11, vec![particle]);
+                core_later(s, 9, |s| s.apply_self_infusion(Element::Pyro, 25.0, 30));
+                s.set_cd_with_delay(i, Action::Skill, if s.chars[i].cons >= 1 { 720 } else { 900 }, 9);
+                ActionInfo::abil(abil_frames(46, [(DASH, 32), (JUMP, 32), (SWAP, 44)]), 32, AnimState::Skill)
             }
             Action::Burst => {
-                let talent = char_talent(sim, idx, 2);
-                let mut ai = attack_info(
-                    idx,
-                    "Crimson Ooyoroi",
-                    tag::ELEMENTAL_BURST,
-                    Element::Pyro,
-                    T::BURST[talent],
-                );
+                let mut ai = attack_info(i, "Crimson Ooyoroi", tag::ELEMENTAL_BURST, Element::Pyro, T::BURST[char_talent(s, i, 2)]);
                 ai.icd_tag = icd_tag::NONE;
                 ai.durability = 50.0;
-                let ap = sim.pat_circle_on_player(None, 4.0);
-                sim.queue_attack(ai, ap, 40, 40, Vec::new());
-                sim.add_status(
-                    idx,
-                    "thoma-q",
-                    if sim.chars[idx].cons >= 2 { 1080 } else { 900 },
-                    true,
-                );
-                if sim.chars[idx].cons >= 4 {
-                    sim.add_task(
-                        Box::new(move |sim| sim.add_energy(idx, "thoma-c4", 15.0)),
-                        8,
-                    );
+                let ap = s.pat_circle_on_player(None, 4.0);
+                s.queue_attack(ai, ap, 40, 40, Vec::new());
+                let cons = s.chars[i].cons;
+                s.add_status(i, BURST_KEY, if cons >= 2 { 1080 } else { 900 }, true);
+                if cons >= 4 {
+                    core_later(s, 8, move |s| s.add_energy(i, "thoma-c4", 15.0));
                 }
-                let cd = if sim.chars[idx].cons >= 1 { 1020 } else { 1200 };
-                sim.set_cd(idx, Action::Burst, cd);
-                sim.consume_energy(idx, 7);
-                let mut frames = simple_ability_frames(58, 56);
-                frames[ATTACK] = 57;
-                frames[SKILL] = 56;
-                frames[DASH] = 57;
-                frames[SWAP] = 56;
-                Ok(ActionInfo::abil(frames, 56, AnimState::Burst))
+                s.set_cd(i, Action::Burst, if cons >= 1 { 1020 } else { 1200 });
+                s.consume_energy(i, 7);
+                ActionInfo::abil(abil_frames(58, [(ATTACK, 57), (SKILL, 56), (DASH, 57), (SWAP, 56)]), 56, AnimState::Burst)
             }
-            other => make_ability(other),
-        }
+            other => return make_ability(other),
+        })
     }
 }

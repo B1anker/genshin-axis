@@ -399,7 +399,7 @@ impl CharacterKit for IllugaKit {
                         let mut extra = 15;
                         let ppos = sim.player_pos;
                         let f = sim.f;
-                        for c in &sim.constructs {
+                        for c in sim.all_constructs() {
                             if extra <= 0 {
                                 break;
                             }

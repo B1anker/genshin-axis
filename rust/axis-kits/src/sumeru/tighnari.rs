@@ -1,18 +1,13 @@
-// Tighnari C0 port: normal attacks, aimed/wreath shots, skill and burst.
-// A1/A4 and partial C1/C6 helpers follow the Go source; C2/C4 are omitted and
-// cons>0 paths are not covered by the C0 differential fixtures.
-
 use std::collections::HashMap;
 
 use axis_core::action::*;
 use axis_core::combat::*;
-use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::tighnari;
 use axis_gcsl::attr::*;
 
 use super::particle_cb;
-use crate::common::*;
+use crate::kit::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -54,6 +49,23 @@ pub fn init(sim: &mut Sim, idx: usize) {
         });
         sim.add_attack_mod(idx, "tighnari-a4", -1, false, amount);
     }
+    if sim.chars[idx].cons >= 4 {
+        let buff = |sim: &mut Sim, em: f64| {
+            for c in all(sim) {
+                stat(sim, c, "tighnari-c4", 480, &[(EM, em)]);
+            }
+        };
+        on_ev(sim, EV_BURST, "tighnari-c4", move |sim| {
+            if sim.active == idx {
+                buff(sim, 60.0);
+            }
+        });
+        on_react(sim, &["burning", "bloom", "lunarbloom", "quicken", "spread"], "tighnari-c4", move |sim, r| {
+            if r.enemy.is_some() && r.actor == idx && r.tag == tag::ELEMENTAL_BURST {
+                buff(sim, 120.0);
+            }
+        });
+    }
     if sim.chars[idx].cons >= 1 {
         let amount: AttackFn = Box::new(|_, _, ai, _, is_enemy| {
             if !is_enemy || ai.attack_tag != tag::EXTRA {
@@ -78,7 +90,7 @@ fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Ac
         ai.strike_type = StrikeType::Pierce;
         ai.durability = 25.0;
         ai.mult = tighnari::ATTACK[n][i][talent];
-        let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+        let ap = arrow(sim);
         sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
     }
     let last = *ATTACK_HITMARKS[n].last().unwrap();
@@ -113,7 +125,7 @@ fn regular_aimed(
         ai.mult = tighnari::AIM[talent];
     }
     let hm = AIMED_HITMARKS[hold];
-    let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+    let ap = arrow(sim);
     sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
     Ok(ActionInfo::abil(AIMED_FRAMES[hold], hm, AnimState::Aim))
 }
@@ -158,7 +170,7 @@ fn wreath_aimed(
     ai.hitlag_factor = 0.01;
     ai.hitlag_on_headshot_only = true;
     ai.is_deployable = true;
-    let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+    let ap = arrow(sim);
     let hitmark = AIMED_WREATH_HITMARK - skip;
     sim.queue_attack(ai, ap, hitmark, hitmark + travel, Vec::new());
     if sim.chars[idx].ascension >= 1 {
@@ -257,7 +269,8 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
         0.5,
         4.0,
     );
-    let ap = sim.pat_circle_on_player(None, 6.0);
+    let ap = sim.pat_circle_player_to_primary(6.0);
+    let area = ap.clone();
     sim.queue_attack(ai, ap, 15, 15 + travel, vec![cb]);
     sim.set_cd_with_delay(idx, Action::Skill, 12 * 60, 13);
     sim.add_task(
@@ -267,6 +280,18 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
         }),
         13,
     );
+    if sim.chars[idx].cons >= 2 {
+        later(sim, idx, 15 + travel, move |sim| {
+            for i in (0..480).step_by(30) {
+                let area = area.clone();
+                core_later(sim, i, move |sim| {
+                    if sim.player_in_shape(&area) {
+                        stat_nh(sim, idx, "tighnari-c2", 360, &[(DENDRO_P, 0.2)]);
+                    }
+                });
+            }
+        });
+    }
     let mut fr = init_abil_slice(30);
     fr[ATTACK] = 20;
     fr[AIM] = 20;
@@ -293,7 +318,7 @@ fn burst(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     ai.mult = tighnari::BURST[talent];
     let primary = [112, 117, 120, 121, 126, 128];
     let secondary = [147, 153, 160, 161, 171, 175];
-    let ap = sim.pat_circle_on_player(None, 1.0);
+    let ap = sim.pat_circle_player_to_primary(1.0);
     for &hm in &primary {
         sim.queue_attack(ai.clone(), ap.clone(), 77, hm + travel, Vec::new());
     }

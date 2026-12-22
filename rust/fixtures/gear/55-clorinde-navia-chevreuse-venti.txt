@@ -1,0 +1,41 @@
+options iteration=1 duration=45 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=300,600 amount=1;
+hurt every interval=300,600 amount=100,900 element=physical;
+clorinde char lvl=90/90 cons=0 talent=9,9,9;
+clorinde add weapon="theflute" refine=1 lvl=90/90;
+clorinde add set="theexile" count=4;
+clorinde add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+navia char lvl=90/90 cons=0 talent=9,9,9;
+navia add weapon="ultimateoverlordsmegamagicsword" refine=1 lvl=90/90;
+navia add set="thunderingfury" count=4;
+navia add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+chevreuse char lvl=90/90 cons=0 talent=9,9,9;
+chevreuse add weapon="staffofthescarletsands" refine=1 lvl=90/90;
+chevreuse add set="thundersoother" count=4;
+chevreuse add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="songofstillness" refine=1 lvl=90/90;
+venti add set="unfinishedreverie" count=4;
+venti add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active clorinde;
+while 1 {
+  clorinde skill;
+  if .clorinde.burst.ready { clorinde burst; }
+  clorinde attack:3;
+  clorinde attack;
+  clorinde dash;
+  clorinde attack:2;
+  navia skill;
+  if .navia.burst.ready { navia burst; }
+  navia attack:2;
+  chevreuse skill;
+  if .chevreuse.burst.ready { chevreuse burst; }
+  chevreuse attack:2;
+  clorinde attack:2;
+  clorinde skill;
+  venti skill;
+  if .venti.burst.ready { venti burst; }
+  venti attack:2;
+}

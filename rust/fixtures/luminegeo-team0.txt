@@ -1,0 +1,72 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+luminegeo char lvl=90/90 cons=6 talent=9,9,9;
+luminegeo add weapon="dullblade" refine=1 lvl=70/70;
+luminegeo add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+fischl char lvl=90/90 cons=0 talent=9,9,9;
+fischl add weapon="huntersbow" refine=1 lvl=70/70;
+fischl add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+barbara char lvl=90/90 cons=0 talent=9,9,9;
+barbara add weapon="apprenticesnotes" refine=1 lvl=70/70;
+barbara add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+amber char lvl=90/90 cons=0 talent=9,9,9;
+amber add weapon="huntersbow" refine=1 lvl=70/70;
+amber add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active luminegeo;
+amber attack:3;
+if .amber.burst.ready { amber burst; }
+barbara attack:1;
+if .barbara.burst.ready { barbara burst; }
+fischl attack:2;
+if .fischl.burst.ready { fischl burst; }
+if .luminegeo.burst.ready { luminegeo burst[construct_limit=2]; }
+luminegeo walk;
+amber attack:3;
+if .luminegeo.burst.ready { luminegeo burst[construct_limit=2]; }
+luminegeo walk;
+luminegeo jump;
+if .amber.skill.ready { amber skill; }
+if .amber.burst.ready { amber burst; }
+if .fischl.skill.ready { fischl skill; }
+luminegeo jump;
+luminegeo dash;
+luminegeo walk;
+luminegeo dash;
+fischl attack:1;
+if .luminegeo.burst.ready { luminegeo burst; }
+luminegeo walk;
+fischl attack:1;
+if .fischl.burst.ready { fischl burst; }
+if .luminegeo.skill.ready { luminegeo skill[no_meteorite=2]; }
+if .luminegeo.burst.ready { luminegeo burst[hits=1]; }
+luminegeo walk;
+luminegeo jump;
+luminegeo dash;
+amber attack:3;
+if .amber.burst.ready { amber burst; }
+if .luminegeo.burst.ready { luminegeo burst; }
+amber attack:1;
+if .amber.burst.ready { amber burst; }
+if .barbara.skill.ready { barbara skill; }
+if .barbara.burst.ready { barbara burst; }
+if .luminegeo.skill.ready { luminegeo skill[short_hold=0]; }
+if .luminegeo.burst.ready { luminegeo burst[hits=2]; }
+if .amber.skill.ready { amber skill; }
+if .luminegeo.skill.ready { luminegeo skill[short_hold=30]; }
+if .luminegeo.burst.ready { luminegeo burst[construct_limit=1]; }
+luminegeo jump;
+luminegeo attack:1;
+luminegeo attack:5;
+if .barbara.skill.ready { barbara skill; }
+if .barbara.burst.ready { barbara burst; }
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .amber.skill.ready { amber skill; }
+if .amber.burst.ready { amber burst; }
+if .luminegeo.skill.ready { luminegeo skill[short_hold=5]; }
+if .luminegeo.burst.ready { luminegeo burst; }
+luminegeo jump;
+luminegeo attack:2;

@@ -1,314 +1,266 @@
-use crate::common::*;
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::sim::*;
 use axis_data::talents::kaedeharakazuha as T;
-use axis_gcsl::attr::*;
-use std::collections::HashMap;
 
-pub struct KaedeharaKazuhaKit;
-const FRAMES: [[i32; FRAMES_LEN]; 5] = {
-    let mut t = [[0; FRAMES_LEN]; 5];
-    t[0] = init_normal_cancel_slice(13, 21);
-    t[1] = init_normal_cancel_slice(11, 20);
-    t[2] = init_normal_cancel_slice(25, 33);
-    t[3] = init_normal_cancel_slice(15, 38);
-    t[4] = init_normal_cancel_slice(27, 72);
-    t
-};
+use crate::kit::*;
+
+#[derive(Default)]
+pub struct KaedeharaKazuhaKit {
+    a1_absorb: Absorb,
+    q_absorb: Absorb,
+    /// `hold` and `glide_cancel` of the last skill.
+    last_skill: (bool, bool),
+}
+type Absorb = Rc<Cell<Option<Element>>>;
+
+const FIELD: &str = "kazuha-q";
 const HITMARKS: [&[i32]; 5] = [&[13], &[11], &[16, 25], &[15], &[15, 19, 27]];
+const HITLAG: [&[f64]; 5] = [&[0.03], &[0.03], &[0.01, 0.05], &[0.06], &[0.0; 3]];
+const FACTOR: [f64; 5] = [0.01, 0.01, 0.01, 0.01, 0.05];
+const DEF_HALT: [&[bool]; 5] = [&[true], &[true], &[false, true], &[true], &[true, false, true]];
 const RADII: [f64; 5] = [1.5, 1.5, 1.5, 1.5, 2.2];
-fn absorb(sim: &Sim) -> Element {
-    for ele in [
-        Element::Pyro,
-        Element::Hydro,
-        Element::Electro,
-        Element::Cryo,
-    ] {
-        if sim.enemies.iter().any(|e| e.has_aura(ele)) {
-            return ele;
+const OFFSETS: [&[f64]; 5] = [&[1.0], &[0.7], &[0.8, 0.7], &[1.0], &[0.0; 3]];
+static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 5] = [
+    normal_frames(13, 21, []),
+    normal_frames(11, 20, []),
+    normal_frames(25, 33, [(CHARGE, 31)]),
+    normal_frames(15, 38, [(CHARGE, 35)]),
+    normal_frames(27, 72, []),
+];
+
+fn at_y(y: f64) -> Option<Point> {
+    Some(Point::new(0.0, y))
+}
+
+fn absorb_check(s: &mut Sim, i: usize, absorb: Absorb, area: AttackPattern, left: i32, gap: i32) {
+    if left == 0 {
+        return;
+    }
+    let ele = s.absorb_check(i, &area, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]);
+    absorb.set(ele);
+    if ele.is_none() {
+        core_later(s, gap, move |s| absorb_check(s, i, absorb, area, left - 1, gap));
+    }
+}
+
+fn c2(s: &mut Sim, i: usize, src: i32, area: AttackPattern) {
+    if s.ivar(i, "q_field_src") != src || !s.core_status_active(FIELD) {
+        return;
+    }
+    if s.player_in_shape(&area) {
+        let active = s.active;
+        stat(s, active, "kazuha-c2", 60, &[(EM, 200.0)]);
+        if active != i {
+            stat(s, i, "kazuha-c2", 60, &[(EM, 200.0)]);
         }
     }
-    Element::NoElement
+    core_later(s, 30, move |s| c2(s, i, src, area));
 }
-fn ele_code(ele: Element) -> f64 {
-    match ele {
-        Element::Pyro => 1.0,
-        Element::Hydro => 2.0,
-        Element::Electro => 3.0,
-        Element::Cryo => 4.0,
-        _ => 0.0,
+
+fn c6(s: &mut Sim, i: usize) {
+    infuse(s, i, "kazuha-c6-infusion", Element::Anemo, 300, true);
+    atk_fn(s, i, "kazuha-c6-dmgup", 300, move |s, ai, _| {
+        NACAPL.contains(&ai.attack_tag).then(|| sv(&[(DMG_P, 0.002 * s.stat(i, EM))]))
+    });
+}
+
+impl KaedeharaKazuhaKit {
+    fn skill(&mut self, s: &mut Sim, i: usize, hold: bool, glide: bool) -> ActionInfo {
+        self.a1_absorb.set(None);
+        self.last_skill = (hold, glide);
+        let t = char_talent(s, i, 1);
+        let (name, mult, radius, hitmark, count, cd, cd_start) = if hold {
+            ("Chihayaburu (Hold)", T::SKILLHOLD[t], 9.0, 33, 4.0, [540, 486], 31)
+        } else {
+            ("Chihayaburu (Press)", T::SKILL[t], 5.0, 10, 3.0, [360, 324], 8)
+        };
+        let mut ai = attack_info(i, name, tag::ELEMENTAL_ART, Element::Anemo, mult);
+        ai.icd_tag = icd_tag::NONE;
+        ai.durability = if hold { 50.0 } else { 25.0 };
+        let ap = s.pat_circle_on_player(None, radius);
+        let cb = particles(i, "kaedeharakazuha", Element::Anemo, "kazuha-particle-icd", 12, true, count);
+        s.queue_attack(ai, ap.clone(), 0, hitmark, vec![cb]);
+        if s.chars[i].ascension >= 1 {
+            let absorb = self.a1_absorb.clone();
+            core_later(s, 1, move |s| absorb_check(s, i, absorb, ap, hitmark / 6, 6));
+        }
+        if s.chars[i].cons >= 6 {
+            core_later(s, hitmark, move |s| c6(s, i));
+        }
+        s.set_cd_with_delay(i, Action::Skill, cd[(s.chars[i].cons >= 1) as usize], cd_start);
+        let (fr, cancel) = match (hold, glide) {
+            (false, false) => (abil_frames(77, [(HIGH_PLUNGE, 24)]), HIGH_PLUNGE),
+            (false, true) => (abil_frames(69, [(BURST, 61), (DASH, 61), (JUMP, 59), (SWAP, 60)]), JUMP),
+            (true, false) => (abil_frames(175, [(HIGH_PLUNGE, 58)]), HIGH_PLUNGE),
+            (true, true) => (abil_frames(160, [(ATTACK, 158), (BURST, 159), (SWAP, 155)]), SWAP),
+        };
+        ActionInfo::abil(fr, fr[cancel], AnimState::Skill)
     }
-}
-fn from_code(v: f64) -> Element {
-    match v as i32 {
-        1 => Element::Pyro,
-        2 => Element::Hydro,
-        3 => Element::Electro,
-        4 => Element::Cryo,
-        _ => Element::NoElement,
+
+    /// The plunge out of an uncancelled skill.
+    fn skill_plunge(&mut self, s: &mut Sim, i: usize, p: &Params) -> Acted {
+        let (hold, glide) = self.last_skill;
+        if glide {
+            return Err("only plunge after skill without glide cancel".into());
+        }
+        let (hitmark, fr) = if hold {
+            (41, abil_frames(61, [(SKILL, 60), (BURST, 60), (DASH, 48), (JUMP, 55), (SWAP, 54)]))
+        } else {
+            (36, abil_frames(55, [(DASH, 43), (JUMP, 50), (SWAP, 50)]))
+        };
+        let t = char_talent(s, i, 0);
+        if arg(p, "collision", 0) > 0 {
+            let mut ai = attack_info(i, "Plunge Collision", tag::PLUNGE, Element::Anemo, T::COLLISION[t]);
+            ai.strike_type = StrikeType::Slash;
+            ai.durability = 0.0;
+            ai.ignore_infusion = true;
+            let ap = s.pat_circle_on_player(at_y(1.0), 1.0);
+            s.queue_attack(ai, ap, hitmark - 6, hitmark - 6, Vec::new());
+        }
+        let mut ai = attack_info(i, "High Plunge", tag::PLUNGE, Element::Anemo, T::HIGHPLUNGE[t]);
+        ai.strike_type = StrikeType::Blunt;
+        ai.poise_dmg = 150.0;
+        ai.ignore_infusion = true;
+        let ap = s.pat_circle_on_player(at_y(0.5), 4.5);
+        s.queue_attack(ai.clone(), ap.clone(), hitmark, hitmark, Vec::new());
+        if let Some(ele) = self.a1_absorb.take() {
+            ai.abil = "Soumon Swordsmanship (A1)".into();
+            ai.element = ele;
+            ai.poise_dmg = 20.0;
+            ai.mult = 2.0;
+            s.queue_attack(ai, ap, hitmark - 1, hitmark - 1, Vec::new());
+        }
+        Ok(ActionInfo::abil(fr, fr[DASH], AnimState::PlungeAttack))
     }
-}
-impl CharacterKit for KaedeharaKazuhaKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        sim.subscribe(EV_ENEMY_DAMAGE, "kazuha-a4", move |sim, ev| {
-            let Event::EnemyDamage {
-                actor, attack_tag, ..
-            } = ev
-            else {
-                return;
-            };
-            if *actor != idx || sim.chars[idx].ascension < 4 {
-                return;
+
+    fn burst(&self, s: &mut Sim, i: usize) -> ActionInfo {
+        let t = char_talent(s, i, 2);
+        self.q_absorb.set(None);
+        let area = s.pat_circle_on_player(at_y(1.0), 8.0);
+        let ap = s.pat_circle_on_player(at_y(1.0), 9.0);
+        let mut ai = attack_info(i, "Kazuha Slash", tag::ELEMENTAL_BURST, Element::Anemo, T::BURSTSLASH[t]);
+        ai.icd_tag = icd_tag::NONE;
+        ai.strike_type = StrikeType::Slash;
+        ai.durability = 50.0;
+        hitlag(&mut ai, 0.05, 0.05, false);
+        s.queue_attack(ai.clone(), ap.clone(), 82, 82, Vec::new());
+
+        ai.abil = "Kazuha Slash (DoT)".into();
+        ai.strike_type = StrikeType::Default;
+        ai.mult = T::BURSTDOT[t];
+        ai.durability = 25.0;
+        ai.hitlag_halt_frames = 0.0;
+        let mut absorbed = ai.clone();
+        absorbed.abil = "Kazuha Slash (Absorb DoT)".into();
+        absorbed.mult = T::BURSTELEDOT[t];
+        absorbed.element = Element::NoElement;
+
+        let absorb = self.q_absorb.clone();
+        core_later(s, 81, move |s| absorb_check(s, i, absorb, area, 17, 18));
+        type Tick = Option<(AttackInfo, Snapshot)>;
+        let ticks: Rc<RefCell<[Tick; 2]>> = Rc::default();
+        // Ticks snapshot right before the slash; the field runs from there.
+        let (snaps, field) = (ticks.clone(), ap.clone());
+        later(s, i, 81, move |s| {
+            *snaps.borrow_mut() = [ai, absorbed].map(|mut ai| {
+                let snap = s.make_snapshot(i, &mut ai);
+                Some((ai, snap))
+            });
+            s.add_core_status(FIELD, 140 - 81 + 117 * 4);
+            if s.chars[i].cons >= 2 {
+                let src = s.f;
+                s.set_var(i, "q_field_src", src as f64);
+                c2(s, i, src, field);
             }
-            let ele = match *attack_tag {
-                tag::SWIRL_PYRO => Element::Pyro,
-                tag::SWIRL_HYDRO => Element::Hydro,
-                tag::SWIRL_ELECTRO => Element::Electro,
-                tag::SWIRL_CRYO => Element::Cryo,
-                _ => return,
-            };
-            let value = sim.stat(idx, EM) * 0.0004;
-            add_team_stat(sim, idx, "kazuha-a4", 480, ele.dmg_stat(), value, true);
         });
+        // Inside the slash's hitlag, before any later one.
+        let absorb = self.q_absorb.clone();
+        later(s, i, 83, move |s| {
+            let [dot, eledot] = ticks.take();
+            let (Some((dot, dot_snap)), Some((eledot, ele_snap))) = (dot, eledot) else { return };
+            for n in 0..5 {
+                let (dot, dot_snap, mut eledot, ele_snap) = (dot.clone(), dot_snap.clone(), eledot.clone(), ele_snap.clone());
+                let (absorb, ap) = (absorb.clone(), ap.clone());
+                core_later(s, 140 - 83 + 117 * n, move |s| {
+                    if let Some(ele) = absorb.get() {
+                        eledot.element = ele;
+                        s.queue_attack_with_snap(eledot, ele_snap, ap.clone(), 0, Vec::new());
+                    }
+                    s.queue_attack_with_snap(dot, dot_snap, ap, 0, Vec::new());
+                });
+            }
+            if s.chars[i].cons >= 6 {
+                c6(s, i);
+            }
+        });
+        if s.chars[i].cons >= 1 {
+            s.reset_action_cooldown(i, Action::Skill);
+        }
+        s.set_cd(i, Action::Burst, 900);
+        s.consume_energy(i, 4);
+        ActionInfo::abil(abil_frames(93, [(ATTACK, 92), (SKILL, 92), (DASH, 92), (SWAP, 90)]), 90, AnimState::Burst)
+    }
+}
+
+impl CharacterKit for KaedeharaKazuhaKit {
+    as_any!();
+    fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
+        utility_dash(s, i);
+        const KINDS: [(&[&str], usize, &str); 5] = [
+            (&["swirl-cryo"], CRYO_P, "kazuha-a4-cryo"),
+            (&["stellar-swirl"], CRYO_P, "kazuha-a4-cryo"),
+            (&["swirl-electro"], ELECTRO_P, "kazuha-a4-electro"),
+            (&["swirl-hydro"], HYDRO_P, "kazuha-a4-hydro"),
+            (&["swirl-pyro"], PYRO_P, "kazuha-a4-pyro"),
+        ];
+        if s.chars[i].ascension >= 4 {
+            for (kind, bonus, key) in KINDS {
+                let next = var(-1);
+                on_react(s, kind, key, move |s, r| {
+                    if r.enemy.is_none() || r.actor != i || s.f < next.get() {
+                        return;
+                    }
+                    next.set(s.f + 1);
+                    let dmg = 0.0004 * s.non_extra_stat(i, EM);
+                    for c in all(s) {
+                        stat_extra(s, c, key, 480, bonus, move |_| dmg);
+                    }
+                });
+            }
+        }
         Ok(())
     }
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-    fn action(
-        &mut self,
-        sim: &mut Sim,
-        idx: usize,
-        action: Action,
-        params: &HashMap<String, i32>,
-    ) -> Result<ActionInfo, String> {
+
+    fn action(&mut self, s: &mut Sim, i: usize, action: Action, p: &Params) -> Acted {
         match action {
             Action::Attack => {
-                let n = sim.chars[idx].normal_counter as usize;
-                let t = char_talent(sim, idx, 0);
-                const HITLAG: [&[f64]; 5] = [&[1.8], &[1.8], &[0.6, 3.0], &[3.6], &[0.0, 0.0, 0.0]];
-                const FACTOR: [&[f64]; 5] = [&[0.01], &[0.01], &[0.01, 0.01], &[0.01], &[0.05, 0.05, 0.05]];
-                const DEF_HALT: [&[bool]; 5] = [&[true], &[true], &[false, true], &[true], &[true, false, true]];
-                for i in 0..HITMARKS[n].len() {
-                    let mut ai = attack_info(
-                        idx,
-                        format!("Normal {n}"),
-                        tag::NORMAL,
-                        Element::Physical,
-                        T::ATTACK[n][i][t],
-                    );
+                let n = s.chars[i].normal_counter as usize;
+                for (h, &hm) in HITMARKS[n].iter().enumerate() {
+                    let mult = T::ATTACK[n][h][char_talent(s, i, 0)];
+                    let mut ai = attack_info(i, format!("Normal {n}"), tag::NORMAL, Element::Physical, mult);
                     ai.strike_type = StrikeType::Slash;
-                    ai.hitlag_halt_frames = HITLAG[n][i];
-                    ai.hitlag_factor = FACTOR[n][i];
-                    ai.can_be_defense_halted = DEF_HALT[n][i];
-                    let ap = sim.pat_circle_on_player(None, RADII[n]);
-                    let hm = HITMARKS[n][i];
-                    sim.queue_char_task(
-                        idx,
-                        Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
-                        hm,
-                    );
+                    hitlag(&mut ai, HITLAG[n][h], FACTOR[n], DEF_HALT[n][h]);
+                    let ap = s.pat_circle_on_player(at_y(OFFSETS[n][h]), RADII[n]);
+                    later(s, i, hm, move |s| s.queue_attack(ai, ap, 0, 0, Vec::new()));
                 }
-                let last = *HITMARKS[n].last().unwrap();
-                let info = normal_attack_info(sim, idx, &FRAMES, n, last);
-                advance_normal(sim, idx);
+                let info = normal_attack_info(s, i, &ATTACK_FRAMES, n, *HITMARKS[n].last().unwrap());
+                advance_normal(s, i);
                 Ok(info)
             }
             Action::Charge => {
-                let t = char_talent(sim, idx, 0);
-                for i in 0..2 {
-                    let mut ai = attack_info(
-                        idx,
-                        "Charge",
-                        tag::EXTRA,
-                        Element::Physical,
-                        T::CHARGE[i][t],
-                    );
+                for (n, mults) in T::CHARGE.iter().enumerate() {
+                    let mult = mults[char_talent(s, i, 0)];
+                    let mut ai = attack_info(i, format!("Charge {n}"), tag::EXTRA, Element::Physical, mult);
+                    ai.icd_tag = icd_tag::NORMAL_ATTACK;
                     ai.strike_type = StrikeType::Slash;
-                    let ap = sim.pat_circle_on_player(None, 2.2);
-                    sim.queue_attack(ai, ap, 20, 20, Vec::new());
+                    let ap = s.pat_circle_on_player(at_y(1.0), 2.2);
+                    s.queue_attack(ai, ap, 20, 20, Vec::new());
                 }
-                Ok(ActionInfo::abil(
-                    init_abil_slice(55),
-                    20,
-                    AnimState::ChargeAttack,
-                ))
+                let fr = abil_frames(55, [(SKILL, 30), (BURST, 30), (DASH, 20), (JUMP, 20), (SWAP, 28)]);
+                Ok(ActionInfo::abil(fr, 20, AnimState::ChargeAttack))
             }
-            Action::Skill => {
-                let hold = params.get("hold").copied().unwrap_or(0) != 0;
-                let t = char_talent(sim, idx, 1);
-                let mult = if hold { T::SKILLHOLD[t] } else { T::SKILL[t] };
-                let mut ai = attack_info(
-                    idx,
-                    if hold {
-                        "Chihayaburu (Hold)"
-                    } else {
-                        "Chihayaburu (Press)"
-                    },
-                    tag::ELEMENTAL_ART,
-                    Element::Anemo,
-                    mult,
-                );
-                ai.strike_type = StrikeType::Default;
-                let ap = sim.pat_circle_on_player(None, if hold { 9.0 } else { 5.0 });
-                let particles = if hold { 4.0 } else { 3.0 };
-                sim.queue_attack(
-                    ai,
-                    ap,
-                    0,
-                    if hold { 33 } else { 10 },
-                    vec![particle_cb(
-                        idx,
-                        "kaedeharakazuha",
-                        Element::Anemo,
-                        particles,
-                        12,
-                    )],
-                );
-                if sim.chars[idx].ascension >= 1 {
-                    sim.add_task(
-                        Box::new(move |sim| {
-                            let ele = absorb(sim);
-                            if ele != Element::NoElement {
-                                let mut ai =
-                                    attack_info(idx, "Chihayaburu (Absorb)", tag::PLUNGE, ele, 2.0);
-                                ai.icd_tag = icd_tag::NONE;
-                                let ap = sim.pat_circle_on_player(None, 5.0);
-                                sim.queue_attack(ai, ap, 0, if hold { 41 } else { 36 }, Vec::new());
-                            }
-                        }),
-                        1,
-                    );
-                }
-                sim.set_cd_with_delay(
-                    idx,
-                    Action::Skill,
-                    if hold { 540 } else { 360 },
-                    if hold { 31 } else { 8 },
-                );
-                Ok(ActionInfo::abil(
-                    simple_ability_frames(if hold { 175 } else { 77 }, if hold { 33 } else { 10 }),
-                    if hold { 33 } else { 10 },
-                    AnimState::Skill,
-                ))
-            }
-            Action::Burst => {
-                let t = char_talent(sim, idx, 2);
-                let mut initial = attack_info(
-                    idx,
-                    "Kazuha Slash",
-                    tag::ELEMENTAL_BURST,
-                    Element::Anemo,
-                    T::BURSTSLASH[t],
-                );
-                initial.icd_tag = icd_tag::NONE;
-                initial.strike_type = StrikeType::Slash;
-                initial.durability = 50.0;
-                initial.hitlag_halt_frames = 3.0;
-                initial.hitlag_factor = 0.05;
-                let ap =
-                    sim.pat_circle_on_player(Some(axis_core::geometry::Point::new(0.0, 1.0)), 9.0);
-                sim.queue_attack(initial, ap.clone(), 82, 82, Vec::new());
-                let mut dot = attack_info(
-                    idx,
-                    "Kazuha Slash (DoT)",
-                    tag::ELEMENTAL_BURST,
-                    Element::Anemo,
-                    T::BURSTDOT[t],
-                );
-                dot.icd_tag = icd_tag::NONE;
-                let snap = snap_for(sim, idx, &mut dot);
-                let mut absorbed = attack_info(
-                    idx,
-                    "Kazuha Slash (Absorb DoT)",
-                    tag::ELEMENTAL_BURST,
-                    Element::NoElement,
-                    T::BURSTELEDOT[t],
-                );
-                absorbed.icd_tag = icd_tag::NONE;
-                let absorb_snap = snap_for(sim, idx, &mut absorbed);
-                sim.add_task(
-                    Box::new(move |sim| {
-                        sim.set_var(idx, "q_absorb", ele_code(absorb(sim)));
-                    }),
-                    81,
-                );
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim| {
-                        for i in 0..5 {
-                            let dot = dot.clone();
-                            let snap = snap.clone();
-                            let absorbed = absorbed.clone();
-                            let absorb_snap = absorb_snap.clone();
-                            let ap = ap.clone();
-                            sim.add_task(
-                                Box::new(move |sim| {
-                                    let ele = from_code(sim.var(idx, "q_absorb"));
-                                    if ele != Element::NoElement {
-                                        let mut ai = absorbed;
-                                        ai.element = ele;
-                                        sim.queue_attack_with_snap(
-                                            ai,
-                                            absorb_snap,
-                                            ap.clone(),
-                                            0,
-                                            Vec::new(),
-                                        );
-                                    }
-                                    sim.queue_attack_with_snap(dot, snap, ap, 0, Vec::new());
-                                }),
-                                57 + i * 117,
-                            );
-                        }
-                    }),
-                    83,
-                );
-                if sim.chars[idx].cons >= 1 {
-                    sim.reset_action_cooldown(idx, Action::Skill);
-                }
-                if sim.chars[idx].cons >= 2 {
-                    add_team_stat(sim, idx, "kazuha-c2", 527, EM, 200.0, true);
-                }
-                if sim.chars[idx].cons >= 6 {
-                    sim.add_task(
-                        Box::new(move |sim| {
-                            set_infusion(sim, idx, "kazuha-c6", Element::Anemo, 300);
-                            sim.add_attack_mod(
-                                idx,
-                                "kazuha-c6-dmg",
-                                300,
-                                true,
-                                Box::new(|sim, ci, ai, _, _| {
-                                    if !matches!(
-                                        ai.attack_tag,
-                                        tag::NORMAL | tag::EXTRA | tag::PLUNGE
-                                    ) {
-                                        return None;
-                                    }
-                                    let mut st = new_stats();
-                                    st[DMG_P] = sim.stat(ci, EM) * 0.002;
-                                    Some(st)
-                                }),
-                            );
-                        }),
-                        83,
-                    );
-                }
-                sim.set_cd(idx, Action::Burst, 900);
-                sim.consume_energy(idx, 4);
-                let mut fr = init_abil_slice(93);
-                fr[ATTACK] = 92;
-                fr[SKILL] = 92;
-                fr[DASH] = 92;
-                fr[SWAP] = 90;
-                Ok(ActionInfo::abil(fr, 90, AnimState::Burst))
-            }
+            Action::Skill => Ok(self.skill(s, i, arg(p, "hold", 0) != 0, arg(p, "glide_cancel", 0) > 0)),
+            Action::Burst => Ok(self.burst(s, i)),
+            Action::HighPlunge if s.last_action.kind == Action::Skill => self.skill_plunge(s, i, p),
+            Action::LowPlunge if s.last_action.kind == Action::Skill => Err("cannot low_plunge after skill".into()),
             other => make_ability(other),
         }
     }

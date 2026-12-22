@@ -1,0 +1,70 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+lumineelectro char lvl=90/90 cons=3 talent=9,9,9;
+lumineelectro add weapon="dullblade" refine=1 lvl=70/70;
+lumineelectro add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+columbina char lvl=90/90 cons=0 talent=9,9,9;
+columbina add weapon="apprenticesnotes" refine=1 lvl=70/70;
+columbina add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+fischl char lvl=90/90 cons=0 talent=9,9,9;
+fischl add weapon="huntersbow" refine=1 lvl=70/70;
+fischl add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+nahida char lvl=90/90 cons=0 talent=9,9,9;
+nahida add weapon="apprenticesnotes" refine=1 lvl=70/70;
+nahida add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active lumineelectro;
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .lumineelectro.skill.ready { lumineelectro skill[max_amulets=5]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro walk;
+if .columbina.skill.ready { columbina skill; }
+if .columbina.burst.ready { columbina burst; }
+if .lumineelectro.skill.ready { lumineelectro skill[hits=2]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro attack; lumineelectro charge;
+fischl attack:3;
+if .fischl.burst.ready { fischl burst; }
+if .lumineelectro.skill.ready { lumineelectro skill[amulet_delay=1]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro attack; lumineelectro charge;
+lumineelectro jump;
+if .fischl.skill.ready { fischl skill; }
+if .nahida.skill.ready { nahida skill; }
+if .nahida.burst.ready { nahida burst; }
+if .lumineelectro.skill.ready { lumineelectro skill[max_amulets=5]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro jump;
+lumineelectro dash;
+if .fischl.skill.ready { fischl skill; }
+if .columbina.skill.ready { columbina skill; }
+if .nahida.skill.ready { nahida skill; }
+if .lumineelectro.skill.ready { lumineelectro skill[hits=0]; }
+lumineelectro dash;
+if .columbina.skill.ready { columbina skill; }
+if .columbina.burst.ready { columbina burst; }
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .lumineelectro.skill.ready { lumineelectro skill; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro jump;
+lumineelectro jump;
+lumineelectro attack; lumineelectro charge;
+lumineelectro walk;
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .lumineelectro.skill.ready { lumineelectro skill[hits=5]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro walk;
+columbina attack:1;
+if .lumineelectro.skill.ready { lumineelectro skill[hits=2]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }
+lumineelectro walk;
+lumineelectro attack; lumineelectro charge;
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .lumineelectro.skill.ready { lumineelectro skill[max_amulets=2]; }
+if .lumineelectro.burst.ready { lumineelectro burst; }

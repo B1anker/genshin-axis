@@ -1,21 +1,3 @@
-// Cyno C0 port.
-// Notes / approximations:
-// - Cyno's C0 kit uses the default "revelation" character param (true), so
-//   tapping the Skill outside of Pactsworn Pathclearer also enters the state
-//   for 379f, matching the Go engine.
-// - Go tracks separate normal counters for normal and burst mode. Both are
-//   stored in kit vars and mirrored into the core normal counter for charge
-//   validation / conditions.
-// - The Skill readiness override (SpecialSkill cooldown during burst), burst
-//   Charge validity, cooldown reset/reduction mirroring and the A1 dash
-//   extension are wired through the core kit hooks and Dash action.
-// - Duststalker Bolt uses the core CynoBolt ICD group (150f reset, element
-//   and damage sequences).
-// - Radiance: Stellar-Conduct: with the default revelation param active and
-//   the polestar-field status on Cyno, the Endseer Duststalker Bolts become
-//   Direct Stellar-Conduct hits (mult 2.0, ignore DEF, flat EM * 6). C1+ and
-//   the C6 Starsame bolt are not ported (cons 0 fixtures).
-
 use std::collections::HashMap;
 
 use axis_core::action::*;
@@ -28,7 +10,9 @@ use axis_data::talents::cyno as T;
 use axis_gcsl::attr::*;
 
 use super::particle_cb;
-use crate::common::*;
+use crate::kit::*;
+
+const C1_REV: &str = "cyno-together-we-rise";
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -91,8 +75,12 @@ fn extend_status(sim: &mut Sim, idx: usize, key: &str, ext: i32) -> bool {
     }
 }
 
-fn is_stellar_radiance(sim: &Sim, idx: usize) -> bool {
+fn revelation(sim: &Sim, idx: usize) -> bool {
     *sim.chars[idx].params.get("revelation").unwrap_or(&1) > 0
+}
+
+fn is_stellar_radiance(sim: &Sim, idx: usize) -> bool {
+    revelation(sim, idx)
         && sim.mod_active(idx, POLESTAR_FIELD_KEY)
 }
 
@@ -118,28 +106,142 @@ fn renewal_burst_mod(sim: &mut Sim, idx: usize, dur: i32) {
 }
 
 fn reset_counters(sim: &mut Sim, idx: usize) {
-    sim.set_var(idx, "normal", 0.0);
+    sim.chars[idx].normal_counter = 0;
     sim.set_var(idx, "normal_b", 0.0);
 }
 
+/// The burst state counts its own normal attacks.
 fn advance_counter(sim: &mut Sim, idx: usize) {
-    let burst = sim.mod_active(idx, "cyno-q");
-    let n = if burst {
-        let mut n = sim.ivar(idx, "normal_b") + 1;
-        if n >= 5 {
-            n = 0;
-        }
+    if on(sim, idx, "cyno-q") {
+        let n = (sim.ivar(idx, "normal_b") + 1) % 5;
         sim.set_var(idx, "normal_b", n as f64);
-        n
     } else {
-        let mut n = sim.ivar(idx, "normal") + 1;
-        if n >= 4 {
-            n = 0;
+        advance_normal(sim, idx);
+    }
+}
+
+fn c1(sim: &mut Sim, idx: usize) {
+    stat_fn(sim, idx, "cyno-c1", 600, ATK_SPD, |s| (s.anim_state == AnimState::NormalAttack).then(|| sv(&[(ATK_SPD, 0.2)])));
+}
+
+/// Entering Pactsworn Pathclearer: C1's EM share for the radiance team and C2's stacks.
+fn on_pactsworn(sim: &mut Sim, idx: usize, dur: i32) {
+    let cons = sim.chars[idx].cons;
+    if cons >= 1 && is_stellar_radiance(sim, idx) {
+        stat(sim, idx, C1_REV, dur, &[(EM, 200.0)]);
+    }
+    if cons >= 2 && revelation(sim, idx) {
+        sim.set_var(idx, "c2_rev", 0.0);
+    }
+}
+
+fn c6_stacks(sim: &mut Sim, idx: usize) {
+    if sim.chars[idx].cons >= 6 {
+        st(sim, idx, "cyno-c6", 480);
+        let n = (sim.ivar(idx, "c6_stacks") + 4).min(8);
+        sim.set_var(idx, "c6_stacks", n as f64);
+    }
+}
+
+/// C2 and C6 callbacks of his normal attacks.
+fn cons_cbs(sim: &Sim, idx: usize) -> Vec<AttackCallback> {
+    let mut cbs = Vec::new();
+    let cons = sim.chars[idx].cons;
+    if cons >= 2 {
+        cbs.push(on_enemy_cb(move |s| {
+            if !icd(s, idx, "cyno-c2-icd", 6) {
+                return;
+            }
+            let n = if on(s, idx, "cyno-c2") { s.ivar(idx, "c2_stacks") } else { 0 };
+            s.set_var(idx, "c2_stacks", (n + 1).min(5) as f64);
+            stat_fn(s, idx, "cyno-c2", 240, ELECTRO_P, move |s| Some(sv(&[(ELECTRO_P, 0.1 * s.var(idx, "c2_stacks"))])));
+        }));
+    }
+    if cons >= 6 && sim.ivar(idx, "c6_stacks") > 0 && on(sim, idx, "cyno-c6") && on(sim, idx, "cyno-q") {
+        cbs.push(on_enemy_cb(move |s| {
+            if s.ivar(idx, "c6_stacks") == 0 || !on(s, idx, "cyno-c6") || !icd(s, idx, "cyno-c6-icd", 24) {
+                return;
+            }
+            s.add_var(idx, "c6_stacks", -1.0);
+            let direct = revelation(s, idx) && on(s, idx, C1_REV);
+            let ai = bolt(s, idx, direct, true);
+            let ap = s.pat_circle_player_to_primary(0.3);
+            s.queue_attack(ai, ap, 0, 0, Vec::new());
+        }));
+    }
+    cbs
+}
+
+/// Duststalker Bolt and C6's reskin of it.
+fn bolt(sim: &Sim, idx: usize, stellar: bool, c6: bool) -> AttackInfo {
+    let name = if c6 { "Raiment: Just Scales (C6)" } else { "Duststalker Bolt" };
+    let a4 = if sim.chars[idx].ascension >= 4 { sim.stat(idx, EM) } else { 0.0 };
+    if stellar {
+        let mut ai = AttackInfo::new(idx, &format!("{name} (Stellar-Conduct)"), tag::DIRECT_STELLAR_CONDUCT, Element::Electro);
+        ai.strike_type = StrikeType::Slash;
+        ai.mult = 2.0;
+        ai.ignore_def_percent = 1.0;
+        ai.flat_dmg = a4 * 6.0;
+        return ai;
+    }
+    let mut ai = attack_info(idx, name, tag::ELEMENTAL_ART_HOLD, Element::Electro, 1.0);
+    ai.icd_tag = icd_tag::ELEMENTAL_ART;
+    ai.strike_type = StrikeType::Slash;
+    ai.flat_dmg = a4 * 2.5;
+    if c6 {
+        ai.is_deployable = true;
+    } else {
+        ai.icd_group = icd_group::CYNO_BOLT;
+    }
+    ai
+}
+
+fn c2_init(sim: &mut Sim, idx: usize) {
+    sim.events.subscribe_enemy_hit(
+        "cyno-c2-revelation",
+        Rc::new(move |s, _, ae| {
+            let a = ae.info.actor_index;
+            if [tag::NORMAL, tag::EXTRA].contains(&ae.info.attack_tag) && on(s, a, C1_REV) && icd(s, a, "cyno-c2-revelation-icd", 6) {
+                let n = (s.ivar(idx, "c2_rev") + 1).min(5);
+                s.set_var(idx, "c2_rev", n as f64);
+            }
+        }),
+    );
+    for c in all(sim) {
+        react(sim, c, "cyno-c2-revelation", -1, move |s, ai| {
+            if ai.attack_tag == tag::DIRECT_STELLAR_CONDUCT && on(s, c, C1_REV) {
+                0.16 * s.var(idx, "c2_rev")
+            } else {
+                0.0
+            }
+        });
+    }
+}
+
+fn c4_init(sim: &mut Sim, idx: usize) {
+    const KINDS: &[&str] = &[
+        "overload", "electrocharged", "lunarcharged", "superconduct", "stellar-conduct", "quicken", "aggravate", "hyperbloom", "swirl-electro",
+    ];
+    on_react(sim, KINDS, "cyno-c4", move |s, r| {
+        if r.enemy.is_none() && r.kind != "hyperbloom" {
+            return;
         }
-        sim.set_var(idx, "normal", n as f64);
-        n
-    };
-    sim.chars[idx].normal_counter = n;
+        if r.actor != idx {
+            if revelation(s, idx) && on(s, r.actor, C1_REV) && icd(s, idx, "cyno-c4-revelation-icd", 18 * 60) {
+                energy(s, idx, "cyno-c4-revelation", 20.0);
+            }
+            return;
+        }
+        if !on(s, idx, "cyno-q") || s.ivar(idx, "c4_count") > 4 {
+            return;
+        }
+        s.add_var(idx, "c4_count", 1.0);
+        for c in all(s) {
+            if c != idx {
+                energy(s, c, "cyno-c4", 3.0);
+            }
+        }
+    });
 }
 
 fn try_burst_pp_slide(sim: &mut Sim, idx: usize, hitmark: i32) {
@@ -147,7 +249,7 @@ fn try_burst_pp_slide(sim: &mut Sim, idx: usize, hitmark: i32) {
     if duration > 0 && duration < hitmark {
         let add = hitmark - duration + 1;
         extend_status(sim, idx, "cyno-q", add);
-        extend_status(sim, idx, "cyno-together-we-rise", add);
+        extend_status(sim, idx, C1_REV, add);
     }
 }
 
@@ -164,12 +266,14 @@ fn a1(sim: &mut Sim, idx: usize, src: i32) {
 }
 
 fn revelation_on_skill(sim: &mut Sim, idx: usize) {
-    if *sim.chars[idx].params.get("revelation").unwrap_or(&1) <= 0 {
+    if !revelation(sim, idx) {
         return;
     }
     if sim.mod_active(idx, "cyno-q") {
         return;
     }
+    sim.set_var(idx, "c4_count", 0.0);
+    sim.set_var(idx, "c6_stacks", 0.0);
     let f = sim.f;
     renewal_burst_mod(sim, idx, 379);
     sim.set_var(idx, "burst_src", f as f64);
@@ -178,6 +282,7 @@ fn revelation_on_skill(sim: &mut Sim, idx: usize) {
         let src = f;
         sim.queue_char_task(idx, Box::new(move |sim| a1(sim, idx, src)), 265);
     }
+    on_pactsworn(sim, idx, 379);
 }
 
 fn a1_buff(sim: &mut Sim, idx: usize) {
@@ -202,19 +307,36 @@ pub fn init(sim: &mut Sim, idx: usize) {
                     sim.delete_mod(idx, "cyno-q");
                     sim.delete_mod(idx, "cyno-a1");
                     sim.delete_mod(idx, "cyno-c6");
+                    sim.set_var(idx, "c6_stacks", 0.0);
                 }
             }
             reset_counters(sim, idx);
-            sim.chars[idx].normal_counter = 0;
         },
     );
+    let cons = sim.chars[idx].cons;
+    let rev = revelation(sim, idx);
+    if cons >= 1 && rev {
+        on_swap(sim, "cyno-c1-revelation", move |s, prev, next| {
+            let dur = s.mod_duration(idx, C1_REV);
+            if prev == idx && dur > 0 {
+                s.delete_mod(idx, C1_REV);
+                stat(s, next, C1_REV, dur, &[(EM, 200.0)]);
+            }
+        });
+    }
+    if cons >= 2 && rev {
+        c2_init(sim, idx);
+    }
+    if cons >= 4 {
+        c4_init(sim, idx);
+    }
 }
 
 fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     if sim.mod_active(idx, "cyno-q") {
         return attack_b(sim, idx);
     }
-    let n = sim.ivar(idx, "normal") as usize;
+    let n = sim.chars[idx].normal_counter as usize;
     let talent = char_talent(sim, idx, 0);
     for (i, &hm) in ATTACK_HITMARKS[n].iter().enumerate() {
         let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
@@ -236,7 +358,8 @@ fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
             2 => sim.pat_box_on_player(None, 2.2, 3.6),
             _ => sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 2.3),
         };
-        sim.queue_attack(ai, ap, hm, hm, Vec::new());
+        let cbs = cons_cbs(sim, idx);
+        sim.queue_attack(ai, ap, hm, hm, cbs);
     }
     let last = *ATTACK_HITMARKS[n].last().unwrap();
     let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
@@ -248,6 +371,7 @@ fn attack_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let n = sim.ivar(idx, "normal_b") as usize;
     let last = *ATTACKB_HITMARKS[n].last().unwrap();
     try_burst_pp_slide(sim, idx, last);
+    let cbs = cons_cbs(sim, idx);
     let talent = char_talent(sim, idx, 2);
     let flat = if sim.chars[idx].ascension >= 4 {
         sim.stat(idx, EM) * 1.5
@@ -286,10 +410,11 @@ fn attack_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         } else {
             sim.pat_circle_on_player(Some(Point::new(0.0, ATTACKB_OFFSET[n])), ATTACKB_RADIUS[n])
         };
+        let cbs = cbs.clone();
         sim.queue_char_task(
             idx,
             Box::new(move |sim| {
-                sim.queue_attack(ai, ap, 0, 0, Vec::new());
+                sim.queue_attack(ai, ap, 0, 0, cbs);
             }),
             hm,
         );
@@ -303,7 +428,6 @@ fn charge(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     if sim.mod_active(idx, "cyno-q") {
         return charge_b(sim, idx);
     }
-    reset_counters(sim, idx);
     let talent = char_talent(sim, idx, 0);
     let mut ai = AttackInfo::new(idx, "Charge Attack", tag::EXTRA, Element::Physical);
     ai.icd_tag = icd_tag::EXTRA_ATTACK;
@@ -326,7 +450,6 @@ fn charge(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 fn charge_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
-    reset_counters(sim, idx);
     try_burst_pp_slide(sim, idx, 27);
     let talent = char_talent(sim, idx, 2);
     let mut ai = AttackInfo::new(
@@ -359,7 +482,6 @@ fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     if sim.mod_active(idx, "cyno-q") {
         return skill_b(sim, idx);
     }
-    reset_counters(sim, idx);
     let talent = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(
         idx,
@@ -394,7 +516,6 @@ fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 fn skill_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
-    reset_counters(sim, idx);
     let talent = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(idx, "Mortuary Rite", tag::ELEMENTAL_ART, Element::Electro);
     ai.icd_tag = icd_tag::NONE;
@@ -422,47 +543,13 @@ fn skill_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         sim.queue_attack(ai, ap, 28, 28, vec![pc()]);
     } else {
         a1_buff(sim, idx);
+        if sim.chars[idx].cons >= 1 && on(sim, idx, "cyno-c1") {
+            c1(sim, idx);
+        }
+        c6_stacks(sim, idx);
         sim.queue_attack(ai, ap.clone(), 28, 28, vec![pc()]);
         let stellar = is_stellar_radiance(sim, idx);
-        let mut extra = if stellar {
-            let mut ai = AttackInfo::new(
-                idx,
-                "Duststalker Bolt (Stellar-Conduct)",
-                tag::DIRECT_STELLAR_CONDUCT,
-                Element::Electro,
-            );
-            ai.strike_type = StrikeType::Slash;
-            ai.mult = 2.0;
-            ai.ignore_def_percent = 1.0;
-            ai.flat_dmg = if sim.chars[idx].ascension >= 4 {
-                sim.stat(idx, EM) * 6.0
-            } else {
-                0.0
-            };
-            ai
-        } else {
-            let mut ai = AttackInfo::new(
-                idx,
-                "Duststalker Bolt",
-                tag::ELEMENTAL_ART_HOLD,
-                Element::Electro,
-            );
-            ai.icd_tag = icd_tag::ELEMENTAL_ART;
-            ai.icd_group = icd_group::CYNO_BOLT;
-            ai.strike_type = StrikeType::Slash;
-            ai.durability = 25.0;
-            ai.mult = 1.0;
-            ai.flat_dmg = if sim.chars[idx].ascension >= 4 {
-                sim.stat(idx, EM) * 2.5
-            } else {
-                0.0
-            };
-            ai
-        };
-        if stellar {
-            extra.icd_tag = icd_tag::NONE;
-            extra.icd_group = icd_group::DEFAULT;
-        }
+        let extra = bolt(sim, idx, stellar, false);
         let bolt_ap = sim.pat_circle_player_to_primary(0.3);
         for _ in 0..3 {
             sim.queue_attack(extra.clone(), bolt_ap.clone(), 28, 28, vec![pc()]);
@@ -470,7 +557,7 @@ fn skill_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     }
     if sim.ivar(idx, "burst_extension") < 2 {
         extend_status(sim, idx, "cyno-q", 240);
-        extend_status(sim, idx, "cyno-together-we-rise", 240);
+        extend_status(sim, idx, C1_REV, 240);
         sim.set_var(
             idx,
             "burst_extension",
@@ -487,8 +574,9 @@ fn skill_b(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
-    reset_counters(sim, idx);
-    sim.set_var(idx, "burst_extension", 0.0);
+    for k in ["burst_extension", "c4_count", "c6_stacks"] {
+        sim.set_var(idx, k, 0.0);
+    }
     let f = sim.f;
     renewal_burst_mod(sim, idx, 712);
     sim.set_var(idx, "burst_src", f as f64);
@@ -498,6 +586,11 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     }
     sim.set_cd(idx, Action::Burst, 1200);
     sim.consume_energy(idx, 3);
+    if sim.chars[idx].cons >= 1 {
+        c1(sim, idx);
+    }
+    on_pactsworn(sim, idx, 712);
+    c6_stacks(sim, idx);
     let mut fr = init_abil_slice(86);
     fr[ATTACK] = 84;
     fr[SKILL] = 84;
@@ -527,6 +620,10 @@ pub fn action(
                 sim.set_var(idx, "a1_extended", 1.0);
             }
             Ok(info)
+        }
+        Action::LowPlunge | Action::HighPlunge => {
+            let key = if sim.mod_active(idx, "cyno-q") { "cyno#burst" } else { "cyno" };
+            sim.plunge(idx, key, action, params, |_, _| {})
         }
         other => make_ability(other),
     }

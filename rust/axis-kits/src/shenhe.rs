@@ -84,8 +84,7 @@ fn a4_hold_buff(sim: &mut Sim, idx: usize) {
 impl CharacterKit for ShenheKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         if sim.chars[idx].cons >= 1 {
-            sim.chars[idx].cooldowns[Action::Skill.index()].max_charges = 2;
-            sim.chars[idx].cooldowns[Action::Skill.index()].charges = 2;
+            sim.set_num_charges(idx, Action::Skill, 2);
         }
         sim.add_pre_dmg_hook(
             &format!("shenhe-quill-hook-{idx}"),
@@ -197,7 +196,7 @@ impl CharacterKit for ShenheKit {
                         Box::new(move |sim| {
                             let mut snap = snap_for(sim, idx, &mut ai);
                             if sim.chars[idx].cons >= 4 && sim.mod_active(idx, "shenhe-c4") {
-                                snap.stats[DMG_P] += 0.05 * sim.ivar(idx, "c4_count") as f64;
+                                skill_bonus(&mut snap, idx, DMG_P, 0.05 * sim.ivar(idx, "c4_count") as f64);
                                 sim.set_var(idx, "c4_count", 0.0);
                                 sim.delete_mod(idx, "shenhe-c4");
                             }
@@ -248,7 +247,7 @@ impl CharacterKit for ShenheKit {
                         Box::new(move |sim| {
                             let mut snap = snap_for(sim, idx, &mut ai);
                             if sim.chars[idx].cons >= 4 && sim.mod_active(idx, "shenhe-c4") {
-                                snap.stats[DMG_P] += 0.05 * sim.ivar(idx, "c4_count") as f64;
+                                skill_bonus(&mut snap, idx, DMG_P, 0.05 * sim.ivar(idx, "c4_count") as f64);
                                 sim.set_var(idx, "c4_count", 0.0);
                                 sim.delete_mod(idx, "shenhe-c4");
                             }
@@ -385,6 +384,11 @@ impl CharacterKit for ShenheKit {
                 fr[WALK] = 98;
                 fr[SWAP] = 98;
                 Ok(ActionInfo::abil(fr, fr[DASH], AnimState::Burst))
+            }
+            Action::Charge => {
+                let mult = T::CHARGED[char_talent(sim, idx, 0)];
+                let frames = abil_frames(81, [(ATTACK, 48), (SKILL, 49), (BURST, 49), (DASH, 25), (JUMP, 25), (SWAP, 46)]);
+                Ok(spear_charge(sim, idx, mult, 0.0, 0.0, 25, frames, 25))
             }
             other => make_ability(other),
         }

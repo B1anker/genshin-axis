@@ -453,11 +453,11 @@ impl CharacterKit for PruneKit {
         let lha_w = last_hit_abil.clone();
         sim.events.subscribe_enemy_hit(
             "prune-track-abil",
-            Rc::new(RefCell::new(move |_sim: &mut Sim, _enemy: usize, ae: &mut AttackEvent| {
+            Rc::new(move |_sim: &mut Sim, _enemy: usize, ae: &mut AttackEvent| {
                 if ae.info.actor_index == idx {
                     *lha_w.borrow_mut() = ae.info.abil.clone();
                 }
-            })),
+            }),
         );
 
         // Skill recast trigger on initial Skill Swirl.

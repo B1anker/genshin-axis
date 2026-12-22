@@ -7,6 +7,9 @@ use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_gcsl::attr::*;
 
+/// Go `player.ErrInvalidChargeAction`.
+pub const NEEDS_ATTACK: &str = "need to use attack right before charge";
+
 pub fn total_atk(sim: &Sim, idx: usize) -> f64 {
     let base = sim.stat(idx, BASE_ATK);
     let atkp = sim.stat(idx, ATKP);
@@ -107,11 +110,9 @@ pub fn char_talent(sim: &Sim, idx: usize, which: usize) -> usize {
     sim.chars[idx].talent_lvl(which)
 }
 
-pub fn make_ability(action: Action) -> Result<ActionInfo, String> {
-    Err(format!(
-        "action {} not implemented for prototype team",
-        action.name()
-    ))
+/// Fallback for actions a kit does not define; see `UNHANDLED_ACTION`.
+pub fn make_ability(_action: Action) -> Result<ActionInfo, String> {
+    Err(UNHANDLED_ACTION.into())
 }
 
 /// Standard one-particle-generation-per-skill callback used by the ported kits.
@@ -234,4 +235,70 @@ pub fn set_infusion(sim: &mut Sim, idx: usize, key: &str, element: Element, dura
         ignore_override: false,
         can_be_overridden: true,
     });
+}
+
+/// Shared sprint passive: 20% less dash stamina while its owner is alive. The key is shared, so
+/// two owners do not stack.
+pub fn utility_dash(sim: &mut Sim, idx: usize) {
+    sim.add_stam_percent_mod(
+        "utility-dash",
+        -1,
+        Box::new(move |sim, a| {
+            if a == Action::Dash && sim.chars[idx].hp_ratio > 0.0 {
+                (-0.2, false)
+            } else {
+                (0.0, false)
+            }
+        }),
+    );
+}
+
+/// `frames.InitAbilSlice(animation)` with overrides.
+pub const fn abil_frames<const N: usize>(animation: i32, set: [(usize, i32); N]) -> [i32; FRAMES_LEN] {
+    with_frames([animation; FRAMES_LEN], set)
+}
+/// `frames.InitNormalCancelSlice(hitmark, animation)` with overrides.
+pub const fn normal_frames<const N: usize>(hitmark: i32, animation: i32, set: [(usize, i32); N]) -> [i32; FRAMES_LEN] {
+    with_frames(init_normal_cancel_slice(hitmark, animation), set)
+}
+const fn with_frames<const N: usize>(mut f: [i32; FRAMES_LEN], set: [(usize, i32); N]) -> [i32; FRAMES_LEN] {
+    let mut i = 0;
+    while i < N {
+        f[set[i].0] = set[i].1;
+        i += 1;
+    }
+    f
+}
+/// Go `TraceSkillBonus`: raise a snapshotted stat and record where the bonus came from.
+pub fn skill_bonus(snap: &mut Snapshot, idx: usize, stat: usize, amount: f64) {
+    snap.stats[stat] += amount;
+    let mut v = new_stats();
+    v[stat] = amount;
+    snap.trace_stats_owned("skill-snapshot", "skill", Some(idx), &v);
+}
+/// Integer action parameter with a default.
+pub fn arg(params: &std::collections::HashMap<String, i32>, key: &str, default: i32) -> i32 {
+    params.get(key).copied().unwrap_or(default)
+}
+/// Give an attack its hitlag: `halt` in seconds.
+pub fn hitlag(ai: &mut AttackInfo, halt: f64, factor: f64, defense_halt: bool) {
+    ai.hitlag_halt_frames = halt * 60.0;
+    ai.hitlag_factor = factor;
+    ai.can_be_defense_halted = defense_halt;
+}
+
+/// The usual polearm charged attack: a small circle at the primary target. `halt` is in seconds.
+pub fn spear_charge(sim: &mut Sim, idx: usize, mult: f64, flat: f64, halt: f64, hitmark: i32, frames: [i32; FRAMES_LEN], cancel: i32) -> ActionInfo {
+    let mut ai = AttackInfo::new(idx, "Charge", tag::EXTRA, Element::Physical);
+    ai.icd_tag = icd_tag::EXTRA_ATTACK;
+    ai.icd_group = icd_group::POLE_EXTRA_ATTACK;
+    ai.strike_type = StrikeType::Spear;
+    ai.durability = 25.0;
+    ai.mult = mult;
+    ai.flat_dmg = flat;
+    hitlag(&mut ai, halt, 0.01, true);
+    ai.is_deployable = true;
+    let ap = sim.pat_circle_player_to_primary(0.8);
+    sim.queue_attack(ai, ap, hitmark, hitmark, Vec::new());
+    ActionInfo::abil(frames, cancel, AnimState::ChargeAttack)
 }

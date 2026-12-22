@@ -1,15 +1,5 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
+use crate::kit::*;
 use axis_data::talents::diluc as T;
-use axis_gcsl::attr::*;
-
-use crate::common::*;
 
 pub struct DilucKit;
 
@@ -70,35 +60,6 @@ const BURST_FRAMES: [i32; FRAMES_LEN] = {
     t
 };
 
-const LOW_PLUNGE_HITMARK: i32 = 36;
-const HIGH_PLUNGE_HITMARK: i32 = 40;
-const COLLISION_HITMARK: i32 = LOW_PLUNGE_HITMARK - 6;
-const LOW_PLUNGE_POISE_DMG: f64 = 150.0;
-const LOW_PLUNGE_RADIUS: f64 = 3.0;
-const HIGH_PLUNGE_POISE_DMG: f64 = 200.0;
-const HIGH_PLUNGE_RADIUS: f64 = 5.0;
-
-const LOW_PLUNGE_FRAMES: [i32; FRAMES_LEN] = {
-    let mut t = init_abil_slice(78);
-    t[ATTACK] = 49;
-    t[SKILL] = 50;
-    t[BURST] = 49;
-    t[DASH] = LOW_PLUNGE_HITMARK;
-    t[JUMP] = 77;
-    t[SWAP] = 59;
-    t
-};
-
-const HIGH_PLUNGE_FRAMES: [i32; FRAMES_LEN] = {
-    let mut t = init_abil_slice(81);
-    t[ATTACK] = 51;
-    t[SKILL] = 53;
-    t[BURST] = 51;
-    t[DASH] = HIGH_PLUNGE_HITMARK;
-    t[SWAP] = 63;
-    t
-};
-
 fn particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy {
@@ -134,27 +95,6 @@ fn activate_c4(sim: &mut Sim, idx: usize) {
     );
 }
 
-fn apply_burst_infusion_if_active(sim: &Sim, idx: usize, ai: &mut AttackInfo, hitmark: i32) {
-    // Diluc's burst Pyro infusion cannot be overridden and is hitlag-extended via BURST_BUFF_KEY.
-    if sim.mod_duration(idx, BURST_BUFF_KEY) > hitmark {
-        ai.element = Element::Pyro;
-        ai.ignore_infusion = true;
-    }
-}
-
-fn plunge_collision(sim: &mut Sim, idx: usize, delay: i32) {
-    let talent = char_talent(sim, idx, 0);
-    let mut ai = AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Physical);
-    ai.icd_tag = icd_tag::NONE;
-    ai.icd_group = icd_group::DEFAULT;
-    ai.strike_type = StrikeType::Slash;
-    ai.durability = 0.0;
-    ai.mult = T::COLLISION[talent];
-    apply_burst_infusion_if_active(sim, idx, &mut ai, delay);
-    let ap = sim.pat_circle_on_player(None, 1.0);
-    sim.queue_attack(ai, ap, delay, delay, Vec::new());
-}
-
 impl CharacterKit for DilucKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         if sim.chars[idx].cons >= 1 && sim.flags.damage_mode {
@@ -178,7 +118,21 @@ impl CharacterKit for DilucKit {
                 }),
             );
         }
-        // Note: C2 (OnPlayerHit ATK%/ATK SPD stacks) is not wired because axis-core has no EV_PLAYER_HIT event.
+        if sim.chars[idx].cons >= 2 {
+            let stacks = var(0);
+            on_player_hit(sim, "diluc-c2", move |sim, target| {
+                if target == idx && !on(sim, idx, "diluc-c2-icd") {
+                    let n = stack(sim, idx, "diluc-c2", &stacks, 3) as f64;
+                    stat(sim, idx, "diluc-c2", 600, &[(ATKP, 0.1 * n), (ATK_SPD, 0.05 * n)]);
+                }
+            });
+        }
+        // The burst's infusion cannot be overridden.
+        sim.chars[idx].on_snapshot = Some(Rc::new(move |sim, ai, _| {
+            if sim.mod_active(idx, BURST_BUFF_KEY) && NACAPL.contains(&ai.attack_tag) {
+                ai.element = Element::Pyro;
+            }
+        }));
         Ok(())
     }
 
@@ -208,7 +162,7 @@ impl CharacterKit for DilucKit {
         sim: &mut Sim,
         idx: usize,
         action: Action,
-        params: &HashMap<String, i32>,
+        _params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
@@ -230,7 +184,6 @@ impl CharacterKit for DilucKit {
                 ai.hitlag_factor = 0.01;
                 ai.hitlag_halt_frames = ATTACK_HITLAG[n] * 60.0;
                 ai.can_be_defense_halted = true;
-                apply_burst_infusion_if_active(sim, idx, &mut ai, hitmark);
 
                 let off = Some(Point::new(0.0, ATTACK_OFFSETS[n]));
                 let ap = if n == 1 || n == 3 {
@@ -355,15 +308,6 @@ impl CharacterKit for DilucKit {
                 } else {
                     sim.add_status(idx, BURST_BUFF_KEY, duration, true);
                 }
-                sim.add_char_infusion(
-                    idx,
-                    BURST_BUFF_KEY,
-                    Element::Pyro,
-                    vec![tag::NORMAL, tag::PLUNGE, tag::EXTRA],
-                    duration,
-                    true,
-                );
-
                 sim.add_task(
                     Box::new(move |sim| {
                         let tq = char_talent(sim, idx, 2);
@@ -425,60 +369,6 @@ impl CharacterKit for DilucKit {
                 sim.set_cd_with_delay(idx, Action::Burst, 720, 14);
 
                 Ok(ActionInfo::abil(BURST_FRAMES, BURST_FRAMES[SWAP], AnimState::Burst))
-            }
-            Action::Dash => Ok(sim.default_dash(idx, params)),
-            Action::Jump => Ok(sim.default_jump(idx)),
-            Action::LowPlunge => {
-                let airborne = sim.airborne;
-                sim.airborne = AirborneSource::Grounded;
-                if airborne == AirborneSource::Grounded {
-                    return Err("low_plunge can only be used while airborne".into());
-                }
-                if params.get("collision").copied().unwrap_or(0) > 0 {
-                    plunge_collision(sim, idx, COLLISION_HITMARK);
-                }
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = AttackInfo::new(idx, "Low Plunge", tag::PLUNGE, Element::Physical);
-                ai.icd_tag = icd_tag::NONE;
-                ai.icd_group = icd_group::DEFAULT;
-                ai.strike_type = StrikeType::Blunt;
-                ai.poise_dmg = LOW_PLUNGE_POISE_DMG;
-                ai.durability = 25.0;
-                ai.mult = T::LOWPLUNGE[talent];
-                apply_burst_infusion_if_active(sim, idx, &mut ai, LOW_PLUNGE_HITMARK);
-                let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), LOW_PLUNGE_RADIUS);
-                sim.queue_attack(ai, ap, LOW_PLUNGE_HITMARK, LOW_PLUNGE_HITMARK, Vec::new());
-                Ok(ActionInfo::abil(
-                    LOW_PLUNGE_FRAMES,
-                    LOW_PLUNGE_FRAMES[DASH],
-                    AnimState::PlungeAttack,
-                ))
-            }
-            Action::HighPlunge => {
-                let airborne = sim.airborne;
-                sim.airborne = AirborneSource::Grounded;
-                if airborne == AirborneSource::Grounded {
-                    return Err("high_plunge can only be used while airborne".into());
-                }
-                if params.get("collision").copied().unwrap_or(0) > 0 {
-                    plunge_collision(sim, idx, COLLISION_HITMARK);
-                }
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = AttackInfo::new(idx, "High Plunge", tag::PLUNGE, Element::Physical);
-                ai.icd_tag = icd_tag::NONE;
-                ai.icd_group = icd_group::DEFAULT;
-                ai.strike_type = StrikeType::Blunt;
-                ai.poise_dmg = HIGH_PLUNGE_POISE_DMG;
-                ai.durability = 25.0;
-                ai.mult = T::HIGHPLUNGE[talent];
-                apply_burst_infusion_if_active(sim, idx, &mut ai, HIGH_PLUNGE_HITMARK);
-                let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), HIGH_PLUNGE_RADIUS);
-                sim.queue_attack(ai, ap, HIGH_PLUNGE_HITMARK, HIGH_PLUNGE_HITMARK, Vec::new());
-                Ok(ActionInfo::abil(
-                    HIGH_PLUNGE_FRAMES,
-                    HIGH_PLUNGE_FRAMES[DASH],
-                    AnimState::PlungeAttack,
-                ))
             }
             other => make_ability(other),
         }

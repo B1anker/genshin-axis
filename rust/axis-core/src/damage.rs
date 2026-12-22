@@ -12,9 +12,6 @@ impl Sim {
     }
 
     pub fn make_snapshot(&mut self, idx: usize, ai: &mut AttackInfo) -> Snapshot {
-        if let Some(kit) = self.chars[idx].kit.as_ref() {
-            kit.snapshot(self, idx, ai);
-        }
         let orig_ele = ai.element;
         let snap_log = if self.debug {
             let evt = self.log_new("snapshot", idx as i32, ai.abil.clone());
@@ -99,6 +96,9 @@ impl Sim {
             }
         }
         snap.logs = debug_pairs;
+        if let Some(f) = &self.chars[idx].on_snapshot {
+            f(self, ai, &mut snap);
+        }
         snap
     }
 
@@ -221,9 +221,8 @@ impl Sim {
         if cr < 0.0 { cr = 0.0; }
         if cr > 1.0 { cr = 1.0; }
         let active = self.active;
-        let (char_stats, _) = self.trace_stats_collect(active);
         let def_ign = info.ignore_def_percent.min(1.0);
-        let def = char_stats[DEF] * (1.0 - def_ign);
+        let def = self.char_total_def(active) * (1.0 - def_ign);
         let snap_lvl = ae.snapshot.char_lvl as f64;
         let defmod = 1.0 - def / (def + 5.0 * snap_lvl + 500.0);
         damage *= defmod;
@@ -245,11 +244,14 @@ impl Sim {
             damage *= info.amp_mult * (1.0 + em_bonus + react_bonus);
         }
         let amp_total = info.amp_mult * (1.0 + em_bonus + react_bonus);
-        let grp_mult = 1.0;
-        let elev = info.elevation;
-        damage *= 1.0 + elev;
+        let grp_mult = if info.source_is_sim {
+            1.0
+        } else {
+            self.player_damage_mult(info.icd_tag, info.icd_group, info.actor_index)
+        };
+        damage *= grp_mult;
         let damage_pre_shield = damage;
-        let damage_after = damage;
+        let damage_after = self.shields_on_damage(active, damage, info.element);
         if self.debug {
             let evt = self.log_new("damage", info.actor_index as i32, info.abil.clone());
             self.log_w(evt, "target", 0);
@@ -323,7 +325,7 @@ impl Sim {
             self.log_w(calc, "target", 0);
         }
         if damage_after > 0.0 {
-            self.drain_hp(active, &info.abil, damage_after);
+            self.drain_hp_from(active, &info.abil, damage_after, true);
         }
     }
 
@@ -363,6 +365,10 @@ impl Sim {
             actor: ae.info.actor_index,
             attack_tag: ae.info.attack_tag,
             durability: ae.info.durability,
+            // Raiden's shockwaves are burst damage.
+            plunge: ae.info.attack_tag == tag::PLUNGE
+                || ae.info.abil.contains("Low Plunge")
+                || ae.info.abil.contains("High Plunge"),
         });
         if ae.attack_sequence == 0 {
             ae.attack_sequence = self.next_attack_sequence();
@@ -442,6 +448,7 @@ impl Sim {
                     Some(e) => (e, self.enemies[e].key),
                     None => (0, 0),
                 };
+                self.emit(Event::React { kind: "hyperbloom", enemy: None, actor, attack_tag: atk.info.attack_tag, element: atk.info.element });
                 self.emit(Event::Hyperbloom {
                     enemy: hb_enemy,
                     enemy_key: hb_key,
@@ -484,6 +491,7 @@ impl Sim {
             }
             Element::Pyro => {
                 self.gadgets[g].alive = false;
+                self.emit(Event::React { kind: "burgeon", enemy: None, actor, attack_tag: atk.info.attack_tag, element: atk.info.element });
                 if self.debug {
                     let eidx = self.log_new("element", actor as i32, "burgeon triggered");
                     self.log_w(eidx, "dendro_core_char", core_char as i64);
@@ -532,11 +540,17 @@ impl Sim {
         best
     }
 
+    /// Attack modifiers only read the simulation; one that has to change it does so through this.
+    pub fn after_mods(&self, f: impl FnOnce(&mut Sim) + 'static) {
+        self.after_mods.borrow_mut().push(Box::new(f));
+    }
+
     pub fn apply_attack_mods(&mut self, actor: usize, ae: &mut AttackEvent, enemy_key: i32, enemy_is_enemy: bool) -> Vec<serde_json::Value> {
         let mut debug = Vec::new();
         if tag::is_reaction(ae.info.attack_tag) && !tag::is_direct(ae.info.attack_tag) {
             return debug;
         }
+        ae.info.snapshot_frame = ae.snapshot.source_frame;
         let active: Vec<(String, i32, Option<Stats>, Option<usize>)> = {
             let mods = &self.chars[actor].mods;
             let mut out = Vec::new();
@@ -549,7 +563,19 @@ impl Sim {
             }
             out
         };
+        // Expired ones go, so that one added again later moves to the end.
+        let now = self.f;
+        self.chars[actor].mods.retain(|m| !matches!(m.kind, ModKind::Attack(_)) || m.active(now));
+        for f in self.after_mods.take() {
+            f(self);
+        }
         for (key, exp, vals, owner) in active {
+            // The one attack mod that adds flat damage instead of stats.
+            if key == "xilonen-c6" && matches!(ae.info.attack_tag, tag::NORMAL | tag::PLUNGE) && ae.info.is_nightsoul() {
+                let actor = ae.info.actor_index;
+                let def = self.char_total_def(actor);
+                ae.info.flat_dmg += ae.info.trace_scale(self.tracing, &key, "attack", actor, "def", def, 3.0, None);
+            }
             let status = match &vals {
                 Some(st) => {
                     let mut v = vec!["status: added".to_string(), format!("expiry_frame: {exp}")];
@@ -751,6 +777,9 @@ impl Sim {
         } else {
             crate::log::NO_LOG
         };
+        if self.enemies[e].aura_dura(mod_key::FROZEN) > ZERO_DUR {
+            ae.info.no_impulse = true;
+        }
         let (dmg, crit) = self.enemy_attack_calc(e, ae, grp_mult, calc_idx, log_idx);
         if log_idx != crate::log::NO_LOG {
             self.log_w(log_idx, "damage", dmg);
@@ -782,6 +811,8 @@ impl Sim {
         let catalyzed_type = ae.info.catalyzed_type;
         let nightsoul = ae.info.is_nightsoul();
         let trace_queued = log_idx != crate::log::NO_LOG && self.tracing && !ae.reacted && ae.info.durability > 0.0 && ae.info.element != Element::Physical;
+        let weak_point = ae.info.hit_weak_point;
+        let no_impulse = ae.info.no_impulse;
         let ae_for_task = ae.clone();
         self.add_task(
             Box::new(move |sim: &mut Sim| {
@@ -799,6 +830,8 @@ impl Sim {
                     sim.log_w(log_idx, "actual_damage", actual);
                 }
                 sim.total_damage += actual;
+                let st = &ae_for_task.snapshot.stats;
+                let total_atk = st[BASE_ATK] * (1.0 + st[ATKP]) + st[ATK];
                 sim.emit(Event::EnemyDamage {
                     enemy: e,
                     enemy_key,
@@ -817,6 +850,9 @@ impl Sim {
                     catalyzed,
                     catalyzed_type,
                     nightsoul,
+                    weak_point,
+                    no_impulse,
+                    total_atk,
                 });
                 let cb = AttackCB {
                     target_key: enemy_key,
@@ -873,7 +909,57 @@ impl Sim {
                 self.apply_hitlag_enemy(e, ae.info.hitlag_factor, dur);
             }
         }
+
+        let (drop_count, drop_ele) = self.try_hp_drop_particle(e);
+        if drop_count > 0.0 {
+            self.queue_particle("hp_drop", drop_count, drop_ele, 100);
+        }
+
         (damage, crit)
+    }
+
+    fn try_hp_drop_particle(&mut self, e: usize) -> (f64, Element) {
+        const PARTICLE_ID_TO_ELE: [Element; 8] = [
+            Element::NoElement,
+            Element::Pyro,
+            Element::Hydro,
+            Element::Dendro,
+            Element::Electro,
+            Element::Anemo,
+            Element::Cryo,
+            Element::Geo,
+        ];
+        let en = &mut self.enemies[e];
+        if let Some(drops) = en.particle_drops {
+            let idx = en.particle_drop_index as usize;
+            if idx >= drops.len() {
+                return (0.0, Element::NoElement);
+            }
+            let info = &drops[idx];
+            if en.max_hp > 0.0 && (en.hp / en.max_hp) > info.hp_percent {
+                return (0.0, Element::NoElement);
+            }
+            en.particle_drop_index += 1;
+            if info.drop_id <= 22010000 || info.drop_id >= 22010100 {
+                return (0.0, Element::NoElement);
+            }
+            let count = (info.drop_id / 10) % 10;
+            if count <= 0 {
+                return (0.0, Element::NoElement);
+            }
+            let ele = PARTICLE_ID_TO_ELE.get((info.drop_id % 10) as usize).copied().unwrap_or(Element::NoElement);
+            return (count as f64, ele);
+        }
+        if en.particle_drop_threshold <= 0.0 {
+            return (0.0, Element::NoElement);
+        }
+        let next = (en.damage_taken / en.particle_drop_threshold) as i32;
+        if next <= en.last_particle_drop {
+            return (0.0, Element::NoElement);
+        }
+        let count = next - en.last_particle_drop;
+        en.last_particle_drop = next;
+        (en.particle_drop_count * count as f64, en.particle_element)
     }
 
     pub fn enemy_calc(&mut self, e: usize, ae: &mut AttackEvent, grp_mult: f64, calc_idx: usize, log_idx: usize) -> (f64, bool) {
@@ -944,9 +1030,14 @@ impl Sim {
         let em = ae.snapshot.stats[EM];
         let mut em_bonus = 0.0;
         let mut react_bonus = 0.0;
+        let mut react_sources = if calc_idx != crate::log::NO_LOG && ae.info.amped {
+            Some(serde_json::Map::new())
+        } else {
+            None
+        };
         if ae.info.amped {
             em_bonus = (2.78 * em) / (1400.0 + em);
-            react_bonus = self.react_bonus(ae.info.actor_index, &ae.info);
+            react_bonus = self.react_bonus_traced(ae.info.actor_index, &ae.info, react_sources.as_mut());
             damage *= ae.info.amp_mult * (1.0 + em_bonus + react_bonus);
         }
         let amp_total = ae.info.amp_mult * (1.0 + em_bonus + react_bonus);
@@ -965,8 +1056,8 @@ impl Sim {
             let avg = (1.0 - cr) * precritdmg + cr * precritdmg * (1.0 + cd);
             let l = calc_idx;
             let w = |sim: &mut Sim, k: &str, v: serde_json::Value| sim.log_w(l, k, v);
-            if info.amped {
-                w(self, "reaction_mods", serde_json::json!(self.react_bonus_sources(info.actor_index, &info)));
+            if let Some(sources) = react_sources {
+                w(self, "reaction_mods", serde_json::Value::Object(sources));
             }
             w(self, "src_frame", serde_json::json!(src_frame));
             w(self, "damage_grp_mult", serde_json::json!(grp_mult));
@@ -1357,12 +1448,13 @@ impl Sim {
             };
             let base = crate::reaction::reaction_lvl_base(lvl);
             let em_bonus = (6.0 * em) / (2000.0 + em);
-            let react_bonus = self.react_bonus(i, &atk.info);
-            let sources = if self.debug {
-                self.react_bonus_sources(i, &atk.info)
+            let mut sources_opt = if self.debug {
+                Some(serde_json::Map::new())
             } else {
-                serde_json::Map::new()
+                None
             };
+            let react_bonus = self.react_bonus_traced(i, &atk.info, sources_opt.as_mut());
+            let sources = sources_opt.unwrap_or_default();
             let mut damage = (coeff * (1.0 + em_bonus + react_bonus) * base * (1.0 + atk.info.base_dmg_bonus) + atk.info.flat_dmg)
                 * (1.0 + atk.info.elevation)
                 * ai.mult;
@@ -1529,8 +1621,8 @@ impl Sim {
         self.enemies[e].hp -= actual;
         self.enemies[e].damage_taken += actual;
         if self.flags.damage_mode && self.enemies[e].hp <= 0.0 {
-            self.enemies[e].alive = false;
-            self.emit(Event::TargetDied { enemy: e });
+            self.kill_enemy(e);
+            self.emit(Event::TargetDied { enemy: e, actor: ae.info.actor_index, attack_tag: ae.info.attack_tag });
             return actual;
         }
         if ae.info.durability > 0.0 && !ae.reacted && ae.info.element != Element::Physical {
@@ -1563,6 +1655,28 @@ impl Sim {
         let val = *en.icd_tag_counter.get(&key).unwrap_or(&0);
         en.icd_tag_counter.insert(key, val + 1);
         ele_application_seq(group, val)
+    }
+
+    /// `group_tag_damage_mult` for hits on the player.
+    fn player_damage_mult(&mut self, tag: u32, group: usize, char_idx: usize) -> f64 {
+        let key = (char_idx, tag, group);
+        let n = match self.player_dmg_counter.get_mut(&key) {
+            Some(n) => {
+                *n += 1;
+                *n
+            }
+            None => {
+                self.player_dmg_counter.insert(key, 0);
+                self.add_task(
+                    Box::new(move |sim: &mut Sim| {
+                        sim.player_dmg_counter.remove(&key);
+                    }),
+                    icd_reset_timer(group) - 1,
+                );
+                0
+            }
+        };
+        damage_seq(group, n as _)
     }
 
     pub fn group_tag_damage_mult(&mut self, e: usize, tag: u32, group: usize, char_idx: usize) -> f64 {
@@ -1617,6 +1731,18 @@ impl Sim {
         if let Some(infusion) = &mut self.infusions[idx] {
             if infusion.expiry != -1.0 && infusion.expiry >= f as f64 {
                 infusion.expiry += dur * (1.0 - factor);
+            }
+        }
+        // The dash cooldown is extended by the hitlag of the hit, whatever was already frozen.
+        if self.dash_cd_exp > f {
+            self.dash_cd_exp += new_hitlag;
+            if self.debug {
+                let what = if self.dash_lockout { "dash cd" } else { "dash lockout evaluation" };
+                let l = self.log_new("hitlag", idx as i32, format!("{what} hitlag extended"));
+                self.log_w(l, "extension", new_hitlag);
+                self.log_w(l, "expiry", self.dash_cd_exp - f);
+                self.log_w(l, "expiry_frame", self.dash_cd_exp);
+                self.log_w(l, "lockout", self.dash_lockout);
             }
         }
     }

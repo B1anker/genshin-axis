@@ -1,16 +1,6 @@
-use std::cell::RefCell;
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
 use axis_data::talents::xilonen as T;
-use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 pub struct XilonenKit;
 
@@ -284,6 +274,26 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
+/// "Imperishable Night Carnival": free movement in the blessing, whose timer stands still meanwhile.
+fn c6(sim: &mut Sim, idx: usize) {
+    if !icd(sim, idx, "xilonen-c6-icd", 15 * 60) {
+        return;
+    }
+    // Adds 300% DEF to her blade rolls; `Sim::apply_attack_mods` knows this key.
+    sim.add_attack_mod(idx, C6_KEY, 5 * 60, true, Box::new(|_, _, _, _, _| None));
+    let dur = sim.ns_duration(idx) + 5 * 60;
+    sim.ns_set_exit_timer(idx, dur, Box::new(move |s| exit_nightsoul(s, idx)));
+    for n in 1..=3 {
+        core_later(sim, n * 90, move |s| {
+            if on(s, idx, C6_KEY) {
+                let bonus = s.stat(idx, HEAL);
+                let src = s.char_total_def(idx) * 1.2;
+                s.heal_party(idx, "Imperishable Night Carnival", src, bonus);
+            }
+        });
+    }
+}
+
 impl CharacterKit for XilonenKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.chars[idx].nightsoul_max = 90.0;
@@ -323,6 +333,16 @@ impl CharacterKit for XilonenKit {
                 });
                 s.add_stat_mod(idx, A4_KEY, 15 * 60, true, DEFP, false, amt, None);
             });
+        }
+
+        if sim.chars[idx].cons >= 6 {
+            for ev in [EV_ATTACK, EV_DASH, EV_PLUNGE] {
+                on_ev(sim, ev, "xilonen-c6", move |s| {
+                    if s.active == idx && s.ns_has_blessing(idx) {
+                        c6(s, idx);
+                    }
+                });
+            }
         }
 
         if sim.chars[idx].cons >= 2 && converted < 3 {
@@ -370,8 +390,12 @@ impl CharacterKit for XilonenKit {
         if stacks <= 0 {
             return;
         }
-        atk.flat_dmg += sim.char_total_def(owner) * 0.65;
+        atk.flat_dmg += atk.trace_scale(sim.tracing, "xilonen-c4", "event", owner, "def", sim.char_total_def(owner), 0.65, None);
         sim.chars[actor].tags.insert(C4_KEY.to_string(), stacks - 1);
+    }
+
+    fn next_queue_item_is_valid(&self, sim: &Sim, idx: usize, action: Action) -> Option<Result<(), String>> {
+        (action == Action::Charge && can_use_nightsoul(sim, idx)).then(|| Err("xilonen cannot charge in nightsoul blessing".into()))
     }
 
     fn action_ready(&self, sim: &Sim, idx: usize, action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
@@ -397,7 +421,7 @@ impl CharacterKit for XilonenKit {
         sim: &mut Sim,
         idx: usize,
         action: Action,
-        _params: &HashMap<String, i32>,
+        params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
@@ -582,13 +606,46 @@ impl CharacterKit for XilonenKit {
                 if can_use_nightsoul(sim, idx) {
                     reduce_ns_points(sim, idx, 5.0);
                 }
-                Ok(sim.default_dash(idx, _params))
+                Ok(sim.default_dash(idx, params))
             }
             Action::Jump => {
                 if sim.anim_state == AnimState::Dash && can_use_nightsoul(sim, idx) {
                     reduce_ns_points(sim, idx, 20.0);
                 }
                 Ok(sim.default_jump(idx))
+            }
+            Action::LowPlunge | Action::HighPlunge => {
+                let skating = can_use_nightsoul(sim, idx);
+                let low = action == Action::LowPlunge;
+                if low && skating && sim.airborne == AirborneSource::Xianyun {
+                    return Err("xilonen cannot low_plunge while in nightsoul blessing".into());
+                }
+                let cbs = if skating { vec![a1_cb(idx)] } else { Vec::new() };
+                let mut info = sim.plunge_with(
+                    idx,
+                    "xilonen",
+                    action,
+                    params,
+                    |ai, _| {
+                        ai.use_def = true;
+                        if skating {
+                            ai.element = Element::Geo;
+                            ai.ignore_infusion = true;
+                            ai.additional_tags = vec![tag::NIGHTSOUL];
+                        }
+                    },
+                    cbs,
+                )?;
+                if skating {
+                    let f = abil_frames(77, [(ATTACK, 55), (SKILL, 56), (BURST, 55), (DASH, 39), (SWAP, 57), (WALK, 66)]);
+                    info = ActionInfo::abil(f, 39, AnimState::PlungeAttack);
+                }
+                core_later(sim, if low { 47 } else { 50 }, move |s| {
+                    if !can_use_nightsoul(s, idx) {
+                        exit_nightsoul(s, idx);
+                    }
+                });
+                Ok(info)
             }
             other => make_ability(other),
         }

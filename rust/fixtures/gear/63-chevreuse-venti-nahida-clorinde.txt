@@ -1,0 +1,41 @@
+options iteration=1 duration=45 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=300,600 amount=1;
+hurt every interval=300,600 amount=100,900 element=physical;
+chevreuse char lvl=90/90 cons=0 talent=9,9,9;
+chevreuse add weapon="whitetassel" refine=4 lvl=90/90;
+chevreuse add set="heartofdepth" count=4;
+chevreuse add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="windblumeode" refine=4 lvl=90/90;
+venti add set="heartofthefurnace" count=4;
+venti add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+nahida char lvl=90/90 cons=0 talent=9,9,9;
+nahida add weapon="wintersheavyheart" refine=4 lvl=90/90;
+nahida add set="huskofopulentdreams" count=4;
+nahida add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+clorinde char lvl=90/90 cons=0 talent=9,9,9;
+clorinde add weapon="dullblade" refine=4 lvl=70/70;
+clorinde add set="instructor" count=4;
+clorinde add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active chevreuse;
+while 1 {
+  chevreuse skill;
+  if .chevreuse.burst.ready { chevreuse burst; }
+  chevreuse attack:3;
+  chevreuse dash; chevreuse attack; chevreuse charge;
+  chevreuse dash;
+  chevreuse attack:2;
+  venti skill;
+  if .venti.burst.ready { venti burst; }
+  venti attack:2;
+  nahida skill;
+  if .nahida.burst.ready { nahida burst; }
+  nahida attack:2;
+  chevreuse attack:2;
+  chevreuse skill;
+  clorinde skill;
+  if .clorinde.burst.ready { clorinde burst; }
+  clorinde attack:2;
+}

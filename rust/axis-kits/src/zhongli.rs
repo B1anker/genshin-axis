@@ -13,9 +13,8 @@ use crate::common::*;
 
 pub struct ZhongliKit;
 
-const STELE_KIND: i32 = 4;
 const PARTICLE_ICD_KEY: &str = "zhongli-particle-icd";
-const SHIELD_KEY: &str = "zhongli-jade-shield";
+const SHIELD_KEY: &str = "Zhongli Skill";
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 6] = {
     let mut t = [[0; FRAMES_LEN]; 6];
@@ -60,6 +59,8 @@ const ALL_ELEMENTS: [Element; 8] = [
 ];
 
 thread_local! {
+    /// `(shielded, a1)` tags, for the shield strength modifier.
+    static A1_TAGS: std::cell::Cell<(i32, i32)> = const { std::cell::Cell::new((0, 0)) };
     static STELE_SNAP: RefCell<HashMap<usize, (AttackInfo, Snapshot)>> = RefCell::new(HashMap::new());
 }
 
@@ -100,150 +101,150 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
+fn tag(sim: &Sim, idx: usize, key: &str) -> i32 {
+    sim.chars[idx].tags.get(key).copied().unwrap_or(0)
+}
+
 fn add_jade_shield(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 1);
     let hp = T::SHIELDBASE[talent] + T::SHIELDPER[talent] * sim.char_max_hp(idx);
-    sim.add_shield(SHIELD_KEY, -1, hp, 1200, Element::Geo);
+    sim.add_shield(idx, shield_type::ZHONGLI_JADE_SHIELD, SHIELD_KEY, -1, hp, 1200, Element::Geo);
     sim.chars[idx].tags.insert("shielded".to_string(), 1);
-    let mut i = 0;
-    while i <= 1200 {
+    A1_TAGS.with(|t| t.set((1, tag(sim, idx, "a1"))));
+    for delay in (0..=1200).step_by(18) {
         sim.add_task(
             Box::new(move |sim| {
-                if !sim.shield_active(SHIELD_KEY) {
-                    sim.chars[idx].tags.insert("shielded".to_string(), 0);
+                if tag(sim, idx, "shielded") != 1 {
                     return;
                 }
-                let pat = sim.pat_circle_on_player(None, 7.5);
-                for e in 0..sim.enemies.len() {
-                    if sim.enemies[e].alive && pat.target_in_shape(sim.enemies[e].pos, sim.enemies[e].radius) {
-                        for ele in ALL_ELEMENTS {
-                            sim.add_enemy_resist_mod(e, &format!("zhongli-{}", ele.name()), ele, -0.2, 60, true);
-                        }
+                let near = sim.enemies_within_area(&sim.pat_circle_on_player(None, 7.5));
+                for ele in ALL_ELEMENTS {
+                    for &e in &near {
+                        sim.add_enemy_resist_mod(e, &format!("zhongli-{}", ele.name()), ele, -0.2, 60, true);
                     }
                 }
             }),
-            i,
+            delay,
         );
-        i += 18;
+    }
+}
+
+fn on_jade_shield(sim: &mut Sim, idx: usize, what: ShieldHook) {
+    let gone = |sim: &mut Sim| {
+        sim.chars[idx].tags.insert("shielded".to_string(), 0);
+        sim.chars[idx].tags.insert("a1".to_string(), 0);
+    };
+    match what {
+        ShieldHook::Expire => gone(sim),
+        ShieldHook::Overwrite => {}
+        ShieldHook::Damage { dmg, broke } => {
+            // C6: 40% of the damage becomes healing, up to 8% of Zhongli's Max HP.
+            if sim.chars[idx].cons >= 6 {
+                let heal = (0.4 * dmg).min(0.08 * sim.char_max_hp(idx));
+                let bonus = sim.stat(idx, HEAL);
+                sim.heal(idx, sim.active, "Chrysos, Bounty of Dominator", heal, bonus);
+            }
+            if broke {
+                gone(sim);
+            }
+            let a1 = tag(sim, idx, "a1");
+            sim.chars[idx].tags.insert("a1".to_string(), (a1 + 1).min(a1.max(5)));
+        }
     }
 }
 
 fn stele_resonance(sim: &mut Sim, idx: usize, src: i32) {
-    let alive = sim
-        .gadgets
-        .iter()
-        .any(|g| g.kind == STELE_KIND && g.owner == idx && g.src == src && g.alive);
-    if !alive {
+    let l = sim.log_new("character", idx as i32, "Stele checking for tick");
+    sim.log_w(l, "src", src);
+    sim.log_w(l, "char", idx as i32);
+    if !sim.has_construct(src) {
         return;
     }
+    let l = sim.log_new("character", idx as i32, "Stele ticked");
+    sim.log_w(l, "next expected", sim.f + 120);
+    sim.log_w(l, "src", src);
+    sim.log_w(l, "char", idx as i32);
     let Some((ai, snap)) = STELE_SNAP.with(|m| m.borrow().get(&idx).cloned()) else {
         return;
     };
-    let stele_info = sim
-        .gadgets
-        .iter()
-        .find(|g| g.kind == STELE_KIND && g.owner == idx && g.src == src && g.alive)
-        .map(|g| (g.pos, g.direction));
-    if let Some((pos, dir)) = stele_info {
-        let atk_pos = calc_offset_point(pos, Point::new(0.0, -4.0), dir);
-        let ap = AttackPattern::new_box(atk_pos, 8.0, 8.0, dir);
-        sim.queue_attack_with_snap(ai, snap, ap, 0, vec![particle_cb(idx)]);
+    let (steles, others): (Vec<_>, Vec<_>) =
+        sim.all_constructs().into_iter().partition(|c| c.kind == CONSTRUCT_ZHONGLI_SKILL);
+    for stele in steles.into_iter().filter(|c| c.src == src) {
+        // The stele resonates with every other construct within 8m.
+        let near = others.iter().filter(|c| {
+            let (x, y) = (c.pos.x - stele.pos.x, c.pos.y - stele.pos.y);
+            x * x + y * y <= 64.0
+        });
+        let spots: Vec<(Point, Point)> = std::iter::once((stele.pos, stele.dir)).chain(near.map(|c| (c.pos, c.dir))).collect();
+        for (pos, dir) in spots {
+            let at = calc_offset_point(pos, Point::new(0.0, -4.0), dir);
+            let ap = AttackPattern::new_box(at, 8.0, 8.0, default_direction());
+            sim.queue_attack_with_snap(ai.clone(), snap.clone(), ap, 0, vec![particle_cb(idx)]);
+        }
     }
     sim.add_task(Box::new(move |sim| stele_resonance(sim, idx, src)), 120);
+}
+
+fn max_stele(sim: &Sim, idx: usize) -> i32 {
+    if sim.chars[idx].cons >= 1 { 2 } else { 1 }
 }
 
 fn new_stele(sim: &mut Sim, idx: usize, dur: i32) {
     let flat = a4_skill(sim, idx);
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Stone Stele (Initial)", tag::ELEMENTAL_ART, Element::Geo);
+    let mut ai = attack_info(idx, "Stone Stele (Initial)", tag::ELEMENTAL_ART, Element::Geo, T::SKILL[talent]);
     ai.icd_tag = icd_tag::ELEMENTAL_ART;
-    ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Blunt;
     ai.poise_dmg = 200.0;
     ai.durability = 50.0;
-    ai.mult = T::SKILL[talent];
     ai.flat_dmg = flat;
     let dir = sim.player_dir;
     let pos = calc_offset_point(sim.player_pos, Point::new(0.0, 3.0), dir);
     let ap = AttackPattern::new_circle(pos, 2.0, default_direction(), 360.0);
-    sim.queue_attack(ai.clone(), ap, 0, 0, vec![particle_cb(idx)]);
+    sim.queue_attack(ai, ap, 0, 0, vec![particle_cb(idx)]);
 
-    let max_stele = if sim.chars[idx].cons >= 1 { 2 } else { 1 };
-    let mut existing: Vec<usize> = sim
-        .gadgets
-        .iter()
-        .enumerate()
-        .filter(|(_, g)| g.kind == STELE_KIND && g.owner == idx && g.alive)
-        .map(|(i, _)| i)
-        .collect();
-    if existing.len() >= max_stele {
-        let oldest = existing.remove(0);
-        sim.gadgets[oldest].alive = false;
-    }
     let src = sim.f;
-    let g = Gadget {
-        key: 0,
-        owner: idx,
-        pos,
-        radius: 1.0,
-        direction: dir,
-        alive: true,
-        duration: dur,
-        timer: 0,
-        src,
-        info: ai,
-        snapshot: Snapshot::empty(),
-        guoba_flame_range: 0.0,
-        callbacks: Vec::new(),
-        kind: STELE_KIND,
-        core_actor: idx,
-        core_src: src,
-        char_src: src,
-        ele: Element::Geo,
-        earliest_pickup: 0,
-        shield_hp: 0.0,
-        on_hit: None,
-        on_tick: None,
-        typ: 0,
-        think_interval: 0,
-        since_last_think: 0,
-        on_think: None,
-        on_kill: None,
-        on_expiry: None,
-        stellar: None,
-        bountiful: false,
-    };
-    sim.add_gadget(g);
-    sim.add_task(
-        Box::new(move |sim| {
-            for g in sim.gadgets.iter_mut() {
-                if g.kind == STELE_KIND && g.owner == idx && g.src == src {
-                    g.alive = false;
-                }
-            }
-        }),
-        dur,
-    );
+    let num = sim.count_by_type(CONSTRUCT_ZHONGLI_SKILL);
+    let on_destruct = Some(Rc::new(move |sim: &mut Sim| {
+        let left = (sim.ivar(idx, "stele_count") - 1).max(0);
+        sim.set_var(idx, "stele_count", left as f64);
+    }) as Rc<dyn Fn(&mut Sim)>);
+    let stele = Construct { kind: CONSTRUCT_ZHONGLI_SKILL, pos, dir, expiry: src + dur, src, limited: true, on_destruct };
+    sim.new_construct(stele, num == max_stele(sim, idx));
+    let count = sim.count_by_type(CONSTRUCT_ZHONGLI_SKILL);
+    sim.set_var(idx, "stele_count", count as f64);
+    let l = sim.log_new("character", idx as i32, "Stele added");
+    sim.log_w(l, "orig_count", num);
+    sim.log_w(l, "cur_count", count);
+    sim.log_w(l, "next_tick", src + 120);
     if dur < 120 {
         return;
     }
-    let mut tick_ai = AttackInfo::new(idx, "Stone Stele (Tick)", tag::ELEMENTAL_ART, Element::Geo);
-    tick_ai.icd_tag = icd_tag::ELEMENTAL_ART;
-    tick_ai.icd_group = icd_group::DEFAULT;
-    tick_ai.strike_type = StrikeType::Blunt;
-    tick_ai.durability = 25.0;
-    tick_ai.mult = T::SKILLTICK[talent];
-    tick_ai.flat_dmg = flat;
-    let snap = snap_for(sim, idx, &mut tick_ai);
+    let mut tick = attack_info(idx, "Stone Stele (Tick)", tag::ELEMENTAL_ART, Element::Geo, T::SKILLTICK[talent]);
+    tick.icd_tag = icd_tag::ELEMENTAL_ART;
+    tick.strike_type = StrikeType::Blunt;
+    tick.flat_dmg = flat;
+    let snap = snap_for(sim, idx, &mut tick);
     STELE_SNAP.with(|m| {
-        m.borrow_mut().insert(idx, (tick_ai, snap));
+        m.borrow_mut().insert(idx, (tick, snap));
     });
     sim.add_task(Box::new(move |sim| stele_resonance(sim, idx, src)), 120);
 }
 
 impl CharacterKit for ZhongliKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        sim.chars[idx].tags.insert("shielded".to_string(), 0);
+        sim.on_shield(shield_type::ZHONGLI_JADE_SHIELD, move |sim, what| {
+            on_jade_shield(sim, idx, what);
+            A1_TAGS.with(|t| t.set((tag(sim, idx, "shielded"), tag(sim, idx, "a1"))));
+        });
+        A1_TAGS.with(|t| t.set((0, 0)));
+        if sim.chars[idx].ascension >= 1 {
+            // Go reports the modifier as finished once it has given a bonus.
+            sim.add_shield_bonus_mod("zhongli-a1", -1, Box::new(|| {
+                let (shielded, stacks) = A1_TAGS.with(|t| t.get());
+                if shielded == 0 { (0.0, false) } else { (stacks as f64 * 0.05, true) }
+            }));
+        }
         STELE_SNAP.with(|m| {
             m.borrow_mut().remove(&idx);
         });
@@ -320,9 +321,7 @@ impl CharacterKit for ZhongliKit {
                     ai.flat_dmg = a4_skill(sim, idx);
                     let ap = sim.pat_circle_on_player(None, 10.0);
                     sim.queue_attack(ai, ap, 0, SKILL_HOLD_HITMARK, Vec::new());
-                    let max_stele = if sim.chars[idx].cons >= 1 { 2 } else { 1 };
-                    let cur = sim.gadgets.iter().filter(|g| g.kind == STELE_KIND && g.owner == idx && g.alive).count();
-                    if cur < max_stele {
+                    if sim.ivar(idx, "stele_count") < max_stele(sim, idx) {
                         sim.add_task(Box::new(move |sim| new_stele(sim, idx, dur)), SKILL_HOLD_HITMARK);
                     }
                     sim.add_task(Box::new(move |sim| add_jade_shield(sim, idx)), SKILL_HOLD_HITMARK);
@@ -366,6 +365,11 @@ impl CharacterKit for ZhongliKit {
                 fr[JUMP] = 123;
                 fr[SWAP] = 138;
                 Ok(ActionInfo::abil(fr, 123, AnimState::Burst))
+            }
+            Action::Charge => {
+                let mult = T::CHARGE[char_talent(sim, idx, 0)];
+                let frames = abil_frames(47, [(SKILL, 33), (BURST, 33), (DASH, 4), (JUMP, 4), (SWAP, 31)]);
+                Ok(spear_charge(sim, idx, mult, a4_attacks(sim, idx), 0.06, 4, frames, 4))
             }
             other => make_ability(other),
         }

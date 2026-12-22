@@ -10,7 +10,10 @@ use axis_core::sim::*;
 use axis_data::talents::fischl as T;
 use axis_gcsl::attr::*;
 
+use axis_core::start_delay::StartDelay;
+
 use crate::common::*;
+use crate::kit::Watcher;
 
 pub struct FischlKit {
     oz_snap: RefCell<Option<Snapshot>>,
@@ -290,47 +293,6 @@ fn c6_wave(sim: &mut Sim, idx: usize) {
     }
 }
 
-fn c6_queue_tick(sim: &mut Sim, idx: usize, src: i32) {
-    let active = sim.active;
-    sim.queue_char_task(
-        active,
-        Box::new(move |sim| c6_ticker(sim, idx, src)),
-        60,
-    );
-}
-
-fn c6_on_state_change(sim: &mut Sim, idx: usize) {
-    if !sim.mod_active(idx, OZ_ACTIVE_KEY) {
-        return;
-    }
-    c6_wave(sim, idx);
-    let src = sim.f;
-    sim.set_var(idx, "c6_tick_src", src as f64);
-    c6_queue_tick(sim, idx, src);
-}
-
-fn c6_ticker(sim: &mut Sim, idx: usize, src: i32) {
-    if !sim.mod_active(idx, OZ_ACTIVE_KEY) {
-        return;
-    }
-    if sim.ivar(idx, "c6_tick_src") != src {
-        return;
-    }
-    if sim.anim_state != AnimState::NormalAttack {
-        return;
-    }
-    let active = sim.active;
-    if sim.chars[active].normal_counter == 1 {
-        let s = sim.current_state_start();
-        let delay = sim.animation_start_delay(active, "yelan-n0");
-        if sim.f - s < delay {
-            return;
-        }
-    }
-    c6_wave(sim, idx);
-    c6_queue_tick(sim, idx, src);
-}
-
 fn trigger_a4(sim: &mut Sim, idx: usize, actor: usize) {
     if actor != sim.active {
         return;
@@ -490,7 +452,7 @@ impl CharacterKit for FischlKit {
 
         // Mirror Go's Burst OnRemoved: spawn short Oz if Fischl's burst is swap-cancelled.
         sim.subscribe(EV_STATE_CHANGE, "fischl-burst-on-removed", move |sim, ev| {
-            let Event::StateChange { prev, next } = ev else {
+            let Event::StateChange { prev, next, .. } = ev else {
                 return;
             };
             if *prev == AnimState::Burst
@@ -512,21 +474,8 @@ impl CharacterKit for FischlKit {
         });
 
         if sim.chars[idx].cons >= 6 {
-            sim.subscribe(EV_STATE_CHANGE, "fischl-burst-state-change-hook", move |sim, ev| {
-                let Event::StateChange { next, .. } = ev else {
-                    return;
-                };
-                if *next != AnimState::NormalAttack {
-                    return;
-                }
-                let active = sim.active;
-                let delay = sim.animation_start_delay(active, "yelan-n0");
-                if delay > 0 {
-                    sim.add_task(Box::new(move |sim| c6_on_state_change(sim, idx)), delay);
-                } else {
-                    c6_on_state_change(sim, idx);
-                }
-            });
+            let watcher = Watcher { caster: idx, status: OZ_ACTIVE_KEY, icd: "", delay: StartDelay::Yelan, tick_on_active: true };
+            watcher.watch(sim, "fischl-burst-state-change-hook", move |sim| c6_wave(sim, idx));
         }
 
         Ok(())

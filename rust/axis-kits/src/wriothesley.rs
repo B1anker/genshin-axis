@@ -179,12 +179,6 @@ fn heal_cb(idx: usize) -> AttackCallback {
         );
     }))
 }
-fn skill_bonus(snap: &mut Snapshot, idx: usize, stat: usize, amount: f64) {
-    snap.stats[stat] += amount;
-    let mut v = new_stats();
-    v[stat] = amount;
-    snap.trace_stats_owned("skill-snapshot", "skill", Some(idx), &v);
-}
 fn c2mult(s: &Sim, idx: usize) -> bool {
     s.chars[idx].cons >= 2
         && *s.chars[idx].params.get("revelation").unwrap_or(&1) > 0

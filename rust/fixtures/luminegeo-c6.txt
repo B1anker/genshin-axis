@@ -1,0 +1,54 @@
+options iteration=1 duration=30 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=90,150 amount=4;
+hurt every interval=200,400 amount=100,900 element=physical;
+luminegeo char lvl=90/90 cons=6 talent=9,9,9;
+luminegeo add weapon="dullblade" refine=1 lvl=70/70;
+luminegeo add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active luminegeo;
+luminegeo attack; luminegeo charge;
+luminegeo walk;
+luminegeo walk;
+if .luminegeo.skill.ready { luminegeo skill[short_hold=5]; }
+luminegeo attack;
+luminegeo dash;
+luminegeo attack; luminegeo charge;
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.burst.ready { luminegeo burst[construct_limit=0]; }
+luminegeo attack; luminegeo charge;
+luminegeo attack:2;
+luminegeo dash;
+if .luminegeo.skill.ready { luminegeo skill; }
+luminegeo dash;
+luminegeo attack:1;
+if .luminegeo.burst.ready { luminegeo burst; }
+luminegeo skill;
+if .luminegeo.burst.ready { luminegeo burst[hits=1]; }
+if .luminegeo.skill.ready { luminegeo skill; }
+luminegeo jump;
+luminegeo attack; luminegeo charge;
+luminegeo walk;
+luminegeo attack;
+luminegeo dash;
+luminegeo attack; luminegeo charge;
+luminegeo skill[short_hold=30];
+if .luminegeo.skill.ready { luminegeo skill[short_hold=30]; }
+luminegeo attack; luminegeo charge;
+luminegeo attack; luminegeo charge;
+luminegeo dash;
+if .luminegeo.burst.ready { luminegeo burst[hits=1]; }
+if .luminegeo.burst.ready { luminegeo burst[hits=30]; }
+luminegeo jump;
+luminegeo jump;
+luminegeo attack;
+luminegeo attack;
+if .luminegeo.burst.ready { luminegeo burst; }
+luminegeo skill;
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.skill.ready { luminegeo skill[short_hold=0]; }
+if .luminegeo.skill.ready { luminegeo skill[no_meteorite=5]; }
+if .luminegeo.skill.ready { luminegeo skill[no_meteorite=0]; }
+luminegeo dash;
+if .luminegeo.burst.ready { luminegeo burst[construct_limit=1]; }
+if .luminegeo.skill.ready { luminegeo skill[no_meteorite=2]; }

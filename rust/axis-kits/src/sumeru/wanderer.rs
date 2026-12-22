@@ -1,14 +1,3 @@
-// Wanderer C0 port.
-// Notes / approximations:
-// - Windfavored state, Kuugoryoku point depletion, Kuugo normal/charged
-//   attacks, A1 element absorption buffs, A4 Descent proc rolls and particles
-//   are implemented, including A4's dash release via a custom ICD tag.
-// - Charge/Dash stamina costs are wired through CharacterKit::action_stam, and
-//   Dash/Jump are implemented (including Windfavored Dash's Gales of Reverie
-//   proc and the skill-end falling delay).
-// - A1 absorb check inspects enemy auras only (no gadget/player auras).
-// - C1+ constellations are omitted (cons=0 fixtures).
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -16,12 +5,11 @@ use std::rc::Rc;
 use axis_core::action::*;
 use axis_core::combat::*;
 use axis_core::events::*;
-use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::wanderer as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 const SKILL_KEY: &str = "windfavored-state";
 const A4_KEY: &str = "wanderer-a4";
@@ -31,7 +19,6 @@ const A1_ELECTRO_ICD_KEY: &str = "wanderer-a1-electro-icd";
 const A1_PYRO_KEY: &str = "wanderer-a1-pyro";
 const A1_CRYO_KEY: &str = "wanderer-a1-cryo";
 const PLUNGE_AVAILABLE_KEY: &str = "wanderer-plunge-available";
-const WANDERER_A4_ICD_TAG: u32 = 103;
 
 const ATTACK_FRAMES_NORMAL: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
@@ -149,77 +136,6 @@ const JUMP_FRAMES_E: [i32; FRAMES_LEN] = {
     t
 };
 
-fn apply_a4_icd(sim: &mut Sim, idx: usize, pat: &AttackPattern) {
-    let f = sim.f;
-    for e in 0..sim.enemies.len() {
-        if !sim.attack_will_land_enemy(e, pat) {
-            continue;
-        }
-        let ku = format!("wanderer-a4-{idx}-u");
-        let kc = format!("wanderer-a4-{idx}-c");
-        let seen = sim.enemies[e].tags.contains_key(&ku);
-        let until = *sim.enemies[e].tags.get(&ku).unwrap_or(&0);
-        let on_timer = seen && f < until;
-        let mut counter = *sim.enemies[e].tags.get(&kc).unwrap_or(&0);
-        if !on_timer {
-            counter = 0;
-            sim.enemies[e].tags.insert(ku, f + 60);
-        }
-        let val = counter;
-        sim.enemies[e].tags.insert(kc, val + 1);
-        let apply = val == 0;
-        let key = (idx, WANDERER_A4_ICD_TAG, icd_group::DEFAULT);
-        if apply {
-            sim.enemies[e].icd_tag_until.insert(key, f - 1);
-            sim.enemies[e].icd_tag_counter.insert(key, 0);
-        } else {
-            sim.enemies[e].icd_tag_until.insert(key, f + 10);
-            sim.enemies[e].icd_tag_counter.insert(key, 1);
-        }
-    }
-}
-
-#[allow(clippy::too_many_arguments)]
-fn queue_a4_attack(
-    sim: &mut Sim,
-    idx: usize,
-    ai: AttackInfo,
-    pat: AttackPattern,
-    snapshot_delay: i32,
-    dmg_delay: i32,
-) {
-    let source_frame = sim.f;
-    let ae = AttackEvent {
-        info: ai,
-        pattern: pat,
-        snapshot: Snapshot::empty(),
-        source_frame,
-        callbacks: Vec::new(),
-        reacted: false,
-        trace_reactions: Vec::new(),
-        attack_sequence: 0,
-        attack_id: 0,
-        special_reaction: None,
-    };
-    let rem = dmg_delay - snapshot_delay;
-    sim.add_task(
-        Box::new(move |sim| {
-            let mut ae = ae;
-            let snap = sim.make_snapshot(idx, &mut ae.info);
-            ae.snapshot = snap;
-            if rem == 0 {
-                apply_a4_icd(sim, idx, &ae.pattern);
-                sim.apply_attack(ae);
-            } else {
-                let p = ae.pattern.clone();
-                sim.add_task(Box::new(move |sim| apply_a4_icd(sim, idx, &p)), rem);
-                sim.add_task(Box::new(move |sim| sim.apply_attack(ae)), rem);
-            }
-        }),
-        snapshot_delay,
-    );
-}
-
 fn a4_proc(sim: &mut Sim, idx: usize) -> bool {
     if !sim.mod_active(idx, A4_KEY) {
         return false;
@@ -234,21 +150,14 @@ fn a4_proc(sim: &mut Sim, idx: usize) -> bool {
         a4_mult = 0.6;
     }
     let mut ai = AttackInfo::new(idx, "Gales of Reverie", tag::NONE, Element::Anemo);
-    ai.icd_tag = WANDERER_A4_ICD_TAG;
-    ai.icd_group = icd_group::DEFAULT;
+    ai.icd_tag = icd_tag::WANDERER_A4;
+    ai.icd_group = icd_group::WANDERER_A4;
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
     ai.mult = a4_mult;
     let pat = sim.pat_circle_player_to_primary(1.0);
     for i in 0..4 {
-        queue_a4_attack(
-            sim,
-            idx,
-            ai.clone(),
-            pat.clone(),
-            A4_RELEASE[i],
-            A4_RELEASE[i] + A4_HITMARK,
-        );
+        sim.queue_attack(ai.clone(), pat.clone(), A4_RELEASE[i], A4_RELEASE[i] + A4_HITMARK, Vec::new());
     }
     true
 }
@@ -311,25 +220,7 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn aura_contains(en: &Enemy, ele: Element) -> bool {
-    en.has_aura(ele)
-        || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR)
-        || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR)
-}
 
-fn absorb_check_one(sim: &Sim, pat: &AttackPattern, valid: &[Element]) -> Element {
-    for &ele in valid {
-        for e in 0..sim.enemies.len() {
-            if !sim.attack_will_land_enemy(e, pat) {
-                continue;
-            }
-            if aura_contains(&sim.enemies[e], ele) {
-                return ele;
-            }
-        }
-    }
-    Element::NoElement
-}
 
 fn add_a1_buff(sim: &mut Sim, idx: usize, ele: Element) {
     match ele {
@@ -362,7 +253,6 @@ fn add_a1_buff(sim: &mut Sim, idx: usize, ele: Element) {
     }
 }
 
-// shortcut: absorb check only inspects enemies, not gadget/player auras, upgrade if team tests need them.
 fn absorb_check_a1(sim: &mut Sim, idx: usize) {
     let pat = sim.pat_circle_on_player(None, 5.0);
     let mut valid = vec![
@@ -371,13 +261,19 @@ fn absorb_check_a1(sim: &mut Sim, idx: usize) {
         Element::Electro,
         Element::Cryo,
     ];
+    let mut proc = false;
     for _ in 0..2 {
-        let ele = absorb_check_one(sim, &pat, &valid);
+        let ele = sim.absorb_check(idx, &pat, &valid).unwrap_or(Element::NoElement);
         if ele == Element::NoElement {
             continue;
         }
         add_a1_buff(sim, idx, ele);
         valid.retain(|e| *e != ele);
+        proc = true;
+    }
+    if proc && sim.chars[idx].cons >= 4 {
+        let ele = valid[sim.rng.intn(valid.len() as i32) as usize];
+        add_a1_buff(sim, idx, ele);
     }
 }
 
@@ -417,6 +313,7 @@ fn skill_activate(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.swap_cd = i16::MAX as i32;
     sim.set_var(idx, "wanderer_points", 100.0);
     sim.set_var(idx, "wanderer_max_points", 100.0);
+    sim.set_var(idx, "wanderer_c6", 0.0);
     sim.add_task(Box::new(move |sim| deplete_tick(sim, idx)), 6);
     let talent = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(
@@ -434,6 +331,9 @@ fn skill_activate(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.queue_attack(ai, ap, 2, 2, Vec::new());
     if sim.chars[idx].ascension >= 1 {
         absorb_check_a1(sim, idx);
+    }
+    if sim.chars[idx].cons >= 1 {
+        stat(sim, idx, "wanderer-c1-atkspd", 1200, &[(ATK_SPD, 0.1)]);
     }
     let fr = init_abil_slice(28);
     Ok(ActionInfo::abil(fr, fr[SWAP], AnimState::Skill))
@@ -552,7 +452,9 @@ fn attack(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Ac
         ai.mult = T::ATTACK[n][i][talent];
         let ap = sim.pat_circle_player_to_primary(1.0);
         let release = windup + ATTACK_RELEASE_NORMAL[n][i];
-        let cbs = vec![a4_cb(idx), a1_electro_cb(idx), particle_cb(idx)];
+        let mut cbs = vec![a4_cb(idx), a1_electro_cb(idx)];
+        cbs.extend(c6_cb(sim, idx, ai.mult));
+        cbs.push(particle_cb(idx));
         sim.queue_attack(ai, ap, release, release + travel, cbs);
     }
     let atkspd = sim.stat(idx, ATK_SPD);
@@ -591,7 +493,9 @@ fn windfavored_attack(
         ai.mult = T::SKILLNABONUS[talent_skill] * T::ATTACK[n][i][talent_atk];
         let ap = sim.pat_circle_player_to_primary(ATTACK_RADIUS_E[n]);
         let release = windup + ATTACK_RELEASE_E[n][i];
-        let cbs = vec![a4_cb(idx), a1_electro_cb(idx), particle_cb(idx)];
+        let mut cbs = vec![a4_cb(idx), a1_electro_cb(idx)];
+        cbs.extend(c6_cb(sim, idx, ai.mult));
+        cbs.push(particle_cb(idx));
         sim.queue_attack(ai, ap, release, release + travel, cbs);
     }
     let atkspd = sim.stat(idx, ATK_SPD);
@@ -710,6 +614,10 @@ fn windfavored_burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
     ai.mult = T::BURST[talent];
+    if sim.chars[idx].cons >= 2 {
+        let used = sim.ivar(idx, "wanderer_max_points") - sim.ivar(idx, "wanderer_points");
+        stat(sim, idx, "wanderer-c2-burstbonus", BURST_FRAMES_E[INVALID], &[(DMG_P, (used as f64 * 0.04).min(2.0))]);
+    }
     let ap = sim.pat_circle_on_enemy(sim.primary_enemy_idx(), 5.0);
     for i in 0..5 {
         sim.queue_attack(ai.clone(), ap.clone(), 55, 92 + i * 6, Vec::new());
@@ -767,9 +675,58 @@ fn jump(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
             AnimState::Jump,
         ));
     }
-    let length = sim.jump_length(idx) + delay;
-    let fr = init_abil_slice(length);
-    Ok(ActionInfo::abil(fr, length, AnimState::Jump))
+    let length = sim.default_jump(idx).animation_length + delay;
+    Ok(ActionInfo::abil(init_abil_slice(length), length, AnimState::Jump))
+}
+
+fn walk(sim: &mut Sim, idx: usize, p: &Params) -> ActionInfo {
+    let f = check_for_skill_end(sim, idx) + arg(p, "f", 1);
+    ActionInfo::abil(init_abil_slice(f), f, AnimState::Walk)
+}
+
+fn low_plunge(sim: &mut Sim, idx: usize, p: &Params) -> Acted {
+    let delay = if check_for_skill_end(sim, idx) > 0 { 7 } else { 0 };
+    sim.airborne = AirborneSource::Grounded;
+    if !on(sim, idx, PLUNGE_AVAILABLE_KEY) {
+        return Err("only plunge after skill ends".into());
+    }
+    sim.delete_mod(idx, PLUNGE_AVAILABLE_KEY);
+    let t = char_talent(sim, idx, 0);
+    if arg(p, "collision", 0) > 0 {
+        let mut ai = attack_info(idx, "Plunge Collision", tag::PLUNGE, Element::Anemo, T::PLUNGE[t]);
+        ai.durability = 0.0;
+        let ap = sim.pat_circle_on_player(None, 1.5);
+        sim.queue_attack(ai, ap, 36 + delay, 36 + delay, Vec::new());
+    }
+    let ai = attack_info(idx, "Low Plunge Attack", tag::PLUNGE, Element::Anemo, T::LOWPLUNGE[t]);
+    let ap = sim.pat_circle_on_player(None, 3.0);
+    sim.queue_attack(ai, ap, 41 + delay, 41 + delay, Vec::new());
+    let fr = abil_frames(72, [(ATTACK, 65), (CHARGE, 64), (BURST, 65), (DASH, 41), (SWAP, 57)]);
+    Ok(ActionInfo::abil(fr, 41, AnimState::PlungeAttack))
+}
+
+fn c6_cb(sim: &Sim, idx: usize, mult: f64) -> Option<AttackCallback> {
+    if sim.chars[idx].cons < 6 {
+        return None;
+    }
+    let done = var(false);
+    Some(Rc::new(RefCell::new(move |s: &mut Sim, a: &AttackCB| {
+        let pts = s.ivar(idx, "wanderer_points");
+        if done.get() || !on(s, idx, SKILL_KEY) || pts <= 0 {
+            return;
+        }
+        done.set(true);
+        if s.ivar(idx, "wanderer_c6") < 5 && pts < 40 && icd(s, idx, "wanderer-c6-icd", 12) {
+            s.add_var(idx, "wanderer_c6", 1.0);
+            s.add_var(idx, "wanderer_points", 4.0);
+        }
+        let Some(e) = s.enemies.iter().position(|e| e.key == a.target_key) else { return };
+        let mut ai = attack_info(idx, "Shugen: The Curtains’ Melancholic Sway", tag::NORMAL, Element::Anemo, mult * 0.4);
+        ai.icd_tag = icd_tag::WANDERER_C6;
+        ai.icd_group = icd_group::WANDERER_C6;
+        let ap = s.pat_circle_on_enemy(e, 2.0);
+        s.queue_attack(ai, ap, 8, 8, Vec::new());
+    })))
 }
 
 pub fn action_stam(
@@ -785,14 +742,13 @@ pub fn action_stam(
 }
 
 pub fn init(sim: &mut Sim, idx: usize) {
-    // C1+ constellations are omitted (cons=0 fixtures).
     sim.set_var(idx, "wanderer_max_points", 100.0);
     sim.set_var(idx, "wanderer_a4_prob", 0.16);
     sim.subscribe(
         EV_STATE_CHANGE,
         &format!("wanderer-onremoved-{idx}"),
         move |sim, ev| {
-            if let Event::StateChange { prev, next } = ev {
+            if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::Burst
                     && *next == AnimState::Swap
                     && sim.active == idx
@@ -819,6 +775,8 @@ pub fn action(
         Action::Burst => burst(sim, idx),
         Action::Dash => dash(sim, idx, params),
         Action::Jump => jump(sim, idx),
+        Action::Walk => Ok(walk(sim, idx, params)),
+        Action::LowPlunge => low_plunge(sim, idx, params),
         other => make_ability(other),
     }
 }

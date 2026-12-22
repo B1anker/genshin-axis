@@ -1,16 +1,14 @@
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
 use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
-use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::sucrose as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 pub struct SucroseKit;
 
@@ -108,25 +106,6 @@ fn burst_a4_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn absorb_check_at(sim: &Sim, pat: &AttackPattern) -> Element {
-    for ele in [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo] {
-        for e in 0..sim.enemies.len() {
-            if !sim.attack_will_land_enemy(e, pat) {
-                continue;
-            }
-            let en = &sim.enemies[e];
-            // Go AuraContains counts Burning as Pyro and Frozen as Cryo.
-            // shortcut: gadgets/player auras are not checked because the core exposes neither.
-            let hit = en.has_aura(ele)
-                || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR)
-                || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR);
-            if hit {
-                return ele;
-            }
-        }
-    }
-    Element::NoElement
-}
 
 fn c4_cb(idx: usize) -> AttackCallback {
     let done = Rc::new(Cell::new(false));
@@ -242,7 +221,7 @@ fn schedule_absorb_check(
             if count == maxcount {
                 return;
             }
-            let ele = absorb_check_at(sim, &pat);
+            let ele = sim.absorb_check(idx, &pat, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]).unwrap_or(Element::NoElement);
             if ele != Element::NoElement {
                 absorb.set(ele);
                 if sim.chars[idx].cons >= 6 {
@@ -256,71 +235,31 @@ fn schedule_absorb_check(
     );
 }
 
-// A1: triggering Swirl grants +50 EM for 8s to party members matching the swirled element.
-// The core has no swirl event, so read the reaction entries appended for Sucrose during the
-// Anemo application (deferred to the same frame so reactions have run).
-// shortcut: no OnStellarSwirl and deferred by one task; upgrade when core emits swirl events.
-fn setup_a1(sim: &mut Sim, idx: usize) {
-    if sim.chars[idx].ascension < 1 {
+fn setup_a1(s: &mut Sim, i: usize) {
+    const KINDS: [(&[&str], Element); 5] = [
+        (&["swirl-cryo"], Element::Cryo),
+        (&["stellar-swirl"], Element::Cryo),
+        (&["swirl-electro"], Element::Electro),
+        (&["swirl-hydro"], Element::Hydro),
+        (&["swirl-pyro"], Element::Pyro),
+    ];
+    if s.chars[i].ascension < 1 {
         return;
     }
-    let seen = Rc::new(Cell::new(0usize));
-    sim.subscribe(EV_ELEMENT_APPLIED, "sucrose-a1", move |sim, ev| {
-        let Event::ElementApplied { actor, element, .. } = ev else {
-            return;
-        };
-        if *actor != idx || *element != Element::Anemo {
-            return;
-        }
-        let seen = seen.clone();
-        sim.add_task(
-            Box::new(move |sim| {
-                let reactions: Vec<String> = match sim.stats.as_ref() {
-                    Some(st) => {
-                        let list = &st.chars[idx].reaction_events;
-                        if list.len() <= seen.get() {
-                            return;
-                        }
-                        let out = list[seen.get()..].iter().map(|e| e.reaction.clone()).collect();
-                        seen.set(list.len());
-                        out
-                    }
-                    None => return,
-                };
-                if sim.chars[idx].ascension < 1 {
-                    return;
+    for (kind, ele) in KINDS {
+        let next = var(-1);
+        on_react(s, kind, "sucrose-a1", move |s, r| {
+            if r.enemy.is_none() || r.actor != i || s.f < next.get() {
+                return;
+            }
+            next.set(s.f + 1);
+            for c in all(s) {
+                if s.chars[c].element == ele {
+                    stat(s, c, "sucrose-a1", 480, &[(EM, 50.0)]);
                 }
-                let f = sim.f;
-                for rt in reactions {
-                    let (ele, icd_key) = match rt.as_str() {
-                        "swirl-pyro" => (Element::Pyro, "sucrose-a1-pyro-icd"),
-                        "swirl-hydro" => (Element::Hydro, "sucrose-a1-hydro-icd"),
-                        "swirl-electro" => (Element::Electro, "sucrose-a1-electro-icd"),
-                        "swirl-cryo" => (Element::Cryo, "sucrose-a1-cryo-icd"),
-                        // Go subscribes OnStellarSwirl with its own swirlfunc (own ICD).
-                        "stellar-swirl" => (Element::Cryo, "sucrose-a1-stellar-icd"),
-                        _ => continue,
-                    };
-                    if f < sim.ivar(idx, icd_key) {
-                        continue;
-                    }
-                    sim.set_var(idx, icd_key, (f + 1) as f64);
-                    for ci in 0..sim.chars.len() {
-                        if sim.chars[ci].element != ele {
-                            continue;
-                        }
-                        let amount: StatFn = Box::new(|_, _| {
-                            let mut st = new_stats();
-                            st[EM] = 50.0;
-                            Some(st)
-                        });
-                        sim.add_stat_mod(ci, "sucrose-a1", 480, true, EM, false, amount, None);
-                    }
-                }
-            }),
-            0,
-        );
-    });
+            }
+        });
+    }
 }
 
 impl CharacterKit for SucroseKit {
@@ -328,28 +267,20 @@ impl CharacterKit for SucroseKit {
         let hex = sim.chars[idx].params.get("hexerei").copied().unwrap_or(1);
         sim.chars[idx].is_hexerei = hex != 0;
         if sim.chars[idx].cons >= 1 {
-            let cd = &mut sim.chars[idx].cooldowns[Action::Skill.index()];
-            cd.additional = 1;
-            cd.max_charges = 2;
-            cd.charges = 2;
+            sim.set_num_charges(idx, Action::Skill, 2);
         }
         setup_a1(sim, idx);
         Ok(())
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
+    as_any!();
 
     fn action(
         &mut self,
         sim: &mut Sim,
         idx: usize,
         action: Action,
-        _params: &HashMap<String, i32>,
+        params: &Params,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
@@ -486,6 +417,10 @@ impl CharacterKit for SucroseKit {
                 sim.consume_energy(idx, 21);
                 hex_on_burst(sim, idx);
                 Ok(ActionInfo::abil(BURST_FRAMES, BURST_FRAMES[DASH], AnimState::Burst))
+            }
+            Action::Dash => {
+                sim.default_dash(idx, params);
+                Ok(ActionInfo::abil(abil_frames(24, [(SKILL, 1), (BURST, 1)]), 1, AnimState::Dash))
             }
             other => make_ability(other),
         }

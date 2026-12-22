@@ -1,21 +1,18 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
 use axis_data::talents::ningguang as T;
-use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
-pub struct NingguangKit;
+#[derive(Default)]
+pub struct NingguangKit {
+    jades: Var,
+    prev_attack: usize,
+    last_screen: i32,
+    c2_reset: Var,
+    /// Taken when the last Jade Screen landed.
+    screen_snap: Rc<RefCell<Option<Snapshot>>>,
+}
 
-const SCREEN_KIND: i32 = 3;
-
+const SCREEN_DUR: i32 = 1800;
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
     t[0] = init_normal_cancel_slice(15, 61);
@@ -29,6 +26,7 @@ const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     t[2][WALK] = 42;
     t
 };
+const ATTACK_LOCKOUT: [i32; 3] = [15, 5, 13];
 const ATTACK_HITMARKS: [i32; 3] = [29, 19, 27];
 
 const CHARGE_FRAMES: [[i32; FRAMES_LEN]; 3] = {
@@ -66,445 +64,178 @@ const CHARGE_C6_HITMARKS: [i32; 3] = [40, 58, 67];
 const SKILL_HITMARK: i32 = 17;
 const BURST_HITMARKS: [i32; 6] = [62, 97, 106, 110, 116, 124];
 
-fn attack_type_name(t: i32) -> &'static str {
-    match t {
-        0 => "Left",
-        1 => "Right",
-        _ => "Twirl",
-    }
-}
+const TYPES: [&str; 3] = ["Left", "Right", "Twirl"];
+const NEXT: [[usize; 2]; 3] = [[1, 2], [0, 2], [0, 1]];
 
-fn attack_options(prev: i32) -> [i32; 2] {
-    match prev {
-        0 => [1, 2],
-        1 => [0, 2],
-        _ => [0, 1],
-    }
-}
-
-fn jade_gain_cb(idx: usize, done: Rc<Cell<bool>>) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, _cb: &AttackCB| {
-        if sim.active != idx {
-            return;
-        }
-        if done.get() {
-            return;
-        }
-        let count = sim.ivar(idx, "jade_count");
-        if count != 7 {
-            let mut c = count + 1;
-            if c > 3 {
-                c = 3;
-            }
-            sim.set_var(idx, "jade_count", c as f64);
-        }
-        done.set(true);
-    }))
-}
-
-fn particle_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy {
-            return;
-        }
-        if sim.mod_active(idx, "ningguang-particle-icd") {
-            return;
-        }
-        sim.add_status(idx, "ningguang-particle-icd", 6 * 60, true);
-        let mut count = 3.0;
-        if sim.rng.float64() < 0.33 {
-            count = 4.0;
-        }
-        let delay = sim.chars[idx].particle_delay;
-        sim.queue_particle("ningguang", count, Element::Geo, delay);
-    }))
-}
-
-fn screen_alive(sim: &Sim, idx: usize) -> bool {
-    let src = sim.ivar(idx, "screen_src");
-    sim.gadgets
-        .iter()
-        .any(|g| g.kind == SCREEN_KIND && g.owner == idx && g.src == src && g.alive)
-}
-
-fn c2_on_destruct(sim: &mut Sim, idx: usize) {
-    if sim.chars[idx].cons < 2 {
-        return;
-    }
-    let f = sim.f;
-    if sim.var(idx, "c2reset") <= (f - 360) as f64 && sim.cooldown(idx, Action::Skill) > 0 {
-        sim.set_var(idx, "c2reset", f as f64);
-        sim.reset_action_cooldown(idx, Action::Skill);
-    }
-}
-
-// Destroys the active Jade Screen (construct OnDestruct -> C2 reset). Returns false if none active.
-fn destroy_screen(sim: &mut Sim, idx: usize) -> bool {
-    if !screen_alive(sim, idx) {
-        return false;
-    }
-    let src = sim.ivar(idx, "screen_src");
-    for g in sim.gadgets.iter_mut() {
-        if g.kind == SCREEN_KIND && g.owner == idx && g.src == src && g.alive {
-            g.alive = false;
-            break;
-        }
-    }
-    sim.set_var(idx, "screen_src", -1.0);
-    c2_on_destruct(sim, idx);
-    true
+/// Star Jades are Blunt Geo hits that halt armored targets.
+fn jade_attack(i: usize, name: impl Into<String>, tag: i32, mult: f64) -> AttackInfo {
+    let mut ai = attack_info(i, name, tag, Element::Geo, mult);
+    ai.strike_type = StrikeType::Blunt;
+    ai.poise_dmg = 30.0;
+    ai.durability = 50.0;
+    ai.can_be_defense_halted = true;
+    ai.is_deployable = true;
+    ai
 }
 
 impl CharacterKit for NingguangKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        sim.set_var(idx, "prev_attack", 0.0);
-        sim.set_var(idx, "jade_count", 0.0);
-        sim.set_var(idx, "screen_src", -1.0);
-        sim.set_var(idx, "c2reset", -9999.0);
-        sim.subscribe(EV_CHARACTER_SWAP, "ningguang-exit", move |sim, ev| {
-            if let Event::CharacterSwap { prev, .. } = ev {
-                if *prev == idx {
-                    sim.set_var(idx, "jade_count", 0.0);
+    as_any!();
+
+    fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
+        if s.chars[i].ascension >= 4 {
+            on_ev(s, EV_DASH, "ningguang-a4", |s| {
+                if s.count_by_type(CONSTRUCT_NING_SKILL) > 0 {
+                    let active = s.active;
+                    stat(s, active, "ning-screen", 600, &[(GEO_P, 0.12)]);
                 }
-            }
-        });
-        if sim.chars[idx].ascension >= 4 {
-            // Go hooks OnDash, which this core does not emit (dash is not executable yet).
-            sim.subscribe(EV_ACTION_EXEC, "ningguang-a4", move |sim, ev| {
-                let action = match ev {
-                    Event::ActionExec { action, .. } => *action,
-                    _ => return,
-                };
-                if action != Action::Dash {
-                    return;
-                }
-                if !screen_alive(sim, idx) {
-                    return;
-                }
-                let active = sim.active;
-                let amount: StatFn = Box::new(|_, _| {
-                    let mut st = new_stats();
-                    st[GEO_P] = 0.12;
-                    Some(st)
-                });
-                sim.add_stat_mod(active, "ning-screen", 600, true, GEO_P, false, amount, None);
             });
         }
+        self.c2_reset.set(-9999);
+        let jades = self.jades.clone();
+        on_swap(s, "ningguang-exit", move |_, prev, _| {
+            if prev == i {
+                jades.set(0);
+            }
+        });
         Ok(())
     }
 
-    fn condition(&mut self, sim: &Sim, idx: usize, fields: &[String]) -> Option<Result<f64, String>> {
-        match fields.first().map(|s| s.as_str()) {
-            Some("jadeCount") => Some(Ok(sim.ivar(idx, "jade_count") as f64)),
-            Some("prevAttack") => Some(Ok(sim.ivar(idx, "prev_attack") as f64)),
+    fn condition(&mut self, _s: &Sim, _i: usize, fields: &[String]) -> Option<Result<f64, String>> {
+        match fields.first()?.as_str() {
+            "jadeCount" => Some(Ok(self.jades.get() as f64)),
+            "prevAttack" => Some(Ok(self.prev_attack as f64)),
             _ => None,
         }
     }
 
-    fn action_stam(&self, sim: &Sim, idx: usize, action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
-        if action == Action::Charge {
-            if sim.chars[idx].ascension >= 1 && sim.ivar(idx, "jade_count") > 0 {
-                return Some(0.0);
-            }
-            return Some(50.0);
-        }
-        None
+    fn action_stam(&self, s: &Sim, i: usize, action: Action, _p: &Params) -> Option<f64> {
+        (action == Action::Charge).then(|| if s.chars[i].ascension >= 1 && self.jades.get() > 0 { 0.0 } else { 50.0 })
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
-    fn action(
-        &mut self,
-        sim: &mut Sim,
-        idx: usize,
-        action: Action,
-        params: &HashMap<String, i32>,
-    ) -> Result<ActionInfo, String> {
-        match action {
+    fn action(&mut self, s: &mut Sim, i: usize, action: Action, p: &Params) -> Acted {
+        Ok(match action {
             Action::Attack => {
-                let travel = *params.get("travel").unwrap_or(&10);
-                let r = if sim.chars[idx].cons >= 1 { 3.5 } else { 0.5 };
-                let prev = sim.ivar(idx, "prev_attack");
-                let mut next = attack_options(prev)[sim.rng.intn(2) as usize];
-                if sim.anim_state == AnimState::Dash {
-                    next = 0;
+                let mut n = NEXT[self.prev_attack][s.rng.intn(2) as usize];
+                if s.anim_state == AnimState::Dash {
+                    n = 0;
                 }
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = AttackInfo::new(
-                    idx,
-                    &format!("Normal ({})", attack_type_name(next)),
-                    tag::NORMAL,
-                    Element::Geo,
-                );
-                ai.icd_tag = icd_tag::NORMAL_ATTACK;
-                ai.icd_group = icd_group::DEFAULT;
+                let mut ai = attack_info(i, format!("Normal ({})", TYPES[n]), tag::NORMAL, Element::Geo, T::ATTACK[char_talent(s, i, 0)]);
                 ai.strike_type = StrikeType::Blunt;
                 ai.poise_dmg = 45.0;
-                ai.durability = 25.0;
-                ai.mult = T::ATTACK[talent];
-                let ap = sim.pat_circle_player_to_primary(r);
-                let done = Rc::new(Cell::new(false));
-                let hm = ATTACK_HITMARKS[next as usize];
+                let ap = s.pat_circle_player_to_primary(if s.chars[i].cons >= 1 { 3.5 } else { 0.5 });
+                let (jades, done) = (self.jades.clone(), var(false));
+                let gain: AttackCallback = Rc::new(RefCell::new(move |s: &mut Sim, _: &AttackCB| {
+                    if s.active == i && !done.replace(true) && jades.get() != 7 {
+                        jades.set((jades.get() + 1).min(3));
+                    }
+                }));
+                let hm = ATTACK_HITMARKS[n];
                 for _ in 0..2 {
-                    sim.queue_attack(
-                        ai.clone(),
-                        ap.clone(),
-                        hm,
-                        hm + travel,
-                        vec![jade_gain_cb(idx, done.clone())],
-                    );
+                    s.queue_attack(ai.clone(), ap.clone(), hm, hm + arg(p, "travel", 10), vec![gain.clone()]);
                 }
-                sim.set_var(idx, "prev_attack", next as f64);
-                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, next as usize, hm);
-                advance_normal(sim, idx);
-                Ok(info)
+                self.prev_attack = n;
+                s.set_var(i, "ningguang_attack", n as f64);
+                normal_attack_info(s, i, &ATTACK_FRAMES, n, ATTACK_LOCKOUT[n])
             }
             Action::Charge => {
-                let travel = *params.get("travel").unwrap_or(&10);
-                let prev = sim.ivar(idx, "prev_attack");
-                // Go consumes the RNG roll even when normal-attack state overrides the type.
-                let mut ct = attack_options(prev)[sim.rng.intn(2) as usize];
-                if sim.anim_state == AnimState::NormalAttack {
-                    ct = if prev == 1 { 1 } else { 0 };
+                let after_attack = s.anim_state == AnimState::NormalAttack;
+                let mut n = NEXT[self.prev_attack][s.rng.intn(2) as usize];
+                if after_attack {
+                    n = (self.prev_attack == 1) as usize;
                 }
-                let windup = if sim.anim_state == AnimState::NormalAttack
-                    || sim.anim_state == AnimState::ChargeAttack
-                {
-                    15
-                } else {
-                    0
-                };
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = AttackInfo::new(
-                    idx,
-                    &format!("Charge ({})", attack_type_name(ct)),
-                    tag::EXTRA,
-                    Element::Geo,
-                );
-                ai.icd_tag = icd_tag::EXTRA_ATTACK;
-                ai.icd_group = icd_group::DEFAULT;
+                // The windup is skipped right after another attack.
+                let windup = if after_attack || s.anim_state == AnimState::ChargeAttack { 15 } else { 0 };
+                let (t, travel) = (char_talent(s, i, 0), arg(p, "travel", 10));
+                let mut ai = attack_info(i, format!("Charge ({})", TYPES[n]), tag::EXTRA, Element::Geo, T::CHARGE[t]);
                 ai.strike_type = StrikeType::Blunt;
                 ai.poise_dmg = 45.0;
-                ai.durability = 25.0;
-                ai.mult = T::CHARGE[talent];
-                let hm = CHARGE_HITMARKS[ct as usize];
-                let ap = sim.pat_circle_player_to_primary(1.5);
-                sim.queue_attack(ai, ap, hm - windup, hm - windup + travel, Vec::new());
+                let ap = s.pat_circle_player_to_primary(1.5);
+                let hm = CHARGE_HITMARKS[n] - windup;
+                s.queue_attack(ai, ap, hm, hm + travel, Vec::new());
 
-                let mut ai_gem = AttackInfo::new(
-                    idx,
-                    &format!("Charge Gem ({})", attack_type_name(ct)),
-                    tag::EXTRA,
-                    Element::Geo,
-                );
-                ai_gem.icd_tag = icd_tag::EXTRA_ATTACK;
-                ai_gem.icd_group = icd_group::DEFAULT;
-                ai_gem.strike_type = StrikeType::Blunt;
-                ai_gem.poise_dmg = 30.0;
-                ai_gem.durability = 50.0;
-                ai_gem.mult = T::JADE[talent];
-                ai_gem.can_be_defense_halted = true;
-                ai_gem.is_deployable = true;
-                let jades = sim.ivar(idx, "jade_count");
-                let jade_hitmarks = if jades == 7 {
-                    &CHARGE_C6_HITMARKS
-                } else {
-                    &CHARGE_JADE_HITMARKS
-                };
-                let jhm = jade_hitmarks[ct as usize];
-                let jade_ap = sim.pat_circle_player_to_primary(0.5);
-                for _ in 0..jades.max(0) {
-                    sim.queue_attack(
-                        ai_gem.clone(),
-                        jade_ap.clone(),
-                        jhm - windup,
-                        jhm - windup + travel,
-                        Vec::new(),
-                    );
+                let ai = jade_attack(i, format!("Charge Gem ({})", TYPES[n]), tag::EXTRA, T::JADE[t]);
+                let ap = s.pat_circle_player_to_primary(0.5);
+                let jades = self.jades.replace(0);
+                let hm = if jades == 7 { CHARGE_C6_HITMARKS[n] } else { CHARGE_JADE_HITMARKS[n] } - windup;
+                for _ in 0..jades {
+                    s.queue_attack(ai.clone(), ap.clone(), hm, hm + travel, Vec::new());
                 }
-                sim.set_var(idx, "jade_count", 0.0);
-
-                let mut fr = CHARGE_FRAMES[ct as usize];
-                for f in fr.iter_mut() {
-                    *f -= windup;
-                }
-                let can_queue = *fr.iter().min().unwrap();
-                Ok(ActionInfo::abil(fr, can_queue, AnimState::ChargeAttack))
+                let frames = CHARGE_FRAMES[n].map(|f| f - windup);
+                ActionInfo::abil(frames, *frames.iter().min().unwrap(), AnimState::ChargeAttack)
             }
             Action::Skill => {
-                let talent = char_talent(sim, idx, 1);
-                let ai = {
-                    let mut ai = AttackInfo::new(idx, "Jade Screen", tag::ELEMENTAL_ART, Element::Geo);
-                    ai.icd_tag = icd_tag::NONE;
-                    ai.icd_group = icd_group::DEFAULT;
-                    ai.strike_type = StrikeType::Blunt;
-                    ai.poise_dmg = 133.2;
-                    ai.durability = 25.0;
-                    ai.mult = T::SKILL[talent];
-                    ai.hitlag_halt_frames = 0.05 * 60.0;
-                    ai.hitlag_factor = 0.05;
-                    ai.can_be_defense_halted = true;
-                    ai.is_deployable = true;
-                    ai
-                };
-                let screen_dir = sim.player_dir;
-                let screen_pos = calc_offset_point(sim.player_pos, Point::new(0.0, 3.0), screen_dir);
-                let screen_src = sim.f;
-                let ap = AttackPattern::new_circle(screen_pos, 5.0, default_direction(), 360.0);
-                let task_ai = ai.clone();
-                let task_ap = ap.clone();
-                sim.add_task(
-                    Box::new(move |sim| {
-                        let mut ai = task_ai;
-                        let snap = snap_for(sim, idx, &mut ai);
-                        for g in sim.gadgets.iter_mut() {
-                            if g.kind == SCREEN_KIND && g.owner == idx && g.src == screen_src {
-                                g.snapshot = snap.clone();
-                            }
+                let mut ai = jade_attack(i, "Jade Screen", tag::ELEMENTAL_ART, T::SKILL[char_talent(s, i, 1)]);
+                ai.icd_tag = icd_tag::NONE;
+                ai.poise_dmg = 133.2;
+                ai.durability = 25.0;
+                hitlag(&mut ai, 0.05, 0.05, true);
+                let dir = s.player_dir;
+                let pos = calc_offset_point(s.player_pos, Point::new(0.0, 3.0), dir);
+                let snap_slot = self.screen_snap.clone();
+                core_later(s, SKILL_HITMARK, move |s| {
+                    let snap = snap_for(s, i, &mut ai);
+                    *snap_slot.borrow_mut() = Some(snap.clone());
+                    let cb = on_enemy_cb(move |s| {
+                        if icd(s, i, "ningguang-particle-icd", 360) {
+                            let count = if s.rng.float64() < 0.33 { 4.0 } else { 3.0 };
+                            let delay = s.chars[i].particle_delay;
+                            s.queue_particle("ningguang", count, Element::Geo, delay);
                         }
-                        sim.queue_attack_with_snap(ai, snap, task_ap, 0, vec![particle_cb(idx)]);
-                    }),
-                    SKILL_HITMARK,
-                );
-                sim.set_cd(idx, Action::Skill, 720);
-
-                // replacing an existing screen runs its OnDestruct (C2); skill snapshot persists across casts
-                let prev_snap = sim
-                    .gadgets
-                    .iter()
-                    .rev()
-                    .find(|g| g.kind == SCREEN_KIND && g.owner == idx)
-                    .map(|g| g.snapshot.clone())
-                    .unwrap_or_else(Snapshot::empty);
-                if screen_alive(sim, idx) {
-                    destroy_screen(sim, idx);
-                }
-                for g in sim.gadgets.iter_mut() {
-                    if g.kind == SCREEN_KIND && g.owner == idx && g.alive {
-                        g.alive = false;
+                    });
+                    s.queue_attack_with_snap(ai, snap, pat_circle_on_pos(pos, 5.0), 0, vec![cb]);
+                });
+                // On cooldown first: replacing the old screen may reset it (C2).
+                s.set_cd(i, Action::Skill, 720);
+                let src = s.f;
+                let reset = self.c2_reset.clone();
+                let on_destruct = move |s: &mut Sim| {
+                    if s.chars[i].cons >= 2 && reset.get() <= s.f - 360 && s.cooldown(i, Action::Skill) > 0 {
+                        reset.set(s.f);
+                        s.reset_action_cooldown(i, Action::Skill);
                     }
-                }
-                sim.set_var(idx, "screen_src", screen_src as f64);
-                let g = Gadget {
-                    key: 0,
-                    owner: idx,
-                    pos: screen_pos,
-                    radius: 5.0,
-                    direction: screen_dir,
-                    alive: true,
-                    duration: 1800,
-                    timer: 0,
-                    src: screen_src,
-                    info: ai,
-                    snapshot: prev_snap,
-                    guoba_flame_range: 0.0,
-                    callbacks: Vec::new(),
-                    kind: SCREEN_KIND,
-                    core_actor: idx,
-                    core_src: screen_src,
-                    char_src: screen_src,
-                    ele: Element::Geo,
-                    earliest_pickup: 0,
-                    shield_hp: 0.0,
-                on_hit: None,
-                on_tick: None,
-                    typ: 0,
-                    think_interval: 0,
-                    since_last_think: 0,
-                    on_think: None,
-                    on_kill: None,
-                    on_expiry: None,
-                    stellar: None,
-                    bountiful: false,
                 };
-                sim.add_gadget(g);
-                sim.add_task(
-                    Box::new(move |sim| {
-                        if sim.ivar(idx, "screen_src") == screen_src {
-                            sim.set_var(idx, "screen_src", -1.0);
-                            c2_on_destruct(sim, idx);
-                        }
-                    }),
-                    1800,
+                s.new_construct(
+                    Construct {
+                        kind: CONSTRUCT_NING_SKILL,
+                        pos,
+                        dir,
+                        expiry: src + SCREEN_DUR,
+                        src,
+                        limited: true,
+                        on_destruct: Some(Rc::new(on_destruct)),
+                    },
+                    true,
                 );
-
-                if params.get("noscreen").map(|v| *v != 0).unwrap_or(false) {
-                    sim.add_task(Box::new(move |sim| { destroy_screen(sim, idx); }), 1);
+                self.last_screen = src;
+                if arg(p, "noscreen", 0) != 0 {
+                    core_later(s, 1, move |s| {
+                        s.destroy_construct(src);
+                    });
                 }
-
-                let mut fr = init_abil_slice(62);
-                fr[DASH] = 28;
-                fr[JUMP] = 29;
-                fr[WALK] = 53;
-                fr[SWAP] = 60;
-                Ok(ActionInfo::abil(fr, 28, AnimState::Skill))
+                ActionInfo::abil(abil_frames(62, [(DASH, 28), (JUMP, 29), (WALK, 53), (SWAP, 60)]), 28, AnimState::Skill)
             }
             Action::Burst => {
-                let travel = *params.get("travel").unwrap_or(&0);
-                let talent = char_talent(sim, idx, 2);
-                let mut ai = AttackInfo::new(idx, "Starshatter", tag::ELEMENTAL_BURST, Element::Geo);
-                ai.icd_tag = icd_tag::ELEMENTAL_BURST;
-                ai.icd_group = icd_group::DEFAULT;
-                ai.strike_type = StrikeType::Blunt;
-                ai.poise_dmg = 30.0;
-                ai.durability = 50.0;
-                ai.mult = T::BURST[talent];
-                ai.can_be_defense_halted = true;
-                ai.is_deployable = true;
-                let ap = sim.pat_circle_player_to_primary(0.5);
-
-                let jade = *params.get("jade").unwrap_or(&6);
-                for i in 0..jade.max(0).min(BURST_HITMARKS.len() as i32) {
-                    sim.queue_attack(
-                        ai.clone(),
-                        ap.clone(),
-                        0,
-                        BURST_HITMARKS[i as usize] + travel,
-                        Vec::new(),
-                    );
+                let travel = arg(p, "travel", 0);
+                let mut ai = jade_attack(i, "Starshatter", tag::ELEMENTAL_BURST, T::BURST[char_talent(s, i, 2)]);
+                let ap = s.pat_circle_player_to_primary(0.5);
+                for hm in &BURST_HITMARKS[..arg(p, "jade", 6).clamp(0, 6) as usize] {
+                    s.queue_attack(ai.clone(), ap.clone(), 0, hm + travel, Vec::new());
                 }
-
-                let src = sim.ivar(idx, "screen_src");
-                let screen_snap = sim
-                    .gadgets
-                    .iter()
-                    .rev()
-                    .find(|g| g.kind == SCREEN_KIND && g.owner == idx && g.src == src && g.alive)
-                    .map(|g| g.snapshot.clone());
-                if let Some(snap) = screen_snap {
-                    destroy_screen(sim, idx);
-                    let screen = *params.get("screen").unwrap_or(&6);
-                    let mut ai_screen = ai.clone();
-                    ai_screen.abil = "Starshatter (Jade Screen Gems)".to_string();
-                    for _ in 0..screen.max(0) {
-                        sim.queue_attack_with_snap(
-                            ai_screen.clone(),
-                            snap.clone(),
-                            ap.clone(),
-                            BURST_HITMARKS[BURST_HITMARKS.len() - 1] + 30 + travel,
-                            Vec::new(),
-                        );
+                if s.destroy_construct(self.last_screen) {
+                    ai.abil = "Starshatter (Jade Screen Gems)".into();
+                    let snap = self.screen_snap.borrow().clone().unwrap_or_else(Snapshot::empty);
+                    for _ in 0..arg(p, "screen", 6) {
+                        s.queue_attack_with_snap(ai.clone(), snap.clone(), ap.clone(), BURST_HITMARKS[5] + 30 + travel, Vec::new());
                     }
                 }
-
-                if sim.chars[idx].cons >= 6 {
-                    sim.set_var(idx, "jade_count", 7.0);
+                if s.chars[i].cons >= 6 {
+                    self.jades.set(7);
                 }
-                sim.consume_energy(idx, 3);
-                sim.set_cd(idx, Action::Burst, 720);
-                let mut fr = init_abil_slice(127);
-                fr[DASH] = 99;
-                fr[JUMP] = 100;
-                fr[WALK] = 99;
-                fr[SWAP] = 98;
-                Ok(ActionInfo::abil(fr, 98, AnimState::Burst))
+                s.consume_energy(i, 3);
+                s.set_cd(i, Action::Burst, 720);
+                ActionInfo::abil(abil_frames(127, [(DASH, 99), (JUMP, 100), (WALK, 99), (SWAP, 98)]), 98, AnimState::Burst)
             }
-            other => make_ability(other),
-        }
+            other => return make_ability(other),
+        })
     }
 }

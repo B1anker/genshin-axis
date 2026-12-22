@@ -70,24 +70,6 @@ const HEAL_ICD_KEY: &str = "eagleplume-icd";
 const A1_STACKS: &str = "detector-stacks";
 const A1_BUFF: &str = "detector-buff";
 
-fn dynamic_normal_attack_info(
-    idx: usize,
-    table: &'static [[i32; FRAMES_LEN]],
-    row: usize,
-    hitmark: i32,
-) -> ActionInfo {
-    ActionInfo {
-        frames: Frames::Dynamic(Rc::new(move |sim, next| {
-            atk_spd_adjust(table[row][next.index()], sim.stat(idx, ATK_SPD))
-        })),
-        animation_length: table[row][INVALID],
-        can_queue_after: hitmark,
-        state: AnimState::NormalAttack,
-        queued: Vec::new(),
-        paused_char: None,
-    }
-}
-
 fn add_detector_stack(sim: &mut Sim, idx: usize) {
     let mut stacks = *sim.chars[idx].tags.get(A1_STACKS).unwrap_or(&0);
     let max_stacks = sim.ivar(idx, "max_detector_stacks");
@@ -502,7 +484,7 @@ impl CharacterKit for MikaKit {
                 }
 
                 let last = *ATTACK_HITMARKS[n].last().unwrap();
-                let info = dynamic_normal_attack_info(idx, &ATTACK_FRAMES, n, last);
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
                 advance_normal(sim, idx);
                 Ok(info)
             }

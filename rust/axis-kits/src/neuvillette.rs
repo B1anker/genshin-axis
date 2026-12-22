@@ -48,6 +48,7 @@ pub(crate) fn add_drop_kind(s: &mut Sim, idx: usize, pos: Point, kind: i32) {
         ele: Element::NoElement,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        shield_em_bonus: 0.0,
         on_hit: None,
         on_tick: None,
         typ: 0,
@@ -58,6 +59,8 @@ pub(crate) fn add_drop_kind(s: &mut Sim, idx: usize, pos: Point, kind: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        on_player_touch: None,
+        proxy: None,
     };
     s.add_gadget(g);
 }

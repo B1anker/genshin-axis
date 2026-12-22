@@ -1,4 +1,3 @@
-use std::cell::RefCell;
 use std::rc::Rc;
 
 use axis_gcsl::attr::{Action, Element};
@@ -7,8 +6,10 @@ use crate::action::{AnimState, Failure};
 use crate::combat::StrikeType;
 use crate::sim::Sim;
 
-pub type Hook = Rc<RefCell<dyn FnMut(&mut Sim, &Event)>>;
-pub type AttackHook = Rc<RefCell<dyn FnMut(&mut Sim, usize, &mut crate::combat::AttackEvent)>>;
+/// Hooks are shared `Fn`s so an event raised from inside a hook can reach that hook again,
+/// as Go closures do. `Sim::subscribe` wraps a `FnMut` in a `RefCell` and is not re-entrant.
+pub type Hook = Rc<dyn Fn(&mut Sim, &Event)>;
+pub type AttackHook = Rc<dyn Fn(&mut Sim, usize, &mut crate::combat::AttackEvent)>;
 
 pub const EVENT_KINDS: &[&str] = &[
     "enemy_hit",
@@ -69,6 +70,15 @@ pub const EVENT_KINDS: &[&str] = &[
     "hp_debt",
     "player_hit",
     "dendro_core",
+    "react",
+    "attack",
+    "charge_attack",
+    "plunge",
+    "aim_shoot",
+    "dash",
+    "movement",
+    "stam_use",
+    "shield_damaged",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -129,6 +139,24 @@ pub const EV_CRYSTALLIZE_PICKUP: usize = 54;
 pub const EV_HP_DEBT: usize = 55;
 pub const EV_PLAYER_HIT: usize = 56;
 pub const EV_DENDRO_CORE: usize = 57;
+pub const EV_REACT: usize = 58;
+pub const EV_ATTACK: usize = 59;
+pub const EV_CHARGE_ATTACK: usize = 60;
+pub const EV_PLUNGE: usize = 61;
+pub const EV_AIM_SHOOT: usize = 62;
+pub const EV_DASH: usize = 63;
+pub const EV_MOVEMENT: usize = 64;
+pub const EV_STAM_USE: usize = 65;
+pub const EV_SHIELD_DAMAGED: usize = 66;
+
+/// Reaction names `Event::React` uses, except hyperbloom and burgeon.
+pub const REACT_KINDS: &[&str] = &[
+    "overload", "superconduct", "melt", "vaporize", "freeze", "electrocharged",
+    "swirl-hydro", "swirl-cryo", "swirl-electro", "swirl-pyro",
+    "crystallize-hydro", "crystallize-cryo", "crystallize-electro", "crystallize-pyro",
+    "aggravate", "spread", "quicken", "bloom", "burning", "lunarcharged", "lunarbloom",
+    "lunarcrystallize", "stellar-conduct", "stellar-swirl", "shatter",
+];
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -151,6 +179,11 @@ pub enum Event {
         catalyzed: bool,
         catalyzed_type: &'static str,
         nightsoul: bool,
+        weak_point: bool,
+        /// Go `Info.NoImpulse`: asked for by the attack, or the enemy was frozen when it hit.
+        no_impulse: bool,
+        /// Total ATK in the attack's snapshot after attack modifiers.
+        total_atk: f64,
     },
     ElementApplied { enemy: usize, actor: usize, attack_tag: i32, element: Element, durability: f64 },
     AuraAdded { enemy: usize, key: usize },
@@ -167,12 +200,13 @@ pub enum Event {
     ParticleReceived { element: Element, num: f64 },
     EnergyChange { char_idx: usize, pre: f64, amount: f64, src: String, is_particle: bool },
     EnergyBurst { char_idx: usize, pre: f64, amount: f64 },
-    StateChange { prev: AnimState, next: AnimState },
+    /// `segmented` marks a charged attack that continues the previous one.
+    StateChange { prev: AnimState, next: AnimState, segmented: bool },
     ActionFailed { char_idx: usize, action: Action, reason: Failure },
     ActionExec { char_idx: usize, action: Action },
     Burst { char_idx: usize },
-    TargetDied { enemy: usize },
-    Heal { caller: usize, target: usize, requested_target: Option<usize>, message: String, amount: f64, overheal: f64 },
+    TargetDied { enemy: usize, actor: usize, attack_tag: i32 },
+    Heal { caller: usize, target: usize, requested_target: Option<usize>, message: String, amount: f64, overheal: f64, before_debt: f64 },
     Initialize,
     SimEnded,
     NightsoulBurst { enemy: usize },
@@ -205,19 +239,32 @@ pub enum Event {
     StellarVortexDetonate { owner: usize, gadget: usize },
     /// Burning was triggered on `enemy` (Go `OnBurning`).
     Burning { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    /// A shield of type `typ` was added for `target` (-1 = active only); Go `OnShielded`.
-    Shielded { typ: i32, target: i32 },
+    /// `owner` added a shield of type `typ` for `target` (-1 = active only); Go `OnShielded`.
+    Shielded { typ: i32, target: i32, owner: usize },
     /// A shield of type `typ` expired or broke; Go `OnShieldBreak`.
     ShieldBreak { typ: i32 },
     Shatter { enemy: usize, actor: usize },
-    ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
-    HpDrain { target: usize, ability: String, amount: f64 },
+    ApplyAttack { actor: usize, attack_tag: i32, durability: f64, plunge: bool },
+    /// `external` marks damage taken, as opposed to a cost paid by the character's own kit.
+    HpDrain { target: usize, ability: String, amount: f64, external: bool },
     CrystallizePickup { actor: usize, element: Element },
     HpDebt { target: usize, change: f64 },
     /// Active character was hit (self-damage or enemy attack); Go `OnPlayerHit`.
     PlayerHit { target: usize, actor: usize, attack_tag: i32, element: Element, abil: String, source_frame: i32 },
     /// A dendro core gadget spawned; `gadget` is its index in `Sim::gadgets`.
     DendroCore { gadget: usize, actor: usize },
+    /// Any reaction, raised where Go raises its per-reaction event. `enemy` is `None` when a
+    /// gadget reacted (hyperbloom and burgeon), which Go hooks tell apart by target type.
+    React { kind: &'static str, enemy: Option<usize>, actor: usize, attack_tag: i32, element: Element },
+    Attack { char_idx: usize },
+    ChargeAttack { char_idx: usize },
+    Plunge { char_idx: usize },
+    AimShoot { char_idx: usize },
+    Dash { char_idx: usize },
+    Movement { distance: f64 },
+    StamUse { action: Action },
+    /// A shield of type `typ` absorbed (part of) a hit of `dmg`.
+    ShieldDamaged { typ: i32, dmg: f64 },
 }
 
 impl Event {
@@ -281,6 +328,15 @@ impl Event {
             Event::HpDebt { .. } => EV_HP_DEBT,
             Event::PlayerHit { .. } => EV_PLAYER_HIT,
             Event::DendroCore { .. } => EV_DENDRO_CORE,
+            Event::React { .. } => EV_REACT,
+            Event::Attack { .. } => EV_ATTACK,
+            Event::ChargeAttack { .. } => EV_CHARGE_ATTACK,
+            Event::Plunge { .. } => EV_PLUNGE,
+            Event::AimShoot { .. } => EV_AIM_SHOOT,
+            Event::Dash { .. } => EV_DASH,
+            Event::Movement { .. } => EV_MOVEMENT,
+            Event::StamUse { .. } => EV_STAM_USE,
+            Event::ShieldDamaged { .. } => EV_SHIELD_DAMAGED,
         }
     }
 }

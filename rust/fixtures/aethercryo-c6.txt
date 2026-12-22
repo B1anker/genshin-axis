@@ -1,0 +1,54 @@
+options iteration=1 duration=30 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=90,150 amount=4;
+hurt every interval=200,400 amount=100,900 element=physical;
+aethercryo char lvl=90/90 cons=6 talent=9,9,9;
+aethercryo add weapon="dullblade" refine=1 lvl=70/70;
+aethercryo add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active aethercryo;
+aethercryo skill[travel=30];
+if .aethercryo.burst.ready { aethercryo burst[travel=1]; }
+aethercryo jump;
+aethercryo walk;
+if .aethercryo.skill.ready { aethercryo skill; }
+aethercryo walk;
+aethercryo jump;
+aethercryo attack;
+aethercryo walk;
+if .aethercryo.burst.ready { aethercryo burst[travel=30]; }
+aethercryo attack;
+aethercryo skill[travel=5];
+if .aethercryo.burst.ready { aethercryo burst; }
+aethercryo attack; aethercryo charge;
+if .aethercryo.skill.ready { aethercryo skill; }
+if .aethercryo.burst.ready { aethercryo burst[travel=1]; }
+if .aethercryo.burst.ready { aethercryo burst[travel=0]; }
+aethercryo dash;
+if .aethercryo.skill.ready { aethercryo skill; }
+aethercryo walk;
+aethercryo attack:3;
+if .aethercryo.burst.ready { aethercryo burst; }
+aethercryo skill[travel=2];
+aethercryo attack; aethercryo charge;
+aethercryo jump;
+aethercryo attack;
+if .aethercryo.burst.ready { aethercryo burst; }
+aethercryo walk;
+aethercryo skill[travel=30];
+aethercryo skill;
+if .aethercryo.skill.ready { aethercryo skill; }
+aethercryo dash;
+aethercryo dash;
+if .aethercryo.skill.ready { aethercryo skill; }
+aethercryo skill;
+aethercryo attack; aethercryo charge;
+if .aethercryo.burst.ready { aethercryo burst; }
+aethercryo attack; aethercryo charge;
+if .aethercryo.skill.ready { aethercryo skill[travel=2]; }
+aethercryo dash;
+if .aethercryo.burst.ready { aethercryo burst[travel=5]; }
+aethercryo attack;
+if .aethercryo.burst.ready { aethercryo burst[travel=30]; }
+aethercryo jump;
+aethercryo walk;

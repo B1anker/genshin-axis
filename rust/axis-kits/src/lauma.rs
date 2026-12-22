@@ -181,20 +181,6 @@ fn end_deer_state(sim: &mut Sim, idx: usize) {
     );
 }
 
-fn deer_stamina_bleed(sim: &mut Sim, idx: usize, src: i32) {
-    if sim.ivar(idx, "deer_src") != src {
-        return;
-    }
-    let stam_mod = if sim.chars[idx].cons >= 1 { 0.6 } else { 1.0 };
-    let cost = 25.0 / 60.0 * stam_mod;
-    if sim.stam < cost {
-        end_deer_state(sim, idx);
-    }
-    sim.stam = (sim.stam - cost).max(0.0);
-    sim.last_stam_use = sim.f;
-    sim.add_task(Box::new(move |sim| deer_stamina_bleed(sim, idx, src)), 1);
-}
-
 fn apply_skill_shred_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy {
@@ -496,7 +482,7 @@ impl CharacterKit for LaumaKit {
                     sim.queue_char_task(
                         idx,
                         Box::new(move |sim: &mut Sim| {
-                            deer_stamina_bleed(sim, idx, src);
+                            // Go builds the stamina drain but never runs it.
                             sim.add_status(idx, DEER_STATUS_KEY, dur, true);
                         }),
                         DEER_TRANSFORM_FRAME,
@@ -537,13 +523,13 @@ impl CharacterKit for LaumaKit {
                 if sim.mod_active(idx, DEER_STATUS_KEY) {
                     return Err("cannot use dash in lauma spirit envoy state".into());
                 }
-                Ok(ActionInfo::abil(init_abil_slice(24), 24, AnimState::Dash))
+                make_ability(action)
             }
             Action::Jump => {
                 if sim.mod_active(idx, DEER_STATUS_KEY) {
                     return Err("jump in lauma spirit envoy state isn't implemented".into());
                 }
-                Ok(ActionInfo::abil(init_abil_slice(31), 31, AnimState::Jump))
+                make_ability(action)
             }
             Action::Skill => {
                 sim.add_status(idx, C1_KEY, 1200, true);

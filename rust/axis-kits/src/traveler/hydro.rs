@@ -1,3 +1,4 @@
+use super::gender;
 use crate::common::*;
 use axis_core::action::*;
 use axis_core::combat::*;
@@ -9,39 +10,9 @@ use axis_gcsl::attr::*;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
-pub struct TravelerHydroKit;
-const NORMAL: [[[i32; FRAMES_LEN]; 5]; 2] = {
-    let mut f = [[[0; FRAMES_LEN]; 5]; 2];
-    f[0][0] = init_normal_cancel_slice(13, 28);
-    f[0][0][ATTACK] = 17;
-    f[0][1] = init_normal_cancel_slice(13, 28);
-    f[0][1][ATTACK] = 26;
-    f[0][2] = init_normal_cancel_slice(16, 36);
-    f[0][2][ATTACK] = 32;
-    f[0][3] = init_normal_cancel_slice(30, 45);
-    f[0][3][ATTACK] = 39;
-    f[0][4] = init_normal_cancel_slice(25, 69);
-    f[1][0] = init_normal_cancel_slice(16, 32);
-    f[1][0][ATTACK] = 24;
-    f[1][1] = init_normal_cancel_slice(10, 23);
-    f[1][1][ATTACK] = 21;
-    f[1][2] = init_normal_cancel_slice(19, 39);
-    f[1][2][ATTACK] = 27;
-    f[1][3] = init_normal_cancel_slice(23, 45);
-    f[1][3][ATTACK] = 38;
-    f[1][4] = init_normal_cancel_slice(14, 64);
-    f
-};
-fn gender(s: &Sim, idx: usize) -> usize {
-    if s.chars[idx].key == "luminehydro" {
-        1
-    } else {
-        0
-    }
-}
+pub struct Kit;
 fn shield(s: &mut Sim, idx: usize) {
-    s.add_shield(
-        "travelerhydro-c4",
+    s.add_shield(idx, shield_type::TRAVELER_HYDRO_C4, "travelerhydro-c4",
         idx as i32,
         0.1 * s.char_max_hp(idx),
         900,
@@ -160,41 +131,7 @@ fn pickup(s: &mut Sim, idx: usize, count: usize) {
         }
     }
 }
-pub fn register_story(s: &mut Sim, idx: usize) {
-    let params = s.chars[idx].params.clone();
-    let m: StatFn = Box::new(move |_, _| {
-        let mut v = new_stats();
-        if *params.get("base_atk_buff").unwrap_or(&1) == 1 {
-            v[BASE_ATK] += 3.0;
-        }
-        if *params.get("skirk_story_buff").unwrap_or(&1) == 1 {
-            v[BASE_ATK] += 7.0;
-            v[EM] += 15.0;
-            v[BASE_HP] += 50.0;
-        }
-        if *params.get("true_moon_story_buff").unwrap_or(&1) == 1 {
-            v[CR] += 0.1;
-            v[DEFP] += 0.2;
-            v[ER] += 0.2;
-            v[EM] += 60.0;
-            v[HPP] += 0.2;
-            v[ATKP] += 0.2;
-            v[CD] += 0.2;
-        }
-        Some(v)
-    });
-    s.add_stat_mod(
-        idx,
-        "traveler-story-quest-buffs",
-        -1,
-        false,
-        NO_STAT,
-        false,
-        m,
-        None,
-    );
-}
-impl CharacterKit for TravelerHydroKit {
+impl CharacterKit for Kit {
     fn as_any(&self) -> &dyn std::any::Any {
         self
     }
@@ -227,64 +164,8 @@ impl CharacterKit for TravelerHydroKit {
     ) -> Result<ActionInfo, String> {
         let g = gender(s, idx);
         match a {
-            Action::Attack => {
-                let n = s.chars[idx].normal_counter as usize;
-                let hit = [[13, 13, 16, 30, 25], [16, 10, 19, 23, 14]][g][n];
-                let mut ai =
-                    AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
-                ai.icd_tag = icd_tag::NORMAL_ATTACK;
-                ai.strike_type = StrikeType::Slash;
-                ai.durability = 25.0;
-                ai.mult = t::ATTACK[n][char_talent(s, idx, 0)];
-                ai.hitlag_factor = 0.01;
-                ai.hitlag_halt_frames =
-                    [[1.8, 1.8, 3.6, 5.4, 7.2], [1.8, 1.8, 3.6, 3.6, 6.0]][g][n];
-                ai.can_be_defense_halted = true;
-                let off = Some(Point::new(
-                    0.0,
-                    [[0.0, 0.6, 0.4, 0.6, 0.6], [1.0, 0.0, 0.7, 0.7, 1.0]][g][n],
-                ));
-                let r = [[1.4, 1.7, 1.5, 1.7, 1.75], [1.6, 1.4, 1.5, 1.5, 1.6]][g][n];
-                let pat = if g == 0 && (n == 0 || n == 2) || g == 1 && n == 1 {
-                    s.pat_box_on_player(off, r, 2.2)
-                } else {
-                    s.pat_circle_fan_on_player(
-                        off,
-                        r,
-                        if g == 0 && n == 1 {
-                            180.0
-                        } else if g == 0 && n == 4 {
-                            240.0
-                        } else {
-                            360.0
-                        },
-                    )
-                };
-                s.queue_attack(ai, pat, hit, hit, Vec::new());
-                let info = normal_attack_info(s, idx, &NORMAL[g], n, hit);
-                advance_normal(s, idx);
-                Ok(info)
-            }
-            Action::Charge => {
-                let hit = if g == 0 { [9, 20] } else { [14, 25] };
-                for (i, h) in hit.into_iter().enumerate() {
-                    let mut ai =
-                        AttackInfo::new(idx, &format!("Charge {i}"), tag::EXTRA, Element::Physical);
-                    ai.icd_tag = icd_tag::NORMAL_ATTACK;
-                    ai.strike_type = StrikeType::Slash;
-                    ai.durability = 25.0;
-                    ai.mult = t::CHARGE[g][i][char_talent(s, idx, 0)];
-                    let pat = s.pat_circle_on_player(None, 2.2);
-                    s.queue_attack(ai, pat, h, h, Vec::new());
-                }
-                let mut f = init_abil_slice(if g == 0 { 55 } else { 58 });
-                f[SKILL] = if g == 0 { 37 } else { 34 };
-                f[BURST] = if g == 0 { 36 } else { 35 };
-                f[DASH] = hit[1];
-                f[JUMP] = hit[1];
-                f[SWAP] = if g == 0 { 44 } else { 25 };
-                Ok(ActionInfo::abil(f, hit[1], AnimState::ChargeAttack))
-            }
+            Action::Attack => Ok(super::attack(s, idx, |_, _| {}, Vec::new())),
+            Action::Charge => Ok(super::charge(s, idx, |_, _, _| {}, Vec::new())),
             Action::Skill => {
                 let hold = *p.get("hold").unwrap_or(&0) == 1;
                 let ticks = if hold {

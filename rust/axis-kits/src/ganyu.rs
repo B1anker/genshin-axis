@@ -11,7 +11,11 @@ use axis_gcsl::attr::*;
 
 use crate::common::*;
 
-pub struct GanyuKit;
+#[derive(Default)]
+pub struct GanyuKit {
+    /// C4 stacks per enemy, dropped by the first hit after they expire.
+    c4_stacks: Rc<RefCell<HashMap<usize, i32>>>,
+}
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 6] = [
     init_normal_cancel_slice(13, 19),
@@ -76,29 +80,21 @@ impl CharacterKit for GanyuKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.set_var(idx, "a1_expiry", -1.0);
         if sim.chars[idx].cons >= 2 {
-            sim.chars[idx].cooldowns[Action::Skill.index()].max_charges = 2;
-            sim.chars[idx].cooldowns[Action::Skill.index()].charges = 2;
+            sim.set_num_charges(idx, Action::Skill, 2);
         }
         if sim.chars[idx].cons >= 4 {
             let n = sim.chars.len();
             for ch in 0..n {
-                let f: AttackFn = Box::new(move |sim, _, _, target_key, _| {
-                    let e = (target_key - 1).max(0) as usize;
-                    if e >= sim.enemies.len() {
+                let stacks = self.c4_stacks.clone();
+                crate::gear::dsl::atk_fn(sim, ch, C4_KEY, -1, move |s, _, e| {
+                    let e = e?;
+                    if !s.enemy_status_active(e, C4_KEY) {
+                        stacks.borrow_mut().remove(&e);
                         return None;
                     }
-                    if !sim.enemy_status_active(e, C4_KEY) {
-                        return None;
-                    }
-                    let stacks = *sim.enemies[e].tags.get(C4_KEY).unwrap_or(&0);
-                    if stacks <= 0 {
-                        return None;
-                    }
-                    let mut st = new_stats();
-                    st[DMG_P] = stacks as f64 * 0.05;
-                    Some(st)
+                    let n = *stacks.borrow().get(&e).unwrap_or(&0);
+                    Some(crate::gear::dsl::sv(&[(DMG_P, n as f64 * 0.05)]))
                 });
-                sim.add_attack_mod(ch, C4_KEY, -1, false, f);
             }
         }
         Ok(())
@@ -130,7 +126,7 @@ impl CharacterKit for GanyuKit {
                 ai.durability = 25.0;
                 ai.mult = T::ATTACK[nc][talent];
                 let primary = sim.primary_enemy_idx();
-                let ap = AttackPattern::new_box(sim.enemies[primary].pos, 0.1, 1.0, sim.player_dir);
+                let ap = crate::kit::arrow(sim);
                 let hm = ATTACK_HITMARKS[nc];
                 sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
                 let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, hm);
@@ -178,7 +174,7 @@ impl CharacterKit for GanyuKit {
                             }
                             let c1 = if sim.chars[idx].cons >= 1 { c1_cb(idx) } else { Vec::new() };
                             let primary = sim.primary_enemy_idx();
-                            let ap = AttackPattern::new_box(sim.enemies[primary].pos, 0.1, 1.0, sim.player_dir);
+                            let ap = crate::kit::arrow(sim);
                             sim.queue_attack_with_snap(ai.clone(), snap.clone(), ap, travel, c1.clone());
                             ai.abil = "Frostflake Arrow Bloom".to_string();
                             ai.mult = T::FFB[talent];
@@ -191,7 +187,7 @@ impl CharacterKit for GanyuKit {
                     );
                 } else {
                     let primary = sim.primary_enemy_idx();
-                    let ap = AttackPattern::new_box(sim.enemies[primary].pos, 0.1, 1.0, sim.player_dir);
+                    let ap = crate::kit::arrow(sim);
                     let hm = AIMED_HITMARKS[hold as usize];
                     sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
                 }
@@ -232,46 +228,24 @@ impl CharacterKit for GanyuKit {
                 let snap = snap_for(sim, idx, &mut ai);
                 sim.add_core_status("ganyuburst", 900 + BURST_START);
                 let burst_area = sim.pat_circle_on_player(None, 10.0);
+                let center = sim.player_pos;
                 let mut i = 0;
                 while i < 900 {
                     let ai_c = ai.clone();
                     let snap_c = snap.clone();
                     let area_c = burst_area.clone();
+                    let stacks = self.c4_stacks.clone();
                     let inc = i % 180 == 0;
                     sim.add_task(
                         Box::new(move |sim| {
-                            let cands: Vec<usize> = (0..sim.enemies.len())
-                                .filter(|&e| {
-                                    sim.enemies[e].alive
-                                        && area_c.target_in_shape(sim.enemies[e].pos, sim.enemies[e].radius)
-                                        && !sim.enemy_status_active(e, BURST_MARK_KEY)
-                                })
-                                .collect();
-                            let pos = if !cands.is_empty() {
+                            let mut cands = sim.enemies_within_area(&area_c);
+                            cands.retain(|&e| !sim.enemy_status_active(e, BURST_MARK_KEY));
+                            let pos = if cands.is_empty() {
+                                sim.calc_random_point_from_center(center, 0.5, 9.5)
+                            } else {
                                 let e = cands[sim.rng.intn(cands.len() as i32) as usize];
                                 sim.add_enemy_status(e, BURST_MARK_KEY, 87, true);
                                 sim.enemies[e].pos
-                            } else {
-                                let center = match &area_c.shape {
-                                    Shape::Circle(c) => c.center,
-                                    _ => sim.player_pos,
-                                };
-                                loop {
-                                    let mut p = Point::new(
-                                        -1.0 + sim.rng.float64() * 2.0,
-                                        -1.0 + sim.rng.float64() * 2.0,
-                                    );
-                                    if p.mag_sq() <= 1.0 {
-                                        let min_sq = 0.5_f64 * 0.5;
-                                        let max_sq = 9.5_f64 * 9.5;
-                                        let r = (min_sq + sim.rng.float64() * (max_sq - min_sq)).sqrt();
-                                        if p.x == 0.0 && p.y == 0.0 {
-                                            p = Point::new(0.0, 1.0);
-                                        }
-                                        let factor = r / p.magnitude();
-                                        break Point::new(p.x * factor + center.x, p.y * factor + center.y);
-                                    }
-                                }
                             };
                             let ap = AttackPattern::new_circle(pos, 2.5, default_direction(), 360.0);
                             sim.queue_attack_with_snap(ai_c, snap_c, ap, 8, Vec::new());
@@ -285,15 +259,12 @@ impl CharacterKit for GanyuKit {
                                 sim.add_stat_mod(active, "ganyu-field", 60, true, CRYO_P, false, f, None);
                             }
                             if sim.chars[idx].cons >= 4 {
-                                for e in 0..sim.enemies.len() {
-                                    if sim.enemies[e].alive
-                                        && area_c.target_in_shape(sim.enemies[e].pos, sim.enemies[e].radius)
-                                    {
-                                        sim.add_enemy_status(e, C4_KEY, 180, true);
-                                        if inc {
-                                            let cur = *sim.enemies[e].tags.get(C4_KEY).unwrap_or(&0);
-                                            sim.enemies[e].tags.insert(C4_KEY.to_string(), (cur + 1).min(5));
-                                        }
+                                for e in sim.enemies_within_area(&area_c) {
+                                    sim.add_enemy_status(e, C4_KEY, 180, true);
+                                    if inc {
+                                        let mut stacks = stacks.borrow_mut();
+                                        let n = stacks.entry(e).or_insert(0);
+                                        *n = (*n + 1).min(5);
                                     }
                                 }
                             }

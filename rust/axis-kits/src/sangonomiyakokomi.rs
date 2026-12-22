@@ -1,266 +1,216 @@
-use crate::common::*;
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::sim::*;
 use axis_data::talents::sangonomiyakokomi as T;
-use axis_gcsl::attr::*;
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
 
-pub struct SangonomiyaKokomiKit;
-const FRAMES: [[i32; FRAMES_LEN]; 3] = {
-    let mut t = [[0; FRAMES_LEN]; 3];
-    t[0] = init_normal_cancel_slice(2, 30);
-    t[0][ATTACK] = 14;
-    t[0][CHARGE] = 19;
-    t[1] = init_normal_cancel_slice(9, 34);
-    t[1][ATTACK] = 30;
-    t[2] = init_normal_cancel_slice(26, 65);
-    t[2][CHARGE] = 60;
-    t[2][WALK] = 60;
-    t
-};
-const HITMARKS: [&[i32]; 3] = [&[2], &[9], &[26]];
-fn burst_bonus(sim: &Sim, idx: usize, tag: i32) -> f64 {
-    if !sim.mod_active(idx, "kokomiburst") {
+use crate::kit::*;
+
+#[derive(Default)]
+pub struct SangonomiyaKokomiKit {
+    /// Jellyfish flat damage stored when she casts or leaves the field.
+    skill_flat: Rc<Cell<f64>>,
+    skill_used: Var,
+    swap_early: Var,
+}
+
+const GARMENT: &str = "kokomiburst";
+const JELLYFISH: &str = "kokomiskill";
+const HITMARKS: [i32; 3] = [2, 9, 26];
+static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = [
+    normal_frames(2, 30, [(ATTACK, 14), (CHARGE, 19)]),
+    normal_frames(9, 34, [(ATTACK, 30)]),
+    normal_frames(26, 65, [(CHARGE, 60), (WALK, 60)]),
+];
+
+fn in_garment(s: &Sim) -> bool {
+    s.core_status_active(GARMENT)
+}
+
+fn burst_bonus(s: &Sim, i: usize, attack_tag: i32) -> f64 {
+    if !in_garment(s) {
         return 0.0;
     }
-    let t = char_talent(sim, idx, 2);
-    sim.char_max_hp(idx)
-        * match tag {
-            tag::NORMAL => T::BURSTBONUSNORMAL[t],
-            tag::EXTRA => T::BURSTBONUSCHARGE[t],
-            tag::ELEMENTAL_ART => T::BURSTBONUSSKILL[t],
-            _ => 0.0,
-        }
-}
-fn burst_heal_cb(idx: usize) -> AttackCallback {
-    let done = Rc::new(Cell::new(false));
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if done.get() || !cb.target_is_enemy || !sim.mod_active(idx, "kokomiburst") {
-            return;
-        }
-        done.set(true);
-        let t = char_talent(sim, idx, 2);
-        let hp = sim.char_max_hp(idx);
-        let base = T::BURSTHEALPCT[t] * hp + T::BURSTHEALFLAT[t];
-        let bonus = sim.stat(idx, HEAL);
-        for ci in 0..sim.chars.len() {
-            let c2 = if sim.chars[idx].cons >= 2 && sim.chars[ci].hp_ratio <= 0.5 {
-                0.006 * hp
-            } else {
-                0.0
-            };
-            sim.heal(idx, ci, "Ceremonial Garment", base + c2, bonus);
-        }
-        if sim.chars[idx].cons >= 6 {
-            add_stat(sim, idx, "kokomi-c6", 240, HYDRO_P, 0.4);
-        }
-    }))
-}
-fn skill_particle_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy || sim.mod_active(idx, "kokomi-particle-icd") {
-            return;
-        }
-        sim.add_status(idx, "kokomi-particle-icd", 60, false);
-        if sim.rng.float64() < 0.67 {
-            let delay = sim.chars[idx].particle_delay;
-            sim.queue_particle("sangonomiyakokomi", 1.0, Element::Hydro, delay);
-        }
-    }))
-}
-fn skill_tick(sim: &mut Sim, idx: usize, mut ai: AttackInfo, snap: Snapshot) {
-    if !sim.mod_active(idx, "kokomiskill") {
-        return;
-    }
-    ai.flat_dmg = burst_bonus(sim, idx, tag::ELEMENTAL_ART);
-    let ap = sim.pat_circle_on_player(Some(axis_core::geometry::Point::new(0.0, 3.0)), 6.0);
-    let source_frame = snap.source_frame;
-    sim.queue_attack_with_snap_source(ai, snap.clone(), ap, 0, vec![skill_particle_cb(idx)], source_frame);
-    let t = char_talent(sim, idx, 1);
-    let hp = snap.stats[BASE_HP] * (1.0 + snap.stats[HPP]) + snap.stats[HP];
-    let active = sim.active;
-    let c2 = if sim.chars[idx].cons >= 2 && sim.chars[active].hp_ratio <= 0.5 {
-        0.045 * hp
-    } else {
-        0.0
+    let t = char_talent(s, i, 2);
+    let pct = match attack_tag {
+        tag::NORMAL => T::BURSTBONUSNORMAL[t],
+        tag::EXTRA => T::BURSTBONUSCHARGE[t],
+        tag::ELEMENTAL_ART => T::BURSTBONUSSKILL[t],
+        _ => return 0.0,
     };
-    sim.heal(
-        idx,
-        active,
-        "Bake-Kurage",
-        T::SKILLHEALPCT[t] * hp + T::SKILLHEALFLAT[t] + c2,
-        snap.stats[HEAL],
-    );
+    pct * s.char_max_hp(i)
 }
-impl CharacterKit for SangonomiyaKokomiKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        let amount: StatFn = Box::new(|_, _| {
-            let mut st = new_stats();
-            st[HEAL] = 0.25;
-            st[CR] = -1.0;
-            Some(st)
-        });
-        sim.add_stat_mod(
-            idx,
-            "kokomi-passive",
-            -1,
-            false,
-            NO_STAT,
-            false,
-            amount,
-            None,
-        );
-        sim.subscribe(EV_CHARACTER_SWAP, "kokomi-exit", move |sim, ev| {
-            if let Event::CharacterSwap { prev, .. } = ev {
-                if *prev == idx {
-                    sim.delete_mod(idx, "kokomiburst");
-                }
+
+/// Normal and charged attack callbacks: the garment's heal, C6 and C4.
+fn attack_cbs(s: &Sim, i: usize) -> Vec<AttackCallback> {
+    let done = var(false);
+    let mut cbs = vec![on_enemy_cb(move |s| {
+        if !in_garment(s) || done.replace(true) {
+            return;
+        }
+        let t = char_talent(s, i, 2);
+        let hp = s.char_max_hp(i);
+        let base = T::BURSTHEALPCT[t] * hp + T::BURSTHEALFLAT[t];
+        let cons = s.chars[i].cons;
+        for c in all(s) {
+            let c2 = if cons >= 2 && s.chars[c].hp_ratio <= 0.5 { 0.006 * s.char_max_hp(i) } else { 0.0 };
+            let bonus = s.stat(i, HEAL);
+            s.heal(i, c, "Ceremonial Garment", base + c2, bonus);
+        }
+        if cons >= 6 && s.chars.iter().any(|c| c.hp_ratio >= 0.8) {
+            let buff: StatFn = Box::new(|_, _| Some(sv(&[(HYDRO_P, 0.4)])));
+            s.add_stat_mod(i, "kokomi-c6", 480, false, HYDRO_P, true, buff, None);
+        }
+    })];
+    if s.chars[i].cons >= 4 {
+        cbs.push(on_enemy_cb(move |s| {
+            if in_garment(s) && icd(s, i, "kokomi-c4-icd", 12) {
+                energy(s, i, "kokomi-c4", 0.8);
             }
+        }));
+    }
+    cbs
+}
+
+struct Kurage {
+    ai: AttackInfo,
+    snap: Snapshot,
+    ap: AttackPattern,
+    src: i32,
+}
+
+impl SangonomiyaKokomiKit {
+    fn tick(&self) -> impl Fn(&mut Sim, usize, &Kurage) + 'static {
+        let (flat, used, early) = (self.skill_flat.clone(), self.skill_used.clone(), self.swap_early.clone());
+        move |s, i, k| {
+            let mut ai = k.ai.clone();
+            // The bonus is stored if she left between the first two ticks.
+            ai.flat_dmg = if early.get() > used.get() && early.get() < used.get() + 100 {
+                flat.get()
+            } else {
+                burst_bonus(s, i, tag::ELEMENTAL_ART)
+            };
+            let cb = on_enemy_cb(move |s| {
+                if on(s, i, "kokomi-particle-icd") {
+                    return;
+                }
+                s.add_status(i, "kokomi-particle-icd", 60, false);
+                if s.rng.float64() < 0.67 {
+                    let delay = s.chars[i].particle_delay;
+                    s.queue_particle("sangonomiyakokomi", 1.0, Element::Hydro, delay);
+                }
+            });
+            s.queue_attack_with_snap_source(ai, k.snap.clone(), k.ap.clone(), 0, vec![cb], k.src);
+            if !s.player_in_shape(&k.ap) {
+                return;
+            }
+            let t = char_talent(s, i, 1);
+            let st = &k.snap.stats;
+            let hp = st[BASE_HP] * (1.0 + st[HPP]) + st[HP];
+            let mut heal = T::SKILLHEALPCT[t] * hp + T::SKILLHEALFLAT[t];
+            if s.chars[i].cons >= 2 && s.chars[s.active].hp_ratio <= 0.5 {
+                heal += 0.045 * hp;
+            }
+            s.heal(i, s.active, "Bake-Kurage", heal, st[HEAL]);
+        }
+    }
+
+    fn skill(&self, s: &mut Sim, i: usize) -> ActionInfo {
+        s.add_core_status(JELLYFISH, 751);
+        let mut ai = attack_info(i, "Bake-Kurage", tag::ELEMENTAL_ART, Element::Hydro, T::SKILLDMG[char_talent(s, i, 1)]);
+        ai.icd_tag = icd_tag::NONE;
+        let snap = s.make_snapshot(i, &mut ai);
+        let ap = s.pat_circle_on_player(Some(Point::new(0.0, 3.0)), 6.0);
+        let k = Rc::new(Kurage { ai, snap, ap, src: s.f });
+        self.swap_early.set(-1);
+        self.skill_used.set(s.f);
+        self.skill_flat.set(burst_bonus(s, i, tag::ELEMENTAL_ART));
+        let (tick, k1) = (self.tick(), k.clone());
+        core_later(s, 24, move |s| tick(s, i, &k1));
+        type Tick = Rc<dyn Fn(&mut Sim, usize, &Kurage)>;
+        fn next(s: &mut Sim, i: usize, k: Rc<Kurage>, used: Var, tick: Tick) {
+            if s.core_status_active(JELLYFISH) && used.get() <= k.src {
+                tick(s, i, &k);
+                core_later(s, 120, move |s| next(s, i, k, used, tick));
+            }
+        }
+        let (tick, used): (Tick, _) = (Rc::new(self.tick()), self.skill_used.clone());
+        core_later(s, 150, move |s| next(s, i, k, used, tick));
+        s.set_cd_with_delay(i, Action::Skill, 1200, 20);
+        ActionInfo::abil(abil_frames(61, [(DASH, 29), (JUMP, 29)]), 24, AnimState::Skill)
+    }
+}
+
+impl CharacterKit for SangonomiyaKokomiKit {
+    as_any!();
+    fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
+        stat(s, i, "kokomi-passive", -1, &[(HEAL, 0.25), (CR, -1.0)]);
+        let (flat, early) = (self.skill_flat.clone(), self.swap_early.clone());
+        on_swap(s, "kokomi-exit", move |s, prev, _| {
+            if prev == i {
+                early.set(s.f);
+                flat.set(burst_bonus(s, i, tag::ELEMENTAL_ART));
+            }
+            s.delete_core_status(GARMENT);
         });
         Ok(())
     }
-    fn on_enemy_hit(&mut self, sim: &Sim, idx: usize, ai: &mut AttackInfo, _enemy: usize) {
-        if sim.chars[idx].ascension >= 4
-            && ai.actor_index == idx
-            && matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA)
-            && sim.mod_active(idx, "kokomiburst")
-        {
-            let bonus = sim.stat(idx, HEAL) * 0.15 * sim.char_max_hp(idx);
+
+    fn on_enemy_hit(&mut self, s: &Sim, i: usize, ai: &mut AttackInfo, _enemy: usize) {
+        if s.chars[i].ascension >= 4 && ai.actor_index == i && matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA) && in_garment(s) {
+            let bonus = s.stat(i, HEAL) * 0.15 * s.char_max_hp(i);
             ai.trace_flat.push(TraceSource::base("kokomi-a4", "event", bonus));
             ai.flat_dmg += bonus;
         }
     }
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-    fn action(
-        &mut self,
-        sim: &mut Sim,
-        idx: usize,
-        action: Action,
-        params: &HashMap<String, i32>,
-    ) -> Result<ActionInfo, String> {
+
+    fn action(&mut self, s: &mut Sim, i: usize, action: Action, p: &Params) -> Acted {
         match action {
             Action::Attack => {
-                let n = sim.chars[idx].normal_counter as usize;
-                let travel = params.get("travel").copied().unwrap_or(10);
-                let mut ai = attack_info(
-                    idx,
-                    format!("Normal {n}"),
-                    tag::NORMAL,
-                    Element::Hydro,
-                    T::ATTACK[n][char_talent(sim, idx, 0)],
-                );
-                ai.flat_dmg = burst_bonus(sim, idx, tag::NORMAL);
-                let ap = sim.pat_circle_player_to_primary(0.5);
-                sim.queue_attack(
-                    ai,
-                    ap,
-                    HITMARKS[n][0],
-                    HITMARKS[n][0] + travel,
-                    vec![burst_heal_cb(idx)],
-                );
-                let info = normal_attack_info(sim, idx, &FRAMES, n, HITMARKS[n][0]);
-                advance_normal(sim, idx);
+                let n = s.chars[i].normal_counter as usize;
+                let (hm, travel) = (HITMARKS[n], arg(p, "travel", 10));
+                let mut ai = attack_info(i, format!("Normal {n}"), tag::NORMAL, Element::Hydro, T::ATTACK[n][char_talent(s, i, 0)]);
+                ai.flat_dmg = burst_bonus(s, i, tag::NORMAL);
+                let ap = s.pat_circle_player_to_primary(if in_garment(s) { 1.2 } else { 0.7 });
+                s.queue_attack(ai, ap, hm, hm + travel, attack_cbs(s, i));
+                if n == 2 && s.chars[i].cons >= 1 && in_garment(s) {
+                    let mut ai = attack_info(i, "At Water's Edge (C1)", tag::NONE, Element::Hydro, 0.0);
+                    ai.flat_dmg = 0.3 * s.char_max_hp(i);
+                    let ap = s.pat_circle_player_to_primary(1.2);
+                    s.queue_attack(ai, ap, hm, hm + travel, Vec::new());
+                }
+                let info = normal_attack_info(s, i, &ATTACK_FRAMES, n, hm);
+                advance_normal(s, i);
                 Ok(info)
             }
             Action::Charge => {
-                let windup = if matches!(
-                    sim.anim_state,
-                    AnimState::NormalAttack | AnimState::ChargeAttack
-                ) {
-                    15
-                } else {
-                    0
-                };
-                let mut ai = attack_info(
-                    idx,
-                    "Charge",
-                    tag::EXTRA,
-                    Element::Hydro,
-                    T::CHARGE[char_talent(sim, idx, 0)],
-                );
-                ai.flat_dmg = burst_bonus(sim, idx, tag::EXTRA);
-                let ap = sim.pat_circle_player_to_primary(2.0);
-                sim.queue_attack(ai, ap, 48 - windup, 48 - windup, vec![burst_heal_cb(idx)]);
-                let mut fr = init_abil_slice(76 - windup);
-                fr[DASH] = 48 - windup;
-                fr[JUMP] = 48 - windup;
-                Ok(ActionInfo::abil(fr, 48 - windup, AnimState::ChargeAttack))
-            }
-            Action::Skill => {
-                sim.add_status(idx, "kokomiskill", 751, false);
-                let mut ai = attack_info(
-                    idx,
-                    "Bake-Kurage",
-                    tag::ELEMENTAL_ART,
-                    Element::Hydro,
-                    T::SKILLDMG[char_talent(sim, idx, 1)],
-                );
+                let windup = if s.anim_state == AnimState::NormalAttack { 14 } else { 0 };
+                let mut ai = attack_info(i, "Charge", tag::EXTRA, Element::Hydro, T::CHARGE[char_talent(s, i, 0)]);
                 ai.icd_tag = icd_tag::NONE;
-                let snap = snap_for(sim, idx, &mut ai);
-                let first_ai = ai.clone();
-                let first_snap = snap.clone();
-                sim.add_task(
-                    Box::new(move |sim| skill_tick(sim, idx, first_ai, first_snap)),
-                    24,
-                );
-                for i in 0..6 {
-                    let ai = ai.clone();
-                    let snap = snap.clone();
-                    sim.add_task(
-                        Box::new(move |sim| skill_tick(sim, idx, ai, snap)),
-                        150 + i * 120,
-                    );
-                }
-                sim.set_cd_with_delay(idx, Action::Skill, 1200, 20);
-                let mut fr = init_abil_slice(61);
-                fr[DASH] = 29;
-                fr[JUMP] = 29;
-                Ok(ActionInfo::abil(fr, 24, AnimState::Skill))
+                ai.flat_dmg = burst_bonus(s, i, tag::EXTRA);
+                let ap = s.pat_circle_on_primary(if in_garment(s) { 4.0 } else { 3.5 });
+                s.queue_attack(ai, ap, 48 - windup, 48 - windup, attack_cbs(s, i));
+                let set = [(ATTACK, 62), (CHARGE, 62), (SKILL, 62), (BURST, 62), (DASH, 48), (JUMP, 48), (SWAP, 62)];
+                Ok(ActionInfo::abil(abil_frames(76, set).map(|f| f - windup), 48 - windup, AnimState::ChargeAttack))
             }
+            Action::Skill => Ok(self.skill(s, i)),
             Action::Burst => {
-                let t = char_talent(sim, idx, 2);
-                let mut ai = attack_info(
-                    idx,
-                    "Nereid's Ascension",
-                    tag::ELEMENTAL_BURST,
-                    Element::Hydro,
-                    0.0,
-                );
+                let mut ai = attack_info(i, "Nereid's Ascension", tag::ELEMENTAL_BURST, Element::Hydro, 0.0);
                 ai.durability = 50.0;
-                ai.flat_dmg = T::BURSTDMG[t] * sim.char_max_hp(idx);
-                let ap = sim.pat_circle_on_player(None, 5.0);
-                sim.queue_attack(ai, ap, 49, 49, Vec::new());
-                sim.add_status(idx, "kokomiburst", 600, false);
-                if sim.chars[idx].ascension >= 1 {
-                    sim.add_task(
-                        Box::new(move |sim| {
-                            if sim.mod_active(idx, "kokomiskill") {
-                                sim.add_status(idx, "kokomiskill", 721, false);
-                            }
-                        }),
-                        46,
-                    );
+                ai.flat_dmg = T::BURSTDMG[char_talent(s, i, 2)] * s.char_max_hp(i);
+                let ap = s.pat_circle_on_player(None, 5.0);
+                s.queue_attack(ai, ap, 49, 49, Vec::new());
+                s.add_core_status(GARMENT, 600);
+                self.skill_flat.set(burst_bonus(s, i, tag::ELEMENTAL_ART));
+                if s.chars[i].ascension >= 1 {
+                    core_later(s, 46, |s| {
+                        if s.core_status_active(JELLYFISH) {
+                            s.add_core_status(JELLYFISH, 721);
+                        }
+                    });
                 }
-                if sim.chars[idx].cons >= 4 {
-                    add_stat(sim, idx, "kokomi-c4", 600, ATK_SPD, 0.1);
+                if s.chars[i].cons >= 4 {
+                    stat_nh(s, i, "kokomi-c4", 600, &[(ATK_SPD, 0.1)]);
                 }
-                sim.consume_energy(idx, 57);
-                sim.set_cd_with_delay(idx, Action::Burst, 1080, 46);
-                let mut fr = init_abil_slice(78);
-                fr[ATTACK] = 77;
-                fr[CHARGE] = 77;
-                fr[SKILL] = 77;
-                fr[WALK] = 77;
-                fr[SWAP] = 76;
+                s.consume_energy(i, 57);
+                s.set_cd_with_delay(i, Action::Burst, 1080, 46);
+                let fr = abil_frames(78, [(ATTACK, 77), (CHARGE, 77), (SKILL, 77), (WALK, 77), (SWAP, 76)]);
                 Ok(ActionInfo::abil(fr, 76, AnimState::Burst))
             }
             other => make_ability(other),

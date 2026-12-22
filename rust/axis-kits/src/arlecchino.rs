@@ -66,7 +66,7 @@ fn directive_tick(s: &mut Sim, idx: usize, e: usize, src: i32, count: i32) {
         Element::Pyro,
     );
     ai.icd_tag = icd_tag::ELEMENTAL_ART;
-    ai.icd_group = icd_group::ARLECCHINO_ART;
+    ai.icd_group = icd_group::ARLECCHINO_ELEMENTAL_ART;
     ai.durability = 25.0;
     ai.mult = t::SKILLSIGIL[char_talent(s, idx, 1)];
     s.queue_attack(
@@ -223,7 +223,7 @@ impl CharacterKit for ArlecchinoKit {
         });
         if s.chars[idx].ascension >= 1 {
             s.subscribe(EV_TARGET_DIED, "arlecchino-a1-kill", move |s, e| {
-                let Event::TargetDied { enemy } = e else {
+                let Event::TargetDied { enemy, .. } = e else {
                     return;
                 };
                 if s.enemy_status_active(*enemy, "directive") {
@@ -413,7 +413,7 @@ impl CharacterKit for ArlecchinoKit {
                 let mut ai =
                     AttackInfo::new(idx, "All is Ash (Spike)", tag::ELEMENTAL_ART, Element::Pyro);
                 ai.icd_tag = icd_tag::ELEMENTAL_ART;
-                ai.icd_group = icd_group::ARLECCHINO_ART;
+                ai.icd_group = icd_group::ARLECCHINO_ELEMENTAL_ART;
                 ai.durability = 25.0;
                 ai.mult = t::SKILLSPIKE[lvl];
                 let pat = s.pat_circle_on_player(None, 0.5);

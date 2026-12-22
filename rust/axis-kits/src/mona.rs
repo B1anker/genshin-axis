@@ -416,13 +416,11 @@ fn hex_init(sim: &mut Sim, idx: usize) {
                     return 0.0;
                 }
                 let gen = sim.ivar(idx, "astral_glow_gen");
-                if !ai.trace_preview && consumed.get() == gen {
+                if ai.trace_preview || consumed.get() == gen {
                     return 0.0;
                 }
                 if ai.amped && ai.amp_type == reaction_type::VAPORIZE {
-                    if !ai.trace_preview {
-                        consumed.set(gen);
-                    }
+                    consumed.set(gen);
                     return 0.05 * stacks as f64;
                 }
                 0.0
@@ -445,7 +443,8 @@ impl CharacterKit for MonaKit {
         let hex = *sim.chars[idx].params.get("hexerei").unwrap_or(&1);
         sim.chars[idx].is_hexerei = hex != 0;
 
-        sim.set_var(idx, "c6_src", -1.0);
+        // Go leaves this at 0, so without Hexerei the first dash never starts the C6 ticker.
+        sim.set_var(idx, "c6_src", 0.0);
         sim.set_var(idx, "c6_stacks", 0.0);
         sim.set_var(idx, "c6_nearby_omen", 0.0);
         sim.set_var(idx, "astral_glow_stacks", 0.0);
@@ -453,46 +452,18 @@ impl CharacterKit for MonaKit {
         sim.set_var(idx, "astral_glow_gen", 0.0);
         sim.set_var(idx, "a4_hydro_p", 0.0);
 
-        // Track attacks that have NoImpulse (explicitly or due to hitting a Frozen enemy).
-        let no_impulse_hits: Rc<RefCell<Vec<(usize, usize, i32, i32)>>> =
-            Rc::new(RefCell::new(Vec::new()));
-        let ni_track = no_impulse_hits.clone();
-        sim.subscribe_enemy_hit("mona-no-impulse-track", move |sim, e, ae| {
-            if ae.info.no_impulse || sim.enemies[e].aura_dura(mod_key::FROZEN) > ZERO_DUR {
-                ni_track.borrow_mut().push((
-                    e,
-                    ae.info.actor_index,
-                    ae.info.attack_tag,
-                    ae.source_frame,
-                ));
-            }
-        });
-
         // burstHook
         sim.subscribe(EV_ENEMY_DAMAGE, "mona-bubble-check", move |sim, ev| {
             let Event::EnemyDamage {
                 enemy,
                 actor,
                 attack_tag,
-                source_frame,
+                no_impulse,
                 ..
             } = ev
             else {
                 return;
             };
-            let is_no_impulse = {
-                let mut list = no_impulse_hits.borrow_mut();
-                if let Some(pos) = list
-                    .iter()
-                    .position(|&(e, a, t, sf)| e == *enemy && a == *actor && t == *attack_tag && sf == *source_frame)
-                {
-                    list.remove(pos);
-                    true
-                } else {
-                    false
-                }
-            };
-
             if *actor == idx && (*attack_tag == tag::NORMAL || *attack_tag == tag::EXTRA) {
                 trigger_omen_refresh(sim, idx, *enemy);
             }
@@ -504,7 +475,7 @@ impl CharacterKit for MonaKit {
                 trigger_bubble_burst(sim, idx, *enemy);
                 return;
             }
-            if is_no_impulse {
+            if *no_impulse {
                 return;
             }
             trigger_bubble_burst(sim, idx, *enemy);

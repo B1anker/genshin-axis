@@ -1,0 +1,33 @@
+options iteration=1 duration=15 workers=2 swap_delay=12;
+target lvl=90 type=hilichurl[hp_mult=2.5,particles=1] pos=0,0 radius=1;
+target lvl=90 type=dummy pos=2,0 radius=1;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9;
+bennett add weapon="dullblade" refine=1 lvl=70/70;
+bennett add stats random rarity=5 sand=er goblet=pyro% circlet=cr;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9;
+xingqiu add weapon="dullblade" refine=1 lvl=70/70;
+xingqiu add stats random rarity=5 sand=atk% goblet=hydro% circlet=cd;
+
+active bennett;
+set_swap_icd(45);
+set_particle_delay("bennett", 60);
+set_player_pos(0, 0.5);
+set_target_pos(1, 0, 0);
+set_default_target(1);
+let ticked = 0;
+set_on_tick(fn () {
+  if f() == 300 && !is_target_dead(1) {
+    kill_target(1);
+    set_default_target(2);
+    ticked = 1;
+  }
+});
+let _n = randnorm();
+let _t = type("ok");
+movement(1.5);
+bennett skill, attack:2;
+xingqiu skill, attack:2;
+bennett burst, skill, attack:3;
+xingqiu burst, attack:3;

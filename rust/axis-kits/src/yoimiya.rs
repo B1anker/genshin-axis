@@ -1,14 +1,5 @@
-use std::cell::RefCell;
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use crate::common::*;
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::sim::*;
+use crate::kit::*;
 use axis_data::talents::yoimiya as T;
-use axis_gcsl::attr::*;
 
 pub struct YoimiyaKit;
 const FRAMES: [[i32; FRAMES_LEN]; 5] = {
@@ -71,6 +62,19 @@ fn apply_mark_cb(idx: usize) -> AttackCallback {
 
 impl CharacterKit for YoimiyaKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        sim.chars[idx].on_snapshot = Some(Rc::new(move |sim, ai, _| {
+            if sim.mod_active(idx, "yoimiyaskill") && ai.attack_tag == tag::NORMAL {
+                ai.element = Element::Pyro;
+                ai.mult *= T::SKILL[char_talent(sim, idx, 1)];
+            }
+        }));
+        if sim.chars[idx].cons >= 1 {
+            on_enemy_death(sim, "yoimiya-c1", move |sim, e| {
+                if sim.enemies[e].tags.get("aurous-blaze").copied().unwrap_or(0) > sim.f {
+                    stat_nh(sim, idx, "yoimiya-c1", 1200, &[(ATKP, 0.2)]);
+                }
+            });
+        }
         sim.subscribe(EV_CHARACTER_SWAP, "yoimiya-exit", move |sim, ev| {
             if let Event::CharacterSwap { prev, next } = ev {
                 if *prev == idx && *next != idx {
@@ -136,12 +140,6 @@ impl CharacterKit for YoimiyaKit {
             }
         });
         Ok(())
-    }
-    fn snapshot(&self, sim: &Sim, idx: usize, ai: &mut AttackInfo) {
-        if sim.mod_active(idx, "yoimiyaskill") && ai.attack_tag == tag::NORMAL {
-            ai.element = Element::Pyro;
-            ai.mult *= T::SKILL[char_talent(sim, idx, 1)];
-        }
     }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
@@ -265,6 +263,29 @@ impl CharacterKit for YoimiyaKit {
                 fr[JUMP] = 112;
                 fr[SWAP] = 109;
                 Ok(ActionInfo::abil(fr, 109, AnimState::Burst))
+            }
+            Action::Aim => {
+                let shots = [(15, 26), (86, 97), (103, 114), (121, 132), (139, 150)];
+                let mut aim = Aim::new(sim, idx, params, Element::Pyro, [T::AIM, T::FULLAIM], &shots)?;
+                aim.ai.hitlag_factor = 0.01;
+                if aim.hold > 0 {
+                    aim.cbs.push(c2_cb(idx));
+                }
+                let (hold, hitmark, mut ai) = (aim.hold, aim.hitmark, aim.ai.clone());
+                let info = aim.shoot(sim, params);
+                ai.icd_tag = icd_tag::EXTRA_ATTACK;
+                ai.mult = T::AIMEXTRA[char_talent(sim, idx, 0)];
+                ai.hit_weak_point = false;
+                ai.hitlag_halt_frames = 0.0;
+                ai.hitlag_on_headshot_only = false;
+                ai.is_deployable = false;
+                for n in 1..hold {
+                    ai.abil = format!("Kindling Arrow {n}");
+                    let ap = pat_circle_on_primary(sim, None, 0.6);
+                    let land = hitmark + arg(params, "kindling_travel", 30);
+                    sim.queue_attack(ai.clone(), ap, hitmark, land, vec![c2_cb(idx)]);
+                }
+                Ok(info)
             }
             other => make_ability(other),
         }

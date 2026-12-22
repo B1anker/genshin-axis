@@ -9,7 +9,7 @@ use axis_core::sim::*;
 use axis_data::talents::baizhu as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 pub struct BaizhuKit;
 
@@ -54,10 +54,7 @@ fn skill_healing(sim: &mut Sim, idx: usize) {
             let talent = char_talent(sim, idx, 2);
             let src = T::SKILLHEALPP[talent] * sim.char_max_hp(idx) + T::SKILLHEALFLAT[talent];
             let bonus = sim.stat(idx, HEAL);
-            let n = sim.chars.len();
-            for ch in 0..n {
-                sim.heal(idx, ch, "Universal Diagnosis Healing", src, bonus);
-            }
+            sim.heal_party(idx, "Universal Diagnosis Healing", src, bonus);
         }),
         SKILL_RETURN_TRAVEL,
     );
@@ -68,34 +65,19 @@ fn chain_cb(idx: usize, src: i32, count: i32) -> Vec<AttackCallback> {
         return Vec::new();
     }
     vec![Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        let center = sim
-            .enemies
-            .iter()
-            .find(|e| e.key == cb.target_key)
-            .map(|e| e.pos)
-            .unwrap_or(sim.player_pos);
-        let cands: Vec<i32> = sim
-            .enemies
-            .iter()
-            .filter(|e| e.alive && e.pos.distance(center) <= 10.0 + e.radius)
-            .map(|e| e.key)
-            .collect();
-        if cands.is_empty() {
+        let hit = sim.enemies.iter().find(|e| e.key == cb.target_key).map(|e| e.pos);
+        let gadget = || sim.gadgets.iter().find(|g| g.key == cb.target_key).map(|g| g.pos);
+        let Some(center) = hit.or_else(gadget) else { return };
+        let Some(next) = sim.random_enemy_within_area(&pat_circle_on_pos(center, 10.0)) else {
             skill_healing(sim, idx);
             return;
-        }
-        let next_key = cands[sim.rng.intn(cands.len() as i32) as usize];
+        };
+        let next_key = sim.enemies[next].key;
         let delay = SKILL_TICK_INTERVAL + if next_key != cb.target_key { 6 } else { 0 };
         let Some((ai, snap)) = SKILL_ATK.with(|m| m.borrow().get(&idx).cloned()) else {
             return;
         };
-        let next_pos = sim
-            .enemies
-            .iter()
-            .find(|e| e.key == next_key)
-            .map(|e| e.pos)
-            .unwrap_or(center);
-        let ap = AttackPattern::new_circle(next_pos, 0.6, default_direction(), 360.0);
+        let ap = sim.pat_circle_on_enemy(next, 0.6);
         let cbs = chain_cb(idx, src, count + 1);
         if cbs.is_empty() {
             sim.add_task(Box::new(move |sim| skill_healing(sim, idx)), delay);
@@ -114,6 +96,36 @@ fn chain_cb(idx: usize, src: i32, count: i32) -> Vec<AttackCallback> {
         };
         sim.queue_dmg(ae, delay);
     }))]
+}
+
+/// The first target hit refreshes the shield.
+fn c6_cb(sim: &Sim, idx: usize) -> Option<AttackCallback> {
+    let done = var(false);
+    (sim.chars[idx].cons >= 6).then(|| -> AttackCallback {
+        Rc::new(RefCell::new(move |s: &mut Sim, _: &AttackCB| {
+            if !done.replace(true) {
+                summon_seamless_shield(s, idx);
+            }
+        }))
+    })
+}
+
+fn c2(s: &mut Sim, i: usize, e: usize) {
+    if on(s, i, "baizhu-c2-icd") {
+        return;
+    }
+    let mut ai = attack_info(i, "Gossamer Sprite: Splice. (C2)", tag::ELEMENTAL_ART, Element::Dendro, 2.5);
+    ai.icd_group = icd_group::BAIZHU_C2;
+    let ap = s.pat_circle_on_enemy(e, 0.6);
+    let cbs = c6_cb(s, i).into_iter().collect();
+    s.queue_attack(ai, ap, 0, SKILL_FIRST_HITMARK, cbs);
+    core_later(s, SKILL_RETURN_TRAVEL, move |s| {
+        let t = char_talent(s, i, 1);
+        let src = (T::SKILLHEALPP[t] * s.char_max_hp(i) + T::SKILLHEALFLAT[t]) * 0.2;
+        let bonus = s.stat(i, HEAL);
+        s.heal(i, s.active, "Baizhu's C2: Healing", src, bonus);
+    });
+    s.add_status(i, "baizhu-c2-icd", 300, false);
 }
 
 fn summon_spiritvein(sim: &mut Sim, idx: usize) {
@@ -138,7 +150,7 @@ fn summon_seamless_shield(sim: &mut Sim, idx: usize) {
     if sim.shield_active(SHIELD_KEY) {
         summon_spiritvein(sim, idx);
     }
-    sim.add_shield(SHIELD_KEY, -1, amt, BURST_SHIELD_EXPIRY, Element::Dendro);
+    sim.add_shield(idx, shield_type::BAIZHU_BURST, SHIELD_KEY, -1, amt, BURST_SHIELD_EXPIRY, Element::Dendro);
 }
 
 fn summon_seamless_shield_healing(sim: &mut Sim, idx: usize) {
@@ -191,18 +203,25 @@ impl CharacterKit for BaizhuKit {
             sim.add_stat_mod(idx, "baizhu-a1-dendro-dmg", -1, false, DENDRO_P, false, fd, None);
         }
         if sim.chars[idx].cons >= 1 {
-            sim.chars[idx].cooldowns[Action::Skill.index()].max_charges = 2;
-            sim.chars[idx].cooldowns[Action::Skill.index()].charges = 2;
+            sim.set_num_charges(idx, Action::Skill, 2);
         }
+        if sim.chars[idx].cons >= 2 {
+            on_any_dmg(sim, "baizhu-c2", move |s, h| {
+                if h.actor == s.active {
+                    c2(s, idx, h.enemy);
+                }
+            });
+        }
+        sim.on_shield(shield_type::BAIZHU_BURST, move |s, what| {
+            if matches!(what, ShieldHook::Expire | ShieldHook::Damage { broke: true, .. }) {
+                summon_seamless_shield_healing(s, idx);
+                summon_spiritvein(s, idx);
+            }
+        });
         Ok(())
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
+    as_any!();
 
     fn action(
         &mut self,
@@ -279,6 +298,7 @@ impl CharacterKit for BaizhuKit {
                 }));
                 let mut cbs = vec![pcb];
                 cbs.extend(chain_cb(idx, sim.f, 1));
+                cbs.extend(c6_cb(sim, idx));
                 let primary = sim.primary_enemy_idx();
                 let ap = sim.pat_circle_on_enemy(primary, 0.6);
                 sim.queue_attack_with_snap(ai, snap, ap, SKILL_FIRST_HITMARK, cbs);

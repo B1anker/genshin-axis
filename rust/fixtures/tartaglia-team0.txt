@@ -1,0 +1,86 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+tartaglia char lvl=90/90 cons=6 talent=9,9,9;
+tartaglia add weapon="huntersbow" refine=1 lvl=70/70;
+tartaglia add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+fischl char lvl=90/90 cons=0 talent=9,9,9;
+fischl add weapon="huntersbow" refine=1 lvl=70/70;
+fischl add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+barbara char lvl=90/90 cons=0 talent=9,9,9;
+barbara add weapon="apprenticesnotes" refine=1 lvl=70/70;
+barbara add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+amber char lvl=90/90 cons=0 talent=9,9,9;
+amber add weapon="huntersbow" refine=1 lvl=70/70;
+amber add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active tartaglia;
+barbara attack:2;
+if .barbara.burst.ready { barbara burst; }
+fischl attack:1;
+if .tartaglia.skill.ready { tartaglia skill; }
+tartaglia dash;
+tartaglia dash;
+tartaglia dash;
+tartaglia walk[f=2];
+amber attack:2;
+if .amber.burst.ready { amber burst; }
+barbara attack:1;
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia walk[f=1];
+tartaglia jump;
+tartaglia jump;
+tartaglia jump;
+tartaglia attack:1;
+fischl attack:3;
+if .fischl.burst.ready { fischl burst; }
+if .barbara.skill.ready { barbara skill; }
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia attack[travel=0];
+amber attack:1;
+if .amber.burst.ready { amber burst; }
+barbara attack:2;
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia dash;
+amber attack:2;
+if .amber.burst.ready { amber burst; }
+if .fischl.skill.ready { fischl skill; }
+barbara attack:2;
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia walk[f=5];
+tartaglia walk;
+tartaglia dash;
+tartaglia attack[travel=2];
+if .amber.skill.ready { amber skill; }
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia attack[travel=5];
+tartaglia attack:5;
+tartaglia walk;
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .amber.skill.ready { amber skill; }
+if .amber.burst.ready { amber burst; }
+barbara attack:1;
+if .barbara.burst.ready { barbara burst; }
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia attack:1;
+barbara attack:2;
+if .barbara.burst.ready { barbara burst; }
+if .tartaglia.skill.ready { tartaglia skill; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia attack[travel=2];
+tartaglia attack[travel=1];
+if .amber.skill.ready { amber skill; }
+if .amber.burst.ready { amber burst; }
+if .tartaglia.burst.ready { tartaglia burst; }
+tartaglia jump;
+tartaglia walk[f=30];
+tartaglia jump;
+tartaglia jump;

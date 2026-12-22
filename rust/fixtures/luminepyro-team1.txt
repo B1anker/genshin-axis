@@ -1,0 +1,62 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+luminepyro char lvl=90/90 cons=0 talent=9,9,9;
+luminepyro add weapon="dullblade" refine=1 lvl=70/70;
+luminepyro add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+mona char lvl=90/90 cons=0 talent=9,9,9;
+mona add weapon="apprenticesnotes" refine=1 lvl=70/70;
+mona add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+rosaria char lvl=90/90 cons=0 talent=9,9,9;
+rosaria add weapon="beginnersprotector" refine=1 lvl=70/70;
+rosaria add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+nahida char lvl=90/90 cons=0 talent=9,9,9;
+nahida add weapon="apprenticesnotes" refine=1 lvl=70/70;
+nahida add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active luminepyro;
+nahida attack:1;
+if .rosaria.skill.ready { rosaria skill; }
+if .luminepyro.skill.ready { luminepyro skill[hold=0]; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro attack; luminepyro charge;
+luminepyro jump;
+luminepyro jump;
+luminepyro walk;
+if .nahida.skill.ready { nahida skill; }
+if .luminepyro.skill.ready { luminepyro skill[hold=0]; }
+if .luminepyro.burst.ready { luminepyro burst; }
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.burst.ready { rosaria burst; }
+if .luminepyro.skill.ready { luminepyro skill[hold=0]; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro attack:4;
+luminepyro attack:4;
+luminepyro attack; luminepyro charge;
+luminepyro attack; luminepyro charge;
+if .mona.skill.ready { mona skill; }
+if .luminepyro.skill.ready { luminepyro skill[hold=0]; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro attack; luminepyro charge;
+luminepyro attack; luminepyro charge;
+rosaria attack:3;
+if .luminepyro.skill.ready { luminepyro skill[hold=1]; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro attack; luminepyro charge;
+luminepyro jump;
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.burst.ready { rosaria burst; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro walk;
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.burst.ready { rosaria burst; }
+if .luminepyro.skill.ready { luminepyro skill; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro walk;
+if .rosaria.skill.ready { rosaria skill; }
+if .luminepyro.burst.ready { luminepyro burst; }
+luminepyro attack; luminepyro charge;
+if .nahida.skill.ready { nahida skill; }
+if .luminepyro.skill.ready { luminepyro skill[hold=0]; }
+if .luminepyro.burst.ready { luminepyro burst; }

@@ -142,7 +142,7 @@ fn stellar_base_dmg(sim: &mut Sim, idx: usize, atk: &mut AttackInfo) {
 
 /// Go `getRadiance`: true when in the Radiance: Stellar Swirl state.
 fn radiance_swirl(sim: &Sim, idx: usize) -> bool {
-    sim.mod_active(idx, RADIANCE_SWIRL_KEY)
+    !sim.mod_active(idx, POLESTAR_FIELD_KEY) && sim.mod_active(idx, RADIANCE_SWIRL_KEY)
 }
 
 /// Go `a4StellarGlimmerMult`.
@@ -472,7 +472,7 @@ fn c4_init(sim: &mut Sim, idx: usize) {
         }
         sim.add_status(idx, C4_ICD_KEY, 210, true);
         let mut ai;
-        if sim.mod_active(idx, POLESTAR_FIELD_KEY) || !radiance_swirl(sim, idx) {
+        if !radiance_swirl(sim, idx) {
             ai = AttackInfo::new(idx, &format!("Odette C4{STELLAR_CONDUCT_TEXT}"), tag::DIRECT_STELLAR_CONDUCT, Element::Cryo);
             ai.mult = 0.66;
         } else {

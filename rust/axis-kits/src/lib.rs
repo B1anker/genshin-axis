@@ -1,9 +1,15 @@
+mod gear;
+mod kit;
 pub mod aino;
+pub mod aloy;
 pub mod arlecchino;
 pub mod clorinde;
+pub mod nicole;
 pub mod sigewinne;
+pub mod skirk;
+pub mod tartaglia;
 pub mod wriothesley;
-pub mod travelerhydro;
+pub mod traveler;
 pub mod escoffier;
 pub mod albedo;
 pub mod alyosha;
@@ -75,7 +81,6 @@ pub mod raiden;
 pub mod razor;
 pub mod rosaria;
 pub mod sandrone;
-pub mod sets;
 pub mod sucrose;
 pub mod sumeru;
 pub mod valeriy;
@@ -84,7 +89,6 @@ pub mod varka;
 pub mod venti;
 pub mod vesna;
 pub mod vodyanitsa;
-pub mod weapons;
 pub mod xiangling;
 pub mod xilonen;
 pub mod xingqiu;
@@ -186,7 +190,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 3;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(ningguang::NingguangKit));
+                sim.chars[i].kit = Some(Box::<ningguang::NingguangKit>::default());
             }
             "chevreuse" => {
                 sim.chars[i].energy_max = 60.0;
@@ -256,9 +260,38 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(escoffier::EscoffierKit));
             }
-            "aetherhydro" | "luminehydro" => {
-                travelerhydro::register_story(&mut sim, i);
-                sim.chars[i].energy_max=80.0; sim.chars[i].normal_hit_num=5; sim.chars[i].skill_con=3; sim.chars[i].burst_con=5; sim.chars[i].particle_delay=100; sim.chars[i].kit=Some(Box::new(travelerhydro::TravelerHydroKit));
+            "aloy" => {
+                sim.chars[i].energy_max = 40.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].kit = Some(Box::new(aloy::AloyKit::default()));
+            }
+            "nicole" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].is_hexerei = sim.chars[i].params.get("hexerei").is_none_or(|&v| v > 0);
+                sim.chars[i].kit = Some(Box::new(nicole::NicoleKit::default()));
+            }
+            "skirk" => {
+                sim.chars[i].energy_max = 0.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].kit = Some(Box::new(skirk::SkirkKit::default()));
+            }
+            "tartaglia" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 6;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].kit = Some(Box::new(tartaglia::TartagliaKit::default()));
+            }
+            key if key.starts_with("aether") || key.starts_with("lumine") => {
+                let ele = key[6..].to_string();
+                traveler::build(&mut sim, i, &ele);
             }
             "wriothesley" => {
                 sim.chars[i].energy_max = 60.0;
@@ -318,7 +351,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(collei::ColleiKit));
+                sim.chars[i].kit = Some(Box::<collei::ColleiKit>::default());
             }
             "chasca" => {
                 sim.chars[i].energy_max = 60.0;
@@ -372,7 +405,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].skill_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(mavuika::MavuikaKit));
+                sim.chars[i].kit = Some(Box::<mavuika::MavuikaKit>::default());
             }
             "mualani" => {
                 sim.chars[i].energy_max = 60.0;
@@ -507,7 +540,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(yaemiko::YaeMikoKit));
+                sim.chars[i].kit = Some(Box::<yaemiko::YaeMikoKit>::default());
             }
             "yumemizukimizuki" => {
                 sim.chars[i].energy_max = 60.0;
@@ -516,7 +549,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(yumemizukimizuki::YumemizukiMizukiKit));
+                sim.chars[i].kit = Some(Box::<yumemizukimizuki::YumemizukiMizukiKit>::default());
             }
             "sandrone" => {
                 sim.chars[i].energy_max = 60.0;
@@ -606,7 +639,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(beidou::BeidouKit));
+                sim.chars[i].kit = Some(Box::<beidou::BeidouKit>::default());
             }
             "chongyun" => {
                 sim.chars[i].energy_max = 40.0;
@@ -642,7 +675,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].skill_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(yelan::YelanKit));
+                sim.chars[i].kit = Some(Box::<yelan::YelanKit>::default());
             }
             "ganyu" => {
                 sim.chars[i].energy_max = 60.0;
@@ -651,7 +684,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].skill_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(ganyu::GanyuKit));
+                sim.chars[i].kit = Some(Box::<ganyu::GanyuKit>::default());
             }
             "hutao" => {
                 sim.chars[i].energy_max = 60.0;
@@ -660,7 +693,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(hutao::HutaoKit));
+                sim.chars[i].kit = Some(Box::<hutao::HutaoKit>::default());
             }
             "keqing" => {
                 sim.chars[i].energy_max = 40.0;
@@ -723,7 +756,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].skill_con = 3;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(yaoyao::YaoyaoKit));
+                sim.chars[i].kit = Some(Box::<yaoyao::YaoyaoKit>::default());
             }
             "zhongli" => {
                 sim.chars[i].energy_max = 40.0;
@@ -750,7 +783,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 3;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(xianyun::XianyunKit));
+                sim.chars[i].kit = Some(Box::<xianyun::XianyunKit>::default());
             }
             "xiao" => {
                 sim.chars[i].energy_max = 70.0;
@@ -759,7 +792,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].skill_con = 3;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(xiao::XiaoKit));
+                sim.chars[i].kit = Some(Box::<xiao::XiaoKit>::default());
             }
             "tighnari" | "layla" | "faruzan" | "dori" | "candace" | "kaveh" | "sethos" | "dehya"
             | "alhaitham" | "cyno" | "nahida" | "nilou" | "wanderer" => {
@@ -794,7 +827,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(aratakiitto::AratakiIttoKit));
+                sim.chars[i].kit = Some(Box::<aratakiitto::AratakiIttoKit>::default());
             }
             "chiori" => {
                 sim.chars[i].energy_max = 50.0;
@@ -803,7 +836,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(chiori::ChioriKit));
+                sim.chars[i].kit = Some(Box::<chiori::ChioriKit>::default());
             }
             "gorou" => {
                 sim.chars[i].energy_max = 80.0;
@@ -821,7 +854,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(kaedeharakazuha::KaedeharaKazuhaKit));
+                sim.chars[i].kit = Some(Box::<kaedeharakazuha::KaedeharaKazuhaKit>::default());
             }
             "kamisatoayaka" => {
                 sim.chars[i].energy_max = 80.0;
@@ -839,7 +872,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(kamisatoayato::KamisatoAyatoKit));
+                sim.chars[i].kit = Some(Box::<kamisatoayato::KamisatoAyatoKit>::default());
             }
             "kirara" => {
                 sim.chars[i].energy_max = 60.0;
@@ -848,7 +881,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(kirara::KiraraKit));
+                sim.chars[i].kit = Some(Box::<kirara::KiraraKit>::default());
             }
             "kujousara" => {
                 sim.chars[i].energy_max = 80.0;
@@ -866,7 +899,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(kukishinobu::KukiShinobuKit));
+                sim.chars[i].kit = Some(Box::<kukishinobu::KukiShinobuKit>::default());
             }
             "sangonomiyakokomi" => {
                 sim.chars[i].energy_max = 70.0;
@@ -875,7 +908,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 3;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(sangonomiyakokomi::SangonomiyaKokomiKit));
+                sim.chars[i].kit = Some(Box::<sangonomiyakokomi::SangonomiyaKokomiKit>::default());
             }
             "sayu" => {
                 sim.chars[i].energy_max = 80.0;
@@ -884,7 +917,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 3;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(sayu::SayuKit));
+                sim.chars[i].kit = Some(Box::<sayu::SayuKit>::default());
             }
             "shikanoinheizou" => {
                 sim.chars[i].energy_max = 40.0;
@@ -893,7 +926,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(shikanoinheizou::ShikanoinHeizouKit));
+                sim.chars[i].kit = Some(Box::<shikanoinheizou::ShikanoinHeizouKit>::default());
             }
             "thoma" => {
                 sim.chars[i].energy_max = 80.0;
@@ -1001,7 +1034,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].skill_con = 5;
                 sim.chars[i].burst_con = 3;
                 sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(lisa::LisaKit));
+                sim.chars[i].kit = Some(Box::<lisa::LisaKit>::default());
             }
             "noelle" => {
                 sim.chars[i].energy_max = 60.0;
@@ -1119,10 +1152,12 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
             return Err(format!("unrecognized weapon {wkey} for character {key}"));
         }
         let refine = sim.chars[i].weapon_refine;
-        weapons::init_weapon(&mut sim, i, &wkey, refine);
+        if !gear::init_weapon(&mut sim, i, &wkey, refine) {
+            return Err(format!("unrecognized weapon {wkey} for character {key}"));
+        }
         let sets_list = sim.chars[i].sets.clone();
         for (set_key, count) in sets_list {
-            sets::init_set(&mut sim, i, &set_key, count);
+            gear::sets::init(&mut sim, i, &set_key, count);
         }
     }
     // starting energy: default full; start_energy param not supported yet

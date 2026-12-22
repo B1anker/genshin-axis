@@ -62,10 +62,13 @@ fn main() {
     let data = Path::new(&manifest).join("data");
     println!("cargo:rerun-if-changed={}", data.join("catalog.json").display());
     println!("cargo:rerun-if-changed={}", data.join("talents.json").display());
+    println!("cargo:rerun-if-changed={}", data.join("monsters.json").display());
     let catalog: serde_json::Value =
         serde_json::from_str(&fs::read_to_string(data.join("catalog.json")).unwrap()).unwrap();
     let talents: serde_json::Value =
         serde_json::from_str(&fs::read_to_string(data.join("talents.json")).unwrap()).unwrap();
+    let monsters_file: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(data.join("monsters.json")).unwrap()).unwrap();
 
     let mut out = String::new();
     // curves
@@ -132,6 +135,60 @@ fn main() {
         let _ = write!(out, "&W{i},");
     }
     out.push_str("];\n}\n");
+
+    // monsters
+    out.push_str("pub mod monster_curves {\n");
+    let mcurves = monsters_file["curves"].as_object().unwrap();
+    for (name, vals) in mcurves {
+        let const_name = curve_name(name);
+        let _ = write!(out, "pub const {const_name}: &[f64] = &[");
+        for x in vals.as_array().unwrap() {
+            let _ = write!(out, "{:?},", f(x));
+        }
+        out.push_str("];\n");
+    }
+    out.push_str("}\n");
+    out.push_str("pub mod monsters_data {\nuse crate::{MonsterData, MonsterHpDrop};\nuse crate::monster_curves;\n");
+    let monsters = monsters_file["monsters"].as_object().unwrap();
+    let mut id_to_idx = std::collections::HashMap::<i64, usize>::new();
+    for (i, (key, m)) in monsters.iter().enumerate() {
+        let id = m["id"].as_i64().unwrap();
+        id_to_idx.insert(id, i);
+        let r = &m["resist"];
+        let _ = write!(
+            out,
+            "pub const M{i}: MonsterData = MonsterData {{ id: {id}, key: {key:?}, base_hp: {:?}, hp_curve: monster_curves::{}, freeze_resist: {:?}, resist: [{:?}, {:?}, {:?}, {:?}, {:?}, {:?}, {:?}, {:?}], hp_drops: &[",
+            f(&m["base_hp"]),
+            curve_name(m["hp_curve"].as_str().unwrap()),
+            f(&m["freeze_resist"]),
+            f(&r["pyro"]),
+            f(&r["hydro"]),
+            f(&r["dendro"]),
+            f(&r["electro"]),
+            f(&r["cryo"]),
+            f(&r["anemo"]),
+            f(&r["geo"]),
+            f(&r["physical"]),
+        );
+        for d in m["hp_drops"].as_array().unwrap() {
+            let _ = write!(
+                out,
+                "MonsterHpDrop {{ drop_id: {}, hp_percent: {:?} }},",
+                d["drop_id"].as_i64().unwrap(),
+                f(&d["hp_percent"]),
+            );
+        }
+        out.push_str("] };\n");
+    }
+    out.push_str("pub fn by_name(name: &str) -> Option<&'static MonsterData> {\n  match name {\n");
+    let aliases = monsters_file["aliases"].as_object().unwrap();
+    for (name, id_val) in aliases {
+        let id = id_val.as_i64().unwrap();
+        if let Some(&idx) = id_to_idx.get(&id) {
+            let _ = writeln!(out, "    {name:?} => Some(&M{idx}),");
+        }
+    }
+    out.push_str("    _ => None,\n  }\n}\n}\n");
 
     // talents
     out.push_str("pub mod talents {\n");

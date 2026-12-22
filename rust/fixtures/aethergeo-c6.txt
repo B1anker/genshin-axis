@@ -1,0 +1,54 @@
+options iteration=1 duration=30 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=90,150 amount=4;
+hurt every interval=200,400 amount=100,900 element=physical;
+aethergeo char lvl=90/90 cons=6 talent=9,9,9;
+aethergeo add weapon="dullblade" refine=1 lvl=70/70;
+aethergeo add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active aethergeo;
+if .aethergeo.burst.ready { aethergeo burst; }
+aethergeo skill;
+aethergeo attack;
+aethergeo skill;
+aethergeo dash;
+aethergeo walk;
+aethergeo jump;
+aethergeo attack;
+aethergeo jump;
+aethergeo attack:5;
+aethergeo attack; aethergeo charge;
+if .aethergeo.burst.ready { aethergeo burst; }
+aethergeo attack; aethergeo charge;
+if .aethergeo.burst.ready { aethergeo burst[hits=30]; }
+aethergeo dash;
+aethergeo skill;
+aethergeo dash;
+aethergeo skill;
+if .aethergeo.burst.ready { aethergeo burst[hits=0]; }
+aethergeo attack:1;
+if .aethergeo.burst.ready { aethergeo burst; }
+if .aethergeo.skill.ready { aethergeo skill[no_meteorite=30]; }
+if .aethergeo.skill.ready { aethergeo skill[short_hold=5]; }
+aethergeo jump;
+aethergeo jump;
+aethergeo jump;
+aethergeo attack;
+aethergeo skill[no_meteorite=1];
+aethergeo jump;
+aethergeo jump;
+if .aethergeo.burst.ready { aethergeo burst; }
+aethergeo jump;
+aethergeo attack; aethergeo charge;
+aethergeo dash;
+if .aethergeo.burst.ready { aethergeo burst; }
+aethergeo dash;
+if .aethergeo.burst.ready { aethergeo burst[hits=2]; }
+if .aethergeo.burst.ready { aethergeo burst[hits=2]; }
+aethergeo walk;
+if .aethergeo.skill.ready { aethergeo skill[short_hold=0]; }
+aethergeo attack; aethergeo charge;
+aethergeo skill[short_hold=2];
+aethergeo jump;
+aethergeo attack;
+if .aethergeo.skill.ready { aethergeo skill[short_hold=2]; }

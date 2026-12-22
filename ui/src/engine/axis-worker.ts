@@ -10,7 +10,64 @@ declare const Go: new () => {
 }
 declare function axisRun(mode: string, config?: string, seed?: string): string
 
+interface RustAxisExports {
+  memory: WebAssembly.Memory
+  axis_alloc(len: number): number
+  axis_free(ptr: number, len: number): void
+  axis_run(modePtr: number, modeLen: number, cfgPtr: number, cfgLen: number, seed: bigint): number
+  axis_result_ptr(): number
+  axis_result_len(): number
+  axis_result_free(): void
+}
+
+let invokeWasm: (mode: string, config?: string, seed?: string) => string = (mode, config, seed) =>
+  axisRun(mode, config, seed)
+
+function bindRustWasm(instance: WebAssembly.Instance) {
+  const ex = instance.exports as unknown as RustAxisExports
+  const enc = new TextEncoder()
+  const dec = new TextDecoder()
+  invokeWasm = (mode, config = '', seed = '') => {
+    const mb = enc.encode(mode)
+    const cb = enc.encode(config)
+    const mp = ex.axis_alloc(mb.length)
+    const cp = ex.axis_alloc(cb.length)
+    new Uint8Array(ex.memory.buffer, mp, mb.length).set(mb)
+    new Uint8Array(ex.memory.buffer, cp, cb.length).set(cb)
+    const seedVal = seed ? BigInt(seed) : 1n
+    const code = ex.axis_run(mp, mb.length, cp, cb.length, seedVal)
+    const ptr = ex.axis_result_ptr()
+    const len = ex.axis_result_len()
+    const out = dec.decode(new Uint8Array(ex.memory.buffer, ptr, len))
+    ex.axis_free(mp, mb.length)
+    ex.axis_free(cp, cb.length)
+    ex.axis_result_free()
+    if (code !== 0) return JSON.stringify({ error: out })
+    return out
+  }
+}
+
 async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Module) {
+  if (runtime.abi === 'rust') {
+    let module = compiled
+    if (!module) {
+      const response = await fetch('/axis-rust-' + runtime.buildId + '.wasm')
+      if (!response.ok) throw Error('请重新构建 Rust WASM 并刷新页面')
+      const [m, snapshot] = await Promise.all([
+        WebAssembly.compileStreaming(response),
+        import('../../../lib/formula-data.ts'),
+      ])
+      Object.assign(formulas, snapshot.default)
+      module = m
+    }
+    const instance = await WebAssembly.instantiate(module, {})
+    bindRustWasm(instance)
+    const info = JSON.parse(invokeWasm('version'))
+    if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
+      throw Error('WASM 版本或能力表不匹配，请刷新页面')
+    }
+    return module
+  }
   const glue = '/wasm_exec-' + runtime.glueId + '.mjs'
   async function compile() {
     if (compiled) return compiled
@@ -32,7 +89,8 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     () => postMessage({ fatal: 'WASM 引擎已退出' }),
     (err) => postMessage({ fatal: err.message }),
   )
-  const info = JSON.parse(axisRun('version'))
+  invokeWasm = (mode, config, seed) => axisRun(mode, config, seed)
+  const info = JSON.parse(invokeWasm('version'))
   if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
     throw Error('WASM 版本或能力表不匹配，请刷新页面')
   }
@@ -42,7 +100,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
 const run: SimulationRunner = async (mode, config, seed) => {
   // Let panel previews be processed between candidates of a long search.
   if (mode !== 'panel') await new Promise((resolve) => setTimeout(resolve, 0))
-  const raw = JSON.parse(axisRun(mode, config, seed == null ? '' : String(seed)))
+  const raw = JSON.parse(invokeWasm(mode, config, seed == null ? '' : String(seed)))
   if (raw.error) throw Error(raw.error)
   return raw
 }

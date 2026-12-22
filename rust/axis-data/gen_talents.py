@@ -29,7 +29,11 @@ SOURCES = {
             "navia", "neuvillette", "sethos", "sigewinne", "wriothesley",
         )
     },
-    "travelerhydro": "engine/internal/characters/traveler/common/hydro/stats.go",
+    **{
+        f"traveler{ele}": f"engine/internal/characters/traveler/common/{ele}/stats.go"
+        for ele in ("anemo", "cryo", "dendro", "electro", "geo", "hydro", "pyro")
+    },
+    **{name: f"engine/internal/characters/{name}/zz_{name}.dm.go" for name in ("aloy", "nicole", "skirk", "tartaglia")},
     "escoffier": "engine/internal/characters/escoffier/zz_escoffier.dm.go",
     "aratakiitto": "engine/internal/characters/itto/zz_aratakiitto.dm.go",
     "gorou": "engine/internal/characters/gorou/zz_gorou.dm.go",

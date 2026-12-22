@@ -509,16 +509,17 @@ fn skill_recast_black(sim: &mut Sim, idx: usize) -> ActionInfo {
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
 
-    for (i, mult_row) in T::SKILLBLACK.iter().enumerate() {
-        let mut hit_ai = ai.clone();
-        hit_ai.mult = mult_row[te];
+    // Go's three queued hits share one attack info, so all of them land with the last multiplier.
+    ai.mult = T::SKILLBLACK[2][te];
+    for hitmark in SKILL_BLACK_HITMARKS {
+        let hit_ai = ai.clone();
         sim.queue_char_task(
             idx,
             Box::new(move |sim| {
                 let ap = sim.pat_box_on_player(Some(Point::new(0.0, -3.0)), 3.0, 7.0);
                 sim.queue_attack(hit_ai, ap, 0, 0, vec![make_particle_cb(idx)]);
             }),
-            SKILL_BLACK_HITMARKS[i],
+            hitmark,
         );
     }
 

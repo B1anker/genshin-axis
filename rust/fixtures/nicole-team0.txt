@@ -1,0 +1,74 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+nicole char lvl=90/90 cons=6 talent=9,9,9;
+nicole add weapon="apprenticesnotes" refine=1 lvl=70/70;
+nicole add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+fischl char lvl=90/90 cons=0 talent=9,9,9;
+fischl add weapon="huntersbow" refine=1 lvl=70/70;
+fischl add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+barbara char lvl=90/90 cons=0 talent=9,9,9;
+barbara add weapon="apprenticesnotes" refine=1 lvl=70/70;
+barbara add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+amber char lvl=90/90 cons=0 talent=9,9,9;
+amber add weapon="huntersbow" refine=1 lvl=70/70;
+amber add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active nicole;
+if .fischl.skill.ready { fischl skill; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole jump;
+nicole jump;
+nicole attack; nicole charge;
+nicole attack; nicole charge;
+if .fischl.skill.ready { fischl skill; }
+if .amber.skill.ready { amber skill; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+amber attack:3;
+if .amber.burst.ready { amber burst; }
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack; nicole charge;
+if .barbara.skill.ready { barbara skill; }
+if .barbara.burst.ready { barbara burst; }
+if .amber.skill.ready { amber skill; }
+if .amber.burst.ready { amber burst; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole charge;
+nicole jump;
+nicole jump;
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .amber.skill.ready { amber skill; }
+barbara attack:3;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole charge;
+nicole attack:1;
+nicole charge;
+if .barbara.skill.ready { barbara skill; }
+if .nicole.skill.ready { nicole skill; }
+fischl attack:1;
+if .fischl.burst.ready { fischl burst; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack; nicole charge;
+nicole charge;
+nicole attack; nicole charge;
+nicole attack; nicole charge;
+if .fischl.skill.ready { fischl skill; }
+nicole charge;
+nicole attack:1;
+barbara attack:1;
+if .barbara.burst.ready { barbara burst; }
+if .fischl.skill.ready { fischl skill; }
+if .fischl.burst.ready { fischl burst; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole walk;

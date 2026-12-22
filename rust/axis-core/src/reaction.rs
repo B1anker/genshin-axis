@@ -229,7 +229,48 @@ impl Sim {
         true
     }
 
+    /// The reactions a Lea Lotus Lamp (Dendro Traveler) takes part in. Returns the element that
+    /// transfigures it, if any.
+    pub fn react_lea_lotus(&mut self, e: usize, ae: &mut AttackEvent) -> Option<Element> {
+        self.react_ctx = (ae.info.attack_tag, ae.info.element);
+        let ele = ae.info.element;
+        let transfigured = match ele {
+            Element::Electro => {
+                self.try_aggravate(e, ae);
+                self.try_frozen_superconduct(e, ae);
+                self.try_superconduct(e, ae);
+                self.try_quicken(e, ae)
+            }
+            Element::Pyro => {
+                self.try_melt(e, ae);
+                self.try_burning(e, ae)
+            }
+            Element::Hydro => {
+                self.try_freeze(e, ae);
+                self.try_bloom(e, ae)
+            }
+            Element::Anemo => {
+                self.try_swirl_hydro(e, ae);
+                self.try_swirl_cryo(e, ae);
+                self.try_swirl_frozen(e, ae);
+                false
+            }
+            Element::Geo => {
+                self.try_crystallize_cryo(e, ae);
+                self.try_crystallize_frozen(e, ae);
+                false
+            }
+            Element::Dendro => {
+                self.try_spread(e, ae);
+                return self.try_bloom(e, ae).then_some(Element::Hydro);
+            }
+            _ => false,
+        };
+        transfigured.then_some(ele)
+    }
+
     pub fn react(&mut self, e: usize, ae: &mut AttackEvent) {
+        self.react_ctx = (ae.info.attack_tag, ae.info.element);
         self.emit(Event::ElementApplied {
             enemy: e,
             actor: ae.info.actor_index,
@@ -388,7 +429,8 @@ impl Sim {
         let idx = (lvl - 1).clamp(0, 99) as usize;
         let base = REACTION_LVL_BASE[idx];
         let em_bonus = 16.0 * em / (2000.0 + em);
-        let bonus = self.react_bonus(actor, ae);
+        let mut react_sources = serde_json::Map::new();
+        let bonus = self.react_bonus_traced(actor, ae, Some(&mut react_sources));
         let damage = (1.0 + em_bonus + bonus) * base;
         let mut terms = serde_json::Map::new();
         terms.insert("reaction_kind".into(), serde_json::json!("transform"));
@@ -397,7 +439,7 @@ impl Sim {
         terms.insert("reaction_em".into(), serde_json::json!(em));
         terms.insert("reaction_em_bonus".into(), serde_json::json!(em_bonus));
         terms.insert("reaction_bonus".into(), serde_json::json!(bonus));
-        terms.insert("reaction_flat_mods".into(), serde_json::json!(self.react_bonus_sources(actor, ae)));
+        terms.insert("reaction_flat_mods".into(), serde_json::Value::Object(react_sources));
         (damage, Snapshot { stats: snap_stats, char_lvl: lvl, source_frame: 0, tracing: false, trace_bonuses: Vec::new(), logs: Vec::new() }, terms)
     }
     pub fn react_bonus_sources(&self, idx: usize, ai: &AttackInfo) -> serde_json::Map<String, serde_json::Value> {
@@ -464,6 +506,7 @@ impl Sim {
                     return false;
                 }
                 consumed = self.reduce_element(e, Element::Pyro, ae.info.durability, 1.0);
+                self.burning_check(e);
             }
             Element::Pyro => {
                 if self.enemies[e].aura_dura(mod_key::ELECTRO) < ZERO_DUR {
@@ -825,6 +868,7 @@ impl Sim {
     }
 
     pub fn shatter_check(&mut self, e: usize, ae: &mut AttackEvent) {
+        self.react_ctx = (ae.info.attack_tag, ae.info.element);
         if self.enemies[e].aura_dura(mod_key::FROZEN) < ZERO_DUR {
             return;
         }
@@ -1006,7 +1050,8 @@ impl Sim {
         let idx = (lvl - 1).clamp(0, 99) as usize;
         let base = REACTION_LVL_BASE[idx];
         let em_bonus = 5.0 * em / (1200.0 + em);
-        let bonus = self.react_bonus(actor, ae);
+        let mut react_sources = serde_json::Map::new();
+        let bonus = self.react_bonus_traced(actor, ae, Some(&mut react_sources));
         let damage = (1.0 + em_bonus + bonus) * base;
         let mut terms = serde_json::Map::new();
         terms.insert("reaction_kind".into(), serde_json::json!("catalyze"));
@@ -1015,7 +1060,7 @@ impl Sim {
         terms.insert("reaction_em".into(), serde_json::json!(em));
         terms.insert("reaction_em_bonus".into(), serde_json::json!(em_bonus));
         terms.insert("reaction_bonus".into(), serde_json::json!(bonus));
-        terms.insert("reaction_flat_mods".into(), serde_json::json!(self.react_bonus_sources(actor, ae)));
+        terms.insert("reaction_flat_mods".into(), serde_json::Value::Object(react_sources));
         (damage, terms)
     }
 
@@ -1025,6 +1070,13 @@ impl Sim {
             return false;
         }
         let actor = ae.info.actor_index;
+        ae.trace_reactions.push("aggravate".to_string());
+        let key = self.enemies[e].key;
+        let abil = ae.info.abil.clone();
+        let sf = ae.source_frame;
+        self.record_reaction(actor, "aggravate", &abil, key, sf);
+        self.emit(Event::Aggravate { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        // EM is read after the listeners ran, so it includes what they grant.
         let em = self.stat(actor, EM);
         ae.info.catalyzed = true;
         ae.info.catalyzed_type = "aggravate";
@@ -1034,12 +1086,6 @@ impl Sim {
         terms.insert("reaction_coefficient".into(), serde_json::json!(1.15));
         terms.insert("reaction_flat".into(), serde_json::json!(flat));
         ae.info.trace_catalyze = Some(terms);
-        ae.trace_reactions.push("aggravate".to_string());
-        let key = self.enemies[e].key;
-        let abil = ae.info.abil.clone();
-        let sf = ae.source_frame;
-        self.record_reaction(actor, "aggravate", &abil, key, sf);
-        self.emit(Event::Aggravate { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1048,6 +1094,13 @@ impl Sim {
             return false;
         }
         let actor = ae.info.actor_index;
+        ae.trace_reactions.push("spread".to_string());
+        let key = self.enemies[e].key;
+        let abil = ae.info.abil.clone();
+        let sf = ae.source_frame;
+        self.record_reaction(actor, "spread", &abil, key, sf);
+        self.emit(Event::Spread { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        // EM is read after the listeners ran, so it includes what they grant.
         let em = self.stat(actor, EM);
         ae.info.catalyzed = true;
         ae.info.catalyzed_type = "spread";
@@ -1057,12 +1110,6 @@ impl Sim {
         terms.insert("reaction_coefficient".into(), serde_json::json!(1.25));
         terms.insert("reaction_flat".into(), serde_json::json!(flat));
         ae.info.trace_catalyze = Some(terms);
-        ae.trace_reactions.push("spread".to_string());
-        let key = self.enemies[e].key;
-        let abil = ae.info.abil.clone();
-        let sf = ae.source_frame;
-        self.record_reaction(actor, "spread", &abil, key, sf);
-        self.emit(Event::Spread { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1166,6 +1213,7 @@ impl Sim {
                 ele: Element::Dendro,
                 earliest_pickup: 0,
                 shield_hp: 0.0,
+                shield_em_bonus: 0.0,
                 on_hit: None,
                 on_tick: None,
                 typ: 0,
@@ -1176,6 +1224,8 @@ impl Sim {
                 on_expiry: None,
                 stellar: None,
                 bountiful: false,
+                on_player_touch: None,
+                proxy: None,
             };
             let expiry = sim.f + duration;
             let gi = sim.add_gadget_indexed(g);
@@ -1352,7 +1402,9 @@ impl Sim {
             if self.enemies[e].burning_tick_src == -1 {
                 let src = self.f;
                 self.enemies[e].burning_tick_src = src;
-                self.queue_enemy_task(e, Box::new(move |sim: &mut Sim| sim.next_burning_tick(e, src, 1)), 15);
+                if !self.enemies[e].proxy {
+                    self.queue_enemy_task(e, Box::new(move |sim: &mut Sim| sim.next_burning_tick(e, src, 1)), 15);
+                }
             }
             return true;
         }
@@ -1619,8 +1671,10 @@ impl Sim {
                     dir: default_direction(),
                     expiry: self.f + LCR_DUR,
                     src: self.f,
+                    limited: false,
+                    on_destruct: None,
                 };
-                self.new_no_limit_cons(c);
+                self.new_construct(c, false);
             }
         } else if cnt >= 3.0 && self.status_duration(MOONDRIFT_HARMONY_ICD_KEY) == 0 {
             self.custom_flags.insert(LCR_COUNT_KEY.to_string(), cnt - 3.0);
@@ -1701,6 +1755,7 @@ impl Sim {
             let mut ai = AttackInfo::new(actor, &rt, tag::NONE, Element::NoElement);
             ai.damage_src = sim.enemies[e].key;
             let snap = sim.make_snapshot(actor, &mut ai);
+            let shield_em = snap.stats[EM];
             let spawn = sim.f;
             let earliest = spawn + 31;
             let expiry = spawn + 900;
@@ -1734,6 +1789,7 @@ impl Sim {
                 on_hit: None,
                 on_tick: None,
                 shield_hp: SHIELD_BASE_HP[(sim.chars[actor].level - 1).clamp(0, 99) as usize],
+                shield_em_bonus: (40.0 / 9.0) * (shield_em / (1400.0 + shield_em)),
                 typ: 0,
                 think_interval: 0,
                 since_last_think: 0,
@@ -1742,6 +1798,8 @@ impl Sim {
                 on_expiry: None,
                 stellar: None,
                 bountiful: false,
+                on_player_touch: None,
+                proxy: None,
             };
             sim.add_gadget(g);
             if sim.debug {

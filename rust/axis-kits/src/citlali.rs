@@ -221,7 +221,7 @@ impl CharacterKit for CitlaliKit {
                     if s.active != ci {
                         return None;
                     }
-                    if !s.mod_active(idx, "citlali-shield") && !s.ns_has_blessing(idx) {
+                    if s.shield_of_type(shield_type::CITLALI_SKILL).is_none() && !s.ns_has_blessing(idx) {
                         return None;
                     }
                     let mut st = new_stats();
@@ -360,13 +360,16 @@ impl CharacterKit for CitlaliKit {
                         let pts = s.ns_points(idx) + 24.0;
                         s.ns_enter_timed(idx, pts, 20 * 60, Some(Box::new(move |s2| exit_nightsoul(s2, idx))));
                         try_enter_opal_fire(s, idx);
+                        s.apply_self_infusion(Element::Cryo, 25.0, 6);
                     }),
                     18,
                 );
                 sim.queue_char_task(
                     idx,
                     Box::new(move |s| {
-                        s.add_status(idx, "citlali-shield", 20 * 60, false);
+                        let t = char_talent(s, idx, 1);
+                        let hp = T::SHIELDEM[t] * s.stat(idx, EM) + T::SHIELDFLAT[t];
+                        s.add_shield(idx, shield_type::CITLALI_SKILL, "Dawnfrost Darkstar (Shield)", -1, hp, 20 * 60, Element::Cryo);
                     }),
                     37,
                 );

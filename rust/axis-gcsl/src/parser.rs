@@ -17,6 +17,42 @@ pub struct WeaponConfig {
 }
 
 #[derive(Clone, Debug)]
+pub struct RandomSubstats {
+    pub rarity: i32,
+    pub sand: usize,
+    pub goblet: usize,
+    pub circlet: usize,
+}
+
+impl RandomSubstats {
+    pub fn validate(&self) -> Result<(), String> {
+        use crate::attr::*;
+        if self.rarity != 5 {
+            return Err(format!("unsupported rarity: {}", self.rarity));
+        }
+        if self.sand == NO_STAT {
+            return Err("sand main stat not specified".into());
+        }
+        if self.goblet == NO_STAT {
+            return Err("goblet main stat not specified".into());
+        }
+        if self.circlet == NO_STAT {
+            return Err("circlet main stat not specified".into());
+        }
+        if !matches!(self.sand, HPP | ATKP | DEFP | EM | ER) {
+            return Err(format!("{} is not a valid main stat for sand", STAT_NAMES[self.sand]));
+        }
+        if !matches!(self.goblet, HPP | ATKP | DEFP | EM | PYRO_P | HYDRO_P | CRYO_P | ELECTRO_P | ANEMO_P | GEO_P | DENDRO_P | PHY_P) {
+            return Err(format!("{} is not a valid main stat for goblet", STAT_NAMES[self.goblet]));
+        }
+        if !matches!(self.circlet, HPP | ATKP | DEFP | EM | CR | CD | HEAL) {
+            return Err(format!("{} is not a valid main stat for circlet", STAT_NAMES[self.circlet]));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct CharConfig {
     pub key: String,
     pub element: Element,
@@ -26,7 +62,10 @@ pub struct CharConfig {
     pub talents: [i32; 3],
     pub weapon: WeaponConfig,
     pub sets: Vec<(String, i32)>,
+    /// `+params` of each set, by set name.
+    pub set_params: HashMap<String, HashMap<String, i32>>,
     pub stats: [f64; STAT_COUNT],
+    pub random_substats: Option<RandomSubstats>,
     pub params: HashMap<String, i32>,
 }
 
@@ -79,6 +118,36 @@ impl Default for Settings {
     }
 }
 
+/// `energy once|every interval=.. amount=..`: elemental particles dropped by enemies.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EnergySettings {
+    pub active: bool,
+    pub once: bool,
+    pub start: i32,
+    pub end: i32,
+    pub amount: i32,
+    pub last: i32,
+}
+
+/// `hurt once|every interval=.. amount=min,max element=..`: damage taken by the active character.
+#[derive(Clone, Copy, Debug)]
+pub struct HurtSettings {
+    pub active: bool,
+    pub once: bool,
+    pub start: i32,
+    pub end: i32,
+    pub min: f64,
+    pub max: f64,
+    pub element: Element,
+    pub last: i32,
+}
+
+impl Default for HurtSettings {
+    fn default() -> Self {
+        HurtSettings { active: false, once: false, start: 0, end: 0, min: 0.0, max: 0.0, element: Element::NoElement, last: 0 }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct TargetConfig {
     pub level: i32,
@@ -92,6 +161,11 @@ pub struct TargetConfig {
     pub particle_drop_count: f64,
     pub particle_element: Element,
     pub modified: bool,
+    pub target_type: Option<String>,
+    pub hp_mult: f64,
+    pub type_particles: bool,
+    pub freeze_resist_override: Option<f64>,
+    pub hp_override: Option<f64>,
 }
 
 impl Default for TargetConfig {
@@ -108,6 +182,11 @@ impl Default for TargetConfig {
             particle_drop_count: 0.0,
             particle_element: Element::NoElement,
             modified: false,
+            target_type: None,
+            hp_mult: 0.0,
+            type_particles: true,
+            freeze_resist_override: None,
+            hp_override: None,
         }
     }
 }
@@ -115,6 +194,8 @@ impl Default for TargetConfig {
 #[derive(Clone, Debug)]
 pub struct Config {
     pub settings: Settings,
+    pub energy: EnergySettings,
+    pub hurt: HurtSettings,
     pub targets: Vec<TargetConfig>,
     pub characters: Vec<CharConfig>,
     pub initial_char: Option<String>,
@@ -140,7 +221,9 @@ fn default_char(key: &str) -> CharConfig {
             params: HashMap::new(),
         },
         sets: Vec::new(),
+        set_params: HashMap::new(),
         stats: [0.0; STAT_COUNT],
+        random_substats: None,
         params: HashMap::new(),
     }
 }
@@ -287,6 +370,9 @@ impl Parser {
                     if key == "hp" {
                         self.expect(&Tok::Assign)?;
                         t.hp = self.take_number()?;
+                        if t.target_type.is_some() {
+                            t.hp_override = Some(t.hp);
+                        }
                         t.modified = true;
                         self.cfg.settings.damage_mode = true;
                         continue;
@@ -310,10 +396,15 @@ impl Parser {
                         "radius" => t.radius = self.take_number()?,
                         "freeze_resist" => {
                             t.freeze_resist = self.take_number()?;
+                            if t.target_type.is_some() {
+                                t.freeze_resist_override = Some(t.freeze_resist);
+                            }
                             t.modified = true;
                         }
                         "particle_threshold" => {
                             t.particle_drop_threshold = self.take_number()?;
+                            t.particle_element = Element::NoElement;
+                            t.type_particles = false;
                             t.modified = true;
                         }
                         "particle_drop_count" => {
@@ -335,7 +426,45 @@ impl Parser {
                             };
                             t.modified = true;
                         }
-                        "type" => return Err("target type=... is not supported by the prototype".into()),
+                        "type" => {
+                            let name = self.take_ident()?;
+                            let mut hp_mult = 0.0;
+                            let mut particles = true;
+                            if matches!(self.peek(), Tok::LBracket) {
+                                self.next();
+                                loop {
+                                    let pk = self.take_ident()?;
+                                    self.expect(&Tok::Assign)?;
+                                    match pk.as_str() {
+                                        "hp_mult" => hp_mult = self.take_number()?,
+                                        "particles" => particles = self.take_int()? != 0,
+                                        _ => {
+                                            let _ = self.take_number()?;
+                                        }
+                                    }
+                                    match self.next() {
+                                        Tok::Comma => continue,
+                                        Tok::RBracket => break,
+                                        n => return Err(format!("expected , or ], got {}", n.describe())),
+                                    }
+                                }
+                            }
+                            t.resist = [0.0; 10];
+                            t.freeze_resist = 0.0;
+                            t.freeze_resist_override = None;
+                            t.hp = 0.0;
+                            t.hp_override = None;
+                            if particles {
+                                t.particle_drop_threshold = 0.0;
+                                t.particle_drop_count = 0.0;
+                                t.particle_element = Element::NoElement;
+                            }
+                            t.modified = name == "dummy";
+                            t.target_type = Some(name);
+                            t.hp_mult = hp_mult;
+                            t.type_particles = particles;
+                            self.cfg.settings.damage_mode = true;
+                        }
                         other => {
                             let ele = match other {
                                 "pyro" => Some(Element::Pyro),
@@ -349,7 +478,7 @@ impl Parser {
                                 _ => None,
                             };
                             if let Some(e) = ele {
-                                t.resist[e as usize] = self.take_number()?;
+                                t.resist[e as usize] += self.take_number()?;
                                 t.modified = true;
                             } else {
                                 return Err(format!("unknown target key {other}"));
@@ -358,6 +487,61 @@ impl Parser {
                     }
                 }
                 n => return Err(format!("bad target token {}", n.describe())),
+            }
+        }
+    }
+
+    /// `energy` and `hurt` rows; `once` takes one interval frame, `every` a range.
+    fn parse_drops(&mut self, hurt: bool) -> PResult<()> {
+        if self.peek_at(0) == &Tok::Semi {
+            self.next();
+            return Ok(());
+        }
+        let once = match self.take_ident()?.as_str() {
+            "once" => true,
+            "every" => false,
+            other => return Err(format!("unrecognized option specified: {other}")),
+        };
+        if hurt {
+            self.cfg.hurt = HurtSettings { active: true, once, element: Element::NoElement, ..self.cfg.hurt };
+        } else {
+            self.cfg.energy = EnergySettings { active: true, once, ..self.cfg.energy };
+        }
+        loop {
+            let key = match self.next() {
+                Tok::Semi => return Ok(()),
+                Tok::Ident(k) => k,
+                n => return Err(format!("unrecognized token parsing drop event: {}", n.describe())),
+            };
+            self.expect(&Tok::Assign)?;
+            match (key.as_str(), hurt) {
+                ("interval", _) => {
+                    let start = self.take_int()?;
+                    let end = if once {
+                        None
+                    } else {
+                        self.expect(&Tok::Comma)?;
+                        Some(self.take_int()?)
+                    };
+                    let (s, e) = if hurt {
+                        (&mut self.cfg.hurt.start, &mut self.cfg.hurt.end)
+                    } else {
+                        (&mut self.cfg.energy.start, &mut self.cfg.energy.end)
+                    };
+                    *s = start;
+                    *e = end.unwrap_or(*e);
+                }
+                ("amount", false) => self.cfg.energy.amount = self.take_int()?,
+                ("amount", true) => {
+                    self.cfg.hurt.min = self.take_number()?;
+                    self.expect(&Tok::Comma)?;
+                    self.cfg.hurt.max = self.take_number()?;
+                }
+                ("element", true) => {
+                    let e = self.take_ident()?;
+                    self.cfg.hurt.element = Element::parse(&e).ok_or_else(|| format!("bad element: {e}"))?;
+                }
+                _ => return Err(format!("unrecognized drop option specified: {key}")),
             }
         }
     }
@@ -551,7 +735,8 @@ impl Parser {
                 Tok::Plus => {
                     self.expect_ident("params")?;
                     self.expect(&Tok::Assign)?;
-                    let _ = self.parse_int_map()?;
+                    let params = self.parse_int_map()?;
+                    self.cfg.characters[idx].set_params.insert(name.clone(), params);
                 }
                 n => return Err(format!("unexpected token in set: {}", n.describe())),
             }
@@ -564,7 +749,7 @@ impl Parser {
                 Tok::Semi => return Ok(()),
                 Tok::Ident(k) => {
                     if k == "random" {
-                        return Err("random substats are not supported by the prototype".into());
+                        return self.parse_char_random_stats(idx);
                     }
                     self.expect(&Tok::Assign)?;
                     let v = self.take_number()?;
@@ -579,6 +764,44 @@ impl Parser {
                     self.next();
                 }
                 n => return Err(format!("unexpected token in stats: {}", n.describe())),
+            }
+        }
+    }
+
+    fn parse_char_random_stats(&mut self, idx: usize) -> PResult<()> {
+        let mut rs = RandomSubstats {
+            rarity: 5,
+            sand: crate::attr::NO_STAT,
+            goblet: crate::attr::NO_STAT,
+            circlet: crate::attr::NO_STAT,
+        };
+        loop {
+            match self.next() {
+                Tok::Semi => {
+                    rs.validate()?;
+                    self.cfg.characters[idx].random_substats = Some(rs);
+                    return Ok(());
+                }
+                Tok::Ident(k) => {
+                    self.expect(&Tok::Assign)?;
+                    match k.as_str() {
+                        "rarity" => rs.rarity = self.take_int()?,
+                        "sand" => {
+                            let s = self.take_ident()?;
+                            rs.sand = stat_from_key(&s).ok_or_else(|| format!("unrecognized stat key {s}"))?;
+                        }
+                        "goblet" => {
+                            let s = self.take_ident()?;
+                            rs.goblet = stat_from_key(&s).ok_or_else(|| format!("unrecognized stat key {s}"))?;
+                        }
+                        "circlet" => {
+                            let s = self.take_ident()?;
+                            rs.circlet = stat_from_key(&s).ok_or_else(|| format!("unrecognized stat key {s}"))?;
+                        }
+                        other => return Err(format!("unrecognized token parsing add stats random: {other}")),
+                    }
+                }
+                n => return Err(format!("unrecognized token parsing add stats random: {}", n.describe())),
             }
         }
     }
@@ -610,6 +833,9 @@ impl Parser {
                 "let" => {
                     let s = self.parse_let(true)?;
                     return Ok(s);
+                }
+                "fn" => {
+                    return self.parse_fn_stmt();
                 }
                 "if" => return self.parse_if(),
                 "while" => {
@@ -654,6 +880,36 @@ impl Parser {
         let e = self.parse_expr(0)?;
         self.expect(&Tok::Semi)?;
         Ok(Stmt::Expr(e))
+    }
+
+    fn parse_fn_params(&mut self) -> PResult<Vec<String>> {
+        self.expect(&Tok::LParen)?;
+        let mut params = Vec::new();
+        if matches!(self.peek(), Tok::RParen) {
+            self.next();
+            return Ok(params);
+        }
+        loop {
+            params.push(self.take_ident()?);
+            match self.next() {
+                Tok::Comma => continue,
+                Tok::RParen => return Ok(params),
+                n => return Err(format!("expected , or ), got {}", n.describe())),
+            }
+        }
+    }
+
+    fn parse_fn_stmt(&mut self) -> PResult<Stmt> {
+        self.expect_ident("fn")?;
+        if matches!(self.peek(), Tok::LParen) {
+            let params = self.parse_fn_params()?;
+            let body = self.parse_block()?;
+            return Ok(Stmt::Expr(Expr::Fn(params, Box::new(body))));
+        }
+        let name = self.take_ident()?;
+        let params = self.parse_fn_params()?;
+        let body = self.parse_block()?;
+        Ok(Stmt::Fn(name, params, Box::new(body)))
     }
 
     fn parse_let(&mut self, semi: bool) -> PResult<Stmt> {
@@ -870,6 +1126,11 @@ impl Parser {
                 if name == "false" {
                     return Ok(Expr::Num(0.0));
                 }
+                if name == "fn" && matches!(self.peek(), Tok::LParen) {
+                    let params = self.parse_fn_params()?;
+                    let body = self.parse_block()?;
+                    return Ok(Expr::Fn(params, Box::new(body)));
+                }
                 if matches!(self.peek(), Tok::LParen) {
                     self.next();
                     let mut args = Vec::new();
@@ -907,6 +1168,8 @@ pub fn parse(input: &str) -> PResult<Config> {
         pos: 0,
         cfg: Config {
             settings: Settings::default(),
+            energy: EnergySettings::default(),
+            hurt: HurtSettings::default(),
             targets: Vec::new(),
             characters: Vec::new(),
             initial_char: None,
@@ -934,7 +1197,8 @@ pub fn parse(input: &str) -> PResult<Config> {
                     p.next();
                     p.parse_active()?;
                 } else if k == "energy" || k == "hurt" {
-                    return Err(format!("{k} settings are not supported by the prototype"));
+                    p.next();
+                    p.parse_drops(k == "hurt")?;
                 } else if canonical_char(&k).is_some()
                     && matches!(p.peek_at(1), Tok::Ident(x) if x == "char" || x == "add")
                 {
