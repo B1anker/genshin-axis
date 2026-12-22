@@ -411,6 +411,13 @@ impl CharacterKit for NingguangKit {
                     ele: Element::Geo,
                     earliest_pickup: 0,
                     shield_hp: 0.0,
+                    typ: 0,
+                    think_interval: 0,
+                    since_last_think: 0,
+                    on_think: None,
+                    on_kill: None,
+                    on_expiry: None,
+                    stellar: None,
                 };
                 sim.add_gadget(g);
                 sim.add_task(

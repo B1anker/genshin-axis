@@ -5,6 +5,23 @@ use crate::events::*;
 use crate::geometry::*;
 use crate::sim::*;
 
+pub const LUNAR_CHARGE_ENABLE_KEY: &str = "lunarcharge-enabled";
+pub const LUNAR_BLOOM_ENABLE_KEY: &str = "lunarbloom-enabled";
+pub const LUNAR_CRYSTALLIZE_ENABLE_KEY: &str = "lunarcrystallize-enabled";
+pub const LC_KEY: &str = "lunarcharged-cloud";
+const LC_SRC_KEY: &str = "lunarcharged-cloud-src";
+const LC_ICD_KEY: &str = "lunarcharged-cloud-icd";
+const LCR_CONTRIBUTION_KEY: &str = "lunarcrystallize-contribution";
+const LCR_COUNT_KEY: &str = "lunarcrystallize-count";
+const LCR_DUR: i32 = 9 * 60;
+const LCR_TRAVEL: i32 = 10;
+const MOONDRIFT_HARMONY_ICD_KEY: &str = "moondrift-harmony-icd";
+
+pub fn reaction_lvl_base(lvl: i32) -> f64 {
+    let idx = (lvl - 1).clamp(0, 99) as usize;
+    REACTION_LVL_BASE[idx]
+}
+
 impl Sim {
     pub fn set_aura_durability(&mut self, e: usize, key: usize, dur: f64, src: usize) {
         self.enemies[e].dura[key][src] = dur;
@@ -398,6 +415,27 @@ impl Sim {
         out
     }
 
+    /// React bonus mods summed once; non-zero contributions also go into `sources`
+    /// (Go `TraceReactBonus`).
+    pub fn react_bonus_traced(&self, idx: usize, ai: &AttackInfo, mut sources: Option<&mut serde_json::Map<String, serde_json::Value>>) -> f64 {
+        let mut amt = 0.0;
+        for m in &self.chars[idx].mods {
+            if let ModKind::ReactBonus(f) = &m.kind {
+                if m.active(self.f) {
+                    let v = f(self, idx, ai);
+                    if v != 0.0 {
+                        if let Some(s) = sources.as_deref_mut() {
+                            let cur = s.get(&m.key).and_then(|x| x.as_f64()).unwrap_or(0.0);
+                            s.insert(m.key.clone(), serde_json::json!(cur + v));
+                        }
+                    }
+                    amt += v;
+                }
+            }
+        }
+        amt
+    }
+
     pub fn react_bonus(&self, idx: usize, ai: &AttackInfo) -> f64 {
         let c = &self.chars[idx];
         let mut amt = 0.0;
@@ -469,6 +507,9 @@ impl Sim {
     }
 
     fn try_add_ec(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if self.custom_flags.contains_key(LUNAR_CHARGE_ENABLE_KEY) {
+            return self.try_add_lc(e, ae);
+        }
         if ae.info.durability < ZERO_DUR {
             return false;
         }
@@ -619,6 +660,9 @@ impl Sim {
 
     // ---- superconduct ----
     fn try_superconduct(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_conduct_enabled(e, ae, false) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR {
             return false;
         }
@@ -655,6 +699,9 @@ impl Sim {
     }
 
     fn try_frozen_superconduct(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_conduct_enabled(e, ae, true) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR {
             return false;
         }
@@ -840,12 +887,13 @@ impl Sim {
         let atk_dur = Self::calc_swirl_atk_durability(rd, ae.info.durability);
         ae.info.durability -= rd;
         ae.reacted = true;
-        ae.trace_reactions.push("swirl-electro".to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
+        ae.trace_reactions.push("swirl-electro".to_string());
         self.record_reaction(actor, "swirl-electro", &abil, key, sf);
+        self.emit(Event::SwirlElectro { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].swirl_electro_gcd == -1 || self.f >= self.enemies[e].swirl_electro_gcd {
             self.enemies[e].swirl_electro_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-electro", Element::Electro, tag::SWIRL_ELECTRO, icd_tag::SWIRL_ELECTRO, atk_dur, actor);
@@ -879,6 +927,9 @@ impl Sim {
     }
 
     fn try_swirl_cryo(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_swirl_enabled(e, ae, mod_key::CRYO) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR || self.enemies[e].aura_dura(mod_key::CRYO) < ZERO_DUR {
             return false;
         }
@@ -922,6 +973,9 @@ impl Sim {
     }
 
     fn try_swirl_frozen(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if let Some(r) = self.stellar_swirl_enabled(e, ae, mod_key::FROZEN) {
+            return r;
+        }
         if ae.info.durability < ZERO_DUR || self.enemies[e].aura_dura(mod_key::FROZEN) < ZERO_DUR {
             return false;
         }
@@ -982,6 +1036,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "aggravate", &abil, key, sf);
+        self.emit(Event::Aggravate { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1004,6 +1059,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "spread", &abil, key, sf);
+        self.emit(Event::Spread { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1059,9 +1115,19 @@ impl Sim {
         let avail = self.enemies[e].aura_dura(mod_key::QUICKEN);
         let consumed = self.reduce_element(e, Element::Hydro, avail, 2.0);
         self.reduce_mod(e, mod_key::QUICKEN, consumed);
+        let lunar = self.custom_flags.contains_key(LUNAR_BLOOM_ENABLE_KEY);
+        if lunar {
+            self.on_lunar_bloom();
+        }
         self.add_bloom_gadget(e, actor);
         let key = self.enemies[e].key;
-        self.record_reaction(actor, "bloom", "", key, self.f);
+        if lunar {
+            self.record_reaction(actor, reaction_type::LUNAR_BLOOM, "", key, self.f);
+            self.emit(Event::LunarBloom { enemy: e, actor });
+        } else {
+            self.record_reaction(actor, "bloom", "", key, self.f);
+            self.emit(Event::Bloom { enemy: e });
+        }
     }
 
     // ---- bloom / dendro cores ----
@@ -1097,6 +1163,13 @@ impl Sim {
                 ele: Element::Dendro,
                 earliest_pickup: 0,
                 shield_hp: 0.0,
+                typ: 0,
+                think_interval: 0,
+                since_last_think: 0,
+                on_think: None,
+                on_kill: None,
+                on_expiry: None,
+                stellar: None,
             };
             let expiry = sim.f + duration;
             sim.add_gadget(g);
@@ -1152,14 +1225,23 @@ impl Sim {
         ae.info.durability -= consumed;
         if ae.info.durability < 0.0 { ae.info.durability = 0.0; }
         ae.reacted = true;
-        ae.trace_reactions.push("bloom".to_string());
+        let lunar = self.custom_flags.contains_key(LUNAR_BLOOM_ENABLE_KEY);
+        if lunar {
+            self.on_lunar_bloom();
+        }
+        let rt = if lunar { reaction_type::LUNAR_BLOOM } else { "bloom" };
+        ae.trace_reactions.push(rt.to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
-        self.record_reaction(actor, "bloom", &abil, key, sf);
+        self.record_reaction(actor, rt, &abil, key, sf);
         self.add_bloom_gadget(e, actor);
-        self.emit(Event::Bloom { enemy: e });
+        if lunar {
+            self.emit(Event::LunarBloom { enemy: e, actor });
+        } else {
+            self.emit(Event::Bloom { enemy: e });
+        }
         true
     }
 
@@ -1258,6 +1340,7 @@ impl Sim {
             let abil = ae.info.abil.clone();
             let sf = ae.source_frame;
             self.record_reaction(actor, "burning", &abil, key, sf);
+            self.emit(Event::Burning { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
             self.calc_burning_dmg(e, ae);
             if self.enemies[e].burning_tick_src == -1 {
                 let src = self.f;
@@ -1305,6 +1388,13 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, rt, &abil, key, sf);
+        match ele {
+            Element::Hydro => self.emit(Event::CrystallizeHydro { enemy: e, actor }),
+            Element::Pyro => self.emit(Event::CrystallizePyro { enemy: e, actor }),
+            Element::Cryo | Element::Frozen => self.emit(Event::CrystallizeCryo { enemy: e, actor }),
+            Element::Electro => self.emit(Event::CrystallizeElectro { enemy: e, actor }),
+            _ => {}
+        }
         if ele == Element::Electro && self.enemies[e].aura_dura(mod_key::HYDRO) > ZERO_DUR {
             self.check_ec(e);
         } else if ele == Element::Frozen {
@@ -1320,10 +1410,261 @@ impl Sim {
         false
     }
     fn try_crystallize_hydro(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if self.custom_flags.contains_key(LUNAR_CRYSTALLIZE_ENABLE_KEY) {
+            return self.try_add_lcr(e, ae);
+        }
         if self.enemies[e].aura_dura(mod_key::HYDRO) > ZERO_DUR {
             return self.try_crystallize_with_ele(e, ae, Element::Hydro, "crystallize-hydro");
         }
         false
+    }
+
+    // ---- Lunar reactions (Lunar-Charged, Lunar-Crystallize) ----
+    pub fn roll_lunar_extra_hit(&mut self, reaction: &str) -> bool {
+        let mut chance = 0.0;
+        for i in 0..self.chars.len() {
+            if let Some(k) = &self.chars[i].kit {
+                let c = k.lunar_extra_hit_chance(self, i, reaction);
+                if c > 0.0 {
+                    chance = c;
+                    break;
+                }
+            }
+        }
+        if chance > 0.0 {
+            self.rng.float64() < chance
+        } else {
+            false
+        }
+    }
+
+    fn try_add_lc(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if ae.info.durability < ZERO_DUR {
+            return false;
+        }
+        if self.enemies[e].aura_dura(mod_key::FROZEN) > ZERO_DUR {
+            return false;
+        }
+        match ae.info.element {
+            Element::Hydro => {
+                if self.enemies[e].aura_dura(mod_key::ELECTRO) < ZERO_DUR {
+                    return false;
+                }
+                if !ae.reacted {
+                    self.attach_or_refill_normal_ele(e, Element::Hydro, ae.info.durability, ae.info.actor_index);
+                }
+            }
+            Element::Electro => {
+                if self.enemies[e].aura_dura(mod_key::HYDRO) < ZERO_DUR {
+                    return false;
+                }
+                if !ae.reacted {
+                    self.attach_or_refill_normal_ele(e, Element::Electro, ae.info.durability, ae.info.actor_index);
+                }
+            }
+            _ => return false,
+        }
+        ae.reacted = true;
+        ae.trace_reactions.push(reaction_type::LUNAR_CHARGED.to_string());
+        let key = self.enemies[e].key;
+        let actor = ae.info.actor_index;
+        let abil = ae.info.abil.clone();
+        let sf = ae.source_frame;
+        self.record_reaction(actor, reaction_type::LUNAR_CHARGED, &abil, key, sf);
+        self.emit(Event::LunarCharged { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.enemies[e].lc_atk_owner = actor;
+
+        if self.status_duration(LC_KEY) == 0 {
+            let src = self.f;
+            self.custom_flags.insert(LC_SRC_KEY.to_string(), src as f64);
+            self.add_task(Box::new(move |sim: &mut Sim| sim.next_lc_tick(src)), 9);
+        }
+        self.status_add(LC_KEY, 330); // 5.5 * 60
+        true
+    }
+
+    fn lc_contributors(&self, e: usize) -> [bool; 4] {
+        let mut contrib = [false; 4];
+        let n = self.chars.len().min(4);
+        for i in 0..n {
+            if self.enemies[e].dura[mod_key::HYDRO][i] > ZERO_DUR
+                || self.enemies[e].dura[mod_key::ELECTRO][i] > ZERO_DUR
+            {
+                contrib[i] = true;
+            }
+        }
+        contrib
+    }
+
+    fn do_lc_attack(&mut self, e: usize) {
+        let trigger = self.enemies[e].lc_atk_owner;
+        let contrib = self.lc_contributors(e);
+        self.do_single_lc_attack(e, trigger, contrib, true);
+        if self.roll_lunar_extra_hit(reaction_type::LUNAR_CHARGED) {
+            self.add_task(
+                Box::new(move |sim: &mut Sim| {
+                    sim.do_single_lc_attack(e, trigger, contrib, false);
+                }),
+                36,
+            );
+        }
+    }
+
+    fn do_single_lc_attack(&mut self, e: usize, trigger: usize, contrib: [bool; 4], consume_aura: bool) {
+        let key = self.enemies[e].key;
+        let mut ai = AttackInfo::new(0, reaction_type::LUNAR_CHARGED, tag::REACTION_LUNAR_CHARGE, Element::Electro);
+        ai.damage_src = key;
+        ai.mult = 1.0;
+        ai.ignore_def_percent = 1.0;
+        let mut cbs: Vec<AttackCallback> = Vec::new();
+        if consume_aura {
+            cbs.push(std::rc::Rc::new(std::cell::RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+                let existing = if sim.debug { Some(sim.active_aura_string(e)) } else { None };
+                sim.reduce_mod(e, mod_key::ELECTRO, 10.0);
+                sim.reduce_mod(e, mod_key::HYDRO, 10.0);
+                if let Some(ex) = existing {
+                    let after = sim.active_aura_string(e);
+                    let eidx = sim.log_new("element", cb.actor_index as i32, "application");
+                    sim.log_w(eidx, "attack_tag", cb.attack_tag);
+                    sim.log_w(eidx, "applied_ele", reaction_type::LUNAR_CHARGED);
+                    sim.log_w(eidx, "abil", cb.abil.clone());
+                    sim.log_w(eidx, "target", key);
+                    sim.log_w(eidx, "existing", ex);
+                    sim.log_w(eidx, "after", after);
+                }
+            })));
+        }
+        let credit = self.enemies[e].lc_atk_owner;
+        self.queue_special_reaction_attack(
+            SpecialReaction { target: e, trigger, credit, contributors: contrib },
+            ai,
+            0,
+            0,
+            cbs,
+        );
+    }
+
+    fn next_lc_tick(&mut self, src: i32) {
+        if *self.custom_flags.get(LC_SRC_KEY).unwrap_or(&-1.0) != src as f64 {
+            return;
+        }
+        if self.status_duration(LC_KEY) == 0 {
+            return;
+        }
+        let pat = AttackPattern::new_circle(self.player_pos, 8.0, default_direction(), 360.0);
+        let enemies = self.enemies_within_area(&pat);
+        for e in enemies {
+            if self.enemy_status_active(e, LC_ICD_KEY) {
+                continue;
+            }
+            if self.enemies[e].aura_dura(mod_key::ELECTRO) <= ZERO_DUR
+                || self.enemies[e].aura_dura(mod_key::HYDRO) <= ZERO_DUR
+            {
+                continue;
+            }
+            self.add_enemy_status(e, LC_ICD_KEY, 120, true);
+            self.do_lc_attack(e);
+        }
+        self.add_task(Box::new(move |sim: &mut Sim| sim.next_lc_tick(src)), 6);
+    }
+
+    fn try_add_lcr(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
+        if self.enemies[e].aura_dura(mod_key::HYDRO) <= ZERO_DUR {
+            return false;
+        }
+        if ae.info.durability < ZERO_DUR {
+            return false;
+        }
+        let cnt = (*self.custom_flags.get(LCR_COUNT_KEY).unwrap_or(&0.0) + 1.0).min(6.0);
+        self.custom_flags.insert(LCR_COUNT_KEY.to_string(), cnt);
+        let actor = ae.info.actor_index;
+        self.custom_flags.insert(format!("{LCR_CONTRIBUTION_KEY}-{actor}"), 1.0);
+        let n = self.chars.len().min(4);
+        for i in 0..n {
+            if self.enemies[e].dura[mod_key::HYDRO][i] > ZERO_DUR {
+                self.custom_flags.insert(format!("{LCR_CONTRIBUTION_KEY}-{i}"), 1.0);
+            }
+        }
+        let key = self.enemies[e].key;
+        let abil = ae.info.abil.clone();
+        let sf = ae.source_frame;
+        self.record_reaction(actor, reaction_type::LUNAR_CRYSTALLIZE, &abil, key, sf);
+        ae.trace_reactions.push(reaction_type::LUNAR_CRYSTALLIZE.to_string());
+        self.emit(Event::LunarCrystallize { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+
+        let player_pos = self.player_pos;
+        let moondrifts_nearby = self
+            .constructs_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE)
+            .iter()
+            .filter(|c| player_pos.distance(c.pos) < 20.0)
+            .count();
+        let offsets = [
+            Point::new(0.0, 1.0),
+            Point::new(0.866, -0.5),
+            Point::new(-0.866, -0.5),
+        ];
+        if moondrifts_nearby < 3 {
+            let epos = self.enemies[e].pos;
+            for i in 0..(3 - moondrifts_nearby) {
+                let c = Construct {
+                    kind: CONSTRUCT_LUNAR_CRYSTALLIZE,
+                    pos: epos.add(offsets[i]),
+                    dir: default_direction(),
+                    expiry: self.f + LCR_DUR,
+                    src: self.f,
+                };
+                self.new_no_limit_cons(c);
+            }
+        } else if cnt >= 3.0 && self.status_duration(MOONDRIFT_HARMONY_ICD_KEY) == 0 {
+            self.custom_flags.insert(LCR_COUNT_KEY.to_string(), cnt - 3.0);
+            self.emit(Event::MoondriftHarmony { enemy: e, actor });
+            if self.debug {
+                self.log_new("element", actor as i32, "Moondrift Harmony triggered");
+            }
+            self.status_add(MOONDRIFT_HARMONY_ICD_KEY, 13 + 12 + 12);
+            self.do_lcr_attack(e, actor);
+            let fnow = self.f;
+            for c in self.constructs.iter_mut() {
+                if c.kind == CONSTRUCT_LUNAR_CRYSTALLIZE && player_pos.distance(c.pos) <= 20.0 {
+                    c.expiry = fnow + LCR_DUR;
+                }
+            }
+        }
+
+        let consumed = self.reduce_element(e, Element::Hydro, ae.info.durability, 0.5);
+        ae.info.durability = (ae.info.durability - consumed).max(0.0);
+        ae.reacted = true;
+        true
+    }
+
+    fn do_lcr_attack(&mut self, e: usize, owner: usize) {
+        let mut contrib = [false; 4];
+        let n = self.chars.len().min(4);
+        for i in 0..n {
+            contrib[i] = *self.custom_flags.get(&format!("{LCR_CONTRIBUTION_KEY}-{i}")).unwrap_or(&0.0) == 1.0;
+        }
+        self.queue_lunar_crystallize(
+            SpecialReaction { target: e, trigger: owner, credit: owner, contributors: contrib },
+            &[13, 25, 37],
+            LCR_TRAVEL,
+        );
+        for i in 0..n {
+            self.custom_flags.insert(format!("{LCR_CONTRIBUTION_KEY}-{i}"), 0.0);
+        }
+    }
+
+    pub fn queue_lunar_crystallize(&mut self, r: SpecialReaction, hitmarks: &[i32], travel: i32) {
+        let key = self.enemies[r.target].key;
+        let mut ai = AttackInfo::new(0, reaction_type::LUNAR_CRYSTALLIZE, tag::REACTION_LUNAR_CRYSTALLIZE, Element::Geo);
+        ai.damage_src = key;
+        ai.mult = 1.0;
+        ai.ignore_def_percent = 1.0;
+        for &delay in hitmarks {
+            self.queue_special_reaction_attack(r, ai.clone(), delay, delay + travel, Vec::new());
+            if self.roll_lunar_extra_hit(reaction_type::LUNAR_CRYSTALLIZE) {
+                self.queue_special_reaction_attack(r, ai.clone(), delay, delay + travel, Vec::new());
+            }
+        }
     }
     fn try_crystallize_cryo(&mut self, e: usize, ae: &mut AttackEvent) -> bool {
         if self.enemies[e].aura_dura(mod_key::CRYO) > ZERO_DUR {
@@ -1384,6 +1725,13 @@ impl Sim {
                 ele: ele_out,
                 earliest_pickup: earliest,
                 shield_hp: 0.0,
+                typ: 0,
+                think_interval: 0,
+                since_last_think: 0,
+                on_think: None,
+                on_kill: None,
+                on_expiry: None,
+                stellar: None,
             };
             sim.add_gadget(g);
             if sim.debug {

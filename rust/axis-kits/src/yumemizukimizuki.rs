@@ -5,7 +5,9 @@ use std::rc::Rc;
 use axis_core::action::*;
 use axis_core::combat::*;
 use axis_core::events::*;
+use axis_core::geometry::AttackPattern;
 use axis_core::sim::*;
+use axis_core::stellar::RADIANCE_SWIRL_KEY;
 use axis_data::talents::yumemizukimizuki as T;
 use axis_gcsl::attr::*;
 
@@ -41,6 +43,37 @@ const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     t
 };
 const ATTACK_HITMARKS: [i32; 3] = [7, 19, 37];
+
+fn attack_info(idx: usize, name: impl Into<String>, attack_tag: i32, element: Element, mult: f64) -> AttackInfo {
+    let name = name.into();
+    let mut ai = AttackInfo::new(idx, &name, attack_tag, element);
+    ai.icd_tag = match attack_tag {
+        tag::NORMAL => icd_tag::NORMAL_ATTACK,
+        tag::EXTRA => icd_tag::EXTRA_ATTACK,
+        tag::ELEMENTAL_ART => icd_tag::ELEMENTAL_ART,
+        tag::ELEMENTAL_BURST => icd_tag::ELEMENTAL_BURST,
+        _ => icd_tag::NONE,
+    };
+    ai.durability = 25.0;
+    ai.mult = mult;
+    ai
+}
+
+fn simple_ability_frames(animation: i32, earliest: i32) -> [i32; FRAMES_LEN] {
+    let mut frames = init_abil_slice(animation);
+    frames[DASH] = earliest;
+    frames[JUMP] = earliest;
+    frames
+}
+
+fn add_stat(sim: &mut Sim, idx: usize, key: &str, duration: i32, stat: usize, value: f64) {
+    let amount: StatFn = Box::new(move |_, _| {
+        let mut stats = new_stats();
+        stats[stat] = value;
+        Some(stats)
+    });
+    sim.add_stat_mod(idx, key, duration, true, stat, false, amount, None);
+}
 
 fn particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
@@ -107,6 +140,79 @@ fn revelation_share_em(sim: &mut Sim, idx: usize, src: i32) {
     );
 }
 
+fn revelation(sim: &Sim, idx: usize) -> bool {
+    *sim.chars[idx].params.get("revelation").unwrap_or(&1) > 0
+}
+
+fn a1_extend(sim: &mut Sim, idx: usize, actor: usize) {
+    if actor != idx
+        || !sim.mod_active(idx, "dreamdrifter-state")
+        || sim.ivar(idx, "a1_extensions") <= 0
+        || sim.mod_active(idx, "mizuki-a1-icd")
+    {
+        return;
+    }
+    sim.add_status(idx, "mizuki-a1-icd", 18, true);
+    if let Some(m) = sim.chars[idx]
+        .mods
+        .iter_mut()
+        .find(|m| m.key == "dreamdrifter-state" && m.active(sim.f))
+    {
+        m.expiry += 150;
+    }
+    let remaining = sim.ivar(idx, "a1_extensions") - 1;
+    sim.set_var(idx, "a1_extensions", remaining as f64);
+}
+
+fn revelation_swirl(sim: &mut Sim, idx: usize, actor: usize) {
+    if actor != idx
+        || !sim.mod_active(idx, "dreamdrifter-state")
+        || sim.mod_active(idx, "dreamdrifter-buff-icd")
+        || sim.mod_active(idx, "dreamdrifter-buff")
+    {
+        return;
+    }
+    sim.add_status(idx, "dreamdrifter-buff-icd", 150, true);
+    let src = sim.ivar(idx, "cloud_src");
+    sim.queue_char_task(
+        idx,
+        Box::new(move |sim| {
+            if sim.ivar(idx, "cloud_src") != src || !sim.mod_active(idx, "dreamdrifter-state") {
+                return;
+            }
+            sim.add_status(idx, "dreamdrifter-buff", -1, false);
+        }),
+        15,
+    );
+}
+
+fn revelation_skill_hit(sim: &mut Sim, idx: usize, enemy: usize, ae: &mut AttackEvent) {
+    if ae.info.abil != "Dreamdrifter Continuous Attack"
+        || ae.info.actor_index != idx
+        || !sim.mod_active(idx, "dreamdrifter-state")
+        || !sim.mod_active(idx, "dreamdrifter-buff")
+    {
+        return;
+    }
+    sim.queue_char_task(idx, Box::new(move |sim| sim.delete_mod(idx, "dreamdrifter-buff")), 15);
+    let em = sim.stat(idx, EM);
+    let flat = 10.0 * em;
+    ae.info.flat_dmg += flat;
+    if sim.tracing {
+        ae.info.trace_flat.push(TraceSource::base("mizuki-on-skill-hit", "event", flat));
+    }
+    if !sim.mod_active(idx, RADIANCE_SWIRL_KEY) {
+        return;
+    }
+    let mut extra = AttackInfo::new(idx, "Dreamdrifter (Stellar Swirl)", tag::DIRECT_STELLAR_SWIRL, Element::Anemo);
+    extra.use_em = true;
+    extra.mult = 10.0;
+    extra.ignore_def_percent = 1.0;
+    extra.poise_dmg = 30.0;
+    let key = sim.enemies[enemy].key;
+    sim.queue_attack(extra, AttackPattern::single_target(key), 12, 12, Vec::new());
+}
+
 fn snack_effect(sim: &mut Sim, idx: usize, ai: AttackInfo, snap: Snapshot) {
     let active = sim.active;
     let c4 = sim.chars[idx].cons >= 4;
@@ -154,6 +260,24 @@ impl CharacterKit for YumemizukiMizukiKit {
                 );
             }
         }
+        if revelation(sim, idx) {
+            sim.subscribe_enemy_hit("mizuki-on-skill-hit", move |sim, enemy, ae| {
+                revelation_skill_hit(sim, idx, enemy, ae);
+            });
+            sim.subscribe(EV_STELLAR_SWIRL, "mizuki-ssw", move |sim, ev| {
+                if let Event::StellarSwirl { actor, .. } = ev {
+                    revelation_swirl(sim, idx, *actor);
+                }
+            });
+            sim.subscribe(EV_ENEMY_DAMAGE, "mizuki-revelation-swirl", move |sim, ev| {
+                let Event::EnemyDamage { actor, attack_tag, .. } = ev else {
+                    return;
+                };
+                if matches!(*attack_tag, tag::SWIRL_PYRO | tag::SWIRL_HYDRO | tag::SWIRL_ELECTRO | tag::SWIRL_CRYO) {
+                    revelation_swirl(sim, idx, *actor);
+                }
+            });
+        }
         for ci in 0..sim.chars.len() {
             sim.add_react_bonus_mod(
                 ci,
@@ -161,51 +285,32 @@ impl CharacterKit for YumemizukiMizukiKit {
                 -1,
                 false,
                 Box::new(move |sim, _actor, ai| {
-                    if !sim.mod_active(idx, "dreamdrifter-state")
-                        || !matches!(
-                            ai.attack_tag,
-                            tag::SWIRL_PYRO
-                                | tag::SWIRL_HYDRO
-                                | tag::SWIRL_ELECTRO
-                                | tag::SWIRL_CRYO
-                        )
-                    {
+                    if !sim.mod_active(idx, "dreamdrifter-state") || ai.amped || ai.catalyzed {
                         return 0.0;
                     }
                     let talent = char_talent(sim, idx, 1);
-                    T::SWIRLDMG[talent] * sim.stat(idx, EM) * 0.01
+                    let mult = match ai.attack_tag {
+                        tag::SWIRL_PYRO | tag::SWIRL_HYDRO | tag::SWIRL_ELECTRO | tag::SWIRL_CRYO => T::SWIRLDMG[talent],
+                        tag::DIRECT_STELLAR_SWIRL | tag::REACTION_STELLAR_SWIRL => T::STELLARSWIRLDMG[talent],
+                        _ => return 0.0,
+                    };
+                    mult * sim.stat(idx, EM) * 0.01
                 }),
             );
         }
         if sim.chars[idx].ascension >= 1 {
             sim.subscribe(EV_ENEMY_DAMAGE, "mizuki-a1", move |sim, ev| {
-                let Event::EnemyDamage {
-                    actor, attack_tag, ..
-                } = ev
-                else {
+                let Event::EnemyDamage { actor, attack_tag, .. } = ev else {
                     return;
                 };
-                if *actor != idx
-                    || !sim.mod_active(idx, "dreamdrifter-state")
-                    || sim.ivar(idx, "a1_extensions") <= 0
-                    || sim.mod_active(idx, "mizuki-a1-icd")
-                    || !matches!(
-                        *attack_tag,
-                        tag::SWIRL_PYRO | tag::SWIRL_HYDRO | tag::SWIRL_ELECTRO | tag::SWIRL_CRYO
-                    )
-                {
-                    return;
+                if matches!(*attack_tag, tag::SWIRL_PYRO | tag::SWIRL_HYDRO | tag::SWIRL_ELECTRO | tag::SWIRL_CRYO) {
+                    a1_extend(sim, idx, *actor);
                 }
-                sim.add_status(idx, "mizuki-a1-icd", 18, true);
-                if let Some(m) = sim.chars[idx]
-                    .mods
-                    .iter_mut()
-                    .find(|m| m.key == "dreamdrifter-state" && m.active(sim.f))
-                {
-                    m.expiry += 150;
+            });
+            sim.subscribe(EV_STELLAR_SWIRL, "mizuki-a1-ssw", move |sim, ev| {
+                if let Event::StellarSwirl { actor, .. } = ev {
+                    a1_extend(sim, idx, *actor);
                 }
-                let remaining = sim.ivar(idx, "a1_extensions") - 1;
-                sim.set_var(idx, "a1_extensions", remaining as f64);
             });
         }
         if sim.chars[idx].ascension >= 4 {
@@ -260,6 +365,7 @@ impl CharacterKit for YumemizukiMizukiKit {
                 && sim.mod_active(idx, "dreamdrifter-state")
             {
                 sim.delete_mod(idx, "dreamdrifter-state");
+                sim.delete_mod(idx, "dreamdrifter-buff");
                 sim.set_var(idx, "cloud_src", -1.0);
             }
         });
@@ -340,6 +446,7 @@ impl CharacterKit for YumemizukiMizukiKit {
                 frames[SWAP] = 30;
                 if sim.mod_active(idx, "dreamdrifter-state") {
                     sim.delete_mod(idx, "dreamdrifter-state");
+                    sim.delete_mod(idx, "dreamdrifter-buff");
                     sim.set_var(idx, "cloud_src", -1.0);
                     return Ok(ActionInfo::abil(frames, 30, AnimState::Skill));
                 }
@@ -368,6 +475,7 @@ impl CharacterKit for YumemizukiMizukiKit {
                 let travel = params.get("travel").copied().unwrap_or(30).clamp(0, 120);
                 let skip = params.get("skip_ticks").copied().unwrap_or(0).max(0);
                 sim.set_var(idx, "cloud_skip_ticks", skip as f64);
+                sim.delete_mod(idx, "dreamdrifter-buff");
                 sim.add_status(idx, "dreamdrifter-state", 300, true);
                 let src = sim.f;
                 sim.set_var(idx, "cloud_src", src as f64);
@@ -379,6 +487,7 @@ impl CharacterKit for YumemizukiMizukiKit {
                     T::CLOUDDMG[talent],
                 );
                 cloud.hitlag_factor = 0.05;
+                cloud.icd_group = icd_group::MIZUKI_SKILL;
                 let snap = snap_for(sim, idx, &mut cloud);
                 queue_cloud_task(sim, idx, src, 18, cloud, snap, travel);
                 if *sim.chars[idx].params.get("revelation").unwrap_or(&1) > 0 {

@@ -35,10 +35,7 @@ pub const STAT_NAMES: [&str; STAT_COUNT] = [
 ];
 
 pub fn stat_from_key(key: &str) -> Option<usize> {
-    STAT_NAMES
-        .iter()
-        .position(|s| *s == key)
-        .filter(|i| *i != 0)
+    STAT_NAMES.iter().position(|s| *s == key).filter(|i| *i != 0)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -202,17 +199,8 @@ impl Action {
 
 /// Actions that can appear in scripts; index mirrors the Go `action.Action` order.
 pub const ACTION_KEYS: [&str; 11] = [
-    "skill",
-    "burst",
-    "attack",
-    "charge",
-    "high_plunge",
-    "low_plunge",
-    "aim",
-    "dash",
-    "jump",
-    "walk",
-    "swap",
+    "skill", "burst", "attack", "charge", "high_plunge", "low_plunge", "aim", "dash", "jump",
+    "walk", "swap",
 ];
 
 pub fn is_action_key(s: &str) -> bool {
@@ -224,103 +212,59 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 24] = [
-    CharMeta {
-        key: "raidenshogun",
-        aliases: &["raiden", "raiden_shogun", "shogun"],
-    },
-    CharMeta {
-        key: "xingqiu",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "bennett",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "xiangling",
-        aliases: &["xl"],
-    },
-    CharMeta {
-        key: "kaeya",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "sucrose",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "ningguang",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "collei",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "aratakiitto",
-        aliases: &["itto"],
-    },
-    CharMeta {
-        key: "chiori",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "gorou",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "kaedeharakazuha",
-        aliases: &["kazuha"],
-    },
-    CharMeta {
-        key: "kamisatoayaka",
-        aliases: &["ayaka"],
-    },
-    CharMeta {
-        key: "kamisatoayato",
-        aliases: &["ayato"],
-    },
-    CharMeta {
-        key: "kirara",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "kujousara",
-        aliases: &["sara"],
-    },
-    CharMeta {
-        key: "kukishinobu",
-        aliases: &["kuki", "shinobu"],
-    },
-    CharMeta {
-        key: "sangonomiyakokomi",
-        aliases: &["kokomi"],
-    },
-    CharMeta {
-        key: "sayu",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "shikanoinheizou",
-        aliases: &["heizou"],
-    },
-    CharMeta {
-        key: "thoma",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "yaemiko",
-        aliases: &["yae"],
-    },
-    CharMeta {
-        key: "yoimiya",
-        aliases: &[],
-    },
-    CharMeta {
-        key: "yumemizukimizuki",
-        aliases: &["mizuki"],
-    },
+pub const KNOWN_CHARS: [CharMeta; 52] = [
+    CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
+    CharMeta { key: "xingqiu", aliases: &[] },
+    CharMeta { key: "bennett", aliases: &[] },
+    CharMeta { key: "xiangling", aliases: &["xl"] },
+    CharMeta { key: "kaeya", aliases: &[] },
+    CharMeta { key: "sucrose", aliases: &[] },
+    CharMeta { key: "ningguang", aliases: &[] },
+    CharMeta { key: "collei", aliases: &[] },
+    CharMeta { key: "chasca", aliases: &[] },
+    CharMeta { key: "citlali", aliases: &[] },
+    CharMeta { key: "iansan", aliases: &[] },
+    CharMeta { key: "ifa", aliases: &[] },
+    CharMeta { key: "kinich", aliases: &[] },
+    CharMeta { key: "mavuika", aliases: &[] },
+    CharMeta { key: "mualani", aliases: &[] },
+    CharMeta { key: "ororon", aliases: &[] },
+    CharMeta { key: "varesa", aliases: &[] },
+    CharMeta { key: "xilonen", aliases: &[] },
+    CharMeta { key: "aino", aliases: &[] },
+    CharMeta { key: "columbina", aliases: &[] },
+    CharMeta { key: "flins", aliases: &[] },
+    CharMeta { key: "illuga", aliases: &[] },
+    CharMeta { key: "ineffa", aliases: &[] },
+    CharMeta { key: "jahoda", aliases: &[] },
+    CharMeta { key: "lauma", aliases: &[] },
+    CharMeta { key: "linnea", aliases: &[] },
+    CharMeta { key: "zibai", aliases: &[] },
+    CharMeta { key: "sandrone", aliases: &[] },
+    CharMeta { key: "odette", aliases: &[] },
+    CharMeta { key: "vesna", aliases: &[] },
+    CharMeta { key: "mitya", aliases: &[] },
+    CharMeta { key: "anastasya", aliases: &[] },
+    CharMeta { key: "danica", aliases: &[] },
+    CharMeta { key: "alyosha", aliases: &[] },
+    CharMeta { key: "vodyanitsa", aliases: &[] },
+    CharMeta { key: "valeriy", aliases: &[] },
+    CharMeta { key: "aratakiitto", aliases: &["itto"] },
+    CharMeta { key: "chiori", aliases: &[] },
+    CharMeta { key: "gorou", aliases: &[] },
+    CharMeta { key: "kaedeharakazuha", aliases: &["kazuha"] },
+    CharMeta { key: "kamisatoayaka", aliases: &["ayaka"] },
+    CharMeta { key: "kamisatoayato", aliases: &["ayato"] },
+    CharMeta { key: "kirara", aliases: &[] },
+    CharMeta { key: "kujousara", aliases: &["sara"] },
+    CharMeta { key: "kukishinobu", aliases: &["kuki", "shinobu"] },
+    CharMeta { key: "sangonomiyakokomi", aliases: &["kokomi"] },
+    CharMeta { key: "sayu", aliases: &[] },
+    CharMeta { key: "shikanoinheizou", aliases: &["heizou"] },
+    CharMeta { key: "thoma", aliases: &[] },
+    CharMeta { key: "yoimiya", aliases: &[] },
+    CharMeta { key: "yaemiko", aliases: &["yae"] },
+    CharMeta { key: "yumemizukimizuki", aliases: &["mizuki"] },
 ];
 
 pub fn canonical_char(name: &str) -> Option<&'static str> {
@@ -332,7 +276,7 @@ pub fn canonical_char(name: &str) -> Option<&'static str> {
     None
 }
 
-pub const KNOWN_WEAPONS: [&str; 10] = [
+pub const KNOWN_WEAPONS: [&str; 19] = [
     "engulfinglightning",
     "sacrificialsword",
     "skywardblade",
@@ -342,7 +286,21 @@ pub const KNOWN_WEAPONS: [&str; 10] = [
     "magicguide",
     "ravenbow",
     "apprenticesnotes",
+    "athousandblazingsuns",
+    "favoniussword",
+    "sacrificialfragments",
     "wastergreatsword",
+    "beginnersprotector",
+    "silversword",
+    "ironpoint",
+    "blacktassel",
+    "oldmercspal",
+    "talkingstick",
 ];
 
-pub const KNOWN_SETS: [&str; 2] = ["emblemofseveredfate", "noblesseoblige"];
+pub const KNOWN_SETS: [&str; 4] = [
+    "emblemofseveredfate",
+    "noblesseoblige",
+    "obsidiancodex",
+    "scrolloftheheroofcindercity",
+];

@@ -76,18 +76,24 @@ impl AnimState {
 #[derive(Clone)]
 pub enum Frames {
     Normal { table: &'static [[i32; FRAMES_LEN]], row: usize, atk_spd: f64 },
+    NormalWindup { table: &'static [[i32; FRAMES_LEN]], row: usize, atk_spd: f64, windup: i32 },
     Abil([i32; FRAMES_LEN]),
     Constant(i32),
+    Dynamic(std::rc::Rc<dyn Fn(&crate::sim::Sim, Action) -> i32>),
 }
 
 impl Frames {
-    pub fn get(&self, next: Action) -> i32 {
+    pub fn get(&self, sim: &crate::sim::Sim, next: Action) -> i32 {
         match self {
             Frames::Normal { table, row, atk_spd } => {
                 atk_spd_adjust(table[*row][next.index()], *atk_spd)
             }
+            Frames::NormalWindup { table, row, atk_spd, windup } => {
+                atk_spd_adjust(table[*row][next.index()], *atk_spd) + *windup
+            }
             Frames::Abil(t) => t[next.index()],
             Frames::Constant(v) => *v,
+            Frames::Dynamic(f) => f(sim, next),
         }
     }
 }

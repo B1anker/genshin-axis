@@ -378,9 +378,15 @@ impl Parser {
             let _ = meta;
         }
         c.element = match key {
-            "raidenshogun" => Element::Electro,
-            "xingqiu" => Element::Hydro,
+            "raidenshogun" | "flins" | "ineffa" | "yaemiko" => Element::Electro,
+            "xingqiu" | "aino" | "columbina" => Element::Hydro,
             "bennett" | "xiangling" => Element::Pyro,
+            "kaeya" | "sandrone" | "odette" | "anastasya" => Element::Cryo,
+            "sucrose" | "jahoda" | "vesna" | "yumemizukimizuki" => Element::Anemo,
+            "mitya" | "danica" | "alyosha" | "valeriy" => Element::Electro,
+            "vodyanitsa" => Element::Hydro,
+            "ningguang" | "illuga" | "linnea" | "zibai" => Element::Geo,
+            "collei" | "lauma" => Element::Dendro,
             _ => Element::NoElement,
         };
         self.cfg.characters.push(c);

@@ -1,87 +1,231 @@
 #!/usr/bin/env python3
-"""Add generated character/weapon entries to the Rust static catalog.
+"""Update data/catalog.json from Go pkg/catalog tables for registered Rust kits.
 
-Run from the repository root after updating the fetched game data:
-    python rust/axis-data/gen_catalog.py
+Run from the repo root: python3 rust/axis-data/gen_catalog.py
 """
 import json
-from decimal import Decimal, ROUND_HALF_UP, localcontext
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = Path(__file__).resolve().parent / "data" / "catalog.json"
+DATA_DIR = Path(__file__).resolve().parent / "data"
 
-ELEMENTS = {
-    "anemo": "Wind", "geo": "Rock", "electro": "Electric", "dendro": "Grass",
-    "hydro": "Water", "pyro": "Fire", "cryo": "Ice",
-}
-WEAPONS = {
-    "sword": "WEAPON_SWORD_ONE_HAND", "claymore": "WEAPON_CLAYMORE",
-    "polearm": "WEAPON_POLE", "bow": "WEAPON_BOW", "catalyst": "WEAPON_CATALYST",
-}
+CHAR_KEYS = [
+    "bennett",
+    "raidenshogun",
+    "xiangling",
+    "xingqiu",
+    "collei",
+    "kaeya",
+    "ningguang",
+    "sucrose",
+    "chasca",
+    "citlali",
+    "iansan",
+    "ifa",
+    "kinich",
+    "mavuika",
+    "mualani",
+    "ororon",
+    "varesa",
+    "xilonen",
+    "aino",
+    "columbina",
+    "flins",
+    "illuga",
+    "ineffa",
+    "jahoda",
+    "lauma",
+    "linnea",
+    "zibai",
+    "sandrone",
+    "odette",
+    "vesna",
+    "mitya",
+    "anastasya",
+    "danica",
+    "alyosha",
+    "vodyanitsa",
+    "valeriy",
+    "aratakiitto",
+    "chiori",
+    "gorou",
+    "kaedeharakazuha",
+    "kamisatoayaka",
+    "kamisatoayato",
+    "kirara",
+    "kujousara",
+    "kukishinobu",
+    "sangonomiyakokomi",
+    "sayu",
+    "shikanoinheizou",
+    "thoma",
+    "yoimiya",
+    "yaemiko",
+    "yumemizukimizuki",
+]
+
+WEAPON_KEYS = [
+    "engulfinglightning",
+    "sacrificialsword",
+    "skywardblade",
+    "thecatch",
+    "dullblade",
+    "huntersbow",
+    "magicguide",
+    "ravenbow",
+    "apprenticesnotes",
+    "athousandblazingsuns",
+    "favoniussword",
+    "sacrificialfragments",
+    "wastergreatsword",
+    "beginnersprotector",
+    "silversword",
+    "ironpoint",
+    "blacktassel",
+    "oldmercspal",
+    "talkingstick",
+]
 
 
-def seven_significant_digits(value):
-    # Go's %.7g rounds exact decimal ties away from zero; Python uses ties-to-even.
-    with localcontext() as ctx:
-        ctx.rounding = ROUND_HALF_UP
-        return float(f"{Decimal(str(value)):.7g}")
+def parse_promo(block: str):
+    m = re.search(r"PromoData:\s*\[\]\*model\.PromotionData\{", block)
+    if not m:
+        return []
+    start = m.end() - 1
+    depth = 0
+    i = start
+    while i < len(block):
+        if block[i] == "{":
+            depth += 1
+        elif block[i] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    body = block[start + 1 : i]
+    promos = []
+    # Split top-level promo entries
+    pos = 0
+    while True:
+        pm = re.search(r"\{", body[pos:])
+        if not pm:
+            break
+        s = pos + pm.start()
+        d = 0
+        j = s
+        while j < len(body):
+            if body[j] == "{":
+                d += 1
+            elif body[j] == "}":
+                d -= 1
+                if d == 0:
+                    break
+            j += 1
+        entry = body[s : j + 1]
+        max_lvl = int(re.search(r"MaxLevel:\s*(\d+)", entry).group(1))
+        props = [
+            {"prop": pm_t, "value": float(pm_v)}
+            for pm_t, pm_v in re.findall(
+                r"PropType:\s*model\.FightPropType_(\w+),\s*Value:\s*([0-9eE.+\-]+)",
+                entry,
+            )
+        ]
+        promos.append({"max_level": max_lvl, "props": props})
+        pos = j + 1
+    return promos
 
 
-def promotion_rows(raw):
-    return [
-        {
-            "max_level": row["unlockMaxLevel"],
-            "props": [
-                # The Go catalog generator emits seven significant digits.
-                {"prop": prop["key"], "value": seven_significant_digits(prop["value"])}
-                for prop in row["addProps"]
-            ],
-        }
-        for row in raw["baseStats"]["ascensions"]
-    ]
+def find_entry(text: str, key: str):
+    m = re.search(rf'Key:\s*"{re.escape(key)}"', text)
+    if not m:
+        raise SystemExit(f"key not found: {key}")
+    # walk back to opening brace at indent level 1 (\t\w+: {)
+    start = text.rfind(": {", 0, m.start()) + 2
+    depth = 0
+    i = start
+    while i < len(text):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    return text[start : i + 1]
 
 
-def character(raw):
-    props = {p["propType"]: p for p in raw["baseStats"]["props"]}
+def parse_curves(path: Path):
+    text = path.read_text()
+    out = {}
+    for m in re.finditer(r"model\.GrowCurveType_(\w+):\s*\{([^}]*)\}", text, re.S):
+        name = m.group(1)
+        vals = [float(x.strip()) for x in m.group(2).split(",") if x.strip()]
+        out[name] = vals
+    return out
+
+
+def parse_char(text: str, key: str):
+    b = find_entry(text, key)
+    rarity_raw = re.search(r"Rarity:\s*model\.QualityType_(\w+)", b).group(1)
+    rarity = 5 if rarity_raw == "QUALITY_ORANGE" else 4
+    em_m = re.search(r"ElementMastery:\s*([0-9eE.+\-]+)", b)
     return {
-        "key": raw["id"], "rarity": raw["rarity"],
-        "element": ELEMENTS[raw["element"]], "weapon_class": WEAPONS[raw["weaponType"]],
-        "body": "BODY_" + raw["bodyType"], "region": "ASSOC_TYPE_" + raw["region"],
-        "base_hp": props["FIGHT_PROP_BASE_HP"]["initValue"],
-        "base_atk": props["FIGHT_PROP_BASE_ATTACK"]["initValue"],
-        "base_def": seven_significant_digits(props["FIGHT_PROP_BASE_DEFENSE"]["initValue"]), "em": 0,
-        "hp_curve": props["FIGHT_PROP_BASE_HP"]["type"],
-        "atk_curve": props["FIGHT_PROP_BASE_ATTACK"]["type"],
-        "def_curve": props["FIGHT_PROP_BASE_DEFENSE"]["type"],
-        "promo": promotion_rows(raw),
+        "atk_curve": re.search(r"AtkCurve:\s*model\.GrowCurveType_(\w+)", b).group(1),
+        "base_atk": float(re.search(r"BaseAtk:\s*([0-9eE.+\-]+)", b).group(1)),
+        "base_def": float(re.search(r"BaseDef:\s*([0-9eE.+\-]+)", b).group(1)),
+        "base_hp": float(re.search(r"BaseHp:\s*([0-9eE.+\-]+)", b).group(1)),
+        "body": re.search(r"Body:\s*model\.BodyType_(\w+)", b).group(1),
+        "def_curve": re.search(r"DefCruve:\s*model\.GrowCurveType_(\w+)", b).group(1),
+        "element": re.search(r"Element:\s*model\.ElementType_(\w+)", b).group(1),
+        "em": float(em_m.group(1)) if em_m else 0,
+        "hp_curve": re.search(r"HpCurve:\s*model\.GrowCurveType_(\w+)", b).group(1),
+        "key": key,
+        "promo": parse_promo(b),
+        "rarity": rarity,
+        "region": re.search(r"Region:\s*model\.AssocType_(\w+)", b).group(1),
+        "weapon_class": re.search(r"WeaponClass:\s*model\.WeaponType_(\w+)", b).group(1),
     }
 
 
-def weapon(raw):
+def parse_weapon(text: str, key: str):
+    b = find_entry(text, key)
+    props = [
+        {"curve": c, "prop": p, "value": float(v)}
+        for p, v, c in re.findall(
+            r"PropType:\s*model\.FightPropType_(\w+),\s*InitialValue:\s*([0-9eE.+\-]+),\s*Curve:\s*model\.GrowCurveType_(\w+)",
+            b,
+        )
+    ]
     return {
-        "key": raw["id"], "rarity": raw["rarity"], "class": WEAPONS[raw["weaponType"]],
-        "props": [
-            {"prop": p["propType"], "value": p["initValue"], "curve": p["type"]}
-            for p in raw["baseStats"]["props"]
-        ],
-        "promo": promotion_rows(raw),
+        "class": re.search(r"WeaponClass:\s*model\.WeaponType_(\w+)", b).group(1),
+        "key": key,
+        "promo": parse_promo(b),
+        "props": props,
+        "rarity": int(re.search(r"Rarity:\s*(\d+)", b).group(1)),
     }
 
 
 def main():
-    catalog = json.loads(CATALOG.read_text())
-    for path in sorted((ROOT / "data" / "characters").glob("*.json")):
-        raw = json.loads(path.read_text())
-        if raw.get("region") == "INAZUMA":
-            catalog["characters"][raw["id"]] = character(raw)
-    for raw in json.loads((ROOT / "data" / "weapons.json").read_text()):
-        if raw["id"] == "wastergreatsword":
-            catalog["weapons"][raw["id"]] = weapon(raw)
-    catalog["characters"] = dict(sorted(catalog["characters"].items()))
-    catalog["weapons"] = dict(sorted(catalog["weapons"].items()))
-    CATALOG.write_text(json.dumps(catalog, separators=(",", ":")))
-    print(f"catalog: {len(catalog['characters'])} characters, {len(catalog['weapons'])} weapons")
+    char_text = (ROOT / "engine/pkg/catalog/character.dm.go").read_text()
+    weapon_text = (ROOT / "engine/pkg/catalog/weapon.dm.go").read_text()
+    all_curves = parse_curves(ROOT / "engine/pkg/catalog/curve.dm.go")
+
+    characters = {k: parse_char(char_text, k) for k in CHAR_KEYS}
+    weapons = {k: parse_weapon(weapon_text, k) for k in WEAPON_KEYS}
+
+    used_curves = set()
+    for c in characters.values():
+        used_curves.update([c["hp_curve"], c["atk_curve"], c["def_curve"]])
+    for w in weapons.values():
+        for p in w["props"]:
+            used_curves.add(p["curve"])
+    curves = {k: all_curves[k] for k in sorted(used_curves)}
+
+    out = {"characters": characters, "curves": curves, "weapons": weapons}
+    dest = DATA_DIR / "catalog.json"
+    dest.write_text(json.dumps(out, separators=(",", ":")))
+    print(f"wrote {dest}: {len(characters)} chars, {len(weapons)} weapons, {len(curves)} curves")
 
 
 if __name__ == "__main__":

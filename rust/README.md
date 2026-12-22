@@ -1,16 +1,14 @@
 # Axis Rust prototype (Phases 0-1)
 
 This directory contains the Rust prototype from `rust-migration-plan.md`: the
-core engine, gcsl subset, data tables, UI replay logs and prototype kits.
+core engine, gcsl subset, data tables, UI replay logs and a small set of kits.
 Phase 0 ported the Raiden National team (`raidenshogun`, `xingqiu`, `bennett`,
 `xiangling` with their weapons and `emblemofseveredfate` / `noblesseoblige`);
 phase 1 adds the traditional reaction core, the UI log streams and four
 element-trigger characters (`kaeya`, `sucrose`, `ningguang`, `collei`) for
-end-to-end differential coverage against Go. The Inazuma migration registers
-all 17 Inazuma characters with cons 0, seed 1 numerical differential fixtures.
-The Go engine
-remains the default production engine and the differential oracle; nothing in
-`lib/`, `ui/` or `server.ts` was switched.
+end-to-end differential coverage against Go. The Go engine remains the default
+production engine and the differential oracle; nothing in `lib/`, `ui/` or
+`server.ts` was switched.
 
 ## Workspace
 
@@ -50,17 +48,7 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 
 `--skip-batch` avoids Go's single-iteration `sd: Infinity` edge case in the
 `options iteration=1` reaction fixtures; the batch gate is covered by
-`docs/engine/inputs/01.txt`. Each Inazuma fixture uses seed 1 and adds
-`--skip-replay-metadata`:
-
-```sh
-bun scripts/compare-rust.ts --input rust/fixtures/inazuma/<name>.txt --seeds 1 --skip-batch --skip-replay-metadata
-```
-
-The flag skips only the `auras`, `enemies`, `decisions`, `statMods`, `players`
-and `bursts` replay metadata. Panels, hit frames/source frames, abilities,
-elements, crits, damage, sample formulas, energy and cooldown logs are still
-compared.
+`docs/engine/inputs/01.txt`.
 
 ## Parity and measurements
 
@@ -93,32 +81,30 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 24 characters (the original 8 plus all 17 Inazuma
-  characters: `raidenshogun`, `aratakiitto`, `chiori`, `gorou`,
-  `kaedeharakazuha`, `kamisatoayaka`, `kamisatoayato`, `kirara`, `kujousara`,
-  `kukishinobu`, `sangonomiyakokomi`, `sayu`, `shikanoinheizou`, `thoma`,
-  `yaemiko`, `yoimiya`, `yumemizukimizuki`), 10 weapons (5 with passives:
-  `engulfinglightning`, `sacrificialsword`, `skywardblade`, `thecatch`,
-  `magicguide`; 5 passive-less placeholders: `dullblade`, `apprenticesnotes`,
-  `huntersbow`, `ravenbow`, `wastergreatsword`), and 2 sets
-  (`emblemofseveredfate`, `noblesseoblige`). Other inputs fail to parse or
-  report an unknown kit.
+- Registered kits: the 8 prototype characters (`raidenshogun`, `xingqiu`,
+  `bennett`, `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), the
+  Natlan (Nightsoul) and Nod-Krai (lunar reaction) batches, the 9 Snezhnaya
+  characters (`sandrone`, `odette`, `vesna`, `mitya`, `anastasya`, `danica`,
+  `alyosha`, `vodyanitsa`, `valeriy`) and all 17 Inazuma characters
+  (`KNOWN_CHARS` in `axis-gcsl/src/attr.rs` is the full list). Tartaglia and
+  Arlecchino are tagged FATUI in the catalog and are not ported. Weapons and
+  sets are mostly stat sticks; `KNOWN_WEAPONS` lists the accepted keys. Other
+  inputs fail to parse or report an unknown kit.
 - All 17 Inazuma characters have cons 0, single-character, seed 1 fixtures that
   match Go on panels, damage and hit timing, sample formulas, energy and
-  cooldowns, with the replay metadata exclusions documented above. These cover
-  one fixed skill/burst/normal-attack script per character; they do not cover
-  every team, constellation, mechanic or telemetry stream, and do not establish
-  full Go parity.
+  cooldowns. The 14 fixtures predating the stellar adaptation retain the replay
+  metadata exclusions documented above. These cover one fixed script per
+  character; they do not establish full Go parity. Shields expose status and
+  `shield_hp` state but do not absorb incoming damage, particularly limiting
+  Kirara and Thoma. Mizuki's snacks use timed automatic triggers rather than
+  full collision and pickup mechanics.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
-  burning, and quicken/aggravate/spread. Lunar, stellar and revelation reaction
-  mechanics are not fully ported.
-- Shields currently expose status and `shield_hp` state but do not absorb
-  incoming damage; this particularly limits Kirara and Thoma. Yumemizuki
-  Mizuki's snacks use timed automatic triggers rather than full collision and
-  pickup mechanics. Some aimed shots, plunges, infusion timing and high-
-  constellation mechanics remain approximate or uncovered.
+  burning, quicken/aggravate/spread, the lunar reactions, and the stellar
+  reactions (`axis-core/src/stellar.rs`: Stellar Conduct/Stellar Swirl behind
+  the `stellar-conduct-enabled`/`stellar-swirl-enabled` core flags, Polestar
+  Field and Stellar Vortex gadgets, shared special-reaction hits).
 - Replay emits the UI log streams used by `parseSample`/formula:
   `action`, `damage`, `calc`, `snapshot`, `character`, `status`, `energy`,
   `cooldown`, `element` and `weapon`. `damage`/`calc`/`snapshot`/`status`
@@ -133,6 +119,12 @@ the 3x gate needs an optimization pass before switching engines.
   ICD map, and A1/A4 rely on events/tags because some reaction-specific Go
   events are absent. Cons > 0 paths for the prototype teams are mostly written
   but only cons 0 is covered.
+- Snezhnaya kits are gated per character by `rust/fixtures/snez-<name>.txt`
+  plus the core fixture `rust/fixtures/stellar-core.txt` (`compare:rust` with
+  `--input ... --seeds 1 --skip-batch`; `bun test test/rust-prototype.test.ts`
+  discovers every `snez-*.txt`). Fixtures are cons 0 with stat-stick weapons;
+  constellations above 0 and team combinations outside the fixtures are not
+  differentially verified.
 - Plunge/dash/aim/walk actions, random substats, energy/hurt settings and
   target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
@@ -140,9 +132,8 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Next steps (plan phases 2-4)
 
-1. Port remaining core mechanics (constructs, shields, remaining gadgets) and
-   lunar/stellar reactions, and close the remaining UI log gaps where the
-   timeline needs them.
+1. Port remaining core mechanics (constructs, remaining gadgets) and close
+   the remaining UI log gaps where the timeline needs them.
 2. Optimize the Rust batch/replay hot path so the browser batch gate returns to
    >= 3x Go.
 3. Generate all data tables in `axis-data` from the existing generated sources

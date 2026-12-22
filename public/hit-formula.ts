@@ -462,6 +462,15 @@ export function damageFormula(hit, names = []) {
     let x = advance('加权伤害', weighted)
     x = advance('防御', defense(), x)
     x = advance('抗性', resistance(), x)
+    check('增幅前伤害', x.value, c.pre_amp_dmg)
+    if (c.melt_vape || c.amp_mult_total) {
+      const em = mastery(c.em, 2.78, 1400, c.em_bonus)
+      const bonus = reactionBonus(c, c.react_bonus, '额外增幅加成')
+      const factor = product(term(c.react_mult, '基础反应倍率'), sum(one, em, bonus))
+      check('总增幅倍率', factor.value, c.amp_mult_total)
+      step((reactions[hit.reaction] ?? '增幅') + '倍率', factor.text, factor.value, times)
+      x = advance(reactions[hit.reaction] ?? '增幅', factor, x)
+    }
     return modifiers(x)
   }
 

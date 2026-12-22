@@ -19,7 +19,10 @@ const skipReplayMetadata = args.includes('--skip-replay-metadata')
 const allow = args.includes('--max-rel') ? Number(args[args.indexOf('--max-rel') + 1]) : 1e-9
 const goBin = axisExecutable()
 const rustBin = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
-const rustPath = join(engineDir(), rustBin)
+// --rust-bin points the gate at a specific build (e.g. a separate cargo target dir)
+const rustPath = args.includes('--rust-bin')
+  ? resolve(args[args.indexOf('--rust-bin') + 1])
+  : join(engineDir(), rustBin)
 const config = await readFile(inputPath, 'utf8')
 const maxFailures: string[] = []
 

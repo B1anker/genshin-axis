@@ -130,9 +130,6 @@ impl CharacterKit for SangonomiyaKokomiKit {
             && sim.mod_active(idx, "kokomiburst")
         {
             let bonus = sim.stat(idx, HEAL) * 0.15 * sim.char_max_hp(idx);
-            let mut skill = TraceSource::base("skill-flat", "skill", ai.flat_dmg);
-            skill.source = Some(idx);
-            ai.trace_flat.push(skill);
             ai.trace_flat.push(TraceSource::base("kokomi-a4", "event", bonus));
             ai.flat_dmg += bonus;
         }
