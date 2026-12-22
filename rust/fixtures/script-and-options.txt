@@ -28,6 +28,9 @@ let _n = randnorm();
 let _t = type("ok");
 movement(1.5);
 bennett skill, attack:2;
+if .element.t0.pyro > 0 && .debuff.res.t0.vvpyro == 0 && .bennett.arrival > 0 && .bennett.incoming > 0 && .xingqiu.incomingoff > 0 {
+  wait(.bennett.arrival);
+}
 xingqiu skill, attack:2;
 bennett burst, skill, attack:3;
 xingqiu burst, attack:3;
