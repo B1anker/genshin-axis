@@ -32,6 +32,22 @@ pub fn prop_stat(prop: &str) -> Option<usize> {
 }
 
 impl Sim {
+    /// Construction-time catalog fields (Go fills them when the character is created,
+    /// so weapons and artifact sets see them in their `Init`): weapon class, body,
+    /// region, rarity and element.
+    pub fn set_catalog_fields(&mut self, i: usize) -> Result<(), String> {
+        let key = self.chars[i].key.clone();
+        let data = axis_data::character(&key).ok_or_else(|| format!("unexpected nil char data for {key}"))?;
+        self.chars[i].rarity = data.rarity;
+        self.chars[i].weapon_class = weapon_class_from_data(data.weapon_class);
+        self.chars[i].body = data.body.to_string();
+        self.chars[i].zone = data.region.to_string();
+        if let Some(e) = Element::from_data_name(data.element) {
+            self.chars[i].element = e;
+        }
+        Ok(())
+    }
+
     pub fn update_base_stats(&mut self, i: usize) -> Result<(), String> {
         let key = self.chars[i].key.clone();
         let data = axis_data::character(&key).ok_or_else(|| format!("unexpected nil char data for {key}"))?;
@@ -191,6 +207,78 @@ impl Sim {
                                 }
                             }),
                         );
+                    }
+                }
+                Element::Cryo => {
+                    // +15% CR against enemies carrying a cryo or frozen aura
+                    let mut m = new_stats();
+                    m[CR] = 0.15;
+                    for idx in 0..self.chars.len() {
+                        let b = m;
+                        self.add_attack_mod(
+                            idx,
+                            "cryo-res",
+                            -1,
+                            false,
+                            Box::new(move |sim, _ci, _info, key, is_enemy| {
+                                if !is_enemy {
+                                    return None;
+                                }
+                                match sim.enemies.iter().find(|e| e.key == key) {
+                                    Some(e) if e.has_aura(Element::Cryo) || e.aura_dura(mod_key::FROZEN) > ZERO_DUR => Some(b),
+                                    _ => None,
+                                }
+                            }),
+                        );
+                    }
+                    // Go gives lunar-charged attacks the same 15% CR through the special
+                    // reaction contribution hook
+                    self.subscribe_special_contrib("cryo-res-lunarcharge", |sim: &mut Sim, e: usize, atk: &mut AttackEvent| {
+                        if sim.enemies[e].has_aura(Element::Cryo) || sim.enemies[e].aura_dura(mod_key::FROZEN) > ZERO_DUR {
+                            atk.snapshot.stats[CR] += 0.15;
+                        }
+                    });
+                }
+                Element::Anemo => {
+                    self.add_stam_percent_mod("anemo-res-stam", -1, Box::new(|_a| (-0.15, false)));
+                    for idx in 0..self.chars.len() {
+                        self.add_cooldown_mod(idx, "anemo-res-cd", -1, false, Box::new(|_a| -0.05));
+                    }
+                }
+                Element::Dendro => {
+                    for idx in 0..self.chars.len() {
+                        let amount: StatFn = Box::new(|_, _| {
+                            let mut m = new_stats();
+                            m[EM] = 50.0;
+                            Some(m)
+                        });
+                        self.add_stat_mod(idx, "dendro-res-50", -1, false, EM, false, amount, None);
+                    }
+                    // +30 EM for 6 s after burning, bloom, lunar bloom or quicken on an enemy
+                    for ev in [crate::events::EV_BURNING, crate::events::EV_BLOOM, crate::events::EV_LUNAR_BLOOM, crate::events::EV_QUICKEN] {
+                        self.subscribe(ev, "dendro-res", |sim, _ev| {
+                            for idx in 0..sim.chars.len() {
+                                let amount: StatFn = Box::new(|_, _| {
+                                    let mut m = new_stats();
+                                    m[EM] = 30.0;
+                                    Some(m)
+                                });
+                                sim.add_stat_mod(idx, "dendro-res-30", 6 * 60, true, EM, false, amount, None);
+                            }
+                        });
+                    }
+                    // +20 EM for 6 s after aggravate or spread on an enemy, hyperbloom or burgeon
+                    for ev in [crate::events::EV_AGGRAVATE, crate::events::EV_SPREAD] {
+                        self.subscribe(ev, "dendro-res", |sim, _ev| {
+                            for idx in 0..sim.chars.len() {
+                                let amount: StatFn = Box::new(|_, _| {
+                                    let mut m = new_stats();
+                                    m[EM] = 20.0;
+                                    Some(m)
+                                });
+                                sim.add_stat_mod(idx, "dendro-res-20", 6 * 60, true, EM, false, amount, None);
+                            }
+                        });
                     }
                 }
                 _ => {}

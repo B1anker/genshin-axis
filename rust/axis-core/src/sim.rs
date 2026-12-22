@@ -1427,14 +1427,23 @@ impl Sim {
     }
 
     // ---- cooldowns ----
-    pub fn cd_reduction(&self, idx: usize, action: Action, dur: i32) -> i32 {
+    /// Go `CDReduction`: sums the active cooldown mods (and logs each one, in mod order).
+    pub fn cd_reduction(&mut self, idx: usize, action: Action, dur: i32) -> i32 {
         let mut cd = 1.0;
-        for m in &self.chars[idx].mods {
-            if let ModKind::Cooldown(f) = &m.kind {
-                if m.active(self.f) {
-                    cd += f(action);
+        for i in 0..self.chars[idx].mods.len() {
+            let applied = {
+                let m = &self.chars[idx].mods[i];
+                let ModKind::Cooldown(f) = &m.kind else { continue };
+                if !m.active(self.f) {
+                    continue;
                 }
-            }
+                (f(action), m.key.clone(), m.exp())
+            };
+            let eidx = self.log_new("cooldown", idx as i32, "applying cooldown modifier");
+            self.log_w(eidx, "key", applied.1);
+            self.log_w(eidx, "modifier", applied.0);
+            self.log_w(eidx, "expiry", applied.2);
+            cd += applied.0;
         }
         (dur as f64 * cd) as i32
     }

@@ -220,6 +220,7 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
         if axis_data::weapon(&wkey).is_none() {
             return Err(format!("unrecognized weapon {wkey} for character {key}"));
         }
+        sim.set_catalog_fields(i)?;
     }
     // Every character's construction-time state (Moonsign, Hexerei flag, ...) is set
     // before any weapon or set initialises, like Go: characters are all constructed
