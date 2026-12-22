@@ -429,7 +429,8 @@ impl Sim {
         let idx = (lvl - 1).clamp(0, 99) as usize;
         let base = REACTION_LVL_BASE[idx];
         let em_bonus = 16.0 * em / (2000.0 + em);
-        let bonus = self.react_bonus(actor, ae);
+        let mut react_sources = serde_json::Map::new();
+        let bonus = self.react_bonus_traced(actor, ae, Some(&mut react_sources));
         let damage = (1.0 + em_bonus + bonus) * base;
         let mut terms = serde_json::Map::new();
         terms.insert("reaction_kind".into(), serde_json::json!("transform"));
@@ -438,7 +439,7 @@ impl Sim {
         terms.insert("reaction_em".into(), serde_json::json!(em));
         terms.insert("reaction_em_bonus".into(), serde_json::json!(em_bonus));
         terms.insert("reaction_bonus".into(), serde_json::json!(bonus));
-        terms.insert("reaction_flat_mods".into(), serde_json::json!(self.react_bonus_sources(actor, ae)));
+        terms.insert("reaction_flat_mods".into(), serde_json::Value::Object(react_sources));
         (damage, Snapshot { stats: snap_stats, char_lvl: lvl, source_frame: 0, tracing: false, trace_bonuses: Vec::new(), logs: Vec::new() }, terms)
     }
     pub fn react_bonus_sources(&self, idx: usize, ai: &AttackInfo) -> serde_json::Map<String, serde_json::Value> {
@@ -1049,7 +1050,8 @@ impl Sim {
         let idx = (lvl - 1).clamp(0, 99) as usize;
         let base = REACTION_LVL_BASE[idx];
         let em_bonus = 5.0 * em / (1200.0 + em);
-        let bonus = self.react_bonus(actor, ae);
+        let mut react_sources = serde_json::Map::new();
+        let bonus = self.react_bonus_traced(actor, ae, Some(&mut react_sources));
         let damage = (1.0 + em_bonus + bonus) * base;
         let mut terms = serde_json::Map::new();
         terms.insert("reaction_kind".into(), serde_json::json!("catalyze"));
@@ -1058,7 +1060,7 @@ impl Sim {
         terms.insert("reaction_em".into(), serde_json::json!(em));
         terms.insert("reaction_em_bonus".into(), serde_json::json!(em_bonus));
         terms.insert("reaction_bonus".into(), serde_json::json!(bonus));
-        terms.insert("reaction_flat_mods".into(), serde_json::json!(self.react_bonus_sources(actor, ae)));
+        terms.insert("reaction_flat_mods".into(), serde_json::Value::Object(react_sources));
         (damage, terms)
     }
 

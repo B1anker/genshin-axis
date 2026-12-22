@@ -59,20 +59,8 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
     if mode == "batch" {
-        let iterations = cfg.settings.iterations;
-        let mut accum = BatchAccum::new(cfg.characters.len());
-        let mut last_sim = None;
-        for i in 0..iterations {
-            let seed_i = seed.wrapping_add(i as u64) as i64;
-            let mut sim = build_sim(cfg.clone(), src.clone(), seed_i, false, false)?;
-            let program = sim.cfg.program.clone();
-            sim.run_script(&program)?;
-            let stats = sim.stats.take().ok_or("missing stats")?;
-            accum.add(&sim, &stats);
-            last_sim = Some(sim);
-        }
-        let sim = last_sim.ok_or("no iterations")?;
-        write_json("out.json", &accum.to_json(&sim))?;
+        let out = axis_kits::api::run_batch(&cfg, &src, seed)?;
+        write_json("out.json", &out)?;
         return Ok(());
     }
     let tracing = mode == "replay" || mode == "dump";

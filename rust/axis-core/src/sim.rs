@@ -335,6 +335,7 @@ pub struct Enemy {
     pub particle_drop_threshold: f64,
     pub particle_drop_count: f64,
     pub particle_element: Element,
+    pub particle_drops: Option<&'static [axis_data::MonsterHpDrop]>,
     /// Stand-in for the auras of a gadget or the player: never alive, so never a target.
     pub proxy: bool,
 }
@@ -699,11 +700,16 @@ impl Sim {
         let player_x = cfg.player_x;
         let player_y = cfg.player_y;
         let player_radius = cfg.player_radius;
+        let mut rng = GoRand::new(seed);
         let mut chars = Vec::new();
         for cc in &cfg.characters {
-            let n = cc.max_level / 10 + 1;
-            let _ = n;
-            chars.push(char_from_config(cc));
+            let mut ch = char_from_config(cc);
+            if let Some(rs) = &cc.random_substats {
+                let stats = generate_rand_subs(rs, &mut rng)?;
+                ch.profile_stats = stats;
+                ch.base_stats = stats;
+            }
+            chars.push(ch);
         }
         let n = chars.len();
         let active = cfg
@@ -718,7 +724,7 @@ impl Sim {
             let key = next_key;
             next_key += 1;
             let _ = i;
-            enemies.push(enemy_from_config(t, key));
+            enemies.push(enemy_from_config(t, key)?);
             enemy_queues.push(TaskQueue::new());
         }
         if enemies.is_empty() {
@@ -742,7 +748,7 @@ impl Sim {
         let mut custom_flags = HashMap::new();
         custom_flags.insert("polestar-ms".to_string(), cfg.settings.polestar_ms as f64);
         Ok(Sim {
-            rng: GoRand::new(seed),
+            rng,
             cfg,
             source,
             f: f0,
@@ -1423,7 +1429,7 @@ impl Sim {
         let used: Vec<usize> =
             self.gadgets.iter().filter(|g| g.alive).filter_map(|g| g.proxy).chain(self.player_proxy).collect();
         let slot = (0..self.enemies.len()).find(|e| self.enemies[*e].proxy && !used.contains(e) && self.enemies[*e].live == 0);
-        let mut en = enemy_from_config(&self.cfg.targets[0], key);
+        let mut en = enemy_from_config(&TargetConfig::default(), key).unwrap();
         en.proxy = true;
         en.alive = false;
         en.pos = pos;
@@ -2970,20 +2976,150 @@ fn char_from_config(cc: &CharConfig) -> Char {
     }
 }
 
-fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
-    let mut res = [0.0; 10];
-    for i in 0..10 {
-        res[i] = t.resist[i];
+fn generate_rand_subs(r: &axis_gcsl::parser::RandomSubstats, rng: &mut GoRand) -> Result<[f64; STAT_COUNT], String> {
+    if r.rarity != 5 {
+        return Err("sorry only 5 star artifacts supported currently".into());
     }
-    Enemy {
+    const DELIM: usize = 22;
+    let main_stat = |s: usize| -> f64 {
+        match s {
+            HP => 4780.0,
+            ATK => 311.0,
+            HPP | ATKP | PYRO_P | HYDRO_P | CRYO_P | ELECTRO_P | ANEMO_P | GEO_P | DENDRO_P | PHY_P => 0.466,
+            DEFP => 0.583,
+            EM => 186.5,
+            ER => 0.518,
+            CD => 0.622,
+            CR => 0.311,
+            HEAL => 0.359,
+            _ => 0.0,
+        }
+    };
+    let mut sub_dist = [0.0f64; DELIM];
+    sub_dist[HP] = 6.0;
+    sub_dist[ATK] = 6.0;
+    sub_dist[DEF] = 6.0;
+    sub_dist[HPP] = 4.0;
+    sub_dist[ATKP] = 4.0;
+    sub_dist[DEFP] = 4.0;
+    sub_dist[ER] = 4.0;
+    sub_dist[EM] = 4.0;
+    sub_dist[CR] = 3.0;
+    sub_dist[CD] = 3.0;
+
+    let mut sub_upgrade = [[0.0f64; 4]; DELIM];
+    sub_upgrade[HP] = [209.0, 239.0, 269.0, 299.0];
+    sub_upgrade[DEF] = [16.0, 19.0, 21.0, 23.0];
+    sub_upgrade[ATK] = [14.0, 16.0, 18.0, 19.0];
+    sub_upgrade[HPP] = [0.041, 0.047, 0.053, 0.058];
+    sub_upgrade[DEFP] = [0.051, 0.058, 0.066, 0.073];
+    sub_upgrade[ATKP] = [0.041, 0.047, 0.053, 0.058];
+    sub_upgrade[EM] = [16.0, 19.0, 21.0, 23.0];
+    sub_upgrade[ER] = [0.045, 0.052, 0.058, 0.065];
+    sub_upgrade[CR] = [0.027, 0.031, 0.035, 0.039];
+    sub_upgrade[CD] = [0.054, 0.062, 0.07, 0.078];
+
+    let mut stats = [0.0f64; STAT_COUNT];
+    stats[ATK] = main_stat(ATK);
+    stats[HP] = main_stat(HP);
+    stats[r.sand] += main_stat(r.sand);
+    stats[r.goblet] += main_stat(r.goblet);
+    stats[r.circlet] += main_stat(r.circlet);
+
+    let mains = [ATK, HP, r.sand, r.goblet, r.circlet];
+    for m in mains {
+        let mut weight = sub_dist;
+        if m < DELIM {
+            weight[m] = 0.0;
+        }
+        let upgrades = if rng.float64() <= 0.2 { 5 } else { 4 };
+        let mut picked = [NO_STAT; 4];
+        for slot in &mut picked {
+            let sum: f64 = weight.iter().sum();
+            let pick = rng.float64() * sum;
+            let mut cum = 0.0;
+            let mut s = NO_STAT;
+            for (i, &w) in weight.iter().enumerate() {
+                cum += w;
+                if pick <= cum {
+                    s = i;
+                    break;
+                }
+            }
+            if s == NO_STAT {
+                return Err("unexpected error picking random sub; none found".into());
+            }
+            weight[s] = 0.0;
+            stats[s] += sub_upgrade[s][rng.intn(4) as usize];
+            *slot = s;
+        }
+        for _ in 0..upgrades {
+            let s = picked[rng.intn(4) as usize];
+            stats[s] += sub_upgrade[s][rng.intn(4) as usize];
+        }
+    }
+    Ok(stats)
+}
+
+fn enemy_from_config(t: &TargetConfig, key: i32) -> Result<Enemy, String> {
+    let mut res = [0.0; 10];
+    let mut hp = t.hp;
+    let mut freeze_resist = t.freeze_resist;
+    let mut particle_drops: Option<&'static [axis_data::MonsterHpDrop]> = None;
+
+    if let Some(name) = &t.target_type {
+        if t.level < 1 || t.level > 100 {
+            return Err("invalid target level: must be between 1 and 100".into());
+        }
+        if name == "dummy" {
+            hp = t.hp_override.unwrap_or(562949953421311.0);
+            for e in [Element::Electro, Element::Cryo, Element::Hydro, Element::Physical, Element::Pyro, Element::Geo, Element::Dendro, Element::Anemo] {
+                res[e as usize] = 0.1 + t.resist[e as usize];
+            }
+            freeze_resist = t.freeze_resist_override.unwrap_or(0.0);
+            particle_drops = None;
+        } else {
+            let m = axis_data::monster(name).ok_or_else(|| format!("invalid target name `{name}`"))?;
+            let mult = if t.hp_mult != 0.0 { t.hp_mult } else { 2.5 };
+            let base_hp = m.base_hp * m.hp_curve[(t.level - 1) as usize] * mult;
+            hp = t.hp_override.unwrap_or(base_hp);
+            let eles = [
+                (Element::Pyro, 0),
+                (Element::Hydro, 1),
+                (Element::Dendro, 2),
+                (Element::Electro, 3),
+                (Element::Cryo, 4),
+                (Element::Anemo, 5),
+                (Element::Geo, 6),
+                (Element::Physical, 7),
+            ];
+            for (e, idx) in eles {
+                res[e as usize] = m.resist[idx] + t.resist[e as usize];
+            }
+            freeze_resist = t.freeze_resist_override.unwrap_or(m.freeze_resist);
+            particle_drops = if t.particle_drop_threshold > 0.0 {
+                None
+            } else if t.type_particles {
+                Some(m.hp_drops)
+            } else {
+                Some(&[])
+            };
+        }
+    } else {
+        for i in 0..10 {
+            res[i] = t.resist[i];
+        }
+    }
+
+    Ok(Enemy {
         key,
         level: t.level,
         resists: res,
         pos: Point::new(t.x, t.y),
         radius: t.radius,
         alive: true,
-        hp: t.hp,
-        max_hp: t.hp,
+        hp,
+        max_hp: hp,
         damage_taken: 0.0,
         last_particle_drop: 0,
         particle_drop_index: 0,
@@ -3016,12 +3152,13 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
         burning_atk: None,
         burning_snapshot: None,
         burning_tick_src: -1,
-        freeze_resist: t.freeze_resist,
+        freeze_resist,
         particle_drop_threshold: t.particle_drop_threshold,
         particle_drop_count: t.particle_drop_count,
         particle_element: t.particle_element,
+        particle_drops,
         proxy: false,
-    }
+    })
 }
 
 

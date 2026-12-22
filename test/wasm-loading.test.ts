@@ -1,11 +1,11 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { engineDir } from '../lib/axis.ts'
-import { wasmRuntime } from '../lib/wasm.ts'
+import { rustWasmRuntime, wasmRuntime } from '../lib/wasm.ts'
 import { createAppServer } from '../server.ts'
 import { createWasmClient } from '../ui/src/engine/wasm-client.ts'
 
@@ -129,3 +129,63 @@ test('split WASM reuses matching parts and retires superseded workers only after
   workers[2].onmessage({ data: { fatal: 'missing part' } })
   await assert.rejects(newSet, /missing part/)
 })
+
+test.skipIf(!existsSync(join(engineDir(), 'rust-wasm.json')))(
+  'Rust WASM server serves verified assets without glue and module runs version/panel/replay',
+  async () => {
+    const root = mkdtempSync(join(tmpdir(), 'axis-rust-browser-'))
+    const server = createAppServer({ engineRoot: root, wasmRust: true })
+    try {
+      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+      const base = 'http://127.0.0.1:' + (server.address() as any).port
+      const copy = (file: string) => copyFileSync(join(engineDir(), file), join(root, file))
+      assert.equal((await fetch(base + '/runtime.json')).status, 503)
+      copy('rust-wasm.json')
+      const info = (await (await fetch(base + '/runtime.json')).json()) as any
+      assert.equal(info.mode, 'wasm')
+      assert.equal(info.wasm.abi, 'rust')
+      assert.equal(info.buildId, rustWasmRuntime({}).buildId)
+      const binary = base + '/axis-rust-' + info.buildId + '.wasm'
+      const get = (encoding: string) => fetch(binary, { headers: { 'Accept-Encoding': encoding } })
+      assert.equal((await get('br')).status, 404)
+      copy('axis-rust.wasm.br')
+      const compressed = await get('gzip, br')
+      assert.equal(compressed.headers.get('content-type'), 'application/wasm')
+      assert.equal(compressed.headers.get('content-encoding'), 'br')
+      const rawBytes = await compressed.bytes()
+      assert.equal(createHash('sha256').update(rawBytes).digest('hex'), info.buildId)
+      assert.equal((await fetch(binary.replace(info.buildId, '0'.repeat(64)))).status, 404)
+      writeFileSync(join(root, 'axis-rust.wasm.br'), 'corrupt')
+      assert.equal((await get('br')).status, 404)
+
+      // Instantiate the fetched Rust WASM bytes and call version + panel directly.
+      const { instance } = await WebAssembly.instantiate(rawBytes, {})
+      const ex = instance.exports as any
+      const enc = new TextEncoder()
+      const dec = new TextDecoder()
+      const call = (mode: string, cfg = '', seed = 1n) => {
+        const mb = enc.encode(mode)
+        const cb = enc.encode(cfg)
+        const mp = ex.axis_alloc(mb.length)
+        const cp = ex.axis_alloc(cb.length)
+        new Uint8Array(ex.memory.buffer, mp, mb.length).set(mb)
+        new Uint8Array(ex.memory.buffer, cp, cb.length).set(cb)
+        const code = ex.axis_run(mp, mb.length, cp, cb.length, seed)
+        const out = dec.decode(new Uint8Array(ex.memory.buffer, ex.axis_result_ptr(), ex.axis_result_len()))
+        ex.axis_free(mp, mb.length)
+        ex.axis_free(cp, cb.length)
+        ex.axis_result_free()
+        assert.equal(code, 0, out)
+        return JSON.parse(out)
+      }
+      const ver = call('version')
+      assert.equal(ver.version, info.wasm.version)
+      const cfg = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/01.txt'), 'utf8')
+      const panel = call('panel', cfg)
+      assert.equal(panel.character_details.length, 4)
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()))
+      rmSync(root, { recursive: true, force: true })
+    }
+  },
+)

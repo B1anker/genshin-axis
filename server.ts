@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getPublicRuntimeInfo, verifyRuntime, type RuntimeOptions } from './lib/axis.ts'
-import { acceptsBrotli, wasmAsset, wasmRuntime, type WasmParts } from './lib/wasm.ts'
+import { acceptsBrotli, rustWasmAsset, rustWasmRuntime, wasmAsset, wasmRuntime, type WasmParts } from './lib/wasm.ts'
 import { search } from './lib/engine.ts'
 import { createPanelCache } from './lib/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
@@ -39,13 +39,14 @@ const enkaErrors: Record<number, string> = {
 }
 
 export function createAppServer(
-  runtimeOpts: RuntimeOptions & { wasmOnly?: boolean; split?: WasmParts } = {},
+  runtimeOpts: RuntimeOptions & { wasmOnly?: boolean; wasmRust?: boolean; split?: WasmParts } = {},
   host = defaultHost,
   fallbackPort = defaultPort,
 ) {
   const { split } = runtimeOpts
   const equipment = split ? splitEquipment(catalog) : null
-  const wasmOnly = !!split || runtimeOpts.wasmOnly
+  const wasmRust = !!runtimeOpts.wasmRust
+  const wasmOnly = !!split || runtimeOpts.wasmOnly || wasmRust
   const cachedPanel = createPanelCache(runtimeOpts)
   const enkaCache = new Map<string, { data: any; expires: number }>()
 
@@ -98,13 +99,15 @@ export function createAppServer(
       if (path === '/runtime.json') {
         let wasm
         try {
-          wasm = wasmRuntime(runtimeOpts)
+          wasm = wasmRust ? rustWasmRuntime(runtimeOpts) : wasmRuntime(runtimeOpts)
         } catch {
           /* Optional with a native server. */
         }
         if (wasmOnly) {
           if (!wasm || (split && split.version !== wasm.version))
-            return respond(503, { error: '请运行 bun run build:wasm 并重启服务。' })
+            return respond(503, {
+              error: wasmRust ? '请运行 bun run build:rust 并重启服务。' : '请运行 bun run build:wasm 并重启服务。',
+            })
           if (split) wasm = { ...wasm, split: true, buildId: split.buildId }
           return respond(200, {
             mode: 'wasm',
@@ -122,10 +125,12 @@ export function createAppServer(
       }
       if (
         (split && path.startsWith('/axis-parts/')) ||
-        /^\/(?:axis-[a-f0-9]{64}\.wasm|wasm_exec-[a-f0-9]{64}\.mjs)$/.test(path)
+        /^\/(?:axis(?:|-rust)-[a-f0-9]{64}\.wasm|wasm_exec-[a-f0-9]{64}\.mjs)$/.test(path)
       ) {
         try {
-          const asset = await wasmAsset(runtimeOpts, path, req.headers['accept-encoding'] ?? '', split)
+          const asset = path.startsWith('/axis-rust-')
+            ? await rustWasmAsset(runtimeOpts, path, req.headers['accept-encoding'] ?? '')
+            : await wasmAsset(runtimeOpts, path, req.headers['accept-encoding'] ?? '', split)
           res.writeHead(200, {
             ...secHeaders,
             'Content-Type': asset.type,
@@ -319,10 +324,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const split = process.argv.includes('--wasm-split')
     ? (await import('./scripts/wasm-parts.ts')).buildWasmParts({ compact: process.argv.includes('--compact') })
     : undefined
-  const wasmOnly = !!split || process.argv.includes('--wasm')
+  const wasmRust = process.argv.includes('--wasm-rust')
+  const wasmOnly = !!split || process.argv.includes('--wasm') || wasmRust
   if (split) console.log('Axis WASM core Brotli', split.parts.get('core').br.length, 'bytes')
-  if (wasmOnly) wasmRuntime({})
+  if (wasmRust) rustWasmRuntime({})
+  else if (wasmOnly) wasmRuntime({})
   else verifyRuntime()
-  const server = createAppServer({ wasmOnly, split })
+  const server = createAppServer({ wasmOnly, wasmRust, split })
   server.listen(defaultPort, defaultHost, () => console.log('原轴 http://' + defaultHost + ':' + defaultPort))
 }

@@ -47,10 +47,12 @@ pub fn character_details_json(sim: &Sim) -> Value {
 
 pub fn target_details_json(sim: &Sim) -> Value {
     let mut arr = Vec::new();
-    for t in &sim.cfg.targets {
+    for (i, t) in sim.cfg.targets.iter().enumerate() {
+        let en = sim.enemies.get(i);
         let mut resist = Map::new();
         for ele in [Element::Anemo, Element::Cryo, Element::Dendro, Element::Electro, Element::Geo, Element::Hydro, Element::Physical, Element::Pyro] {
-            resist.insert(ele.name().to_string(), json!(t.resist[ele as usize]));
+            let rv = en.map(|e| e.resists[ele as usize]).unwrap_or(t.resist[ele as usize]);
+            resist.insert(ele.name().to_string(), json!(rv));
         }
         let mut pos = Map::new();
         if t.x != 0.0 {
@@ -64,8 +66,9 @@ pub fn target_details_json(sim: &Sim) -> Value {
         }
         let mut obj = Map::new();
         obj.insert("level".into(), json!(t.level));
-        if t.hp != 0.0 {
-            obj.insert("hp".into(), json!(t.hp));
+        let hp = en.map(|e| e.max_hp).unwrap_or(t.hp);
+        if hp != 0.0 {
+            obj.insert("hp".into(), json!(hp));
         }
         obj.insert("resist".into(), Value::Object(resist));
         obj.insert("position".into(), Value::Object(pos));
@@ -76,8 +79,14 @@ pub fn target_details_json(sim: &Sim) -> Value {
             obj.insert("particle_drop_count".into(), json!(t.particle_drop_count));
         }
         obj.insert("particle_element".into(), json!(t.particle_element.name()));
-        if t.freeze_resist != 0.0 {
-            obj.insert("freeze_resist".into(), json!(t.freeze_resist));
+        let fr = en.map(|e| e.freeze_resist).unwrap_or(t.freeze_resist);
+        if fr != 0.0 {
+            obj.insert("freeze_resist".into(), json!(fr));
+        }
+        if let Some(name) = &t.target_type {
+            if let Some(m) = axis_data::monster(name) {
+                obj.insert("name".into(), json!(m.key));
+            }
         }
         if t.modified {
             obj.insert("modified".into(), json!(true));
@@ -317,12 +326,16 @@ impl BatchAccum {
     }
 
     pub fn add(&mut self, sim: &Sim, stats: &IterStats) {
+        self.add_iter(sim.f, sim.total_damage, stats);
+    }
+
+    pub fn add_iter(&mut self, frames: i32, total_damage: f64, stats: &IterStats) {
         let i = self.iterations;
-        let duration = sim.f as f64;
-        let dps = if duration > 0.0 { sim.total_damage * 60.0 / duration } else { 0.0 };
+        let duration = frames as f64;
+        let dps = if duration > 0.0 { total_damage * 60.0 / duration } else { 0.0 };
         self.dps.push(dps);
         self.duration.push(duration / 60.0);
-        self.total_damage.push(sim.total_damage);
+        self.total_damage.push(total_damage);
         if self.seeded_dps.len() < 10 {
             self.seeded_dps.push((stats.seed, dps));
         }

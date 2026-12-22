@@ -31,7 +31,50 @@ export function wasmRuntime(opts: RuntimeOptions) {
   } as const
 }
 
-export type WasmRuntime = ReturnType<typeof wasmRuntime> & { split?: boolean }
+export type WasmRuntime = {
+  readonly engine: string
+  readonly engineId: 'axis'
+  readonly mode: 'wasm'
+  readonly abi?: 'go' | 'rust'
+  readonly version: string
+  readonly sourceVersion: string
+  readonly buildId: string
+  readonly glueId: string
+  split?: boolean
+}
+
+function readRustStamp(opts: RuntimeOptions) {
+  const stamp = JSON.parse(readFileSync(join(engineDir(opts.engineRoot), 'rust-wasm.json'), 'utf8'))
+  if (![stamp.binary, stamp.compressed, stamp.source].every((id) => /^[a-f0-9]{64}$/.test(id)) || !stamp.version) {
+    throw Error('请重新运行 bun run build:rust')
+  }
+  return stamp
+}
+
+export function rustWasmRuntime(opts: RuntimeOptions): WasmRuntime {
+  const stamp = readRustStamp(opts)
+  return {
+    engine: 'Genshin Axis · Rust WASM',
+    engineId: 'axis',
+    mode: 'wasm',
+    abi: 'rust',
+    version: stamp.version as string,
+    sourceVersion: stamp.source as string,
+    buildId: stamp.binary as string,
+    glueId: '',
+  } as const
+}
+
+export async function rustWasmAsset(opts: RuntimeOptions, path: string, encoding: string) {
+  const stamp = readRustStamp(opts)
+  if (path !== '/axis-rust-' + stamp.binary + '.wasm') throw Error('引擎版本已变化')
+  const br = acceptsBrotli(encoding)
+  const file = br ? 'axis-rust.wasm.br' : 'axis-rust.wasm'
+  const bytes = await readFile(join(engineDir(opts.engineRoot), file))
+  const expected = br ? stamp.compressed : stamp.binary
+  if (createHash('sha256').update(bytes).digest('hex') !== expected) throw Error('引擎文件摘要不匹配')
+  return { bytes, br, type: 'application/wasm' }
+}
 export interface WasmParts {
   buildId: string
   version: string

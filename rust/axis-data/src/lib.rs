@@ -84,6 +84,26 @@ pub struct WeaponData {
     pub promo: &'static [Promo],
 }
 
+pub struct MonsterHpDrop {
+    pub drop_id: i32,
+    pub hp_percent: f64,
+}
+
+pub struct MonsterData {
+    pub id: i32,
+    pub key: &'static str,
+    pub base_hp: f64,
+    pub hp_curve: &'static [f64],
+    pub freeze_resist: f64,
+    /// Order: pyro, hydro, dendro, electro, cryo, anemo, geo, physical.
+    pub resist: [f64; 8],
+    pub hp_drops: &'static [MonsterHpDrop],
+}
+
+pub fn monster(name: &str) -> Option<&'static MonsterData> {
+    monsters_data::by_name(name)
+}
+
 pub fn character(key: &str) -> Option<&'static CharData> {
     chars_data::ALL.iter().copied().find(|c| c.key == key)
 }

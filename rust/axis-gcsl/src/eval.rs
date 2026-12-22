@@ -1,31 +1,50 @@
+use std::cell::RefCell;
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use crate::ast::{BinOp, Expr, Stmt, UnOp};
 
+pub type Scopes = Rc<RefCell<Vec<HashMap<String, Value>>>>;
+
 #[derive(Clone, Debug)]
 pub enum Value {
+    Null,
     Num(f64),
     Str(String),
     Map(Vec<(String, Value)>),
+    Fn(Vec<String>, Stmt),
 }
 
 impl Value {
+    pub fn type_name(&self) -> &'static str {
+        match self {
+            Value::Null => "null",
+            Value::Num(_) => "number",
+            Value::Str(_) => "string",
+            Value::Map(_) => "map",
+            Value::Fn(_, _) => "function",
+        }
+    }
     pub fn as_num(&self) -> f64 {
         match self {
+            Value::Null => 0.0,
             Value::Num(n) => *n,
             Value::Str(s) => s.len() as f64,
-            Value::Map(_) => 0.0,
+            Value::Map(_) | Value::Fn(_, _) => 0.0,
         }
     }
     pub fn truthy(&self) -> bool {
         match self {
+            Value::Null => false,
             Value::Num(n) => *n != 0.0,
             Value::Str(s) => !s.is_empty(),
             Value::Map(m) => !m.is_empty(),
+            Value::Fn(_, _) => true,
         }
     }
     pub fn inspect(&self) -> String {
         match self {
+            Value::Null => "null".to_string(),
             Value::Num(n) => {
                 if n.fract() == 0.0 && n.abs() < 1e15 {
                     format!("{}", *n as i64)
@@ -35,6 +54,7 @@ impl Value {
             }
             Value::Str(s) => s.clone(),
             Value::Map(_) => "map".to_string(),
+            Value::Fn(_, _) => "function".to_string(),
         }
     }
 }
@@ -51,8 +71,19 @@ pub trait Host {
     fn delay(&mut self, frames: i64) -> Result<bool, String>;
     fn now(&self) -> i64;
     fn rand(&mut self) -> f64;
+    fn randnorm(&mut self) -> f64 { 0.0 }
     fn print(&mut self, s: &str);
     fn pick_up_crystallize(&mut self, element: &str) -> Result<bool, String>;
+    fn set_player_pos(&mut self, _x: f64, _y: f64) -> Result<bool, String> { Ok(true) }
+    fn set_target_pos(&mut self, _idx: i64, _x: f64, _y: f64) -> Result<(), String> { Ok(()) }
+    fn set_default_target(&mut self, _idx: i64) -> Result<(), String> { Ok(()) }
+    fn set_swap_icd(&mut self, _frames: i64) -> Result<(), String> { Ok(()) }
+    fn set_particle_delay(&mut self, _char_name: &str, _delay: i64) -> Result<(), String> { Ok(()) }
+    fn kill_target(&mut self, _idx: i64) -> Result<(), String> { Ok(()) }
+    fn is_target_dead(&mut self, _idx: i64) -> Result<bool, String> { Ok(false) }
+    fn set_starting_verdant_dew(&mut self, _amt: i64) -> Result<(), String> { Ok(()) }
+    fn movement(&mut self, _dist: f64) -> Result<(), String> { Ok(()) }
+    fn set_on_tick(&mut self, _body: Stmt, _scopes: Scopes) -> Result<(), String> { Ok(()) }
 }
 
 #[derive(Debug)]
@@ -69,12 +100,16 @@ type EResult = Result<Flow, String>;
 
 pub struct Evaluator<'a, H: Host> {
     host: &'a mut H,
-    scopes: Vec<HashMap<String, Value>>,
+    scopes: Scopes,
 }
 
 impl<'a, H: Host> Evaluator<'a, H> {
     pub fn new(host: &'a mut H) -> Self {
-        Evaluator { host, scopes: vec![HashMap::new()] }
+        Evaluator { host, scopes: Rc::new(RefCell::new(vec![HashMap::new()])) }
+    }
+
+    pub fn with_scopes(host: &'a mut H, scopes: Scopes) -> Self {
+        Evaluator { host, scopes }
     }
 
     pub fn run(&mut self, program: &Stmt) -> Result<(), String> {
@@ -86,7 +121,8 @@ impl<'a, H: Host> Evaluator<'a, H> {
     }
 
     fn lookup(&self, name: &str) -> Option<Value> {
-        for s in self.scopes.iter().rev() {
+        let scopes = self.scopes.borrow();
+        for s in scopes.iter().rev() {
             if let Some(v) = s.get(name) {
                 return Some(v.clone());
             }
@@ -95,7 +131,8 @@ impl<'a, H: Host> Evaluator<'a, H> {
     }
 
     fn assign(&mut self, name: &str, v: Value) -> Result<(), String> {
-        for s in self.scopes.iter_mut().rev() {
+        let mut scopes = self.scopes.borrow_mut();
+        for s in scopes.iter_mut().rev() {
             if s.contains_key(name) {
                 s.insert(name.to_string(), v);
                 return Ok(());
@@ -105,19 +142,19 @@ impl<'a, H: Host> Evaluator<'a, H> {
     }
 
     fn eval_block(&mut self, list: &[Stmt]) -> EResult {
-        self.scopes.push(HashMap::new());
+        self.scopes.borrow_mut().push(HashMap::new());
         let mut last = Flow::Normal(Value::Num(0.0));
         for st in list {
             let f = self.eval_stmt(st)?;
             match f {
                 Flow::Normal(v) => last = Flow::Normal(v),
                 other => {
-                    self.scopes.pop();
+                    self.scopes.borrow_mut().pop();
                     return Ok(other);
                 }
             }
         }
-        self.scopes.pop();
+        self.scopes.borrow_mut().pop();
         Ok(last)
     }
 
@@ -126,12 +163,19 @@ impl<'a, H: Host> Evaluator<'a, H> {
             Stmt::Block(list) => self.eval_block(list),
             Stmt::Let(name, e) => {
                 let v = self.eval_expr(e)?;
-                let top = self.scopes.last_mut().unwrap();
+                let mut scopes = self.scopes.borrow_mut();
+                let top = scopes.last_mut().unwrap();
                 if top.contains_key(name) {
                     return Err(format!("variable {name} already exists; cannot redeclare"));
                 }
                 top.insert(name.clone(), v);
                 Ok(Flow::Normal(Value::Num(0.0)))
+            }
+            Stmt::Fn(name, params, body) => {
+                let mut scopes = self.scopes.borrow_mut();
+                let top = scopes.last_mut().unwrap();
+                top.insert(name.clone(), Value::Fn(params.clone(), (**body).clone()));
+                Ok(Flow::Normal(Value::Null))
             }
             Stmt::Assign(name, e) => {
                 let v = self.eval_expr(e)?;
@@ -164,10 +208,10 @@ impl<'a, H: Host> Evaluator<'a, H> {
                 Ok(Flow::Normal(Value::Num(0.0)))
             }
             Stmt::For(init, cond, post, body) => {
-                self.scopes.push(HashMap::new());
+                self.scopes.borrow_mut().push(HashMap::new());
                 if let Some(init) = init {
                     if let Flow::Terminated = self.eval_stmt(init)? {
-                        self.scopes.pop();
+                        self.scopes.borrow_mut().pop();
                         return Ok(Flow::Terminated);
                     }
                 }
@@ -181,23 +225,23 @@ impl<'a, H: Host> Evaluator<'a, H> {
                     match self.eval_stmt(body)? {
                         Flow::Break => break,
                         Flow::Terminated => {
-                            self.scopes.pop();
+                            self.scopes.borrow_mut().pop();
                             return Ok(Flow::Terminated);
                         }
                         Flow::Return(v) => {
-                            self.scopes.pop();
+                            self.scopes.borrow_mut().pop();
                             return Ok(Flow::Return(v));
                         }
                         _ => {}
                     }
                     if let Some(post) = post {
                         if let Flow::Terminated = self.eval_stmt(post)? {
-                            self.scopes.pop();
+                            self.scopes.borrow_mut().pop();
                             return Ok(Flow::Terminated);
                         }
                     }
                 }
-                self.scopes.pop();
+                self.scopes.borrow_mut().pop();
                 Ok(Flow::Normal(Value::Num(0.0)))
             }
             Stmt::Return(e) => {
@@ -286,6 +330,78 @@ impl<'a, H: Host> Evaluator<'a, H> {
                         }
                     }
                     "rand" => Ok(Value::Num(self.host.rand())),
+                    "randnorm" => Ok(Value::Num(self.host.randnorm())),
+                    "type" => {
+                        if args.len() != 1 { return Err("type requires 1 argument".into()); }
+                        let v = self.eval_expr(&args[0])?;
+                        Ok(Value::Str(v.type_name().to_string()))
+                    }
+                    "set_player_pos" => {
+                        if args.len() != 2 { return Err("set_player_pos requires 2 arguments".into()); }
+                        let x = self.eval_expr(&args[0])?.as_num();
+                        let y = self.eval_expr(&args[1])?.as_num();
+                        Ok(Value::Num(if self.host.set_player_pos(x, y)? { 1.0 } else { 0.0 }))
+                    }
+                    "set_target_pos" => {
+                        if args.len() != 3 { return Err("set_target_pos requires 3 arguments".into()); }
+                        let idx = self.eval_expr(&args[0])?.as_num() as i64;
+                        let x = self.eval_expr(&args[1])?.as_num();
+                        let y = self.eval_expr(&args[2])?.as_num();
+                        self.host.set_target_pos(idx, x, y)?;
+                        Ok(Value::Null)
+                    }
+                    "set_default_target" => {
+                        if args.len() != 1 { return Err("set_default_target requires 1 argument".into()); }
+                        let idx = self.eval_expr(&args[0])?.as_num() as i64;
+                        self.host.set_default_target(idx)?;
+                        Ok(Value::Null)
+                    }
+                    "set_swap_icd" => {
+                        if args.len() != 1 { return Err("set_swap_icd requires 1 argument".into()); }
+                        let f = self.eval_expr(&args[0])?.as_num() as i64;
+                        self.host.set_swap_icd(f)?;
+                        Ok(Value::Null)
+                    }
+                    "set_particle_delay" => {
+                        if args.len() != 2 { return Err("set_particle_delay requires 2 arguments".into()); }
+                        let Value::Str(char_name) = self.eval_expr(&args[0])? else {
+                            return Err("set_particle_delay first argument must be a string".into());
+                        };
+                        let delay = self.eval_expr(&args[1])?.as_num() as i64;
+                        self.host.set_particle_delay(&char_name, delay)?;
+                        Ok(Value::Null)
+                    }
+                    "kill_target" => {
+                        if args.len() != 1 { return Err("kill_target requires 1 argument".into()); }
+                        let idx = self.eval_expr(&args[0])?.as_num() as i64;
+                        self.host.kill_target(idx)?;
+                        Ok(Value::Null)
+                    }
+                    "is_target_dead" => {
+                        if args.len() != 1 { return Err("is_target_dead requires 1 argument".into()); }
+                        let idx = self.eval_expr(&args[0])?.as_num() as i64;
+                        Ok(Value::Num(if self.host.is_target_dead(idx)? { 1.0 } else { 0.0 }))
+                    }
+                    "set_starting_verdant_dew" => {
+                        if args.len() != 1 { return Err("set_starting_verdant_dew requires 1 argument".into()); }
+                        let amt = self.eval_expr(&args[0])?.as_num() as i64;
+                        self.host.set_starting_verdant_dew(amt)?;
+                        Ok(Value::Null)
+                    }
+                    "movement" => {
+                        if args.len() != 1 { return Err("movement requires 1 argument".into()); }
+                        let dist = self.eval_expr(&args[0])?.as_num();
+                        self.host.movement(dist)?;
+                        Ok(Value::Null)
+                    }
+                    "set_on_tick" => {
+                        if args.len() != 1 { return Err("set_on_tick requires 1 argument".into()); }
+                        let Value::Fn(_, body) = self.eval_expr(&args[0])? else {
+                            return Err("set_on_tick requires a function".into());
+                        };
+                        self.host.set_on_tick(body, self.scopes.clone())?;
+                        Ok(Value::Null)
+                    }
                     "pick_up_crystallize" => {
                         if args.len() != 1 { return Err("pick_up_crystallize requires one element".into()); }
                         let Value::Str(element) = self.eval_expr(&args[0])? else { return Err("pick_up_crystallize requires a string".into()); };
@@ -315,9 +431,34 @@ impl<'a, H: Host> Evaluator<'a, H> {
                         let x = self.eval_expr(&args[0])?.as_num();
                         Ok(Value::Num(if (x as i64) % 2 == 0 { 1.0 } else { 0.0 }))
                     }
-                    other => Err(format!("unsupported function {other}")),
+                    other => {
+                        if let Some(Value::Fn(params, body)) = self.lookup(other) {
+                            if params.len() != args.len() {
+                                return Err(format!("function {other} expects {} arguments, got {}", params.len(), args.len()));
+                            }
+                            let mut vals = Vec::with_capacity(args.len());
+                            for a in args {
+                                vals.push(self.eval_expr(a)?);
+                            }
+                            let mut frame = HashMap::new();
+                            for (p, v) in params.into_iter().zip(vals) {
+                                frame.insert(p, v);
+                            }
+                            self.scopes.borrow_mut().push(frame);
+                            let res = self.eval_stmt(&body);
+                            self.scopes.borrow_mut().pop();
+                            match res? {
+                                Flow::Return(v) | Flow::Normal(v) => Ok(v),
+                                Flow::Terminated => Err("\0terminated".into()),
+                                _ => Ok(Value::Null),
+                            }
+                        } else {
+                            Err(format!("unsupported function {other}"))
+                        }
+                    }
                 }
             }
+            Expr::Fn(params, body) => Ok(Value::Fn(params.clone(), (**body).clone())),
             Expr::Map(fields) => {
                 let mut m = Vec::new();
                 for (k, e) in fields {

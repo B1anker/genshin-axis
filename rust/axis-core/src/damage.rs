@@ -909,7 +909,57 @@ impl Sim {
                 self.apply_hitlag_enemy(e, ae.info.hitlag_factor, dur);
             }
         }
+
+        let (drop_count, drop_ele) = self.try_hp_drop_particle(e);
+        if drop_count > 0.0 {
+            self.queue_particle("hp_drop", drop_count, drop_ele, 100);
+        }
+
         (damage, crit)
+    }
+
+    fn try_hp_drop_particle(&mut self, e: usize) -> (f64, Element) {
+        const PARTICLE_ID_TO_ELE: [Element; 8] = [
+            Element::NoElement,
+            Element::Pyro,
+            Element::Hydro,
+            Element::Dendro,
+            Element::Electro,
+            Element::Anemo,
+            Element::Cryo,
+            Element::Geo,
+        ];
+        let en = &mut self.enemies[e];
+        if let Some(drops) = en.particle_drops {
+            let idx = en.particle_drop_index as usize;
+            if idx >= drops.len() {
+                return (0.0, Element::NoElement);
+            }
+            let info = &drops[idx];
+            if en.max_hp > 0.0 && (en.hp / en.max_hp) > info.hp_percent {
+                return (0.0, Element::NoElement);
+            }
+            en.particle_drop_index += 1;
+            if info.drop_id <= 22010000 || info.drop_id >= 22010100 {
+                return (0.0, Element::NoElement);
+            }
+            let count = (info.drop_id / 10) % 10;
+            if count <= 0 {
+                return (0.0, Element::NoElement);
+            }
+            let ele = PARTICLE_ID_TO_ELE.get((info.drop_id % 10) as usize).copied().unwrap_or(Element::NoElement);
+            return (count as f64, ele);
+        }
+        if en.particle_drop_threshold <= 0.0 {
+            return (0.0, Element::NoElement);
+        }
+        let next = (en.damage_taken / en.particle_drop_threshold) as i32;
+        if next <= en.last_particle_drop {
+            return (0.0, Element::NoElement);
+        }
+        let count = next - en.last_particle_drop;
+        en.last_particle_drop = next;
+        (en.particle_drop_count * count as f64, en.particle_element)
     }
 
     pub fn enemy_calc(&mut self, e: usize, ae: &mut AttackEvent, grp_mult: f64, calc_idx: usize, log_idx: usize) -> (f64, bool) {
@@ -980,9 +1030,14 @@ impl Sim {
         let em = ae.snapshot.stats[EM];
         let mut em_bonus = 0.0;
         let mut react_bonus = 0.0;
+        let mut react_sources = if calc_idx != crate::log::NO_LOG && ae.info.amped {
+            Some(serde_json::Map::new())
+        } else {
+            None
+        };
         if ae.info.amped {
             em_bonus = (2.78 * em) / (1400.0 + em);
-            react_bonus = self.react_bonus(ae.info.actor_index, &ae.info);
+            react_bonus = self.react_bonus_traced(ae.info.actor_index, &ae.info, react_sources.as_mut());
             damage *= ae.info.amp_mult * (1.0 + em_bonus + react_bonus);
         }
         let amp_total = ae.info.amp_mult * (1.0 + em_bonus + react_bonus);
@@ -1001,8 +1056,8 @@ impl Sim {
             let avg = (1.0 - cr) * precritdmg + cr * precritdmg * (1.0 + cd);
             let l = calc_idx;
             let w = |sim: &mut Sim, k: &str, v: serde_json::Value| sim.log_w(l, k, v);
-            if info.amped {
-                w(self, "reaction_mods", serde_json::json!(self.react_bonus_sources(info.actor_index, &info)));
+            if let Some(sources) = react_sources {
+                w(self, "reaction_mods", serde_json::Value::Object(sources));
             }
             w(self, "src_frame", serde_json::json!(src_frame));
             w(self, "damage_grp_mult", serde_json::json!(grp_mult));
@@ -1393,12 +1448,13 @@ impl Sim {
             };
             let base = crate::reaction::reaction_lvl_base(lvl);
             let em_bonus = (6.0 * em) / (2000.0 + em);
-            let react_bonus = self.react_bonus(i, &atk.info);
-            let sources = if self.debug {
-                self.react_bonus_sources(i, &atk.info)
+            let mut sources_opt = if self.debug {
+                Some(serde_json::Map::new())
             } else {
-                serde_json::Map::new()
+                None
             };
+            let react_bonus = self.react_bonus_traced(i, &atk.info, sources_opt.as_mut());
+            let sources = sources_opt.unwrap_or_default();
             let mut damage = (coeff * (1.0 + em_bonus + react_bonus) * base * (1.0 + atk.info.base_dmg_bonus) + atk.info.flat_dmg)
                 * (1.0 + atk.info.elevation)
                 * ai.mult;

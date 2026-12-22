@@ -721,6 +721,9 @@ impl Host for Sim {
     fn rand(&mut self) -> f64 {
         self.rng.float64()
     }
+    fn randnorm(&mut self) -> f64 {
+        self.rng.norm_float64()
+    }
     fn print(&mut self, _s: &str) {}
     fn pick_up_crystallize(&mut self, element: &str) -> Result<bool, String> {
         if !matches!(element, "any" | "none" | "pyro" | "hydro" | "electro" | "cryo" | "dendro" | "anemo" | "geo" | "physical") {
@@ -732,5 +735,91 @@ impl Host for Sim {
                 && self.pick_up_shard(g) { return Ok(true); }
         }
         Ok(false)
+    }
+    fn set_player_pos(&mut self, x: f64, y: f64) -> Result<bool, String> {
+        self.player_pos = crate::geometry::Point::new(x, y);
+        if let Some(n) = self.closest_enemy_to(self.player_pos) {
+            self.player_dir = crate::geometry::calc_direction(self.player_pos, self.enemies[n].pos);
+        }
+        Ok(true)
+    }
+    fn set_target_pos(&mut self, idx: i64, x: f64, y: f64) -> Result<(), String> {
+        if idx < 1 || idx as usize > self.enemies.len() {
+            return Err(format!("index for set_target_pos is invalid, should be between 1 and {}, got {idx}", self.enemies.len()));
+        }
+        self.enemies[(idx - 1) as usize].pos = crate::geometry::Point::new(x, y);
+        if let Some(n) = self.closest_enemy_to(self.player_pos) {
+            self.player_dir = crate::geometry::calc_direction(self.player_pos, self.enemies[n].pos);
+        }
+        Ok(())
+    }
+    fn set_default_target(&mut self, idx: i64) -> Result<(), String> {
+        if idx < 1 || idx as usize > self.enemies.len() {
+            return Err(format!("index for set_default_target is invalid, should be between 1 and {}, got {idx}", self.enemies.len()));
+        }
+        self.default_target_key = self.enemies[(idx - 1) as usize].key;
+        if let Some(n) = self.closest_enemy_to(self.player_pos) {
+            self.player_dir = crate::geometry::calc_direction(self.player_pos, self.enemies[n].pos);
+        }
+        Ok(())
+    }
+    fn set_swap_icd(&mut self, frames: i64) -> Result<(), String> {
+        if frames < 0 {
+            return Err(format!("invalid value for set_swap_icd, expected non-negative integer, got {frames}"));
+        }
+        self.swap_icd = frames as i32;
+        Ok(())
+    }
+    fn set_particle_delay(&mut self, char_name: &str, delay: i64) -> Result<(), String> {
+        let key = axis_gcsl::attr::canonical_char(char_name)
+            .ok_or_else(|| format!("set_particle_delay first argument {char_name} is not a valid character"))?;
+        let idx = self
+            .char_index_by_key(key)
+            .ok_or_else(|| format!("set_particle_delay: {char_name} is not on this team"))?;
+        self.chars[idx].particle_delay = delay as i32;
+        Ok(())
+    }
+    fn kill_target(&mut self, idx: i64) -> Result<(), String> {
+        if !self.cfg.settings.damage_mode {
+            return Err("damage mode is not activated".into());
+        }
+        if idx < 1 || idx as usize > self.enemies.len() {
+            return Err(format!("index for kill_target is invalid, should be between 1 and {}, got {idx}", self.enemies.len()));
+        }
+        self.kill_enemy((idx - 1) as usize);
+        Ok(())
+    }
+    fn is_target_dead(&mut self, idx: i64) -> Result<bool, String> {
+        if !self.cfg.settings.damage_mode {
+            return Err("damage mode is not activated".into());
+        }
+        if idx < 1 || idx as usize > self.enemies.len() {
+            return Err(format!("index for is_target_dead is invalid, should be between 1 and {}, got {idx}", self.enemies.len()));
+        }
+        Ok(!self.enemies[(idx - 1) as usize].alive)
+    }
+    fn set_starting_verdant_dew(&mut self, amt: i64) -> Result<(), String> {
+        if !(0..=3).contains(&amt) {
+            return Err(format!("invalid value for set_starting_verdant_dew, expected integer between 0-3, got {amt}"));
+        }
+        if self.f > 1 {
+            return Err(format!("cannot call set_starting_verdant_dew after frame 1, got frame {}", self.f));
+        }
+        self.set_verdant_dew(amt as i32);
+        Ok(())
+    }
+    fn movement(&mut self, dist: f64) -> Result<(), String> {
+        if dist < 0.0 {
+            return Err(format!("invalid value for movement, expected non-negative number, got {dist}"));
+        }
+        self.emit(Event::Movement { distance: dist });
+        Ok(())
+    }
+    fn set_on_tick(&mut self, body: axis_gcsl::ast::Stmt, scopes: axis_gcsl::eval::Scopes) -> Result<(), String> {
+        self.subscribe(EV_TICK, "sysfunc-ontick", move |sim, _| {
+            let mut ev = Evaluator::with_scopes(sim, scopes.clone());
+            let _ = ev.run(&body);
+        });
+        Ok(())
     }
 }

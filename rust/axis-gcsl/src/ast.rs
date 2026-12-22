@@ -10,6 +10,7 @@ pub enum Expr {
     Binary(BinOp, Box<Expr>, Box<Expr>),
     Call(String, Vec<Expr>),
     Map(Vec<(String, Expr)>),
+    Fn(Vec<String>, Box<Stmt>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -47,5 +48,6 @@ pub enum Stmt {
     Continue,
     Fallthrough,
     Expr(Expr),
+    Fn(String, Vec<String>, Box<Stmt>),
     Action { char_key: String, action: Action, params: Vec<(String, Expr)> },
 }

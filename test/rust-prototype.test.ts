@@ -501,6 +501,33 @@ for (const name of mondstadtFixtures) {
   )
 }
 
+const finalRosterFixtures = existsSync(join(root, 'rust/fixtures'))
+  ? readdirSync(join(root, 'rust/fixtures'))
+      .filter((f) => /^(?:aloy|tartaglia|skirk|nicole)-.*\.txt$/.test(f))
+      .map((f) => f.slice(0, -4))
+      .sort()
+  : []
+
+for (const name of finalRosterFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust final-roster fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+test.skipIf(!existsSync(rust))(
+  'Rust script functions, random substats and target type= match Go',
+  () => {
+    const out = compare(['--input', 'rust/fixtures/script-and-options.txt', '--seeds', '1', '--skip-batch'])
+    if (!out.includes('sample/formula/energy OK')) throw Error(out)
+  },
+  120_000,
+)
+
 test.skipIf(!existsSync(rust))(
   'Rust gear fixtures cover every weapon and artifact set and match Go',
   () => {
