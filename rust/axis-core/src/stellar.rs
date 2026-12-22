@@ -390,7 +390,7 @@ impl Sim {
         let pos = self.gadgets[gi].pos;
         self.events.unsubscribe(EV_ELEMENT_APPLIED, &format!("stellarconduct-hook-{},{}", pos.x, pos.y));
         let other_field = (0..self.gadgets.len()).any(|i| {
-            self.gadgets[i].alive && matches!(self.gadgets[i].stellar, Some(StellarGadget::Field(_)))
+            i != gi && self.gadgets[i].alive && matches!(self.gadgets[i].stellar, Some(StellarGadget::Field(_)))
         });
         if !other_field {
             self.set_custom(SSC_RECORD_KEY, 0.0);

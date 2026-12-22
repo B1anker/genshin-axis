@@ -104,7 +104,7 @@ fn a4_tick(sim: &mut Sim, idx: usize) {
     }
     sim.set_var(idx, "a4_dmg_p", dmg_buff);
     sim.set_var(idx, "a4_cr", cr_buff);
-    sim.queue_char_task(idx, Box::new(move |sim| a4_tick(sim, idx)), 30);
+    sim.add_task(Box::new(move |sim| a4_tick(sim, idx)), 30);
 }
 
 fn update_tri_karma_interval(sim: &mut Sim, idx: usize) {

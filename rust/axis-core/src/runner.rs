@@ -118,13 +118,15 @@ impl Sim {
             }
         }
         if expired {
-            self.gadgets[g].alive = false;
             if let Some(cb) = self.gadgets[g].on_expiry.take() {
                 let key = self.gadgets[g].key;
                 cb(self, key);
-            }
-            if kind == 1 {
-                self.explode_core(g, "dendro core expired");
+                self.gadgets[g].alive = false;
+            } else {
+                self.gadgets[g].alive = false;
+                if kind == 1 {
+                    self.explode_core(g, "dendro core expired");
+                }
             }
         }
         self.gadgets[g].timer += 1;
@@ -607,6 +609,15 @@ impl Sim {
                         return Err(format!("bad character {typ} condition"));
                     }
                     Ok(self.mod_duration(idx, &path[2]) as f64)
+                }
+                "infusion" => {
+                    if path.len() < 3 {
+                        return Err("bad character infusion condition".into());
+                    }
+                    let active = self.infusions.get(idx).and_then(|o| o.as_ref()).is_some_and(|inf| {
+                        inf.key == path[2] && (inf.expiry < 0.0 || inf.expiry > self.f as f64)
+                    });
+                    Ok(if active { 1.0 } else { 0.0 })
                 }
                 "tags" => {
                     if path.len() < 3 {

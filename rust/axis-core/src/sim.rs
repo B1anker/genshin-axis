@@ -1115,8 +1115,7 @@ impl Sim {
 
     // ---- global statuses ----
     pub fn status_add(&mut self, key: &str, dur: i32) {
-        let expiry = if dur < 0 { -1 } else { self.f + dur };
-        self.statuses.insert(key.to_string(), StatusEntry { expiry });
+        self.add_core_status(key, dur);
     }
     pub fn status_duration(&self, key: &str) -> i32 {
         match self.statuses.get(key) {
@@ -1126,7 +1125,7 @@ impl Sim {
         }
     }
     pub fn status_delete(&mut self, key: &str) {
-        self.statuses.remove(key);
+        self.delete_core_status(key);
     }
 
     // ---- constructs ----
@@ -3375,12 +3374,16 @@ impl Sim {
         if !self.gadgets[g].alive {
             return;
         }
-        self.gadgets[g].alive = false;
         let key = self.gadgets[g].key;
         if let Some(cb) = self.gadgets[g].on_kill.take() {
+            // Go Gadget.Kill() runs OnKill before RemoveGadget, so listeners still see the gadget.
             cb(self, key);
-        } else if self.gadgets[g].kind == 1 {
-            self.explode_core(g, "dendro core killed");
+            self.gadgets[g].alive = false;
+        } else {
+            self.gadgets[g].alive = false;
+            if self.gadgets[g].kind == 1 {
+                self.explode_core(g, "dendro core killed");
+            }
         }
     }
     pub fn gadget_index_by_key(&self, key: i32) -> Option<usize> {
@@ -3575,19 +3578,43 @@ impl Sim {
     }
     pub fn add_core_status(&mut self, key: &str, dur: i32) {
         let expiry = if dur < 0 { -1 } else { self.f + dur };
+        let existing = self.statuses.get(key).map(|s| s.expiry);
         self.statuses.insert(key.to_string(), StatusEntry { expiry });
+        if self.debug {
+            let msg = if existing.is_some_and(|e| e > self.f || e == -1) {
+                "status refreshed"
+            } else {
+                "status added"
+            };
+            let eidx = self.log_new("status", -1, msg);
+            self.log_w(eidx, "key", key);
+            self.log_w(eidx, "expiry", expiry);
+            if expiry > 0 {
+                self.log_set_ended(eidx, expiry);
+            }
+        }
     }
     pub fn extend_core_status(&mut self, key: &str, frames: i32) {
         let f = self.f;
         if let Some(s) = self.statuses.get_mut(key).filter(|s| s.expiry > f) {
             s.expiry += frames;
+            let expiry = s.expiry;
+            if self.debug {
+                let eidx = self.log_new("status", -1, "status extended");
+                self.log_w(eidx, "key", key);
+                self.log_w(eidx, "amt", frames);
+                self.log_w(eidx, "expiry", expiry);
+            }
         }
     }
     pub fn core_status_active(&self, key: &str) -> bool {
         self.statuses.get(key).map(|s| s.expiry == -1 || s.expiry > self.f).unwrap_or(false)
     }
     pub fn delete_core_status(&mut self, key: &str) {
-        self.statuses.remove(key);
+        if self.statuses.remove(key).is_some() && self.debug {
+            let eidx = self.log_new("status", -1, "status deleted");
+            self.log_w(eidx, "key", key);
+        }
     }
     pub fn add_pre_dmg_hook(&mut self, key: &str, hook: PreDmgHook) {
         for slot in self.pre_dmg_hooks.iter_mut() {
