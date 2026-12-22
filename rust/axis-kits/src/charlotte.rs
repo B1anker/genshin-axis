@@ -41,8 +41,9 @@ const FRAMES: [[i32; FRAMES_LEN]; 3] = {
     t[2][SWAP] = 4;
     t
 };
-fn mark_tick(sim: &mut Sim, idx: usize, enemy: usize, source: i32, expiry: i32, hold: bool) {
-    if sim.f >= expiry || sim.enemies[enemy].tags.get("charlotte-mark") != Some(&source) {
+fn mark_tick(sim: &mut Sim, idx: usize, enemy: usize, source: i32, hold: bool) {
+    let key = if hold { "charlotte-hold-mark" } else { "charlotte-press-mark" };
+    if sim.enemies[enemy].tags.get("charlotte-mark") != Some(&source) || !sim.enemy_status_active(enemy, key) {
         return;
     }
     let mut ai = AttackInfo::new(
@@ -66,7 +67,7 @@ fn mark_tick(sim: &mut Sim, idx: usize, enemy: usize, source: i32, expiry: i32, 
     let pat = AttackPattern::single_target(sim.enemies[enemy].key);
     sim.queue_attack(ai, pat, 0, 0, Vec::new());
     sim.add_task(
-        Box::new(move |sim| mark_tick(sim, idx, enemy, source, expiry, hold)),
+        Box::new(move |sim| mark_tick(sim, idx, enemy, source, hold)),
         90,
     );
 }
@@ -125,13 +126,7 @@ impl CharacterKit for CharlotteKit {
                 let Event::TargetDied { enemy, .. } = event else {
                     return;
                 };
-                if sim.enemies[*enemy]
-                    .tags
-                    .get("charlotte-hold-expiry")
-                    .copied()
-                    .unwrap_or(0)
-                    <= sim.f
-                {
+                if !sim.enemy_status_active(*enemy, "charlotte-hold-mark") {
                     return;
                 }
                 let count = sim.ivar(idx, "charlotte-a1-count");
@@ -163,12 +158,7 @@ impl CharacterKit for CharlotteKit {
                 if *actor != sim.active
                     || !matches!(*attack_tag, tag::NORMAL | tag::EXTRA)
                     || sim.mod_active(idx, "charlotte-c6-icd")
-                    || sim.enemies[*enemy]
-                        .tags
-                        .get("charlotte-hold-expiry")
-                        .copied()
-                        .unwrap_or(0)
-                        <= sim.f
+                    || !sim.enemy_status_active(*enemy, "charlotte-hold-mark")
                 {
                     return;
                 }
@@ -225,12 +215,8 @@ impl CharacterKit for CharlotteKit {
         {
             return;
         }
-        let marked = sim.enemies[enemy]
-            .tags
-            .get("charlotte-mark-expiry")
-            .copied()
-            .unwrap_or(0)
-            > sim.f;
+        let marked = sim.enemy_status_active(enemy, "charlotte-press-mark")
+            || sim.enemy_status_active(enemy, "charlotte-hold-mark");
         let count = sim.ivar(idx, "charlotte-c4-count");
         if !marked || count >= 5 {
             return;
@@ -322,18 +308,17 @@ impl CharacterKit for CharlotteKit {
                         }
                         sim.set_var(idx, "charlotte_marks", (count + 1) as f64);
                         let f = sim.f;
+                        sim.delete_enemy_status(e, "charlotte-press-mark");
+                        sim.delete_enemy_status(e, "charlotte-hold-mark");
                         sim.enemies[e].tags.insert("charlotte-mark".into(), f);
-                        let expiry = f + if holding { 774 } else { 408 };
-                        sim.enemies[e]
-                            .tags
-                            .insert("charlotte-mark-expiry".into(), expiry);
-                        sim.enemies[e].tags.insert(
-                            "charlotte-hold-expiry".into(),
-                            if holding { expiry } else { 0 },
-                        );
+                        if holding {
+                            sim.add_enemy_status(e, "charlotte-hold-mark", 774, true);
+                        } else {
+                            sim.add_enemy_status(e, "charlotte-press-mark", 408, true);
+                        }
                         sim.queue_enemy_task(
                             e,
-                            Box::new(move |sim| mark_tick(sim, idx, e, f, expiry, holding)),
+                            Box::new(move |sim| mark_tick(sim, idx, e, f, holding)),
                             90,
                         );
                         if sim.chars[idx].cons >= 2 {

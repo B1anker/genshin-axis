@@ -656,14 +656,18 @@ pub fn next_queue_item_is_valid(
 
 pub fn reset_action_cooldown(sim: &mut Sim, idx: usize, action: Action) -> bool {
     if action == Action::Skill {
-        sim.reset_action_cooldown(idx, Action::SpecialSkill);
+        sim.reset_action_cooldown_base(idx, Action::Skill);
+        sim.reset_action_cooldown_base(idx, Action::SpecialSkill);
+        return true;
     }
     false
 }
 
 pub fn reduce_action_cooldown(sim: &mut Sim, idx: usize, action: Action, v: i32) -> bool {
     if action == Action::Skill {
-        sim.reduce_action_cooldown(idx, Action::SpecialSkill, v);
+        sim.reduce_action_cooldown_base(idx, Action::Skill, v);
+        sim.reduce_action_cooldown_base(idx, Action::SpecialSkill, v);
+        return true;
     }
     false
 }

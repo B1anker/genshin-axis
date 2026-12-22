@@ -396,6 +396,11 @@ impl Sim {
                 }
             }
         });
+    }
+
+    pub fn setup_nightsoul_burst(&mut self) {
+        use crate::events::{Event, EV_ENEMY_DAMAGE};
+        use axis_gcsl::attr::Element;
         let ns_count = self.natlan_char_count();
         if ns_count > 0 {
             const NS_BURST_ICD: [i32; 5] = [0, 18 * 60, 12 * 60, 9 * 60, 9 * 60];
@@ -457,6 +462,7 @@ impl Sim {
                 f(self);
             }
         }
+        self.setup_nightsoul_burst();
         for i in 0..self.chars.len() {
             let start_hp = self.chars[i].start_hp;
             let start_ratio = self.chars[i].start_hp_ratio;

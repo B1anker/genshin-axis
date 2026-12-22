@@ -1,0 +1,77 @@
+options iteration=1 duration=15 workers=1 swap_delay=12;
+target lvl=90 hp=369934 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+hurt every interval=251,473 amount=100,800 element=physical;
+prune char lvl=50/60 cons=5 talent=6,7,10 +params=[start_hp%=100];
+prune add weapon="kagurasverity" refine=1 lvl=90/90;
+prune add set="echoesofanoffering" count=2;
+prune add set="blizzardstrayer" count=2;
+prune add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+mualani char lvl=1/20 cons=4 talent=7,9,9 +params=[start_hp%=100];
+mualani add weapon="sunnymorningsleepin" refine=5 lvl=90/90;
+mualani add set="nighttimewhispersintheechoingwoods" count=4;
+mualani add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 hydro%=0.466;
+alyosha char lvl=20/40 cons=1 talent=9,5,8 +params=[start_hp%=100];
+alyosha add weapon="favoniuslance" refine=2 lvl=90/90;
+alyosha add set="defenderswill" count=4;
+alyosha add stats random rarity=5 sand=atk% goblet=electro% circlet=cd;
+aetherelectro char lvl=70/80 cons=3 talent=6,7,2 +params=[start_hp%=37];
+aetherelectro add weapon="silversword" refine=2 lvl=70/70;
+aetherelectro add set="flowerofparadiselost" count=2;
+aetherelectro add set="unfinishedreverie" count=2;
+aetherelectro add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+active prune;
+if .mualani.burst.ready { mualani burst; }
+if .mualani.skill.ready { mualani skill; }
+if .aetherelectro.burst.ready { aetherelectro burst; }
+if .aetherelectro.skill.ready { aetherelectro skill; }
+if .prune.burst.ready { prune burst; }
+if .alyosha.burst.ready { alyosha burst; }
+alyosha attack:1;
+mualani attack:2;
+if .mualani.burst.ready { mualani burst; }
+if .mualani.burst.ready { mualani burst; }
+mualani attack:1;
+if .aetherelectro.skill.ready { aetherelectro skill; }
+if .aetherelectro.dash.ready { aetherelectro dash; }
+wait(5);
+alyosha attack:3;
+if .aetherelectro.skill.ready { aetherelectro skill; }
+if .aetherelectro.burst.ready { aetherelectro burst; }
+aetherelectro attack:1;
+aetherelectro attack:3;
+if .alyosha.burst.ready { alyosha burst; }
+if .alyosha.burst.ready { alyosha burst; }
+alyosha attack:3;
+alyosha jump;
+if .aetherelectro.burst.ready { aetherelectro burst; }
+alyosha attack:1;
+mualani attack:2;
+mualani attack:1;
+if .prune.charge.ready { prune attack; prune charge; }
+if .prune.burst.ready { prune burst; }
+if .prune.skill.ready { prune skill; }
+if .prune.dash.ready { prune dash; }
+if .prune.burst.ready { prune burst; }
+if .prune.skill.ready { prune skill; }
+prune attack:3;
+prune attack:1;
+if .prune.burst.ready { prune burst; }
+if .prune.skill.ready { prune skill; }
+if .mualani.charge.ready { mualani attack; mualani charge; }
+if .mualani.skill.ready { mualani skill; }
+if .prune.charge.ready { prune attack; prune charge; }
+aetherelectro attack:3;
+if .alyosha.charge.ready { alyosha attack; alyosha charge; }
+alyosha jump;
+if .alyosha.dash.ready { alyosha dash; }
+if .alyosha.skill.ready { alyosha skill; }
+if .alyosha.burst.ready { alyosha burst; }
+if .alyosha.skill.ready { alyosha skill; }
+alyosha attack:2;
+if .alyosha.burst.ready { alyosha burst; }
+if .alyosha.burst.ready { alyosha burst; }
+if .alyosha.skill.ready { alyosha skill; }
+if .alyosha.skill.ready { alyosha skill; }
+if .alyosha.skill.ready { alyosha skill; }
+if .alyosha.burst.ready { alyosha burst; }
+prune attack:3;

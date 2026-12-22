@@ -1393,10 +1393,23 @@ impl Sim {
             self.player_dir = calc_direction(self.player_pos, pos);
         }
     }
+    /// Matches Go `Target.IsWithinArea(a)`: tests `a.Shape.PointInShape(pos)`.
+    pub fn point_in_area(&self, pos: Point, p: &AttackPattern) -> bool {
+        match &p.shape {
+            Shape::Circle(c) => c.point_in_shape(pos),
+            Shape::Rectangle(r) => r.point_in_shape(pos),
+            Shape::SingleTarget(_) => false,
+        }
+    }
+    /// Matches Go `enemy.IsWithinArea(a)` (does not check `alive`).
+    pub fn enemy_within_area(&self, e: usize, p: &AttackPattern) -> bool {
+        self.point_in_area(self.enemies[e].pos, p)
+    }
     pub fn enemies_within_area(&self, p: &AttackPattern) -> Vec<usize> {
         let mut out = Vec::new();
         for e in 0..self.enemies.len() {
-            if self.attack_will_land_enemy(e, p) {
+            let en = &self.enemies[e];
+            if en.alive && !p.ignored_keys.contains(&en.key) && self.point_in_area(en.pos, p) {
                 out.push(e);
             }
         }
@@ -2316,6 +2329,9 @@ impl Sim {
         if handled {
             return;
         }
+        self.reset_action_cooldown_base(idx, action);
+    }
+    pub fn reset_action_cooldown_base(&mut self, idx: usize, action: Action) {
         let a = action.index();
         let start = {
             let cd = &mut self.chars[idx].cooldowns[a];
@@ -2359,6 +2375,9 @@ impl Sim {
         if handled {
             return;
         }
+        self.reduce_action_cooldown_base(idx, action, v);
+    }
+    pub fn reduce_action_cooldown_base(&mut self, idx: usize, action: Action, v: i32) {
         let a = action.index();
         let cd = &self.chars[idx].cooldowns[a];
         if cd.charges == 1 + cd.additional {
@@ -2692,6 +2711,9 @@ impl Sim {
         let idx = self.active;
         let (ok, reason) = self.action_ready(idx, action, params);
         if !ok {
+            if reason == Failure::Unsupported {
+                return ReadyResult::Error(format!("{}: unsupported action {}", self.chars[idx].key, action.name()));
+            }
             self.emit(Event::ActionFailed { char_idx: idx, action, reason });
             return ReadyResult::NotReady;
         }

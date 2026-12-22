@@ -10,10 +10,15 @@ import (
 )
 
 func (c *char) genShield(src string, shieldamt float64, shouldStack bool) {
-	if !c.StatusIsActive("thoma-a1-icd") && c.a1Stack < 5 {
-		c.a1Stack++
+	if c.Base.Ascension >= 1 && !c.StatusIsActive("thoma-a1-icd") {
+		if !c.StatusIsActive("thoma-a1") {
+			c.a1Stack = 0
+		}
+		if c.a1Stack < 5 {
+			c.a1Stack++
+		}
 		c.AddStatus("thoma-a1-icd", 18, true) // 0.3s * 60
-		c.AddStatus("thoma-a1", 360, true)    // 6s * 60
+		c.AddStatus("thoma-a1", 360, false)   // 6s * 60
 	}
 	existingShield := c.Core.Player.Shields.Get(shield.ThomaSkill)
 	if existingShield != nil {

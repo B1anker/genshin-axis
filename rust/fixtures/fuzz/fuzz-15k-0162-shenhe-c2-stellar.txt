@@ -1,0 +1,76 @@
+options iteration=1 duration=16 workers=1 swap_delay=12;
+target lvl=100 hp=221972 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+energy every interval=101,142 amount=5;
+hutao char lvl=90/90 cons=5 talent=4,3,2 +params=[start_hp%=100];
+hutao add weapon="crescentpike" refine=4 lvl=90/90;
+hutao add set="silkenmoonsserenade" count=4;
+hutao add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 pyro%=0.466;
+shenhe char lvl=80/90 cons=5 talent=2,4,8 +params=[start_hp%=100];
+shenhe add weapon="mountainbracingbolt" refine=2 lvl=90/90;
+shenhe add set="gambler" count=2;
+shenhe add set="martialartist" count=2;
+shenhe add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 cryo%=0.466;
+vesna char lvl=1/20 cons=6 talent=7,3,9 +params=[start_hp%=100];
+vesna add weapon="emberwell" refine=5 lvl=90/90;
+vesna add set="adaycarvedfromrisingwinds" count=4;
+vesna add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+kaedeharakazuha char lvl=1/20 cons=6 talent=3,7,2 +params=[start_hp%=100];
+kaedeharakazuha add weapon="mistsplitterreforged" refine=5 lvl=90/90;
+kaedeharakazuha add set="adaycarvedfromrisingwinds" count=4;
+kaedeharakazuha add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+active hutao;
+hutao attack:1;
+hutao attack:3;
+hutao attack:3;
+hutao attack:1;
+hutao attack:2;
+hutao attack:2;
+if .hutao.charge.ready { hutao attack; hutao charge; }
+if .hutao.skill.ready { hutao skill; }
+if .hutao.skill.ready { hutao skill; }
+if .hutao.dash.ready { hutao dash; }
+hutao attack:2;
+if .hutao.burst.ready { hutao burst; }
+if .hutao.burst.ready { hutao burst; }
+if .hutao.skill.ready { hutao skill; }
+if .hutao.skill.ready { hutao skill; }
+if .hutao.skill.ready { hutao skill; }
+if .shenhe.charge.ready { shenhe attack; shenhe charge; }
+shenhe attack:3;
+shenhe attack:1;
+shenhe attack:3;
+kaedeharakazuha attack:2;
+kaedeharakazuha attack:3;
+if .hutao.burst.ready { hutao burst; }
+if .vesna.skill.ready { vesna skill; }
+if .vesna.charge.ready { vesna attack; vesna charge; }
+if .vesna.burst.ready { vesna burst; }
+if .vesna.burst.ready { vesna burst; }
+if .vesna.charge.ready { vesna attack; vesna charge; }
+vesna attack:3;
+if .vesna.skill.ready { vesna skill; }
+vesna attack:1;
+if .vesna.burst.ready { vesna burst; }
+if .vesna.skill.ready { vesna skill; }
+if .hutao.burst.ready { hutao burst; }
+if .hutao.skill.ready { hutao skill; }
+if .hutao.charge.ready { hutao attack; hutao charge; }
+hutao attack:1;
+shenhe attack:1;
+shenhe attack:3;
+if .shenhe.skill.ready { shenhe skill; }
+shenhe attack:3;
+if .shenhe.burst.ready { shenhe burst; }
+if .shenhe.skill.ready { shenhe skill; }
+shenhe attack:2;
+if .shenhe.skill.ready { shenhe skill; }
+if .shenhe.skill.ready { shenhe skill; }
+if .shenhe.charge.ready { shenhe attack; shenhe charge; }
+if .vesna.skill.ready { vesna skill; }
+if .vesna.burst.ready { vesna burst; }
+if .vesna.burst.ready { vesna burst; }
+if .vesna.burst.ready { vesna burst; }
+kaedeharakazuha attack:1;
+kaedeharakazuha attack:3;
+if .kaedeharakazuha.skill.ready { kaedeharakazuha skill; }
+shenhe jump;

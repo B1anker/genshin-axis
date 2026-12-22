@@ -1,0 +1,76 @@
+options iteration=1 duration=15 workers=1 swap_delay=12;
+target lvl=100 hp=435443 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+target lvl=100 hp=318815 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+target lvl=90 hp=398929 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=-1.5,1 radius=1;
+energy every interval=109,193 amount=6;
+noelle char lvl=50/60 cons=4 talent=1,1,8 +params=[start_hp%=100];
+noelle add weapon="bloodtaintedgreatsword" refine=4 lvl=90/90;
+noelle add set="fragmentofharmonicwhimsy" count=2;
+noelle add set="nymphsdream" count=2;
+noelle add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+luminegeo char lvl=20/40 cons=4 talent=9,6,3 +params=[start_hp%=100];
+luminegeo add weapon="swordofdescension" refine=1 lvl=90/90;
+luminegeo add set="deepwoodmemories" count=4;
+luminegeo add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+linnea char lvl=1/20 cons=3 talent=9,4,7 +params=[start_hp%=32];
+linnea add weapon="astralvulturescrimsonplumage" refine=3 lvl=90/90;
+linnea add stats random rarity=5 sand=em goblet=geo% circlet=cr;
+kukishinobu char lvl=50/60 cons=3 talent=1,9,1 +params=[start_hp%=100];
+kukishinobu add weapon="mistsplitterreforged" refine=2 lvl=90/90;
+kukishinobu add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+active noelle;
+noelle attack:3;
+if .noelle.burst.ready { noelle burst; }
+if .noelle.burst.ready { noelle burst; }
+noelle attack:2;
+noelle attack:2;
+noelle attack:1;
+if .noelle.burst.ready { noelle burst; }
+if .noelle.skill.ready { noelle skill; }
+noelle jump;
+if .noelle.skill.ready { noelle skill; }
+noelle attack:2;
+noelle attack:1;
+if .noelle.dash.ready { noelle dash; }
+noelle attack:1;
+if .noelle.charge.ready { noelle attack; noelle charge; }
+if .kukishinobu.burst.ready { kukishinobu burst; }
+kukishinobu attack:1;
+if .kukishinobu.skill.ready { kukishinobu skill; }
+if .kukishinobu.dash.ready { kukishinobu dash; }
+kukishinobu attack:3;
+if .linnea.dash.ready { linnea dash; }
+if .noelle.skill.ready { noelle skill; }
+noelle attack:3;
+noelle attack:2;
+noelle attack:3;
+if .noelle.skill.ready { noelle skill; }
+noelle attack:3;
+if .kukishinobu.burst.ready { kukishinobu burst; }
+if .kukishinobu.burst.ready { kukishinobu burst; }
+if .kukishinobu.skill.ready { kukishinobu skill; }
+kukishinobu attack:1;
+if .kukishinobu.burst.ready { kukishinobu burst; }
+if .noelle.skill.ready { noelle skill; }
+if .noelle.burst.ready { noelle burst; }
+noelle attack:3;
+if .kukishinobu.charge.ready { kukishinobu attack; kukishinobu charge; }
+kukishinobu attack:3;
+if .kukishinobu.burst.ready { kukishinobu burst; }
+if .noelle.burst.ready { noelle burst; }
+noelle attack:1;
+noelle jump;
+noelle attack:3;
+if .luminegeo.dash.ready { luminegeo dash; }
+luminegeo attack:2;
+if .luminegeo.dash.ready { luminegeo dash; }
+if .luminegeo.burst.ready { luminegeo burst; }
+if .noelle.burst.ready { noelle burst; }
+linnea attack:2;
+linnea attack:2;
+linnea attack:1;
+if .noelle.skill.ready { noelle skill; }
+if .luminegeo.skill.ready { luminegeo skill; }
+wait(14);
+if .luminegeo.dash.ready { luminegeo dash; }
+noelle jump;

@@ -12,17 +12,15 @@ func (c *char) a1() {
 		return
 	}
 	c.Core.Player.Shields.AddShieldBonusMod("thoma-a1", -1, func() (float64, bool) {
-		if c.Tags["shielded"] == 0 {
-			return 0, false
-		}
 		if !c.StatusIsActive("thoma-a1") {
 			return 0, false
 		}
-		return float64(c.a1Stack) * 0.05, true
+		return float64(c.a1Stack) * 0.05, false
 	})
 
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(_ ...any) {
 		c.a1Stack = 0
+		c.DeleteStatus("thoma-a1")
 	}, "thoma-a1-swap")
 }
 

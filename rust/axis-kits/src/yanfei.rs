@@ -76,6 +76,27 @@ impl CharacterKit for YanfeiKit {
                 }
             }
         });
+        if sim.chars[idx].cons >= 2 && sim.flags.damage_mode {
+            sim.add_attack_mod(
+                idx,
+                "yanfei-c2",
+                -1,
+                false,
+                Box::new(|sim, _ci, ai, target_key, is_enemy| {
+                    if ai.attack_tag != tag::EXTRA || !is_enemy {
+                        return None;
+                    }
+                    let e = (target_key - 1).max(0) as usize;
+                    let en = sim.enemies.get(e)?;
+                    if en.max_hp <= 0.0 || en.hp / en.max_hp >= 0.5 {
+                        return None;
+                    }
+                    let mut st = new_stats();
+                    st[CR] = 0.20;
+                    Some(st)
+                }),
+            );
+        }
         Ok(())
     }
 

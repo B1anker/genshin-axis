@@ -635,6 +635,9 @@ impl CharacterKit for ColumbinaKit {
                 Ok(ActionInfo::abil(CHARGE_FRAMES, CHARGE_FRAMES[Action::Dash as usize], AnimState::ChargeAttack))
             }
             Action::Jump => {
+                if sim.mod_active(idx, "xianyun-airborne-buff") {
+                    return Err("xianyun jump not implemented".to_string());
+                }
                 let f = if sim.anim_state == AnimState::Dash { 52 } else { 48 };
                 Ok(ActionInfo {
                     frames: Frames::Constant(f),

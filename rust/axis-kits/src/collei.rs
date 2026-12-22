@@ -69,7 +69,10 @@ impl CharacterKit for ColleiKit {
         let (asc, cons) = (s.chars[i].ascension, s.chars[i].cons);
         if asc >= 1 {
             let st = self.st.clone();
-            on_react(s, DENDRO_REACTIONS, "collei-a1", move |s, _| {
+            on_react(s, DENDRO_REACTIONS, "collei-a1", move |s, r| {
+                if r.enemy.is_none() && !matches!(r.kind, "hyperbloom" | "burgeon") {
+                    return;
+                }
                 if on(s, i, SKILL_KEY) {
                     st.sprout_proc.set(true);
                 }
@@ -78,6 +81,9 @@ impl CharacterKit for ColleiKit {
         if asc >= 4 {
             let extends = self.st.burst_extends.clone();
             on_react(s, DENDRO_REACTIONS, "collei-a4", move |s, r| {
+                if r.enemy.is_none() && !matches!(r.kind, "hyperbloom" | "burgeon") {
+                    return;
+                }
                 if on(s, i, BURST_KEY) && on(s, r.actor, A4_KEY) && extends.get() < 3 {
                     s.extend_status(i, BURST_KEY, 60);
                     extends.set(extends.get() + 1);
@@ -89,7 +95,10 @@ impl CharacterKit for ColleiKit {
         }
         if cons >= 2 && asc >= 1 {
             let st = self.st.clone();
-            on_react(s, DENDRO_REACTIONS, "collei-c2", move |s, _| {
+            on_react(s, DENDRO_REACTIONS, "collei-c2", move |s, r| {
+                if r.enemy.is_none() && !matches!(r.kind, "hyperbloom" | "burgeon") {
+                    return;
+                }
                 if !st.sprout_extend.get() && (on(s, i, SPROUT) || on(s, i, SKILL_KEY)) {
                     st.sprout_extend.set(true);
                     if on(s, i, SPROUT) {

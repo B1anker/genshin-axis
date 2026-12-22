@@ -1,0 +1,77 @@
+options iteration=1 duration=18 workers=1 swap_delay=12;
+target lvl=95 hp=363321 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+target lvl=95 hp=413095 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=113,199 amount=6;
+yaoyao char lvl=1/20 cons=2 talent=8,5,6 +params=[start_hp%=100];
+yaoyao add weapon="beginnersprotector" refine=4 lvl=70/70;
+yaoyao add set="disenchantmentindeepshadow" count=4;
+yaoyao add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 dendro%=0.466;
+ineffa char lvl=70/80 cons=6 talent=1,2,6 +params=[start_hp%=36];
+ineffa add weapon="crimsonmoonssemblance" refine=4 lvl=90/90;
+ineffa add set="tenacityofthemillelith" count=4;
+ineffa add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+varka char lvl=90/90 cons=2 talent=4,7,2 +params=[start_hp%=100];
+varka add weapon="ultimateoverlordsmegamagicsword" refine=3 lvl=90/90;
+varka add set="disenchantmentindeepshadow" count=2;
+varka add set="nymphsdream" count=2;
+varka add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+wanderer char lvl=20/20 cons=2 talent=4,3,2 +params=[start_hp%=100];
+wanderer add weapon="surfsup" refine=3 lvl=90/90;
+wanderer add set="paleflame" count=4;
+wanderer add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+active yaoyao;
+wait(16);
+if .yaoyao.charge.ready { yaoyao attack; yaoyao charge; }
+if .yaoyao.burst.ready { yaoyao burst; }
+if .yaoyao.skill.ready { yaoyao skill; }
+if .yaoyao.skill.ready { yaoyao skill; }
+varka attack:3;
+varka attack:3;
+if .varka.burst.ready { varka burst; }
+varka attack:2;
+wanderer attack:3;
+if .wanderer.dash.ready { wanderer dash; }
+if .wanderer.skill.ready { wanderer skill; }
+if .wanderer.burst.ready { wanderer burst; }
+wanderer attack:1;
+wanderer attack:1;
+if .wanderer.burst.ready { wanderer burst; }
+if .wanderer.skill.ready { wanderer skill; }
+if .wanderer.burst.ready { wanderer burst; }
+wanderer attack:1;
+if .ineffa.skill.ready { ineffa skill; }
+if .ineffa.charge.ready { ineffa attack; ineffa charge; }
+wait(13);
+if .ineffa.skill.ready { ineffa skill; }
+ineffa attack:3;
+if .varka.burst.ready { varka burst; }
+if .varka.skill.ready { varka skill; }
+if .varka.skill.ready { varka skill; }
+if .varka.skill.ready { varka skill; }
+varka attack:3;
+if .yaoyao.burst.ready { yaoyao burst; }
+if .yaoyao.dash.ready { yaoyao dash; }
+varka jump;
+wanderer attack:3;
+wanderer jump;
+if .ineffa.burst.ready { ineffa burst; }
+ineffa attack:3;
+ineffa attack:2;
+if .ineffa.burst.ready { ineffa burst; }
+ineffa attack:1;
+if .varka.skill.ready { varka skill; }
+if .varka.charge.ready { varka attack; varka charge; }
+if .varka.burst.ready { varka burst; }
+if .yaoyao.skill.ready { yaoyao skill; }
+if .wanderer.burst.ready { wanderer burst; }
+if .varka.skill.ready { varka skill; }
+if .wanderer.charge.ready { wanderer attack; wanderer charge; }
+wanderer jump;
+if .wanderer.dash.ready { wanderer dash; }
+if .yaoyao.charge.ready { yaoyao attack; yaoyao charge; }
+yaoyao attack:2;
+wait(6);
+if .yaoyao.burst.ready { yaoyao burst; }
+yaoyao attack:1;
+yaoyao attack:2;
+if .yaoyao.skill.ready { yaoyao skill; }

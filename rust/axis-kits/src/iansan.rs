@@ -51,6 +51,9 @@ fn attack_table() -> &'static [[i32; FRAMES_LEN]] {
 }
 
 fn a1_add_buff(sim: &mut Sim, idx: usize) {
+    if sim.chars[idx].ascension < 1 {
+        return;
+    }
     let amt: StatFn = Box::new(|_, _| {
         let mut st = new_stats();
         st[ATKP] = 0.2;

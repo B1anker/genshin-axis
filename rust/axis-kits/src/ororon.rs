@@ -54,16 +54,13 @@ fn c6_on_hypersense(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].cons < 6 || sim.chars[idx].ascension < 1 {
         return;
     }
-    let cur = (sim.ivar(idx, "ororon_c6_stacks") + 1).min(3);
+    let cur = sim.ivar(idx, "ororon_c6_stacks") + 1;
     sim.set_var(idx, "ororon_c6_stacks", cur as f64);
-    let src = sim.f;
-    sim.set_var(idx, "ororon_c6_src", src as f64);
     sim.queue_char_task(
         idx,
         Box::new(move |s| {
-            if s.ivar(idx, "ororon_c6_src") == src {
-                s.set_var(idx, "ororon_c6_stacks", 0.0);
-            }
+            let v = (s.ivar(idx, "ororon_c6_stacks") - 1).max(0);
+            s.set_var(idx, "ororon_c6_stacks", v as f64);
         }),
         9 * 60,
     );
@@ -72,7 +69,7 @@ fn c6_on_hypersense(sim: &mut Sim, idx: usize) {
             if s.active != ci {
                 return None;
             }
-            let st_cnt = s.ivar(idx, "ororon_c6_stacks") as f64;
+            let st_cnt = s.ivar(idx, "ororon_c6_stacks").min(3) as f64;
             let mut st = new_stats();
             st[ATKP] = st_cnt * 0.1;
             Some(st)
@@ -180,6 +177,12 @@ impl CharacterKit for OroronKit {
             });
             sim.subscribe(EV_ELECTROCHARGED, "ororon-a1-ec", move |s, ev| {
                 if let Event::ElectroCharged { enemy, .. } = ev {
+                    let pos = s.enemies[*enemy].pos;
+                    a1_ns_attack(s, idx, pos);
+                }
+            });
+            sim.subscribe(EV_LUNAR_CHARGED, "ororon-a1-lc", move |s, ev| {
+                if let Event::LunarCharged { enemy, .. } = ev {
                     let pos = s.enemies[*enemy].pos;
                     a1_ns_attack(s, idx, pos);
                 }
@@ -322,7 +325,7 @@ impl CharacterKit for OroronKit {
                     if targets.len() >= max_hits {
                         break;
                     }
-                    if sim.enemies[ei].alive && ei != pe {
+                    if !sim.enemies[ei].proxy && ei != pe {
                         targets.push(ei);
                     }
                 }

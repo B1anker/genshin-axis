@@ -308,15 +308,24 @@ impl CharacterKit for QiqiKit {
                 })),
             );
         }
-        if sim.chars[idx].ascension >= 4 {
-            sim.subscribe(EV_ENEMY_HIT, &format!("qiqi-a4-{idx}"), move |sim, ev| {
-                let Event::EnemyHit { enemy, actor, attack_tag, .. } = ev else {
-                    return;
-                };
-                if *actor != idx {
+        if sim.chars[idx].ascension >= 1 {
+            crate::kit::on_react(sim, crate::kit::ALL_REACTIONS, &format!("qiqi-a1-{idx}"), move |sim, r| {
+                if !sim.mod_active(idx, SKILL_BUFF_KEY) {
                     return;
                 }
-                if !matches!(*attack_tag, tag::NORMAL | tag::EXTRA) {
+                let active = sim.active;
+                if r.actor != active {
+                    return;
+                }
+                sim.add_heal_bonus_mod_for(active, "qiqi-a1", 8 * 60, true, Box::new(|_, _| 0.2));
+            });
+        }
+        if sim.chars[idx].ascension >= 4 {
+            sim.subscribe_enemy_hit(&format!("qiqi-a4-{idx}"), move |sim, e, ae| {
+                if ae.info.actor_index != idx {
+                    return;
+                }
+                if !matches!(ae.info.attack_tag, tag::NORMAL | tag::EXTRA) {
                     return;
                 }
                 if sim.mod_active(idx, "qiqi-a4-icd") {
@@ -326,7 +335,6 @@ impl CharacterKit for QiqiKit {
                 if sim.rng.float64() > chance {
                     return;
                 }
-                let e = *enemy;
                 let exp = sim.enemies[e].mods.iter().find(|m| m.key == TALISMAN_KEY).map(|m| m.exp()).unwrap_or(-1);
                 if exp < sim.f + 360 {
                     sim.add_enemy_status(e, TALISMAN_KEY, 360, true);

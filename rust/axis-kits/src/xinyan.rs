@@ -234,10 +234,10 @@ impl CharacterKit for XinyanKit {
                     sim.queue_particle("xinyan", 4.0, Element::Pyro, delay);
                 }));
                 let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 3.0);
-                sim.queue_attack_with_snap(
+                sim.queue_attack(
                     ai,
-                    snap,
                     ap,
+                    SKILL_HITMARK,
                     SKILL_HITMARK,
                     vec![shield_cb, pcb, c1_cb(idx), c4_cb(idx)],
                 );

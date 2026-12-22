@@ -1,0 +1,76 @@
+options iteration=1 duration=14 workers=1 swap_delay=12;
+target lvl=90 type=hilichurl[hp_mult=2.5,particles=1] pos=0,0 radius=1;
+energy every interval=91,131 amount=6;
+hurt every interval=285,374 amount=100,800 element=physical;
+escoffier char lvl=1/20 cons=1 talent=8,4,1 +params=[start_hp%=100];
+escoffier add weapon="dragonspinespear" refine=3 lvl=90/90;
+escoffier add set="empyreansojourn" count=4;
+escoffier add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 cryo%=0.466;
+sayu char lvl=90/90 cons=0 talent=6,3,9 +params=[start_hp%=100];
+sayu add weapon="lithicblade" refine=4 lvl=90/90;
+sayu add set="desertpavilionchronicle" count=4;
+sayu add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+jahoda char lvl=60/70 cons=6 talent=7,9,2 +params=[start_hp%=73];
+jahoda add weapon="kingssquire" refine=2 lvl=90/90;
+jahoda add set="tenacityofthemillelith" count=4;
+jahoda add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+albedo char lvl=1/20 cons=2 talent=3,1,10 +params=[start_hp%=100];
+albedo add weapon="keyofkhajnisut" refine=3 lvl=90/90;
+albedo add set="silkenmoonsserenade" count=4;
+albedo add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+active escoffier;
+escoffier attack:3;
+if .escoffier.dash.ready { escoffier dash; }
+if .escoffier.burst.ready { escoffier burst; }
+if .escoffier.skill.ready { escoffier skill; }
+if .escoffier.skill.ready { escoffier skill; }
+if .escoffier.burst.ready { escoffier burst; }
+escoffier attack:1;
+if .escoffier.skill.ready { escoffier skill; }
+if .escoffier.dash.ready { escoffier dash; }
+if .jahoda.burst.ready { jahoda burst; }
+jahoda attack:1;
+if .jahoda.burst.ready { jahoda burst; }
+jahoda attack:2;
+if .escoffier.burst.ready { escoffier burst; }
+if .albedo.charge.ready { albedo attack; albedo charge; }
+if .escoffier.skill.ready { escoffier skill; }
+albedo attack:3;
+if .albedo.skill.ready { albedo skill; }
+if .albedo.skill.ready { albedo skill; }
+if .jahoda.dash.ready { jahoda dash; }
+jahoda attack:3;
+jahoda attack:3;
+if .escoffier.burst.ready { escoffier burst; }
+if .escoffier.burst.ready { escoffier burst; }
+sayu attack:2;
+if .jahoda.burst.ready { jahoda burst; }
+if .escoffier.dash.ready { escoffier dash; }
+if .escoffier.dash.ready { escoffier dash; }
+wait(6);
+jahoda attack:2;
+jahoda attack:3;
+if .sayu.burst.ready { sayu burst; }
+sayu attack:1;
+if .sayu.skill.ready { sayu skill; }
+sayu attack:2;
+if .escoffier.dash.ready { escoffier dash; }
+if .escoffier.charge.ready { escoffier attack; escoffier charge; }
+escoffier attack:3;
+if .escoffier.dash.ready { escoffier dash; }
+if .escoffier.burst.ready { escoffier burst; }
+escoffier jump;
+if .jahoda.dash.ready { jahoda dash; }
+escoffier attack:3;
+if .jahoda.burst.ready { jahoda burst; }
+if .jahoda.skill.ready { jahoda skill; }
+if .jahoda.dash.ready { jahoda dash; }
+jahoda attack:3;
+if .jahoda.burst.ready { jahoda burst; }
+if .jahoda.skill.ready { jahoda skill; }
+if .jahoda.burst.ready { jahoda burst; }
+wait(16);
+if .albedo.charge.ready { albedo attack; albedo charge; }
+if .jahoda.burst.ready { jahoda burst; }
+escoffier attack:2;
+if .escoffier.dash.ready { escoffier dash; }

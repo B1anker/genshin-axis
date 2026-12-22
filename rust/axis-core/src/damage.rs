@@ -864,6 +864,7 @@ impl Sim {
                     attack_tag,
                     element,
                     source_frame,
+                    snapshot: ae_for_task.snapshot.clone(),
                 };
                 for callback in ae_for_task.callbacks.iter() {
                     let mut f = callback.borrow_mut();

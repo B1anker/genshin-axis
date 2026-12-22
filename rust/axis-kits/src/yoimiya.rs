@@ -54,9 +54,7 @@ fn apply_mark_cb(idx: usize) -> AttackCallback {
         sim.set_var(idx, "ab_applied", 1.0);
         let e = (cb.target_key - 1).max(0) as usize;
         let duration = if sim.chars[idx].cons >= 1 { 840 } else { 600 };
-        sim.enemies[e]
-            .tags
-            .insert("aurous-blaze".into(), sim.f + duration);
+        sim.add_enemy_status(e, "aurous-blaze", duration, true);
     }))
 }
 
@@ -70,7 +68,7 @@ impl CharacterKit for YoimiyaKit {
         }));
         if sim.chars[idx].cons >= 1 {
             on_enemy_death(sim, "yoimiya-c1", move |sim, e| {
-                if sim.enemies[e].tags.get("aurous-blaze").copied().unwrap_or(0) > sim.f {
+                if sim.enemy_status_active(e, "aurous-blaze") {
                     stat_nh(sim, idx, "yoimiya-c1", 1200, &[(ATKP, 0.2)]);
                 }
             });
@@ -105,18 +103,8 @@ impl CharacterKit for YoimiyaKit {
             {
                 return;
             }
-            let marked = sim.enemies[*enemy]
-                .tags
-                .get("aurous-blaze")
-                .copied()
-                .unwrap_or(0)
-                > sim.f;
-            let icd = sim.enemies[*enemy]
-                .tags
-                .get("aurous-blaze-icd")
-                .copied()
-                .unwrap_or(0)
-                > sim.f;
+            let marked = sim.enemy_status_active(*enemy, "aurous-blaze");
+            let icd = sim.enemy_status_active(*enemy, "aurous-blaze-icd");
             if !marked || icd {
                 return;
             }
@@ -132,13 +120,22 @@ impl CharacterKit for YoimiyaKit {
             ai.poise_dmg = 60.0;
             let ap = sim.pat_circle_on_enemy(*enemy, 3.0);
             sim.queue_attack(ai, ap, 0, 1, vec![c2_cb(idx)]);
-            sim.enemies[*enemy]
-                .tags
-                .insert("aurous-blaze-icd".into(), sim.f + 120);
+            sim.add_enemy_status(*enemy, "aurous-blaze-icd", 120, true);
             if sim.chars[idx].cons >= 4 {
                 sim.reduce_action_cooldown(idx, Action::Skill, 72);
             }
         });
+        if sim.flags.damage_mode {
+            sim.subscribe(EV_HP_DRAIN, "yoimiya-died", move |sim, _ev| {
+                if sim.chars[idx].hp_ratio <= 0.0 {
+                    for e in 0..sim.enemies.len() {
+                        if sim.enemy_status_active(e, "aurous-blaze") {
+                            sim.delete_enemy_status(e, "aurous-blaze");
+                        }
+                    }
+                }
+            });
+        }
         Ok(())
     }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
@@ -235,12 +232,10 @@ impl CharacterKit for YoimiyaKit {
                 ai.strike_type = StrikeType::Blunt;
                 ai.poise_dmg = 220.0;
                 ai.durability = 50.0;
-                let ap = sim.pat_circle_on_player(None, 6.0);
-                sim.queue_attack(ai, ap, 0, 75, vec![apply_mark_cb(idx), c2_cb(idx)]);
                 if sim.chars[idx].ascension >= 4 {
-                    let stacks = sim.ivar(idx, "a1_stacks");
                     sim.add_task(
                         Box::new(move |sim| {
+                            let stacks = sim.ivar(idx, "a1_stacks");
                             add_team_stat(
                                 sim,
                                 idx,
@@ -254,6 +249,8 @@ impl CharacterKit for YoimiyaKit {
                         75,
                     );
                 }
+                let ap = sim.pat_circle_on_player(None, 6.0);
+                sim.queue_attack(ai, ap, 0, 75, vec![apply_mark_cb(idx), c2_cb(idx)]);
                 sim.set_var(idx, "ab_applied", 0.0);
                 sim.set_cd(idx, Action::Burst, 900);
                 sim.consume_energy(idx, 5);

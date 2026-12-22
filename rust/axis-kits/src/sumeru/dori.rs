@@ -25,7 +25,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
         return;
     }
     const KINDS: &[&str] = &[
-        "overload", "electrocharged", "lunarcharged", "superconduct", "stellarconduct",
+        "overload", "electrocharged", "lunarcharged", "superconduct", "stellar-conduct",
         "quicken", "aggravate", "hyperbloom", "crystallize-electro", "swirl-electro",
     ];
     on_react(sim, KINDS, "dori-a1", move |sim, r| {

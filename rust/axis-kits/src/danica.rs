@@ -834,7 +834,7 @@ impl CharacterKit for DanicaKit {
                 if sim.mod_active(idx, C2_ORDER_KEY) {
                     purge(sim, idx, true)
                 } else {
-                    make_ability(action)
+                    Err("danica: unsupported action charge".to_string())
                 }
             }
             Action::Dash => Ok(sim.default_dash(idx, params)),

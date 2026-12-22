@@ -132,8 +132,7 @@ fn a1_cd_reset(sim: &mut Sim, idx: usize) {
 }
 
 fn c6_hexerei_mod(sim: &mut Sim, idx: usize) {
-    // Matches Go's razor/cons.go:136 which gates only on IsHexerei.
-    if !sim.chars[idx].is_hexerei {
+    if sim.chars[idx].cons < 6 || !sim.chars[idx].is_hexerei {
         return;
     }
     sim.add_stat_mod(

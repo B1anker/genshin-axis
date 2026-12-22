@@ -196,6 +196,13 @@ impl CharacterKit for FreminetKit {
                     }
                 });
             }
+            sim.subscribe(EV_REACT, "freminet-c4-stellar-conduct", move |sim, ev| {
+                if let Event::React { kind: "stellar-conduct", actor, .. } = ev {
+                    if *actor == idx {
+                        reaction_buff(sim, idx);
+                    }
+                }
+            });
         }
         Ok(())
     }

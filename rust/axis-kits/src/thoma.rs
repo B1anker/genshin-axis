@@ -16,11 +16,16 @@ static FRAMES: [[i32; FRAMES_LEN]; 4] = [
 ];
 
 fn gen_shield(s: &mut Sim, i: usize, name: &'static str, amount: f64, stack: bool) {
-    // A1's shield strength waits on a tag nothing sets in Go, so only its statuses show.
-    if !on(s, i, "thoma-a1-icd") && s.ivar(i, "thoma_a1_stacks") < 5 {
-        s.add_var(i, "thoma_a1_stacks", 1.0);
+    if s.chars[i].ascension >= 1 && !on(s, i, "thoma-a1-icd") {
+        if !on(s, i, "thoma-a1") {
+            s.set_var(i, "thoma_a1_stacks", 0.0);
+        }
+        let next = (s.ivar(i, "thoma_a1_stacks") + 1).min(5);
+        s.set_var(i, "thoma_a1_stacks", next as f64);
         s.add_status(i, "thoma-a1-icd", 18, true);
-        s.add_status(i, "thoma-a1", 360, true);
+        s.add_status(i, "thoma-a1", 360, false);
+        let val = next as f64 * 0.05;
+        s.add_shield_bonus_mod("thoma-a1", 360, Box::new(move || (val, false)));
     }
     let mut hp = amount;
     if let Some(existing) = s.shield_of_type(shield_type::THOMA_SKILL).map(|x| x.hp) {
@@ -59,7 +64,11 @@ impl CharacterKit for ThomaKit {
 
     fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
         if s.chars[i].ascension >= 1 {
-            on_swap(s, "thoma-a1-swap", move |s, _, _| s.set_var(i, "thoma_a1_stacks", 0.0));
+            on_swap(s, "thoma-a1-swap", move |s, _, _| {
+                s.set_var(i, "thoma_a1_stacks", 0.0);
+                s.delete_mod(i, "thoma-a1");
+                s.shield_bonus_mods.retain(|m| m.key != "thoma-a1");
+            });
         }
         let watcher = Watcher { caster: i, status: BURST_KEY, icd: BURST_ICD, delay: StartDelay::Xingqiu, tick_on_active: false };
         watcher.watch(s, "thoma-burst-state-change-hook", move |s| fiery_collapse(s, i));

@@ -479,6 +479,7 @@ pub struct AttackCB {
     pub attack_tag: i32,
     pub element: Element,
     pub source_frame: i32,
+    pub snapshot: Snapshot,
 }
 
 pub type AttackCallback = Rc<RefCell<dyn FnMut(&mut Sim, &AttackCB)>>;

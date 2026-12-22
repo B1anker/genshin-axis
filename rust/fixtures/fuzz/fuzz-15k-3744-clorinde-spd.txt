@@ -1,0 +1,75 @@
+options iteration=1 duration=15 workers=1 swap_delay=12;
+target lvl=100 hp=408238 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+hurt every interval=251,399 amount=100,800 element=physical;
+jean char lvl=20/40 cons=3 talent=8,4,3 +params=[start_hp%=100];
+jean add weapon="harangeppakufutsu" refine=5 lvl=90/90;
+jean add set="martialartist" count=2;
+jean add set="noblesseoblige" count=2;
+jean add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+furina char lvl=40/40 cons=5 talent=7,2,2 +params=[start_hp%=100];
+furina add weapon="coolsteel" refine=5 lvl=90/90;
+furina add set="huskofopulentdreams" count=4;
+furina add stats random rarity=5 sand=atk% goblet=hydro% circlet=cd;
+clorinde char lvl=80/90 cons=5 talent=10,8,10 +params=[start_hp%=100];
+clorinde add weapon="moonweaversdawn" refine=3 lvl=90/90;
+clorinde add set="defenderswill" count=4;
+clorinde add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+yaemiko char lvl=1/20 cons=0 talent=5,3,2 +params=[start_hp%=100];
+yaemiko add weapon="sacrificialjade" refine=2 lvl=90/90;
+yaemiko add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+active jean;
+if .jean.skill.ready { jean skill; }
+if .furina.skill.ready { furina skill; }
+if .clorinde.skill.ready { clorinde skill; }
+if .clorinde.skill.ready { clorinde skill; }
+if .furina.skill.ready { furina skill; }
+furina attack:1;
+if .furina.dash.ready { furina dash; }
+if .yaemiko.skill.ready { yaemiko skill; }
+yaemiko attack:3;
+if .clorinde.skill.ready { clorinde skill; }
+yaemiko jump;
+if .yaemiko.dash.ready { yaemiko dash; }
+furina attack:1;
+if .furina.skill.ready { furina skill; }
+if .furina.charge.ready { furina attack; furina charge; }
+if .furina.burst.ready { furina burst; }
+wait(17);
+if .furina.burst.ready { furina burst; }
+if .furina.burst.ready { furina burst; }
+if .furina.burst.ready { furina burst; }
+if .clorinde.burst.ready { clorinde burst; }
+if .clorinde.skill.ready { clorinde skill; }
+if .clorinde.burst.ready { clorinde burst; }
+clorinde jump;
+if .yaemiko.skill.ready { yaemiko skill; }
+if .yaemiko.burst.ready { yaemiko burst; }
+if .yaemiko.burst.ready { yaemiko burst; }
+if .yaemiko.charge.ready { yaemiko attack; yaemiko charge; }
+yaemiko attack:1;
+yaemiko attack:1;
+if .jean.burst.ready { jean burst; }
+if .jean.skill.ready { jean skill; }
+if .jean.skill.ready { jean skill; }
+if .jean.burst.ready { jean burst; }
+if .furina.burst.ready { furina burst; }
+if .furina.charge.ready { furina attack; furina charge; }
+if .furina.charge.ready { furina attack; furina charge; }
+if .furina.skill.ready { furina skill; }
+if .furina.charge.ready { furina attack; furina charge; }
+if .furina.burst.ready { furina burst; }
+if .furina.burst.ready { furina burst; }
+furina attack:1;
+yaemiko attack:2;
+if .yaemiko.dash.ready { yaemiko dash; }
+if .yaemiko.dash.ready { yaemiko dash; }
+if .yaemiko.dash.ready { yaemiko dash; }
+if .yaemiko.burst.ready { yaemiko burst; }
+if .yaemiko.skill.ready { yaemiko skill; }
+if .yaemiko.burst.ready { yaemiko burst; }
+if .clorinde.charge.ready { clorinde attack; clorinde charge; }
+if .clorinde.skill.ready { clorinde skill; }
+clorinde attack:1;
+if .jean.burst.ready { jean burst; }
+jean attack:1;
+if .jean.skill.ready { jean skill; }

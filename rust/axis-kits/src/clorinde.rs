@@ -113,26 +113,25 @@ impl CharacterKit for ClorindeKit {
     }
     fn init(&mut self, s: &mut Sim, idx: usize) -> Result<(), String> {
         if s.chars[idx].ascension >= 1 {
-            s.subscribe(EV_REACTION, "clorinde-a1", move |s, e| {
-                if let Event::Reaction { reaction, .. } = e {
-                    if matches!(
-                        reaction.as_str(),
-                        "stellar-conduct"
-                            | "electrocharged"
-                            | "lunar-charged"
-                            | "superconduct"
-                            | "aggravate"
-                            | "quicken"
-                            | "hyperbloom"
-                            | "overload"
-                            | "swirl-electro"
-                            | "crystallize-electro"
-                    ) {
-                        add_stack(s, idx, "clorinde-a1", 3);
-                        let m: AttackFn = Box::new(|_, _, _, _, _| None);
-                        s.add_attack_mod(idx, "clorinde-a1-buff", 900, true, m);
-                    }
+            const CLORINDE_A1_REACTIONS: &[&str] = &[
+                "stellar-conduct",
+                "electrocharged",
+                "lunarcharged",
+                "superconduct",
+                "aggravate",
+                "quicken",
+                "hyperbloom",
+                "overload",
+                "swirl-electro",
+                "crystallize-electro",
+            ];
+            crate::kit::on_react(s, CLORINDE_A1_REACTIONS, "clorinde-a1", move |s, r| {
+                if r.enemy.is_none() && r.kind != "hyperbloom" {
+                    return;
                 }
+                add_stack(s, idx, "clorinde-a1", 3);
+                let m: AttackFn = Box::new(|_, _, _, _, _| None);
+                s.add_attack_mod(idx, "clorinde-a1-buff", 900, true, m);
             });
             s.enemy_hit_hooks.push(Rc::new(RefCell::new(
                 move |s: &mut Sim, ae: &mut AttackEvent, _| {
@@ -334,7 +333,10 @@ impl CharacterKit for ClorindeKit {
                     }),
                     hit,
                 );
-                let info = normal_attack_info(s, idx, &SKILL_NORMAL, n, hit);
+                let mut info = normal_attack_info(s, idx, &SKILL_NORMAL, n, hit);
+                let atk_spd = s.stat(idx, ATK_SPD);
+                info.animation_length = atk_spd_adjust(SKILL_NORMAL[n][INVALID], atk_spd);
+                info.can_queue_after = atk_spd_adjust(hit, atk_spd);
                 s.set_var(idx, "clorinde-scounter", ((n + 1) % 3) as f64);
                 Ok(info)
             }

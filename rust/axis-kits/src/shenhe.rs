@@ -86,6 +86,17 @@ impl CharacterKit for ShenheKit {
         if sim.chars[idx].cons >= 1 {
             sim.set_num_charges(idx, Action::Skill, 2);
         }
+        if sim.chars[idx].cons >= 2 {
+            sim.subscribe_special_contrib("shenhe-c2-on-stellar", move |sim, _e, atk| {
+                if !tag::is_stellar_react(atk.info.attack_tag) || atk.info.element != Element::Cryo {
+                    return;
+                }
+                if !sim.mod_active(atk.info.actor_index, "shenhe-c2") {
+                    return;
+                }
+                atk.snapshot.stats[CD] += 0.15;
+            });
+        }
         sim.add_pre_dmg_hook(
             &format!("shenhe-quill-hook-{idx}"),
             Rc::new(RefCell::new(move |sim: &mut Sim, ae: &mut AttackEvent, _enemy: usize| {

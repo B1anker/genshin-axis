@@ -150,7 +150,7 @@ fn skipped_windup(sim: &Sim, idx: usize, buffered: i32, charge_cancel: &Var<bool
 }
 
 fn dir_offset_to_primary(sim: &Sim) -> f64 {
-    let ei = sim.primary_enemy_idx();
+    let ei = sim.primary_target();
     let dir = calc_direction(sim.player_pos, sim.enemies[ei].pos);
     let def = default_direction();
     if dir.x == def.x && dir.y == def.y {
@@ -513,6 +513,7 @@ fn reset_ca_state(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "mav_ca_frames", 0.0);
     sim.set_var(idx, "mav_ca_skip", 0.0);
     sim.set_var(idx, "mav_ca_src", 0.0);
+    sim.set_var(idx, "mav_ca_facing", 0.0);
     // Last hits belong to one charge: a new epoch forgets them.
     sim.add_var(idx, "mav_ca_epoch", 1.0);
 }
