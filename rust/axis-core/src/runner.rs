@@ -25,6 +25,9 @@ impl Sim {
     pub fn core_tick(&mut self) {
         self.tick_constructs();
         self.tick_shields();
+        for key in 0..mod_key::END {
+            self.player_aura[key] = (self.player_aura[key] - self.player_aura_decay[key]).max(0.0);
+        }
         for e in 0..self.enemies.len() {
             self.enemy_tick(e);
         }
@@ -48,6 +51,10 @@ impl Sim {
     fn gadget_tick(&mut self, g: usize) {
         if !self.gadgets[g].alive {
             return;
+        }
+        if let Some(handler) = self.gadgets[g].on_tick.clone() {
+            (handler.borrow_mut())(self, g);
+            if !self.gadgets[g].alive { return; }
         }
         let kind = self.gadgets[g].kind;
         // Gadget.Tick(): think interval first, then duration decrement / expiry
@@ -475,6 +482,8 @@ impl Sim {
                 "hp" => Ok(self.current_hp(idx)),
                 "hpmax" => Ok(self.char_max_hp(idx)),
                 "hpratio" => Ok(ch.hp_ratio),
+                "bol" => Ok(ch.hp_debt),
+                "bolratio" => Ok(ch.hp_debt / self.char_max_hp(idx)),
                 "normal" => Ok((ch.normal_counter + 1) as f64),
                 "onfield" => Ok(if self.active == idx { 1.0 } else { 0.0 }),
                 "status" | "mods" => {
@@ -598,4 +607,15 @@ impl Host for Sim {
         self.rng.float64()
     }
     fn print(&mut self, _s: &str) {}
+    fn pick_up_crystallize(&mut self, element: &str) -> Result<bool, String> {
+        if !matches!(element, "any" | "none" | "pyro" | "hydro" | "electro" | "cryo" | "dendro" | "anemo" | "geo" | "physical") {
+            return Err(format!("invalid crystallize element {element}"));
+        }
+        for g in 0..self.gadgets.len() {
+            if self.gadgets[g].alive && self.gadgets[g].kind == 2
+                && (element == "any" || self.gadgets[g].ele.name() == element)
+                && self.pick_up_shard(g) { return Ok(true); }
+        }
+        Ok(false)
+    }
 }

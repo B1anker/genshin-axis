@@ -831,6 +831,7 @@ impl Sim {
         }
         self.reduce_mod(e, mod_key::FROZEN, 200.0);
         self.check_freeze(e);
+        self.emit(Event::Shatter { enemy: e, actor: ae.info.actor_index });
         ae.trace_reactions.push("shatter".to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;
@@ -1163,6 +1164,8 @@ impl Sim {
                 ele: Element::Dendro,
                 earliest_pickup: 0,
                 shield_hp: 0.0,
+                on_hit: None,
+                on_tick: None,
                 typ: 0,
                 think_interval: 0,
                 since_last_think: 0,
@@ -1726,7 +1729,9 @@ impl Sim {
                 char_src: src_frame,
                 ele: ele_out,
                 earliest_pickup: earliest,
-                shield_hp: 0.0,
+                on_hit: None,
+                on_tick: None,
+                shield_hp: SHIELD_BASE_HP[(sim.chars[actor].level - 1).clamp(0, 99) as usize],
                 typ: 0,
                 think_interval: 0,
                 since_last_think: 0,

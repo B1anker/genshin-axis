@@ -280,7 +280,7 @@ impl Sim {
                 }
             }
             EV_HEAL => {
-                if let Event::Heal { caller, target, message, amount } = ev {
+                if let Event::Heal { caller, target, message, amount, .. } = ev {
                     if let Some(st) = self.stats.as_mut() {
                         st.chars[*caller].heal_events.push(HealEv {
                             frame: self.f,

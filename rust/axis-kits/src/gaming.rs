@@ -1,271 +1,328 @@
-use std::cell::RefCell;
-use std::collections::HashMap;
-use std::rc::Rc;
-
+use crate::common::*;
 use axis_core::action::*;
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
-use axis_data::talents::gaming as T;
+use axis_data::talents::gaming as t;
 use axis_gcsl::attr::*;
-
-use crate::common::*;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
 
 pub struct GamingKit;
-
-const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
-    let mut t = [[0; FRAMES_LEN]; 4];
-    t[0] = init_normal_cancel_slice(25, 39);
-    t[0][ATTACK] = 30;
-    t[1] = init_normal_cancel_slice(18, 46);
-    t[1][ATTACK] = 32;
-    t[2] = init_normal_cancel_slice(34, 86);
-    t[2][ATTACK] = 79;
-    t[3] = init_normal_cancel_slice(48, 89);
-    t[3][ATTACK] = 87;
-    t
+const FRAMES: [[i32; FRAMES_LEN]; 4] = {
+    let mut f = [[0; FRAMES_LEN]; 4];
+    f[0] = init_normal_cancel_slice(25, 39);
+    f[0][ATTACK] = 30;
+    f[1] = init_normal_cancel_slice(18, 46);
+    f[1][ATTACK] = 32;
+    f[2] = init_normal_cancel_slice(34, 86);
+    f[2][ATTACK] = 79;
+    f[3] = init_normal_cancel_slice(48, 89);
+    f[3][ATTACK] = 87;
+    f
 };
-const ATTACK_HITMARKS: [i32; 4] = [25, 18, 34, 48];
-const ATTACK_HALT: [f64; 4] = [0.10, 0.09, 0.12, 0.12];
-const ATTACK_POISE: [f64; 4] = [112.13300323486328, 105.6989974975586, 142.60800170898438, 171.09500122070312];
-const ATTACK_OFFSETS: [f64; 4] = [1.0, 1.0, -1.7, 2.0];
-const ATTACK_FAN: [f64; 4] = [360.0, 270.0, 360.0, 360.0];
-
-const SKILL_CD: i32 = 360;
-const SKILL_CD_START: i32 = 4;
-const BURST_KEY: &str = "gaming-q";
-const BURST_START: i32 = 36;
-const BURST_DURATION: i32 = 720;
-const BURST_HITMARK: i32 = 60;
-const BURST_CD: i32 = 900;
-const BURST_ENERGY_FRAME: i32 = 7;
-const MAN_CHAI_KEY: &str = "gaming-man-chai";
-const SPECIAL_PLUNGE_HITMARK: i32 = 32;
-const PARTICLE_ICD_KEY: &str = "gaming-particle-icd";
-
-fn queue_man_chai(sim: &mut Sim, idx: usize, walk_back: i32) {
-    if sim.mod_active(idx, MAN_CHAI_KEY) {
+const SPECIAL: &str = "Charmed Cloudstrider";
+fn a1_heal(s: &mut Sim, idx: usize) {
+    if !s.mod_active(idx, "gaming-a1") {
         return;
     }
-    sim.add_status(idx, MAN_CHAI_KEY, walk_back, false);
-    sim.add_task(
-        Box::new(move |sim| {
-            if sim.active != idx {
+    let amount = s.char_max_hp(idx) * 0.015;
+    s.heal(idx, idx, "Dance of Amity (A1)", amount, s.stat(idx, HEAL));
+    s.queue_char_task(idx, Box::new(move |s| a1_heal(s, idx)), 12);
+}
+fn man_chai(s: &mut Sim, idx: usize) {
+    if s.mod_active(idx, "gaming-man-chai") {
+        return;
+    }
+    let delay = s.ivar(idx, "gaming-man-chai-delay");
+    s.add_status(idx, "gaming-man-chai", delay, false);
+    s.add_task(
+        Box::new(move |s| {
+            if s.active != idx {
                 return;
             }
-            sim.reset_action_cooldown(idx, Action::Skill);
-            sim.delete_mod(idx, MAN_CHAI_KEY);
-            if sim.chars[idx].cons >= 1 {
-                let bonus = sim.stat(idx, HEAL);
-                sim.heal(idx, idx, "Bringer of Blessing", sim.char_max_hp(idx) * 0.15, bonus);
+            s.reset_action_cooldown(idx, Action::Skill);
+            s.delete_mod(idx, "gaming-man-chai");
+            if s.chars[idx].cons >= 1 {
+                let amount = s.char_max_hp(idx) * 0.15;
+                s.heal(
+                    idx,
+                    idx,
+                    "Bringer of Blessing (C1)",
+                    amount,
+                    s.stat(idx, HEAL),
+                );
             }
         }),
-        walk_back,
+        delay,
     );
 }
-
-fn particle_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy || sim.mod_active(idx, PARTICLE_ICD_KEY) {
-            return;
-        }
-        sim.add_status(idx, PARTICLE_ICD_KEY, 180, true);
-        let delay = sim.chars[idx].particle_delay;
-        sim.queue_particle("gaming", 2.0, Element::Pyro, delay);
-    }))
-}
-
-fn special_plunge(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> ActionInfo {
-    let walk_back = *params.get("man_chai_delay").unwrap_or(&92);
-    let walk_back = if walk_back > 0 { walk_back } else { 92 };
-    let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Charmed Cloudstrider", tag::PLUNGE, Element::Pyro);
-    ai.icd_tag = icd_tag::NONE;
-    ai.icd_group = icd_group::DEFAULT;
+fn special(s: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> ActionInfo {
+    let delay = *params.get("man_chai_delay").unwrap_or(&0);
+    s.set_var(
+        idx,
+        "gaming-man-chai-delay",
+        if delay > 0 { delay } else { 92 } as f64,
+    );
+    let mut ai = AttackInfo::new(idx, SPECIAL, tag::PLUNGE, Element::Pyro);
     ai.strike_type = StrikeType::Blunt;
     ai.poise_dmg = 150.0;
     ai.durability = 25.0;
-    ai.mult = T::SKILL[talent];
+    ai.mult = t::SKILL[char_talent(s, idx, 1)];
     ai.ignore_infusion = true;
-    let r = if sim.chars[idx].cons >= 6 { 6.0 } else { 5.0 };
-    let ap = sim.pat_circle_on_player(None, r);
-    sim.queue_attack(ai, ap, SPECIAL_PLUNGE_HITMARK, SPECIAL_PLUNGE_HITMARK, vec![particle_cb(idx)]);
-    sim.add_task(
-        Box::new(move |sim| {
-            if sim.mod_active(idx, BURST_KEY) && sim.chars[idx].hp_ratio > 0.5 {
-                queue_man_chai(sim, idx, walk_back);
+    let cb: AttackCallback = Rc::new(RefCell::new(move |s: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy {
+            return;
+        }
+        if !s.mod_active(idx, "gaming-particle-icd") {
+            s.add_status(idx, "gaming-particle-icd", 180, true);
+            s.queue_particle("gaming", 2.0, Element::Pyro, s.chars[idx].particle_delay);
+        }
+        if s.chars[idx].ascension >= 1 && !s.mod_active(idx, "gaming-a1") {
+            s.add_status(idx, "gaming-a1", 48, true);
+            s.queue_char_task(idx, Box::new(move |s| a1_heal(s, idx)), 12);
+        }
+        if s.chars[idx].cons >= 4 && !s.mod_active(idx, "gaming-c4") {
+            s.add_status(idx, "gaming-c4", 12, true);
+            s.add_energy(idx, "gaming-c4", 2.0);
+        }
+    }));
+    let pat = s.pat_circle_on_player(None, if s.chars[idx].cons >= 6 { 6.0 } else { 4.0 });
+    s.queue_attack(ai, pat, 32, 32, vec![cb]);
+    s.add_task(
+        Box::new(move |s| {
+            if s.mod_active(idx, "gaming-q") && s.chars[idx].hp_ratio > 0.5 {
+                man_chai(s, idx);
             }
-            if sim.chars[idx].hp_ratio > 0.1 {
-                sim.drain_hp_ratio(idx, 0.15, 0.1);
+            let max = s.char_max_hp(idx);
+            let current = s.current_hp(idx);
+            if s.chars[idx].hp_ratio > 0.1 {
+                let amount = (max * 0.15).min(current - 0.1 * max);
+                s.drain_hp(idx, SPECIAL, amount);
             }
         }),
-        SPECIAL_PLUNGE_HITMARK + 1,
+        33,
     );
-    let mut fr = init_abil_slice(99);
-    fr[ATTACK] = 52;
-    fr[SKILL] = 52;
-    fr[BURST] = 52;
-    fr[DASH] = SPECIAL_PLUNGE_HITMARK;
-    fr[WALK] = 74;
-    fr[SWAP] = 69;
-    ActionInfo::abil(fr, fr[DASH], AnimState::PlungeAttack)
+    let mut f = init_abil_slice(99);
+    f[ATTACK] = 52;
+    f[SKILL] = 52;
+    f[BURST] = 52;
+    f[DASH] = 32;
+    f[WALK] = 74;
+    f[SWAP] = 69;
+    ActionInfo::abil(f, 32, AnimState::PlungeAttack)
 }
-
 impl CharacterKit for GamingKit {
-    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        sim.subscribe(EV_CHARACTER_SWAP, &format!("gaming-exit-{idx}"), move |sim, ev| {
-            if let Event::CharacterSwap { prev, .. } = ev {
-                if *prev == idx {
-                    sim.delete_mod(idx, BURST_KEY);
+    fn init(&mut self, s: &mut Sim, idx: usize) -> Result<(), String> {
+        if s.chars[idx].ascension >= 4 {
+            let stat: StatFn = Box::new(move |s, _| {
+                if s.chars[idx].hp_ratio >= 0.5 {
+                    return None;
+                }
+                let mut v = new_stats();
+                v[HEAL] = 0.2;
+                Some(v)
+            });
+            s.add_stat_mod(
+                idx,
+                "gaming-a4-heal-bonus",
+                -1,
+                false,
+                HEAL,
+                false,
+                stat,
+                None,
+            );
+            let atk: AttackFn = Box::new(move |s, _, ai, _, _| {
+                if s.chars[idx].hp_ratio < 0.5 || ai.abil != SPECIAL {
+                    return None;
+                }
+                let mut v = new_stats();
+                v[DMG_P] = 0.2;
+                Some(v)
+            });
+            s.add_attack_mod(idx, "gaming-a4-dmg-bonus", -1, false, atk);
+        }
+        if s.chars[idx].cons >= 6 {
+            let atk: AttackFn = Box::new(|_, _, ai, _, _| {
+                if ai.abil != SPECIAL {
+                    return None;
+                }
+                let mut v = new_stats();
+                v[CR] = 0.2;
+                v[CD] = 0.4;
+                Some(v)
+            });
+            s.add_attack_mod(idx, "gaming-c6", -1, false, atk);
+        }
+        if s.chars[idx].cons >= 2 {
+            s.subscribe(EV_HEAL, "gaming-c2", move |s, e| {
+                let Event::Heal {
+                    requested_target, overheal, ..
+                } = e
+                else {
+                    return;
+                };
+                if *requested_target != Some(idx) || *overheal <= 0.0 {
+                    return;
+                }
+                let a: StatFn = Box::new(|_, _| {
+                    let mut v = new_stats();
+                    v[ATKP] = 0.2;
+                    Some(v)
+                });
+                s.add_stat_mod(idx, "gaming-c2", 300, true, ATKP, false, a, None);
+            });
+        }
+        s.subscribe(EV_CHARACTER_SWAP, "gaming-exit", move |s, e| {
+            if let Event::CharacterSwap { prev, .. } = e {
+                if *prev == idx && s.mod_active(idx, "gaming-q") {
+                    s.delete_mod(idx, "gaming-q");
                 }
             }
         });
-        if sim.chars[idx].ascension >= 4 {
-            let f: AttackFn = Box::new(move |sim, actor, ai, _, _| {
-                if ai.attack_tag == tag::PLUNGE && sim.chars[actor].hp_ratio >= 0.5 {
-                    let mut st = new_stats();
-                    st[DMG_P] = 0.2;
-                    Some(st)
-                } else {
-                    None
-                }
-            });
-            sim.add_attack_mod(idx, "gaming-a4", -1, false, f);
-        }
-        if sim.chars[idx].cons >= 6 {
-            let f: AttackFn = Box::new(|_, _, ai, _, _| {
-                if ai.abil == "Charmed Cloudstrider" {
-                    let mut st = new_stats();
-                    st[CR] = 0.2;
-                    st[CD] = 0.4;
-                    Some(st)
-                } else {
-                    None
-                }
-            });
-            sim.add_attack_mod(idx, "gaming-c6", -1, false, f);
-        }
         Ok(())
-    }
-
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
     }
     fn as_any(&self) -> &dyn std::any::Any {
         self
     }
-
+    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
+        self
+    }
     fn action(
         &mut self,
-        sim: &mut Sim,
+        s: &mut Sim,
         idx: usize,
         action: Action,
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
-                let nc = sim.chars[idx].normal_counter as usize;
-                let talent = char_talent(sim, idx, 0);
-                let mut ai = AttackInfo::new(idx, &format!("Normal {nc}"), tag::NORMAL, Element::Physical);
+                let n = s.chars[idx].normal_counter as usize;
+                let hit = [25, 18, 34, 48][n];
+                let mut ai =
+                    AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
                 ai.icd_tag = icd_tag::NORMAL_ATTACK;
-                ai.icd_group = icd_group::DEFAULT;
                 ai.strike_type = StrikeType::Blunt;
-                ai.poise_dmg = ATTACK_POISE[nc];
                 ai.durability = 25.0;
-                ai.mult = T::ATTACK[nc][talent];
+                ai.poise_dmg = [
+                    112.13300323486328,
+                    105.6989974975586,
+                    142.60800170898438,
+                    171.09500122070312,
+                ][n];
+                ai.mult = t::ATTACK[n][char_talent(s, idx, 0)];
                 ai.hitlag_factor = 0.01;
-                ai.hitlag_halt_frames = ATTACK_HALT[nc] * 60.0;
+                ai.hitlag_halt_frames = [6.0, 5.4, 7.2, 7.2][n];
                 ai.can_be_defense_halted = true;
-                let ap = if nc == 2 {
-                    sim.pat_box_on_player(Some(Point::new(0.0, ATTACK_OFFSETS[nc])), 2.5, 4.0)
+                let offset = Some(Point::new(0.0, [1.0, 1.0, -1.7, 2.0][n]));
+                let pat = if n == 2 {
+                    s.pat_box_on_player(offset, 2.5, 4.0)
                 } else {
-                    sim.pat_circle_fan_on_player(Some(Point::new(0.0, ATTACK_OFFSETS[nc])), 2.0, ATTACK_FAN[nc])
+                    s.pat_circle_fan_on_player(offset, 2.0, if n == 1 { 270.0 } else { 360.0 })
                 };
-                let hm = ATTACK_HITMARKS[nc];
-                sim.queue_attack(ai, ap, hm, hm, Vec::new());
-                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, hm);
-                advance_normal(sim, idx);
+                s.queue_attack(ai, pat, hit, hit, Vec::new());
+                let info = normal_attack_info(s, idx, &FRAMES, n, hit);
+                advance_normal(s, idx);
                 Ok(info)
             }
+            Action::Skill => {
+                s.set_cd_with_delay(idx, Action::Skill, 360, 4);
+                let mut f = init_abil_slice(64);
+                f[LOW_PLUNGE] = 23;
+                f[HIGH_PLUNGE] = 23;
+                f[JUMP] = 63;
+                f[WALK] = 62;
+                f[SWAP] = 63;
+                Ok(ActionInfo::abil(f, 23, AnimState::Skill))
+            }
             Action::LowPlunge | Action::HighPlunge => {
-                if sim.last_action.kind == Action::Skill {
-                    return Ok(special_plunge(sim, idx, params));
+                if s.last_action.kind == Action::Skill {
+                    return Ok(special(s, idx, params));
+                }
+                if s.airborne != AirborneSource::Xianyun {
+                    return Err(format!("{} can only be used while airborne", action.name()));
                 }
                 let high = action == Action::HighPlunge;
-                let talent = char_talent(sim, idx, 0);
-                let (abil, mult, hm, poise, r, len) = if high {
-                    ("High Plunge", T::HIGHPLUNGE[talent], 46, 200.0, 5.0, 87)
-                } else {
-                    ("Low Plunge", T::LOWPLUNGE[talent], 43, 150.0, 3.0, 84)
-                };
+                let talent = char_talent(s, idx, 0);
                 if *params.get("collision").unwrap_or(&0) > 0 {
-                    let mut col = AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Physical);
-                    col.icd_tag = icd_tag::NONE;
-                    col.icd_group = icd_group::DEFAULT;
-                    col.strike_type = StrikeType::Slash;
-                    col.mult = T::COLLISION[talent];
-                    let ap = sim.pat_circle_on_player(None, 1.0);
-                    sim.queue_attack(col, ap, 37, 37, Vec::new());
+                    let mut ai =
+                        AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Physical);
+                    ai.strike_type = StrikeType::Slash;
+                    ai.mult = t::COLLISION[talent];
+                    let pat = s.pat_circle_on_player(None, 1.0);
+                    s.queue_attack(ai, pat, 37, 37, Vec::new());
                 }
-                let mut ai = AttackInfo::new(idx, abil, tag::PLUNGE, Element::Physical);
-                ai.icd_tag = icd_tag::NONE;
-                ai.icd_group = icd_group::DEFAULT;
+                let hit = if high { 46 } else { 43 };
+                let mut ai = AttackInfo::new(
+                    idx,
+                    if high { "High Plunge" } else { "Low Plunge" },
+                    tag::PLUNGE,
+                    Element::Physical,
+                );
                 ai.strike_type = StrikeType::Blunt;
-                ai.poise_dmg = poise;
+                ai.poise_dmg = if high { 200.0 } else { 150.0 };
                 ai.durability = 25.0;
-                ai.mult = mult;
-                let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), r);
-                sim.queue_attack(ai, ap, hm, hm, Vec::new());
-                let mut fr = init_abil_slice(len);
-                fr[ATTACK] = if high { 58 } else { 56 };
-                fr[SKILL] = if high { 57 } else { 56 };
-                fr[BURST] = if high { 57 } else { 56 };
-                fr[DASH] = hm;
-                fr[SWAP] = if high { 69 } else { 67 };
-                Ok(ActionInfo::abil(fr, hm, AnimState::PlungeAttack))
-            }
-            Action::Skill => {
-                sim.set_cd_with_delay(idx, Action::Skill, SKILL_CD, SKILL_CD_START);
-                let mut fr = init_abil_slice(64);
-                fr[LOW_PLUNGE] = 23;
-                fr[HIGH_PLUNGE] = 23;
-                fr[JUMP] = 63;
-                fr[WALK] = 62;
-                fr[SWAP] = 63;
-                Ok(ActionInfo::abil(fr, 23, AnimState::Skill))
+                ai.mult = if high {
+                    t::HIGHPLUNGE[talent]
+                } else {
+                    t::LOWPLUNGE[talent]
+                };
+                let pat = s
+                    .pat_circle_on_player(Some(Point::new(0.0, 1.0)), if high { 5.0 } else { 3.0 });
+                s.queue_attack(ai, pat, hit, hit, Vec::new());
+                let mut f = init_abil_slice(if high { 87 } else { 84 });
+                f[ATTACK] = if high { 58 } else { 56 };
+                f[SKILL] = if high { 57 } else { 56 };
+                f[BURST] = if high { 57 } else { 56 };
+                f[DASH] = hit;
+                if high {
+                    f[WALK] = 86
+                };
+                f[SWAP] = if high { 69 } else { 67 };
+                Ok(ActionInfo::abil(f, hit, AnimState::PlungeAttack))
             }
             Action::Burst => {
-                let wb = *params.get("man_chai_delay").unwrap_or(&100);
-                let wb = if wb > 0 { wb } else { 100 };
-                sim.add_task(
-                    Box::new(move |sim| {
-                        sim.add_status(idx, BURST_KEY, BURST_DURATION, true);
-                        let bonus = sim.stat(idx, HEAL);
-                        sim.heal(idx, idx, "Suanni's Gilded Dance", sim.char_max_hp(idx) * 0.3, bonus);
-                    }),
-                    BURST_START,
+                let delay = *params.get("man_chai_delay").unwrap_or(&0);
+                s.set_var(
+                    idx,
+                    "gaming-man-chai-delay",
+                    if delay > 0 { delay } else { 100 } as f64,
                 );
-                sim.add_task(Box::new(move |sim| queue_man_chai(sim, idx, wb)), BURST_HITMARK + 1);
-                let talent = char_talent(sim, idx, 2);
-                let mut ai = AttackInfo::new(idx, "Suanni's Gilded Dance", tag::ELEMENTAL_BURST, Element::Pyro);
+                s.add_task(
+                    Box::new(move |s| {
+                        s.add_status(idx, "gaming-q", 720, true);
+                        let amount = s.char_max_hp(idx) * 0.3;
+                        s.heal(idx, idx, "Suanni's Gilded Dance", amount, s.stat(idx, HEAL));
+                    }),
+                    36,
+                );
+                s.add_task(Box::new(move |s| man_chai(s, idx)), 61);
+                let mut ai = AttackInfo::new(
+                    idx,
+                    "Suanni's Gilded Dance",
+                    tag::ELEMENTAL_BURST,
+                    Element::Pyro,
+                );
                 ai.icd_tag = icd_tag::ELEMENTAL_BURST;
-                ai.icd_group = icd_group::DEFAULT;
-                ai.strike_type = StrikeType::Default;
                 ai.durability = 25.0;
-                ai.mult = T::BURST[talent];
-                let ap = sim.pat_circle_on_player(None, 5.0);
-                sim.queue_attack(ai, ap, BURST_HITMARK, BURST_HITMARK, Vec::new());
-                sim.set_cd(idx, Action::Burst, BURST_CD);
-                sim.consume_energy(idx, BURST_ENERGY_FRAME);
-                let mut fr = init_abil_slice(77);
-                fr[ATTACK] = 63;
-                fr[SKILL] = 63;
-                fr[DASH] = 66;
-                fr[JUMP] = 65;
-                fr[WALK] = 63;
-                Ok(ActionInfo::abil(fr, 63, AnimState::Burst))
+                ai.mult = t::BURST[char_talent(s, idx, 2)];
+                let pat = s.pat_circle_on_player(None, 5.0);
+                s.queue_attack(ai, pat, 60, 60, Vec::new());
+                s.set_cd(idx, Action::Burst, 900);
+                s.consume_energy(idx, 7);
+                let mut f = init_abil_slice(77);
+                f[ATTACK] = 63;
+                f[SKILL] = 63;
+                f[DASH] = 66;
+                f[JUMP] = 65;
+                f[WALK] = 63;
+                Ok(ActionInfo::abil(f, 63, AnimState::Burst))
             }
+            Action::Dash => Ok(s.default_dash(idx, params)),
+            Action::Jump => Ok(s.default_jump(idx)),
             other => make_ability(other),
         }
     }

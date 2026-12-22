@@ -9,9 +9,9 @@ pub mod reaction;
 pub mod rng;
 pub mod runner;
 pub mod setup;
-pub mod stellar;
 pub mod sim;
 pub mod stats;
+pub mod stellar;
 pub mod trace;
 
 pub use sim::Sim;

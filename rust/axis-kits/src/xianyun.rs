@@ -4,6 +4,7 @@ use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
+use axis_core::events::*;
 use axis_core::sim::*;
 use axis_data::talents::xianyun as T;
 use axis_gcsl::attr::*;
@@ -38,10 +39,7 @@ const BURST_HITMARK: i32 = 75;
 const BURST_KEY: &str = "xianyun-burst";
 const BURST_DURATION: i32 = 960;
 const BURST_HEAL: i32 = 4;
-const BURST_DOT_DELAY: i32 = 5;
 const AIRBORNE_BUFF: &str = "xianyun-airborne-buff";
-const A4_WINDOW_KEY: &str = "xianyun-a4-window";
-const A4_ICD_KEY: &str = "xianyun-a4-icd";
 const A1_CRIT: [f64; 5] = [0.0, 0.04, 0.06, 0.08, 0.10];
 
 fn leap_frames(count: usize) -> [i32; FRAMES_LEN] {
@@ -99,10 +97,7 @@ fn burst_heal_dot(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 2);
     let src = T::HEALDOTP[talent] * total_atk(sim, idx) + T::HEALDOTFLAT[talent];
     let bonus = sim.stat(idx, HEAL);
-    let n = sim.chars.len();
-    for ch in 0..n {
-        sim.heal(idx, ch, "Starwicker Heal", src, bonus);
-    }
+    sim.heal_all(idx, "Starwicker Heal", src, bonus);
 }
 
 fn particle_cb(idx: usize) -> AttackCallback {
@@ -147,62 +142,65 @@ impl CharacterKit for XianyunKit {
             }
         }
         if sim.chars[idx].ascension >= 4 {
-            sim.add_pre_dmg_hook(
-                &format!("xianyun-starwicker-hook-{idx}"),
-                Rc::new(RefCell::new(move |sim: &mut Sim, ae: &mut AttackEvent, _enemy: usize| {
-                    if ae.info.attack_tag != tag::PLUNGE || ae.info.durability == 0.0 {
+            sim.enemy_hit_hooks.push(Rc::new(RefCell::new(
+                move |sim: &mut Sim, attack: &mut AttackEvent, _enemy: usize| {
+                    if attack.info.attack_tag != tag::PLUNGE
+                        || attack.info.durability == 0.0
+                        || !sim.mod_active(idx, "xianyun-a4-window")
+                        || sim.mod_active(idx, "xianyun-a4-icd")
+                    {
                         return;
                     }
-                    if !sim.mod_active(idx, A4_WINDOW_KEY) || sim.mod_active(idx, A4_ICD_KEY) {
-                        return;
+                    let (ratio, cap) = if sim.chars[idx].cons >= 2 { (4.0, 18000.0) } else { (2.0, 9000.0) };
+                    let amount = (ratio * sim.var(idx, "a4_atk")).min(cap);
+                    attack.info.flat_dmg += amount;
+                    if sim.tracing {
+                        attack.info.trace_flat.push(TraceSource::base(
+                            "xianyun-starwicker-hook",
+                            "event",
+                            amount,
+                        ));
                     }
-                    let atk = sim.var(idx, "a4_atk");
-                    let amt = (2.0 * atk).min(9000.0);
-                    ae.info.flat_dmg += amt;
-                    sim.add_status(idx, A4_ICD_KEY, 24, true);
-                })),
-            );
+                    sim.add_status(idx, "xianyun-a4-icd", 24, true);
+                },
+            )));
         }
-        sim.add_pre_dmg_hook(
-            &format!("xianyun-plunge-dot-{idx}"),
-            Rc::new(RefCell::new(move |sim: &mut Sim, ae: &mut AttackEvent, _enemy: usize| {
-                let is_plunge = ae.info.attack_tag == tag::PLUNGE
-                    || ae.info.abil.contains("Low Plunge")
-                    || ae.info.abil.contains("High Plunge");
-                if !is_plunge || ae.info.durability == 0.0 {
-                    return;
+        sim.subscribe(EV_APPLY_ATTACK, "xianyun-starwicker", move |sim, event| {
+            let Event::ApplyAttack {
+                actor,
+                attack_tag,
+                durability,
+            } = event
+            else {
+                return;
+            };
+            if *attack_tag != tag::PLUNGE
+                || *durability == 0.0
+                || *actor != sim.active
+                || !sim.mod_active(sim.active, AIRBORNE_BUFF)
+                || sim.mod_active(idx, "xianyun-burst-loss-icd")
+            {
+                return;
+            }
+            let stacks = sim.ivar(idx, "adeptal_stacks");
+            if stacks <= 0 {
+                return;
+            }
+            sim.add_status(idx, "xianyun-burst-loss-icd", 3, false);
+            let mut ai = AttackInfo::new(idx, "Starwicker", tag::ELEMENTAL_BURST, Element::Anemo);
+            ai.icd_tag = icd_tag::ELEMENTAL_BURST;
+            ai.durability = 25.0;
+            ai.mult = T::BURSTDOT[char_talent(sim, idx, 2)];
+            let pat = sim.pat_circle_on_player(None, 4.8);
+            sim.queue_attack(ai, pat, 5, 5, Vec::new());
+            sim.set_var(idx, "adeptal_stacks", (stacks - 1) as f64);
+            if stacks == 1 {
+                for target in 0..sim.chars.len() {
+                    sim.delete_mod(target, AIRBORNE_BUFF)
                 }
-                if ae.info.actor_index != sim.active {
-                    return;
-                }
-                if !sim.mod_active(sim.active, AIRBORNE_BUFF) {
-                    return;
-                }
-                let stacks = sim.ivar(idx, "adeptal_stacks");
-                if stacks <= 0 || sim.mod_active(idx, "xianyun-burst-loss-icd") {
-                    return;
-                }
-                sim.add_status(idx, "xianyun-burst-loss-icd", 3, false);
-                let talent = char_talent(sim, idx, 2);
-                let mut ai = AttackInfo::new(idx, "Starwicker", tag::ELEMENTAL_BURST, Element::Anemo);
-                ai.icd_tag = icd_tag::ELEMENTAL_BURST;
-                ai.icd_group = icd_group::DEFAULT;
-                ai.strike_type = StrikeType::Default;
-                ai.durability = 25.0;
-                ai.mult = T::BURSTDOT[talent];
-                let ap = sim.pat_circle_on_player(None, 4.8);
-                sim.queue_attack(ai, ap, BURST_DOT_DELAY, BURST_DOT_DELAY, Vec::new());
-                let next = stacks - 1;
-                sim.set_var(idx, "adeptal_stacks", next as f64);
-                if next == 0 {
-                    let n = sim.chars.len();
-                    for ch in 0..n {
-                        sim.delete_mod(ch, AIRBORNE_BUFF);
-                    }
-                }
-                sim.add_status(idx, A4_WINDOW_KEY, 1, false);
-            })),
-        );
+            }
+            sim.add_status(idx, "xianyun-a4-window", 1, false);
+        });
         Ok(())
     }
 
@@ -343,9 +341,9 @@ impl CharacterKit for XianyunKit {
 
                         let heal_src = T::HEALINSTANTP[talent] * total_atk(sim, idx) + T::HEALINSTANTFLAT[talent];
                         let bonus = sim.stat(idx, HEAL);
+                        sim.heal_all(idx, "Stars Gather at Dusk Heal (Initial)", heal_src, bonus);
                         let n = sim.chars.len();
                         for ch in 0..n {
-                            sim.heal(idx, ch, "Stars Gather at Dusk Heal (Initial)", heal_src, bonus);
                             sim.add_status(ch, AIRBORNE_BUFF, BURST_DURATION, false);
                         }
                         sim.add_status(idx, BURST_KEY, BURST_DURATION, false);

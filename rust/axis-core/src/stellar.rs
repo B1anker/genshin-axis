@@ -568,12 +568,12 @@ impl Sim {
         // Every character's template subscribes to this: a jump in progress gets
         // upgraded to a boosted jump when the blast is under the player.
         let since_start = self.f - self.current_state_start();
-        if self.player_in_shape(&ap) && self.anim_state == crate::action::AnimState::Jump && self.airborne == airborne::GROUNDED {
+        if self.player_in_shape(&ap) && self.anim_state == crate::action::AnimState::Jump && self.airborne == AirborneSource::Grounded {
             for i in 0..self.jump_modified.len() {
                 self.jump_modified[i] = airborne::STELLAR_SWIRL;
             }
             if since_start <= 10 {
-                self.airborne = airborne::STELLAR_SWIRL;
+                self.airborne = AirborneSource::StellarSwirl;
             }
         }
         self.emit(Event::StellarVortexDetonate { owner, gadget: gi });

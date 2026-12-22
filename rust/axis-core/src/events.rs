@@ -62,6 +62,11 @@ pub const EVENT_KINDS: &[&str] = &[
     "burning",
     "shielded",
     "shield_break",
+    "shatter",
+    "apply_attack",
+    "hp_drain",
+    "crystallize_pickup",
+    "hp_debt",
     "player_hit",
     "dendro_core",
 ];
@@ -117,8 +122,13 @@ pub const EV_STELLAR_VORTEX_DETONATE: usize = 47;
 pub const EV_BURNING: usize = 48;
 pub const EV_SHIELDED: usize = 49;
 pub const EV_SHIELD_BREAK: usize = 50;
-pub const EV_PLAYER_HIT: usize = 51;
-pub const EV_DENDRO_CORE: usize = 52;
+pub const EV_SHATTER: usize = 51;
+pub const EV_APPLY_ATTACK: usize = 52;
+pub const EV_HP_DRAIN: usize = 53;
+pub const EV_CRYSTALLIZE_PICKUP: usize = 54;
+pub const EV_HP_DEBT: usize = 55;
+pub const EV_PLAYER_HIT: usize = 56;
+pub const EV_DENDRO_CORE: usize = 57;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -162,7 +172,7 @@ pub enum Event {
     ActionExec { char_idx: usize, action: Action },
     Burst { char_idx: usize },
     TargetDied { enemy: usize },
-    Heal { caller: usize, target: usize, message: String, amount: f64 },
+    Heal { caller: usize, target: usize, requested_target: Option<usize>, message: String, amount: f64, overheal: f64 },
     Initialize,
     SimEnded,
     NightsoulBurst { enemy: usize },
@@ -199,6 +209,11 @@ pub enum Event {
     Shielded { typ: i32, target: i32 },
     /// A shield of type `typ` expired or broke; Go `OnShieldBreak`.
     ShieldBreak { typ: i32 },
+    Shatter { enemy: usize, actor: usize },
+    ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
+    HpDrain { target: usize, ability: String, amount: f64 },
+    CrystallizePickup { actor: usize, element: Element },
+    HpDebt { target: usize, change: f64 },
     /// Active character was hit (self-damage or enemy attack); Go `OnPlayerHit`.
     PlayerHit { target: usize, actor: usize, attack_tag: i32, element: Element, abil: String, source_frame: i32 },
     /// A dendro core gadget spawned; `gadget` is its index in `Sim::gadgets`.
@@ -259,6 +274,11 @@ impl Event {
             Event::Burning { .. } => EV_BURNING,
             Event::Shielded { .. } => EV_SHIELDED,
             Event::ShieldBreak { .. } => EV_SHIELD_BREAK,
+            Event::Shatter { .. } => EV_SHATTER,
+            Event::ApplyAttack { .. } => EV_APPLY_ATTACK,
+            Event::HpDrain { .. } => EV_HP_DRAIN,
+            Event::CrystallizePickup { .. } => EV_CRYSTALLIZE_PICKUP,
+            Event::HpDebt { .. } => EV_HP_DEBT,
             Event::PlayerHit { .. } => EV_PLAYER_HIT,
             Event::DendroCore { .. } => EV_DENDRO_CORE,
         }

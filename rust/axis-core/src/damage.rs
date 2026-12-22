@@ -322,8 +322,9 @@ impl Sim {
             self.log_w(calc, "avg_crit_dmg_react", avg * amp_total);
             self.log_w(calc, "target", 0);
         }
-        let max_hp = self.char_max_hp(active).max(1.0);
-        self.chars[active].hp_ratio = (self.chars[active].hp_ratio - damage_after / max_hp).max(0.0);
+        if damage_after > 0.0 {
+            self.drain_hp(active, &info.abil, damage_after);
+        }
     }
 
     pub fn attack_will_land_enemy(&self, e: usize, p: &AttackPattern) -> bool {
@@ -358,6 +359,11 @@ impl Sim {
     }
 
     pub fn apply_attack(&mut self, mut ae: AttackEvent) {
+        self.emit(Event::ApplyAttack {
+            actor: ae.info.actor_index,
+            attack_tag: ae.info.attack_tag,
+            durability: ae.info.durability,
+        });
         if ae.attack_sequence == 0 {
             ae.attack_sequence = self.next_attack_sequence();
         }
@@ -411,6 +417,10 @@ impl Sim {
 
     fn gadget_handle_attack(&mut self, g: usize, atk: &mut AttackEvent) {
         if !self.gadgets[g].alive {
+            return;
+        }
+        if let Some(handler) = self.gadgets[g].on_hit.clone() {
+            (handler.borrow_mut())(self, g, atk);
             return;
         }
         if self.gadgets[g].kind != 1 || self.gadgets[g].bountiful {
@@ -668,8 +678,13 @@ impl Sim {
             let mut kit = self.chars[actor].kit.take();
             if let Some(k) = kit.as_mut() {
                 k.on_enemy_hit(self, actor, &mut ae.info, e);
+                k.on_enemy_hit_event(self, actor, ae, e);
             }
             self.chars[actor].kit = kit;
+            let hooks = self.enemy_hit_hooks.clone();
+            for hook in hooks {
+                (hook.borrow_mut())(self, ae, e);
+            }
             // Team-wide OnEnemyHit mutations (e.g. Citlali C1, Xilonen C4).
             let n = self.chars.len();
             for ci in 0..n {
@@ -1599,7 +1614,11 @@ impl Sim {
             }
         }
         self.char_queues[idx].extend(ext);
-        // note: infusion extension omitted (no infusions in the prototype team)
+        if let Some(infusion) = &mut self.infusions[idx] {
+            if infusion.expiry != -1.0 && infusion.expiry >= f as f64 {
+                infusion.expiry += dur * (1.0 - factor);
+            }
+        }
     }
     pub fn apply_hitlag_enemy(&mut self, e: usize, factor: f64, dur: f64) {
         let new_hitlag = (dur * (1.0 - factor)).ceil() as i32;

@@ -75,13 +75,6 @@ impl CharacterKit for KaeyaKit {
         Ok(())
     }
 
-    fn action_stam(&self, sim: &Sim, idx: usize, action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
-        if action == Action::Dash && sim.chars[idx].hp_ratio > 0.0 {
-            return Some(18.0 * (1.0 - 0.2));
-        }
-        None
-    }
-
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
     }

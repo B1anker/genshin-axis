@@ -165,9 +165,17 @@ pub mod icd_tag {
     pub const YELAN_BREAKTHROUGH: u32 = 44;
     pub const YAOYAO_RADISH_SKILL: u32 = 45;
     pub const YAOYAO_RADISH_BURST: u32 = 46;
-    pub const BOUNTIFUL_CORE_DAMAGE: u32 = 47;
-    pub const NAHIDA_SKILL: u32 = 48;
-    pub const NILOU_TRANQUILITY_AURA: u32 = 49;
+    pub const ELEMENTAL_BURST_ANEMO: u32 = 47;
+    pub const LYNEY_END_BOOM: u32 = 48;
+    pub const LYNEY_END_BOOM_ENHANCED: u32 = 49;
+    pub const FURINA_CHEVALMARIN: u32 = 50;
+    pub const FURINA_USHER: u32 = 51;
+    pub const NEUVILLETTE_C6: u32 = 52;
+    pub const EMILIE_LUMIDOUCE: u32 = 53;
+    pub const TRAVELER_DEWDROP: u32 = 54;
+    pub const BOUNTIFUL_CORE_DAMAGE: u32 = 55;
+    pub const NAHIDA_SKILL: u32 = 56;
+    pub const NILOU_TRANQUILITY_AURA: u32 = 57;
 }
 
 pub mod icd_group {
@@ -201,15 +209,29 @@ pub mod icd_group {
     pub const YELAN_BREAKTHROUGH: usize = 27;
     pub const YAOYAO_RADISH_SKILL: usize = 28;
     pub const YAOYAO_RADISH_BURST: usize = 29;
-    pub const TIGHNARI: usize = 30;
-    pub const ALHAITHAM_EXTRA_ATTACK: usize = 31;
-    pub const ALHAITHAM_PROJECTION_ATTACK: usize = 32;
-    pub const CYNO_BOLT: usize = 33;
-    pub const DORI_BURST: usize = 34;
-    pub const LAYLA: usize = 35;
-    pub const NAHIDA_SKILL: usize = 36;
-    pub const NILOU: usize = 37;
-    pub const COUNT: usize = 38;
+    pub const CHARLOTTE_KAMERA: usize = 30;
+    pub const CHARLOTTE_MARK: usize = 31;
+    pub const CHEVREUSE_BURST_MINES: usize = 32;
+    pub const NAVIA_BURST: usize = 33;
+    pub const LYNEY_EXTRA: usize = 34;
+    pub const FURINA_SALON: usize = 35;
+    pub const EMILIE_LUMIDOUCE: usize = 36;
+    pub const ARLECCHINO_ART: usize = 37;
+    pub const CLORINDE_ART: usize = 38;
+    pub const SIGEWINNE: usize = 39;
+    pub const SIGEWINNE_BURST: usize = 40;
+    pub const ESCOFFIER_SKILL: usize = 41;
+    pub const TRAVELER_BURST: usize = 42;
+    pub const TRAVELER_DEWDROP: usize = 43;
+    pub const TIGHNARI: usize = 44;
+    pub const ALHAITHAM_EXTRA_ATTACK: usize = 45;
+    pub const ALHAITHAM_PROJECTION_ATTACK: usize = 46;
+    pub const CYNO_BOLT: usize = 47;
+    pub const DORI_BURST: usize = 48;
+    pub const LAYLA: usize = 49;
+    pub const NAHIDA_SKILL: usize = 50;
+    pub const NILOU: usize = 51;
+    pub const COUNT: usize = 52;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -219,6 +241,20 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::REACTION_A => 30,
         icd_group::REACTION_B => 30,
         icd_group::BURNING => 120,
+        icd_group::CHARLOTTE_KAMERA => 240,
+        icd_group::CHARLOTTE_MARK => 720,
+        icd_group::CHEVREUSE_BURST_MINES => 180,
+        icd_group::NAVIA_BURST => 720,
+        icd_group::LYNEY_EXTRA => 60,
+        icd_group::FURINA_SALON => 1800,
+        icd_group::EMILIE_LUMIDOUCE => 120,
+        icd_group::ARLECCHINO_ART => 600,
+        icd_group::CLORINDE_ART => 60,
+        icd_group::SIGEWINNE => 120,
+        icd_group::SIGEWINNE_BURST => 114,
+        icd_group::ESCOFFIER_SKILL => 90,
+        icd_group::TRAVELER_BURST => 480,
+        icd_group::TRAVELER_DEWDROP => 90,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -258,7 +294,7 @@ pub fn icd_reset_timer(group: usize) -> i32 {
 
 pub fn ele_application_seq(group: usize, val: i32) -> f64 {
     match group {
-        icd_group::DEFAULT | icd_group::YELAN_BURST => {
+        icd_group::DEFAULT | icd_group::NAVIA_BURST | icd_group::YELAN_BURST => {
             const SEQ: [f64; 24] = [
                 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
                 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
@@ -266,8 +302,7 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = if (val as usize) < SEQ.len() { val as usize } else { SEQ.len() - 1 };
             SEQ[i]
         }
-        icd_group::POLE_EXTRA_ATTACK
-        | icd_group::BURNING
+        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING | icd_group::LYNEY_EXTRA | icd_group::EMILIE_LUMIDOUCE | icd_group::CLORINDE_ART | icd_group::SIGEWINNE | icd_group::SIGEWINNE_BURST | icd_group::ESCOFFIER_SKILL | icd_group::TRAVELER_DEWDROP
         | icd_group::YELAN_BREAKTHROUGH
         | icd_group::YAOYAO_RADISH_SKILL
         | icd_group::YAOYAO_RADISH_BURST => {
@@ -298,13 +333,22 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         icd_group::ORORON_BURST => {
             if val == 0 { 1.0 } else { 0.0 }
         }
+        icd_group::TRAVELER_BURST => if matches!(val, 0 | 4 | 8) { 1.0 } else { 0.0 },
+        icd_group::CHARLOTTE_KAMERA => {
+            if val == 0 || val == 4 { 1.0 } else { 0.0 }
+        }
+        icd_group::ARLECCHINO_ART => if matches!(val, 0 | 3 | 6) { 1.0 } else { 0.0 },
+        icd_group::CHEVREUSE_BURST_MINES => {
+            if val == 0 || val == 3 { 1.0 } else { 0.0 }
+        }
         icd_group::AINO_BURST_MOON_HIT => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         icd_group::JAHODA_BURST => {
             if val < 20 && val % 4 == 0 { 1.0 } else { 0.0 }
         }
-        icd_group::JAHODA_CONS => {
+        icd_group::CHARLOTTE_MARK | icd_group::JAHODA_CONS | icd_group::FURINA_SALON => {
+            if group == icd_group::FURINA_SALON { return if val < 24 && val % 2 == 0 { 1.0 } else { 0.0 }; }
             if val < 10 && val % 2 == 0 { 1.0 } else { 0.0 }
         }
         icd_group::ALYOSHA_BURST

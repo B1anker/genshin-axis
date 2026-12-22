@@ -5,9 +5,7 @@
 // - A1 (instant hold charge when hit) is not implemented in Go either.
 // - C2/C6 are out of scope for C0.
 
-use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
-use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
@@ -74,33 +72,6 @@ fn burst_infuse_fn(sim: &mut Sim, idx: usize, char_idx: usize, src: i32) {
         Box::new(move |sim| burst_infuse_fn(sim, idx, char_idx, src)),
         30,
     );
-}
-
-// The shared core does not extend infusions on hitlag; mirror Go's
-// Player.ApplyHitlag -> ExtendInfusion for attacks that can trigger hitlag.
-fn extend_infusion_cb(idx: usize, halt: f64, factor: f64, can_def: bool) -> AttackCallback {
-    let done = Rc::new(Cell::new(false));
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy || done.get() {
-            return;
-        }
-        if sim.active != idx || !sim.flags.enable_hitlag {
-            return;
-        }
-        let mut dur = halt;
-        if sim.flags.def_halt && can_def {
-            dur += 3.6;
-        }
-        if dur <= 0.0 {
-            return;
-        }
-        done.set(true);
-        if let Some(inf) = &mut sim.infusions[idx] {
-            if inf.expiry != -1.0 && !(inf.expiry < sim.f as f64) {
-                inf.expiry += dur * (1.0 - factor);
-            }
-        }
-    }))
 }
 
 pub fn init(sim: &mut Sim, idx: usize) {
@@ -200,13 +171,7 @@ fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         } else {
             sim.pat_circle_fan_on_player(Some(off), 2.5, ATTACK_FAN[n])
         };
-        let cb = extend_infusion_cb(
-            idx,
-            ai.hitlag_halt_frames,
-            ai.hitlag_factor,
-            ai.can_be_defense_halted,
-        );
-        sim.queue_attack(ai, ap, hm, hm, vec![cb]);
+        sim.queue_attack(ai, ap, hm, hm, vec![]);
     }
     let last = *ATTACK_HITMARKS[n].last().unwrap();
     let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
@@ -279,7 +244,6 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
             0.0,
             0.0,
         ),
-        extend_infusion_cb(idx, ai.hitlag_halt_frames, ai.hitlag_factor, true),
     ];
     sim.queue_attack(ai, ap, hitmark, hitmark, cbs);
     let shield_hp = T::SKILLSHIELDPCT[talent] * sim.char_max_hp(idx) + T::SKILLSHIELDFLAT[talent];

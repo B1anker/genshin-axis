@@ -10,6 +10,25 @@ end-to-end differential coverage against Go. The Go engine remains the default
 production engine and the differential oracle; nothing in `lib/`, `ui/` or
 `server.ts` was switched.
 
+The current Fontaine roster from the Go catalog is registered with C0-C6
+fixtures: Charlotte, Chevreuse, Clorinde, Emilie, Escoffier, Freminet, Furina,
+Lynette, Lyney, Navia, Neuvillette, Sigewinne and Wriothesley. Arlecchino and
+Gaming and both Hydro Traveler variants are also covered. Fixtures exercise reactions, healing, elemental
+absorption, multiple targets and boosted plunges where the Go kit supports them.
+Xianyun's kit is integrated from the Liyue migration; the Fontaine fixtures
+verify her burst and teammate plunge paths. These fixtures do not establish
+parity for every possible team or rotation. Chiori and Sethos do not have Rust kits yet.
+
+Stellar Conduct and Stellar Swirl use the shared reaction engine. The
+`wriothesley-mitya-c*.txt` fixtures exercise Wriothesley with Mitya enabling a
+real Polestar Field and compare the resulting attacks against Go.
+
+The 16-iteration `charlotte-team-c6-batch.txt` and
+`freminet-freeze-c6-batch.txt` fixtures currently fail the strict batch gate:
+for constant superconduct/shatter DPS, Go reports an SD of roughly 1e-6 while
+Rust reports zero despite identical displayed minima and maxima. The cause is
+not yet confirmed; these batch fixtures are retained for investigation.
+
 ## Workspace
 
 | Crate | Role |
@@ -51,6 +70,19 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 `options iteration=1` reaction fixtures; the batch gate is covered by
 `docs/engine/inputs/01.txt`.
 
+The Xianyun team fixtures exercise the real C0 burst and boosted-jump path.
+For isolated plunge checks, build the Go and Rust test-only oracles, then run
+the parity tests. Both oracles seed the status granted by Xianyun; this setup
+does not add a fixture-only option to the production simulator.
+
+```sh
+(cd engine && go test -c -o /tmp/axis-plunge-oracle ./cmd/axis)
+cargo build --manifest-path rust/Cargo.toml -p axis-kits --example plunge_oracle
+AXIS_PLUNGE_GO_ORACLE=/tmp/axis-plunge-oracle \
+AXIS_PLUNGE_RUST_ORACLE="$PWD/rust/target/debug/examples/plunge_oracle" \
+  bun test test/plunge-parity.test.ts
+```
+
 ## Parity and measurements
 
 Measured on the local M1 Pro with Node 24 (Bun 1.4.5), `bun run compare:rust`
@@ -83,20 +115,10 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 83 characters in `KNOWN_CHARS` (`axis-gcsl/src/attr.rs` is
-  the full list): the 8 prototype characters (`raidenshogun`, `xingqiu`,
-  `bennett`, `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), the 13
-  Sumeru characters (`alhaitham`, `candace`, `cyno`, `dehya`, `dori`, `faruzan`,
-  `kaveh`, `layla`, `nahida`, `nilou`, `sethos`, `tighnari`, `wanderer`), the 18
-  Liyue characters (`baizhu`, `beidou`, `chongyun`, `gaming`, `ganyu`, `hutao`,
-  `keqing`, `lanyan`, `qiqi`, `shenhe`, `xianyun`, `xiao`, `xinyan`, `yanfei`,
-  `yaoyao`, `yelan`, `yunjin`, `zhongli`), the Natlan (Nightsoul) and Nod-Krai
-  (lunar reaction) batches, the 9 Snezhnaya characters (`sandrone`, `odette`,
-  `vesna`, `mitya`, `anastasya`, `danica`, `alyosha`, `vodyanitsa`, `valeriy`)
-  and all 17 Inazuma characters. Tartaglia and Arlecchino are tagged FATUI in
-  the catalog and are not ported. Weapons and sets are mostly stat sticks;
-  `KNOWN_WEAPONS` lists the accepted keys. Other inputs fail to parse or report
-  an unknown kit.
+- Registered kits include the Liyue, Inazuma, Sumeru, Fontaine, Natlan,
+  Nod-Krai and Snezhnaya batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs`
+  lists accepted characters. Weapons and sets are limited to those listed in
+  the Rust parser and catalog.
 - Sumeru C0 fixtures (`rust/fixtures/sumeru-<key>.txt`) total 27: the base
   fixture for each of the 13 characters plus targeted differential fixtures
   (`cyno-stellar`, `cyno-dash`, `faruzan-aim`, `tighnari-aim`, `sethos-aim`,
@@ -118,10 +140,8 @@ the 3x gate needs an optimization pass before switching engines.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
-  burning, quicken/aggravate/spread, the lunar reactions, and the stellar
-  reactions (`axis-core/src/stellar.rs`: Stellar Conduct/Stellar Swirl behind
-  the `stellar-conduct-enabled`/`stellar-swirl-enabled` core flags, Polestar
-  Field and Stellar Vortex gadgets, shared special-reaction hits).
+  burning, quicken/aggravate/spread, and lunar-charged, lunar-bloom and
+  lunar-crystallize, Stellar Conduct and Stellar Swirl.
 - Replay emits the UI log streams used by `parseSample`/formula:
   `action`, `damage`, `calc`, `snapshot`, `character`, `status`, `energy`,
   `cooldown`, `element` and `weapon`. `damage`/`calc`/`snapshot`/`status`
@@ -136,17 +156,16 @@ the 3x gate needs an optimization pass before switching engines.
   ICD map, and A1/A4 rely on events/tags because some reaction-specific Go
   events are absent. Cons > 0 paths for the prototype teams are mostly written
   but only cons 0 is covered.
+- Chevreuse's skill callbacks are verified against enemy hits; gadget-only
+  hits have not yet been exercised in a differential fixture. The Go engine
+  currently invokes attack callbacks from enemy damage handling only.
+- Some characters' plunges, movement and
+  aimed actions, random substats, energy/hurt settings and
+  target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
+  or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
+  and has no JS loader/worker replacement in `ui/` yet.
 - Snezhnaya kits are gated per character by `rust/fixtures/snez-<name>.txt`
-  plus the core fixture `rust/fixtures/stellar-core.txt` (`compare:rust` with
-  `--input ... --seeds 1 --skip-batch`; `bun test test/rust-prototype.test.ts`
-  discovers every `snez-*.txt`). Fixtures are cons 0 with stat-stick weapons;
-  constellations above 0 and team combinations outside the fixtures are not
-  differentially verified.
-- Kit actions not implemented by a character fail with `unsupported`; random
-  substats, energy/hurt settings and target `type=` remain unsupported. Batch
-  runs seeds sequentially (no worker pool or sharding); the WASM artifact is
-  loaded through the raw ABI in `axis-wasm` and has no JS loader/worker
-  replacement in `ui/` yet.
+  and `rust/fixtures/stellar-core.txt`; their fixtures cover C0 only.
 
 ## Next steps (plan phases 2-4)
 

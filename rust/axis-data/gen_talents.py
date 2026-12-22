@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract talent multiplier tables from the Go kits for the Phase 0 prototype team.
+"""Extract talent multiplier tables from the Go kits used by the Rust migration.
 
 Run from the repo root: python3 rust/axis-data/gen_talents.py
 The output is checked in as data/talents.json; build.rs turns it into Rust statics.
@@ -19,8 +19,19 @@ SOURCES = {
     "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
     "ningguang": "engine/internal/characters/ningguang/zz_ningguang.dm.go",
     "collei": "engine/internal/characters/collei/zz_collei.dm.go",
+    "xianyun": "engine/internal/characters/xianyun/zz_xianyun.dm.go",
+    # Fontaine and the other playable characters released during the 4.x cycle.
+    **{
+        name: f"engine/internal/characters/{name}/zz_{name}.dm.go"
+        for name in (
+            "arlecchino", "charlotte", "chevreuse", "chiori", "clorinde",
+            "emilie", "freminet", "furina", "gaming", "lynette", "lyney",
+            "navia", "neuvillette", "sethos", "sigewinne", "wriothesley",
+        )
+    },
+    "travelerhydro": "engine/internal/characters/traveler/common/hydro/stats.go",
+    "escoffier": "engine/internal/characters/escoffier/zz_escoffier.dm.go",
     "aratakiitto": "engine/internal/characters/itto/zz_aratakiitto.dm.go",
-    "chiori": "engine/internal/characters/chiori/zz_chiori.dm.go",
     "gorou": "engine/internal/characters/gorou/zz_gorou.dm.go",
     "kaedeharakazuha": "engine/internal/characters/kazuha/zz_kaedeharakazuha.dm.go",
     "kamisatoayaka": "engine/internal/characters/ayaka/zz_kamisatoayaka.dm.go",
@@ -36,14 +47,12 @@ SOURCES = {
     "baizhu": "engine/internal/characters/baizhu/zz_baizhu.dm.go",
     "beidou": "engine/internal/characters/beidou/talents_gen.go",
     "chongyun": "engine/internal/characters/chongyun/zz_chongyun.dm.go",
-    "gaming": "engine/internal/characters/gaming/zz_gaming.dm.go",
     "ganyu": "engine/internal/characters/ganyu/zz_ganyu.dm.go",
     "hutao": "engine/internal/characters/hutao/zz_hutao.dm.go",
     "keqing": "engine/internal/characters/keqing/zz_keqing.dm.go",
     "lanyan": "engine/internal/characters/lanyan/zz_lanyan.dm.go",
     "qiqi": "engine/internal/characters/qiqi/zz_qiqi.dm.go",
     "shenhe": "engine/internal/characters/shenhe/zz_shenhe.dm.go",
-    "xianyun": "engine/internal/characters/xianyun/zz_xianyun.dm.go",
     "xiao": "engine/internal/characters/xiao/zz_xiao.dm.go",
     "xinyan": "engine/internal/characters/xinyan/zz_xinyan.dm.go",
     "yanfei": "engine/internal/characters/yanfei/zz_yanfei.dm.go",

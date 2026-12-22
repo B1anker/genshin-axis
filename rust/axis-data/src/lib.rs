@@ -58,3 +58,18 @@ pub fn weapon(key: &str) -> Option<&'static WeaponData> {
 pub fn curve(name: &str) -> Option<&'static [f64]> {
     curves::curve(name)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::talents;
+
+    #[test]
+    fn fontaine_cycle_talent_tables_are_available() {
+        // Check both one- and two-dimensional tables generated from the Go kits.
+        assert_eq!(talents::furina::ATTACK.len(), 4);
+        assert_eq!(talents::furina::ATTACK[0][0], 0.48386);
+        assert_eq!(talents::neuvillette::CHARGEJUDGEMENT.len(), 15);
+        assert_eq!(talents::clorinde::SKILLNA.len(), 15);
+        assert_eq!(talents::lynette::ATTACK.len(), 4);
+    }
+}

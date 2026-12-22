@@ -1,0 +1,15 @@
+options iteration=1 duration=15 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+charlotte char lvl=90/90 cons=6 talent=9,9,9 +params=[start_hp%=100];
+charlotte add weapon="apprenticesnotes" refine=1 lvl=90/90;
+charlotte add set="emblemofseveredfate" count=4;
+charlotte add stats hp=4780 cd=0.854 cr=0.641 er=0.33 atk%=0.763 atk=344 def=19 em=61 cryo%=0.466;
+
+xianyun char lvl=90/90 cons=2 talent=9,9,9 +params=[start_hp%=100];
+xianyun add weapon="apprenticesnotes" refine=1 lvl=90/90;
+xianyun add set="noblesseoblige" count=4;
+xianyun add stats hp=4780 atk%=0.763 atk=344 def=19 er=0.33 cr=0.641 cd=0.854;
+active xianyun;
+xianyun burst;
+charlotte jump; charlotte high_plunge; charlotte jump; charlotte low_plunge[collision=1]; while 1 { charlotte attack; }

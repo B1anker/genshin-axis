@@ -202,6 +202,8 @@ fn new_stele(sim: &mut Sim, idx: usize, dur: i32) {
         ele: Element::Geo,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        on_hit: None,
+        on_tick: None,
         typ: 0,
         think_interval: 0,
         since_last_think: 0,
