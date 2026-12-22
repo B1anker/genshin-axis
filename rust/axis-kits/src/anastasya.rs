@@ -57,9 +57,7 @@ const C2_HONOR_KEY: &str = "anastasya-c2-honor";
 const STELLAR_BONUS_KEY: &str = "anastasya-stellar-bonus";
 const STELLAR_BONUS_REACTION_KEY: &str = "anastasya-stellar-bonus-reaction";
 
-// Go kit struct state (`Sealed` and the swap restriction are core-side there;
-// the Rust core has no hook for it, so the flag lives in char tags).
-const SEALED_FLAG: &str = "anastasya-sealed-flag";
+// Go kit struct state that the Rust core has no field for lives in char tags.
 const UNSEAL_READY_FLAG: &str = "anastasya-unseal-ready-flag";
 const C6_LOVE_READY_FLAG: &str = "anastasya-c6-love-ready-flag";
 const SKILL_SRC_VAR: &str = "anastasya-skill-src";
@@ -169,10 +167,10 @@ fn to_stellar(sim: &Sim, idx: usize, ai: &mut AttackInfo, ssc_mult: f64, ssw_mul
 }
 
 fn sealed(sim: &Sim, i: usize) -> bool {
-    sim.chars[i].tags.get(SEALED_FLAG).copied().unwrap_or(0) == 1
+    sim.chars[i].sealed
 }
 fn set_sealed(sim: &mut Sim, i: usize, v: bool) {
-    sim.chars[i].tags.insert(SEALED_FLAG.to_string(), v as i32);
+    sim.chars[i].sealed = v;
 }
 fn unseal_ready(sim: &Sim, i: usize) -> bool {
     sim.chars[i].tags.get(UNSEAL_READY_FLAG).copied().unwrap_or(0) == 1
@@ -663,7 +661,7 @@ fn c2_init(sim: &mut Sim, idx: usize) {
         sim.add_attack_mod(ci, C2_LOVE_BUFF_KEY, -1, false, amount);
     }
 
-    sim.subscribe_apply_attack(C2_KEY, move |sim, _enemy, ae: &mut AttackEvent| {
+    sim.subscribe_apply_attack(C2_KEY, move |_sim, _enemy, ae: &mut AttackEvent| {
         // don't apply elevation to the reaction attack, since the subcomponent
         // contributor attacks each got elevation applied already
         if !tag::is_stellar_direct(ae.info.attack_tag) {
@@ -876,7 +874,6 @@ fn skill_tap(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let src = sim.f;
     sim.set_var(idx, SKILL_SRC_VAR, src as f64);
 
-    let t = char_talent(sim, idx, 1);
     sim.queue_char_task(
         idx,
         Box::new(move |sim| {
@@ -888,8 +885,6 @@ fn skill_tap(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
             ai.mult = T::SKILLTAP[char_talent(sim, idx, 1)];
             let ap = sim.pat_circle_on_player(None, 6.0);
             sim.queue_attack(ai, ap, 0, 0, vec![particle_cb(idx)]);
-            let cur_src = sim.ivar(idx, SKILL_SRC_VAR);
-            let _ = cur_src;
             sim.queue_char_task(idx, Box::new(move |sim| skill_ticker(sim, idx, src)), SKILL_FIRST_TICK_DELAY);
         }),
         SKILL_TAP_HITMARK,
@@ -905,7 +900,6 @@ fn skill_tap(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     a1_on_skill(sim, idx);
     c2_on_skill_love(sim, idx);
     c6_on_skill_love(sim, idx);
-    let _ = t;
 
     Ok(ActionInfo::abil(SKILL_FRAMES, SKILL_FRAMES[DASH], AnimState::Skill))
 }
@@ -996,7 +990,7 @@ fn skill_doom(sim: &mut Sim, idx: usize, unseal: i32) -> Result<ActionInfo, Stri
         ai.icd_tag = icd_tag::ELEMENTAL_ART;
         ai.icd_group = icd_group::DEFAULT;
         ai.mult = T::BURSTHONORSKILL1[t] * (1.0 + c2_mult_bonus(sim, idx));
-        for &mark in marks {
+        for &mark in marks.iter().take(5) {
             sim.queue_attack(ai.clone(), ap.clone(), mark, mark, Vec::new());
         }
     }
@@ -1047,7 +1041,6 @@ fn c6_skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 fn burst_love(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
-    let t = char_talent(sim, idx, 2);
     sim.queue_char_task(
         idx,
         Box::new(move |sim| {
@@ -1068,7 +1061,6 @@ fn burst_love(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.set_var(idx, BURST_SRC_VAR, sim.f as f64);
     sim.consume_energy(idx, 7);
     sim.set_cd(idx, Action::Burst, 18 * 60);
-    let _ = t;
 
     Ok(ActionInfo::abil(BURST_FRAMES, BURST_FRAMES[SKILL], AnimState::Burst))
 }

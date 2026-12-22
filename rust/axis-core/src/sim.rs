@@ -214,6 +214,7 @@ pub struct Char {
     pub time_passed: i32,
     pub remaining_dash_cd: i32,
     pub dash_lockout: bool,
+    pub sealed: bool,
     pub kit: Option<Box<dyn CharacterKit>>,
     pub kit_vars: HashMap<String, f64>,
     pub params: HashMap<String, i32>,
@@ -328,11 +329,13 @@ impl Enemy {
         let d = &self.dura[key];
         d[0].max(d[1]).max(d[2]).max(d[3])
     }
+    /// Go `AuraContains`: any reaction mod key carrying this element with durability
+    /// above zero (so Pyro also matches a burning aura, Frozen matches the frozen aura).
     pub fn has_aura(&self, ele: Element) -> bool {
-        match mod_key::from_element(ele) {
-            Some(k) => self.aura_dura(k) > ZERO_DUR,
-            None => false,
+        if ele == Element::NoElement {
+            return false;
         }
+        (0..mod_key::END).any(|k| mod_key::element_of(k) == ele && self.aura_dura(k) > ZERO_DUR)
     }
 }
 
@@ -2055,7 +2058,7 @@ impl Sim {
                 if self.active == to {
                     return ReadyResult::NoOp;
                 }
-                if self.swap_cd > 0 {
+                if self.swap_cd > 0 || self.chars[to].sealed {
                     self.emit(Event::ActionFailed { char_idx: idx, action, reason: Failure::SwapCD });
                     return ReadyResult::NotReady;
                 }
@@ -2072,12 +2075,18 @@ impl Sim {
                 return res;
             }
         }
+        self.default_next_queue_item_valid(idx, action)
+    }
+
+    /// Go template `NextQueueItemIsValid`: sword and polearm users need a normal attack
+    /// before a charge attack.
+    pub fn default_next_queue_item_valid(&self, idx: usize, action: Action) -> Result<(), String> {
         if action == Action::Charge {
             let c = self.active_char();
             match c.weapon_class {
                 WeaponClass::Sword | WeaponClass::Spear => {
-                    if self.active_char().normal_counter == 0 {
-                        return Err("need to use attack right before charge".into());
+                    if self.chars[idx].normal_counter == 0 {
+                        return Err(crate::runner::DEFAULT_CHARGE_RULE_ERROR.into());
                     }
                 }
                 _ => {}
@@ -2237,6 +2246,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         time_passed: 0,
         remaining_dash_cd: 0,
         dash_lockout: false,
+        sealed: false,
         kit: None,
         kit_vars: HashMap::new(),
         params: cc.params.clone(),

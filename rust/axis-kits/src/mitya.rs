@@ -7,7 +7,7 @@ use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
-use axis_core::stellar::{StellarGadget, STELLAR_CONDUCT_ENABLE_KEY, STELLAR_CONDUCT_SHRED_KEY};
+use axis_core::stellar::{STELLAR_CONDUCT_ENABLE_KEY, STELLAR_CONDUCT_SHRED_KEY};
 use axis_data::talents::mitya as T;
 use axis_gcsl::attr::*;
 
@@ -50,8 +50,6 @@ const C1_KEY: &str = "mitya-c1";
 const C1_ICD_KEY: &str = "mitya-c1-icd";
 const C2_KEY: &str = "mitya-c2";
 const C6_KEY: &str = "mitya-c6";
-/// Go reactable.sscFieldDur (stellar.rs keeps it private).
-const POLESTAR_FIELD_DUR: i32 = 6 * 60;
 
 static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut a = [[0; FRAMES_LEN]; 3];
@@ -170,22 +168,6 @@ fn a4_prism_dur(sim: &Sim, idx: usize) -> i32 {
     if sim.chars[idx].ascension < 4 { 0 } else { 4 * 60 }
 }
 
-/// Go addPrism calls `Reactable.EnsurePolestarField()`; the Rust core only does that
-/// on the reaction path, so refresh an existing field under the player here.
-fn ensure_polestar_field(sim: &mut Sim) {
-    for gi in 0..sim.gadgets.len() {
-        let area = match &sim.gadgets[gi].stellar {
-            Some(StellarGadget::Field(f)) => f.area.clone(),
-            _ => continue,
-        };
-        if !sim.gadgets[gi].alive || !sim.player_in_shape(&area) {
-            continue;
-        }
-        sim.gadgets[gi].duration = POLESTAR_FIELD_DUR;
-        return;
-    }
-}
-
 fn particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy || sim.mod_active(idx, PARTICLE_ICD_KEY) {
@@ -210,7 +192,7 @@ fn prism_ticker(sim: &mut Sim, idx: usize, src: i32) {
 }
 
 fn add_prism(sim: &mut Sim, idx: usize) {
-    ensure_polestar_field(sim);
+    sim.ensure_polestar_field(None);
     let p = prisms(sim, idx) + 1;
     sim.set_var(idx, "prisms", p as f64);
     let max = MAX_PRISM_STACKS + c1_max_prisms(sim, idx);
@@ -395,8 +377,8 @@ fn c2_ticker(sim: &mut Sim, idx: usize, src: i32) {
         if !sim.enemy_has_mod(e, STELLAR_CONDUCT_SHRED_KEY) {
             continue;
         }
-        sim.add_enemy_resist_mod(e, &format!("{C2_KEY}-Cryo"), Element::Cryo, -0.2, 2 * 60, true);
-        sim.add_enemy_resist_mod(e, &format!("{C2_KEY}-Electro"), Element::Electro, -0.2, 2 * 60, true);
+        sim.add_enemy_resist_mod(e, &format!("{C2_KEY}-cryo"), Element::Cryo, -0.2, 2 * 60, true);
+        sim.add_enemy_resist_mod(e, &format!("{C2_KEY}-electro"), Element::Electro, -0.2, 2 * 60, true);
     }
 }
 

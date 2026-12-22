@@ -240,7 +240,9 @@ impl Sim {
         Some(if frozen { self.try_frozen_stellar_conduct(e, ae) } else { self.try_stellar_conduct(e, ae) })
     }
 
-    fn ensure_polestar_field(&mut self, opening: Option<usize>) {
+    /// Go `Reactable.EnsurePolestarField`: refresh the Polestar Field under the player or
+    /// create one. `opening` is the actor of the attack that created a new field.
+    pub fn ensure_polestar_field(&mut self, opening: Option<usize>) {
         let mut nearby: Option<usize> = None;
         for gi in 0..self.gadgets.len() {
             let g = &self.gadgets[gi];

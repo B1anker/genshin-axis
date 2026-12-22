@@ -192,6 +192,10 @@ fn burst_ticker(sim: &mut Sim, idx: usize, src: i32, snap: Snapshot) {
 
     let t = char_talent(sim, idx, 2);
     let mut ai = AttackInfo::new(idx, "Burst", tag::ELEMENTAL_BURST, Element::Electro);
+    ai.icd_tag = icd_tag::ELEMENTAL_BURST;
+    ai.icd_group = icd_group::ALYOSHA_BURST;
+    ai.strike_type = StrikeType::Default;
+    ai.durability = 25.0;
     ai.mult = T::BURST[t];
     let ap = sim.pat_circle_on_player(None, 5.0);
     sim.queue_attack_with_snap(ai, snap.clone(), ap.clone(), 0, Vec::new());
