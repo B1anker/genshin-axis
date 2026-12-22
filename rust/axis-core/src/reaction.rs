@@ -401,11 +401,13 @@ impl Sim {
         (damage, Snapshot { stats: snap_stats, char_lvl: lvl, source_frame: 0, tracing: false, trace_bonuses: Vec::new(), logs: Vec::new() }, terms)
     }
     pub fn react_bonus_sources(&self, idx: usize, ai: &AttackInfo) -> serde_json::Map<String, serde_json::Value> {
+        let mut preview = ai.clone();
+        preview.trace_preview = true;
         let mut out = serde_json::Map::new();
         for m in &self.chars[idx].mods {
             if let ModKind::ReactBonus(f) = &m.kind {
                 if m.active(self.f) {
-                    let v = f(self, idx, ai);
+                    let v = f(self, idx, &preview);
                     if v != 0.0 {
                         out.insert(m.key.clone(), serde_json::json!(v));
                     }

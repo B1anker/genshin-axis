@@ -115,10 +115,12 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits include the Liyue, Inazuma, Sumeru, Fontaine, Natlan,
-  Nod-Krai and Snezhnaya batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs`
-  lists accepted characters. Weapons and sets are limited to those listed in
-  the Rust parser and catalog.
+- Registered kits include the Mondstadt (all 24 characters, including Hexerei
+  support), Liyue, Inazuma, Sumeru, Fontaine, Natlan, Nod-Krai and Snezhnaya
+  batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs` lists accepted characters.
+  Weapons and sets are limited to those listed in the Rust parser and catalog.
+- Mondstadt kits are gated per character by `rust/fixtures/mondstadt-<name>.txt`
+  (`bun test test/rust-prototype.test.ts` discovers every `mondstadt-*.txt`).
 - Sumeru C0 fixtures (`rust/fixtures/sumeru-<key>.txt`) total 27: the base
   fixture for each of the 13 characters plus targeted differential fixtures
   (`cyno-stellar`, `cyno-dash`, `faruzan-aim`, `tighnari-aim`, `sethos-aim`,
@@ -151,10 +153,13 @@ the 3x gate needs an optimization pass before switching engines.
   logs are not emitted, and `character`/`status` counts differ (e.g. 12 vs 222
   `character` logs on team 01; some status extensions differ).
 - New kit approximations (cons 0 only in differential tests): Sucrose A1/A4
-  use public events/stats and only check enemy auras (no generic AbsorbCheck,
-  no Hexerei support); Collei burst ICD is approximated with the public enemy
-  ICD map, and A1/A4 rely on events/tags because some reaction-specific Go
-  events are absent. Cons > 0 paths for the prototype teams are mostly written
+  use public events/stats and only check enemy auras (no generic AbsorbCheck);
+  Collei burst ICD is approximated with the public enemy ICD map, and A1/A4
+  rely on events/tags because some reaction-specific Go events are absent.
+  Player self-auras/self-swirl (Jean, Barbara), non-DendroCore gadget
+  reactables (Amber's Baron Bunny), and `OnPlayerHPDrain`/`OnPlayerHit` hooks
+  (Barbara C6, Diluc C2, Noelle A1, Dahlia C6 revive) are not modeled in
+  `axis-core`. Cons > 0 paths for the prototype teams are mostly written
   but only cons 0 is covered.
 - Chevreuse's skill callbacks are verified against enemy hits; gadget-only
   hits have not yet been exercised in a differential fixture. The Go engine

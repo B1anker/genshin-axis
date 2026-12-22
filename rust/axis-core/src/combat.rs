@@ -176,6 +176,17 @@ pub mod icd_tag {
     pub const BOUNTIFUL_CORE_DAMAGE: u32 = 55;
     pub const NAHIDA_SKILL: u32 = 56;
     pub const NILOU_TRANQUILITY_AURA: u32 = 57;
+    pub const DASH: u32 = 58;
+    pub const KLEE_FIRE_DAMAGE: u32 = 59;
+    pub const LISA_ELECTRO: u32 = 60;
+    pub const MONA_WATER_DAMAGE: u32 = 61;
+    pub const DURIN_BURST_BLACK: u32 = 62;
+    pub const DURIN_BURST_TORNADO: u32 = 63;
+    pub const DURIN_BURST_WHITE: u32 = 64;
+    pub const VARKA_EXTRA_ATTACK_ELEM: u32 = 65;
+    pub const VARKA_EXTRA_ATTACK_WIND: u32 = 66;
+    pub const VARKA_NORMAL_ATTACK_ELEM: u32 = 67;
+    pub const VARKA_NORMAL_ATTACK_WIND: u32 = 68;
 }
 
 pub mod icd_group {
@@ -231,7 +242,14 @@ pub mod icd_group {
     pub const LAYLA: usize = 49;
     pub const NAHIDA_SKILL: usize = 50;
     pub const NILOU: usize = 51;
-    pub const COUNT: usize = 52;
+    pub const AMBER: usize = 52;
+    pub const DILUC: usize = 53;
+    pub const DURIN_BURST_BLACK: usize = 54;
+    pub const DURIN_BURST_WHITE: usize = 55;
+    pub const DURIN_SKILL: usize = 56;
+    pub const FISCHL: usize = 57;
+    pub const VENTI: usize = 58;
+    pub const COUNT: usize = 59;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -288,6 +306,13 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::LAYLA => 180,
         icd_group::NAHIDA_SKILL => 60,
         icd_group::NILOU => 114,
+        icd_group::AMBER => 60,
+        icd_group::DILUC => 300,
+        icd_group::DURIN_BURST_BLACK => 120,
+        icd_group::DURIN_BURST_WHITE => 90,
+        icd_group::DURIN_SKILL => 18,
+        icd_group::FISCHL => 300,
+        icd_group::VENTI => 60,
         _ => 150,
     }
 }
@@ -384,6 +409,33 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         }
         icd_group::NAHIDA_SKILL => {
             if val == 0 { 1.5 } else { 0.0 }
+        }
+        icd_group::AMBER | icd_group::VENTI => {
+            const SEQ: [f64; 24] = [
+                1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+                1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+            ];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::DILUC => {
+            const SEQ: [f64; 30] = [
+                1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+            ];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::FISCHL => {
+            const SEQ: [f64; 32] = [
+                1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+                1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+            ];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::DURIN_BURST_BLACK | icd_group::DURIN_BURST_WHITE | icd_group::DURIN_SKILL => {
+            seq2(val)
         }
         _ => 1.0,
     }

@@ -128,7 +128,27 @@ CHAR_KEYS = [
     "sethos",
     "tighnari",
     "wanderer",
-
+    "albedo",
+    "amber",
+    "barbara",
+    "dahlia",
+    "diluc",
+    "diona",
+    "durin",
+    "eula",
+    "fischl",
+    "jean",
+    "klee",
+    "lisa",
+    "lohen",
+    "mika",
+    "mona",
+    "noelle",
+    "prune",
+    "razor",
+    "rosaria",
+    "varka",
+    "venti",
 ]
 
 WEAPON_KEYS = [

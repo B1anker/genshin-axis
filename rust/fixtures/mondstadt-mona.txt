@@ -1,0 +1,37 @@
+options iteration=1 duration=15 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 pos=0,0 radius=0.75;
+
+mona char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+mona add weapon="apprenticesnotes" refine=1 lvl=70/70;
+mona add set="emblemofseveredfate" count=4;
+mona add stats hp=4780 atk=311 atk%=0.466 cd=0.854 cr=0.641 er=0.518 hydro%=0.466;
+
+fischl char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+fischl add weapon="huntersbow" refine=1 lvl=70/70;
+fischl add set="emblemofseveredfate" count=4;
+fischl add stats hp=4780 atk=311 atk%=0.466 cd=0.854 cr=0.641 er=0.33 electro%=0.466;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+bennett add weapon="dullblade" refine=1 lvl=70/70;
+bennett add set="noblesseoblige" count=4;
+bennett add stats hp=4780 hp%=0.466 er=0.518 atk=311 cr=0.311 cd=0.622 pyro%=0.466;
+
+sucrose char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+sucrose add weapon="apprenticesnotes" refine=1 lvl=70/70;
+sucrose add set="emblemofseveredfate" count=4;
+sucrose add stats hp=4780 atk=311 atk%=0.466 cd=0.854 cr=0.641 er=0.33 em=160 anemo%=0.466;
+
+active mona;
+fischl skill;
+bennett skill, burst;
+sucrose skill;
+mona skill, burst, attack:2, charge, dash;
+bennett skill;
+while 1 {
+  if .mona.burst.ready { mona burst; }
+  if .mona.skill.ready { mona skill[hold=1]; }
+  if .bennett.skill.ready { bennett skill; }
+  if .fischl.skill.ready { fischl skill; }
+  if .sucrose.skill.ready { sucrose skill; }
+  mona attack:2, charge;
+}

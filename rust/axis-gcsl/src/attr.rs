@@ -212,7 +212,7 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 99] = [
+pub const KNOWN_CHARS: [CharMeta; 120] = [
     CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
     CharMeta { key: "xingqiu", aliases: &[] },
     CharMeta { key: "bennett", aliases: &[] },
@@ -312,6 +312,27 @@ pub const KNOWN_CHARS: [CharMeta; 99] = [
     CharMeta { key: "nahida", aliases: &["kusanali", "lesserlordkusanali"] },
     CharMeta { key: "nilou", aliases: &[] },
     CharMeta { key: "wanderer", aliases: &["kabukimono", "kuni", "kunikuzushi", "scara", "scaramouche"] },
+    CharMeta { key: "albedo", aliases: &[] },
+    CharMeta { key: "amber", aliases: &[] },
+    CharMeta { key: "barbara", aliases: &["barb"] },
+    CharMeta { key: "dahlia", aliases: &[] },
+    CharMeta { key: "diluc", aliases: &[] },
+    CharMeta { key: "diona", aliases: &[] },
+    CharMeta { key: "durin", aliases: &[] },
+    CharMeta { key: "eula", aliases: &[] },
+    CharMeta { key: "fischl", aliases: &["amy", "fish"] },
+    CharMeta { key: "jean", aliases: &[] },
+    CharMeta { key: "klee", aliases: &[] },
+    CharMeta { key: "lisa", aliases: &[] },
+    CharMeta { key: "lohen", aliases: &[] },
+    CharMeta { key: "mika", aliases: &[] },
+    CharMeta { key: "mona", aliases: &[] },
+    CharMeta { key: "noelle", aliases: &[] },
+    CharMeta { key: "prune", aliases: &[] },
+    CharMeta { key: "razor", aliases: &[] },
+    CharMeta { key: "rosaria", aliases: &["rosa"] },
+    CharMeta { key: "varka", aliases: &[] },
+    CharMeta { key: "venti", aliases: &[] },
 ];
 
 pub fn canonical_char(name: &str) -> Option<&'static str> {
