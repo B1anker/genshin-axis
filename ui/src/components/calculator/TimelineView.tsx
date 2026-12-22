@@ -607,15 +607,7 @@ const defaultCritExamples: HitExample[] = [
   ['moon', '', 'electro'],
 ]
 
-function CritExample({
-  state,
-  dark,
-  items,
-}: {
-  state: CritState
-  dark: boolean
-  items?: HitExample[]
-}) {
+function CritExample({ state, dark, items }: { state: CritState; dark: boolean; items?: HitExample[] }) {
   const visible = items && items.length > 0 ? items : defaultCritExamples
   return (
     <span className="inline-flex items-center gap-1">
@@ -802,10 +794,13 @@ export function TimelineView({
         const baseShape = s === 'hyperbloom' || s === 'burgeon' ? 'bloom' : s
         hasShapes.add(baseShape)
         if (s === 'bar' && hit.element) barElems.add(hit.element)
-        if (s === 'dot' && !firstDot) firstDot = [hit.element || 'pyro', hit.transformReaction || hit.reaction || 'overload']
+        if (s === 'dot' && !firstDot)
+          firstDot = [hit.element || 'pyro', hit.transformReaction || hit.reaction || 'overload']
         if (s === 'star' && hit.element) starElems.add(hit.element)
         if (s === 'moon') {
-          const rx = hit.reaction || (hit.element === 'dendro' ? 'lunarbloom' : hit.element === 'geo' ? 'lunarcrystallize' : 'lunarcharged')
+          const rx =
+            hit.reaction ||
+            (hit.element === 'dendro' ? 'lunarbloom' : hit.element === 'geo' ? 'lunarcrystallize' : 'lunarcharged')
           if (!moonEntries.has(rx)) moonEntries.set(rx, hit.element || 'electro')
         }
       }
