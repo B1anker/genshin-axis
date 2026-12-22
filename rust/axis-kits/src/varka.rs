@@ -202,6 +202,22 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
+// Go `hexSkillCDReduction`: 1s off the special skill per stack in a 2+ Hexerei party, else 0.5s.
+fn hex_skill_cd_reduction(sim: &Sim, idx: usize) -> i32 {
+    if !crate::hexerei_enabled("varka", &sim.chars[idx].params) {
+        return 30;
+    }
+    let count = sim
+        .chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32;
+    if count < 2 {
+        return 30;
+    }
+    60
+}
+
 fn four_winds_cd_red_cb(idx: usize) -> AttackCallback {
     // Go creates one closure per queued hit (attack.go), each with its own `done`.
     let done = Rc::new(Cell::new(false));
@@ -221,7 +237,8 @@ fn four_winds_cd_red_cb(idx: usize) -> AttackCallback {
         done.set(true);
         let stacks = sim.ivar(idx, "varka_fw_cd_stacks") + 1;
         sim.set_var(idx, "varka_fw_cd_stacks", stacks as f64);
-        sim.reduce_action_cooldown(idx, Action::SpecialSkill, 30);
+        let amt = hex_skill_cd_reduction(sim, idx);
+        sim.reduce_action_cooldown(idx, Action::SpecialSkill, amt);
     }))
 }
 

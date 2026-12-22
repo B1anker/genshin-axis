@@ -18,6 +18,24 @@ const BUBBLE_KEY: &str = "mona-bubble";
 const OMEN_KEY: &str = "omen-debuff";
 const PARTICLE_ICD_KEY: &str = "mona-particle-icd";
 const C6_KEY: &str = "mona-c6";
+const C2_ICD_KEY: &str = "mona-c2-icd";
+const C2_HEXEREI_POST_BURST_CA_KEY: &str = "mona-c2-hexerei-post-burst-ca";
+const C4_KEY: &str = "mona-c4";
+const ASTRAL_GLOW_KEY: &str = "mona-astral-glow";
+const ASTRAL_GLOW_ICD_KEY: &str = "mona-astral-glow-icd";
+const OMEN_REFRESH_ICD_KEY: &str = "mona-omen-refresh-icd";
+const OMEN_REFRESH_CAP: i32 = 4;
+
+/// Go `Player.GetHexereiCount`: party members whose Hexerei mode is on.
+fn hexerei_count(sim: &Sim) -> usize {
+    (0..sim.chars.len())
+        .filter(|&i| crate::hexerei_enabled(&sim.chars[i].key, &sim.chars[i].params))
+        .count()
+}
+
+fn is_hexerei(sim: &Sim, idx: usize) -> bool {
+    crate::hexerei_enabled(&sim.chars[idx].key, &sim.chars[idx].params)
+}
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -190,6 +208,9 @@ fn trigger_bubble_burst(sim: &mut Sim, idx: usize, e: usize) {
     let talent = char_talent(sim, idx, 2);
     let dur = (T::OMENDURATION[talent] * 60.0) as i32;
     sim.enemy_add_status(e, OMEN_KEY, dur, true);
+    if is_hexerei(sim, idx) {
+        sim.enemies[e].tags.insert(OMEN_KEY.to_string(), OMEN_REFRESH_CAP);
+    }
     let mut ai = AttackInfo::new(idx, "Illusory Bubble (Explosion)", tag::ELEMENTAL_BURST, Element::Hydro);
     ai.icd_tag = icd_tag::ELEMENTAL_BURST;
     ai.icd_group = icd_group::DEFAULT;
@@ -200,13 +221,41 @@ fn trigger_bubble_burst(sim: &mut Sim, idx: usize, e: usize) {
     sim.queue_attack(ai, AttackPattern::single_target(key), 1, 1, Vec::new());
 }
 
+// Go `triggerOmenRefresh`: Mona's own Normal/Charged hits extend the Omen
+// debuff by 2s, up to `omenRefreshCap` times (0.5s ICD per target).
+fn trigger_omen_refresh(sim: &mut Sim, idx: usize, e: usize) {
+    if !is_hexerei(sim, idx) {
+        return;
+    }
+    if hexerei_count(sim) < 2 {
+        return;
+    }
+    if !sim.enemy_status_is_active(e, OMEN_KEY) {
+        return;
+    }
+    let count = sim.enemies[e].tags.get(OMEN_KEY).copied().unwrap_or(0);
+    if count <= 0 {
+        return;
+    }
+    if sim.enemy_status_is_active(e, OMEN_REFRESH_ICD_KEY) {
+        return;
+    }
+    sim.enemies[e].tags.insert(OMEN_KEY.to_string(), count - 1);
+    sim.enemy_add_status(e, OMEN_REFRESH_ICD_KEY, 30, true); // 0.5s ICD
+    let omen_exp = sim.enemy_status_expiry(e, OMEN_KEY);
+    let new_dur = omen_exp - sim.f + 2 * 60;
+    sim.enemy_add_status(e, OMEN_KEY, new_dur, true);
+}
+
 fn burst_hook(sim: &mut Sim, idx: usize) {
     sim.subscribe(EV_ENEMY_DAMAGE, "mona-bubble-check", move |sim, ev| {
-        let Event::EnemyDamage { enemy, attack_tag, no_impulse, .. } = ev else {
+        let Event::EnemyDamage { enemy, actor, attack_tag, no_impulse, .. } = ev else {
             return;
         };
         let e = *enemy;
-        // triggerOmenRefresh is Hexerei-only and skipped.
+        if *actor == idx && (*attack_tag == tag::NORMAL || *attack_tag == tag::EXTRA) {
+            trigger_omen_refresh(sim, idx, e);
+        }
         if !sim.enemy_status_is_active(e, BUBBLE_KEY) {
             return;
         }
@@ -222,6 +271,90 @@ fn burst_hook(sim: &mut Sim, idx: usize) {
         // otherwise break on damage
         trigger_bubble_burst(sim, idx, e);
     });
+}
+
+/// Go `hexInit`: while Astral Glow stacks are held, other party members get a
+/// +5%/stack react bonus on Vaporize (which consumes all stacks).
+fn mona_hex_init(sim: &mut Sim, idx: usize) {
+    if !is_hexerei(sim, idx) {
+        return;
+    }
+    if hexerei_count(sim) < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        if ci == idx {
+            continue;
+        }
+        let amount: ReactFn = Box::new(move |sim, _c, info| {
+            if !info.trace_preview && info.amped && info.amp_type == reaction_type::VAPORIZE {
+                return 0.05 * sim.ivar(idx, "mona-astral-glow-stacks") as f64;
+            }
+            0.0
+        });
+        sim.add_react_bonus_mod(ci, "mona-hexerei-astral-glow-vaporize", -1, false, amount);
+    }
+}
+
+/// Go `astralGlowGainCB`: Mona's Charged Attack hits gain an Astral Glow stack
+/// (0.1s ICD, max 3); stacks expire 8s after the last gain.
+fn astral_glow_gain_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy {
+            return;
+        }
+        if !is_hexerei(sim, idx) {
+            return;
+        }
+        if hexerei_count(sim) < 2 {
+            return;
+        }
+        if sim.mod_active(idx, ASTRAL_GLOW_ICD_KEY) {
+            return;
+        }
+        sim.add_status(idx, ASTRAL_GLOW_ICD_KEY, 6, false); // 0.1s ICD
+        let stacks = sim.ivar(idx, "mona-astral-glow-stacks");
+        if stacks < 3 {
+            sim.set_var(idx, "mona-astral-glow-stacks", (stacks + 1) as f64);
+        }
+        let src = sim.f;
+        sim.set_var(idx, "mona-astral-glow-src", src as f64);
+        sim.queue_char_task(idx, Box::new(move |sim| remove_astral_glow_stack(sim, idx, src)), 60 * 8);
+        sim.add_status(idx, ASTRAL_GLOW_KEY, 8 * 60, true);
+    }))
+}
+
+fn remove_astral_glow_stack(sim: &mut Sim, idx: usize, src: i32) {
+    if sim.ivar(idx, "mona-astral-glow-src") != src {
+        return;
+    }
+    if sim.ivar(idx, "mona-astral-glow-stacks") == 0 {
+        return;
+    }
+    sim.set_var(idx, "mona-astral-glow-stacks", 0.0);
+}
+
+/// Go `c2HexereiCB`: Charged Attack hits give the whole party +80 EM for 12s.
+fn c2_hexerei_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if sim.chars[idx].cons < 2 {
+            return;
+        }
+        if !is_hexerei(sim, idx) {
+            return;
+        }
+        if !cb.target_is_enemy {
+            return;
+        }
+        for ci in 0..sim.chars.len() {
+            let amount: StatFn = Box::new(|_, _| {
+                let mut st = new_stats();
+                st[EM] = 80.0;
+                Some(st)
+            });
+            sim.add_stat_mod(ci, "mona-hexerei-c2-em", 12 * 60, true, EM, false, amount, None);
+        }
+    }))
 }
 
 // everyone gains a dmg bonus against targets with bubble or omen
@@ -257,12 +390,24 @@ fn c1_init(sim: &mut Sim, idx: usize) {
         // delay by 1 so the triggering attack itself is not boosted
         sim.add_task(
             Box::new(move |sim| {
-                let amount: ReactFn = Box::new(|_sim, _ci, info| match info.attack_tag {
-                    // Hydro Swirl / Electro-Charged
-                    tag::SWIRL_HYDRO | tag::EC_DAMAGE => 0.15,
-                    // Vaporize
-                    _ if info.amped && info.amp_type == reaction_type::VAPORIZE => 0.15,
-                    _ => 0.0,
+                let amount: ReactFn = Box::new(move |sim, ci, info| {
+                    let mut m = 0.15;
+                    // After Hex: off-field triggers boost the bonus to 160%.
+                    if is_hexerei(sim, idx) && sim.active != ci {
+                        m *= 1.6;
+                    }
+                    match info.attack_tag {
+                        // Hydro Swirl / Electro-Charged / Lunar-Charged / Lunar-Crystallize
+                        tag::SWIRL_HYDRO
+                        | tag::EC_DAMAGE
+                        | tag::REACTION_LUNAR_CHARGE
+                        | tag::DIRECT_LUNAR_CHARGED
+                        | tag::REACTION_LUNAR_CRYSTALLIZE
+                        | tag::DIRECT_LUNAR_CRYSTALLIZE => m,
+                        // Vaporize
+                        _ if info.amped && info.amp_type == reaction_type::VAPORIZE => m,
+                        _ => 0.0,
+                    }
                 });
                 sim.add_react_bonus_mod(actor, "mona-c1", 8 * 60, true, amount);
             }),
@@ -285,15 +430,15 @@ fn c2_init(sim: &mut Sim, idx: usize) {
         if *attack_tag != tag::NORMAL {
             return;
         }
-        // Go's Hexerei mode (default-on) adds a guaranteed followup for 5s after burst;
-        // that path is skipped, so only the 20% chance applies.
-        if sim.rng.float64() > 0.2 {
+        // After Hex: for 5s after the burst the followup CA is guaranteed.
+        if !sim.mod_active(idx, C2_HEXEREI_POST_BURST_CA_KEY) && sim.rng.float64() > 0.2 {
             return;
         }
-        if sim.mod_active(idx, "mona-c2-icd") {
+        if sim.mod_active(idx, C2_ICD_KEY) {
             return;
         }
-        sim.add_status(idx, "mona-c2-icd", 5 * 60, true);
+        sim.delete_mod(idx, C2_HEXEREI_POST_BURST_CA_KEY);
+        sim.add_status(idx, C2_ICD_KEY, 5 * 60, true);
         let trg = *enemy;
         do_ca(sim, idx, trg, 53);
     });
@@ -304,16 +449,33 @@ fn c4_init(sim: &mut Sim, idx: usize) {
         return;
     }
     for ci in 0..sim.chars.len() {
+        let hex = is_hexerei(sim, idx) && crate::hexerei_enabled(&sim.chars[ci].key, &sim.chars[ci].params);
         let amount: AttackFn = Box::new(move |sim, _ci, _info, target_key, is_enemy| {
             if !is_enemy || !target_in_omen_or_bubble(sim, target_key) {
                 return None;
             }
             let mut st = new_stats();
             st[CR] = 0.15;
+            // After Hex: Hexerei party members also get +15% CD.
+            if hex {
+                st[CD] = 0.15;
+            }
             Some(st)
         });
-        sim.add_attack_mod(ci, "mona-c4", -1, false, amount);
+        sim.add_attack_mod(ci, C4_KEY, -1, false, amount);
     }
+    // workaround for giving lunarcharge and lunarcrystallize the 15% CR (and
+    // 15% CD for Hexerei attackers) on the shared contribution
+    sim.subscribe_special_contrib("mona-c4-lunar-reaction", move |sim, enemy, ae| {
+        if !sim.enemy_status_is_active(enemy, BUBBLE_KEY) && !sim.enemy_status_is_active(enemy, OMEN_KEY) {
+            return;
+        }
+        ae.snapshot.stats[CR] += 0.15;
+        let actor = ae.info.actor_index;
+        if is_hexerei(sim, idx) && crate::hexerei_enabled(&sim.chars[actor].key, &sim.chars[actor].params) {
+            ae.snapshot.stats[CD] += 0.15;
+        }
+    });
 }
 
 fn c6_ticker(sim: &mut Sim, idx: usize, src: i32) {
@@ -362,6 +524,49 @@ fn c6_start_ticker(sim: &mut Sim, idx: usize) {
     sim.queue_char_task(idx, Box::new(move |sim| c6_ticker(sim, idx, src)), 59);
 }
 
+/// Go `c6NearbyOmenTicker` (Hexerei C6): every 0.3s check for enemies with
+/// Omen/Bubble nearby; while any are present the C6 stack ticker keeps running
+/// even if Mona is not dashing.
+fn c6_nearby_omen_ticker(sim: &mut Sim, idx: usize) {
+    sim.queue_char_task(idx, Box::new(move |sim| c6_nearby_omen_ticker(sim, idx)), 18);
+    let pat = sim.pat_circle_on_player(None, 15.0);
+    let mut nearby = false;
+    for e in sim.enemies_within_area(&pat) {
+        if sim.enemy_status_is_active(e, OMEN_KEY) || sim.enemy_status_is_active(e, BUBBLE_KEY) {
+            nearby = true;
+            break;
+        }
+    }
+    if nearby {
+        sim.set_var(idx, "mona-c6-nearby-omen", 1.0);
+        c6_start_ticker(sim, idx);
+        return;
+    }
+    sim.set_var(idx, "mona-c6-nearby-omen", 0.0);
+    if sim.active != idx || sim.anim_state != AnimState::Dash {
+        // cancel c6 ticker when both conditions are false
+        sim.set_var(idx, "mona-c6-src", -1.0);
+    }
+}
+
+/// Go `c6HexInit`: while Hexerei C6 is on, Mona's Charged Attacks on Omen/Bubble
+/// targets deal double damage.
+fn c6_hex_ca_hook(sim: &Sim, idx: usize, atk: &mut AttackInfo, e: usize) {
+    if sim.chars[idx].cons < 6 {
+        return;
+    }
+    if !is_hexerei(sim, idx) {
+        return;
+    }
+    if atk.attack_tag != tag::EXTRA {
+        return;
+    }
+    if !sim.enemy_status_is_active(e, OMEN_KEY) && !sim.enemy_status_is_active(e, BUBBLE_KEY) {
+        return;
+    }
+    atk.mult *= 2.0;
+}
+
 fn do_ca(sim: &mut Sim, idx: usize, target: usize, delay: i32) {
     let talent = char_talent(sim, idx, 0);
     let mut ai = AttackInfo::new(idx, "Charge Attack", tag::EXTRA, Element::Hydro);
@@ -373,7 +578,13 @@ fn do_ca(sim: &mut Sim, idx: usize, target: usize, delay: i32) {
     let e = &sim.enemies[target];
     let dir = calc_direction(sim.player_pos, e.pos);
     let ap = AttackPattern::new_circle(e.pos, 3.0, dir, 360.0);
-    sim.queue_attack(ai, ap, delay, delay, vec![c6_ca_reset_cb(idx)]);
+    sim.queue_attack(
+        ai,
+        ap,
+        delay,
+        delay,
+        vec![c6_ca_reset_cb(idx), astral_glow_gain_cb(idx), c2_hexerei_cb(idx)],
+    );
 }
 
 fn dash_length(body: &str) -> i32 {

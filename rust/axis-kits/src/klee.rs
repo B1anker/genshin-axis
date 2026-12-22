@@ -18,6 +18,12 @@ const A1_SPARK_KEY: &str = "a1-spark";
 const A4_ICD_KEY: &str = "klee-a4-icd";
 const BURST_KEY: &str = "klee-burst";
 
+// Hexerei: Secret Rite boom badges (Go asc.go)
+const BOOM_BADGE_BURST_KEY: &str = "boombadge-burst";
+const BOOM_BADGE_NORMAL_KEY: &str = "boombadge-normal";
+const BOOM_BADGE_SKILL_KEY: &str = "boombadge-skill";
+const BOOM_BADGE_MULT: [f64; 4] = [1.0, 1.15, 1.3, 1.5];
+
 const ATTACK_HITMARKS: [i32; 3] = [15, 21, 34];
 const ATTACK_HITMARKS_LAG: [i32; 3] = [24, 30, 43];
 const ATTACK_POISE_DMG: [f64; 3] = [65.0, 65.0, 130.0];
@@ -109,6 +115,30 @@ const BURST_FRAMES: [i32; FRAMES_LEN] = {
     t
 };
 
+/// Go `Player.GetHexereiCount`: team members with their Hexerei mode on.
+fn hex_count(sim: &Sim) -> i32 {
+    sim.chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32
+}
+
+fn hex_mode(sim: &Sim, idx: usize) -> bool {
+    crate::hexerei_enabled("klee", &sim.chars[idx].params)
+}
+
+/// Go `getBoomBadgeStacks` / `getBoomBadgeMult`: charged attack multiplier from the
+/// three boom badge statuses.
+fn boom_badge_mult(sim: &Sim, idx: usize) -> f64 {
+    if !sim.mod_active(idx, A1_SPARK_KEY) {
+        return 1.0;
+    }
+    let count = sim.mod_active(idx, BOOM_BADGE_NORMAL_KEY) as i32
+        + sim.mod_active(idx, BOOM_BADGE_SKILL_KEY) as i32
+        + sim.mod_active(idx, BOOM_BADGE_BURST_KEY) as i32;
+    BOOM_BADGE_MULT[count as usize]
+}
+
 // A1: Jumpy Dumpty and Normal Attacks have a 50% chance to grant an Explosive Spark.
 fn a1_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
@@ -135,9 +165,10 @@ fn add_spark(sim: &mut Sim, idx: usize) {
     }
     let previous = sim.ivar(idx, "klee-a1-stacks");
     let next = previous + 1;
-    // non-hexerei Klee can hold at most 1 spark
-    if next > 1 {
-        sim.set_var(idx, "klee-a1-stacks", 1.0);
+    // Hexerei Klee can hold up to 3 sparks, otherwise 1
+    let max = if hex_mode(sim, idx) { 3 } else { 1 };
+    if next > max {
+        sim.set_var(idx, "klee-a1-stacks", max as f64);
         return;
     }
     sim.set_var(idx, "klee-a1-stacks", next as f64);
@@ -223,30 +254,78 @@ fn apply_spark(sim: &mut Sim, idx: usize, ai: &mut AttackInfo) -> Snapshot {
         src.column = DMG_P;
         snap.trace_bonuses.push(src);
     }
-    // cons<6 always consumes the spark
-    let stacks = sim.ivar(idx, "klee-a1-stacks") - 1;
-    sim.set_var(idx, "klee-a1-stacks", stacks as f64);
-    if stacks == 0 {
-        sim.delete_mod(idx, A1_SPARK_KEY);
+    // cons<6 always consumes the spark; C6 Hexerei has a 50% chance not to
+    let consume =
+        sim.chars[idx].cons < 6 || (hex_mode(sim, idx) && hex_count(sim) > 1 && sim.rng.float64() < 0.5);
+    if consume {
+        let stacks = sim.ivar(idx, "klee-a1-stacks") - 1;
+        sim.set_var(idx, "klee-a1-stacks", stacks as f64);
+        if stacks == 0 {
+            sim.delete_mod(idx, A1_SPARK_KEY);
+        }
     }
     snap
 }
 
-// C4: blows up when leaving the field during the burst (or when it ends, hexerei only).
+// C4: blows up when leaving the field during the burst (or when it ends, hexerei only);
+// doubled while klee is active in Hexerei mode.
 fn trigger_c4(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].cons < 4 {
         return;
     }
+    let active_mult = if hex_mode(sim, idx) && sim.active == idx { 2.0 } else { 1.0 };
     let mut ai = AttackInfo::new(idx, "Sparkly Explosion (C4)", tag::NONE, Element::Pyro);
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
     ai.durability = 50.0;
-    ai.mult = 5.55;
+    ai.mult = 5.55 * active_mult;
     ai.can_be_defense_halted = true;
     ai.is_deployable = true;
     let ap = sim.pat_circle_on_player(None, 5.0);
     sim.queue_attack(ai, ap, 0, 0, Vec::new());
+}
+
+// Hexerei: Secret Rite — the third normal attack (or a C6 chance on N1/N2) consumes a
+// spark for an extra coordinated charge (Go queueCoordinatedCharge).
+fn queue_coordinated_charge(sim: &mut Sim, idx: usize) {
+    let delay = 30;
+    let travel = 10;
+    sim.add_task(
+        Box::new(move |sim| {
+            let talent = char_talent(sim, idx, 0);
+            let mut ai = AttackInfo::new(idx, "Charge", tag::EXTRA, Element::Pyro);
+            ai.icd_tag = icd_tag::NONE;
+            ai.icd_group = icd_group::DEFAULT;
+            ai.strike_type = StrikeType::Blunt;
+            ai.poise_dmg = 180.0;
+            ai.durability = 25.0;
+            ai.mult = T::CHARGE[talent] * boom_badge_mult(sim, idx);
+            let snap = apply_spark(sim, idx, &mut ai);
+            ai.abil += " (Coordinated)";
+            let ap = sim.pat_circle_player_to_primary(3.0);
+            let cbs = if sim.chars[idx].ascension >= 4 { vec![a4_cb(idx)] } else { Vec::new() };
+            sim.queue_attack_with_snap(ai, snap, ap, travel, cbs);
+        }),
+        delay,
+    );
+    klee_c1(sim, idx, delay - travel);
+}
+
+// Go ResetNormalCounter override: in Hexerei mode with 2+ members and the burst up,
+// klee's normal attack sequence is not reset (only while she is on-field).
+fn restore_normal_counter(sim: &mut Sim, idx: usize) {
+    if !hex_mode(sim, idx) || hex_count(sim) <= 1 {
+        return;
+    }
+    if sim.active != idx {
+        return;
+    }
+    if sim.core_status_duration(BURST_KEY) <= 0 {
+        return;
+    }
+    let saved = sim.ivar(idx, "klee-saved-nc");
+    sim.chars[idx].normal_counter = saved;
 }
 
 fn min_can_queue(frames: &[i32; FRAMES_LEN]) -> i32 {
@@ -275,13 +354,45 @@ impl CharacterKit for KleeKit {
         cd.charges = 2;
         sim.set_var(idx, "klee-a1-stacks", 0.0);
         sim.set_var(idx, "klee-c1-chance", 0.0);
-        // clear klee burst when she leaves the field and handle c4
+        sim.set_var(idx, "klee-saved-nc", 0.0);
+        // Go hexereiInit: boom badges on klee's own normal/skill/burst hits while
+        // on-field (Go OnEnemyHit hook, only armed in Hexerei teams)
+        if hex_mode(sim, idx) && hex_count(sim) >= 2 {
+            sim.subscribe(EV_ENEMY_HIT, "klee-boombadge", move |sim, ev| {
+                let Event::EnemyHit { actor, attack_tag, .. } = ev else {
+                    return;
+                };
+                if *actor != idx || sim.active != idx {
+                    return;
+                }
+                match *attack_tag {
+                    tag::NORMAL => sim.add_status(idx, BOOM_BADGE_NORMAL_KEY, 60 * 20, true),
+                    tag::ELEMENTAL_ART => sim.add_status(idx, BOOM_BADGE_SKILL_KEY, 60 * 20, true),
+                    tag::ELEMENTAL_BURST => sim.add_status(idx, BOOM_BADGE_BURST_KEY, 60 * 20, true),
+                    _ => {}
+                }
+            });
+        }
+        // Go swap: ResetAllNormalCounter runs first (klee may restore her saved
+        // counter when swapping in with the burst up), then onExitField clears the
+        // burst and fires C4.
         sim.subscribe(EV_CHARACTER_SWAP, "klee-exit", move |sim, _ev| {
+            restore_normal_counter(sim, idx);
             if sim.core_status_duration(BURST_KEY) <= 0 {
                 return;
             }
             sim.delete_core_status(BURST_KEY);
             trigger_c4(sim, idx);
+        });
+        // Go ResetAllNormalCounter after every non-attack ability (Go exec.go)
+        sim.subscribe(EV_ACTION_EXEC, "klee-reset-nc", move |sim, ev| {
+            let Event::ActionExec { action, .. } = ev else {
+                return;
+            };
+            if *action == Action::Attack {
+                return;
+            }
+            restore_normal_counter(sim, idx);
         });
         Ok(())
     }
@@ -361,7 +472,17 @@ impl CharacterKit for KleeKit {
                         f(sim);
                     }
                 });
+                // Hexerei: Secret Rite — N3 consumes a spark for a coordinated charge;
+                // C6 gives N1/N2 a 40% chance as well
+                if hex_mode(sim, idx) && hex_count(sim) > 1 && sim.mod_active(idx, A1_SPARK_KEY) {
+                    let coordinated =
+                        n == 2 || (sim.chars[idx].cons == 6 && n < 2 && sim.rng.float64() < 0.4);
+                    if coordinated {
+                        queue_coordinated_charge(sim, idx);
+                    }
+                }
                 advance_normal(sim, idx);
+                sim.set_var(idx, "klee-saved-nc", sim.chars[idx].normal_counter as f64);
                 Ok(info)
             }
             Action::Charge => {
@@ -381,7 +502,7 @@ impl CharacterKit for KleeKit {
                         ai.strike_type = StrikeType::Blunt;
                         ai.poise_dmg = 180.0;
                         ai.durability = 25.0;
-                        ai.mult = T::CHARGE[talent];
+                        ai.mult = T::CHARGE[talent] * boom_badge_mult(sim, idx);
                         let snap = apply_spark(sim, idx, &mut ai);
                         let ap = sim.pat_circle_player_to_primary(3.0);
                         let cbs = if sim.chars[idx].ascension >= 4 { vec![a4_cb(idx)] } else { Vec::new() };
@@ -475,6 +596,11 @@ impl CharacterKit for KleeKit {
                 ai.can_be_defense_halted = true;
                 ai.is_deployable = true;
 
+                // Hexerei: burst resets the saved normal counter so N1Q is reset
+                if hex_mode(sim, idx) && hex_count(sim) > 1 {
+                    sim.set_var(idx, "klee-saved-nc", 0.0);
+                }
+
                 // lasts 10 seconds, starts after 2.2 seconds or so
                 sim.add_core_status(BURST_KEY, 600 + BURST_START);
 
@@ -524,6 +650,19 @@ impl CharacterKit for KleeKit {
                     );
                 }
 
+                // Hexerei: when the burst duration ends (while klee is active) C4 blows up
+                if sim.chars[idx].cons >= 4 && hex_mode(sim, idx) {
+                    sim.add_task(
+                        Box::new(move |sim| {
+                            // check to make sure it hasn't already exploded due to exiting field
+                            if sim.active == idx {
+                                trigger_c4(sim, idx);
+                            }
+                        }),
+                        600 + BURST_START,
+                    );
+                }
+
                 // every 3 seconds add energy if c6
                 if sim.chars[idx].cons >= 6 {
                     let mut i = BURST_START + 180;
@@ -545,15 +684,24 @@ impl CharacterKit for KleeKit {
                         );
                         i += 180;
                     }
-                    // add 10% pyro for 25s
+                    // add 10% pyro for 25s (50% for active hexerei klee)
                     for ci in 0..sim.chars.len() {
-                        let amount: StatFn = Box::new(|_, _| {
+                        let amount: StatFn = Box::new(move |sim, x| {
                             let mut st = new_stats();
-                            st[PYRO_P] = 0.1;
+                            st[PYRO_P] = if sim.active == x && hex_mode(sim, idx) && hex_count(sim) > 1 {
+                                0.5
+                            } else {
+                                0.1
+                            };
                             Some(st)
                         });
                         sim.add_stat_mod(ci, "klee-c6", 1500, true, PYRO_P, false, amount, None);
                     }
+                }
+
+                // TODO: delay?
+                if hex_mode(sim, idx) {
+                    add_spark(sim, idx);
                 }
 
                 // c1 procs before the burst gadget is created, so it snaps

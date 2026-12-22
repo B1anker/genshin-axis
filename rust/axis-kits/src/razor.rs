@@ -78,6 +78,64 @@ const BURST_KEY: &str = "razor-q";
 const SIGIL_KEY: &str = "razor-sigil";
 const PRESS_PARTICLE_ICD_KEY: &str = "razor-press-particle-icd";
 const HOLD_PARTICLE_ICD_KEY: &str = "razor-hold-particle-icd";
+const HEXEREI_C6_BUFF_KEY: &str = "razor-hexerei-c6-buff";
+const HEXEREI_ICD_KEY: &str = "razor-hexerei-icd";
+
+/// Go `Player.GetHexereiCount`: party members whose Hexerei mode is on.
+fn hexerei_count(sim: &Sim) -> usize {
+    (0..sim.chars.len())
+        .filter(|&i| crate::hexerei_enabled(&sim.chars[i].key, &sim.chars[i].params))
+        .count()
+}
+
+fn is_hexerei(sim: &Sim, idx: usize) -> bool {
+    crate::hexerei_enabled(&sim.chars[idx].key, &sim.chars[idx].params)
+}
+
+/// Go `c6HexereiMod` (cons.go): +10% CR / +50% CD for 15s whenever sigils are
+/// cleared or Thunder Fall fires while Hexerei is on; no cons or party check.
+fn c6_hexerei_mod(sim: &mut Sim, idx: usize) {
+    if !is_hexerei(sim, idx) {
+        return;
+    }
+    let amount: StatFn = Box::new(|_, _| {
+        let mut st = new_stats();
+        st[CR] = 0.1;
+        st[CD] = 0.5;
+        Some(st)
+    });
+    sim.add_stat_mod(idx, HEXEREI_C6_BUFF_KEY, 15 * 60, false, NO_STAT, false, amount, None);
+}
+
+/// Go `thunderFallCB` (asc.go): sigil overflow in Hexerei mode strikes
+/// "Surge of Lightning" and restores energy.
+fn thunder_fall_cb(sim: &mut Sim, idx: usize) {
+    if !is_hexerei(sim, idx) {
+        return;
+    }
+    if hexerei_count(sim) < 2 {
+        return;
+    }
+    if sim.mod_active(idx, HEXEREI_ICD_KEY) {
+        return;
+    }
+    c6_hexerei_mod(sim, idx);
+    let mut ai = AttackInfo::new(idx, "Surge of Lightning", tag::NONE, Element::Electro);
+    ai.icd_tag = icd_tag::NONE;
+    ai.icd_group = icd_group::DEFAULT;
+    ai.strike_type = StrikeType::Default;
+    ai.durability = 25.0;
+    ai.mult = 1.5;
+    let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 2.0)), 5.0);
+    sim.add_status(idx, HEXEREI_ICD_KEY, 60 + 74, false);
+    sim.queue_attack(ai, ap, 0, 37, Vec::new());
+    sim.add_task(
+        Box::new(move |sim| {
+            sim.add_energy(idx, "razor-surge-of-lightning", 7.0);
+        }),
+        74,
+    );
+}
 
 fn a1_cd_reduction(sim: &Sim, idx: usize, cd: i32) -> i32 {
     if sim.chars[idx].ascension < 1 {
@@ -121,13 +179,14 @@ fn add_sigil_cb(idx: usize) -> AttackCallback {
             return;
         }
         done.set(true);
+        let gained = if is_hexerei(sim, idx) && sim.chars[idx].cons >= 6 { 3 } else { 1 };
         if !sim.mod_active(idx, SIGIL_KEY) {
             sim.set_var(idx, "razor-sigils", 0.0);
         }
-        let mut sigils = sim.ivar(idx, "razor-sigils") + 1;
+        let mut sigils = sim.ivar(idx, "razor-sigils") + gained;
         if sigils > 3 {
             sigils = 3;
-            // thunderFallCB only triggers in hexerei mode
+            thunder_fall_cb(sim, idx);
         }
         sim.set_var(idx, "razor-sigils", sigils as f64);
         let er = sigils as f64 * 0.2;
@@ -149,7 +208,7 @@ fn clear_sigil(sim: &mut Sim, idx: usize) {
     if sigils > 0 {
         sim.add_energy(idx, "razor", sigils as f64 * 5.0);
         sim.set_var(idx, "razor-sigils", 0.0);
-        // c6HexereiMod only applies in hexerei mode
+        c6_hexerei_mod(sim, idx);
         sim.delete_mod(idx, SIGIL_KEY);
     }
 }
@@ -278,8 +337,8 @@ impl CharacterKit for RazorKit {
                 sim.add_stat_mod(idx, "razor-c1", 8 * 60, true, DMG_P, false, amount, None);
             });
         }
-        // C2: +10% CR against opponents below 30% HP (damage mode only); the
-        // OnSpecialReactionContrib half has no core event and is not ported.
+        // C2: +10% CR against opponents below 30% HP (damage mode only), also
+        // applied to lunar/stellar reaction contributions via the snapshot.
         if sim.chars[idx].cons >= 2 && sim.flags.damage_mode {
             let amount: AttackFn = Box::new(move |sim, _ci, _info: &AttackInfo, target_key, is_enemy| {
                 if !is_enemy {
@@ -295,6 +354,21 @@ impl CharacterKit for RazorKit {
                 }
             });
             sim.add_attack_mod(idx, "razor-c2", -1, false, amount);
+        }
+        if sim.chars[idx].cons >= 2 {
+            sim.subscribe_special_contrib("razor-c2-on-special-reaction", move |sim, enemy, ae| {
+                if !sim.flags.damage_mode {
+                    return;
+                }
+                let max_hp = sim.enemies[enemy].max_hp;
+                if max_hp <= 0.0 || sim.enemies[enemy].hp / max_hp >= 0.3 {
+                    return;
+                }
+                if ae.info.actor_index != idx {
+                    return;
+                }
+                ae.snapshot.stats[CR] += 0.1;
+            });
         }
         Ok(())
     }

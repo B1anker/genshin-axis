@@ -196,9 +196,9 @@ fn skill_heal_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-// C4: Breastplate explodes for 400% ATK Geo DMG when it expires.
-// The core cannot notify kits about shield damage/overwrite, so only the
-// natural expiry is handled here.
+// C4: Breastplate explodes for 400% ATK Geo DMG when it is overwritten by a
+// recast or when it expires naturally (Go noelleShield.OnOverwrite/OnExpire;
+// the damage-triggered break has no enemy-to-player damage in this engine).
 fn explode_shield(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "noelle-shield-timer", 0.0);
     let mut ai = AttackInfo::new(idx, "Breastplate (C4)", tag::ELEMENTAL_ART, Element::Geo);
@@ -504,9 +504,14 @@ impl CharacterKit for NoelleKit {
                 ai.can_be_defense_halted = true;
                 let snap = snap_for(sim, idx, &mut ai);
 
-                // add shield first
+                // add shield first; C4 explodes the old Breastplate on overwrite
                 let def_factor = stats_total_def(&snap.stats);
                 let shield_hp = T::SHIELDFLAT[talent] + T::SHIELDDEF[talent] * def_factor;
+                let on_overwrite = if sim.chars[idx].cons >= 4 {
+                    Some(Box::new(move |sim: &mut Sim| explode_shield(sim, idx)) as Box<dyn FnOnce(&mut Sim)>)
+                } else {
+                    None
+                };
                 sim.add_shield(Shield {
                     owner: idx,
                     target: -1,
@@ -516,7 +521,7 @@ impl CharacterKit for NoelleKit {
                     ele: Element::Geo,
                     hp: shield_hp,
                     expires: sim.f + 720,
-                    on_overwrite: None,
+                    on_overwrite,
                 });
 
                 sim.set_var(idx, "noelle-shield-timer", (sim.f + 720) as f64);

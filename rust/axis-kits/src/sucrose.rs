@@ -126,18 +126,69 @@ fn c4_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn sucrose_c6(sim: &mut Sim, ele: Element) {
+fn sucrose_c6(sim: &mut Sim, idx: usize, ele: Element) {
     let stat = ele.dmg_stat();
     if stat == NO_STAT {
         return;
     }
     for ci in 0..sim.chars.len() {
+        let hex = crate::hexerei_enabled(&sim.chars[ci].key, &sim.chars[ci].params);
         let amount: StatFn = Box::new(move |_, _| {
             let mut st = new_stats();
-            st[stat] = 0.20;
+            st[stat] = 0.20 + if hex { 0.085714 } else { 0.0 };
             Some(st)
         });
         sim.add_stat_mod(ci, "sucrose-c6", 600, true, stat, false, amount, None);
+    }
+}
+
+/// Go `Player.GetHexereiCount`: party members whose Hexerei mode is on.
+fn hexerei_count(sim: &Sim) -> usize {
+    (0..sim.chars.len())
+        .filter(|&i| crate::hexerei_enabled(&sim.chars[i].key, &sim.chars[i].params))
+        .count()
+}
+
+fn hex_on_skill(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled(&sim.chars[idx].key, &sim.chars[idx].params) {
+        return;
+    }
+    if hexerei_count(sim) < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        let amount: AttackFn = Box::new(|_sim, _ci, info: &AttackInfo, _tk, _is| match info.attack_tag {
+            tag::NORMAL | tag::EXTRA | tag::PLUNGE | tag::ELEMENTAL_ART | tag::ELEMENTAL_ART_HOLD | tag::ELEMENTAL_BURST => {
+                let mut st = new_stats();
+                st[DMG_P] = 0.0571428;
+                Some(st)
+            }
+            _ => None,
+        });
+        sim.add_attack_mod(ci, "sucrose-hexerei-skill", 15 * 60, true, amount);
+    }
+}
+
+fn hex_on_burst(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled(&sim.chars[idx].key, &sim.chars[idx].params) {
+        return;
+    }
+    if hexerei_count(sim) < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        if !crate::hexerei_enabled(&sim.chars[ci].key, &sim.chars[ci].params) {
+            continue;
+        }
+        let amount: AttackFn = Box::new(|_sim, _ci, info: &AttackInfo, _tk, _is| match info.attack_tag {
+            tag::NORMAL | tag::EXTRA | tag::PLUNGE | tag::ELEMENTAL_ART | tag::ELEMENTAL_ART_HOLD | tag::ELEMENTAL_BURST => {
+                let mut st = new_stats();
+                st[DMG_P] = 0.0714285;
+                Some(st)
+            }
+            _ => None,
+        });
+        sim.add_attack_mod(ci, "sucrose-hexerei-burst", 20 * 60, true, amount);
     }
 }
 
@@ -157,13 +208,13 @@ fn schedule_absorb_check(
                 return;
             }
             let ele = sim.absorb_check(idx, &pat, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]);
-            if ele != Element::NoElement {
-                absorb.set(ele);
-                if sim.chars[idx].cons >= 6 {
-                    sucrose_c6(sim, ele);
+                if ele != Element::NoElement {
+                    absorb.set(ele);
+                    if sim.chars[idx].cons >= 6 {
+                        sucrose_c6(sim, idx, ele);
+                    }
+                    return;
                 }
-                return;
-            }
             schedule_absorb_check(sim, idx, absorb, pat, count + 1, maxcount, 18);
         }),
         delay,
@@ -306,6 +357,7 @@ impl CharacterKit for SucroseKit {
                 let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 5.0)), 6.0);
                 sim.queue_attack(ai, ap, 0, 42, vec![skill_a4_cb(idx), particle_cb(idx)]);
                 sim.set_cd_with_delay(idx, Action::Skill, 900, 9);
+                hex_on_skill(sim, idx);
                 Ok(ActionInfo::abil(SKILL_FRAMES, SKILL_FRAMES[DASH], AnimState::Skill))
             }
             Action::Burst => {
@@ -373,6 +425,7 @@ impl CharacterKit for SucroseKit {
                 }
                 sim.set_cd_with_delay(idx, Action::Burst, 1200, 18);
                 sim.consume_energy(idx, 21);
+                hex_on_burst(sim, idx);
                 Ok(ActionInfo::abil(BURST_FRAMES, BURST_FRAMES[DASH], AnimState::Burst))
             }
             other => make_ability(other),

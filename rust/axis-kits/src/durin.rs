@@ -135,6 +135,36 @@ fn total_atk(sim: &Sim, idx: usize) -> f64 {
     stats_total_atk(&sim.snapshot_stats(idx))
 }
 
+/// Go `Player.GetHexereiCount`: team members with their Hexerei mode on.
+fn hex_count(sim: &Sim) -> i32 {
+    sim.chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32
+}
+
+/// Go `hexereiA1Bonus`: 1.75 in Hexerei mode with 2+ Hexerei team members.
+fn hexerei_a1_bonus(sim: &Sim, idx: usize) -> f64 {
+    if !crate::hexerei_enabled("durin", &sim.chars[idx].params) {
+        return 1.0;
+    }
+    if hex_count(sim) < 2 {
+        return 1.0;
+    }
+    1.75
+}
+
+/// Go `c4c1ConsumeMult`: C4 gives C1 stacks a 30% chance not to be consumed.
+fn c4c1_consume_mult(sim: &mut Sim, idx: usize) -> i32 {
+    if sim.chars[idx].cons < 4 {
+        return 1;
+    }
+    if sim.rng.float64() < 0.3 {
+        return 0;
+    }
+    1
+}
+
 fn a4_dmg(sim: &mut Sim, idx: usize) -> f64 {
     if sim.chars[idx].ascension < 4 {
         return 1.0;
@@ -232,7 +262,13 @@ fn a1_on_burst(sim: &mut Sim, idx: usize, is_white: bool) {
         sim.delete_mod(idx, A1_BLACK_KEY);
         return;
     }
-    let amount: ReactFn = Box::new(|_sim, _ci, info| if info.amped { 0.40 } else { 0.0 });
+    let amount: ReactFn = Box::new(move |sim, _ci, info| {
+        if info.amped {
+            0.40 * hexerei_a1_bonus(sim, idx)
+        } else {
+            0.0
+        }
+    });
     sim.add_react_bonus_mod(idx, A1_BLACK_KEY, BURST_DURATION, true, amount);
 }
 
@@ -435,8 +471,9 @@ fn subscribe_a1(sim: &mut Sim, idx: usize) {
             if !sim.mod_active(idx, BURST_KEY_WHITE) {
                 return;
             }
+            let shred = -0.20 * hexerei_a1_bonus(sim, idx);
             for ele in elements {
-                sim.add_enemy_resist_mod(enemy, &format!("durin-a1-{}", ele.name()), *ele, -0.20, 6 * 60, true);
+                sim.add_enemy_resist_mod(enemy, &format!("durin-a1-{}", ele.name()), *ele, shred, 6 * 60, true);
             }
         });
     }
@@ -455,8 +492,9 @@ fn subscribe_a1(sim: &mut Sim, idx: usize) {
         if !sim.mod_active(idx, BURST_KEY_WHITE) {
             return;
         }
+        let shred = -0.20 * hexerei_a1_bonus(sim, idx);
         for ele in [Element::Dendro, Element::Pyro] {
-            sim.add_enemy_resist_mod(*enemy, &format!("durin-a1-{}", ele.name()), ele, -0.20, 6 * 60, true);
+            sim.add_enemy_resist_mod(*enemy, &format!("durin-a1-{}", ele.name()), ele, shred, 6 * 60, true);
         }
     });
 }
@@ -527,6 +565,43 @@ fn c2_make_buff(sim: &mut Sim, _idx: usize, elements: &[Element]) {
 }
 
 impl CharacterKit for DurinKit {
+    // C1 (Go cons.go c1Init): OnEnemyHit hooks adding flat damage to pending attacks.
+    fn on_team_enemy_hit(&mut self, sim: &mut Sim, owner: usize, actor: usize, atk: &mut AttackInfo, _enemy: usize) {
+        // white hook: the active character's attacks (not durin's own) gain
+        // 0.6 * durin ATK while white burst is up, consuming one stack of the
+        // attacker's tag
+        if matches!(
+            atk.attack_tag,
+            tag::ELEMENTAL_BURST
+                | tag::ELEMENTAL_ART
+                | tag::ELEMENTAL_ART_HOLD
+                | tag::NORMAL
+                | tag::EXTRA
+                | tag::PLUNGE
+        ) && actor != owner
+            && sim.chars[actor].tags.get(C1_KEY).copied().unwrap_or(0) > 0
+            && sim.mod_active(owner, BURST_KEY_WHITE)
+            && actor == sim.active
+        {
+            let consume = c4c1_consume_mult(sim, owner);
+            let left = sim.chars[actor].tags.get(C1_KEY).copied().unwrap_or(0) - consume;
+            sim.chars[actor].tags.insert(C1_KEY.to_string(), left);
+            atk.flat_dmg += 0.6 * total_atk(sim, owner);
+        }
+        // black hook: durin's own burst hits gain 1.5 * ATK while black burst is
+        // up, consuming two stacks of durin's tag
+        if atk.attack_tag == tag::ELEMENTAL_BURST
+            && actor == owner
+            && sim.chars[owner].tags.get(C1_KEY).copied().unwrap_or(0) != 0
+            && sim.mod_active(owner, BURST_KEY_BLACK)
+        {
+            let consume = 2 * c4c1_consume_mult(sim, owner);
+            let left = sim.chars[owner].tags.get(C1_KEY).copied().unwrap_or(0) - consume;
+            sim.chars[owner].tags.insert(C1_KEY.to_string(), left);
+            atk.flat_dmg += 1.5 * total_atk(sim, owner);
+        }
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.set_var(idx, "durin_a4_stacks", 0.0);
         sim.set_var(idx, "durin_burst_src", -1.0);

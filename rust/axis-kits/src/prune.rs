@@ -290,8 +290,7 @@ fn c4_ricochet(sim: &mut Sim, idx: usize, cb: &AttackCB, ele: Element, attack_ta
         target = candidates[n];
     }
 
-    // Go reuses the triggering attack's snapshot via the attack callback; the Rust
-    // callback carries no snapshot, so a fresh one is taken here (cons>0 only).
+    // Go reuses the triggering attack's snapshot (a.AttackEvent.Snapshot).
     let mut ai = AttackInfo::new(idx, "Banehunter Oathhammer Ricochet (C4)", attack_tag, ele);
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
@@ -299,7 +298,7 @@ fn c4_ricochet(sim: &mut Sim, idx: usize, cb: &AttackCB, ele: Element, attack_ta
     ai.poise_dmg = 15.0;
     ai.durability = 0.0;
     ai.mult = 0.8;
-    let snap = sim.make_snapshot(idx, &mut ai);
+    let snap = cb.event.snapshot.clone();
     let pat = sim.pat_circle_on_enemy(target, 1.5);
     sim.queue_attack_with_snap(
         ai,
@@ -308,6 +307,92 @@ fn c4_ricochet(sim: &mut Sim, idx: usize, cb: &AttackCB, ele: Element, attack_ta
         63,
         vec![make_a4_cb(idx), make_c1_cb(idx), make_c2_cb(idx)],
     );
+}
+
+// Hexerei (Go asc.go hexInit): any reaction triggered by a Hexerei character under
+// Tolling Rally grants prune 60% ATK; swirls also grant the triggerer 30% ATK.
+fn subscribe_hex(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled("prune", &sim.chars[idx].params) {
+        return;
+    }
+    let hex_count = sim
+        .chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32;
+    if hex_count < 2 {
+        return;
+    }
+    let events: [(usize, bool); 23] = [
+        (EV_OVERLOAD, false),
+        (EV_SUPERCONDUCT, false),
+        (EV_MELT, false),
+        (EV_VAPORIZE, false),
+        (EV_FROZEN, false),
+        (EV_ELECTROCHARGED, false),
+        (EV_SWIRL_ELECTRO, true),
+        (EV_SWIRL_PYRO, true),
+        (EV_SWIRL_HYDRO, true),
+        (EV_SWIRL_CRYO, true),
+        (EV_CRYSTALLIZE_ELECTRO, false),
+        (EV_CRYSTALLIZE_HYDRO, false),
+        (EV_CRYSTALLIZE_CRYO, false),
+        (EV_CRYSTALLIZE_PYRO, false),
+        (EV_AGGRAVATE, false),
+        (EV_SPREAD, false),
+        (EV_QUICKEN, false),
+        (EV_BLOOM, false),
+        (EV_BURNING, false),
+        (EV_SHATTER, false),
+        (EV_LUNAR_CHARGED, false),
+        (EV_LUNAR_BLOOM, false),
+        (EV_LUNAR_CRYSTALLIZE, false),
+    ];
+    for (evt, is_swirl) in events {
+        sim.subscribe(evt, "prune-hex", move |sim, ev| {
+            let actor = match ev {
+                Event::Overload { actor, .. }
+                | Event::Superconduct { actor, .. }
+                | Event::Melt { actor, .. }
+                | Event::Vaporize { actor, .. }
+                | Event::Frozen { actor, .. }
+                | Event::ElectroCharged { actor, .. }
+                | Event::Swirl { actor, .. }
+                | Event::Crystallize { actor, .. }
+                | Event::Catalyze { actor, .. }
+                | Event::Burning { actor, .. }
+                | Event::Shatter { actor, .. }
+                | Event::LunarCharged { actor, .. }
+                | Event::LunarBloom { actor, .. }
+                | Event::LunarCrystallize { actor, .. } => *actor,
+                _ => return,
+            };
+            // triggerer must be a hexerei character affected by tolling rally
+            if !crate::hexerei_enabled(&sim.chars[actor].key, &sim.chars[actor].params) {
+                return;
+            }
+            if !sim.mod_active(actor, A4_KEY) {
+                return;
+            }
+            // any qualifying reaction grants prune's self buff
+            let amount: StatFn = Box::new(|_, _| {
+                let mut st = new_stats();
+                st[ATKP] = 0.60;
+                Some(st)
+            });
+            sim.add_stat_mod(idx, "prune-hex-self-buff", 5 * 60, true, ATKP, false, amount, None);
+            // only swirl grants the triggering character's team buff
+            if !is_swirl {
+                return;
+            }
+            let amount: StatFn = Box::new(|_, _| {
+                let mut st = new_stats();
+                st[ATKP] = 0.30;
+                Some(st)
+            });
+            sim.add_stat_mod(actor, "prune-hex-team-buff", 5 * 60, true, ATKP, false, amount, None);
+        });
+    }
 }
 
 fn subscribe_a1(sim: &mut Sim, idx: usize) {
@@ -473,6 +558,7 @@ impl CharacterKit for PruneKit {
         sim.set_var(idx, "prune_c2_atkp", 0.0);
         sim.set_var(idx, "prune_c6_tick_src", 0.0);
         subscribe_a1(sim, idx);
+        subscribe_hex(sim, idx);
         subscribe_c6(sim, idx);
         Ok(())
     }

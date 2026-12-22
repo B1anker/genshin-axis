@@ -21,6 +21,12 @@ const PARTICLE_ICD_KEY: &str = "albedo-particle-icd";
 const C2_KEY: &str = "albedo-c2";
 const SKILL_ABIL_INITIAL: &str = "Abiogenesis: Solar Isotoma (Initial)";
 
+// Hexerei (Go asc.go)
+const HEXEREI_SKILL_KEY: &str = "albedo-hexerei-skill";
+const HEXEREI_ISOTOMA_KEY: &str = "albedo-hexerei-isotoma";
+const HEXEREI_AURELITH_KEY: &str = "albedo-hexerei-aurelith";
+const C6_TRANSIENT_KEY: &str = "albedo-c6-dmg";
+
 const BURST_HITMARK: i32 = 75;
 const FATAL_BLOSSOM_HITMARK: i32 = 145 - BURST_HITMARK;
 
@@ -77,6 +83,115 @@ const BURST_FRAMES: [i32; FRAMES_LEN] = {
 
 fn total_def(sim: &Sim, idx: usize) -> f64 {
     stats_total_def(&sim.snapshot_stats(idx))
+}
+
+/// Go `Player.GetHexereiCount`: team members with their Hexerei mode on.
+fn hex_count(sim: &Sim) -> i32 {
+    sim.chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32
+}
+
+/// Go aurelith expiry slots (asc.go getAureliths / createAurelith).
+fn get_aureliths(sim: &Sim, idx: usize) -> i32 {
+    (0..2)
+        .filter(|i| sim.ivar(idx, &format!("albedo_aurelith_{i}")) >= sim.f)
+        .count() as i32
+}
+
+fn create_aurelith(sim: &mut Sim, idx: usize) {
+    let slot = sim.ivar(idx, "albedo_aurelith_oldest");
+    sim.set_var(idx, &format!("albedo_aurelith_{slot}"), (sim.f + 10 * 60) as f64);
+    sim.set_var(idx, "albedo_aurelith_oldest", ((slot + 1) % 2) as f64);
+    hexerei_on_aurelith(sim, idx);
+}
+
+// Hexerei: while the skill is out, albedo's Elemental Art hits deal bonus flat DEF damage
+// while aureliths last; every Elemental Art damage instance creates an aurelith.
+fn hexerei_init(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled("albedo", &sim.chars[idx].params) {
+        return;
+    }
+    if hex_count(sim) < 2 {
+        return;
+    }
+    sim.subscribe(EV_ENEMY_DAMAGE, "albedo-hexerei-aurelith", move |sim, ev| {
+        let Event::EnemyDamage { actor, attack_tag, .. } = ev else {
+            return;
+        };
+        if *actor != idx || *attack_tag != tag::ELEMENTAL_ART {
+            return;
+        }
+        if !sim.mod_active(idx, HEXEREI_SKILL_KEY) {
+            return;
+        }
+        create_aurelith(sim, idx);
+    });
+}
+
+fn hexerei_on_skill_cast(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled("albedo", &sim.chars[idx].params) {
+        return;
+    }
+    if hex_count(sim) < 2 {
+        return;
+    }
+    sim.add_status(idx, HEXEREI_SKILL_KEY, 20 * 60, true);
+}
+
+fn hexerei_on_isotoma(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled("albedo", &sim.chars[idx].params) {
+        return;
+    }
+    if hex_count(sim) < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        let amount: AttackFn = Box::new(move |sim, _ci, _info, _target, _is_enemy| {
+            let mut st = new_stats();
+            st[DMG_P] = (total_def_non_extra(sim, idx) / 1000.0 * 0.04).min(0.12);
+            Some(st)
+        });
+        sim.add_attack_mod(ci, HEXEREI_ISOTOMA_KEY, 20 * 60, false, amount);
+    }
+}
+
+fn hexerei_on_aurelith(sim: &mut Sim, idx: usize) {
+    for ci in 0..sim.chars.len() {
+        let amount: AttackFn = Box::new(move |sim, _ci, info: &AttackInfo, _target, _is_enemy| {
+            if !crate::hexerei_enabled(&sim.chars[info.actor_index].key, &sim.chars[info.actor_index].params) {
+                return None;
+            }
+            match info.attack_tag {
+                tag::NORMAL | tag::EXTRA | tag::PLUNGE | tag::ELEMENTAL_ART | tag::ELEMENTAL_ART_HOLD
+                | tag::ELEMENTAL_BURST => {}
+                _ => return None,
+            }
+            let mut st = new_stats();
+            st[DMG_P] = (total_def_non_extra(sim, idx) / 1000.0 * 0.1).min(0.30);
+            Some(st)
+        });
+        sim.add_attack_mod(ci, HEXEREI_AURELITH_KEY, 20 * 60, false, amount);
+    }
+}
+
+// Go c6OnBurst: consumes all aureliths and arms the transient-blossom flat damage.
+fn c6_on_burst(sim: &mut Sim, idx: usize) -> bool {
+    if sim.chars[idx].cons < 6 {
+        return false;
+    }
+    if !crate::hexerei_enabled("albedo", &sim.chars[idx].params) {
+        return false;
+    }
+    if get_aureliths(sim, idx) == 0 {
+        return false;
+    }
+    sim.set_var(idx, "albedo_aurelith_0", 0.0);
+    sim.set_var(idx, "albedo_aurelith_1", 0.0);
+    sim.set_var(idx, "albedo_aurelith_oldest", 0.0);
+    sim.add_status(idx, C6_TRANSIENT_KEY, 20 * 60, true);
+    true
 }
 
 // Go `Target.IsWithinArea` checks the shape against the target centre point, not the hurtbox.
@@ -267,14 +382,15 @@ fn c4_check(sim: &mut Sim, idx: usize, src: i32) {
     sim.add_task(Box::new(move |sim| c4_check(sim, idx, src)), 18);
 }
 
-// C6: active party members protected by a Crystallize shield inside the field get +17% DMG.
-// (the Lunar Crystallize construct check is skipped; that construct type is not ported)
+// C6: active party members protected by a Crystallize shield or a Lunar-Crystallize
+// construct inside the field get +17% DMG.
 fn c6_check(sim: &mut Sim, idx: usize, src: i32) {
     if sim.ivar(idx, "albedo_last_construct") != src || sim.ivar(idx, "albedo_skill_active") == 0 {
         return;
     }
     let crystallize_shield = sim.shield_of_type(shield_type::CRYSTALLIZE).is_some();
-    if crystallize_shield && sim.player_in_shape(&skill_area(sim, idx)) {
+    let lunar_crystallize = sim.count_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE) > 0;
+    if (crystallize_shield || lunar_crystallize) && sim.player_in_shape(&skill_area(sim, idx)) {
         let amount: StatFn = Box::new(|_, _| {
             let mut st = new_stats();
             st[DMG_P] = 0.17;
@@ -293,8 +409,35 @@ impl CharacterKit for AlbedoKit {
         sim.set_var(idx, "albedo_c2_stacks", 0.0);
         sim.set_var(idx, "albedo_area_x", 0.0);
         sim.set_var(idx, "albedo_area_y", 0.0);
+        sim.set_var(idx, "albedo_aurelith_0", 0.0);
+        sim.set_var(idx, "albedo_aurelith_1", 0.0);
+        sim.set_var(idx, "albedo_aurelith_oldest", 0.0);
+        // Go a1(): the transient-blossom OnEnemyHit hook exists in Hexerei mode with
+        // 2+ Hexerei members (armed at init, like Go's subscription at Init time).
+        let a1_hex_armed = crate::hexerei_enabled("albedo", &sim.chars[idx].params) && hex_count(sim) >= 2;
+        sim.set_var(idx, "albedo_a1_hex_armed", a1_hex_armed as i32 as f64);
         a1(sim, idx);
+        hexerei_init(sim, idx);
         Ok(())
+    }
+
+    // Go a1() / c6Init(): OnEnemyHit flat damage on albedo's own Elemental Art hits.
+    fn on_enemy_hit(&mut self, sim: &Sim, idx: usize, atk: &mut AttackInfo, _enemy: usize) {
+        if atk.attack_tag == tag::ELEMENTAL_ART && atk.abil != SKILL_ABIL_INITIAL {
+            // A1 hexerei: 2.4 * DEF while an aurelith is up
+            if sim.ivar(idx, "albedo_a1_hex_armed") != 0 && get_aureliths(sim, idx) >= 1 {
+                atk.flat_dmg += 2.4 * total_def(sim, idx);
+            }
+        }
+        // C6 hexerei: 2.5 * DEF while the transient-blossom status is up
+        if sim.chars[idx].cons >= 6
+            && crate::hexerei_enabled("albedo", &sim.chars[idx].params)
+            && atk.attack_tag == tag::ELEMENTAL_ART
+            && atk.abil != SKILL_ABIL_INITIAL
+            && sim.mod_active(idx, C6_TRANSIENT_KEY)
+        {
+            atk.flat_dmg += 2.5 * total_def(sim, idx);
+        }
     }
 
     fn condition(&mut self, sim: &Sim, idx: usize, fields: &[String]) -> Option<Result<f64, String>> {
@@ -461,6 +604,8 @@ impl CharacterKit for AlbedoKit {
                         sim.set_var(idx, "albedo_skill_active", 1.0);
                         // reset ICD after construct is created
                         sim.delete_mod(idx, SKILL_ICD_KEY);
+                        hexerei_on_skill_cast(sim, idx);
+                        hexerei_on_isotoma(sim, idx);
                         if cons >= 4 {
                             sim.add_task(Box::new(move |sim| c4_check(sim, idx, src)), 18);
                         }
@@ -489,10 +634,15 @@ impl CharacterKit for AlbedoKit {
                 ai.durability = 25.0;
                 ai.mult = T::BURST[talent];
 
-                // c6OnBurst is Hexerei-only; skipped
+                // Go c6OnBurst (Hexerei only) takes precedence over the C2 stacks
                 let mut has_c2 = false;
                 let mut c2_count = 0;
-                if sim.chars[idx].cons >= 2 && sim.mod_active(idx, C2_KEY) {
+                if c6_on_burst(sim, idx) {
+                    has_c2 = true;
+                    c2_count = 4;
+                    sim.set_var(idx, "albedo_c2_stacks", 0.0);
+                    ai.flat_dmg = total_def(sim, idx) * c2_count as f64 * 0.3;
+                } else if sim.chars[idx].cons >= 2 && sim.mod_active(idx, C2_KEY) {
                     has_c2 = true;
                     c2_count = sim.ivar(idx, "albedo_c2_stacks");
                     sim.set_var(idx, "albedo_c2_stacks", 0.0);

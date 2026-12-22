@@ -17,6 +17,9 @@ const OZ_ACTIVE_KEY: &str = "oz-active";
 const SKILL_RECAST_CD_KEY: &str = "fischl-skill-recast-cd";
 const PARTICLE_ICD_KEY: &str = "fischl-particle-icd";
 const A4_ICD_KEY: &str = "fischl-a4-icd";
+const HEX_ATKP_KEY: &str = "fischl-hexerei-atkp";
+const HEX_EM_KEY: &str = "fischl-hexerei-em";
+const C6_HEXEREI_KEY: &str = "fischl-c6-hexerei";
 
 const SKILL_OZ_SPAWN: i32 = 18; // same as CD start
 const SKILL_OZ_HITMARK: i32 = 38;
@@ -83,6 +86,80 @@ fn oz_abil(sim: &Sim, idx: usize) -> String {
     } else {
         "Oz (Burst)".to_string()
     }
+}
+
+/// Go `Player.GetHexereiCount`: party members whose Hexerei mode is on.
+fn hexerei_count(sim: &Sim) -> usize {
+    (0..sim.chars.len())
+        .filter(|&i| crate::hexerei_enabled(&sim.chars[i].key, &sim.chars[i].params))
+        .count()
+}
+
+/// Go `c6HexBonus`: C6 doubles the hexerei buff while the C6 status is up.
+fn fischl_c6_hex_bonus(sim: &Sim, idx: usize) -> f64 {
+    if sim.chars[idx].cons < 6 {
+        return 0.0;
+    }
+    if !sim.mod_active(idx, C6_HEXEREI_KEY) {
+        return 0.0;
+    }
+    1.0
+}
+
+/// Go `hexInit`: permanent mods that grant the buff to the active party member
+/// while Fischl's own 10s mod is up, plus hooks that give Fischl the 10s mod
+/// when the matching reaction triggers with Oz on field.
+fn fischl_hex_init(sim: &mut Sim, idx: usize) {
+    if !crate::hexerei_enabled(&sim.chars[idx].key, &sim.chars[idx].params) {
+        return;
+    }
+    if hexerei_count(sim) < 2 {
+        return;
+    }
+    for ci in 0..sim.chars.len() {
+        if ci == idx {
+            continue;
+        }
+        let amount: StatFn = Box::new(move |sim, c| {
+            if sim.active != c || !sim.mod_active(idx, HEX_ATKP_KEY) {
+                return None;
+            }
+            let mut st = new_stats();
+            st[ATKP] = 0.225 * (1.0 + fischl_c6_hex_bonus(sim, idx));
+            Some(st)
+        });
+        sim.add_stat_mod(ci, HEX_ATKP_KEY, -1, false, ATKP, false, amount, None);
+        let amount: StatFn = Box::new(move |sim, c| {
+            if sim.active != c || !sim.mod_active(idx, HEX_EM_KEY) {
+                return None;
+            }
+            let mut st = new_stats();
+            st[EM] = 90.0 * (1.0 + fischl_c6_hex_bonus(sim, idx));
+            Some(st)
+        });
+        sim.add_stat_mod(ci, HEX_EM_KEY, -1, false, EM, false, amount, None);
+    }
+
+    let atkp_hook = move |sim: &mut Sim, _ev: &Event| fischl_hex_hook(sim, idx, HEX_ATKP_KEY, 0.225, ATKP);
+    sim.subscribe(EV_OVERLOAD, "fischl-hex-ol", atkp_hook);
+    let ec_hook = move |sim: &mut Sim, _ev: &Event| fischl_hex_hook(sim, idx, HEX_EM_KEY, 90.0, EM);
+    sim.subscribe(EV_ELECTROCHARGED, "fischl-hex-ec", ec_hook);
+    let lc_hook = move |sim: &mut Sim, _ev: &Event| fischl_hex_hook(sim, idx, HEX_EM_KEY, 90.0, EM);
+    sim.subscribe(EV_LUNAR_CHARGED, "fischl-hex-lc", lc_hook);
+}
+
+/// Go `atkpHook` / `emHook`: give Fischl the 10s hexerei mod (hitlag affected).
+fn fischl_hex_hook(sim: &mut Sim, idx: usize, key: &str, amt: f64, stat: usize) {
+    // do nothing if oz not on field
+    if !sim.mod_active(idx, OZ_ACTIVE_KEY) {
+        return;
+    }
+    let amount: StatFn = Box::new(move |sim, c| {
+        let mut st = new_stats();
+        st[stat] = amt * (1.0 + fischl_c6_hex_bonus(sim, c));
+        Some(st)
+    });
+    sim.add_stat_mod(idx, key, 10 * 60, true, stat, false, amount, None);
 }
 
 fn particle_cb(idx: usize) -> AttackCallback {
@@ -255,6 +332,13 @@ fn subscribe_oz_hooks(sim: &mut Sim, idx: usize, snap: Snapshot) {
             });
         }
         let snap_for_c6 = snap.clone();
+        let snap = snap.clone();
+        sim.subscribe(EV_LUNAR_CHARGED, &format!("fischl-a4-lc-{idx}"), move |sim, ev| {
+            let Event::LunarCharged { actor, .. } = ev else {
+                return;
+            };
+            fischl_a4(sim, idx, *actor, &snap);
+        });
         if cons < 6 {
             return;
         }
@@ -287,6 +371,9 @@ fn fischl_c6_wave(sim: &mut Sim, idx: usize, snap: &Snapshot) {
     let travel = sim.ivar(idx, "fischl_oz_travel");
     // C6 uses Oz Snapshot
     sim.queue_attack_with_snap(ai, snap.clone(), pat, travel, Vec::new());
+    if crate::hexerei_enabled(&sim.chars[idx].key, &sim.chars[idx].params) && hexerei_count(sim) >= 2 {
+        sim.add_status(idx, C6_HEXEREI_KEY, 10 * 60, true);
+    }
 }
 
 /// Go's C6 uses a minazuki watcher on normal-attack state changes while Oz is up.
@@ -361,6 +448,7 @@ impl CharacterKit for FischlKit {
         sim.set_var(idx, "fischl_oz_source", -1.0);
         sim.set_var(idx, "fischl_oz_tick_src", -1.0);
         sim.set_var(idx, "fischl_burst_oz_spawn_src", -1.0);
+        fischl_hex_init(sim, idx);
         Ok(())
     }
 

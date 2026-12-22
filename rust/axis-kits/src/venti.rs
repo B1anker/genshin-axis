@@ -4,6 +4,7 @@ use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
+use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::venti as T;
@@ -17,6 +18,9 @@ const BURST_KEY: &str = "stormeye";
 const BURST_START: i32 = 94;
 const C2_BUFF_KEY: &str = "venti-c2-skill-dmg";
 const HIGH_PLUNGE_HITMARK: i32 = 58;
+const HEX_BURST_ICD_KEY: &str = "hexerei-burst-icd";
+const HEX_ON_SWIRL_KEY: &str = "hexerei-on-swirl";
+const HEX_ON_SWIRL_BUFF_KEY: &str = "hexerei-on-swirl-buff";
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 6] = {
     let mut t = [[0; FRAMES_LEN]; 6];
@@ -205,6 +209,74 @@ fn a4(sim: &mut Sim, idx: usize, absorbed: Element) {
     }
 }
 
+// Hexerei party size (Go `Core.Player.GetHexereiCount`).
+fn hex_count(sim: &Sim) -> i32 {
+    sim.chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32
+}
+
+fn hexerei_on(sim: &Sim, idx: usize) -> bool {
+    crate::hexerei_enabled("venti", &sim.chars[idx].params)
+}
+
+// Go `hexereiBurstBuff`: burst ticks deal 1.35x for 4s after a swirl by the active char.
+fn hexerei_burst_buff(sim: &Sim, idx: usize) -> f64 {
+    if !hexerei_on(sim, idx) || hex_count(sim) < 2 || !sim.mod_active(idx, HEX_ON_SWIRL_KEY) {
+        return 1.0;
+    }
+    1.35
+}
+
+// Go `hexereiNaCB`: each hexerei normal hit while the burst is up extends the burst by 1s
+// (max 2 extensions) and adds 3 absorbed-tick bonus ticks.
+fn hexerei_na_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy {
+            return;
+        }
+        if sim.ivar(idx, "venti_hex_burst_ext") >= 2 {
+            return;
+        }
+        if !hexerei_on(sim, idx) || hex_count(sim) < 2 {
+            return;
+        }
+        let dur = sim.mod_duration(idx, BURST_KEY);
+        if dur == 0 {
+            return;
+        }
+        if sim.mod_active(idx, HEX_BURST_ICD_KEY) {
+            return;
+        }
+        sim.add_status(idx, HEX_BURST_ICD_KEY, 6, true);
+        sim.add_status(idx, BURST_KEY, dur + 60, false);
+        let t = sim.ivar(idx, "venti_q_absorb_bonus_ticks") + 3;
+        sim.set_var(idx, "venti_q_absorb_bonus_ticks", t as f64);
+        // Go IncreaseActionCooldown(Burst, 0.5*60): extend the recovering charge.
+        sim.reduce_action_cooldown(idx, Action::Burst, -30);
+        let ext = sim.ivar(idx, "venti_hex_burst_ext") + 1;
+        sim.set_var(idx, "venti_hex_burst_ext", ext as f64);
+    }))
+}
+
+// C2: each normal hit has a 25% chance to re-arm the next skill tap's 3x damage (hexerei
+// normals register this callback, Go `c2NaCB`).
+fn c2_na_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if sim.chars[idx].cons < 2 {
+            return;
+        }
+        if !cb.target_is_enemy {
+            return;
+        }
+        if sim.rng.float64() > 0.25 {
+            return;
+        }
+        sim.add_status(idx, C2_BUFF_KEY, 15 * 60, true);
+    }))
+}
+
 fn burst_ticks(
     sim: &mut Sim,
     idx: usize,
@@ -222,6 +294,10 @@ fn burst_ticks(
     }
     let cbs = cb.clone().into_iter().collect();
     sim.queue_attack_with_snap(ai.clone(), snap.clone(), ap.clone(), 0, cbs);
+    // subsequent ticks recompute the mult with the current hexerei swirl buff
+    let mut ai = ai;
+    let talent = char_talent(sim, idx, 2);
+    ai.mult = T::BURSTDOT[talent] * hexerei_burst_buff(sim, idx);
     sim.add_task(
         Box::new(move |sim| burst_ticks(sim, idx, src, ai, snap, ap, cb)),
         24,
@@ -291,6 +367,32 @@ fn absorb_check_q(
 
 impl CharacterKit for VentiKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        // Go `hexereiInit`: while the burst is up, a swirl by the active char grants the
+        // active char +50% DMG for 4s and arms venti's 1.35x burst-tick buff. Go also
+        // subscribes OnStellarSwirl; the core has no stellar-swirl event yet.
+        if hexerei_on(sim, idx) && hex_count(sim) >= 2 {
+            for evt in [EV_SWIRL_PYRO, EV_SWIRL_CRYO, EV_SWIRL_ELECTRO, EV_SWIRL_HYDRO] {
+                sim.subscribe(evt, &format!("venti-hexerei-hook-{evt}"), move |sim, ev| {
+                    let Event::Swirl { actor, .. } = ev else {
+                        return;
+                    };
+                    if *actor != sim.active {
+                        return;
+                    }
+                    if !sim.mod_active(idx, BURST_KEY) {
+                        return;
+                    }
+                    sim.add_status(idx, HEX_ON_SWIRL_KEY, 4 * 60, true);
+                    let active = sim.active;
+                    let amount: AttackFn = Box::new(|_, _, _, _, _| {
+                        let mut st = new_stats();
+                        st[DMG_P] = 0.50;
+                        Some(st)
+                    });
+                    sim.add_attack_mod(active, HEX_ON_SWIRL_BUFF_KEY, 4 * 60, true, amount);
+                });
+            }
+        }
         if sim.chars[idx].cons >= 6 {
             // C6: +100% CD against targets under the C6 anemo RES shred.
             let amount: AttackFn = Box::new(move |sim, _ci, _info, target_key, is_enemy| {
@@ -334,8 +436,11 @@ impl CharacterKit for VentiKit {
                 let travel = params.get("travel").copied().unwrap_or(10);
                 let n = sim.chars[idx].normal_counter as usize;
                 let talent = char_talent(sim, idx, 0);
+                // Go `hexereiNaBuff`: normals become Anemo Hurricane Arrows while the burst
+                // is up in a 2+ Hexerei party.
+                let hex =
+                    hexerei_on(sim, idx) && hex_count(sim) >= 2 && sim.mod_active(idx, BURST_KEY);
                 for (i, mults) in T::ATTACK[n].iter().enumerate() {
-                    // Go only fires the C1 extra arrows on Anemo (Hexerei) normals.
                     let mut ai =
                         AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
                     ai.icd_tag = icd_tag::NONE;
@@ -343,9 +448,36 @@ impl CharacterKit for VentiKit {
                     ai.strike_type = StrikeType::Pierce;
                     ai.durability = 25.0;
                     ai.mult = mults[talent];
-                    let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+                    let mut ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+                    if hex {
+                        ai.abil = format!("Hurricane Arrow {n}");
+                        ai.mult *= T::HURRICANEBONUS[talent];
+                        ai.icd_tag = icd_tag::NORMAL_ATTACK;
+                        ai.element = Element::Anemo;
+                        ai.ignore_infusion = true;
+                        // simulate piercing: box from the player through the target, 15 units long
+                        let epos = sim.enemies[sim.primary_enemy_idx()].pos;
+                        let dir = calc_direction(sim.player_pos, epos);
+                        let dist = sim.player_pos.sub(epos).magnitude();
+                        let center = calc_offset_point(epos, Point::new(0.0, -dist), dir);
+                        ap = AttackPattern::new_box(center, 0.1, 15.0, dir);
+                    }
                     let hm = ATTACK_HITMARKS[n][i];
-                    sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
+                    let mut cbs = vec![hexerei_na_cb(idx)];
+                    if hex {
+                        cbs.push(c2_na_cb(idx));
+                    }
+                    sim.queue_attack(ai.clone(), ap, hm, hm + travel, cbs);
+                    // C1 extra arrows only fire on Anemo (Hexerei) normals.
+                    if ai.element == Element::Anemo && sim.chars[idx].cons >= 1 {
+                        let mut c1 = ai;
+                        c1.abil += " (C1)";
+                        c1.mult *= 0.2;
+                        let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+                        for _ in 0..2 {
+                            sim.queue_attack(c1.clone(), ap.clone(), hm, hm + travel, Vec::new());
+                        }
+                    }
                 }
                 let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, ATTACK_LAST_HITMARKS[n]);
                 advance_normal(sim, idx);
@@ -449,6 +581,8 @@ impl CharacterKit for VentiKit {
                 // reset the absorb state
                 sim.set_var(idx, "venti_q_absorb", ele_num(Element::NoElement));
                 sim.set_var(idx, "venti_q_absorb_bonus_ticks", 0.0);
+                // Go: ensure the hex extension cap gets reset
+                sim.set_var(idx, "venti_hex_burst_ext", 0.0);
                 let qpos = calc_offset_point(sim.player_pos, Point::new(0.0, 5.0), sim.player_dir);
                 let check_pat =
                     AttackPattern::new_box(qpos.add(Point::new(0.0, -1.0)), 2.5, 2.5, default_direction());

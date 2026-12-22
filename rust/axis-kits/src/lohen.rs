@@ -112,6 +112,38 @@ fn talent_lvl_skill(sim: &Sim, idx: usize) -> usize {
     lvl
 }
 
+// Hexerei party size (Go `Core.Player.GetHexereiCount`).
+fn hex_count(sim: &Sim) -> i32 {
+    sim.chars
+        .iter()
+        .filter(|c| crate::hexerei_enabled(&c.key, &c.params))
+        .count() as i32
+}
+
+fn hexerei_on(sim: &Sim, idx: usize) -> bool {
+    crate::hexerei_enabled("lohen", &sim.chars[idx].params)
+}
+
+// Go `hexereiOnSkillBurst`: consuming at least half the will-to-win cap on the special
+// skill or burst grants +40% DMG on normal and charged attacks for 6s.
+fn hexerei_on_skill_burst(sim: &mut Sim, idx: usize, will: f64) {
+    if !hexerei_on(sim, idx) || hex_count(sim) < 2 {
+        return;
+    }
+    if will < sim.var(idx, "lohen_will_max") / 2.0 {
+        return;
+    }
+    let amount: AttackFn = Box::new(|_, _, info: &AttackInfo, _, _| {
+        if info.attack_tag != tag::NORMAL && info.attack_tag != tag::EXTRA {
+            return None;
+        }
+        let mut st = new_stats();
+        st[DMG_P] = 0.4;
+        Some(st)
+    });
+    sim.add_attack_mod(idx, "lohen-hexerei", 6 * 60, true, amount);
+}
+
 fn gain_will_to_win(sim: &mut Sim, idx: usize, mut amt: f64) {
     if sim.chars[idx].cons >= 1 {
         amt *= 5.0;
@@ -288,6 +320,7 @@ fn queue_snapshot_task(sim: &mut Sim, idx: usize, ai: AttackInfo, shared: Shared
             }
             let will = consume_will(sim, idx);
             ai.mult *= 1.0 + will * 0.004;
+            hexerei_on_skill_burst(sim, idx, will);
             c2_on_skill_burst(sim, idx);
             c6_on_skill_burst(sim, idx, will, &mut snap);
             *shared.borrow_mut() = Some((ai, snap));
