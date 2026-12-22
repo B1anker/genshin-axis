@@ -647,6 +647,7 @@ pub struct Sim {
     pub tracing: bool,
     pub trace: Option<TraceRecorder>,
     pub stats: Option<IterStats>,
+    pub particle_flights: Vec<(i32, f64, Element)>,
     pub na_energy: [[f64; 5]; 4],
     pub na_energy_icd: i32,
     pub no_more_actions: bool,
@@ -810,6 +811,7 @@ impl Sim {
             tracing: false,
             trace: None,
             stats: if collect_stats { Some(IterStats::new(n, enemy_count, active)) } else { None },
+            particle_flights: Vec::new(),
             na_energy: {
                 let mut a = [[0.0; 5]; 4];
                 for r in a.iter_mut() {
@@ -2042,6 +2044,54 @@ impl Sim {
         let max = self.chars[idx].energy_max;
         self.consume_energy_partial(idx, delay, max);
     }
+    pub fn track_particle(&mut self, num: f64, ele: Element, delay: i32) {
+        if delay <= 0 || num <= 0.0 {
+            return;
+        }
+        let now = self.f;
+        self.particle_flights.retain(|f| f.0 > now);
+        self.particle_flights.push((now + delay, num, ele));
+    }
+    pub fn particle_forecast(&self, idx: usize, field: &str) -> f64 {
+        let mut amount = 0.0;
+        let mut earliest = 0i32;
+        let mut share = 1.0;
+        if field == "incomingoff" {
+            share -= 0.1 * self.chars.len() as f64;
+        }
+        let mut er = 0.0;
+        for &(due, count, ele) in &self.particle_flights {
+            let left = due - self.f;
+            if left <= 0 || left > 120 {
+                continue;
+            }
+            if field == "arrival" {
+                if earliest == 0 || left < earliest {
+                    earliest = left;
+                }
+                continue;
+            }
+            if self.chars[idx].energy_max <= 0.0 {
+                return 0.0;
+            }
+            if er == 0.0 {
+                er = self.stat(idx, ER);
+            }
+            let base = if ele == self.chars[idx].element {
+                3.0
+            } else if ele == Element::NoElement {
+                2.0
+            } else {
+                1.0
+            };
+            amount += base * share * er * count;
+        }
+        if field == "arrival" {
+            earliest as f64
+        } else {
+            amount
+        }
+    }
     pub fn queue_particle(&mut self, src: &str, num: f64, ele: Element, delay: i32) {
         if self.debug {
             let eidx = self.log_new("energy", -1, "particle queued");
@@ -2058,6 +2108,7 @@ impl Sim {
         if delay < 0 {
             return;
         }
+        self.track_particle(num, ele, delay);
         let src = src.to_string();
         let fnow = self.f;
         self.tasks.add(

@@ -592,6 +592,7 @@ impl Sim {
             let ch = &self.chars[idx];
             return match typ {
                 "cons" => Ok(ch.cons as f64),
+                "incoming" | "incomingoff" | "arrival" => Ok(self.particle_forecast(idx, typ)),
                 "energy" => Ok(ch.energy),
                 "energymax" => Ok(ch.energy_max),
                 "hp" => Ok(self.current_hp(idx)),
@@ -619,6 +620,13 @@ impl Sim {
                     }
                     let st = stat_from_key(&path[2]).ok_or_else(|| format!("invalid stat key {}", path[2]))?;
                     Ok(self.stat(idx, st))
+                }
+                "sets" => {
+                    if path.len() < 3 {
+                        return Err("bad character sets condition".into());
+                    }
+                    let count = self.chars[idx].sets.iter().find(|(k, _)| k == &path[2]).map(|(_, c)| *c).unwrap_or(0);
+                    Ok(count as f64)
                 }
                 _ => {
                     // character-specific condition
@@ -649,16 +657,58 @@ impl Sim {
                 };
                 Ok(dur as f64)
             }
+            "airborne" => Ok(if self.airborne != AirborneSource::Grounded { 1.0 } else { 0.0 }),
+            "debuff" => {
+                if path.len() < 4 {
+                    return Err("bad debuff condition".into());
+                }
+                let trg = path[2].trim_start_matches('t');
+                let tid: usize = trg.parse::<usize>().map_err(|_| format!("invalid target {trg}"))?;
+                if tid >= self.enemies.len() || self.enemies[tid].proxy {
+                    return Err(format!("invalid target {tid}"));
+                }
+                let en = &self.enemies[tid];
+                let name = path[3].as_str();
+                let active = match path[1].as_str() {
+                    "def" => en.mods.iter().any(|m| {
+                        m.key == name && matches!(m.kind, EnemyModKind::Def { .. }) && m.exp() > self.f
+                    }),
+                    "res" => en.mods.iter().any(|m| {
+                        m.key == name && matches!(m.kind, EnemyModKind::Resist { .. }) && m.exp() > self.f
+                    }),
+                    other => return Err(format!("bad debuff condition: invalid type {other}")),
+                };
+                Ok(if active { 1.0 } else { 0.0 })
+            }
+            "tags" => {
+                if path.len() < 3 {
+                    return Err("bad tags condition".into());
+                }
+                let trg = path[1].trim_start_matches('t');
+                let tid: usize = trg.parse::<usize>().map_err(|_| format!("invalid target {trg}"))?;
+                if tid >= self.enemies.len() || self.enemies[tid].proxy {
+                    return Err(format!("invalid target {tid}"));
+                }
+                Ok(*self.enemies[tid].tags.get(&path[2]).unwrap_or(&0) as f64)
+            }
             "element" => {
                 if path.len() < 3 {
                     return Err("bad element condition".into());
                 }
                 let trg = path[1].trim_start_matches('t');
                 let tid: usize = trg.parse::<usize>().map_err(|_| format!("invalid target {trg}"))?;
-                if tid == 0 || tid > self.enemies.len() {
+                if tid >= self.enemies.len() || self.enemies[tid].proxy {
                     return Err(format!("invalid target {tid}"));
                 }
-                let en = &self.enemies[tid - 1];
+                let en = &self.enemies[tid];
+                if path[2] == "burning" {
+                    let dur = if en.aura_dura(mod_key::BURNING) >= ZERO_DUR {
+                        en.aura_dura(mod_key::BURNING)
+                    } else {
+                        0.0
+                    };
+                    return Ok(dur);
+                }
                 let key = match path[2].as_str() {
                     "electro" => mod_key::ELECTRO,
                     "pyro" => mod_key::PYRO,
