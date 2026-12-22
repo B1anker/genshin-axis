@@ -230,6 +230,7 @@ impl Sim {
     }
 
     pub fn react(&mut self, e: usize, ae: &mut AttackEvent) {
+        self.react_ctx = (ae.info.attack_tag, ae.info.element);
         self.emit(Event::ElementApplied {
             enemy: e,
             actor: ae.info.actor_index,
@@ -825,6 +826,7 @@ impl Sim {
     }
 
     pub fn shatter_check(&mut self, e: usize, ae: &mut AttackEvent) {
+        self.react_ctx = (ae.info.attack_tag, ae.info.element);
         if self.enemies[e].aura_dura(mod_key::FROZEN) < ZERO_DUR {
             return;
         }
@@ -1166,6 +1168,7 @@ impl Sim {
                 ele: Element::Dendro,
                 earliest_pickup: 0,
                 shield_hp: 0.0,
+                shield_em_bonus: 0.0,
                 on_hit: None,
                 on_tick: None,
                 typ: 0,
@@ -1701,6 +1704,7 @@ impl Sim {
             let mut ai = AttackInfo::new(actor, &rt, tag::NONE, Element::NoElement);
             ai.damage_src = sim.enemies[e].key;
             let snap = sim.make_snapshot(actor, &mut ai);
+            let shield_em = snap.stats[EM];
             let spawn = sim.f;
             let earliest = spawn + 31;
             let expiry = spawn + 900;
@@ -1734,6 +1738,7 @@ impl Sim {
                 on_hit: None,
                 on_tick: None,
                 shield_hp: SHIELD_BASE_HP[(sim.chars[actor].level - 1).clamp(0, 99) as usize],
+                shield_em_bonus: (40.0 / 9.0) * (shield_em / (1400.0 + shield_em)),
                 typ: 0,
                 think_interval: 0,
                 since_last_think: 0,

@@ -122,6 +122,7 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
         ele: Element::NoElement,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        shield_em_bonus: 0.0,
                 on_hit: None,
                 on_tick: None,
         typ: 0,

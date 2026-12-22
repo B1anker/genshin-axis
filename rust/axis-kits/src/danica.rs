@@ -165,6 +165,7 @@ fn new_shield(sim: &mut Sim, idx: usize) {
         hp,
         expiry: sim.f + dur,
         ele: Element::Electro,
+        em_bonus: 0.0,
     });
 }
 

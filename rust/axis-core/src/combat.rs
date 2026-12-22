@@ -649,6 +649,8 @@ pub struct AttackInfo {
     pub no_impulse: bool,
     pub additional_tags: Vec<i32>,
     pub trace_preview: bool,
+    /// Frame the snapshot was taken, filled in while attack mods are evaluated.
+    pub snapshot_frame: i32,
 }
 
 impl AttackInfo {
@@ -695,6 +697,7 @@ impl AttackInfo {
             no_impulse: false,
             additional_tags: Vec::new(),
             trace_preview: false,
+            snapshot_frame: 0,
         }
     }
 

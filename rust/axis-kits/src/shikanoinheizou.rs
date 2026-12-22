@@ -101,6 +101,7 @@ fn burst_iris_cb(idx: usize) -> AttackCallback {
 
 impl CharacterKit for ShikanoinHeizouKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        crate::common::utility_dash(sim, idx);
         if sim.chars[idx].ascension >= 1 {
             sim.subscribe(EV_ENEMY_DAMAGE, "heizou-a1", move |sim, ev| {
                 let Event::EnemyDamage {

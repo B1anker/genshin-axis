@@ -122,7 +122,7 @@ impl CharacterKit for CharlotteKit {
         }
         if sim.chars[idx].ascension >= 1 {
             sim.subscribe(EV_TARGET_DIED, "charlotte-a1", move |sim, event| {
-                let Event::TargetDied { enemy } = event else {
+                let Event::TargetDied { enemy, .. } = event else {
                     return;
                 };
                 if sim.enemies[*enemy]

@@ -339,6 +339,11 @@ impl Sim {
             reaction: reaction.to_string(),
             target_key,
         });
+        // Hyperbloom and burgeon raise React when the core is hit, before their damage is queued.
+        let Some(kind) = crate::events::REACT_KINDS.iter().copied().find(|k| *k == reaction) else { return };
+        let enemy = self.enemies.iter().position(|e| e.key == target_key);
+        let (attack_tag, element) = self.react_ctx;
+        self.emit(crate::events::Event::React { kind, enemy, actor, attack_tag, element });
     }
 
     pub fn finish_iter_stats(&mut self) {

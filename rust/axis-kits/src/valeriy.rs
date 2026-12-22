@@ -417,6 +417,7 @@ impl CharacterKit for ValeriyKit {
                             hp,
                             expiry: sim.f + SKILL_DUR,
                             ele: Element::Electro,
+                            em_bonus: 0.0,
                         });
                     }),
                     SKILL_GAIN_SHIELD,

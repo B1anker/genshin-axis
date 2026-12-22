@@ -138,7 +138,7 @@ fn summon_seamless_shield(sim: &mut Sim, idx: usize) {
     if sim.shield_active(SHIELD_KEY) {
         summon_spiritvein(sim, idx);
     }
-    sim.add_shield(SHIELD_KEY, -1, amt, BURST_SHIELD_EXPIRY, Element::Dendro);
+    sim.add_shield(idx, shield_type::BAIZHU_BURST, SHIELD_KEY, -1, amt, BURST_SHIELD_EXPIRY, Element::Dendro);
 }
 
 fn summon_seamless_shield_healing(sim: &mut Sim, idx: usize) {

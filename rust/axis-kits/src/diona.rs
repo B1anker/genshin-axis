@@ -200,6 +200,7 @@ fn paws_pew_pew(sim: &mut Sim, idx: usize, f: i32, travel: i32, paw_count: i32) 
                     hp: shd_hp,
                     expiry: sim.f + dur,
                     ele: Element::Cryo,
+                    em_bonus: 0.0,
                 }
             };
 
@@ -363,7 +364,7 @@ impl CharacterKit for DionaKit {
                     }
                 }
             });
-            sim.add_stam_percent_mod(Box::new(move |_| {
+            sim.add_stam_percent_mod("diona-a1", -1, Box::new(move |_, _| {
                 if has_shield.get() {
                     (-0.1, false)
                 } else {

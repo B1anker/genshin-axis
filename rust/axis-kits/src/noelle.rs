@@ -151,20 +151,6 @@ fn windup_frames(sim: &Sim, idx: usize) -> i32 {
     windup
 }
 
-fn stam_percent_mod(sim: &Sim, action: Action) -> f64 {
-    let mut pct = 0.0;
-    for (f, done) in sim.stam_percent_mods.iter() {
-        if !done.get() {
-            let (amt, d) = f(action);
-            pct += amt;
-            if d {
-                done.set(true);
-            }
-        }
-    }
-    pct
-}
-
 fn ca_stamina_task(sim: &mut Sim, idx: usize, src: i32) {
     const TICK_INTERVAL: f64 = 0.3;
     let delay = (60.0 * TICK_INTERVAL) as i32;
@@ -178,7 +164,7 @@ fn ca_stamina_task(sim: &mut Sim, idx: usize, src: i32) {
                 sim.set_var(idx, "ca_ended", 1.0);
                 return;
             }
-            let r = (1.0 + stam_percent_mod(sim, Action::Charge)).max(0.0);
+            let r = sim.stam_percent(Action::Charge);
             sim.use_stam((40.0 * r) * TICK_INTERVAL, Action::Charge);
             ca_stamina_task(sim, idx, src);
         }),
@@ -339,7 +325,7 @@ impl CharacterKit for NoelleKit {
                     }
                 }),
             );
-            sim.add_stam_percent_mod(Box::new(|a| {
+            sim.add_stam_percent_mod("noelle-c2-stam", -1, Box::new(|_, a| {
                 if a == Action::Charge {
                     (-0.20, false)
                 } else {
@@ -636,6 +622,7 @@ impl CharacterKit for NoelleKit {
                     hp: shield_hp,
                     expiry: sim.f + 720,
                     ele: Element::Geo,
+                    em_bonus: 0.0,
                 });
 
                 // Activate shield timer, on expiry explode (C4).

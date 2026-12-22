@@ -249,7 +249,7 @@ impl Sim {
         let elev = info.elevation;
         damage *= 1.0 + elev;
         let damage_pre_shield = damage;
-        let damage_after = damage;
+        let damage_after = self.shields_on_damage(active, damage, info.element);
         if self.debug {
             let evt = self.log_new("damage", info.actor_index as i32, info.abil.clone());
             self.log_w(evt, "target", 0);
@@ -442,6 +442,7 @@ impl Sim {
                     Some(e) => (e, self.enemies[e].key),
                     None => (0, 0),
                 };
+                self.emit(Event::React { kind: "hyperbloom", enemy: None, actor, attack_tag: atk.info.attack_tag, element: atk.info.element });
                 self.emit(Event::Hyperbloom {
                     enemy: hb_enemy,
                     enemy_key: hb_key,
@@ -484,6 +485,7 @@ impl Sim {
             }
             Element::Pyro => {
                 self.gadgets[g].alive = false;
+                self.emit(Event::React { kind: "burgeon", enemy: None, actor, attack_tag: atk.info.attack_tag, element: atk.info.element });
                 if self.debug {
                     let eidx = self.log_new("element", actor as i32, "burgeon triggered");
                     self.log_w(eidx, "dendro_core_char", core_char as i64);
@@ -537,6 +539,7 @@ impl Sim {
         if tag::is_reaction(ae.info.attack_tag) && !tag::is_direct(ae.info.attack_tag) {
             return debug;
         }
+        ae.info.snapshot_frame = ae.snapshot.source_frame;
         let active: Vec<(String, i32, Option<Stats>, Option<usize>)> = {
             let mods = &self.chars[actor].mods;
             let mut out = Vec::new();
@@ -782,6 +785,7 @@ impl Sim {
         let catalyzed_type = ae.info.catalyzed_type;
         let nightsoul = ae.info.is_nightsoul();
         let trace_queued = log_idx != crate::log::NO_LOG && self.tracing && !ae.reacted && ae.info.durability > 0.0 && ae.info.element != Element::Physical;
+        let weak_point = ae.info.hit_weak_point;
         let ae_for_task = ae.clone();
         self.add_task(
             Box::new(move |sim: &mut Sim| {
@@ -817,6 +821,7 @@ impl Sim {
                     catalyzed,
                     catalyzed_type,
                     nightsoul,
+                    weak_point,
                 });
                 let cb = AttackCB {
                     target_key: enemy_key,
@@ -1530,7 +1535,7 @@ impl Sim {
         self.enemies[e].damage_taken += actual;
         if self.flags.damage_mode && self.enemies[e].hp <= 0.0 {
             self.enemies[e].alive = false;
-            self.emit(Event::TargetDied { enemy: e });
+            self.emit(Event::TargetDied { enemy: e, actor: ae.info.actor_index, attack_tag: ae.info.attack_tag });
             return actual;
         }
         if ae.info.durability > 0.0 && !ae.reacted && ae.info.element != Element::Physical {

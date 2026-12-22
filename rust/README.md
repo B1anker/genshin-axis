@@ -70,6 +70,14 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 `options iteration=1` reaction fixtures; the batch gate is covered by
 `docs/engine/inputs/01.txt`.
 
+To replay many fixtures at once, `compare-rust-bulk.ts` runs both engines in
+parallel and prints the first difference per fixture. It skips the panel,
+formula and batch checks, so it does not replace `compare:rust`:
+
+```sh
+bun scripts/compare-rust-bulk.ts --seeds 1,2 rust/fixtures rust/fixtures/inazuma
+```
+
 The Xianyun team fixtures exercise the real C0 burst and boosted-jump path.
 For isolated plunge checks, build the Go and Rust test-only oracles, then run
 the parity tests. Both oracles seed the status granted by Xianyun; this setup
@@ -135,9 +143,8 @@ the 3x gate needs an optimization pass before switching engines.
   match Go on panels, damage and hit timing, sample formulas, energy and
   cooldowns. The 14 fixtures predating the stellar adaptation retain the replay
   metadata exclusions documented above. These cover one fixed script per
-  character; they do not establish full Go parity. Shields expose status and
-  `shield_hp` state but do not absorb incoming damage, particularly limiting
-  Kirara and Thoma. Mizuki's snacks use timed automatic triggers rather than
+  character; they do not establish full Go parity. Kirara, Thoma and Citlali
+  still track their shields as statuses, so those do not absorb damage. Mizuki's snacks use timed automatic triggers rather than
   full collision and pickup mechanics.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),

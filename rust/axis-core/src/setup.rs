@@ -187,7 +187,7 @@ impl Sim {
                     });
                 }
                 Element::Anemo => {
-                    self.add_stam_percent_mod(Box::new(|_a| (-0.15, false)));
+                    self.add_stam_percent_mod("anemo-res-stam", -1, Box::new(|_, _| (-0.15, false)));
                     for idx in 0..self.chars.len() {
                         self.add_cooldown_mod(idx, "anemo-res-cd", -1, false, Box::new(|_a| -0.05));
                     }
@@ -442,6 +442,9 @@ impl Sim {
                 let r = kit.init(self, i);
                 self.chars[i].kit = Some(kit);
                 r?;
+            }
+            for f in std::mem::take(&mut self.gear_init[i]) {
+                f(self);
             }
         }
         for i in 0..self.chars.len() {

@@ -279,6 +279,7 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
         ele: Element::NoElement,
         earliest_pickup: 0,
         shield_hp: 0.0,
+        shield_em_bonus: 0.0,
         on_hit: Some(on_hit),
         on_tick: Some(on_tick),
         typ: 0,

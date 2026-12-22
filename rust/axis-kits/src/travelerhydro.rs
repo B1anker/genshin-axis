@@ -40,8 +40,7 @@ fn gender(s: &Sim, idx: usize) -> usize {
     }
 }
 fn shield(s: &mut Sim, idx: usize) {
-    s.add_shield(
-        "travelerhydro-c4",
+    s.add_shield(idx, shield_type::TRAVELER_HYDRO_C4, "travelerhydro-c4",
         idx as i32,
         0.1 * s.char_max_hp(idx),
         900,

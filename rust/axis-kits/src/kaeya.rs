@@ -71,7 +71,8 @@ fn burst_tick(sim: &mut Sim, idx: usize, ai: AttackInfo, snap: Snapshot, src: i3
 }
 
 impl CharacterKit for KaeyaKit {
-    fn init(&mut self, _sim: &mut Sim, _idx: usize) -> Result<(), String> {
+    fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        crate::common::utility_dash(sim, idx);
         Ok(())
     }
 

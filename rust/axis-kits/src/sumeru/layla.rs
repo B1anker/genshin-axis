@@ -115,6 +115,7 @@ fn create_or_refresh_shield(sim: &mut Sim, idx: usize) {
             hp: strength,
             expiry: sim.f + 12 * 60,
             ele: Element::Cryo,
+            em_bonus: 0.0,
         });
     }
     refresh_a1_shield_mod(sim, idx);

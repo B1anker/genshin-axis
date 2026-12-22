@@ -141,6 +141,7 @@ fn gen_shield(sim: &mut Sim, idx: usize) {
         // QueueCharTask in Burst handles expiry because it is hitlag-affected.
         expiry: i32::MAX,
         ele: Element::Hydro,
+        em_bonus: 0.0,
     });
 }
 

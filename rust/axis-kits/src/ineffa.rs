@@ -81,7 +81,7 @@ fn add_shield(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 1);
     let atk = total_atk(sim, idx);
     let hp = T::SHIELDATK[talent] * atk + T::SHIELDFLAT[talent];
-    sim.add_shield("Optical Flow Shield Barrier", -1, hp, 1200, Element::Electro);
+    sim.add_shield(idx, shield_type::INEFFA_SKILL, "Optical Flow Shield Barrier", -1, hp, 1200, Element::Electro);
     if sim.chars[idx].cons >= 1 {
         sim.add_status(idx, C1_KEY, 1200, true);
     }
