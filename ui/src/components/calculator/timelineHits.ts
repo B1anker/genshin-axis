@@ -25,7 +25,7 @@ type Paint = { fill: string | Stops; edge: string; tint?: string; tip?: Stops }
 export const damageColors = {
   pyro: { fill: '#ff9b00', edge: '#bc5307' },
   hydro: { fill: '#33ccff', edge: '#0669b9' },
-  cryo: { fill: '#99ffff', edge: '#1099b2', tint: '#54d8ed' },
+  cryo: { fill: '#5ce0ec', edge: '#1099b2', tint: '#54d8ed' },
   electro: { fill: '#e19bff', edge: '#9241cc' },
   dendro: { fill: '#00ea53', edge: '#218d39', tint: '#55cf74' },
   anemo: { fill: '#66ffcc', edge: '#079779' },
@@ -131,13 +131,6 @@ export function hitStyle(
       width: 1.45,
     })
   if (shape === 'burgeon') details.push({ path: 'M-3.3 .5 Q-2.4 3.2 0 6 Q2.4 3.2 3.3 .5', color: paper, width: 1.05 })
-  if (neutral && shape !== 'swirl') {
-    details.push({
-      path: shape === 'moon' ? 'M-6.7 0 H-2.8' : 'M-2 0 H2',
-      color: paint.tip || white ? paint.edge : paper,
-      width: 1.4,
-    })
-  }
   return { fill, edge, stroke, accent: paint.edge, details }
 }
 
@@ -179,11 +172,19 @@ export function critState(hit: Hit): CritState {
   return hit.crit
 }
 
+function sharedHitNote(hit: Hit) {
+  if (!hit.shared) return ''
+  if (hit.reaction === 'lunarcharged' || hit.tag === 30) return '雷暴云定期劈雷'
+  if (hit.reaction === 'lunarcrystallize' || hit.tag === 31) return '协同伤害'
+  if (hit.reaction === 'stellar-swirl' || hit.tag === 35) return '反应与旋涡'
+  return '多人共算'
+}
+
 export function timelineHitLabel(hit: Hit, char: { id: string }) {
   const element = hitKind(hit) === 'stellar' ? elementNames[hit.element] : ''
   const label = (element ?? '') + hitSourceLabel(hit, char)
   const state = critState(hit)
-  const crit = state === 'neutral' ? '无单独判定' : state ? '暴击' : '未暴击'
+  const crit = state === 'neutral' ? sharedHitNote(hit) : state ? '暴击' : '未暴击'
   return [label, fmt(hit.damage), crit].filter(Boolean).join(' · ')
 }
 

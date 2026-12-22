@@ -21,7 +21,7 @@ test('damage colours use the hit element and preserve the separate reaction tint
   const elements = ['cryo', 'electro', 'pyro', 'anemo', 'hydro', 'dendro', 'geo', 'physical']
   const fills = elements.map((element) => hitPaint(element === 'physical' ? 'physical' : 'bar', element).fill)
   assert.equal(new Set(fills).size, elements.length)
-  assert.equal(hitPaint('bar', 'cryo').fill, '#99ffff')
+  assert.equal(hitPaint('bar', 'cryo').fill, '#5ce0ec')
   assert.equal(hitPaint('swirl', 'electro', 'aggravate'), damageColors.electro)
   assert.notDeepEqual(hitPaint('dot', 'pyro', 'overload'), damageColors.pyro)
   assert.notDeepEqual(hitPaint('dot', 'cryo', 'superconduct'), damageColors.cryo)
@@ -87,7 +87,7 @@ test('the six reaction gradients retain their stops and only outline the white e
     const shared = hitStyle(shape, element, undefined, 'neutral', true)
     assert.equal(shared.fill, crit.fill)
     assert.equal(shared.edge, crit.edge)
-    assert.ok(shared.details.length > 0)
+    assert.equal(shared.details.length, 0)
     assert.equal(typeof hitStyle(shape, element, undefined, false, false).fill, 'string')
   }
 })
@@ -105,7 +105,7 @@ test('core silhouettes and individual transformative crit rolls use the logged s
     assert.equal(critState({ ...hit, calc: { cr: 0.2 } }), false)
     assert.equal(critState({ ...hit, calc: { cr: 0.2 }, crit: true }), true)
     assert.equal(hitStyle(shape, 'dendro', reaction, true, false).stroke, 0)
-    assert.equal(hitStyle(shape, 'dendro', reaction, 'neutral', false).details.length, 2)
+    assert.equal(hitStyle(shape, 'dendro', reaction, 'neutral', false).details.length, 1)
   }
   assert.equal(hitShape({ ...direct, tag: 33, reaction: 'lunarbloom' }), 'moon')
   const swirl = { ...direct, tag: 24, transformReaction: 'swirl-electro', reaction: 'aggravate', crit: false }
@@ -118,10 +118,17 @@ test('timeline labels identify stellar damage and only show individual crit resu
   const actor = { id: 'mitya' }
   assert.match(timelineHitLabel({ ...star, crit: true }, actor), /冰星超导 · 100 · 暴击/)
   assert.match(timelineHitLabel({ ...star, element: 'electro', crit: false }, actor), /雷星超导 · 100 · 未暴击/)
+  const superconduct = { ...direct, tag: 18, reaction: 'superconduct', element: 'cryo', damage: 7506, crit: false }
+  assert.equal(timelineHitLabel(superconduct, actor), '超导 · 7,506')
   const shared = { ...star, tag: 35, reaction: 'stellar-swirl', shared: true, crit: true }
-  assert.match(timelineHitLabel(shared, actor), /冰星扩散 · 共算/)
+  assert.equal(timelineHitLabel(shared, actor), '冰星扩散 · 共算 · 100 · 反应与旋涡')
+  const lunarCharge = { ...moon, tag: 30, reaction: 'lunarcharged', shared: true, crit: true }
+  assert.equal(timelineHitLabel(lunarCharge, actor), '月感电 · 共算 · 100 · 雷暴云定期劈雷')
+  const lunarCrystallize = { ...moon, tag: 31, reaction: 'lunarcrystallize', shared: true, crit: true }
+  assert.equal(timelineHitLabel(lunarCrystallize, actor), '月结晶 · 共算 · 100 · 协同伤害')
   assert.doesNotMatch(timelineHitLabel(shared, actor), /暴击/)
   assert.doesNotMatch(timelineHitLabel(moon, actor), /暴击/)
+  assert.doesNotMatch(timelineHitLabel(moon, actor), /无单独判定/)
 })
 
 test('crit focus surfaces folded hits without attributing crits to shared reactions', () => {

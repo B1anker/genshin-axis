@@ -24,6 +24,7 @@ import { Avatar, compactName } from '@/components/common/GenshinMedia'
 import {
   damageColors,
   hitMetrics,
+  hitShape,
   hitStyle,
   reactionPaths,
   timelineHitLabel,
@@ -507,16 +508,6 @@ function buildRowMeta(
 
 type HitExample = [shape: HitShape, label: string, element: string, reaction?: string]
 
-const hitLegend: HitExample[] = [
-  ['bar', '直伤', 'hydro'],
-  ['physical', '物理', 'physical'],
-  ['star', '星反应', 'cryo'],
-  ['moon', '月反应', 'electro'],
-  ['dot', '剧变', 'pyro', 'overload'],
-  ['swirl', '扩散', 'anemo'],
-  ['bloom', '草原核', 'dendro', 'bloom'],
-]
-
 const reactionLegend: HitExample[] = [
   ['star', '冰星超导', 'cryo'],
   ['star', '雷星超导', 'electro'],
@@ -551,12 +542,14 @@ function HitMark({
   reaction,
   state = true,
   dark,
+  tight = false,
 }: {
   shape: HitShape
   element: string
   reaction?: string
   state?: CritState
   dark: boolean
+  tight?: boolean
 }) {
   const id = React.useId()
   const { fill, edge, stroke, details } = hitStyle(shape, element, reaction, state, dark)
@@ -564,10 +557,11 @@ function HitMark({
   const scale = shape in reactionPaths ? `scale(${h / 16})` : undefined
   const body = typeof fill === 'string' ? fill : `url(#${id})`
   const slash = shape === 'physical' ? `M${-h * 0.16} ${(h - w) / 2} L${h * 0.16} ${(w - h) / 2}` : null
+  const boxW = tight && shape === 'bar' ? Math.ceil(w + stroke + 2) : 18
   return (
     <svg
-      viewBox="-9 -9 18 18"
-      width="18"
+      viewBox={`${-boxW / 2} -9 ${boxW} 18`}
+      width={boxW}
       height="18"
       className="shrink-0 overflow-visible"
       aria-hidden="true"
@@ -605,24 +599,37 @@ function HitMark({
 const critOptions = [
   [false, '未暴击'],
   [true, '暴击'],
-  ['neutral', '无单独判定'],
 ] as const
 
-function CritExample({ state, dark }: { state: CritState; dark: boolean }) {
+const defaultCritExamples: HitExample[] = [
+  ['bar', '', 'cryo'],
+  ['star', '', 'cryo'],
+  ['moon', '', 'electro'],
+]
+
+function CritExample({
+  state,
+  dark,
+  items,
+}: {
+  state: CritState
+  dark: boolean
+  items?: HitExample[]
+}) {
+  const visible = items && items.length > 0 ? items : defaultCritExamples
   return (
-    <span className="inline-flex items-center">
-      {state === 'neutral' ? (
-        <>
-          <HitMark shape="dot" element="pyro" reaction="overload" state={state} dark={dark} />
-          <HitMark shape="bloom" element="dendro" reaction="bloom" state={state} dark={dark} />
-        </>
-      ) : (
-        <>
-          <HitMark shape="bar" element="cryo" state={state} dark={dark} />
-          <HitMark shape="star" element="cryo" state={state} dark={dark} />
-          <HitMark shape="moon" element="dendro" state={state} dark={dark} />
-        </>
-      )}
+    <span className="inline-flex items-center gap-1">
+      {visible.map(([shape, , element, reaction]) => (
+        <HitMark
+          key={`${shape}-${element}-${reaction ?? ''}`}
+          shape={shape}
+          element={element}
+          reaction={reaction}
+          state={state}
+          dark={dark}
+          tight
+        />
+      ))}
     </span>
   )
 }
@@ -630,9 +637,13 @@ function CritExample({ state, dark }: { state: CritState; dark: boolean }) {
 const TimelineLegend = React.memo(function TimelineLegend({
   focus,
   onFocusChange,
+  legendItems,
+  critItems,
 }: {
   focus: CritState | null
   onFocusChange: (value: CritState | null) => void
+  legendItems: HitExample[]
+  critItems: HitExample[]
 }) {
   const dark = useDarkClass()
   return (
@@ -642,8 +653,11 @@ const TimelineLegend = React.memo(function TimelineLegend({
       className="@container flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-border/65 px-2 py-1 text-[11px] font-medium sm:text-xs xl:text-[13px]"
     >
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 @lg:gap-x-4 @5xl:gap-x-6">
-        {hitLegend.map(([shape, label, element, reaction]) => (
-          <span key={shape} className="inline-flex flex-col items-center gap-0.5 whitespace-nowrap @md:flex-row">
+        {legendItems.map(([shape, label, element, reaction]) => (
+          <span
+            key={`${shape}-${label}-${element}`}
+            className="inline-flex flex-col items-center gap-0.5 whitespace-nowrap @md:flex-row"
+          >
             <HitMark shape={shape} element={element} reaction={reaction} dark={dark} />
             {label}
           </span>
@@ -660,7 +674,7 @@ const TimelineLegend = React.memo(function TimelineLegend({
                 onClick={() => onFocusChange(pressed ? null : state)}
                 className="flex min-w-18 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 whitespace-nowrap hover:bg-background/80 aria-pressed:bg-background aria-pressed:text-primary aria-pressed:shadow-sm aria-pressed:ring-1 aria-pressed:ring-primary/50 @md:flex-row @md:gap-1"
               >
-                <CritExample state={state} dark={dark} />
+                <CritExample state={state} dark={dark} items={critItems} />
                 {label}
               </button>
             </HintTooltip>
@@ -700,9 +714,7 @@ function DamageKey() {
           </span>
         ))}
       </div>
-      <p>
-        未暴击用浅色填充，暴击用实色或渐变。无法暴击的伤害和多人共算的命中归入「无单独判定」。点击对应按钮可突出显示，再点一次还原。
-      </p>
+      <p>未暴击用浅色填充，暴击用实色或渐变。点击对应按钮可突出显示，再点一次还原。</p>
       <p>冰星扩散与冰星超导同色。绽放和丰穰之核都用种子表示。直伤中心的小点表示融化、蒸发、超激化或蔓激化。</p>
     </>
   )
@@ -778,6 +790,61 @@ export function TimelineView({
     }
     return arr
   }, [sample.hits])
+  const { legendItems, critItems } = useMemo(() => {
+    const hasShapes = new Set<HitShape>()
+    let firstDot: [string, string] | null = null
+    const barElems = new Set<string>()
+    const starElems = new Set<string>()
+    const moonEntries = new Map<string, string>() // reaction -> element
+    for (const { data } of hitFrames) {
+      for (const hit of data) {
+        const s = hitShape(hit)
+        const baseShape = s === 'hyperbloom' || s === 'burgeon' ? 'bloom' : s
+        hasShapes.add(baseShape)
+        if (s === 'bar' && hit.element) barElems.add(hit.element)
+        if (s === 'dot' && !firstDot) firstDot = [hit.element || 'pyro', hit.transformReaction || hit.reaction || 'overload']
+        if (s === 'star' && hit.element) starElems.add(hit.element)
+        if (s === 'moon') {
+          const rx = hit.reaction || (hit.element === 'dendro' ? 'lunarbloom' : hit.element === 'geo' ? 'lunarcrystallize' : 'lunarcharged')
+          if (!moonEntries.has(rx)) moonEntries.set(rx, hit.element || 'electro')
+        }
+      }
+    }
+    const legend: HitExample[] = []
+    const crits: HitExample[] = []
+    for (const elem of Object.keys(damageColors)) {
+      if (elem === 'physical' || !barElems.has(elem)) continue
+      legend.push(['bar', (elementNames[elem] ?? elem) + '伤', elem])
+      crits.push(['bar', '', elem])
+    }
+    if (hasShapes.has('physical')) {
+      legend.push(['physical', '物理', 'physical'])
+    }
+    const starOrder = ['cryo', 'electro', 'anemo']
+    for (const elem of starOrder) {
+      if (!starElems.has(elem)) continue
+      const label = (elementNames[elem] ?? '') + (elem === 'anemo' ? '星扩散' : '星超导')
+      legend.push(['star', label, elem])
+      crits.push(['star', '', elem])
+    }
+    const moonOrder = ['lunarcharged', 'lunarbloom', 'lunarcrystallize']
+    for (const rx of moonOrder) {
+      const elem = moonEntries.get(rx)
+      if (!elem) continue
+      legend.push(['moon', reactions[rx] ?? '月反应', elem, rx])
+      crits.push(['moon', '', elem, rx])
+    }
+    if (hasShapes.has('dot')) {
+      legend.push(['dot', '剧变', firstDot?.[0] ?? 'pyro', firstDot?.[1] ?? 'overload'])
+    }
+    if (hasShapes.has('swirl')) {
+      legend.push(['swirl', '扩散', 'anemo'])
+    }
+    if (hasShapes.has('bloom')) {
+      legend.push(['bloom', '草原核', 'dendro', 'bloom'])
+    }
+    return { legendItems: legend, critItems: crits.length > 0 ? crits : defaultCritExamples.slice(0, 1) }
+  }, [hitFrames])
   const peakHit = useMemo(
     () => sample.hits.reduce((best, h) => (h.damage > (best?.damage ?? 0) ? h : best), null),
     [sample.hits],
@@ -2003,7 +2070,14 @@ export function TimelineView({
               </div>
             </div>
 
-            {hitFrames.length > 0 && <TimelineLegend focus={critFocus} onFocusChange={setCritFocus} />}
+            {hitFrames.length > 0 && (
+              <TimelineLegend
+                focus={critFocus}
+                onFocusChange={setCritFocus}
+                legendItems={legendItems}
+                critItems={critItems}
+              />
+            )}
 
             {/* Optional Pinned Tracks Strip (stays visible even when sub-track cabin is collapsed or lens changes) */}
             {pinnedRowsMeta.length > 0 && (
