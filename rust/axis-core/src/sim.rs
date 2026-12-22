@@ -76,6 +76,7 @@ impl TaskQueue {
     }
 }
 
+pub type OnRemoved = Box<dyn FnOnce(&mut Sim, AnimState)>;
 pub type StatFn = Box<dyn Fn(&Sim, usize) -> Option<Stats>>;
 pub type AttackFn = Box<dyn Fn(&Sim, usize, &AttackInfo, i32, bool) -> Option<Stats>>;
 pub type EnemyHitHook = Rc<RefCell<dyn FnMut(&mut Sim, &mut AttackEvent, usize)>>;
@@ -149,7 +150,6 @@ pub trait CharacterKit {
     fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
         None
     }
-    fn snapshot(&self, _sim: &Sim, _idx: usize, _ai: &mut AttackInfo) {}
     fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
@@ -196,6 +196,8 @@ pub struct Char {
     pub ascension: i32,
     pub cons: i32,
     pub talents: [i32; 3],
+    /// Talent levels from party passives (Tartaglia, Skirk).
+    pub talent_add: [i32; 3],
     pub weapon_refine: i32,
     pub weapon_level: i32,
     pub weapon_max_level: i32,
@@ -225,6 +227,8 @@ pub struct Char {
     pub dash_lockout: bool,
     pub sealed: bool,
     pub kit: Option<Box<dyn CharacterKit>>,
+    /// A kit's `Snapshot` override that also has to work while the kit is executing an action.
+    pub on_snapshot: Option<std::rc::Rc<dyn Fn(&Sim, &mut AttackInfo, &mut Snapshot)>>,
     pub kit_vars: HashMap<String, f64>,
     pub params: HashMap<String, i32>,
     pub nightsoul_points: f64,
@@ -252,7 +256,7 @@ impl Char {
             1 => self.skill_con,
             _ => self.burst_con,
         };
-        let mut add = -1;
+        let mut add = -1 + self.talent_add[which.min(2)];
         if con_lvl > 0 && self.cons >= con_lvl {
             add += 3;
         }
@@ -377,6 +381,8 @@ pub struct Gadget {
     pub on_tick: Option<Rc<RefCell<dyn FnMut(&mut Sim, usize)>>>,
     /// Go `info.GadgetTyp`.
     pub typ: i32,
+    /// Go `OnCollision` with the player: checked every frame before anything ticks.
+    pub on_player_touch: Option<Box<dyn FnMut(&mut Sim, i32)>>,
     /// Go `ThinkInterval` / `OnThinkInterval`: the think counter repeats this often.
     pub think_interval: i32,
     pub since_last_think: i32,
@@ -420,6 +426,7 @@ impl Gadget {
             on_hit: None,
             on_tick: None,
             typ,
+            on_player_touch: None,
             think_interval: 0,
             since_last_think: 0,
             on_think: None,
@@ -439,6 +446,8 @@ pub struct ActiveAction {
     pub info: ActionInfo,
     pub time_passed: f64,
     pub normalized: f64,
+    /// Go `UseNormalizedTime`: this action may follow without waiting out hitlag.
+    pub normalized_next: Option<Action>,
 }
 
 #[derive(Clone)]
@@ -473,15 +482,27 @@ pub enum AirborneSource {
     StellarSwirl,
 }
 
-pub const CONSTRUCT_LUNAR_CRYSTALLIZE: i32 = 100;
+/// Go `construct.GeoConstructType`.
+pub const CONSTRUCT_NING_SKILL: i32 = 1;
+pub const CONSTRUCT_ZHONGLI_SKILL: i32 = 2;
+pub const CONSTRUCT_TRAVELLER_SKILL: i32 = 3;
+pub const CONSTRUCT_TRAVELLER_BURST: i32 = 4;
+pub const CONSTRUCT_ALBEDO_SKILL: i32 = 5;
+pub const CONSTRUCT_ITTO_SKILL: i32 = 6;
+pub const CONSTRUCT_LUNAR_CRYSTALLIZE: i32 = 7;
+const CONSTRUCT_NAMES: [&str; 8] =
+    ["Invalid", "NingSkill", "ZhongliSkill", "TravellerSkill", "TravellerBurst", "AlbedoSkill", "IttoSkill", "LunarCrystallize"];
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Construct {
     pub kind: i32,
     pub pos: Point,
     pub dir: Point,
     pub expiry: i32,
     pub src: i32,
+    /// Counts towards the limit of three constructs.
+    pub limited: bool,
+    pub on_destruct: Option<std::rc::Rc<dyn Fn(&mut Sim)>>,
 }
 
 /// What just happened to a shield, for `Sim::on_shield`.
@@ -570,6 +591,8 @@ pub struct Sim {
     pub statuses: HashMap<String, StatusEntry>,
     pub constructs: Vec<Construct>,
     pub shields: Vec<Shield>,
+    /// Go `OnPlayerPreHPDrain`: may change the amount of HP about to be lost.
+    pub pre_drain: Vec<std::rc::Rc<dyn Fn(&mut Sim, &mut Drain)>>,
     shield_hooks: HashMap<i32, std::rc::Rc<dyn Fn(&mut Sim, ShieldHook)>>,
     /// Damage sequence counters for hits on the player: (char, tag, group) -> count.
     pub player_dmg_counter: HashMap<(usize, u32, usize), usize>,
@@ -607,9 +630,16 @@ pub struct Sim {
     pub anim_state_started: i32,
     pub anim_state_char: i32,
     /// Set by a kit when the action it returns continues the previous charged attack.
+    /// Go `OnRemoved` of the action being cast: called with the state that replaces it.
+    pub next_on_removed: Option<OnRemoved>,
+    /// Work an attack modifier leaves for when all modifiers of the hit are evaluated.
+    pub(crate) after_mods: std::cell::RefCell<Vec<Box<dyn FnOnce(&mut Sim)>>>,
+    on_removed: Option<OnRemoved>,
     pub next_segmented: bool,
     pub anim_last_act: Action,
     pub last_action: LastAction,
+    /// Set by a kit during `action` for the action it returns; see `ActiveAction`.
+    pub normalized_next: Option<Action>,
     pub total_damage: f64,
     pub attack_sequence: i32,
     pub next_attack_id: u64,
@@ -634,6 +664,14 @@ pub struct Sim {
     pub ended: bool,
     pub initial_snapshot: Vec<Stats>,
     pub logs: Vec<crate::log::LogEvent>,
+}
+
+#[derive(Clone)]
+pub struct Drain<'a> {
+    pub target: usize,
+    pub ability: &'a str,
+    pub amount: f64,
+    pub external: bool,
 }
 
 #[derive(Clone)]
@@ -719,6 +757,7 @@ impl Sim {
             statuses: HashMap::new(),
             constructs: Vec::new(),
             shields: Vec::new(),
+            pre_drain: Vec::new(),
             shield_hooks: HashMap::new(),
             player_dmg_counter: HashMap::new(),
             shield_bonus_mods: Vec::new(),
@@ -755,6 +794,10 @@ impl Sim {
             next_segmented: false,
             anim_last_act: Action::Invalid,
             last_action: LastAction { used_at: 0, kind: Action::Invalid, char_idx: 0 },
+            normalized_next: None,
+            next_on_removed: None,
+            after_mods: Default::default(),
+            on_removed: None,
             total_damage: 0.0,
             attack_sequence: 0,
             next_attack_id: 1,
@@ -1079,22 +1122,79 @@ impl Sim {
     }
 
     // ---- constructs ----
-    pub fn new_no_limit_cons(&mut self, c: Construct) {
-        let kind = c.kind;
-        self.constructs.push(c);
+    /// Go `Constructs.New` and `NewNoLimitCons` (by `c.limited`). `refresh` replaces the newest
+    /// construct of the same kind.
+    pub fn new_construct(&mut self, c: Construct, refresh: bool) {
+        let (kind, limited, key) = (c.kind, c.limited, c.src);
+        let old = if refresh { self.constructs.iter().rposition(|x| x.kind == kind && x.limited == limited) } else { None };
+        match old {
+            Some(i) => {
+                self.log_construct("construct replaced - new: ", kind, self.constructs[i].src);
+                let gone = self.constructs[i].clone();
+                self.destruct(&gone);
+                self.constructs.retain(|x| !(x.src == gone.src && x.kind == gone.kind && x.limited == limited));
+                self.constructs.push(c);
+            }
+            None => {
+                self.constructs.push(c);
+                self.log_construct("construct created: ", kind, key);
+            }
+        }
+        if limited {
+            while self.constructs.iter().filter(|x| x.limited).count() > 3 {
+                let i = self.constructs.iter().position(|x| x.limited).unwrap();
+                let gone = self.constructs[i].clone();
+                self.destruct(&gone);
+                self.log_construct("construct destroyed: ", gone.kind, gone.src);
+                self.constructs.remove(i);
+            }
+        }
         self.emit(Event::ConstructSpawned { kind });
     }
+    fn destruct(&mut self, c: &Construct) {
+        if let Some(f) = c.on_destruct.clone() {
+            f(self);
+        }
+    }
+    fn log_construct(&mut self, msg: &str, kind: i32, key: i32) {
+        if self.debug {
+            let l = self.log_new("construct", -1, format!("{msg}{}", CONSTRUCT_NAMES[kind as usize]));
+            self.log_w(l, "key", key);
+            self.log_w(l, "type", kind);
+        }
+    }
+    /// Constructs in Go's order: the limited ones first.
+    pub fn all_constructs(&self) -> Vec<Construct> {
+        let (mut a, b): (Vec<_>, Vec<_>) = self.constructs.iter().cloned().partition(|c| c.limited);
+        a.extend(b);
+        a
+    }
     pub fn constructs_by_type(&self, kind: i32) -> Vec<Construct> {
-        let f = self.f;
-        self.constructs.iter().filter(|c| c.kind == kind && c.expiry > f).cloned().collect()
+        self.constructs.iter().filter(|c| c.kind == kind).cloned().collect()
     }
     pub fn count_by_type(&self, kind: i32) -> i32 {
-        let f = self.f;
-        self.constructs.iter().filter(|c| c.kind == kind && c.expiry > f).count() as i32
+        self.constructs.iter().filter(|c| c.kind == kind).count() as i32
+    }
+    pub fn has_construct(&self, src: i32) -> bool {
+        self.constructs.iter().any(|c| c.src == src)
+    }
+    pub fn destroy_construct(&mut self, src: i32) -> bool {
+        self.remove_constructs(|c| c.src == src)
+    }
+    fn remove_constructs(&mut self, which: impl Fn(&Construct) -> bool) -> bool {
+        if !self.constructs.iter().any(&which) {
+            return false;
+        }
+        for c in self.all_constructs().iter().filter(|c| which(c)) {
+            self.destruct(c);
+            self.log_construct("construct destroyed: ", c.kind, c.src);
+        }
+        self.constructs.retain(|c| !which(c));
+        true
     }
     pub fn tick_constructs(&mut self) {
         let f = self.f;
-        self.constructs.retain(|c| c.expiry > f);
+        self.remove_constructs(|c| c.expiry == f);
     }
 
     // ---- shields ----
@@ -1338,6 +1438,12 @@ impl Sim {
         self.enemies.len() - 1
     }
     /// The stand-in for the player's auras, created on first use.
+    /// Go `AuraCount` of the player.
+    pub fn player_aura_count(&mut self) -> usize {
+        let p = self.player_reactable();
+        let e = &self.enemies[p];
+        (0..e.dura.len()).filter(|k| e.aura_dura(*k) > ZERO_DUR).count()
+    }
     pub fn player_reactable(&mut self) -> usize {
         if let Some(p) = self.player_proxy {
             return p;
@@ -1385,6 +1491,16 @@ impl Sim {
     }
     /// Elemental part of a hit on a gadget that can carry auras; only Cryo sticks to it.
     pub fn gadget_apply_element(&mut self, g: usize, ae: &mut AttackEvent, label: serde_json::Value) {
+        self.gadget_apply_element_with(g, ae, label, |s, p, ae| s.react(p, ae));
+    }
+    /// The same with the gadget's own choice of reactions.
+    pub fn gadget_apply_element_with(
+        &mut self,
+        g: usize,
+        ae: &mut AttackEvent,
+        label: serde_json::Value,
+        react: impl FnOnce(&mut Sim, usize, &mut AttackEvent),
+    ) {
         let p = self.gadget_reactable(g);
         self.proxy_reacting = true;
         self.poise_dmg_check(p, ae);
@@ -1395,7 +1511,9 @@ impl Sim {
             if ae.info.durability > 0.0 && ae.info.element != Element::Physical {
                 let existing = self.active_aura_string(p);
                 let applied = ae.info.durability;
-                self.react_proxy(p, ae);
+                self.proxy_reacting = true;
+                react(self, p, ae);
+                self.proxy_reacting = false;
                 if ae.reacted {
                     self.log_gadget_application(p, ae, applied, existing, label.clone());
                 }
@@ -1493,6 +1611,9 @@ impl Sim {
     pub fn enemy_status_active(&self, e: usize, key: &str) -> bool {
         let f = self.f;
         self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > f || m.exp() == -1))
+    }
+    pub fn delete_enemy_status(&mut self, e: usize, key: &str) {
+        self.enemies[e].mods.retain(|m| m.key != key);
     }
     pub fn add_enemy_def_mod(&mut self, e: usize, key: &str, value: f64, dur: i32, hitlag: bool) {
         let expiry = if dur < 0 { -1 } else { self.f + dur };
@@ -2371,6 +2492,9 @@ impl Sim {
         (1.0 + pct).max(0.0)
     }
     /// Go `Player.UseStam`: spend stamina for an action outside the default dash/charge path.
+    pub fn restore_stam(&mut self, v: f64) {
+        self.stam = (self.stam + v).min(240.0);
+    }
     pub fn use_stam(&mut self, v: f64, action: Action) {
         self.stam = (self.stam - v).max(0.0);
         self.last_stam_use = self.f;
@@ -2388,13 +2512,15 @@ impl Sim {
     // ---- animation / action execution ----
     pub fn set_action_used(&mut self, char_idx: usize, act: Action, info: ActionInfo) {
         let prev = self.anim_state;
-        if let Some(old) = self.ani.take() {
-            let _ = old;
+        if let Some(f) = self.on_removed.take() {
+            f(self, info.state);
         }
+        self.on_removed = self.next_on_removed.take();
+        self.ani = None;
+        self.anim_state_started = self.f;
         let segmented = std::mem::take(&mut self.next_segmented);
         self.emit(Event::StateChange { prev, next: info.state, segmented });
         self.anim_state_char = char_idx as i32;
-        self.anim_state_started = self.f;
         self.anim_state_expiry = self.f.saturating_add(info.animation_length);
         self.anim_state = info.state;
         self.anim_last_act = act;
@@ -2405,6 +2531,7 @@ impl Sim {
             info,
             time_passed: 0.0,
             normalized: 0.0,
+            normalized_next: self.normalized_next.take(),
         });
     }
     pub fn current_state_start(&self) -> i32 {
@@ -2421,6 +2548,9 @@ impl Sim {
             None => return false,
             Some(a) => a,
         };
+        if a.normalized_next == Some(next) {
+            return a.normalized < a.info.frames.get(self, next) as f64;
+        }
         let paused = a.info.state != AnimState::Swap && self.chars[a.char_idx].frozen_frames > 0;
         if paused {
             return true;
@@ -2460,9 +2590,13 @@ impl Sim {
         for q in queued_actions {
             match q {
                 ActionQueued::SwapTo(to) => self.swap(to),
+                ActionQueued::Run(f) => f(self),
             }
         }
         if finished {
+            if let Some(f) = self.on_removed.take() {
+                f(self, AnimState::Idle);
+            }
             let prev = self.anim_state;
             self.emit(Event::StateChange { prev, next: AnimState::Idle, segmented: false });
             self.anim_state = AnimState::Idle;
@@ -2580,12 +2714,6 @@ impl Sim {
             Action::Attack | Action::Skill | Action::Burst | Action::Aim | Action::Dash => {
                 self.use_ability(action, params)?;
             }
-            Action::Walk => {
-                let f = *params.get("f").unwrap_or(&1);
-                let info = ActionInfo::abil(init_abil_slice(f), f, AnimState::Walk);
-                self.set_action_used(idx, action, info);
-                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
-            }
             Action::Charge => {
                 let req = self.abil_stam_cost(idx, action, params);
                 self.use_stam(req, action);
@@ -2596,7 +2724,7 @@ impl Sim {
                 self.airborne = AirborneSource::Grounded;
                 result?;
             }
-            Action::Jump => self.use_ability(action, params)?,
+            Action::Jump | Action::Walk => self.use_ability(action, params)?,
             Action::Swap => {
                 let to = self
                     .char_index_by_key(char_key)
@@ -2684,6 +2812,14 @@ impl Sim {
             Err(e) if e == UNHANDLED_ACTION => match action {
                 Action::Dash => self.default_dash(idx, params),
                 Action::Jump => self.default_jump(idx),
+                Action::Walk => {
+                    let f = *params.get("f").unwrap_or(&1);
+                    ActionInfo::abil(init_abil_slice(f), f, AnimState::Walk)
+                }
+                Action::LowPlunge | Action::HighPlunge => {
+                    let key = self.chars[idx].key.clone();
+                    self.plunge(idx, &key, action, params, |_, _| {})?
+                }
                 _ => return Err(format!("{}: action {} not implemented", self.chars[idx].key, action.name())),
             },
             other => other?,
@@ -2694,6 +2830,73 @@ impl Sim {
         self.set_action_used(idx, action, info);
         self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
         Ok(())
+    }
+}
+
+impl Sim {
+    /// The common airborne plunge of set `key` (`axis_data::plunges`). `tweak` may adjust the
+    /// landing hit and the falling one (which has no durability) and their radius.
+    pub fn plunge(
+        &mut self,
+        idx: usize,
+        key: &str,
+        action: Action,
+        params: &HashMap<String, i32>,
+        tweak: impl FnMut(&mut AttackInfo, &mut f64),
+    ) -> Result<ActionInfo, String> {
+        self.plunge_with(idx, key, action, params, tweak, Vec::new())
+    }
+
+    /// [`Sim::plunge`] with callbacks on the landing hit.
+    pub fn plunge_with(
+        &mut self,
+        idx: usize,
+        key: &str,
+        action: Action,
+        params: &HashMap<String, i32>,
+        mut tweak: impl FnMut(&mut AttackInfo, &mut f64),
+        cbs: Vec<AttackCallback>,
+    ) -> Result<ActionInfo, String> {
+        let set = axis_data::plunges(key).ok_or_else(|| format!("{key}: action {} not implemented", action.name()))?;
+        if self.airborne != AirborneSource::Xianyun {
+            return Err(format!("{} can only be used while airborne", action.name()));
+        }
+        let p = if action == Action::LowPlunge { &set.low } else { &set.high };
+        let level = self.chars[idx].talent_lvl(if set.burst_talent { 2 } else { 0 });
+        let strike = |s: &str| match s {
+            "pierce" => StrikeType::Pierce,
+            "blunt" => StrikeType::Blunt,
+            "slash" => StrikeType::Slash,
+            "spear" => StrikeType::Spear,
+            _ => StrikeType::Default,
+        };
+        let at = |y: Option<f64>| y.map(|y| Point::new(0.0, y));
+        if params.get("collision").copied().unwrap_or(0) > 0 {
+            let c = &set.collision;
+            let mut ai = AttackInfo::new(idx, c.abil, tag::PLUNGE, Element::parse(c.element).unwrap_or(Element::Physical));
+            ai.strike_type = strike(c.strike);
+            ai.ignore_infusion = c.ignore_infusion;
+            ai.mult = c.mult[level];
+            let mut radius = c.radius;
+            tweak(&mut ai, &mut radius);
+            let pat = self.pat_circle_on_player(at(c.offset), radius);
+            self.queue_attack(ai, pat, c.delay, c.delay, cbs.clone());
+        }
+        let mut ai = AttackInfo::new(idx, p.abil, tag::PLUNGE, Element::parse(p.element).unwrap_or(Element::Physical));
+        ai.strike_type = strike(p.strike);
+        ai.poise_dmg = p.poise;
+        ai.durability = 25.0;
+        ai.ignore_infusion = p.ignore_infusion;
+        ai.mult = p.mult[level];
+        let mut radius = p.radius;
+        tweak(&mut ai, &mut radius);
+        let pat = self.pat_circle_on_player(at(p.offset), radius);
+        self.queue_attack(ai, pat, p.hitmark, p.hitmark, cbs);
+        let mut f = init_abil_slice(p.frames[0]);
+        for (i, a) in [ATTACK, CHARGE, SKILL, BURST, DASH, JUMP, WALK, SWAP, AIM, LOW_PLUNGE, HIGH_PLUNGE, WAIT].into_iter().enumerate() {
+            f[a] = p.frames[i + 1];
+        }
+        Ok(ActionInfo::abil(f, p.cancel, AnimState::PlungeAttack))
     }
 }
 
@@ -2727,6 +2930,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         ascension: 0,
         cons: cc.cons,
         talents: cc.talents,
+        talent_add: [0; 3],
         weapon_refine: cc.weapon.refine,
         weapon_level: cc.weapon.level,
         weapon_max_level: cc.weapon.max_level,
@@ -2756,6 +2960,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         dash_lockout: false,
         sealed: false,
         kit: None,
+        on_snapshot: None,
         kit_vars: HashMap::new(),
         params: cc.params.clone(),
         nightsoul_points: 0.0,
@@ -2821,88 +3026,40 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
 
 
 impl Sim {
-    pub fn animation_start_delay(&self, idx: usize, key: &str) -> i32 {
-        let k = self.chars[idx].key.as_str();
-        match (k, key) {
-            ("xingqiu" | "bennett" | "xiangling" | "ifa", "xingqiu-n0") => 7,
-            ("raidenshogun" | "citlali", "xingqiu-n0") => 13,
-            ("ororon", "xingqiu-n0") => 14,
-            ("iansan", "xingqiu-n0") => 10,
-            ("xilonen", "xingqiu-n0") => 12,
-            ("mavuika", "xingqiu-n0") => if self.ivar(idx, "mav_state") == 1 && self.ns_has_blessing(idx) { 0 } else { 22 },
-            ("mualani", "xingqiu-n0") => if self.ns_has_blessing(idx) && self.ivar(idx, "mualani_momentum") >= 3 { 44 } else { 11 },
-            ("kinich", "xingqiu-n0") => if self.ns_has_blessing(idx) { 26 } else { 17 },
-            ("chasca", "xingqiu-n0") => if self.ns_has_blessing(idx) { 5 } else { 12 },
-            ("varesa", "xingqiu-n0") => if self.ns_has_blessing(idx) { 23 } else { 34 },
-            ("charlotte", "xingqiu-n0") => 6,
-            ("chevreuse", "xingqiu-n0") => 12,
-            ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
-            ("navia", "xingqiu-n0" | "yelan-n0") => 19,
-            ("escoffier", "xingqiu-n0") => 11,
-            ("aetherhydro", "xingqiu-n0") => 8,
-            ("luminehydro", "xingqiu-n0") => 7,
-            ("wriothesley", "xingqiu-n0") => 12,
-            ("wriothesley", "yelan-n0") => 4,
-            ("sigewinne", "xingqiu-n0") => 13,
-            ("sigewinne", "yelan-n0") => 5,
-            ("clorinde", "xingqiu-n0") => if self.mod_active(idx, "clorinde-night-watch") { 10 } else { 14 },
-            ("clorinde", "yelan-n0") => if self.mod_active(idx, "clorinde-night-watch") { 5 } else { 4 },
-            ("arlecchino", "xingqiu-n0") => 15,
-            ("arlecchino", "yelan-n0") => 7,
-            ("emilie", "xingqiu-n0") => 15,
-            ("emilie", "yelan-n0") => 6,
-            ("furina", "xingqiu-n0") => 13,
-            ("lyney", "xingqiu-n0") => 12,
-            ("lyney", "yelan-n0") => 5,
-            ("aino", "xingqiu-n0") => 24,
-            ("aino", "yelan-n0") => 16,
-            ("columbina" | "lauma", "xingqiu-n0" | "yelan-n0") => 10,
-            ("flins", "xingqiu-n0") => 15,
-            ("illuga", "xingqiu-n0") => 11,
-            ("ineffa" | "linnea", "xingqiu-n0") => 12,
-            ("jahoda", "xingqiu-n0") => 13,
-            ("jahoda", "yelan-n0") => 11,
-            ("linnea", "yelan-n0") => 5,
-            ("zibai", "xingqiu-n0") => 18,
-            ("zibai", "yelan-n0") => 7,
-            ("kaeya" | "jean", "xingqiu-n0") => 6,
-            ("amber", "xingqiu-n0") => 8,
-            ("rosaria" | "mika" | "dahlia", "xingqiu-n0") => 10,
-            ("dahlia", "yelan-n0") => 0,
-            ("diona" | "fischl" | "venti" | "albedo", "xingqiu-n0") => 9,
-            ("durin", "xingqiu-n0") => 11,
-            ("diluc", "xingqiu-n0") => 15,
-            ("lohen", "xingqiu-n0") => 16,
-            ("razor", "xingqiu-n0") => 18,
-            ("varka", "xingqiu-n0") => 21,
-            ("varka", "yelan-n0") => 4,
-            ("eula", "xingqiu-n0") => 22,
-            ("prune", "xingqiu-n0") => 23,
-            ("prune", "yelan-n0") => 9,
-            ("lisa", "xingqiu-n0") => 5,
-            ("lisa", "yelan-n0") => 4,
-            ("noelle", "xingqiu-n0") => 24,
-            ("noelle", "yelan-n0") => 18,
-            ("collei", "xingqiu-n0") => 11,
-            // Go ningguang `xingqiuN0Delay`: depends on the previous jade attack type.
-            ("ningguang", "xingqiu-n0") => match self.ivar(idx, "prev_attack") {
-                0 => 15,
-                1 => 5,
-                2 => 13,
-                _ => 0,
-            },
-            ("sandrone", "xingqiu-n0") => 24,
-            ("sandrone", "yelan-n0") => 17,
-            ("odette", "xingqiu-n0") => 12,
-            ("vesna", "xingqiu-n0") => 9,
-            ("mitya", "xingqiu-n0") => 15,
-            ("mitya", "yelan-n0") => 14,
-            ("anastasya" | "valeriy", "xingqiu-n0") => 17,
-            ("danica", "xingqiu-n0") => 24,
-            ("danica", "yelan-n0") => 18,
-            ("alyosha", "xingqiu-n0") => 14,
-            ("vodyanitsa", "xingqiu-n0" | "yelan-n0") => 5,
-            _ => 0,
+    /// Go `Player().AttackWillLand`: the player's own radius counts.
+    pub fn player_hit_by(&self, p: &AttackPattern) -> bool {
+        let player = Circle::new(self.player_pos, self.player_radius, self.player_dir, 360.0);
+        match &p.shape {
+            Shape::Circle(c) => player.intersect_circle(c),
+            Shape::Rectangle(r) => r.intersect_circle(&player),
+            Shape::SingleTarget(_) => false,
+        }
+    }
+    /// Go `Target.IsWithinArea` for an enemy: only its position counts.
+    pub fn enemy_in_area(&self, e: usize, p: &AttackPattern) -> bool {
+        match &p.shape {
+            Shape::Circle(c) => c.point_in_shape(self.enemies[e].pos),
+            Shape::Rectangle(r) => r.point_in_shape(self.enemies[e].pos),
+            Shape::SingleTarget(key) => self.enemies[e].key == *key,
+        }
+    }
+    /// Pull the first crystallize shard within `radius` to the player at 0.4m per frame.
+    pub fn attract_shard(&mut self, radius: f64) {
+        let f = self.f;
+        let found = self.gadgets.iter().filter(|g| g.alive && g.kind == 2).find_map(|g| {
+            let distance = g.pos.distance(self.player_pos);
+            let travel = (distance / 0.4).ceil() as i32;
+            (distance <= radius && f + travel >= g.earliest_pickup).then_some((g.key, travel))
+        });
+        if let Some((key, travel)) = found {
+            self.add_task(
+                Box::new(move |sim| {
+                    if let Some(g) = sim.gadget_index_by_key(key) {
+                        sim.pick_up_shard(g);
+                    }
+                }),
+                travel,
+            );
         }
     }
     pub fn player_in_shape(&self, p: &AttackPattern) -> bool {
@@ -2965,6 +3122,13 @@ impl Sim {
         let e = &self.enemies[ei];
         let dir = calc_direction(self.player_pos, e.pos);
         AttackPattern::new_circle(e.pos, r, dir, 360.0)
+    }
+    /// The same, `offset` being relative to the player-to-target direction.
+    pub fn pat_circle_player_to_primary_offset(&self, offset: Option<Point>, r: f64) -> AttackPattern {
+        let e = &self.enemies[self.primary_enemy_idx()];
+        let dir = calc_direction(self.player_pos, e.pos);
+        let center = offset.map_or(e.pos, |off| calc_offset_point(e.pos, off, dir));
+        AttackPattern::new_circle(center, r, dir, 360.0)
     }
     pub fn char_total_atk(&self, idx: usize) -> f64 {
         let base = self.stat(idx, BASE_ATK);
@@ -3091,6 +3255,11 @@ impl Sim {
         self.drain_hp_from(target, ability, amount, false);
     }
     pub fn drain_hp_from(&mut self, target: usize, ability: &str, amount: f64, external: bool) {
+        let mut drain = Drain { target, ability, amount, external };
+        for f in self.pre_drain.clone() {
+            f(self, &mut drain);
+        }
+        let amount = drain.amount;
         let max_hp = self.char_max_hp(target);
         let prev_ratio = self.chars[target].hp_ratio;
         let new_hp = prev_ratio.mul_add(max_hp, -amount);
@@ -3165,18 +3334,22 @@ impl Sim {
             _ => 30,
         }
     }
-    pub fn default_dash(&mut self, idx: usize, params: &HashMap<String, i32>) -> ActionInfo {
-        self.apply_dash_cd(idx);
-        let len = self.dash_length(idx);
-        let jlen = self.dash_to_jump_length(idx);
+    /// Go `QueueDashStaminaConsumption`: the cost is paid as the dash ends.
+    pub fn queue_dash_stamina(&mut self, idx: usize, params: &HashMap<String, i32>) {
         let p = params.clone();
         self.add_task(
             Box::new(move |s| {
                 let req = s.abil_stam_cost(idx, Action::Dash, &p);
                 s.use_stam(req, Action::Dash);
             }),
-            len - 1,
+            self.dash_length(idx) - 1,
         );
+    }
+    pub fn default_dash(&mut self, idx: usize, params: &HashMap<String, i32>) -> ActionInfo {
+        self.apply_dash_cd(idx);
+        let len = self.dash_length(idx);
+        let jlen = self.dash_to_jump_length(idx);
+        self.queue_dash_stamina(idx, params);
         let mut fr = init_abil_slice(len);
         fr[JUMP] = jlen;
         ActionInfo::abil(fr, jlen, AnimState::Dash)
@@ -3215,6 +3388,12 @@ impl Sim {
     pub fn add_core_status(&mut self, key: &str, dur: i32) {
         let expiry = if dur < 0 { -1 } else { self.f + dur };
         self.statuses.insert(key.to_string(), StatusEntry { expiry });
+    }
+    pub fn extend_core_status(&mut self, key: &str, frames: i32) {
+        let f = self.f;
+        if let Some(s) = self.statuses.get_mut(key).filter(|s| s.expiry > f) {
+            s.expiry += frames;
+        }
     }
     pub fn core_status_active(&self, key: &str) -> bool {
         self.statuses.get(key).map(|s| s.expiry == -1 || s.expiry > self.f).unwrap_or(false)

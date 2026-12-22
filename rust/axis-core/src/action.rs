@@ -108,6 +108,7 @@ impl Frames {
 #[derive(Clone)]
 pub enum ActionQueued {
     SwapTo(usize),
+    Run(std::rc::Rc<dyn Fn(&mut crate::sim::Sim)>),
 }
 
 #[derive(Clone)]
@@ -130,6 +131,10 @@ impl ActionInfo {
             queued: Vec::new(),
             paused_char: None,
         }
+    }
+    /// Go `QueueAction`: runs `delay` frames into the animation, unless another action replaces it.
+    pub fn queue_action(&mut self, delay: i32, f: impl Fn(&mut crate::sim::Sim) + 'static) {
+        self.queued.push((delay as f64, ActionQueued::Run(std::rc::Rc::new(f))));
     }
 }
 

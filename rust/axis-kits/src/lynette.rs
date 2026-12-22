@@ -267,6 +267,7 @@ fn spawn_box(sim: &mut Sim, idx: usize, travel: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        on_player_touch: None,
         proxy: None,
     };
     sim.add_gadget(g);

@@ -10,7 +10,10 @@ use axis_core::sim::*;
 use axis_data::talents::xingqiu as T;
 use axis_gcsl::attr::*;
 
+use axis_core::start_delay::StartDelay;
+
 use crate::common::*;
+use crate::kit::Watcher;
 
 pub struct XingqiuKit;
 
@@ -51,49 +54,6 @@ fn particle_cb(idx: usize) -> AttackCallback {
         let delay = sim.chars[idx].particle_delay;
         sim.queue_particle("xingqiu", 5.0, Element::Hydro, delay);
     }))
-}
-
-fn xq_queue_tick(sim: &mut Sim, idx: usize, src: i32) {
-    sim.queue_char_task(
-        idx,
-        Box::new(move |sim| xq_tick(sim, idx, src)),
-        60,
-    );
-}
-
-fn xq_tick(sim: &mut Sim, idx: usize, src: i32) {
-    if !sim.mod_active(idx, "xingqiuburst") {
-        return;
-    }
-    if sim.ivar(idx, "xq_tick_src") != src {
-        return;
-    }
-    if sim.anim_state != AnimState::NormalAttack {
-        return;
-    }
-    let active = sim.active;
-    if sim.chars[active].normal_counter == 1 {
-        let s = sim.current_state_start();
-        let delay = sim.animation_start_delay(active, "xingqiu-n0");
-        if sim.f - s < delay {
-            return;
-        }
-    }
-    xq_summon_wave(sim, idx);
-    xq_queue_tick(sim, idx, src);
-}
-
-fn xq_on_state_change(sim: &mut Sim, idx: usize) {
-    if !sim.mod_active(idx, "xingqiuburst") {
-        return;
-    }
-    if sim.mod_active(idx, "xingqiu-burst-icd") {
-        return;
-    }
-    xq_summon_wave(sim, idx);
-    let src = sim.f;
-    sim.set_var(idx, "xq_tick_src", src as f64);
-    xq_queue_tick(sim, idx, src);
 }
 
 fn xq_summon_wave(sim: &mut Sim, idx: usize) {
@@ -235,22 +195,14 @@ impl CharacterKit for XingqiuKit {
             });
             sim.add_stat_mod(idx, "xingqiu-a4", -1, false, HYDRO_P, false, amount, None);
         }
-        sim.subscribe(EV_STATE_CHANGE, "xingqiu-burst-state-change-hook", move |sim, ev| {
-            let next = match ev {
-                Event::StateChange { next, .. } => *next,
-                _ => return,
-            };
-            if next != AnimState::NormalAttack {
-                return;
-            }
-            let active = sim.active;
-            let delay = sim.animation_start_delay(active, "xingqiu-n0");
-            if delay > 0 {
-                sim.add_task(Box::new(move |sim| xq_on_state_change(sim, idx)), delay);
-            } else {
-                xq_on_state_change(sim, idx);
-            }
-        });
+        let watcher = Watcher {
+            caster: idx,
+            status: "xingqiuburst",
+            icd: "xingqiu-burst-icd",
+            delay: StartDelay::Xingqiu,
+            tick_on_active: false,
+        };
+        watcher.watch(sim, "xingqiu-burst-state-change-hook", move |sim| xq_summon_wave(sim, idx));
         Ok(())
     }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {

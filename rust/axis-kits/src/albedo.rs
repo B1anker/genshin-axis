@@ -26,7 +26,6 @@ impl AlbedoKit {
     }
 }
 
-const CONSTRUCT_ALBEDO_SKILL: i32 = 5; // Go construct.GeoConstructAlbedoSkill
 const AIRBORNE_XIANYUN: AirborneSource = AirborneSource::Xianyun;
 const PLAYER_RADIUS: f64 = 0.3;
 
@@ -169,10 +168,7 @@ fn load_snapshot(sim: &Sim, idx: usize, prefix: &str) -> Snapshot {
 }
 
 fn is_skill_active(sim: &Sim) -> bool {
-    let f = sim.f;
-    sim.constructs
-        .iter()
-        .any(|c| c.kind == CONSTRUCT_ALBEDO_SKILL && c.expiry > f)
+    sim.count_by_type(CONSTRUCT_ALBEDO_SKILL) > 0
 }
 
 fn skill_pos(sim: &Sim, idx: usize) -> Point {
@@ -210,23 +206,6 @@ fn create_aurelith(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, key, (sim.f + 10 * 60) as f64);
     sim.set_var(idx, VAR_OLDEST_AURELITH, ((oldest + 1) % 2) as f64);
     hexerei_on_aurelith(sim, idx);
-}
-
-fn random_enemies_within_area(sim: &mut Sim, area: &AttackPattern, max_count: usize) -> Vec<usize> {
-    let enemies = sim.enemies_within_area(area);
-    let n = enemies.len();
-    if n == 0 {
-        return Vec::new();
-    }
-    // Matches Go's math/rand.Perm(n)
-    let mut perm = vec![0usize; n];
-    for i in 0..n {
-        let j = sim.rng.intn((i + 1) as i32) as usize;
-        perm[i] = perm[j];
-        perm[j] = i;
-    }
-    let count = n.min(max_count);
-    (0..count).map(|i| enemies[perm[i]]).collect()
 }
 
 fn a1_init(sim: &mut Sim, idx: usize) {
@@ -460,7 +439,7 @@ fn c2_on_skill_tick(sim: &mut Sim, idx: usize) {
     let center_pos = skill_pos(sim, idx);
     let snap = load_snapshot(sim, idx, "albedo_bloom_snap");
     let max_blossoms = 3usize;
-    let enemies = random_enemies_within_area(sim, &area, max_blossoms);
+    let enemies = crate::kit::random_enemies(sim, &area, max_blossoms);
     let tracking = enemies.len();
     for i in 0..max_blossoms {
         let center = if i < tracking {
@@ -852,15 +831,16 @@ impl CharacterKit for AlbedoKit {
 
                 sim.add_task(
                     Box::new(move |sim| {
-                        sim.constructs.retain(|c| c.kind != CONSTRUCT_ALBEDO_SKILL);
                         let src = sim.f;
-                        sim.new_no_limit_cons(Construct {
+                        sim.new_construct(Construct {
                             kind: CONSTRUCT_ALBEDO_SKILL,
                             pos,
                             dir: skill_dir,
                             expiry: src + 1800,
                             src,
-                        });
+                            limited: true,
+                            on_destruct: None,
+                        }, true);
                         sim.set_var(idx, VAR_LAST_CONSTRUCT, src as f64);
                         sim.delete_mod(idx, SKILL_ICD_KEY);
                         if sim.chars[idx].cons >= 4 {
@@ -933,7 +913,7 @@ impl CharacterKit for AlbedoKit {
                         let center_pos = skill_pos(sim, idx);
                         let snap = load_snapshot(sim, idx, "albedo_bloom_snap");
                         let max_blossoms = 7usize;
-                        let enemies = random_enemies_within_area(sim, &area, max_blossoms);
+                        let enemies = crate::kit::random_enemies(sim, &area, max_blossoms);
                         let tracking = enemies.len();
                         for i in 0..max_blossoms {
                             let center = if i < tracking {

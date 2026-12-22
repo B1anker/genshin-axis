@@ -152,7 +152,8 @@ fn barbara_self_tick(sim: &mut Sim, idx: usize, heal_amt: f64, hpplus: f64, skil
     }
     let active = sim.active;
     sim.heal(idx, active, "Melody Loop (Tick)", heal_amt, hpplus);
-    // Note: Go also calls player.ApplySelfInfusion(Hydro, 25, 0.3*60); axis-core does not model player self-infusion yet.
+    // Wet for 0.3s.
+    sim.apply_self_infusion(Element::Hydro, 25.0, 18);
     sim.add_task(
         Box::new(move |sim| barbara_self_tick(sim, idx, heal_amt, hpplus, skill_init_f)),
         5 * 60,

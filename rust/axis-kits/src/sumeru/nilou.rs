@@ -1,9 +1,3 @@
-// Nilou C0 port. Pirouette's Skill recast readiness is wired through
-// CharacterKit::action_ready. A1 Bountiful Cores replace dendro cores via
-// Event::DendroCore when the Golden Chalice's Bounty is active, and the
-// Dendro-hit EM buff uses Event::PlayerHit. Tranquility Aura uses the core Nilou
-// ICD group. C1+ effects are not fully implemented.
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -16,7 +10,7 @@ use axis_core::sim::*;
 use axis_data::talents::nilou as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 const PIROUETTE: &str = "pirouette";
 const LUNAR_PRAYER: &str = "lunarprayer";
@@ -262,6 +256,7 @@ fn sword_dance(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Acti
         cbs.push(pirouette_particle_cb(idx));
     }
     let hm = SWORD_DANCE_HITMARKS[s] + travel;
+    c4_cb(sim, idx, &mut cbs);
     sim.queue_attack(ai, ap, hm, hm, cbs);
     advance_step(sim, idx);
     normal_attack_info(sim, idx, &SWORD_DANCE_FRAMES, s, SWORD_DANCE_HITMARKS[s])
@@ -292,12 +287,47 @@ fn whirling_steps(sim: &mut Sim, idx: usize) -> ActionInfo {
         cbs.push(pirouette_particle_cb(idx));
     }
     let hm = WHIRLING_HITMARKS[s];
+    c4_cb(sim, idx, &mut cbs);
     sim.queue_attack(ai, ap, hm, hm, cbs);
     advance_step(sim, idx);
     let mut fr = WHIRLING_FRAMES[s];
     let can_queue_after = if s == 1 { fr[SKILL] } else { fr[DASH] };
     let _ = &mut fr;
     ActionInfo::abil(fr, can_queue_after, AnimState::Skill)
+}
+
+/// C4 runs before the particle callback.
+fn c4_cb(sim: &Sim, idx: usize, cbs: &mut Vec<AttackCallback>) {
+    if sim.chars[idx].cons < 4 || get_step(sim, idx) != 2 || !on(sim, idx, PIROUETTE) {
+        return;
+    }
+    let done = var(false);
+    let cb = on_enemy_cb(move |s| {
+        if !done.replace(true) {
+            energy(s, idx, "nilou-c4", 15.0);
+            atk(s, idx, "nilou-c4", 8 * 60, &[tag::ELEMENTAL_BURST], &[(DMG_P, 0.5)]);
+        }
+    });
+    cbs.insert(0, cb);
+}
+
+fn c2(sim: &mut Sim) {
+    on_any_dmg(sim, "nilou-c2", |s, h| {
+        if h.dmg == 0.0 || !on(s, h.actor, "nilou-a1") {
+            return;
+        }
+        if h.ele == Element::Hydro {
+            s.add_enemy_resist_mod(h.enemy, "nilou-c2-hydro", Element::Hydro, -0.35, 600, true);
+        } else if h.is(&[tag::BLOOM, tag::DIRECT_LUNAR_BLOOM]) {
+            s.add_enemy_resist_mod(h.enemy, "nilou-c2-dendro", Element::Dendro, -0.35, 600, true);
+        }
+    });
+}
+
+fn c6(sim: &mut Sim, idx: usize) {
+    stat_extra(sim, idx, "nilou-c6-cr", -1, CR, move |s| (s.char_max_hp(idx) * 0.001 * 0.006).min(0.3));
+    stat_extra(sim, idx, "nilou-c6-cd", -1, CD, move |s| (s.char_max_hp(idx) * 0.001 * 0.012).min(0.6));
+    later(sim, idx, 60, move |s| c6(s, idx));
 }
 
 fn pirouette(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>, dance: bool) -> ActionInfo {
@@ -347,6 +377,16 @@ fn lingering_aeon_cb(idx: usize) -> AttackCallback {
 }
 
 pub fn init(sim: &mut Sim, idx: usize) {
+    let cons = sim.chars[idx].cons;
+    if cons >= 1 {
+        atk_fn(sim, idx, "nilou-c1", -1, |_, ai, _| (ai.abil == "Luminous Illusion").then(|| sv(&[(DMG_P, 0.65)])));
+    }
+    if cons >= 2 {
+        c2(sim);
+    }
+    if cons >= 6 {
+        c6(sim, idx);
+    }
     let mut dendro = 0;
     let mut hydro = 0;
     for c in sim.chars.iter() {

@@ -1,15 +1,5 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
+use crate::kit::*;
 use axis_data::talents::kaeya as T;
-use axis_gcsl::attr::*;
-
-use crate::common::*;
 
 pub struct KaeyaKit;
 
@@ -19,6 +9,45 @@ const BURST_CD_START: i32 = 48;
 const BURST_HITMARK: i32 = 53;
 const BURST_DURATION: i32 = 480;
 const BURST_KEY: &str = "kaeya-q";
+
+const ATTACK_HITMARKS: [i32; 5] = [14, 9, 14, 23, 30];
+static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 5] = [
+    normal_frames(14, 30, [(ATTACK, 21)]),
+    normal_frames(9, 25, [(ATTACK, 21)]),
+    normal_frames(14, 47, [(ATTACK, 39)]),
+    normal_frames(23, 46, [(ATTACK, 38)]),
+    normal_frames(30, 64, []),
+];
+
+fn passives(sim: &mut Sim, idx: usize) {
+    let cons = sim.chars[idx].cons;
+    if cons >= 1 {
+        atk_fn(sim, idx, "kaeya-c1", -1, |s, ai, e| {
+            let cold = NACA.contains(&ai.attack_tag) && aura(s, e?, &[Element::Cryo, Element::Frozen]);
+            cold.then(|| sv(&[(CR, 0.15)]))
+        });
+    }
+    if cons >= 2 {
+        // Kills extend the burst by 2.5s, 2.5s and 2s.
+        on_kill(sim, "kaeya-c2", move |sim, _, _| {
+            let procs = sim.ivar(idx, "c2_procs");
+            if sim.core_status_active(BURST_KEY) && procs <= 2 {
+                sim.extend_core_status(BURST_KEY, if procs == 2 { 120 } else { 150 });
+                sim.set_var(idx, "c2_procs", (procs + 1) as f64);
+            }
+        });
+    }
+    if cons >= 4 {
+        let ready = var(0);
+        on_drain(sim, "kaeya-c4", move |sim, _, amount| {
+            if amount > 0.0 && sim.f >= ready.get() && sim.chars[idx].hp_ratio < 0.2 {
+                ready.set(sim.f + 3600);
+                let hp = 0.3 * sim.char_max_hp(idx);
+                sim.add_shield(idx, shield_type::KAEYA_C4, "Frozen Kiss (Shield)", idx as i32, hp, 1200, Element::Cryo);
+            }
+        });
+    }
+}
 
 fn particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
@@ -73,6 +102,7 @@ fn burst_tick(sim: &mut Sim, idx: usize, ai: AttackInfo, snap: Snapshot, src: i3
 impl CharacterKit for KaeyaKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         crate::common::utility_dash(sim, idx);
+        passives(sim, idx);
         Ok(())
     }
 
@@ -141,7 +171,7 @@ impl CharacterKit for KaeyaKit {
 
                 sim.add_core_status(BURST_KEY, BURST_DURATION + BURST_HITMARK + 1);
 
-                let count = 3;
+                let count = if sim.chars[idx].cons == 6 { 4 } else { 3 };
                 let offset = 120 / count;
                 let src = sim.f;
                 sim.set_var(idx, "kaeya_burst_src", src as f64);
@@ -155,6 +185,10 @@ impl CharacterKit for KaeyaKit {
                 }
 
                 sim.consume_energy(idx, 51);
+                if sim.chars[idx].cons >= 6 {
+                    core_later(sim, 52, move |sim| sim.add_energy(idx, "kaeya-c6", 15.0));
+                }
+                sim.set_var(idx, "c2_procs", 0.0);
                 sim.set_cd_with_delay(idx, Action::Burst, 900, BURST_CD_START);
 
                 let mut fr = init_abil_slice(78);
@@ -163,6 +197,36 @@ impl CharacterKit for KaeyaKit {
                 fr[JUMP] = 61;
                 fr[SWAP] = 77;
                 Ok(ActionInfo::abil(fr, fr[JUMP], AnimState::Burst))
+            }
+            Action::Attack => {
+                let n = sim.chars[idx].normal_counter as usize;
+                let mult = T::AUTO[n][char_talent(sim, idx, 0)];
+                let mut ai = attack_info(idx, format!("Normal {n}"), tag::NORMAL, Element::Physical, mult);
+                ai.strike_type = StrikeType::Slash;
+                hitlag(&mut ai, [0.03, 0.03, 0.06, 0.06, 0.1][n], 0.01, true);
+                let at = Some(Point::new(0.0, [0.8, 1.2, -0.2, 0.3, 0.5][n]));
+                let ap = match n {
+                    2 => sim.pat_box_on_player(at, 1.0, 2.6),
+                    3 => sim.pat_box_on_player(at, 1.0, 3.5),
+                    _ => sim.pat_circle_on_player(at, [1.7, 1.5, 0.0, 0.0, 1.8][n]),
+                };
+                let hm = ATTACK_HITMARKS[n];
+                sim.queue_attack(ai, ap, hm, hm, Vec::new());
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, hm);
+                advance_normal(sim, idx);
+                Ok(info)
+            }
+            Action::Charge => {
+                for (n, mult) in T::CHARGE.iter().enumerate() {
+                    let mult = mult[char_talent(sim, idx, 0)];
+                    let mut ai = attack_info(idx, format!("Charge {n}"), tag::EXTRA, Element::Physical, mult);
+                    ai.icd_tag = icd_tag::NORMAL_ATTACK;
+                    ai.strike_type = StrikeType::Slash;
+                    let ap = sim.pat_circle_on_player(Some(Point::new(0.0, [1.0, 1.3][n])), 2.2);
+                    sim.queue_attack(ai, ap, 16, 16, Vec::new());
+                }
+                let frames = abil_frames(55, [(SKILL, 37), (BURST, 36), (DASH, 25), (JUMP, 24), (SWAP, 34)]);
+                Ok(ActionInfo::abil(frames, 24, AnimState::ChargeAttack))
             }
             other => make_ability(other),
         }

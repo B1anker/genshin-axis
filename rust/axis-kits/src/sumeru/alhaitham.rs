@@ -1,8 +1,3 @@
-// Alhaitham C0 port. Projection Attack and Extra Attack use the core
-// Alhaitham ICD groups. The Dendro infusion while mirrors are active is
-// implemented through the core infusion slot, which is evaluated at snapshot
-// time like Go's Snapshot override. C1+ constellations are omitted.
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -16,7 +11,7 @@ use axis_data::talents::alhaitham as T;
 use axis_gcsl::attr::*;
 
 use super::particle_cb;
-use crate::common::*;
+use crate::kit::*;
 
 const MIRROR_INTERVAL: i32 = 233;
 
@@ -47,7 +42,7 @@ fn set_mirrors(sim: &mut Sim, idx: usize, count: i32) {
     sim.set_var(idx, "mirrors", count as f64);
 }
 
-pub fn snapshot(sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+fn snapshot(sim: &Sim, idx: usize, ai: &mut AttackInfo) {
     if sim.ivar(idx, "mirrors") > 0
         && matches!(ai.attack_tag, tag::NORMAL | tag::PLUNGE | tag::EXTRA)
     {
@@ -89,7 +84,23 @@ fn mirror_gain(sim: &mut Sim, idx: usize, generated: i32) {
         );
     }
     let count = sim.ivar(idx, "mirrors") + generated;
+    if sim.chars[idx].cons >= 2 {
+        for _ in 0..generated {
+            let n = sim.ivar(idx, "c2_counter");
+            stat(sim, idx, &format!("alhaitham-c2-{}-stack", n + 1), 480, &[(EM, 50.0)]);
+            sim.set_var(idx, "c2_counter", ((n + 1) % 4) as f64);
+        }
+    }
     if count > 3 {
+        if sim.chars[idx].cons >= 6 {
+            for _ in 0..count - 3 {
+                if sim.mod_active(idx, "alhaitham-c6") {
+                    sim.extend_status(idx, "alhaitham-c6", 360);
+                } else {
+                    stat(sim, idx, "alhaitham-c6", 360, &[(CR, 0.1), (CD, 0.7)]);
+                }
+            }
+        }
         let f = sim.f;
         if f != sim.ivar(idx, "last_infusion_src") {
             sim.set_var(idx, "last_infusion_src", f as f64);
@@ -183,7 +194,16 @@ fn projection_cb(idx: usize) -> AttackCallback {
                 0.0,
                 0.0,
             );
-            sim.queue_attack(ai.clone(), ap.clone(), snapshot_timing, hm, vec![pc]);
+            let mut cbs = Vec::new();
+            if sim.chars[idx].cons >= 1 {
+                cbs.push(on_land(move |sim, _, _| {
+                    if icd(sim, idx, "alhaitham-c1-icd", 60) {
+                        sim.reduce_action_cooldown(idx, Action::Skill, 72);
+                    }
+                }));
+            }
+            cbs.push(pc);
+            sim.queue_attack(ai.clone(), ap.clone(), snapshot_timing, hm, cbs);
         }
         sim.add_status(idx, "alhaitham-projection-icd", 96, true);
     }))
@@ -219,6 +239,7 @@ fn pat_circle_on_primary_with_offset(sim: &Sim, offset: Option<Point>, r: f64) -
 }
 
 pub fn init(sim: &mut Sim, idx: usize) {
+    sim.chars[idx].on_snapshot = Some(Rc::new(move |s, ai, _| snapshot(s, idx, ai)));
     if sim.chars[idx].ascension >= 4 {
         let amount: AttackFn = Box::new(|sim, ci, ai, _target, _is_enemy| {
             if ai.attack_tag != tag::ELEMENTAL_BURST
@@ -308,6 +329,7 @@ fn charge(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 
 fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
     let hold = *params.get("hold").unwrap_or(&0) == 1;
+    sim.set_var(idx, "skill_hold", hold as i32 as f64);
     let talent = char_talent(sim, idx, 1);
     let (hitmark, mirror_delay, offset, abil, frames, can_queue): (
         i32,
@@ -390,8 +412,14 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.consume_energy(idx, 6);
     sim.set_cd(idx, Action::Burst, 18 * 60);
     let last_src = sim.ivar(idx, "last_infusion_src");
-    let generated = 3 - mirrors;
+    let c4 = sim.chars[idx].cons >= 4;
+    let generated = if sim.chars[idx].cons >= 6 { 3 } else { 3 - mirrors };
     mirror_loss(sim, idx, last_src, mirrors);
+    if c4 && mirrors > 0 {
+        for c in (0..sim.chars.len()).filter(|&c| c != idx) {
+            stat(sim, c, "alhaitham-c4-loss", 900, &[(EM, 30.0 * mirrors as f64)]);
+        }
+    }
     sim.queue_char_task(
         idx,
         Box::new(move |sim| {
@@ -399,6 +427,9 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                 return;
             }
             mirror_gain(sim, idx, generated);
+            if c4 && generated > 0 {
+                stat(sim, idx, "alhaitham-c4-gain", 900, &[(DENDRO_P, 0.1 * generated as f64)]);
+            }
         }),
         184,
     );
@@ -409,6 +440,15 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     fr[WALK] = 89;
     fr[SWAP] = 87;
     Ok(ActionInfo::abil(fr, 87, AnimState::Burst))
+}
+
+fn plunge_cbs(sim: &Sim, idx: usize) -> Vec<AttackCallback> {
+    let mut cbs = Vec::new();
+    if sim.chars[idx].ascension >= 1 {
+        cbs.push(a1_cb(idx));
+    }
+    cbs.push(projection_cb(idx));
+    cbs
 }
 
 pub fn action(
@@ -422,6 +462,23 @@ pub fn action(
         Action::Charge => charge(sim, idx),
         Action::Skill => skill(sim, idx, params),
         Action::Burst => burst(sim, idx),
+        Action::LowPlunge if sim.last_action.kind == Action::Skill && sim.ivar(idx, "skill_hold") == 1 => {
+            let skip = if arg(params, "short", 0) > 0 { 20 } else { 0 };
+            let mult = T::LOWPLUNGE[char_talent(sim, idx, 0)];
+            let mut ai = attack_info(idx, "Low Plunge Attack", tag::PLUNGE, Element::Dendro, mult);
+            ai.icd_tag = icd_tag::NONE;
+            ai.strike_type = StrikeType::Blunt;
+            ai.poise_dmg = 100.0;
+            let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 3.0);
+            let cbs = plunge_cbs(sim, idx);
+            sim.queue_attack(ai, ap, 38 - skip, 38 - skip, cbs);
+            let set = [(ATTACK, 49), (SKILL, 50), (BURST, 50), (DASH, 40), (SWAP, 58)];
+            Ok(ActionInfo::abil(abil_frames(70, set).map(|f| f - skip), 40 - skip, AnimState::PlungeAttack))
+        }
+        Action::LowPlunge | Action::HighPlunge => {
+            let cbs = plunge_cbs(sim, idx);
+            sim.plunge_with(idx, "alhaitham", action, params, |_, _| {}, cbs)
+        }
         other => make_ability(other),
     }
 }

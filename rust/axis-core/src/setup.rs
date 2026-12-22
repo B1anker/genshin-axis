@@ -140,26 +140,23 @@ impl Sim {
                 }
                 Element::Electro => {
                     // Overload, Superconduct (or Stellar Conduct), Electro-Charged,
-                    // Lunar-Charged, Quicken and Aggravate recover a particle every 5s.
-                    for (ev, key) in [
-                        (crate::events::EV_OVERLOAD, "electro-res-ol"),
-                        (crate::events::EV_ELECTROCHARGED, "electro-res-ec"),
-                        (crate::events::EV_SUPERCONDUCT, "electro-res-sc"),
-                        (crate::events::EV_QUICKEN, "electro-res-qk"),
-                        (crate::events::EV_STELLAR_CONDUCT, "electro-res-ssc"),
-                        (crate::events::EV_LUNAR_CHARGED, "electro-res-lc"),
-                        (crate::events::EV_AGGRAVATE, "electro-res-ag"),
-                    ] {
-                        self.subscribe(ev, key, |sim, _ev| {
-                            if sim.f < sim.electro_res_next {
-                                return;
-                            }
-                            sim.electro_res_next = sim.f + 300;
-                            let idx = sim.active;
-                            let delay = sim.chars[idx].particle_delay;
-                            sim.queue_particle("electro-res", 1.0, Element::Electro, delay);
-                        });
-                    }
+                    // Lunar-Charged, Quicken, Aggravate and Hyperbloom recover a particle every 5s.
+                    // Only Hyperbloom counts without an enemy.
+                    self.subscribe(crate::events::EV_REACT, "electro-res", |sim, ev| {
+                        let crate::events::Event::React { kind, enemy, .. } = ev else { return };
+                        let counts = match *kind {
+                            "hyperbloom" => true,
+                            "overload" | "electrocharged" | "superconduct" | "quicken" | "stellar-conduct" | "lunarcharged"
+                            | "aggravate" => enemy.is_some(),
+                            _ => false,
+                        };
+                        if !counts || sim.f < sim.electro_res_next {
+                            return;
+                        }
+                        sim.electro_res_next = sim.f + 300;
+                        let delay = sim.chars[sim.active].particle_delay;
+                        sim.queue_particle("electro-res", 1.0, Element::Electro, delay);
+                    });
                 }
                 Element::Cryo => {
                     // +15% CR against enemies with a Cryo or Frozen aura. Shared stellar

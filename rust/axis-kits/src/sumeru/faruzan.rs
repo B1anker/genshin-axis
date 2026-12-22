@@ -1,6 +1,3 @@
-// Faruzan C0 port: normals, aimed shots (including the Hurricane Arrow and
-// Pressurized Collapse vortex with its particles), skill and burst. A4 is a
-// team-wide OnEnemyHit hook. C1+ constellations are omitted (cons=0).
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -12,7 +9,7 @@ use axis_core::sim::*;
 use axis_data::talents::faruzan as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -25,7 +22,6 @@ const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
 const ATTACK_HITMARKS: [i32; 4] = [14, 10, 24, 29];
 
 const BURST_START: i32 = 54;
-const BURST_DURATION: i32 = 745;
 const BURST_BUFF_KEY: &str = "faruzan-q-dmg-bonus";
 const A4_ICD_KEY: &str = "faruzan-a4-icd";
 const AIMED_HITMARKS: [i32; 2] = [15, 86];
@@ -48,6 +44,22 @@ const AIMED_E_FRAMES: [i32; FRAMES_LEN] = {
 };
 
 pub fn init(sim: &mut Sim, idx: usize) {
+    if sim.chars[idx].cons >= 6 {
+        on_any_dmg(sim, "faruzan-c6-hook", move |sim, h| {
+            if h.dmg != 0.0 && h.actor == sim.active && on(sim, h.actor, BURST_BUFF_KEY) && !on(sim, idx, "faruzan-c6-icd") {
+                sim.add_status(idx, "faruzan-c6-icd", 180, false);
+                pressurized_collapse(sim, idx, sim.enemies[h.enemy].pos);
+            }
+        });
+        sim.events.subscribe_special_contrib(
+            "faruzan-c6-on-stellar-swirl-anemo",
+            Rc::new(move |s, _, ae| {
+                if ae.info.element == Element::Anemo && s.mod_active(ae.info.actor_index, "faruzan-c6") {
+                    ae.snapshot.stats[CD] += 0.4;
+                }
+            }),
+        );
+    }
     if sim.chars[idx].ascension < 4 {
         return;
     }
@@ -151,7 +163,7 @@ fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Ac
     ai.strike_type = StrikeType::Pierce;
     ai.durability = 25.0;
     ai.mult = T::ATTACK[n][talent];
-    let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+    let ap = arrow(sim);
     sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
     let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, hm);
     advance_normal(sim, idx);
@@ -227,6 +239,16 @@ fn pressurized_collapse(sim: &mut Sim, idx: usize, pos: Point) {
     let snap = sim.make_snapshot(idx, &mut ai);
     let pat = AttackPattern::new_circle(pos, 6.0, default_direction(), 360.0);
     let mut cbs: Vec<AttackCallback> = Vec::new();
+    if sim.chars[idx].cons >= 4 {
+        let count = var(0);
+        cbs.push(Rc::new(RefCell::new(move |sim: &mut Sim, _: &AttackCB| {
+            if count.get() <= 4 {
+                let amt = if count.get() == 0 { 2.0 } else { 0.5 };
+                count.set(count.get() + 1);
+                sim.add_energy(idx, "faruzan-c4", amt);
+            }
+        })));
+    }
     if sim.chars[idx].ascension >= 1 {
         cbs.push(burst_shred_cb());
     }
@@ -287,7 +309,7 @@ fn aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     } else {
         (AIMED_FRAMES[hold_usize], AIMED_HITMARKS[hold_usize])
     };
-    let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+    let ap = arrow(sim);
     let cbs: Vec<AttackCallback> = if skill_active && hold == 1 {
         vec![Rc::new(RefCell::new(
             move |sim: &mut Sim, cb: &AttackCB| {
@@ -308,7 +330,8 @@ fn aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
 }
 
 fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
-    sim.set_var(idx, "faruzan-hurricane", 1.0);
+    let arrows = if sim.chars[idx].cons >= 1 { 2.0 } else { 1.0 };
+    sim.set_var(idx, "faruzan-hurricane", arrows);
     let talent = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(
         idx,
@@ -353,7 +376,10 @@ fn burst_shred_cb() -> AttackCallback {
     }))
 }
 
-fn apply_burst_buff(sim: &mut Sim, ci: usize, val: f64) {
+fn apply_burst_buff(sim: &mut Sim, ci: usize, val: f64, c6: bool) {
+    if c6 {
+        atk_fn(sim, ci, "faruzan-c6", 240, |_, ai, _| (ai.element == Element::Anemo).then(|| sv(&[(CD, 0.4)])));
+    }
     let amount: StatFn = Box::new(move |_, _| {
         let mut st = new_stats();
         st[ANEMO_P] = val;
@@ -378,6 +404,8 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.5)), 6.3);
     queue_anemo_attack(sim, idx, ai, ap, BURST_START, vec![burst_shred_cb()]);
 
+    let c6 = sim.chars[idx].cons >= 6;
+    let duration = if sim.chars[idx].cons >= 2 { 1105 } else { 745 };
     let curr_src = sim.f;
     sim.set_var(idx, "faruzan-burst-src", curr_src as f64);
 
@@ -390,7 +418,7 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     ];
     let mut count = 0usize;
     let mut i = 137;
-    while i <= BURST_DURATION {
+    while i <= duration {
         let delay = 43 + i;
         let gadget_pos = gadget_positions[count % 3];
         sim.add_task(
@@ -424,7 +452,7 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let burst_area = sim.pat_circle_on_player(None, 40.0);
     let buff_val = T::BURSTBUFF[talent];
     let mut bi = 0;
-    while bi <= BURST_DURATION {
+    while bi <= duration {
         let delay = 43 + bi;
         let area = burst_area.clone();
         sim.add_task(
@@ -436,7 +464,7 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                     return;
                 }
                 for ci in 0..sim.chars.len() {
-                    apply_burst_buff(sim, ci, buff_val);
+                    apply_burst_buff(sim, ci, buff_val, c6);
                 }
             }),
             delay,
@@ -454,10 +482,10 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                     return;
                 }
                 for ci in 0..sim.chars.len() {
-                    apply_burst_buff(sim, ci, buff_val);
+                    apply_burst_buff(sim, ci, buff_val, c6);
                 }
             }),
-            43 + BURST_DURATION,
+            43 + duration,
         );
     }
 

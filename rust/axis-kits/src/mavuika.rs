@@ -1,18 +1,12 @@
-use std::cell::RefCell;
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
 use axis_data::talents::mavuika as T;
-use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
-pub struct MavuikaKit;
+/// `charge_cancel`: a dash that has to be followed by a biked charge.
+#[derive(Default)]
+pub struct MavuikaKit {
+    charge_cancel: Var<bool>,
+}
 
 const RING: i32 = 0;
 const BIKE: i32 = 1;
@@ -46,6 +40,13 @@ const BIKE_CA_SPIN_FRAMES: i32 = 45;
 const BIKE_CA_RADIUS: f64 = 3.0;
 const BIKE_CA_OFFSET: f64 = 4.0;
 const MAX_BUFFERED_CA_FRAMES: i32 = 15;
+const CORE_HOOK: &str = "mav_ca_core_hook";
+const BIKE_PLUNGE_READY: &str = "mav_bike_plunge";
+
+static LOW_BIKE_PLUNGE: [i32; FRAMES_LEN] =
+    abil_frames(77, [(ATTACK, 60), (CHARGE, 60), (SKILL, 41), (BURST, 61), (DASH, 41), (JUMP, 76), (SWAP, 75)]);
+static HIGH_BIKE_PLUNGE: [i32; FRAMES_LEN] =
+    abil_frames(80, [(ATTACK, 63), (CHARGE, 63), (SKILL, 44), (BURST, 64), (DASH, 45), (JUMP, 79), (SWAP, 78)]);
 
 // Exact Go integer-division values from []float64{-90/9, -90/7, -90/15, -90/14}.
 const SPIN_QUAD_VEL: [f64; 4] = [-10.0, -12.0, -6.0, -6.0];
@@ -125,7 +126,10 @@ fn caf_delay(spin_f: i32) -> i32 {
     }
 }
 
-fn skipped_windup(sim: &Sim, idx: usize, buffered: i32) -> i32 {
+fn skipped_windup(sim: &Sim, idx: usize, buffered: i32, charge_cancel: &Var<bool>) -> i32 {
+    if sim.anim_state == AnimState::Dash && charge_cancel.replace(false) {
+        return MAX_BUFFERED_CA_FRAMES;
+    }
     let mut skip = match sim.anim_state {
         AnimState::Dash => MAX_BUFFERED_CA_FRAMES,
         AnimState::NormalAttack => MAX_BUFFERED_CA_FRAMES,
@@ -383,13 +387,8 @@ fn c2_ring_task(sim: &mut Sim, idx: usize) {
     if !following {
         return;
     }
-    let mut targets = Vec::new();
-    for (ei, en) in sim.enemies.iter().enumerate() {
-        if en.alive && sim.player_pos.distance(en.pos) <= 6.0 + en.radius {
-            targets.push(ei);
-        }
-    }
-    for ei in targets {
+    let area = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 6.0);
+    for ei in sim.enemies_within_area(&area) {
         sim.add_enemy_def_mod(ei, "mavuika-c2", -0.2, 30, true);
     }
     sim.queue_char_task(idx, Box::new(move |s| c2_ring_task(s, idx)), 18);
@@ -514,60 +513,104 @@ fn reset_ca_state(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "mav_ca_frames", 0.0);
     sim.set_var(idx, "mav_ca_skip", 0.0);
     sim.set_var(idx, "mav_ca_src", 0.0);
-    for ei in 0..sim.enemies.len() {
-        let k = sim.enemies[ei].key;
-        sim.set_var(idx, &format!("mav_ca_last_{k}"), 0.0);
-    }
+    // Last hits belong to one charge: a new epoch forgets them.
+    sim.add_var(idx, "mav_ca_epoch", 1.0);
 }
 
-fn build_hittable_enemies(sim: &mut Sim, idx: usize) -> Vec<(i32, [i32; 2])> {
+fn last_hit_var(sim: &Sim, idx: usize, key: i32) -> String {
+    format!("mav_ca_last_{}_{key}", sim.ivar(idx, "mav_ca_epoch"))
+}
+
+/// What a spin can hit: the target's key, the spin frames it is hit on and whether one hit is all
+/// it takes.
+type Hittable = (i32, [i32; 2], bool);
+
+fn hittable(sim: &mut Sim, idx: usize, key: i32, pos: Point, radius: f64, one_hit: bool) -> Option<Hittable> {
+    if sim.ivar(idx, "mav_ca_frames") == 0 {
+        let facing = dir_offset_to_primary(sim);
+        sim.set_var(idx, "mav_ca_facing", facing);
+    }
+    let facing = sim.var(idx, "mav_ca_facing");
+    bike_hitbox_coll_frames(sim, pos, radius, facing).map(|coll| (key, coll, one_hit))
+}
+
+/// The Lea Lotus Lamp takes more than one hit.
+fn gadget_hittable(sim: &mut Sim, idx: usize, g: usize) -> Option<Hittable> {
+    let gd = &sim.gadgets[g];
+    let (key, pos, radius, one_hit) = (gd.key, gd.pos, gd.radius, gd.typ != 3);
+    hittable(sim, idx, key, pos, radius, one_hit)
+}
+
+/// A Dendro Core that spawns while the bike spins can still be run over.
+fn on_dendro_core(sim: &mut Sim, idx: usize, g: usize) {
+    if sim.var(idx, CORE_HOOK) == 0.0 || !is_bike(sim, idx) && !sim.ns_has_blessing(idx) {
+        return;
+    }
+    let Some((key, coll, _)) = gadget_hittable(sim, idx, g) else { return };
+    let left = sim.ivar(idx, "mav_ca_frames") - (sim.f - sim.ivar(idx, "mav_ca_start"));
+    for f in calc_valid_coll_frames(sim, idx, left, coll, 0) {
+        queue_spin_hit(sim, idx, key, f);
+    }
+    let last = last_hit_var(sim, idx, key);
+    let f = sim.f as f64;
+    sim.add_var(idx, &last, f);
+}
+
+fn queue_spin_hit(sim: &mut Sim, idx: usize, key: i32, delay: i32) {
+    core_later(sim, delay, move |s| {
+        let ai = bike_ca_attack_info(s, idx);
+        s.queue_attack(ai, AttackPattern::single_target(key), 0, 0, Vec::new());
+    });
+}
+
+fn bike_plunge(sim: &mut Sim, idx: usize, frames: [i32; FRAMES_LEN], hitmark: i32) -> ActionInfo {
+    let mult = T::SKILLPLUNGE[char_talent(sim, idx, 1)];
+    let mut ai = attack_info(idx, "Flamestrider Plunge", tag::PLUNGE, Element::Pyro, mult).with_nightsoul();
+    ai.icd_tag = icd_tag::MAVUIKA_FLAMESTRIDER;
+    ai.strike_type = StrikeType::Blunt;
+    ai.poise_dmg = 150.0;
+    ai.hitlag_factor = 0.1;
+    let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 5.0);
+    sim.queue_attack(ai, ap, hitmark, hitmark, Vec::new());
+    ActionInfo::abil(frames, frames[DASH], AnimState::PlungeAttack)
+}
+
+fn build_hittable(sim: &mut Sim, idx: usize) -> Vec<Hittable> {
+    let area = sim.pat_circle_on_player(None, 8.0);
     let mut out = Vec::new();
-    let c_atk = sim.ivar(idx, "mav_ca_frames");
-    let mut facing = sim.var(idx, "mav_ca_facing");
-    let n = sim.enemies.len();
-    for ei in 0..n {
-        if !sim.enemies[ei].alive || sim.player_pos.distance(sim.enemies[ei].pos) > 8.0 + sim.enemies[ei].radius {
-            continue;
-        }
-        if c_atk == 0 {
-            facing = dir_offset_to_primary(sim);
-            sim.set_var(idx, "mav_ca_facing", facing);
-        }
-        let pos = sim.enemies[ei].pos;
-        let radius = sim.enemies[ei].radius;
-        let key = sim.enemies[ei].key;
-        if let Some(coll) = bike_hitbox_coll_frames(sim, pos, radius, facing) {
-            out.push((key, coll));
-        }
+    for e in sim.enemies_within_area(&area) {
+        let en = &sim.enemies[e];
+        let (key, pos, radius) = (en.key, en.pos, en.radius);
+        out.extend(hittable(sim, idx, key, pos, radius, false));
+    }
+    for g in gadgets_within(sim, &area) {
+        out.extend(gadget_hittable(sim, idx, g));
     }
     out
 }
 
-fn hold_bike_ca(sim: &mut Sim, idx: usize, dur_ca: i32, skip: i32, targets: &[(i32, [i32; 2])]) {
-    let c_atk = sim.ivar(idx, "mav_ca_frames");
-    for &(ekey, coll) in targets {
-        let last_key = format!("mav_ca_last_{ekey}");
+fn spin(sim: &mut Sim, idx: usize, dur_ca: i32, skip: i32, targets: &[Hittable]) {
+    for &(key, coll, _) in targets {
+        let last_key = last_hit_var(sim, idx, key);
         let last = sim.ivar(idx, &last_key);
         let frames = calc_valid_coll_frames(sim, idx, dur_ca, coll, last);
-        let mut new_last = -1;
-        for f in frames {
-            sim.add_task(
-                Box::new(move |s| {
-                    let ai = bike_ca_attack_info(s, idx);
-                    let pat = AttackPattern::single_target(ekey);
-                    s.queue_attack(ai, pat, 0, 0, Vec::new());
-                }),
-                f - skip,
-            );
-            new_last = f;
+        for &f in &frames {
+            queue_spin_hit(sim, idx, key, f - skip);
         }
-        if new_last >= 0 {
-            sim.set_var(idx, &last_key, (last + new_last + (c_atk - last)) as f64);
+        if let Some(f) = frames.last() {
+            let at = f + sim.ivar(idx, "mav_ca_frames");
+            sim.set_var(idx, &last_key, at as f64);
         }
     }
 }
 
-fn count_bike_ca(sim: &mut Sim, idx: usize, max_hits: i32, skip: i32, targets: &[(i32, [i32; 2])], ns_dur: i32) -> i32 {
+fn hold_bike_ca(sim: &mut Sim, idx: usize, dur_ca: i32, skip: i32, targets: &[Hittable]) {
+    let fresh: Vec<Hittable> =
+        targets.iter().copied().filter(|t| !t.2 || sim.ivar(idx, &last_hit_var(sim, idx, t.0)) <= 0).collect();
+    spin(sim, idx, dur_ca, skip, &fresh);
+}
+
+fn count_bike_ca(sim: &mut Sim, idx: usize, max_hits: i32, skip: i32, targets: &[Hittable], ns_dur: i32) -> i32 {
     let c_atk = sim.ivar(idx, "mav_ca_frames");
     let mut dur = (ns_dur + skip).min(BIKE_CA_MAX_DUR - c_atk);
     if sim.ivar(idx, "mav_ca_start") == sim.f {
@@ -575,11 +618,11 @@ fn count_bike_ca(sim: &mut Sim, idx: usize, max_hits: i32, skip: i32, targets: &
     }
     let pk = sim.primary_target_key();
     let mut hit_count = 0;
-    for &(ekey, coll) in targets {
+    for &(ekey, coll, _) in targets {
         if ekey != pk {
             continue;
         }
-        let last = sim.ivar(idx, &format!("mav_ca_last_{ekey}"));
+        let last = sim.ivar(idx, &last_hit_var(sim, idx, ekey));
         let frames = calc_valid_coll_frames(sim, idx, dur, coll, last);
         for f in frames {
             hit_count += 1;
@@ -592,7 +635,7 @@ fn count_bike_ca(sim: &mut Sim, idx: usize, max_hits: i32, skip: i32, targets: &
             break;
         }
     }
-    hold_bike_ca(sim, idx, dur, skip, targets);
+    spin(sim, idx, dur, skip, targets);
     dur
 }
 
@@ -605,7 +648,7 @@ fn bike_ca_final(sim: &mut Sim, idx: usize, mut ca_frames: i32, skip: i32) -> Ac
     };
     ca_frames += min_spin;
     let adj_hm = BIKE_CAF_HM + ca_frames;
-    let targets = build_hittable_enemies(sim, idx);
+    let targets = build_hittable(sim, idx);
     hold_bike_ca(sim, idx, min_spin, skip, &targets);
 
     let src = sim.ivar(idx, "mav_ca_src");
@@ -649,6 +692,9 @@ fn bike_ca_final(sim: &mut Sim, idx: usize, mut ca_frames: i32, skip: i32) -> Ac
         );
     }
 
+    // The spin is over once the finisher starts.
+    core_later(sim, ca_frames, move |s| s.set_var(idx, CORE_HOOK, 0.0));
+
     let mut fr = init_abil_slice(74 + ca_frames);
     fr[WALK] = 73 + ca_frames;
     fr[BURST] = BIKE_CAF_HM + ca_frames;
@@ -679,7 +725,14 @@ impl CharacterKit for MavuikaKit {
             if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::ChargeAttack && *next != AnimState::ChargeAttack && s.ivar(idx, "mav_ca_start") != 0 {
                     reset_ca_state(s, idx);
+                    s.set_var(idx, CORE_HOOK, 0.0);
                 }
+            }
+        });
+
+        sim.on(EV_DENDRO_CORE, "mavuika-bike-gadget-check", move |s, ev| {
+            if let Event::DendroCore { gadget, .. } = ev {
+                on_dendro_core(s, idx, *gadget);
             }
         });
 
@@ -761,7 +814,7 @@ impl CharacterKit for MavuikaKit {
             Action::Charge if sim.ns_has_blessing(idx) && is_bike(sim, idx) => {
                 if sim.anim_state != AnimState::ChargeAttack || sim.ivar(idx, "mav_ca_start") == 0 {
                     let buf = *p.get("buffered").unwrap_or(&MAX_BUFFERED_CA_FRAMES);
-                    let req = MAX_BUFFERED_CA_FRAMES - skipped_windup(sim, idx, buf);
+                    let req = MAX_BUFFERED_CA_FRAMES - skipped_windup(sim, idx, buf, &self.charge_cancel);
                     if remaining_ns_dur(sim, idx) < req {
                         return Some((false, Failure::InsufficientStamina));
                     }
@@ -770,6 +823,23 @@ impl CharacterKit for MavuikaKit {
             }
             _ => None,
         }
+    }
+
+    fn next_queue_item_is_valid(&self, sim: &Sim, idx: usize, action: Action) -> Option<Result<(), String>> {
+        if !self.charge_cancel.get() {
+            return None;
+        }
+        Some(Err(if action == Action::Swap {
+            "cannot swap, Mavuika must perform a Biked charge attack after a dash cancel".into()
+        } else if !sim.ns_has_blessing(idx) {
+            "nightsoul blessing expired before Mavuika could perform charge cancel".into()
+        } else if sim.anim_state != AnimState::Dash {
+            "cannot allow Mavuika to go into idle during charge-cancelled dash".into()
+        } else if action != Action::Charge {
+            format!("cannot perform action {}, Mavuika must perform a Biked charge attack after a dash cancel", action.name())
+        } else {
+            return None;
+        }))
     }
 
     fn action_stam(&self, sim: &Sim, idx: usize, action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
@@ -878,7 +948,7 @@ impl CharacterKit for MavuikaKit {
                     let hold = *params.get("hold").unwrap_or(&0);
                     let final_hit = *params.get("final").unwrap_or(&0);
                     let buffered = *params.get("buffered").unwrap_or(&MAX_BUFFERED_CA_FRAMES);
-                    let targets = build_hittable_enemies(sim, idx);
+                    let targets = build_hittable(sim, idx);
                     let mut skip = 0;
                     sim.next_segmented = true;
                     if sim.anim_state != AnimState::ChargeAttack || sim.ivar(idx, "mav_ca_start") == 0 {
@@ -886,8 +956,14 @@ impl CharacterKit for MavuikaKit {
                         reset_ca_state(sim, idx);
                         let sf = sim.f;
                         sim.set_var(idx, "mav_ca_start", sf as f64);
-                        skip = skipped_windup(sim, idx, buffered);
+                        sim.set_var(idx, CORE_HOOK, 1.0);
+                        skip = skipped_windup(sim, idx, buffered, &self.charge_cancel);
                         sim.set_var(idx, "mav_ca_skip", skip as f64);
+                        // With some windup left, the charge counts as a normal attack for coordinated attacks.
+                        if skip < 15 {
+                            let na = AnimState::NormalAttack;
+                            sim.emit(Event::StateChange { prev: na, next: na, segmented: false });
+                        }
                         sim.delete_mod(idx, CDC_LOCKOUT_KEY);
                         sim.queue_char_task(idx, Box::new(move |s| cdc_lockout_task(s, idx, sf)), 79 - skip);
                     }
@@ -899,7 +975,7 @@ impl CharacterKit for MavuikaKit {
                     }
                     let c_atk_prev = sim.ivar(idx, "mav_ca_frames");
                     let pk = sim.primary_target_key();
-                    let can_hit = targets.iter().any(|(k, _)| *k == pk);
+                    let can_hit = targets.iter().any(|(k, _, _)| *k == pk);
                     let mut dur_ca = if hold > 0 && c_atk_prev > 0 {
                         let d = hold.min(BIKE_CA_SPIN_FRAMES).min(ns_dur).min(BIKE_CA_MAX_DUR - c_atk_prev);
                         hold_bike_ca(sim, idx, d, skip, &targets);
@@ -928,6 +1004,7 @@ impl CharacterKit for MavuikaKit {
                         dur_ca + 1,
                     );
                     let mut fr = init_abil_slice(dur_ca + min_spin + 74);
+                    fr[WALK] = dur_ca + min_spin + 73;
                     fr[CHARGE] = dur_ca;
                     fr[BURST] = dur_ca;
                     fr[SKILL] = dur_ca;
@@ -935,6 +1012,9 @@ impl CharacterKit for MavuikaKit {
                     fr[JUMP] = dur_ca;
                     fr[SWAP] = dur_ca;
                     return Ok(ActionInfo::abil(fr, dur_ca, AnimState::ChargeAttack));
+                }
+                if sim.anim_state == AnimState::Dash && self.charge_cancel.get() {
+                    return Err("can only cancel a dash with a biked charge".into());
                 }
                 let t = char_talent(sim, idx, 0);
                 let mut ai = AttackInfo::new(idx, "Charge", tag::EXTRA, Element::Physical);
@@ -962,6 +1042,15 @@ impl CharacterKit for MavuikaKit {
                 let h = *params.get("hold").unwrap_or(&0);
                 let recast = *params.get("recast").unwrap_or(&0);
                 if recast != 0 {
+                    if h > 0 {
+                        return Err("cannot hold E while recasting".into());
+                    }
+                    if !sim.ns_has_blessing(idx) {
+                        return Err("cannot recast E while not in nightsoul blessing".into());
+                    }
+                    if sim.chars[idx].cooldowns[Action::Skill.index()].charges >= 1 {
+                        return Err("cannot recast E while skill is available".into());
+                    }
                     sim.add_status(idx, SKILL_RECAST_CD_KEY, SKILL_RECAST_CD, false);
                     if !is_bike(sim, idx) {
                         enter_bike(sim, idx);
@@ -986,7 +1075,8 @@ impl CharacterKit for MavuikaKit {
                     }
                 }
                 let t = char_talent(sim, idx, 1);
-                let info = if is_bike(sim, idx) && sim.ns_has_blessing(idx) {
+                let after_plunge = sim.anim_state == AnimState::PlungeAttack;
+                let mut info = if is_bike(sim, idx) && sim.ns_has_blessing(idx) {
                     let mut ai = AttackInfo::new(idx, "The Named Moment (Flamestrider)", tag::ELEMENTAL_ART, Element::Pyro).with_nightsoul();
                     ai.strike_type = StrikeType::Blunt;
                     ai.poise_dmg = 75.0;
@@ -1038,6 +1128,14 @@ impl CharacterKit for MavuikaKit {
                     fr[SWAP] = 24;
                     ActionInfo::abil(fr, 18, AnimState::Skill)
                 };
+                if after_plunge {
+                    let extra = if is_bike(sim, idx) { 19 } else { 14 };
+                    if let Frames::Abil(frames) = &mut info.frames {
+                        *frames = frames.map(|f| f + extra);
+                    }
+                    info.can_queue_after += extra;
+                    info.animation_length += extra;
+                }
                 let max_pts = sim.chars[idx].nightsoul_max;
                 enter_ns_or_regen(sim, idx, max_pts);
                 Ok(info)
@@ -1099,7 +1197,9 @@ impl CharacterKit for MavuikaKit {
                 fr[BURST] = 20.max(travel);
                 fr[SWAP] = travel;
                 fr[JUMP] = travel;
-                if *params.get("charge_cancel").unwrap_or(&0) != 0 && !sim.mod_active(idx, CDC_LOCKOUT_KEY) {
+                let cancel = *params.get("charge_cancel").unwrap_or(&0) != 0 && !sim.mod_active(idx, CDC_LOCKOUT_KEY);
+                self.charge_cancel.set(cancel);
+                if cancel {
                     fr[CHARGE] = travel;
                 }
                 if collision != 0 {
@@ -1122,7 +1222,29 @@ impl CharacterKit for MavuikaKit {
                 sim.apply_dash_cd(idx);
                 Ok(ActionInfo::abil(fr, travel, AnimState::Dash))
             }
-            Action::Jump => Ok(sim.default_jump(idx)),
+            Action::Jump => {
+                let riding = is_bike(sim, idx) && sim.ns_has_blessing(idx) && sim.anim_state == AnimState::Walk;
+                if riding && !sim.mod_active(idx, "xianyun-airborne-buff") {
+                    sim.set_var(idx, BIKE_PLUNGE_READY, 1.0);
+                    later(sim, idx, 42, move |s| s.set_var(idx, BIKE_PLUNGE_READY, 0.0));
+                    return Ok(ActionInfo::abil(abil_frames(42, [(LOW_PLUNGE, 16)]), 16, AnimState::Jump));
+                }
+                Ok(sim.default_jump(idx))
+            }
+            Action::LowPlunge => {
+                if sim.airborne != AirborneSource::Xianyun && sim.var(idx, BIKE_PLUNGE_READY) == 0.0 {
+                    return Err("low_plunge can only be used while airborne".into());
+                }
+                if sim.ns_has_blessing(idx) {
+                    return Ok(bike_plunge(sim, idx, LOW_BIKE_PLUNGE, 37));
+                }
+                // Also the plunge of a bike jump that outlived the blessing.
+                sim.airborne = AirborneSource::Xianyun;
+                make_ability(action)
+            }
+            Action::HighPlunge if sim.airborne == AirborneSource::Xianyun && is_bike(sim, idx) && sim.ns_has_blessing(idx) => {
+                Ok(bike_plunge(sim, idx, HIGH_BIKE_PLUNGE, 41))
+            }
             other => make_ability(other),
         }
     }

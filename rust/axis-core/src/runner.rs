@@ -27,8 +27,7 @@ pub const GUOBA_INFUSE_DURABILITY: f64 = 20.0;
 
 impl Sim {
     pub fn core_tick(&mut self) {
-        self.tick_constructs();
-        self.tick_shields();
+        self.touch_gadgets();
         if let Some(p) = self.player_proxy {
             self.proxy_tick(p);
         }
@@ -40,8 +39,24 @@ impl Sim {
         for g in 0..self.gadgets.len() {
             self.gadget_tick(g);
         }
+        self.tick_constructs();
+        self.tick_shields();
         self.player_tick();
         self.run_core_tasks();
+    }
+
+    fn touch_gadgets(&mut self) {
+        for g in 0..self.gadgets.len() {
+            let gd = &mut self.gadgets[g];
+            if !gd.alive || gd.on_player_touch.is_none() || gd.pos.distance(self.player_pos) > gd.radius + self.player_radius {
+                continue;
+            }
+            let (key, mut cb) = (gd.key, gd.on_player_touch.take());
+            if let Some(f) = cb.as_mut() {
+                f(self, key);
+            }
+            self.gadgets[g].on_player_touch = cb;
+        }
     }
 
     fn proxy_tick(&mut self, p: usize) {

@@ -1,0 +1,70 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+nicole char lvl=90/90 cons=0 talent=9,9,9;
+nicole add weapon="apprenticesnotes" refine=1 lvl=70/70;
+nicole add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+mona char lvl=90/90 cons=0 talent=9,9,9;
+mona add weapon="apprenticesnotes" refine=1 lvl=70/70;
+mona add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+rosaria char lvl=90/90 cons=0 talent=9,9,9;
+rosaria add weapon="beginnersprotector" refine=1 lvl=70/70;
+rosaria add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+nahida char lvl=90/90 cons=0 talent=9,9,9;
+nahida add weapon="apprenticesnotes" refine=1 lvl=70/70;
+nahida add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active nicole;
+if .nahida.skill.ready { nahida skill; }
+if .nahida.burst.ready { nahida burst; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole jump;
+if .rosaria.skill.ready { rosaria skill; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole walk;
+mona attack:3;
+if .mona.burst.ready { mona burst; }
+nahida attack:3;
+if .nicole.burst.ready { nicole burst; }
+nicole dash;
+nicole dash;
+nicole attack; nicole charge;
+nicole attack; nicole charge;
+nicole walk;
+nahida attack:1;
+if .nahida.burst.ready { nahida burst; }
+if .mona.skill.ready { mona skill; }
+if .mona.burst.ready { mona burst; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack; nicole charge;
+nicole attack; nicole charge;
+nicole attack; nicole charge;
+if .mona.skill.ready { mona skill; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack:4;
+nicole attack; nicole charge;
+nahida attack:1;
+if .rosaria.skill.ready { rosaria skill; }
+if .nicole.skill.ready { nicole skill; }
+nicole jump;
+mona attack:3;
+if .mona.burst.ready { mona burst; }
+if .nicole.skill.ready { nicole skill; }
+nicole jump;
+nahida attack:2;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack:4;
+nicole walk;
+nicole jump;
+if .mona.skill.ready { mona skill; }
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole walk;
+nicole dash;
+nicole charge;

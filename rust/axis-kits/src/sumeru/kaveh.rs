@@ -1,8 +1,4 @@
-// Kaveh C0 port: normals, skill, burst (Dendro normals), Dendro-core rupture on
-// skill/burst, and A1 healing when hit by bloom/hyperbloom/burgeon self-damage.
-// C1+ constellations are omitted. Burst's Dendro normal-attack conversion is
-// applied through the CharacterKit::snapshot hook.
-
+use std::rc::Rc;
 use std::collections::HashMap;
 
 use axis_core::action::*;
@@ -14,7 +10,7 @@ use axis_data::talents::kaveh as T;
 use axis_gcsl::attr::*;
 
 use super::particle_cb;
-use crate::common::*;
+use crate::kit::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -109,6 +105,9 @@ fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         Box::new(move |sim| rupture_dendro_cores(sim, &rupture_ap)),
         35 + 3,
     );
+    if sim.chars[idx].cons >= 1 {
+        core_later(sim, 33, move |sim| stat_v(sim, idx, "kaveh-c1", 180, sv(&[(HEAL, 0.25)])));
+    }
     sim.set_cd_with_delay(idx, Action::Skill, 360, 33);
     let mut fr = init_abil_slice(52);
     fr[ATTACK] = 45;
@@ -145,6 +144,9 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                 Some(st)
             });
             sim.add_stat_mod(idx, "kaveh-a4", 720, true, EM, false, amount, None);
+            if sim.chars[idx].cons >= 2 {
+                stat(sim, idx, "kaveh-c2", 720, &[(ATK_SPD, 0.15)]);
+            }
             for ci in 0..sim.chars.len() {
                 let rfn: ReactFn = Box::new(move |_sim, _actor, ai| {
                     if ai.attack_tag == tag::BLOOM {
@@ -168,6 +170,25 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 pub fn init(sim: &mut Sim, idx: usize) {
+    sim.chars[idx].on_snapshot = Some(Rc::new(move |s, ai, _| snapshot(s, idx, ai)));
+    if sim.chars[idx].cons >= 4 {
+        react_tags(sim, idx, "kaveh-c4", -1, &[tag::BLOOM], 0.6);
+    }
+    if sim.chars[idx].cons >= 6 {
+        sim.subscribe(EV_ENEMY_HIT, "kaveh-c6", move |sim, ev| {
+            let Event::EnemyHit { enemy, actor, attack_tag, .. } = ev else { return };
+            if *actor != idx || !NACAPL.contains(attack_tag) || !sim.mod_active(idx, BURST_KEY) || on(sim, idx, "kaveh-c6-icd") {
+                return;
+            }
+            sim.add_status(idx, "kaveh-c6-icd", 180, false);
+            let mut ai = attack_info(idx, "Pairidaeza's Dreams (C6)", tag::NONE, Element::Dendro, 0.618);
+            ai.icd_tag = icd_tag::NONE;
+            hitlag(&mut ai, 0.09, 0.01, false);
+            let ap = sim.pat_circle_on_enemy(*enemy, 4.0);
+            sim.queue_attack(ai, ap.clone(), 0, 18, Vec::new());
+            later(sim, idx, 18, move |sim| rupture_dendro_cores(sim, &ap));
+        });
+    }
     if sim.chars[idx].ascension >= 1 {
         sim.subscribe(EV_PLAYER_HIT, "kaveh-a1", move |sim, ev| {
             let (target, attack_tag) = match ev {
@@ -229,7 +250,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
     });
 }
 
-pub fn snapshot(sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+fn snapshot(sim: &Sim, idx: usize, ai: &mut AttackInfo) {
     if sim.mod_active(idx, BURST_KEY)
         && matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA | tag::PLUNGE)
     {

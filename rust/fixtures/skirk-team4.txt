@@ -1,0 +1,68 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+skirk char lvl=90/90 cons=1 talent=9,9,9;
+skirk add weapon="dullblade" refine=1 lvl=70/70;
+skirk add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+odette char lvl=90/90 cons=0 talent=9,9,9;
+odette add weapon="dullblade" refine=1 lvl=70/70;
+odette add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+vesna char lvl=90/90 cons=0 talent=9,9,9;
+vesna add weapon="dullblade" refine=1 lvl=70/70;
+vesna add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+rosaria char lvl=90/90 cons=0 talent=9,9,9;
+rosaria add weapon="beginnersprotector" refine=1 lvl=70/70;
+rosaria add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active skirk;
+if .odette.skill.ready { odette skill; }
+if .odette.burst.ready { odette burst; }
+if .skirk.skill.ready { skirk skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk charge;
+skirk charge;
+skirk jump;
+if .odette.skill.ready { odette skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk charge;
+skirk charge;
+skirk attack:3;
+if .vesna.skill.ready { vesna skill; }
+if .vesna.burst.ready { vesna burst; }
+if .skirk.skill.ready { skirk skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk jump;
+skirk attack:4;
+skirk attack:5;
+if .odette.skill.ready { odette skill; }
+skirk attack; skirk charge;
+if .vesna.skill.ready { vesna skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk attack:4;
+skirk attack; skirk charge;
+skirk attack; skirk charge;
+rosaria attack:3;
+if .skirk.burst.ready { skirk burst; }
+skirk attack; skirk charge;
+skirk jump;
+odette attack:2;
+if .vesna.skill.ready { vesna skill; }
+if .vesna.burst.ready { vesna burst; }
+if .rosaria.skill.ready { rosaria skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk attack:2;
+skirk jump;
+skirk attack:1;
+rosaria attack:2;
+if .skirk.skill.ready { skirk skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk dash;
+skirk jump;
+rosaria attack:2;
+if .rosaria.burst.ready { rosaria burst; }
+if .skirk.skill.ready { skirk skill; }
+if .skirk.burst.ready { skirk burst; }
+skirk jump;
+skirk dash;
+skirk walk;

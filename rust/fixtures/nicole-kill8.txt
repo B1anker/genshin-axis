@@ -1,0 +1,93 @@
+options iteration=1 duration=40 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 hp=300000 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 hp=300000 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+nicole char lvl=90/90 cons=4 talent=9,9,9;
+nicole add weapon="apprenticesnotes" refine=1 lvl=70/70;
+nicole add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+razor char lvl=90/90 cons=0 talent=9,9,9;
+razor add weapon="wastergreatsword" refine=1 lvl=70/70;
+razor add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=70/70;
+venti add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active nicole;
+if .razor.skill.ready { razor skill; }
+razor attack:2;
+if .venti.skill.ready { venti skill; }
+venti attack:1;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack:6;
+nicole attack; nicole charge;
+if .nicole.burst.ready { nicole burst; }
+if .razor.skill.ready { razor skill; }
+razor attack:2;
+if .venti.skill.ready { venti skill; }
+venti attack:4;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole dash;
+nicole walk;
+nicole jump;
+if .razor.skill.ready { razor skill; }
+razor attack:1;
+if .venti.skill.ready { venti skill; }
+venti attack:2;
+if .nicole.skill.ready { nicole skill; }
+nicole walk;
+nicole dash;
+nicole dash;
+nicole jump;
+if .nicole.burst.ready { nicole burst; }
+if .razor.skill.ready { razor skill; }
+razor attack:3;
+if .venti.skill.ready { venti skill; }
+venti attack:3;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack:5;
+nicole attack; nicole charge;
+nicole charge;
+nicole attack:2;
+if .nicole.burst.ready { nicole burst; }
+if .razor.skill.ready { razor skill; }
+razor attack:2;
+if .venti.skill.ready { venti skill; }
+venti attack:2;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack; nicole charge;
+nicole attack; nicole charge;
+nicole dash;
+if .nicole.burst.ready { nicole burst; }
+if .razor.skill.ready { razor skill; }
+razor attack:4;
+if .venti.skill.ready { venti skill; }
+if .venti.burst.ready { venti burst; }
+venti attack:4;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack:6;
+nicole attack:3;
+if .razor.skill.ready { razor skill; }
+razor attack:1;
+if .venti.skill.ready { venti skill; }
+venti attack:3;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole walk;
+nicole jump;
+if .razor.skill.ready { razor skill; }
+if .razor.burst.ready { razor burst; }
+razor attack:1;
+if .venti.skill.ready { venti skill; }
+if .venti.burst.ready { venti burst; }
+venti attack:2;
+if .nicole.skill.ready { nicole skill; }
+if .nicole.burst.ready { nicole burst; }
+nicole attack:2;
+nicole attack:4;
+nicole dash;
+nicole dash;

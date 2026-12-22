@@ -25,8 +25,6 @@ const C1_KEY: &str = "klee-c1-atk%";
 const VAR_A1_STACK: &str = "klee_a1_stack";
 const VAR_C1_CHANCE: &str = "klee_c1_chance";
 const VAR_SAVED_NA: &str = "klee_saved_na";
-const VAR_NA_SEQ: &str = "klee_na_seq";
-const VAR_SKILL_SEQ: &str = "klee_skill_seq";
 
 const ATTACK_HITMARKS: [i32; 3] = [15, 21, 34];
 const ATTACK_HITMARKS_WITH_LAG: [i32; 3] = [24, 30, 43];
@@ -530,9 +528,6 @@ impl CharacterKit for KleeKit {
                 ai.mult = T::ATTACK[n][talent];
 
                 let radius = ATTACK_RADIUS[n];
-                let done = Rc::new(Cell::new(false));
-                let cancelled = Rc::new(Cell::new(false));
-
                 let perform_attack = move |sim: &mut Sim, ai: AttackInfo| {
                     let ap = sim.pat_circle_player_to_primary(radius);
                     let cbs = make_a1_cb(sim, idx).into_iter().collect();
@@ -563,52 +558,23 @@ impl CharacterKit for KleeKit {
                 };
                 let can_queue_after = min_frame(&table[n]);
 
-                let seq = sim.ivar(idx, VAR_NA_SEQ) + 1;
-                sim.set_var(idx, VAR_NA_SEQ, seq as f64);
-                let sub_key = format!("klee-na-removed-{seq}");
-
-                // Emulate Go's ActionInfo.OnRemoved + ActionInfo.QueueAction.
-                let start_f = sim.f;
-                let done_rm = done.clone();
-                let cancel_rm = cancelled.clone();
-                let ai_rm = ai.clone();
-                let sub_key_rm = sub_key.clone();
-                sim.subscribe(EV_STATE_CHANGE, &sub_key, move |sim, ev| {
-                    if sim.f == start_f {
-                        return;
-                    }
-                    let Event::StateChange { prev, next, .. } = ev else {
-                        return;
-                    };
-                    if *prev != AnimState::NormalAttack || done_rm.get() || cancel_rm.get() {
-                        return;
-                    }
-                    sim.unsubscribe(EV_STATE_CHANGE, &sub_key_rm);
-                    if matches!(
-                        next,
-                        AnimState::Skill | AnimState::Burst | AnimState::Dash | AnimState::Jump
-                    ) {
-                        done_rm.set(true);
-                        perform_attack(sim, ai_rm.clone());
-                    } else {
-                        cancel_rm.set(true);
-                    }
-                });
-
-                let sub_key_task = sub_key;
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim| {
-                        sim.unsubscribe(EV_STATE_CHANGE, &sub_key_task);
-                        if !done.get() && !cancelled.get() {
-                            done.set(true);
-                            perform_attack(sim, ai);
+                let attempt = {
+                    let done = Cell::new(false);
+                    Rc::new(move |sim: &mut Sim| {
+                        if !done.replace(true) {
+                            perform_attack(sim, ai.clone());
                         }
-                    }),
-                    hitmark,
-                );
-
-                let info = normal_attack_info(sim, idx, table, n, can_queue_after);
+                    })
+                };
+                let removed = attempt.clone();
+                // Cancelled into one of these, the bomb still flies out.
+                sim.next_on_removed = Some(Box::new(move |sim, next| {
+                    if matches!(next, AnimState::Skill | AnimState::Burst | AnimState::Dash | AnimState::Jump) {
+                        removed(sim);
+                    }
+                }));
+                let mut info = normal_attack_info(sim, idx, table, n, can_queue_after);
+                info.queue_action(hitmark, move |sim| attempt(sim));
                 advance_normal(sim, idx);
                 let next_na = sim.chars[idx].normal_counter;
                 sim.set_var(idx, VAR_SAVED_NA, next_na as f64);
@@ -709,73 +675,44 @@ impl CharacterKit for KleeKit {
                 let can_queue_after = min_frame(&adjusted_frames);
 
                 let cooldown_delay = 33;
-                let seq = sim.ivar(idx, VAR_SKILL_SEQ) + 1;
-                sim.set_var(idx, VAR_SKILL_SEQ, seq as f64);
-                let sub_key = format!("klee-skill-removed-{seq}");
-                let cancelled = Rc::new(Cell::new(false));
-
-                let cancel_rm = cancelled.clone();
-                let sub_key_rm = sub_key.clone();
-                sim.subscribe(EV_STATE_CHANGE, &sub_key, move |sim, ev| {
-                    let Event::StateChange { prev, .. } = ev else {
-                        return;
-                    };
-                    if *prev == AnimState::Skill {
-                        cancel_rm.set(true);
-                        sim.unsubscribe(EV_STATE_CHANGE, &sub_key_rm);
+                let mut info = ActionInfo::abil(adjusted_frames, can_queue_after, AnimState::Skill);
+                info.queue_action(cooldown_delay, move |sim| {
+                    let particle_cb = make_particle_cb(idx);
+                    for (i, (ai, snap)) in bounce_attacks.iter().cloned().enumerate() {
+                        let ap = sim.pat_circle_player_to_primary(4.0);
+                        let mut cbs = Vec::new();
+                        if let Some(a1) = make_a1_cb(sim, idx) {
+                            cbs.push(a1);
+                        }
+                        cbs.push(particle_cb.clone());
+                        cbs.push(make_c2_cb(idx, false));
+                        sim.queue_attack_with_snap(
+                            ai,
+                            snap,
+                            ap,
+                            BOUNCE_HITMARKS[i] - cooldown_delay,
+                            cbs,
+                        );
                     }
+                    for (ai, snap) in mine_attacks.iter().cloned() {
+                        let ap = sim.pat_circle_player_to_primary(2.0);
+                        sim.queue_attack_with_snap(
+                            ai,
+                            snap,
+                            ap,
+                            mine_hitmark - cooldown_delay,
+                            vec![make_c2_cb(idx, true)],
+                        );
+                    }
+                    trigger_c1(sim, idx, BOUNCE_HITMARKS[0] - cooldown_delay);
+                    sim.set_cd(idx, Action::Skill, 1200);
                 });
-
-                let sub_key_task = sub_key;
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim| {
-                        sim.unsubscribe(EV_STATE_CHANGE, &sub_key_task);
-                        if cancelled.get() {
-                            return;
-                        }
-                        let particle_cb = make_particle_cb(idx);
-                        for (i, (ai, snap)) in bounce_attacks.into_iter().enumerate() {
-                            let ap = sim.pat_circle_player_to_primary(4.0);
-                            let mut cbs = Vec::new();
-                            if let Some(a1) = make_a1_cb(sim, idx) {
-                                cbs.push(a1);
-                            }
-                            cbs.push(particle_cb.clone());
-                            cbs.push(make_c2_cb(idx, false));
-                            sim.queue_attack_with_snap(
-                                ai,
-                                snap,
-                                ap,
-                                BOUNCE_HITMARKS[i] - cooldown_delay,
-                                cbs,
-                            );
-                        }
-                        for (ai, snap) in mine_attacks {
-                            let ap = sim.pat_circle_player_to_primary(2.0);
-                            sim.queue_attack_with_snap(
-                                ai,
-                                snap,
-                                ap,
-                                mine_hitmark - cooldown_delay,
-                                vec![make_c2_cb(idx, true)],
-                            );
-                        }
-                        trigger_c1(sim, idx, BOUNCE_HITMARKS[0] - cooldown_delay);
-                        sim.set_cd(idx, Action::Skill, 1200);
-                    }),
-                    cooldown_delay,
-                );
 
                 if sim.chars[idx].is_hexerei {
                     add_spark(sim, idx);
                 }
 
-                Ok(ActionInfo::abil(
-                    adjusted_frames,
-                    can_queue_after,
-                    AnimState::Skill,
-                ))
+                Ok(info)
             }
             Action::Burst => {
                 let tq = char_talent(sim, idx, 2);

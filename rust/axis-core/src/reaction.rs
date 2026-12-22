@@ -229,6 +229,46 @@ impl Sim {
         true
     }
 
+    /// The reactions a Lea Lotus Lamp (Dendro Traveler) takes part in. Returns the element that
+    /// transfigures it, if any.
+    pub fn react_lea_lotus(&mut self, e: usize, ae: &mut AttackEvent) -> Option<Element> {
+        self.react_ctx = (ae.info.attack_tag, ae.info.element);
+        let ele = ae.info.element;
+        let transfigured = match ele {
+            Element::Electro => {
+                self.try_aggravate(e, ae);
+                self.try_frozen_superconduct(e, ae);
+                self.try_superconduct(e, ae);
+                self.try_quicken(e, ae)
+            }
+            Element::Pyro => {
+                self.try_melt(e, ae);
+                self.try_burning(e, ae)
+            }
+            Element::Hydro => {
+                self.try_freeze(e, ae);
+                self.try_bloom(e, ae)
+            }
+            Element::Anemo => {
+                self.try_swirl_hydro(e, ae);
+                self.try_swirl_cryo(e, ae);
+                self.try_swirl_frozen(e, ae);
+                false
+            }
+            Element::Geo => {
+                self.try_crystallize_cryo(e, ae);
+                self.try_crystallize_frozen(e, ae);
+                false
+            }
+            Element::Dendro => {
+                self.try_spread(e, ae);
+                return self.try_bloom(e, ae).then_some(Element::Hydro);
+            }
+            _ => false,
+        };
+        transfigured.then_some(ele)
+    }
+
     pub fn react(&mut self, e: usize, ae: &mut AttackEvent) {
         self.react_ctx = (ae.info.attack_tag, ae.info.element);
         self.emit(Event::ElementApplied {
@@ -1182,6 +1222,7 @@ impl Sim {
                 on_expiry: None,
                 stellar: None,
                 bountiful: false,
+                on_player_touch: None,
                 proxy: None,
             };
             let expiry = sim.f + duration;
@@ -1628,8 +1669,10 @@ impl Sim {
                     dir: default_direction(),
                     expiry: self.f + LCR_DUR,
                     src: self.f,
+                    limited: false,
+                    on_destruct: None,
                 };
-                self.new_no_limit_cons(c);
+                self.new_construct(c, false);
             }
         } else if cnt >= 3.0 && self.status_duration(MOONDRIFT_HARMONY_ICD_KEY) == 0 {
             self.custom_flags.insert(LCR_COUNT_KEY.to_string(), cnt - 3.0);
@@ -1753,6 +1796,7 @@ impl Sim {
                 on_expiry: None,
                 stellar: None,
                 bountiful: false,
+                on_player_touch: None,
                 proxy: None,
             };
             sim.add_gadget(g);

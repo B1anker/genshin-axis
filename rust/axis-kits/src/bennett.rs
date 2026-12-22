@@ -311,7 +311,6 @@ fn bennett_skill_hold(sim: &mut Sim, idx: usize, level: i32, c4_active: bool) ->
     ai.can_be_defense_halted = true;
     ai.durability = 25.0;
     let hitmarks: [&[i32]; 2] = [&[45, 57], &[112, 121]];
-    let hitboxes: [&[f64]; 2] = [&[2.5], &[3.0, 3.0]];
     let offsets = [0.5, 0.0];
     let li = (level - 1) as usize;
     for i in 0..T::SKILLHOLD[li].len() {
@@ -320,11 +319,11 @@ fn bennett_skill_hold(sim: &mut Sim, idx: usize, level: i32, c4_active: bool) ->
         ax.hitlag_halt_frames = 0.09 * 60.0;
         let off = Some(Point::new(0.0, offsets[i]));
         let ap = if i == 1 {
-            sim.pat_box_on_player(off, hitboxes[li - 1][0], hitboxes[li - 1][1])
+            sim.pat_box_on_player(off, 3.0, 3.0)
         } else {
-            sim.pat_circle_on_player(off, hitboxes[li - 1][0])
+            sim.pat_circle_on_player(off, 2.5)
         };
-        let hm = hitmarks[li - 1][i];
+        let hm = hitmarks[li][i];
         sim.queue_char_task(
             idx,
             Box::new(move |sim| {

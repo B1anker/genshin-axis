@@ -1,7 +1,3 @@
-// Sethos C0 port: normals (and Dusk Bolts during burst), aimed shots including
-// Shadowpiercing Shot with A1 charge-skip/energy-drain and A4 stacks, skill
-// (with reaction energy refund) and burst. C1+ constellations are omitted.
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -15,7 +11,7 @@ use axis_data::talents::sethos as T;
 use axis_gcsl::attr::*;
 
 use super::particle_cb;
-use crate::common::*;
+use crate::kit::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
@@ -60,6 +56,29 @@ struct NormalState {
     ap: AttackPattern,
 }
 
+const C2_KEYS: [&str; 3] = ["sethos-c2-consuming", "sethos-c2-regaining", "sethos-c2-burst"];
+
+fn c2_stack(sim: &mut Sim, idx: usize, key: &str) {
+    if sim.chars[idx].cons >= 2 {
+        st(sim, idx, key, 600);
+    }
+}
+
+fn c4_cb(sim: &Sim, idx: usize) -> Vec<AttackCallback> {
+    if sim.chars[idx].cons < 4 {
+        return Vec::new();
+    }
+    let hits = var(0);
+    vec![on_enemy_cb(move |sim| {
+        hits.set(hits.get() + 1);
+        if hits.get() == 2 {
+            for c in all(sim) {
+                stat(sim, c, "sethos-c4", 600, &[(EM, 80.0)]);
+            }
+        }
+    })]
+}
+
 fn refund_reaction(sim: &mut Sim, idx: usize, actor: usize, abil: &str, source_frame: i32) {
     if actor != idx || abil != SKILL_ABIL {
         return;
@@ -69,6 +88,7 @@ fn refund_reaction(sim: &mut Sim, idx: usize, actor: usize, abil: &str, source_f
     }
     sim.set_var(idx, "sethos_last_skill_frame", source_frame as f64);
     sim.add_energy(idx, "sethos-skill", SKILL_ENERGY_REGEN);
+    c2_stack(sim, idx, C2_KEYS[1]);
 }
 
 fn subscribe_refund(sim: &mut Sim, idx: usize, ev: usize) {
@@ -153,6 +173,17 @@ pub fn init(sim: &mut Sim, idx: usize) {
         sim.add_status(idx, A4_KEY, -1, true);
         sim.set_var(idx, "sethos_a4_count", 0.0);
     }
+    if sim.chars[idx].cons >= 1 {
+        atk_fn(sim, idx, "sethos-c1", -1, |_, ai, _| {
+            (ai.attack_tag == tag::EXTRA && ai.abil == "Shadowpiercing Shot").then(|| sv(&[(CR, 0.15)]))
+        });
+    }
+    if sim.chars[idx].cons >= 2 {
+        stat_fn(sim, idx, "sethos-c2", -1, NO_STAT, move |sim| {
+            let n = C2_KEYS.iter().filter(|k| on(sim, idx, k)).count().min(2);
+            (n > 0).then(|| sv(&[(ELECTRO_P, 0.15 * n as f64)]))
+        });
+    }
     sim.subscribe(EV_CHARACTER_SWAP, "sethos-exit", move |sim, _ev| {
         sim.delete_mod(idx, BURST_KEY);
     });
@@ -162,7 +193,7 @@ fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Ac
     let n = sim.chars[idx].normal_counter as usize;
     let travel = *params.get("travel").unwrap_or(&10);
     let talent = char_talent(sim, idx, 0);
-    let initial_ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+    let initial_ap = arrow(sim);
     let state = Rc::new(RefCell::new(NormalState {
         abil: format!("Normal {n}"),
         attack_tag: tag::NORMAL,
@@ -178,16 +209,18 @@ fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Ac
             idx,
             Box::new(move |sim| {
                 let mut s = st.borrow_mut();
+                let mut cbs = Vec::new();
                 if sim.mod_active(idx, BURST_KEY) {
                     s.abil = format!("Dusk Bolt {n}");
                     s.attack_tag = tag::EXTRA;
                     s.icd_tag = icd_tag::ELEMENTAL_BURST;
                     s.element = Element::Electro;
-                    s.flat_dmg = T::BURSTEM[talent] * sim.stat(idx, EM);
+                    s.flat_dmg = T::BURSTEM[char_talent(sim, idx, 2)] * sim.stat(idx, EM);
+                    cbs = c4_cb(sim, idx);
                     let ei = sim.primary_enemy_idx();
                     let target_pos = sim.enemies[ei].pos;
                     let dist = sim.player_pos.sub(target_pos).magnitude();
-                    s.ap = sim.pat_box_on_player(Some(Point::new(0.0, -dist)), 0.1, 15.0);
+                    s.ap = pat_box_player_to_primary(sim, Some(Point::new(0.0, -dist)), 0.1, 15.0);
                 }
                 let mut ai = AttackInfo::new(idx, &s.abil, s.attack_tag, s.element);
                 ai.icd_tag = s.icd_tag;
@@ -198,7 +231,7 @@ fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Ac
                 ai.mult = mult;
                 let ap = s.ap.clone();
                 drop(s);
-                sim.queue_attack(ai, ap, 0, travel, Vec::new());
+                sim.queue_attack(ai, ap, 0, travel, cbs);
             }),
             hm,
         );
@@ -224,8 +257,9 @@ fn a1_consume(sim: &mut Sim, idx: usize, energy: f64, hold: i32) {
     match hold {
         1 => sim.add_energy(idx, "sethos-a1", -energy * 0.5),
         2 => sim.add_energy(idx, "sethos-a1", -energy),
-        _ => {}
+        _ => return,
     }
+    c2_stack(sim, idx, C2_KEYS[0]);
 }
 
 fn a4_summon(sim: &mut Sim, idx: usize) {
@@ -272,7 +306,7 @@ fn regular_aimed(
                 ai.element = Element::Physical;
                 ai.mult = T::AIM[talent];
             }
-            let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
+            let ap = arrow(sim);
             sim.queue_attack(ai, ap, 0, travel, Vec::new());
             a1_consume(sim, idx, energy, hold as i32);
         }),
@@ -344,9 +378,20 @@ fn shadow_pierce(
             let ei = sim.primary_enemy_idx();
             let target_pos = sim.enemies[ei].pos;
             let dist = sim.player_pos.sub(target_pos).magnitude();
-            let ap = sim.pat_box_on_player(Some(Point::new(0.0, -dist)), 0.1, 15.0);
+            let ap = pat_box_player_to_primary(sim, Some(Point::new(0.0, -dist)), 0.1, 15.0);
             a1_consume(sim, idx, energy, 2);
-            sim.queue_attack(ai, ap, 0, travel, vec![cb]);
+            let mut cbs = vec![cb];
+            cbs.extend(c4_cb(sim, idx));
+            if sim.chars[idx].cons >= 6 && sim.chars[idx].ascension >= 1 {
+                let done = var(false);
+                cbs.push(on_enemy_cb(move |sim| {
+                    if !done.get() && icd(sim, idx, "sethos-c6-icd", 900) {
+                        done.set(true);
+                        sim.add_energy(idx, "sethos-c6", energy);
+                    }
+                }));
+            }
+            sim.queue_attack(ai, ap, 0, travel, cbs);
         }),
         hitmark,
     );
@@ -404,6 +449,7 @@ fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 
 fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.add_status(idx, BURST_KEY, 8 * 60, true);
+    c2_stack(sim, idx, C2_KEYS[2]);
     sim.set_cd(idx, Action::Burst, 15 * 60);
     sim.consume_energy(idx, 7);
     let fr = init_abil_slice(50);

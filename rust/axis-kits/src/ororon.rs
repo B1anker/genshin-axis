@@ -142,8 +142,8 @@ fn burst_tick(sim: &mut Sim, idx: usize, src: i32, area: AttackPattern) {
             }
             let t = char_talent(s, idx, 2);
             let mut ai = AttackInfo::new(idx, "Soundwave Collision DMG", tag::ELEMENTAL_BURST, Element::Electro).with_nightsoul();
-            ai.icd_tag = icd_tag::ORORON_BURST;
-            ai.icd_group = icd_group::ORORON_BURST;
+            ai.icd_tag = icd_tag::ORORON_ELMENTAL_BURST;
+            ai.icd_group = icd_group::ORORON_ELEMENTAL_BURST;
             ai.durability = 25.0;
             ai.mult = T::SOUNDWAVE[t];
             ai.hitlag_factor = 0.02;

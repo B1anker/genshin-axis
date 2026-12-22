@@ -515,6 +515,18 @@ impl CharacterKit for QiqiKit {
                 fr[SWAP] = 112;
                 Ok(ActionInfo::abil(fr, fr[SWAP], AnimState::Burst))
             }
+            Action::Charge => {
+                for i in 0..2 {
+                    let mult = T::CHARGE[i][char_talent(sim, idx, 0)];
+                    let mut ai = attack_info(idx, format!("Charge {i}"), tag::EXTRA, Element::Physical, mult);
+                    ai.icd_tag = icd_tag::NORMAL_ATTACK;
+                    ai.strike_type = StrikeType::Slash;
+                    let ap = sim.pat_circle_on_player(Some(Point::new(0.0, [0.5, 1.0][i])), [2.0, 2.8][i]);
+                    let delay = [15, 29][i];
+                    sim.queue_attack(ai, ap, delay, delay, vec![skill_heal_cb(idx)]);
+                }
+                Ok(ActionInfo::abil(abil_frames(76, [(SKILL, 67), (BURST, 67), (DASH, 32), (JUMP, 30), (SWAP, 29)]), 29, AnimState::ChargeAttack))
+            }
             other => make_ability(other),
         }
     }

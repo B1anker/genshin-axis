@@ -219,7 +219,7 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 120] = [
+pub const KNOWN_CHARS: [CharMeta; 136] = [
     CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
     CharMeta { key: "xingqiu", aliases: &[] },
     CharMeta { key: "bennett", aliases: &[] },
@@ -235,7 +235,23 @@ pub const KNOWN_CHARS: [CharMeta; 120] = [
     CharMeta { key: "lyney", aliases: &[] },
     CharMeta { key: "furina", aliases: &[] },
     CharMeta { key: "aetherhydro", aliases: &[] },
-    CharMeta { key: "luminehydro", aliases: &[] },
+    CharMeta { key: "luminehydro", aliases: &["travelerhydro"] },
+    CharMeta { key: "aetheranemo", aliases: &[] },
+    CharMeta { key: "lumineanemo", aliases: &["traveleranemo"] },
+    CharMeta { key: "aethercryo", aliases: &[] },
+    CharMeta { key: "luminecryo", aliases: &["travelercryo"] },
+    CharMeta { key: "aetherdendro", aliases: &[] },
+    CharMeta { key: "luminedendro", aliases: &["travelerdendro"] },
+    CharMeta { key: "aetherelectro", aliases: &[] },
+    CharMeta { key: "lumineelectro", aliases: &["travelerelectro"] },
+    CharMeta { key: "aethergeo", aliases: &[] },
+    CharMeta { key: "luminegeo", aliases: &["travelergeo"] },
+    CharMeta { key: "aetherpyro", aliases: &[] },
+    CharMeta { key: "luminepyro", aliases: &["travelerpyro"] },
+    CharMeta { key: "aloy", aliases: &[] },
+    CharMeta { key: "nicole", aliases: &[] },
+    CharMeta { key: "skirk", aliases: &[] },
+    CharMeta { key: "tartaglia", aliases: &["childe"] },
     CharMeta { key: "escoffier", aliases: &["esco"] },
     CharMeta { key: "wriothesley", aliases: &[] },
     CharMeta { key: "sigewinne", aliases: &[] },

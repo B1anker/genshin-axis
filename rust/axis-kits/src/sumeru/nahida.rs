@@ -1,9 +1,3 @@
-// Nahida C0 port: Tri-Karma uses the core NahidaSkill ICD group and triggers
-// from the core's generic reaction event plus the explicit reaction/Bloom-family
-// damage events, covering swirl/shatter/burning/crystallize and the lunar/stellar
-// reaction events carried by Event::Reaction. C1 burst element count is
-// included; C2/C4/C6 are not implemented.
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -16,7 +10,7 @@ use axis_core::sim::*;
 use axis_data::talents::nahida as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 const SKILL_MARK: &str = "nahida-e";
 const SKILL_ICD: &str = "nahida-e-icd";
@@ -255,8 +249,67 @@ fn mark_cb(idx: usize) -> AttackCallback {
     }))
 }
 
+const C6: &str = "nahida-c6";
+const C6_ICD: &str = "nahida-c6-icd";
+
+fn c2(sim: &mut Sim) {
+    sim.events.subscribe_enemy_hit(
+        "nahida-c2-reaction-dmg-buff",
+        Rc::new(|s, e, ae| {
+            let tags = [tag::BURNING_DAMAGE, tag::BLOOM, tag::HYPERBLOOM, tag::BURGEON, tag::BOUNTIFUL_CORE];
+            if s.enemy_status_active(e, SKILL_MARK) && tags.contains(&ae.info.attack_tag) {
+                ae.snapshot.stats[CR] += 0.2;
+                ae.snapshot.stats[CD] = 1.0;
+            }
+        }),
+    );
+    on_react(sim, &["quicken", "aggravate", "spread"], "nahida-c2-def-shred", |s, r| {
+        if let Some(e) = r.enemy.filter(|e| s.enemy_status_active(*e, SKILL_MARK)) {
+            s.add_enemy_def_mod(e, "nahida-c2", -0.3, 480, true);
+        }
+    });
+    for c in all(sim) {
+        atk_fn(sim, c, "nahida-c2-lunarbloom", -1, |s, ai, e| {
+            (ai.attack_tag == tag::DIRECT_LUNAR_BLOOM && e.is_some_and(|e| s.enemy_status_active(e, SKILL_MARK)))
+                .then(|| sv(&[(CR, 0.1), (CD, 0.2)]))
+        });
+    }
+}
+
+fn c6_cb(sim: &Sim, idx: usize) -> Vec<AttackCallback> {
+    if sim.chars[idx].cons < 6 {
+        return Vec::new();
+    }
+    vec![on_land(move |s, e, _| {
+        if !s.enemy_status_active(e, SKILL_MARK) || s.ivar(idx, "c6_count") >= 6 || !on(s, idx, C6) || !icd(s, idx, C6_ICD, 12) {
+            return;
+        }
+        let mut ai = attack_info(idx, "Tri-Karma Purification: Karmic Oblivion", tag::ELEMENTAL_ART, Element::Dendro, 2.0);
+        ai.icd_tag = icd_tag::NAHIDA_C6;
+        let snap = s.make_snapshot(idx, &mut ai);
+        ai.flat_dmg = snap.stats[EM] * 4.0;
+        for e in 0..s.enemies.len() {
+            if s.enemy_status_active(e, SKILL_MARK) {
+                let ap = AttackPattern::single_target(s.enemies[e].key);
+                s.queue_attack_with_snap(ai.clone(), snap.clone(), ap, 1, Vec::new());
+            }
+        }
+        s.add_var(idx, "c6_count", 1.0);
+    })]
+}
+
 pub fn init(sim: &mut Sim, idx: usize) {
     subscribe_reactions(sim, idx);
+    if sim.chars[idx].cons >= 2 {
+        c2(sim);
+    }
+    if sim.chars[idx].cons >= 4 {
+        stat_fn(sim, idx, "nahida-c4", -1, EM, |s| {
+            let area = s.pat_circle_on_player(None, 30.0);
+            let n = s.enemies_within_area(&area).into_iter().filter(|e| s.enemy_status_active(*e, SKILL_MARK)).count().min(4);
+            (n > 0).then(|| sv(&[(EM, 80.0 + n as f64 * 20.0)]))
+        });
+    }
 
     // Element counts for burst.
     let mut pyro = 0;
@@ -315,7 +368,8 @@ fn normal(sim: &mut Sim, idx: usize) -> ActionInfo {
     let off = Point::new(0.0, ATTACK_OFFSETS[n]);
     let ap = pat_box_player_to_primary(sim, off, ATTACK_HITBOXES[n][0], ATTACK_HITBOXES[n][1]);
     let hm = ATTACK_HITMARKS[n];
-    sim.queue_attack(ai, ap, hm, hm, Vec::new());
+    let cbs = c6_cb(sim, idx);
+    sim.queue_attack(ai, ap, hm, hm, cbs);
     let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, ATTACK_FRAMES[n][SWAP]);
     advance_normal(sim, idx);
     info
@@ -336,7 +390,8 @@ fn charge(sim: &mut Sim, idx: usize) -> ActionInfo {
     ai.mult = T::CHARGE[talent];
     let ap = pat_box_player_to_primary(sim, Point::new(0.0, -3.0), 6.0, 6.0);
     let hm = 65 - windup;
-    sim.queue_attack(ai, ap, hm, hm, Vec::new());
+    let cbs = c6_cb(sim, idx);
+    sim.queue_attack(ai, ap, hm, hm, cbs);
     let mut base = init_abil_slice(69);
     base[ATTACK] = 65;
     base[CHARGE] = 65;
@@ -498,6 +553,11 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
                     i,
                 );
                 i += 30;
+            }
+            if sim.chars[idx].cons >= 6 {
+                st(sim, idx, C6, 600);
+                sim.set_var(idx, "c6_count", 0.0);
+                sim.delete_mod(idx, C6_ICD);
             }
         }),
         66,

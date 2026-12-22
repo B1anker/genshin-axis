@@ -43,7 +43,7 @@ fn particle_cb(idx: usize) -> AttackCallback {
         if sim.mod_active(idx, "xiangling-particle-icd") {
             return;
         }
-        sim.add_status(idx, "xiangling-particle-icd", 60, true);
+        sim.add_status(idx, "xiangling-particle-icd", 60, false);
         let delay = sim.chars[idx].particle_delay;
         sim.queue_particle("xiangling", 1.0, Element::Pyro, delay);
     }))
@@ -58,20 +58,7 @@ fn c1_cb(idx: usize) -> AttackCallback {
             return;
         }
         let e = (cb.target_key - 1).max(0) as usize;
-        let m = EnemyMod {
-            key: "xiangling-c1".to_string(),
-            hitlag: true,
-            expiry: sim.f + 6 * 60,
-            extension: 0,
-            event_idx: axis_core::log::NO_LOG,
-            kind: EnemyModKind::Resist { ele: Element::Pyro, value: -0.15 },
-        };
-        let en = &mut sim.enemies[e];
-        if let Some(slot) = en.mods.iter_mut().find(|x| x.key == m.key) {
-            *slot = m;
-        } else {
-            en.mods.push(m);
-        }
+        sim.add_enemy_resist_mod(e, "xiangling-c1", Element::Pyro, -0.15, 360, true);
     }))
 }
 
@@ -151,15 +138,13 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        on_player_touch: None,
         proxy: None,
     };
     sim.add_gadget(g);
     sim.add_status(idx, "xianglingguoba", duration, false);
     if a4_delay >= 0 {
-        sim.add_task(
-            Box::new(move |sim| xiangling_a4(sim, idx, a4_delay)),
-            duration + a4_delay,
-        );
+        xiangling_a4(sim, idx, duration + a4_delay);
     }
 }
 
@@ -200,43 +185,19 @@ impl CharacterKit for XianglingKit {
                             return;
                         }
                         let e = (cb.target_key - 1).max(0) as usize;
-                        if !sim.enemies[e].mods.iter().any(|m| m.key == "xiangling-c2" && m.exp() > sim.f) {
-                            let fnow = sim.f;
-                            sim.add_task(
+                        if !sim.enemy_status_active(e, "xiangling-c2") {
+                            sim.queue_enemy_task(
+                                e,
                                 Box::new(move |sim: &mut Sim| {
-                                    let talent = char_talent(sim, idx, 1);
-                                    let mut ai = AttackInfo::new(
-                                        idx,
-                                        "Oil Meets Fire (C2)",
-                                        tag::NONE,
-                                        Element::Pyro,
-                                    );
-                                    ai.icd_tag = icd_tag::NONE;
-                                    ai.icd_group = icd_group::DEFAULT;
-                                    ai.strike_type = StrikeType::Default;
+                                    let mut ai = AttackInfo::new(idx, "Oil Meets Fire (C2)", tag::NONE, Element::Pyro);
                                     ai.durability = 25.0;
                                     ai.mult = 0.75;
-                                    let _ = talent;
                                     let pat = sim.pat_circle_on_enemy(e, 2.0);
                                     sim.queue_attack(ai, pat, 0, 0, Vec::new());
                                 }),
                                 120,
                             );
-                            let _ = fnow;
-                            let m = EnemyMod {
-                                key: "xiangling-c2".to_string(),
-                                hitlag: true,
-                                expiry: sim.f + 120,
-                                extension: 0,
-                                event_idx: axis_core::log::NO_LOG,
-                                kind: EnemyModKind::Status,
-                            };
-                            let en = &mut sim.enemies[e];
-                            if let Some(slot) = en.mods.iter_mut().find(|x| x.key == "xiangling-c2") {
-                                *slot = m;
-                            } else {
-                                en.mods.push(m);
-                            }
+                            sim.add_enemy_status(e, "xiangling-c2", 120, true);
                         }
                         c2_done.set(true);
                     })))

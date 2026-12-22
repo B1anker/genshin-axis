@@ -4,13 +4,12 @@ use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
-use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::keqing as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 pub struct KeqingKit;
 
@@ -45,9 +44,6 @@ const C2_ICD_KEY: &str = "keqing-c2-icd";
 const BURST_HITMARK: i32 = 56;
 
 fn c2_cb(idx: usize) -> Vec<AttackCallback> {
-    if !true {
-        return Vec::new();
-    }
     vec![Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy || sim.chars[idx].cons < 2 || sim.active != idx {
             return;
@@ -94,26 +90,23 @@ fn particle_cb(idx: usize) -> AttackCallback {
 impl CharacterKit for KeqingKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         if sim.chars[idx].cons >= 4 {
-            let events = [EV_OVERLOAD, EV_ELECTROCHARGED, EV_SUPERCONDUCT, EV_QUICKEN];
-            for ev in events {
-                sim.subscribe(ev, &format!("keqing-c4-{ev}-{idx}"), move |sim, e| {
-                    let actor = match e {
-                        Event::Overload { actor, .. }
-                        | Event::ElectroCharged { actor, .. }
-                        | Event::Superconduct { actor, .. } => *actor,
-                        _ => return,
-                    };
-                    if actor != idx {
-                        return;
-                    }
-                    let f: StatFn = Box::new(|_, _| {
-                        let mut st = new_stats();
-                        st[ATKP] = 0.25;
-                        Some(st)
-                    });
-                    sim.add_stat_mod(idx, "keqing-c4", 600, true, ATKP, false, f, None);
-                });
-            }
+            const KINDS: &[&str] = &[
+                "overload",
+                "electrocharged",
+                "lunarcharged",
+                "superconduct",
+                "stellar-conduct",
+                "swirl-electro",
+                "crystallize-electro",
+                "quicken",
+                "aggravate",
+                "hyperbloom",
+            ];
+            on_react(sim, KINDS, "keqing-c4", move |sim, r| {
+                if r.actor == idx && (r.enemy.is_some() || r.kind == "hyperbloom") {
+                    stat(sim, idx, "keqing-c4", 600, &[(ATKP, 0.25)]);
+                }
+            });
         }
         Ok(())
     }
@@ -132,12 +125,7 @@ impl CharacterKit for KeqingKit {
         None
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
+    as_any!();
 
     fn action(
         &mut self,
@@ -174,6 +162,9 @@ impl CharacterKit for KeqingKit {
                 }
                 c6(sim, idx, "attack");
                 let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, *hms.last().unwrap());
+                if nc == 0 {
+                    sim.normalized_next = Some(Action::Charge);
+                }
                 advance_normal(sim, idx);
                 Ok(info)
             }
@@ -224,7 +215,7 @@ impl CharacterKit for KeqingKit {
                         c1.durability = 25.0;
                         c1.mult = 0.5;
                         let ap1 = sim.pat_circle_on_player(None, 2.0);
-                        let ap2 = sim.pat_circle_player_to_primary(2.0);
+                        let ap2 = sim.pat_circle_player_to_primary_offset(Some(Point::new(0.0, 1.5)), 2.0);
                         sim.queue_attack(c1.clone(), ap1, 3, 3, Vec::new());
                         sim.queue_attack(c1, ap2, SKILL_RECAST_HITMARK, SKILL_RECAST_HITMARK, Vec::new());
                     }
@@ -241,14 +232,7 @@ impl CharacterKit for KeqingKit {
                     if sim.chars[idx].ascension >= 1 {
                         let dur = 320;
                         sim.add_status(idx, "keqinginfuse", dur, true);
-                        sim.set_weapon_infusion(
-                            idx,
-                            "keqing-a1",
-                            Element::Electro,
-                            vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
-                            dur,
-                            false,
-                        );
+                        infuse(sim, idx, "keqing-a1", Element::Electro, dur, true);
                     }
                     sim.delete_core_status(STILETTO_KEY);
                     let mut fr = init_abil_slice(43);

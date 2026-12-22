@@ -10,9 +10,13 @@ use axis_core::sim::*;
 use axis_data::talents::hutao as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
-pub struct HutaoKit;
+/// Whether the pending and the current action is a Paramita slide.
+#[derive(Default)]
+pub struct HutaoKit {
+    slide_next: Var<bool>,
+}
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 6] = {
     let mut t = [[0; FRAMES_LEN]; 6];
@@ -51,6 +55,7 @@ const ATTACK_DEF_HALT: [&[bool]; 6] = [&[true], &[true], &[true], &[true], &[fal
 const ATTACK_FAN: [f64; 6] = [150.0, 360.0, 300.0, 360.0, 320.0, 360.0];
 const ATTACK_RADIUS: [f64; 6] = [1.8, 1.5, 2.0, 1.8, 1.8, 2.3];
 const PP_ATTACK_RADIUS: [f64; 6] = [2.3, 1.9, 2.6, 2.2, 2.3, 2.8];
+const PP_ATTACK_FAN: [f64; 6] = [180.0, 360.0, 300.0, 360.0, 320.0, 360.0];
 const ATTACK_OFF_X: [f64; 6] = [0.0, 0.0, 0.0, 0.0, 0.0, -0.2];
 const ATTACK_OFF_Y: [&[f64]; 6] = [&[0.8], &[-0.1], &[1.1], &[2.4], &[0.5, 0.3], &[1.1]];
 
@@ -79,6 +84,20 @@ fn a1(sim: &mut Sim, idx: usize) {
         });
         sim.add_stat_mod(ch, "hutao-a1", 480, true, CR, false, f, None);
     }
+}
+
+fn check_c6(s: &mut Sim, i: usize, at_1hp: bool) {
+    later(s, i, 120, move |s| check_c6(s, i, true));
+    let ratio = s.chars[i].hp_ratio;
+    if on(s, i, "hutao-c6-icd") || ratio > 0.25 || (at_1hp && ratio * s.char_max_hp(i) >= 2.0) {
+        return;
+    }
+    if ratio <= 0.0 {
+        let hp = s.char_max_hp(i);
+        s.set_hp_ratio(i, 1.0 / hp);
+    }
+    stat(s, i, "hutao-c6", 600, &[(CR, 1.0)]);
+    s.add_status(i, "hutao-c6-icd", 3600, false);
 }
 
 fn particle_cb(idx: usize) -> AttackCallback {
@@ -144,9 +163,37 @@ impl CharacterKit for HutaoKit {
             if sim.mod_active(idx, PARAMITA_BUFF) {
                 a1(sim, idx);
                 sim.delete_mod(idx, PARAMITA_BUFF);
-                sim.delete_weapon_infusion(idx, "hutao-pp");
             }
         });
+        sim.chars[idx].on_snapshot = Some(Rc::new(move |s, ai, _| {
+            if s.mod_active(idx, PARAMITA_BUFF) && NACAPL.contains(&ai.attack_tag) {
+                ai.element = Element::Pyro;
+            }
+        }));
+        // A slide holds Paramita Papilio open until it ends.
+        let (next_slide, sliding) = (self.slide_next.clone(), var(false));
+        on_state(sim, "hutao-slide", move |s, _, next| {
+            if sliding.replace(next_slide.replace(false)) && next != AnimState::Burst {
+                s.extend_status(idx, PARAMITA_BUFF, -108);
+            }
+        });
+        if sim.chars[idx].cons > 4 {
+            on_enemy_death(sim, "hutao-c4", move |s, e| {
+                if s.enemy_status_active(e, BB_DEBUFF) {
+                    for c in all(s).filter(|&c| c != idx) {
+                        stat(s, c, "hutao-c4", 900, &[(CR, 0.12)]);
+                    }
+                }
+            });
+        }
+        if sim.chars[idx].cons >= 6 {
+            on_drain(sim, "hutao-c6", move |s, _, amount| {
+                if amount > 0.0 {
+                    check_c6(s, idx, false);
+                }
+            });
+            core_later(sim, 1, move |s| check_c6(s, idx, true));
+        }
         if sim.chars[idx].ascension >= 4 {
             let f: StatFn = Box::new(move |sim, ch| {
                 if sim.chars[ch].hp_ratio <= 0.5 {
@@ -172,19 +219,14 @@ impl CharacterKit for HutaoKit {
         None
     }
 
-    fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
-        self
-    }
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
+    as_any!();
 
     fn action(
         &mut self,
         sim: &mut Sim,
         idx: usize,
         action: Action,
-        _params: &HashMap<String, i32>,
+        params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
@@ -193,9 +235,8 @@ impl CharacterKit for HutaoKit {
                 let talent = char_talent(sim, idx, 0);
                 let hms = if pp { PP_ATTACK_HITMARKS[nc] } else { ATTACK_HITMARKS[nc] };
                 let r = if pp { PP_ATTACK_RADIUS[nc] } else { ATTACK_RADIUS[nc] };
-                let ele = if pp { Element::Pyro } else { Element::Physical };
                 for (i, &hm) in hms.iter().enumerate() {
-                    let mut ai = AttackInfo::new(idx, &format!("Normal {nc}"), tag::NORMAL, ele);
+                    let mut ai = AttackInfo::new(idx, &format!("Normal {nc}"), tag::NORMAL, Element::Physical);
                     ai.icd_tag = icd_tag::NORMAL_ATTACK;
                     ai.icd_group = icd_group::DEFAULT;
                     ai.strike_type = if nc == 1 { StrikeType::Spear } else { StrikeType::Slash };
@@ -212,7 +253,7 @@ impl CharacterKit for HutaoKit {
                         sim.pat_circle_fan_on_player(
                             Some(Point::new(ATTACK_OFF_X[nc], ATTACK_OFF_Y[nc][i])),
                             r,
-                            ATTACK_FAN[nc],
+                            if pp { PP_ATTACK_FAN[nc] } else { ATTACK_FAN[nc] },
                         )
                     };
                     let cbs = if pp { vec![particle_cb(idx)] } else { Vec::new() };
@@ -220,13 +261,16 @@ impl CharacterKit for HutaoKit {
                 }
                 let table = if pp { &PP_ATTACK_FRAMES } else { &ATTACK_FRAMES };
                 let info = normal_attack_info(sim, idx, table, nc, *hms.last().unwrap());
+                if pp && nc == 1 {
+                    sim.normalized_next = Some(Action::Charge);
+                }
                 advance_normal(sim, idx);
                 Ok(info)
             }
             Action::Charge => {
                 let pp = sim.mod_active(idx, PARAMITA_BUFF);
                 let talent = char_talent(sim, idx, 0);
-                let mut ai = AttackInfo::new(idx, "Charge Attack", tag::EXTRA, if pp { Element::Pyro } else { Element::Physical });
+                let mut ai = AttackInfo::new(idx, "Charge Attack", tag::EXTRA, Element::Physical);
                 ai.icd_tag = icd_tag::EXTRA_ATTACK;
                 ai.icd_group = icd_group::POLE_EXTRA_ATTACK;
                 ai.strike_type = if pp { StrikeType::Slash } else { StrikeType::Spear };
@@ -237,11 +281,27 @@ impl CharacterKit for HutaoKit {
                 ai.is_deployable = true;
                 let ap = sim.pat_circle_player_to_primary(0.8);
                 if pp {
+                    sim.extend_status(idx, PARAMITA_BUFF, 108);
+                    self.slide_next.set(true);
                     sim.queue_attack(ai, ap, 0, PP_CHARGE_HITMARK, vec![particle_cb(idx), apply_bb_cb(idx)]);
                     let mut fr = init_abil_slice(42);
                     fr[BURST] = 33;
-                    fr[DASH] = PP_CHARGE_HITMARK;
-                    fr[JUMP] = PP_CHARGE_HITMARK;
+                    // The slide out of a normal attack cancels at its own times.
+                    let last = &sim.last_action;
+                    let (dash, jump) = if last.char_idx == idx && last.kind == Action::Attack {
+                        let nc = sim.chars[idx].normal_counter;
+                        match if nc == 0 { 6 } else { nc } {
+                            1 => (1, 2),
+                            2 => (4, 5),
+                            3 => (2, 2),
+                            4 | 5 => (3, 3),
+                            _ => (500, 500),
+                        }
+                    } else {
+                        (PP_CHARGE_HITMARK, PP_CHARGE_HITMARK)
+                    };
+                    fr[DASH] = dash;
+                    fr[JUMP] = jump;
                     Ok(ActionInfo::abil(fr, 1, AnimState::ChargeAttack))
                 } else {
                     sim.queue_attack(ai, ap, 0, CHARGE_HITMARK, Vec::new());
@@ -256,7 +316,7 @@ impl CharacterKit for HutaoKit {
             Action::Skill => {
                 let talent = char_talent(sim, idx, 1);
                 let mut bonus = T::PPATK[talent] * sim.char_max_hp(idx);
-                let max_bonus = sim.chars[idx].base_stats[BASE_ATK] * 4.0;
+                let max_bonus = sim.stat(idx, BASE_ATK) * 4.0;
                 if bonus > max_bonus {
                     bonus = max_bonus;
                 }
@@ -266,18 +326,10 @@ impl CharacterKit for HutaoKit {
                     Some(st)
                 });
                 sim.add_stat_mod(idx, PARAMITA_BUFF, 540 + SKILL_START, true, ATK, true, f, None);
-                sim.set_weapon_infusion(
-                    idx,
-                    "hutao-pp",
-                    Element::Pyro,
-                    vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
-                    540 + SKILL_START,
-                    true,
-                );
                 sim.set_var(idx, "apply_a1", 1.0);
                 sim.queue_char_task(idx, Box::new(move |sim| a1(sim, idx)), 540 + SKILL_START);
-                let drain = 0.30 * sim.chars[idx].hp_ratio;
-                sim.drain_hp_ratio(idx, drain, 0.001);
+                let drain = 0.30 * sim.chars[idx].hp_ratio * sim.char_max_hp(idx);
+                sim.drain_hp(idx, "Paramita Papilio", drain);
                 let mut ai = AttackInfo::new(idx, "Paramita (0 dmg)", tag::NONE, Element::Physical);
                 ai.icd_tag = icd_tag::NONE;
                 ai.icd_group = icd_group::DEFAULT;
@@ -309,10 +361,11 @@ impl CharacterKit for HutaoKit {
                     heal_count.set(heal_count.get() + 1);
                     sim.heal(idx, idx, abil, heal_src, heal_bonus);
                 }));
-                let mut cbs = vec![heal_cb];
+                let mut cbs = Vec::new();
                 if sim.chars[idx].cons >= 2 {
                     cbs.push(apply_bb_cb(idx));
                 }
+                cbs.push(heal_cb);
                 let mut ai = AttackInfo::new(idx, abil, tag::ELEMENTAL_BURST, Element::Pyro);
                 ai.icd_tag = icd_tag::NONE;
                 ai.icd_group = icd_group::DEFAULT;
@@ -328,6 +381,10 @@ impl CharacterKit for HutaoKit {
                 fr[SKILL] = 97;
                 fr[SWAP] = 95;
                 Ok(ActionInfo::abil(fr, fr[SWAP], AnimState::Burst))
+            }
+            Action::LowPlunge | Action::HighPlunge => {
+                let key = if sim.mod_active(idx, PARAMITA_BUFF) { "hutao#burst" } else { "hutao" };
+                sim.plunge(idx, key, action, params, |_, _| {})
             }
             other => make_ability(other),
         }

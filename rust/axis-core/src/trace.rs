@@ -197,6 +197,11 @@ pub fn burst_at(sim: &Sim, idx: usize, frame: i32, ok: bool) -> BurstState {
             b.need = 100.0;
             b.mode = "spirit";
         }
+        "skirk" => {
+            b.value = sim.var(idx, "skirk_ss");
+            b.max = 100.0;
+            (b.need, b.mode) = if sim.mod_active(idx, "seven-phase-flash") { (0.0, "flash") } else { (50.0, "subtlety") };
+        }
         "varesa" => {
             if sim.mod_active(idx, "apex-drive") {
                 b.mode = "apex";

@@ -180,6 +180,8 @@ pub enum Event {
         catalyzed_type: &'static str,
         nightsoul: bool,
         weak_point: bool,
+        /// Go `Info.NoImpulse`: asked for by the attack, or the enemy was frozen when it hit.
+        no_impulse: bool,
         /// Total ATK in the attack's snapshot after attack modifiers.
         total_atk: f64,
     },
@@ -242,7 +244,7 @@ pub enum Event {
     /// A shield of type `typ` expired or broke; Go `OnShieldBreak`.
     ShieldBreak { typ: i32 },
     Shatter { enemy: usize, actor: usize },
-    ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
+    ApplyAttack { actor: usize, attack_tag: i32, durability: f64, plunge: bool },
     /// `external` marks damage taken, as opposed to a cost paid by the character's own kit.
     HpDrain { target: usize, ability: String, amount: f64, external: bool },
     CrystallizePickup { actor: usize, element: Element },

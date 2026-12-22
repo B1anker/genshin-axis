@@ -93,7 +93,7 @@ fn c6(s: &mut Sim, idx: usize) {
     s.add_status(idx, "glimbrightIcdKey", 60, true);
     let mut ai = AttackInfo::new(idx, "Glimbright Shade (C6)", tag::NORMAL, Element::Electro);
     ai.icd_tag = icd_tag::NORMAL_ATTACK;
-    ai.icd_group = icd_group::CLORINDE_ART;
+    ai.icd_group = icd_group::CLORINDE_ELEMENTAL_ART;
     ai.strike_type = StrikeType::Slash;
     ai.durability = 25.0;
     ai.mult = 2.0;
@@ -213,7 +213,7 @@ impl CharacterKit for ClorindeKit {
                             Element::Electro,
                         );
                         ai.icd_tag = icd_tag::NORMAL_ATTACK;
-                        ai.icd_group = icd_group::CLORINDE_ART;
+                        ai.icd_group = icd_group::CLORINDE_ELEMENTAL_ART;
                         ai.strike_type = StrikeType::Slash;
                         ai.durability = 25.0;
                         ai.mult = 0.3;

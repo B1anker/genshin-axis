@@ -165,10 +165,7 @@ fn manual_explode(sim: &mut Sim, idx: usize) {
 impl CharacterKit for AmberKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         if sim.chars[idx].cons >= 4 {
-            let cd = &mut sim.chars[idx].cooldowns[Action::Skill.index()];
-            cd.additional = 1;
-            cd.max_charges = 2;
-            cd.charges = 2;
+            sim.set_num_charges(idx, Action::Skill, 2);
         }
 
         if sim.chars[idx].ascension >= 1 {

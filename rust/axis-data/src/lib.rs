@@ -6,6 +6,43 @@
 
 include!(concat!(env!("OUT_DIR"), "/data.rs"));
 
+mod plunges;
+pub use plunges::plunges;
+
+/// One airborne plunge attack; see `gen_plunges.py`.
+pub struct Plunge {
+    pub abil: &'static str,
+    pub element: &'static str,
+    pub strike: &'static str,
+    pub poise: f64,
+    pub ignore_infusion: bool,
+    pub mult: &'static [f64],
+    pub offset: Option<f64>,
+    pub radius: f64,
+    pub hitmark: i32,
+    /// Total, Attack, Charge, Skill, Burst, Dash, Jump, Walk, Swap, Aim, LowPlunge, HighPlunge, Wait.
+    pub frames: [i32; 13],
+    pub cancel: i32,
+}
+
+pub struct Collision {
+    pub abil: &'static str,
+    pub ignore_infusion: bool,
+    pub element: &'static str,
+    pub strike: &'static str,
+    pub mult: &'static [f64],
+    pub offset: Option<f64>,
+    pub radius: f64,
+    pub delay: i32,
+}
+
+pub struct PlungeSet {
+    pub low: Plunge,
+    pub high: Plunge,
+    pub collision: Collision,
+    pub burst_talent: bool,
+}
+
 pub struct PromoAdd {
     pub prop: &'static str,
     pub value: f64,

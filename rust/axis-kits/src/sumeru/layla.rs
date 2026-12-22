@@ -1,7 +1,3 @@
-// Layla C0 port. The Curtain of Slumber uses the core typed shield
-// (shield_type::LAYLA_SKILL) with its HP formula, refresh and ShieldBreak
-// cleanup; A1 shield-strength stacks, the team-wide OnSkill Night Star
-// generation and the core Layla ICD group are wired. C1+ omitted.
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -14,7 +10,7 @@ use axis_core::sim::*;
 use axis_data::talents::layla as T;
 use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
@@ -47,6 +43,23 @@ pub fn init(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "layla-shoot-src", -1.0);
     sim.set_var(idx, "layla-particle-switch", 0.0);
     sim.set_var(idx, "layla-a1-stacks", 0.0);
+    if sim.chars[idx].cons >= 4 {
+        sim.subscribe_enemy_hit("layla-c4", move |sim, _, ae| {
+            let actor = ae.info.actor_index;
+            if ae.info.attack_tag != tag::NORMAL && ae.info.attack_tag != tag::EXTRA || !on(sim, actor, "layla-c4") {
+                return;
+            }
+            ae.info.flat_dmg += 0.05 * sim.char_max_hp(idx);
+            later(sim, idx, 3, move |sim| {
+                sim.delete_mod(actor, "layla-c4");
+            });
+        });
+    }
+    if sim.chars[idx].cons >= 6 {
+        atk_fn(sim, idx, "layla-c6", -1, |_, ai, _| {
+            (ai.attack_tag == tag::ELEMENTAL_BURST || ai.abil == "Shooting Star").then(|| sv(&[(DMG_P, 0.4)]))
+        });
+    }
     sim.subscribe(
         EV_SKILL,
         &format!("layla-stars-skill-{idx}"),
@@ -83,13 +96,12 @@ fn refresh_a1_shield_mod(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension < 1 {
         return;
     }
-    let Some(sh) = sim.shield_of_type(shield_type::LAYLA_SKILL) else {
+    if sim.shield_of_type(shield_type::LAYLA_SKILL).is_none() {
         sim.shield_bonus_mods.retain(|m| m.key != "layla-a1");
         return;
-    };
-    let rem = (sh.expiry - sim.f).max(0);
+    }
     let val = sim.ivar(idx, "layla-a1-stacks") as f64 * 0.06;
-    sim.add_shield_bonus_mod("layla-a1", rem, Box::new(move || (val, false)));
+    sim.add_shield_bonus_mod("layla-a1", -1, Box::new(move || (val, false)));
 }
 
 fn create_or_refresh_shield(sim: &mut Sim, idx: usize) {
@@ -108,7 +120,7 @@ fn create_or_refresh_shield(sim: &mut Sim, idx: usize) {
             strength *= 1.2;
         }
         sim.add_typed_shield(Shield {
-            key: "layla-shield".to_string(),
+            key: "Curtain of Slumber (Shield)".to_string(),
             target: -1,
             owner: idx,
             typ: shield_type::LAYLA_SKILL,
@@ -271,6 +283,11 @@ fn shoot_stars(sim: &mut Sim, idx: usize, src: i32, last: Option<usize>, pcb: At
         None => last.unwrap(),
     };
     let stars = sim.ivar(idx, "layla-stars");
+    if stars == 4 && sim.chars[idx].cons >= 4 {
+        for c in all(sim) {
+            st(sim, c, "layla-c4", 180);
+        }
+    }
     let talent = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(idx, "Shooting Star", tag::ELEMENTAL_ART, Element::Cryo);
     ai.icd_tag = icd_tag::ELEMENTAL_ART;
@@ -285,7 +302,17 @@ fn shoot_stars(sim: &mut Sim, idx: usize, src: i32, last: Option<usize>, pcb: At
     let dir = calc_direction(sim.player_pos, enemy_pos);
     let pat = AttackPattern::new_circle(enemy_pos, 0.8, dir, 360.0);
     let travel = STARS_TRAVEL[4 - stars as usize];
-    queue_star_attack(sim, idx, ai, pat, travel, vec![pcb.clone()]);
+    let mut cbs = Vec::new();
+    if sim.chars[idx].cons >= 2 {
+        let done = var(false);
+        cbs.push(Rc::new(RefCell::new(move |sim: &mut Sim, _: &AttackCB| {
+            if !done.replace(true) {
+                sim.add_energy(idx, "layla-c2", 1.0);
+            }
+        })) as AttackCallback);
+    }
+    cbs.push(pcb.clone());
+    queue_star_attack(sim, idx, ai, pat, travel, cbs);
 
     let stars = stars - 1;
     sim.set_var(idx, "layla-stars", stars as f64);
@@ -316,7 +343,7 @@ fn tick_night_star(sim: &mut Sim, idx: usize, src: i32, star: bool) {
     sim.queue_char_task(
         idx,
         Box::new(move |sim: &mut Sim| tick_night_star(sim, idx, src, true)),
-        90,
+        if sim.chars[idx].cons >= 6 { 72 } else { 90 },
     );
 }
 
@@ -391,6 +418,7 @@ fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         idx,
         Box::new(move |sim: &mut Sim| {
             create_or_refresh_shield(sim, idx);
+            sim.apply_self_infusion(Element::Cryo, 25.0, 6);
             let src = sim.f;
             sim.set_var(idx, "layla-star-tick-src", src as f64);
             tick_night_star(sim, idx, src, false);

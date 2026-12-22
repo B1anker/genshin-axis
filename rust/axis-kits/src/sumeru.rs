@@ -44,14 +44,6 @@ impl CharacterKit for SumeruKit {
         Ok(())
     }
 
-    fn snapshot(&self, sim: &Sim, idx: usize, ai: &mut AttackInfo) {
-        match sim.chars[idx].key.as_str() {
-            "alhaitham" => alhaitham::snapshot(sim, idx, ai),
-            "kaveh" => kaveh::snapshot(sim, idx, ai),
-            _ => {}
-        }
-    }
-
     fn action_ready(
         &self,
         sim: &Sim,
@@ -77,6 +69,13 @@ impl CharacterKit for SumeruKit {
         match sim.chars[idx].key.as_str() {
             "wanderer" => wanderer::action_stam(sim, idx, action, params),
             _ => None,
+        }
+    }
+
+    fn reset_normal_counter(&self, vars: &mut HashMap<String, f64>) {
+        // Cyno counts normal attacks separately during his burst.
+        if let Some(n) = vars.get_mut("normal_b") {
+            *n = 0.0;
         }
     }
 

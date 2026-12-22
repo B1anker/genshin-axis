@@ -1,0 +1,66 @@
+options iteration=1 duration=35 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=40,80 amount=6;
+hurt every interval=200,400 amount=100,900 element=physical;
+aloy char lvl=90/90 cons=1 talent=9,9,9;
+aloy add weapon="huntersbow" refine=1 lvl=70/70;
+aloy add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+odette char lvl=90/90 cons=0 talent=9,9,9;
+odette add weapon="dullblade" refine=1 lvl=70/70;
+odette add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+vesna char lvl=90/90 cons=0 talent=9,9,9;
+vesna add weapon="dullblade" refine=1 lvl=70/70;
+vesna add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+rosaria char lvl=90/90 cons=0 talent=9,9,9;
+rosaria add weapon="beginnersprotector" refine=1 lvl=70/70;
+rosaria add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active aloy;
+vesna attack:3;
+if .aloy.skill.ready { aloy skill[bomblets=0]; }
+if .aloy.burst.ready { aloy burst; }
+if .vesna.skill.ready { vesna skill; }
+if .vesna.burst.ready { vesna burst; }
+if .aloy.burst.ready { aloy burst; }
+aloy dash;
+aloy jump;
+if .odette.skill.ready { odette skill; }
+if .aloy.skill.ready { aloy skill[bomblets=5]; }
+if .aloy.burst.ready { aloy burst; }
+aloy walk;
+aloy aim;
+aloy walk;
+if .odette.skill.ready { odette skill; }
+if .aloy.skill.ready { aloy skill[bomblets=30]; }
+aloy attack:1;
+aloy aim;
+aloy walk;
+if .vesna.skill.ready { vesna skill; }
+if .vesna.burst.ready { vesna burst; }
+if .odette.skill.ready { odette skill; }
+if .odette.burst.ready { odette burst; }
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.burst.ready { rosaria burst; }
+if .aloy.skill.ready { aloy skill[travel=30]; }
+aloy walk;
+aloy dash;
+if .rosaria.skill.ready { rosaria skill; }
+if .aloy.skill.ready { aloy skill[travel=1]; }
+if .aloy.burst.ready { aloy burst; }
+aloy dash;
+aloy dash;
+if .odette.skill.ready { odette skill; }
+if .odette.burst.ready { odette burst; }
+if .aloy.skill.ready { aloy skill[travel=2]; }
+if .aloy.burst.ready { aloy burst; }
+aloy aim;
+aloy attack:3;
+aloy attack:2;
+odette attack:1;
+if .aloy.skill.ready { aloy skill[bomb_delay=5]; }
+if .aloy.burst.ready { aloy burst; }
+aloy jump;
+if .vesna.skill.ready { vesna skill; }
+if .aloy.skill.ready { aloy skill[bomblets=0]; }
+if .aloy.burst.ready { aloy burst; }
+aloy jump;

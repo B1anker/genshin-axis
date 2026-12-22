@@ -1,22 +1,5 @@
-// Candace C0 port.
-// Approximations/omissions:
-// - The temporary skill shield is a typed core shield (shield_type::CANDACE_SKILL)
-//   lasting until the skill hitmark.
-// - A1 (instant hold charge when hit) is not implemented in Go either.
-// - C2/C6 are out of scope for C0.
-
-use std::collections::HashMap;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
+use crate::kit::*;
 use axis_data::talents::candace as T;
-use axis_gcsl::attr::*;
-
-use super::particle_cb;
-use crate::common::*;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -148,6 +131,25 @@ pub fn init(sim: &mut Sim, idx: usize) {
         sim.queue_attack(ai, ap, 1, 1, Vec::new());
         sim.set_var(idx, "candace_wave_count", (wave + 1) as f64);
     });
+    if sim.chars[idx].cons >= 6 {
+        on_any_dmg(sim, "candace-c6", move |sim, h| {
+            if h.tag == tag::NORMAL
+                && !matches!(h.ele, Element::Physical | Element::NoElement)
+                && h.actor == sim.active
+                && h.actor != idx
+                && sim.mod_active(idx, BURST_KEY)
+                && h.dmg != 0.0
+                && icd(sim, idx, "candace-c6-icd", 138)
+            {
+                let mut ai = attack_info(idx, "The Overflow (C6)", tag::ELEMENTAL_BURST, Element::Hydro, 0.0);
+                ai.icd_tag = icd_tag::NONE;
+                ai.flat_dmg = 0.15 * sim.char_max_hp(idx);
+                ai.can_be_defense_halted = true;
+                let ap = sim.pat_circle_on_player(None, 3.5);
+                sim.queue_attack(ai, ap, 1, 1, Vec::new());
+            }
+        });
+    }
 }
 
 fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
@@ -232,19 +234,12 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     } else {
         sim.pat_circle_on_player(Some(Point::new(0.0, 0.3)), 4.0)
     };
-    let particles = if charge_level == 0 { 2.0 } else { 3.0 };
-    let cbs: Vec<AttackCallback> = vec![
-        particle_cb(
-            "candace",
-            Element::Hydro,
-            "candace-particle-icd",
-            30,
-            true,
-            particles,
-            0.0,
-            0.0,
-        ),
-    ];
+    let particle_count = if charge_level == 0 { 2.0 } else { 3.0 };
+    let mut cbs = Vec::new();
+    if sim.chars[idx].cons >= 2 {
+        cbs.push(on_enemy_cb(move |sim| stat(sim, idx, "candace-c2", 900, &[(HPP, 0.2)])));
+    }
+    cbs.push(particles(idx, "candace", Element::Hydro, "candace-particle-icd", 30, true, particle_count));
     sim.queue_attack(ai, ap, hitmark, hitmark, cbs);
     let shield_hp = T::SKILLSHIELDPCT[talent] * sim.char_max_hp(idx) + T::SKILLSHIELDFLAT[talent];
     sim.add_typed_shield(Shield {

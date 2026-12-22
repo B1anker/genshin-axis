@@ -12,9 +12,6 @@ impl Sim {
     }
 
     pub fn make_snapshot(&mut self, idx: usize, ai: &mut AttackInfo) -> Snapshot {
-        if let Some(kit) = self.chars[idx].kit.as_ref() {
-            kit.snapshot(self, idx, ai);
-        }
         let orig_ele = ai.element;
         let snap_log = if self.debug {
             let evt = self.log_new("snapshot", idx as i32, ai.abil.clone());
@@ -99,6 +96,9 @@ impl Sim {
             }
         }
         snap.logs = debug_pairs;
+        if let Some(f) = &self.chars[idx].on_snapshot {
+            f(self, ai, &mut snap);
+        }
         snap
     }
 
@@ -365,6 +365,10 @@ impl Sim {
             actor: ae.info.actor_index,
             attack_tag: ae.info.attack_tag,
             durability: ae.info.durability,
+            // Raiden's shockwaves are burst damage.
+            plunge: ae.info.attack_tag == tag::PLUNGE
+                || ae.info.abil.contains("Low Plunge")
+                || ae.info.abil.contains("High Plunge"),
         });
         if ae.attack_sequence == 0 {
             ae.attack_sequence = self.next_attack_sequence();
@@ -536,6 +540,11 @@ impl Sim {
         best
     }
 
+    /// Attack modifiers only read the simulation; one that has to change it does so through this.
+    pub fn after_mods(&self, f: impl FnOnce(&mut Sim) + 'static) {
+        self.after_mods.borrow_mut().push(Box::new(f));
+    }
+
     pub fn apply_attack_mods(&mut self, actor: usize, ae: &mut AttackEvent, enemy_key: i32, enemy_is_enemy: bool) -> Vec<serde_json::Value> {
         let mut debug = Vec::new();
         if tag::is_reaction(ae.info.attack_tag) && !tag::is_direct(ae.info.attack_tag) {
@@ -554,7 +563,19 @@ impl Sim {
             }
             out
         };
+        // Expired ones go, so that one added again later moves to the end.
+        let now = self.f;
+        self.chars[actor].mods.retain(|m| !matches!(m.kind, ModKind::Attack(_)) || m.active(now));
+        for f in self.after_mods.take() {
+            f(self);
+        }
         for (key, exp, vals, owner) in active {
+            // The one attack mod that adds flat damage instead of stats.
+            if key == "xilonen-c6" && matches!(ae.info.attack_tag, tag::NORMAL | tag::PLUNGE) && ae.info.is_nightsoul() {
+                let actor = ae.info.actor_index;
+                let def = self.char_total_def(actor);
+                ae.info.flat_dmg += ae.info.trace_scale(self.tracing, &key, "attack", actor, "def", def, 3.0, None);
+            }
             let status = match &vals {
                 Some(st) => {
                     let mut v = vec!["status: added".to_string(), format!("expiry_frame: {exp}")];
@@ -756,6 +777,9 @@ impl Sim {
         } else {
             crate::log::NO_LOG
         };
+        if self.enemies[e].aura_dura(mod_key::FROZEN) > ZERO_DUR {
+            ae.info.no_impulse = true;
+        }
         let (dmg, crit) = self.enemy_attack_calc(e, ae, grp_mult, calc_idx, log_idx);
         if log_idx != crate::log::NO_LOG {
             self.log_w(log_idx, "damage", dmg);
@@ -788,6 +812,7 @@ impl Sim {
         let nightsoul = ae.info.is_nightsoul();
         let trace_queued = log_idx != crate::log::NO_LOG && self.tracing && !ae.reacted && ae.info.durability > 0.0 && ae.info.element != Element::Physical;
         let weak_point = ae.info.hit_weak_point;
+        let no_impulse = ae.info.no_impulse;
         let ae_for_task = ae.clone();
         self.add_task(
             Box::new(move |sim: &mut Sim| {
@@ -826,6 +851,7 @@ impl Sim {
                     catalyzed_type,
                     nightsoul,
                     weak_point,
+                    no_impulse,
                     total_atk,
                 });
                 let cb = AttackCB {
@@ -1649,6 +1675,18 @@ impl Sim {
         if let Some(infusion) = &mut self.infusions[idx] {
             if infusion.expiry != -1.0 && infusion.expiry >= f as f64 {
                 infusion.expiry += dur * (1.0 - factor);
+            }
+        }
+        // The dash cooldown is extended by the hitlag of the hit, whatever was already frozen.
+        if self.dash_cd_exp > f {
+            self.dash_cd_exp += new_hitlag;
+            if self.debug {
+                let what = if self.dash_lockout { "dash cd" } else { "dash lockout evaluation" };
+                let l = self.log_new("hitlag", idx as i32, format!("{what} hitlag extended"));
+                self.log_w(l, "extension", new_hitlag);
+                self.log_w(l, "expiry", self.dash_cd_exp - f);
+                self.log_w(l, "expiry_frame", self.dash_cd_exp);
+                self.log_w(l, "lockout", self.dash_lockout);
             }
         }
     }

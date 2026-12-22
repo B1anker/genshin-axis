@@ -360,6 +360,7 @@ impl CharacterKit for CitlaliKit {
                         let pts = s.ns_points(idx) + 24.0;
                         s.ns_enter_timed(idx, pts, 20 * 60, Some(Box::new(move |s2| exit_nightsoul(s2, idx))));
                         try_enter_opal_fire(s, idx);
+                        s.apply_self_infusion(Element::Cryo, 25.0, 6);
                     }),
                     18,
                 );

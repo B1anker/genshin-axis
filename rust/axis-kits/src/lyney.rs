@@ -144,6 +144,7 @@ fn spawn_hat(s: &mut Sim, idx: usize, pos: Point, drained: bool, dur: i32) {
         on_expiry: None,
         stellar: None,
         bountiful: false,
+        on_player_touch: None,
         proxy: None,
     };
     s.add_gadget(g);

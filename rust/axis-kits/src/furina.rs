@@ -255,7 +255,7 @@ fn salon(s: &mut Sim, idx: usize, src: i32, which: i32, tick: i32) {
         } else {
             icd_tag::FURINA_USHER
         };
-        ai.icd_group = icd_group::FURINA_SALON;
+        ai.icd_group = icd_group::FURINA_SALON_SOLITAIRE;
     }
     let pat = s.pat_circle_on_primary(radius);
     s.add_task(

@@ -445,6 +445,14 @@ impl CharacterKit for RaidenKit {
                 fr[SWAP] = 110;
                 Ok(ActionInfo::abil(fr, 110, AnimState::Burst))
             }
+            Action::LowPlunge | Action::HighPlunge if sim.mod_active(idx, "raidenburst") => {
+                sim.set_var(idx, "burst_anim_src", sim.f as f64);
+                let bonus = T::RESOLVEBONUS[char_talent(sim, idx, 2)] * sim.var(idx, "stacks_consumed");
+                sim.plunge(idx, "raidenshogun#burst", action, params, |ai, _| {
+                    ai.attack_tag = tag::ELEMENTAL_BURST;
+                    ai.mult += bonus;
+                })
+            }
             other => make_ability(other),
         }
     }

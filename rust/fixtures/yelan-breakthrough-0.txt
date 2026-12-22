@@ -1,0 +1,54 @@
+options iteration=1 duration=30 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0.0,0 radius=1;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+energy every interval=90,150 amount=4;
+hurt every interval=200,400 amount=100,900 element=physical;
+yelan char lvl=90/90 cons=6 talent=9,9,9 +params=[breakthrough=0];
+yelan add weapon="huntersbow" refine=1 lvl=70/70;
+yelan add stats hp=4780 atk=311 er=0.518 cr=0.5 cd=0.8 em=100 atk%=0.5 def%=0.2 hp%=0.2;
+active yelan;
+yelan aim;
+if .yelan.skill.ready { yelan skill; }
+yelan attack:2;
+yelan attack[travel=0];
+yelan aim;
+yelan attack;
+yelan jump;
+yelan attack:4;
+yelan walk;
+yelan aim;
+yelan dash;
+yelan jump;
+yelan aim;
+yelan aim;
+yelan jump;
+yelan aim;
+yelan jump;
+yelan aim[travel=2];
+yelan aim[weakspot=2];
+if .yelan.burst.ready { yelan burst; }
+yelan dash;
+yelan walk;
+yelan attack;
+yelan attack[travel=30];
+yelan attack[travel=1];
+yelan aim[weakspot=2];
+if .yelan.burst.ready { yelan burst; }
+yelan attack:1;
+yelan jump;
+if .yelan.burst.ready { yelan burst; }
+yelan aim[travel=1];
+yelan skill;
+yelan walk;
+yelan dash;
+if .yelan.burst.ready { yelan burst[travel=1]; }
+yelan dash;
+if .yelan.skill.ready { yelan skill; }
+if .yelan.burst.ready { yelan burst[travel=30]; }
+yelan walk;
+yelan jump;
+yelan dash;
+if .yelan.skill.ready { yelan skill; }
+yelan aim[weakspot=0];
+if .yelan.burst.ready { yelan burst; }
+yelan aim;

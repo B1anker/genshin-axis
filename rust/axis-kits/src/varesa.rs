@@ -1,16 +1,6 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
-
-use axis_core::action::*;
-use axis_core::combat::*;
-use axis_core::events::*;
-use axis_core::geometry::*;
-use axis_core::sim::*;
 use axis_data::talents::varesa as T;
-use axis_gcsl::attr::*;
 
-use crate::common::*;
+use crate::kit::*;
 
 pub struct VaresaKit;
 
@@ -24,9 +14,7 @@ const FAST_CHARGED_FRAME: i32 = 57;
 const FAST_FIERY_CHARGED_FRAME: i32 = 58;
 const SKILL_HITMARK: i32 = 5;
 const FIERY_SKILL_HITMARK: i32 = 2;
-const HIGH_PLUNGE_HM: i32 = 37;
-const FIERY_HIGH_PLUNGE_HM: i32 = 41;
-const COLLISION_HM: i32 = HIGH_PLUNGE_HM - 6;
+const COLLISION_HM: i32 = 31;
 const BURST_HM: i32 = 88;
 const KABLAM_HM: i32 = 42;
 const KABLAM_COST: f64 = 30.0;
@@ -214,6 +202,81 @@ fn do_charge(sim: &mut Sim, idx: usize) -> ActionInfo {
     let pat = sim.pat_circle_on_player(Some(Point::new(0.0, 0.7)), 3.5);
     sim.queue_attack(ai, pat, hm, hm, Vec::new());
     ActionInfo::abil(fr, hm, AnimState::ChargeAttack)
+}
+
+static HIGH: [i32; FRAMES_LEN] =
+    abil_frames(72, [(ATTACK, 40), (CHARGE, 47), (SKILL, 40), (BURST, 40), (DASH, 40), (JUMP, 51), (SWAP, 37)]);
+static FIERY_HIGH: [i32; FRAMES_LEN] =
+    abil_frames(90, [(ATTACK, 47), (CHARGE, 46), (SKILL, 47), (BURST, 47), (DASH, 40), (JUMP, 79), (SWAP, 45)]);
+// After Xianyun's jump.
+static XY_LOW: [i32; FRAMES_LEN] =
+    abil_frames(75, [(ATTACK, 40), (CHARGE, 39), (SKILL, 39), (BURST, 39), (DASH, 37), (JUMP, 50), (SWAP, 38)]);
+static XY_HIGH: [i32; FRAMES_LEN] =
+    abil_frames(77, [(ATTACK, 39), (CHARGE, 40), (SKILL, 39), (BURST, 39), (DASH, 38), (JUMP, 49), (SWAP, 39)]);
+static XY_FIERY_LOW: [i32; FRAMES_LEN] =
+    abil_frames(91, [(ATTACK, 46), (CHARGE, 45), (SKILL, 45), (BURST, 46), (DASH, 40), (JUMP, 76), (SWAP, 46)]);
+static XY_FIERY_HIGH: [i32; FRAMES_LEN] =
+    abil_frames(91, [(ATTACK, 47), (CHARGE, 47), (SKILL, 47), (BURST, 47), (DASH, 40), (JUMP, 77), (SWAP, 46)]);
+
+fn plunge(sim: &mut Sim, idx: usize, action: Action, params: &Params) -> Acted {
+    let high = action == Action::HighPlunge;
+    let after_charge = high && sim.anim_state == AnimState::ChargeAttack;
+    if !after_charge && sim.airborne != AirborneSource::Xianyun {
+        return Err(if high {
+            "high_plunge can only be used after charge or while airborne".into()
+        } else {
+            "low_plunge can only be used while airborne".into()
+        });
+    }
+    let t = char_talent(sim, idx, 0);
+    if arg(params, "collision", 0) > 0 {
+        let mut ai = AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Electro);
+        ai.mult = T::COLLISION[t];
+        ai.hitlag_factor = 0.02;
+        let ap = sim.pat_circle_on_player(None, 1.0);
+        sim.queue_attack(ai, ap, COLLISION_HM, COLLISION_HM, Vec::new());
+    }
+    let fiery = sim.ns_has_blessing(idx);
+    let (hm, frames) = match (after_charge, high, fiery) {
+        (true, _, false) => (37, HIGH),
+        (true, _, true) => (41, FIERY_HIGH),
+        (_, false, false) => (37, XY_LOW),
+        (_, false, true) => (40, XY_FIERY_LOW),
+        (_, true, false) => (38, XY_HIGH),
+        (_, true, true) => (40, XY_FIERY_HIGH),
+    };
+    let mult = match (high, fiery) {
+        (false, false) => T::LOWPLUNGE[t],
+        (false, true) => T::FIERYLOWPLUNGE[t],
+        (true, false) => T::HIGHPLUNGE[t],
+        (true, true) => T::FIERYHIGHPLUNGE[t],
+    };
+    let name = format!("{}{} Plunge", if fiery { "Fiery Passion " } else { "" }, if high { "High" } else { "Low" });
+    let mut ai = AttackInfo::new(idx, &name, tag::PLUNGE, Element::Electro).with_nightsoul();
+    ai.durability = 25.0;
+    ai.mult = mult;
+    ai.flat_dmg = a1_plunge_bonus(sim, idx) + c4_flat_bonus(sim, idx);
+    ai.hitlag_factor = 0.1;
+    sim.set_var(idx, "varesa_exit_ns", if fiery { 1.0 } else { 0.0 });
+    if fiery {
+        later(sim, idx, 2, move |s| {
+            let pts = s.ns_points(idx);
+            s.ns_consume(idx, pts);
+        });
+    } else {
+        later(sim, idx, hm, move |s| gen_plunge_ns(s, idx));
+    }
+    get_apex_drive(sim, idx);
+    let ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), if high { 5.0 } else { 3.0 });
+    sim.queue_attack(ai, ap, hm, hm, vec![a1_cancel_cb(idx), c2_cb(idx), c4_cb(idx)]);
+    let mut info = ActionInfo::abil(frames, frames[DASH], AnimState::PlungeAttack);
+    if !after_charge && !fiery {
+        // The walk cancel depends on whether the landing gave her the blessing.
+        let mut plain = frames;
+        plain[WALK] = 72;
+        info.frames = Frames::AbilStatus { active: frames, inactive: plain, char_idx: idx, status: "nightsoul-blessing" };
+    }
+    Ok(info)
 }
 
 impl CharacterKit for VaresaKit {
@@ -466,64 +529,7 @@ impl CharacterKit for VaresaKit {
                 };
                 Ok(ActionInfo::abil(fr, fr[SWAP], AnimState::Skill))
             }
-            Action::HighPlunge => {
-                if sim.anim_state != AnimState::ChargeAttack {
-                    return Err("high_plunge can only be used after charge or while airborne".into());
-                }
-                let t = char_talent(sim, idx, 0);
-                if *params.get("collision").unwrap_or(&0) > 0 {
-                    let mut cai = AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Electro);
-                    cai.mult = T::COLLISION[t];
-                    cai.hitlag_factor = 0.02;
-                    let cpat = sim.pat_circle_on_player(None, 1.0);
-                    sim.queue_attack(cai, cpat, COLLISION_HM, COLLISION_HM, Vec::new());
-                }
-                let fiery = sim.ns_has_blessing(idx);
-                let mut ai = AttackInfo::new(idx, if fiery { "Fiery Passion High Plunge" } else { "High Plunge" }, tag::PLUNGE, Element::Electro).with_nightsoul();
-                ai.durability = 25.0;
-                ai.mult = if fiery { T::FIERYHIGHPLUNGE[t] } else { T::HIGHPLUNGE[t] };
-                ai.flat_dmg = a1_plunge_bonus(sim, idx) + c4_flat_bonus(sim, idx);
-                ai.hitlag_factor = 0.1;
-                let hm = if fiery { FIERY_HIGH_PLUNGE_HM } else { HIGH_PLUNGE_HM };
-                sim.set_var(idx, "varesa_exit_ns", if fiery { 1.0 } else { 0.0 });
-                if fiery {
-                    sim.queue_char_task(
-                        idx,
-                        Box::new(move |s| {
-                            let pts = s.ns_points(idx);
-                            s.ns_consume(idx, pts);
-                        }),
-                        2,
-                    );
-                } else {
-                    sim.queue_char_task(idx, Box::new(move |s| gen_plunge_ns(s, idx)), hm);
-                }
-                get_apex_drive(sim, idx);
-                let pat = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), 5.0);
-                sim.queue_attack(ai, pat, hm, hm, vec![a1_cancel_cb(idx), c2_cb(idx), c4_cb(idx)]);
-                let fr = if fiery {
-                    let mut f = init_abil_slice(90);
-                    f[ATTACK] = 47;
-                    f[CHARGE] = 46;
-                    f[SKILL] = 47;
-                    f[BURST] = 47;
-                    f[DASH] = 40;
-                    f[JUMP] = 79;
-                    f[SWAP] = 45;
-                    f
-                } else {
-                    let mut f = init_abil_slice(72);
-                    f[ATTACK] = 40;
-                    f[CHARGE] = 47;
-                    f[SKILL] = 40;
-                    f[BURST] = 40;
-                    f[DASH] = 40;
-                    f[JUMP] = 51;
-                    f[SWAP] = 37;
-                    f
-                };
-                Ok(ActionInfo::abil(fr, fr[DASH], AnimState::PlungeAttack))
-            }
+            Action::LowPlunge | Action::HighPlunge => plunge(sim, idx, action, params),
             Action::Burst => {
                 if sim.chars[idx].cons >= 4 && !sim.ns_has_blessing(idx) && !sim.mod_active(idx, APEX_STATE) {
                     sim.add_status(idx, C4_STATUS, 15 * 60, true);

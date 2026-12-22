@@ -335,6 +335,22 @@ pub fn on_kill(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize, i32) + 'stati
         }
     });
 }
+/// `OnTargetDied`: the enemy.
+pub fn on_enemy_death(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize) + 'static) {
+    s.on(EV_TARGET_DIED, key, move |s, ev| {
+        if let Event::TargetDied { enemy, .. } = ev {
+            f(s, *enemy);
+        }
+    });
+}
+/// `OnPlayerHit`: the character hit, shielded or not.
+pub fn on_player_hit(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize) + 'static) {
+    s.on(EV_PLAYER_HIT, key, move |s, ev| {
+        if let Event::PlayerHit { target, .. } = ev {
+            f(s, *target);
+        }
+    });
+}
 #[derive(Clone, Copy)]
 pub struct Reacted {
     pub kind: &'static str,
@@ -442,6 +458,20 @@ pub fn on_land(f: impl Fn(&mut Sim, usize, f64) + 'static) -> AttackCallback {
             }
         }
     }))
+}
+/// Like `on_land`, for critical hits only.
+pub fn on_crit(f: impl Fn(&mut Sim, usize) + 'static) -> AttackCallback {
+    Rc::new(std::cell::RefCell::new(move |s: &mut Sim, a: &AttackCB| {
+        if a.target_is_enemy && a.is_crit {
+            if let Some(e) = s.enemies.iter().position(|e| e.key == a.target_key) {
+                f(s, e);
+            }
+        }
+    }))
+}
+/// A callback for every enemy the attack lands on.
+pub fn on_enemy_cb(f: impl Fn(&mut Sim) + 'static) -> AttackCallback {
+    on_land(move |s, _, _| f(s))
 }
 /// Go `Constructs.ConstructsByType(GeoConstructLunarCrystallize)` closer than `r` to the player.
 pub fn moondrift_within(s: &Sim, r: f64) -> bool {

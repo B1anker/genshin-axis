@@ -1,4 +1,4 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -154,6 +154,24 @@ fn c4_cb(idx: usize, src: i32) -> AttackCallback {
     }))
 }
 
+const SKILL_CANCEL_FRAMES: [i32; FRAMES_LEN] =
+    abil_frames(40, [(ATTACK, 38), (AIM, 38), (LOW_PLUNGE, 2), (BURST, 39), (WALK, 38), (SWAP, 37)]);
+
+/// Frames of an action that turns into the fall once nightsoul runs out, counted from the first check after that.
+fn skill_next_frames(sim: &Sim, idx: usize, f: impl Fn(&Sim, Action) -> i32 + 'static, extra: i32) -> Frames {
+    let start = sim.chars[idx].time_passed;
+    let end = Cell::new(-1);
+    Frames::Dynamic(Rc::new(move |s, next| {
+        if s.ns_has_blessing(idx) {
+            return f(s, next);
+        }
+        if end.get() < 0 {
+            end.set(s.chars[idx].time_passed);
+        }
+        end.get() - start + SKILL_CANCEL_FRAMES[next.index()] + extra
+    }))
+}
+
 fn fire_bullets(sim: &mut Sim, idx: usize) {
     if sim.ivar(idx, "chasca_aim_src") < 0 {
         return;
@@ -165,12 +183,8 @@ fn fire_bullets(sim: &mut Sim, idx: usize) {
         sim.set_var(idx, "chasca_c6_used", 0.0);
     }
     let fire_frame = sim.f;
-    let mut enemy_keys = Vec::new();
-    for en in &sim.enemies {
-        if en.alive && sim.player_pos.distance(en.pos) <= 10.0 + en.radius {
-            enemy_keys.push(en.key);
-        }
-    }
+    let area = sim.pat_circle_on_player(None, 10.0);
+    let enemy_keys: Vec<i32> = sim.enemies_within_area(&area).into_iter().map(|e| sim.enemies[e].key).collect();
     if enemy_keys.is_empty() {
         sim.set_var(idx, "chasca_charged", 0.0);
         sim.set_var(idx, "chasca_aim_src", -1.0);
@@ -414,18 +428,10 @@ impl CharacterKit for ChascaKit {
                         windup + 11,
                     );
                     advance_normal(sim, idx);
-                    let atk_spd = sim.stat(idx, ATK_SPD);
-                    let mut raw = init_abil_slice(39);
-                    raw[ATTACK] = 34;
-                    raw[SKILL] = 31;
-                    raw[BURST] = 11;
-                    raw[DASH] = 11;
-                    let mut fr = [0; FRAMES_LEN];
-                    for k in 0..FRAMES_LEN {
-                        fr[k] = atk_spd_adjust(raw[k], atk_spd);
-                    }
+                    const TAP: [i32; FRAMES_LEN] = abil_frames(39, [(ATTACK, 34), (SKILL, 31), (BURST, 11), (DASH, 11)]);
+                    let tap = move |s: &Sim, next: Action| atk_spd_adjust(TAP[next.index()], s.stat(idx, ATK_SPD));
                     return Ok(ActionInfo {
-                        frames: Frames::Abil(fr),
+                        frames: skill_next_frames(sim, idx, tap, 0),
                         animation_length: 39,
                         can_queue_after: 1,
                         state: AnimState::NormalAttack,
@@ -535,7 +541,7 @@ impl CharacterKit for ChascaKit {
                     fr[BURST] = charge_delay + 14;
                     fr[DASH] = charge_delay;
                     return Ok(ActionInfo {
-                        frames: Frames::Abil(fr),
+                        frames: skill_next_frames(sim, idx, move |_, next| fr[next.index()], 29),
                         animation_length: charge_delay + 19 + 40,
                         can_queue_after: 1,
                         state: AnimState::Aim,
@@ -578,14 +584,7 @@ impl CharacterKit for ChascaKit {
             Action::Skill => {
                 if sim.ns_has_blessing(idx) {
                     exit_nightsoul(sim, idx);
-                    let mut fr = init_abil_slice(40);
-                    fr[ATTACK] = 38;
-                    fr[AIM] = 38;
-                    fr[LOW_PLUNGE] = 2;
-                    fr[BURST] = 39;
-                    fr[WALK] = 38;
-                    fr[SWAP] = 37;
-                    return Ok(ActionInfo::abil(fr, fr[LOW_PLUNGE], AnimState::Skill));
+                    return Ok(ActionInfo::abil(SKILL_CANCEL_FRAMES, SKILL_CANCEL_FRAMES[LOW_PLUNGE], AnimState::Skill));
                 }
                 let t = char_talent(sim, idx, 1);
                 let mut ai = AttackInfo::new(idx, "Spirit Reins, Shadow Hunt", tag::ELEMENTAL_ART, Element::Anemo).with_nightsoul();
@@ -608,7 +607,9 @@ impl CharacterKit for ChascaKit {
                 fr[BURST] = 6;
                 fr[SKILL] = 27;
                 fr[DASH] = 6;
-                Ok(ActionInfo::abil(fr, fr[ATTACK], AnimState::Skill))
+                let mut info = ActionInfo::abil(fr, fr[ATTACK], AnimState::Skill);
+                info.frames = skill_next_frames(sim, idx, move |_, next| fr[next.index()], 0);
+                Ok(info)
             }
             Action::Burst => {
                 let t = char_talent(sim, idx, 2);
@@ -620,29 +621,23 @@ impl CharacterKit for ChascaKit {
 
                 ai.icd_tag = icd_tag::CHASCA_BURST;
                 ai.icd_group = icd_group::CHASCA_BURST;
-                let mut enemy_keys = Vec::new();
-                for en in &sim.enemies {
-                    if en.alive && ap.hits_circle(en.pos, en.radius) {
-                        enemy_keys.push(en.key);
-                    }
-                }
+                let enemy_keys: Vec<i32> = sim.enemies_within_area(&ap).into_iter().map(|e| sim.enemies[e].key).collect();
                 let mut burst_bullets = Vec::with_capacity(6);
                 burst_bullets.extend_from_slice(&self.party_phec);
                 burst_bullets.extend_from_slice(&self.party_phec);
                 // Go math/rand.Shuffle
                 sim.rng.shuffle(&mut burst_bullets);
                 let bf = sim.f;
+                // Any radiant shell gives the plain ones after it C4 too.
+                let has_c4 = sim.chars[idx].cons >= 4 && !burst_bullets.is_empty();
                 if !enemy_keys.is_empty() {
                     for i in 0..6 {
-                        let mut cbs = Vec::new();
+                        let cbs = if has_c4 { vec![c4_cb(idx, bf)] } else { Vec::new() };
                         if i < burst_bullets.len() {
                             let ele = burst_bullets[i];
                             ai.abil = format!("Radiant Soulseeker Shell ({})", ele.name());
                             ai.mult = T::BURSTRADIANT[t];
                             ai.element = ele;
-                            if sim.chars[idx].cons >= 4 {
-                                cbs.push(c4_cb(idx, bf));
-                            }
                         } else {
                             ai.abil = "Soulseeker Shell".into();
                             ai.mult = T::BURSTSOULSEEKER[t];
@@ -669,7 +664,9 @@ impl CharacterKit for ChascaKit {
                     fr[ATTACK] = 106;
                     fr[SKILL] = 104;
                     fr[DASH] = 103;
-                    return Ok(ActionInfo::abil(fr, BURST_NS_FALL, AnimState::Burst));
+                    let mut info = ActionInfo::abil(fr, BURST_NS_FALL, AnimState::Burst);
+                    info.frames = skill_next_frames(sim, idx, move |_, next| fr[next.index()], 0);
+                    return Ok(info);
                 }
                 let mut fr = init_abil_slice(114);
                 fr[ATTACK] = 99;
@@ -710,6 +707,8 @@ impl CharacterKit for ChascaKit {
                 if sim.ns_has_blessing(idx) {
                     reduce_ns_points(sim, idx, 13.3);
                     let mut d = sim.default_dash(idx, params);
+                    let dash = d.frames.clone();
+                    d.frames = skill_next_frames(sim, idx, move |s, next| dash.get(s, next), 0);
                     d.can_queue_after = 1;
                     return Ok(d);
                 }
