@@ -642,6 +642,7 @@ impl Sim {
                 }
                 self.chars[ci].kit = kit;
             }
+            self.run_pre_dmg_hooks(ae, e);
         }
         // TraceInitialFlat: capture attack-owned flat damage before mods/listeners.
         if ae.info.flat_dmg != 0.0 && ae.info.trace_flat.is_empty()
