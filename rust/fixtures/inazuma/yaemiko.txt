@@ -1,0 +1,12 @@
+options iteration=1 duration=30 workers=1 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+yaemiko char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+yaemiko add weapon="magicguide" refine=1 lvl=90/90;
+yaemiko add set="emblemofseveredfate" count=4;
+yaemiko add stats hp=4780 atk=311 cr=0.2 cd=0.5 em=100;
+
+active yaemiko;
+yaemiko skill;
+yaemiko burst;
+while 1 { yaemiko attack; }

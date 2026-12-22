@@ -110,6 +110,7 @@ fn chain_cb(idx: usize, src: i32, count: i32) -> Vec<AttackCallback> {
             trace_reactions: Vec::new(),
             attack_sequence: 0,
             attack_id: 0,
+            special_reaction: None,
         };
         sim.queue_dmg(ae, delay);
     }))]
@@ -137,7 +138,7 @@ fn summon_seamless_shield(sim: &mut Sim, idx: usize) {
     if sim.shield_active(SHIELD_KEY) {
         summon_spiritvein(sim, idx);
     }
-    sim.add_shield(SHIELD_KEY, Element::Dendro, amt, BURST_SHIELD_EXPIRY);
+    sim.add_shield(SHIELD_KEY, -1, amt, BURST_SHIELD_EXPIRY, Element::Dendro);
 }
 
 fn summon_seamless_shield_healing(sim: &mut Sim, idx: usize) {

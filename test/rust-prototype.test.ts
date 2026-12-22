@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dir, '..')
@@ -32,6 +32,90 @@ for (const name of reactionFixtures) {
     `Rust reaction fixture ${name} matches Go replay logs, sample, formula and energy`,
     () => {
       const out = compare(['--input', `rust/fixtures/reactions-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+test.skipIf(!existsSync(rust))(
+  'Rust Natlan team 04 (mavuika/xilonen/bennett/citlali) matches Go Axis',
+  () => {
+    const out = compare(['--input', 'docs/engine/inputs/04.txt', '--seeds', '1,160'])
+    if (!out.includes('sample/formula/energy OK')) throw Error(out)
+  },
+  120_000,
+)
+
+const natlanFixtures = ['ororon-iansan', 'mualani', 'kinich', 'ifa', 'chasca', 'varesa']
+
+for (const name of natlanFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Natlan fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/natlan-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+const nodKraiFixtures = ['batch1', 'batch2', 'batch3']
+
+for (const name of nodKraiFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Nod-Krai fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/nodkrai-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+test.skipIf(!existsSync(rust))(
+  'Rust stellar fixture stellar-core matches Go replay logs, sample, formula and energy',
+  () => {
+    const out = compare(['--input', 'rust/fixtures/stellar-core.txt', '--seeds', '1', '--skip-batch'])
+    if (!out.includes('sample/formula/energy OK')) throw Error(out)
+  },
+  120_000,
+)
+
+const snezhnayaFixtures = existsSync(join(root, 'rust/fixtures'))
+  ? readdirSync(join(root, 'rust/fixtures'))
+      .filter((f) => f.startsWith('snez-') && f.endsWith('.txt'))
+      .map((f) => f.slice(0, -4))
+      .sort()
+  : []
+
+for (const name of snezhnayaFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Snezhnaya fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+const inazumaFixtures = ['yaemiko', 'yumemizukimizuki']
+
+for (const name of inazumaFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Inazuma fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/inazuma/${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+
+  test.skipIf(!existsSync(rust))(
+    `Rust stellar fixture stellar-${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/stellar-${name}.txt`, '--seeds', '1', '--skip-batch'])
       if (!out.includes('sample/formula/energy OK')) throw Error(out)
     },
     120_000,

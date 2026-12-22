@@ -149,14 +149,19 @@ pub fn trace_fields_json(sim: &Sim) -> Map<String, Value> {
         let arr: Vec<Value> = series
             .iter()
             .map(|(f, p)| {
+                let r = p.reactions;
                 json!({"frame": f, "data": {
                     "stats": stats_json(&p.stats),
                     "hp": p.hp,
                     "energy": p.energy,
                     "reactions": {
-                        "stellar-conduct": 0.0, "stellar-swirl": 0.0, "lunarcharged": 0.0, "lunarbloom": p.lunarbloom,
-                        "lunarcrystallize": 0.0, "stellar-swirl-shared": 0.0, "lunarcharged-shared": 0.0,
-                        "lunarcrystallize-shared": 0.0, "stacks": Value::Null, "stellar-conduct-coefficient": 1.0
+                        "stellar-conduct": r.conduct, "stellar-swirl": r.swirl,
+                        "lunarcharged": r.charged, "lunarbloom": r.bloom,
+                        "lunarcrystallize": r.crystallize, "stellar-swirl-shared": r.shared_swirl,
+                        "lunarcharged-shared": r.shared_charged,
+                        "lunarcrystallize-shared": r.shared_crystal,
+                        "stacks": if r.stacks < 0 { Value::Null } else { json!(r.stacks) },
+                        "stellar-conduct-coefficient": r.coefficient
                     }
                 }})
             })

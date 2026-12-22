@@ -88,6 +88,7 @@ fn infuse(sim: &mut Sim, idx: usize, active: usize) {
             expiry: sim.f + dur,
             extension: 0,
             event_idx: axis_core::log::NO_LOG,
+            trace_owner: None,
             kind: ModKind::Cooldown(cd_mod),
         });
     }

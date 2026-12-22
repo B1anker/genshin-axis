@@ -320,10 +320,13 @@ impl AttackPattern {
         }
     }
     pub fn target_in_shape(&self, pos: Point, r: f64) -> bool {
-        let tc = Circle::new(pos, r, default_direction(), 360.0);
+        self.hits_circle(pos, r)
+    }
+    pub fn hits_circle(&self, pos: Point, r: f64) -> bool {
+        let c = Circle::new(pos, r, default_direction(), 360.0);
         match &self.shape {
-            Shape::Circle(c) => c.intersect_circle(&tc),
-            Shape::Rectangle(rect) => rect.intersect_circle(&tc),
+            Shape::Circle(s) => s.intersect_circle(&c),
+            Shape::Rectangle(s) => s.intersect_circle(&c),
             Shape::SingleTarget(_) => true,
         }
     }

@@ -43,7 +43,7 @@ const BURST_HITMARKS: [i32; 3] = [30, 46, 51];
 fn gen_shield(sim: &mut Sim, idx: usize, ele: Element) {
     let talent = char_talent(sim, idx, 1);
     let hp = T::SHIELDAMT[talent] * total_atk(sim, idx) + T::SHIELDFLAT[talent];
-    sim.add_shield(SHIELD_KEY, ele, hp, 750);
+    sim.add_shield(SHIELD_KEY, -1, hp, 750, ele);
 }
 
 fn absorb_a1(sim: &Sim, idx: usize) -> Element {

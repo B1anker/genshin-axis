@@ -1,0 +1,36 @@
+options iteration=1 duration=20 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+flins char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+flins add weapon="beginnersprotector" refine=1 lvl=70/70;
+flins add set="emblemofseveredfate" count=4;
+flins add stats hp=4780 cd=0.854 cr=0.641 er=0.55 atk%=0.763 atk=344 def=19 em=100 electro%=0.466;
+
+jahoda char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+jahoda add weapon="huntersbow" refine=1 lvl=70/70;
+jahoda add set="noblesseoblige" count=4;
+jahoda add stats hp=4780 cd=0.854 cr=0.641 er=0.55 atk%=0.763 atk=344 def=19 em=100 anemo%=0.466;
+
+linnea char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+linnea add weapon="huntersbow" refine=1 lvl=70/70;
+linnea add set="noblesseoblige" count=4;
+linnea add stats hp=4780 cd=0.854 cr=0.641 er=0.55 def%=0.9 atk=344 def=100 em=100 geo%=0.466;
+
+aino char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+aino add weapon="wastergreatsword" refine=1 lvl=70/70;
+aino add set="noblesseoblige" count=4;
+aino add stats hp=4780 cd=0.854 cr=0.641 er=0.55 em=187 atk=344 def=19 hydro%=0.466;
+
+active aino;
+aino skill, burst;
+linnea skill, skill, skill, skill, burst, aim;
+jahoda skill, burst, attack:2, aim;
+flins skill, attack:2, skill, burst, attack:3, charge;
+while 1 {
+  if .aino.skill.ready { aino skill; }
+  if .aino.burst.ready { aino burst; }
+  if .linnea.skill.ready { linnea skill; }
+  if .flins.skill.ready { flins skill; }
+  if .flins.burst.ready { flins burst; }
+  flins attack;
+}

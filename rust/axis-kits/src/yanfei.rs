@@ -281,7 +281,7 @@ impl CharacterKit for YanfeiKit {
                 sim.add_task(Box::new(move |sim| burst_add_seal_tick(sim, idx)), 60);
                 if sim.chars[idx].cons >= 4 {
                     let hp = sim.char_max_hp(idx) * 0.45;
-                    sim.add_shield("yanfei-c4-shield", Element::Pyro, hp, 900);
+                    sim.add_shield("yanfei-c4-shield", -1, hp, 900, Element::Pyro);
                 }
                 sim.set_cd(idx, Action::Burst, 1200);
                 sim.consume_energy(idx, 5);

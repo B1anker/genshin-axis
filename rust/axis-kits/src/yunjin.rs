@@ -192,7 +192,7 @@ impl CharacterKit for YunjinKit {
                 }));
                 sim.queue_attack(ai, ap, hit_delay, hit_delay, vec![pcb]);
                 let shield_hp = T::SKILLSHIELDPCT[talent] * sim.char_max_hp(idx) + T::SKILLSHIELDFLAT[talent];
-                sim.add_shield("yunjin-skill-shield", Element::Geo, shield_hp, hit_delay);
+                sim.add_shield("yunjin-skill-shield", -1, shield_hp, hit_delay, Element::Geo);
                 let cd = if sim.chars[idx].cons >= 1 { 443 } else { 540 };
                 sim.set_cd_with_delay(idx, Action::Skill, cd, SKILL_CD_STARTS[anim_idx as usize]);
                 let fr = skill_frames(anim_idx as usize);

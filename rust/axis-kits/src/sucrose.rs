@@ -231,6 +231,8 @@ fn setup_a1(sim: &mut Sim, idx: usize) {
                         "swirl-hydro" => (Element::Hydro, "sucrose-a1-hydro-icd"),
                         "swirl-electro" => (Element::Electro, "sucrose-a1-electro-icd"),
                         "swirl-cryo" => (Element::Cryo, "sucrose-a1-cryo-icd"),
+                        // Go subscribes OnStellarSwirl with its own swirlfunc (own ICD).
+                        "stellar-swirl" => (Element::Cryo, "sucrose-a1-stellar-icd"),
                         _ => continue,
                     };
                     if f < sim.ivar(idx, icd_key) {

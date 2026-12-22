@@ -244,7 +244,7 @@ impl CharacterKit for BeidouKit {
                     vec![skill_cb(idx, counter, hold > 0, revelation)],
                 );
                 let hp = T::SHIELDPER[talent] * sim.char_max_hp(idx) + T::SHIELDBASE[talent];
-                sim.add_shield("beidou-skill-shield", Element::Electro, hp, SKILL_HITMARK + hold);
+                sim.add_shield("beidou-skill-shield", -1, hp, SKILL_HITMARK + hold, Element::Electro);
                 sim.set_cd_with_delay(idx, Action::Skill, 450, 4 + hold);
                 let mut fr = init_abil_slice(45);
                 fr[ATTACK] = 44;
@@ -285,7 +285,7 @@ impl CharacterKit for BeidouKit {
 
                 if sim.chars[idx].cons >= 1 {
                     let hp = 0.16 * sim.char_max_hp(idx);
-                    sim.add_shield("beidou-c1-shield", Element::Electro, hp, dur);
+                    sim.add_shield("beidou-c1-shield", -1, hp, dur, Element::Electro);
                 }
                 if sim.chars[idx].cons >= 6 {
                     let mut i = 30;

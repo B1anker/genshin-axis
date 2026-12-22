@@ -1,4 +1,5 @@
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use axis_gcsl::attr::{Element, STAT_COUNT};
@@ -54,6 +55,10 @@ pub mod tag {
     pub const WEAPON_SKILL: i32 = 8;
     pub const MONA_BUBBLE_BREAK: i32 = 9;
     pub const NIGHTSOUL: i32 = 10;
+    pub const KINICH_CANNON: i32 = 11;
+    pub const VARKA_SPECIAL: i32 = 12;
+    pub const SANDRONE_BEAM: i32 = 13;
+    pub const VALERIY_SPECIAL: i32 = 14;
     pub const NONE_STAT: i32 = 16;
     pub const OVERLOAD_DAMAGE: i32 = 17;
     pub const SUPERCONDUCT_DAMAGE: i32 = 18;
@@ -82,6 +87,24 @@ pub mod tag {
     }
     pub fn is_direct(t: i32) -> bool {
         matches!(t, DIRECT_LUNAR_CHARGED | DIRECT_LUNAR_BLOOM | DIRECT_LUNAR_CRYSTALLIZE | DIRECT_STELLAR_CONDUCT | DIRECT_STELLAR_SWIRL)
+    }
+    pub fn is_lunar_direct(t: i32) -> bool {
+        matches!(t, DIRECT_LUNAR_CHARGED | DIRECT_LUNAR_BLOOM | DIRECT_LUNAR_CRYSTALLIZE)
+    }
+    pub fn is_lunar_react(t: i32) -> bool {
+        matches!(t, REACTION_LUNAR_CHARGE | REACTION_LUNAR_CRYSTALLIZE)
+    }
+    pub fn is_lunar(t: i32) -> bool {
+        is_lunar_direct(t) || is_lunar_react(t)
+    }
+    pub fn is_stellar_direct(t: i32) -> bool {
+        matches!(t, DIRECT_STELLAR_CONDUCT | DIRECT_STELLAR_SWIRL)
+    }
+    pub fn is_stellar_react(t: i32) -> bool {
+        t == REACTION_STELLAR_SWIRL
+    }
+    pub fn is_stellar(t: i32) -> bool {
+        is_stellar_direct(t) || is_stellar_react(t)
     }
 }
 
@@ -114,10 +137,34 @@ pub mod icd_tag {
     pub const BLOOM_DAMAGE: u32 = 16;
     pub const BURGEON_DAMAGE: u32 = 17;
     pub const HYPERBLOOM_DAMAGE: u32 = 18;
-    pub const YELAN_BURST: u32 = 19;
-    pub const YELAN_BREAKTHROUGH: u32 = 20;
-    pub const YAOYAO_RADISH_SKILL: u32 = 21;
-    pub const YAOYAO_RADISH_BURST: u32 = 22;
+    pub const CHASCA_BURST: u32 = 19;
+    pub const CHASCA_SHADOWHUNT: u32 = 20;
+    pub const CHASCA_SHINING: u32 = 21;
+    pub const CHASCA_TAP: u32 = 22;
+    pub const CITLALI_FROSTFALL_STORM: u32 = 23;
+    pub const CITLALI_SPIRIT_VESSEL: u32 = 24;
+    pub const IFA_SEDATION_MARK: u32 = 25;
+    pub const IFA_SKILL: u32 = 26;
+    pub const KINICH_LOOP_SHOT: u32 = 27;
+    pub const KINICH_SCALESPIKER_CANNON: u32 = 28;
+    pub const MAVUIKA_FLAMESTRIDER: u32 = 29;
+    pub const ORORON_BURST: u32 = 30;
+    pub const VARESA_COMBAT_CYCLE: u32 = 31;
+    pub const XILONEN_SKATE: u32 = 32;
+    pub const AINO_BURST_MOON_HIT: u32 = 33;
+    pub const JAHODA_CONS: u32 = 34;
+    pub const ELEMENTAL_BURST_PYRO: u32 = 35;
+    pub const ELEMENTAL_BURST_HYDRO: u32 = 36;
+    pub const ELEMENTAL_BURST_ELECTRO: u32 = 37;
+    pub const ELEMENTAL_BURST_CRYO: u32 = 38;
+    pub const ANASTASYA_HONOR_NA: u32 = 39;
+    pub const ODETTE_DANCE_DUO: u32 = 40;
+    pub const SANDRONE_EXTRA_ATTACK_SWEEPING_FIRE: u32 = 41;
+    pub const SANDRONE_EXTRA_ATTACK_LASER: u32 = 42;
+    pub const YELAN_BURST: u32 = 43;
+    pub const YELAN_BREAKTHROUGH: u32 = 44;
+    pub const YAOYAO_RADISH_SKILL: u32 = 45;
+    pub const YAOYAO_RADISH_BURST: u32 = 46;
 }
 
 pub mod icd_group {
@@ -126,11 +173,32 @@ pub mod icd_group {
     pub const REACTION_A: usize = 2;
     pub const REACTION_B: usize = 3;
     pub const BURNING: usize = 4;
-    pub const YELAN_BURST: usize = 5;
-    pub const YELAN_BREAKTHROUGH: usize = 6;
-    pub const YAOYAO_RADISH_SKILL: usize = 7;
-    pub const YAOYAO_RADISH_BURST: usize = 8;
-    pub const COUNT: usize = 9;
+    pub const CHASCA_BURST: usize = 5;
+    pub const CHASCA_SHADOWHUNT: usize = 6;
+    pub const CHASCA_SHINING: usize = 7;
+    pub const CHASCA_TAP: usize = 8;
+    pub const CITLALI_FROSTFALL_STORM: usize = 9;
+    pub const IFA_SEDATION_MARK: usize = 10;
+    pub const IFA_SKILL_HIT: usize = 11;
+    pub const KINICH_LOOP_SHOT: usize = 12;
+    pub const KINICH_SCALESPIKER_CANNON: usize = 13;
+    pub const ORORON_BURST: usize = 14;
+    pub const AINO_BURST_MOON_HIT: usize = 15;
+    pub const JAHODA_BURST: usize = 16;
+    pub const JAHODA_CONS: usize = 17;
+    pub const ALYOSHA_BURST: usize = 18;
+    pub const ANASTASYA_HONOR_NA: usize = 19;
+    pub const ANASTASYA_SKILL: usize = 20;
+    pub const ODETTE_DANCE_DUO: usize = 21;
+    pub const SANDRONE_SWEEPING_FIRE: usize = 22;
+    pub const VALERIY_BURST: usize = 23;
+    pub const VESNA_SKILL: usize = 24;
+    pub const MIZUKI_SKILL: usize = 25;
+    pub const YELAN_BURST: usize = 26;
+    pub const YELAN_BREAKTHROUGH: usize = 27;
+    pub const YAOYAO_RADISH_SKILL: usize = 28;
+    pub const YAOYAO_RADISH_BURST: usize = 29;
+    pub const COUNT: usize = 30;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -140,6 +208,27 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::REACTION_A => 30,
         icd_group::REACTION_B => 30,
         icd_group::BURNING => 120,
+        icd_group::CHASCA_BURST => 90,
+        icd_group::CHASCA_SHADOWHUNT => 90,
+        icd_group::CHASCA_SHINING => 90,
+        icd_group::CHASCA_TAP => 90,
+        icd_group::CITLALI_FROSTFALL_STORM => 90,
+        icd_group::IFA_SEDATION_MARK => 120,
+        icd_group::IFA_SKILL_HIT => 720,
+        icd_group::KINICH_LOOP_SHOT => 120,
+        icd_group::KINICH_SCALESPIKER_CANNON => 72,
+        icd_group::ORORON_BURST => 180,
+        icd_group::AINO_BURST_MOON_HIT => 108,
+        icd_group::JAHODA_BURST => 900,
+        icd_group::JAHODA_CONS => 900,
+        icd_group::ALYOSHA_BURST => 96,
+        icd_group::ANASTASYA_HONOR_NA => 150,
+        icd_group::ANASTASYA_SKILL => 96,
+        icd_group::ODETTE_DANCE_DUO => 180,
+        icd_group::SANDRONE_SWEEPING_FIRE => 84,
+        icd_group::VALERIY_BURST => 120,
+        icd_group::VESNA_SKILL => 120,
+        icd_group::MIZUKI_SKILL => 72,
         icd_group::YELAN_BURST => 120,
         icd_group::YELAN_BREAKTHROUGH => 18,
         icd_group::YAOYAO_RADISH_SKILL => 150,
@@ -159,13 +248,68 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             SEQ[i]
         }
         icd_group::POLE_EXTRA_ATTACK
+        | icd_group::BURNING
         | icd_group::YELAN_BREAKTHROUGH
         | icd_group::YAOYAO_RADISH_SKILL
         | icd_group::YAOYAO_RADISH_BURST => {
             if val == 0 { 1.0 } else { 0.0 }
         }
+        icd_group::CHASCA_BURST | icd_group::CHASCA_SHINING => {
+            const SEQ: [f64; 6] = [1.0, 0.0, 1.0, 0.0, 1.0, 0.0];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::CHASCA_SHADOWHUNT
+        | icd_group::CHASCA_TAP
+        | icd_group::CITLALI_FROSTFALL_STORM
+        | icd_group::IFA_SEDATION_MARK => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::IFA_SKILL_HIT => {
+            const SEQ: [f64; 18] = [
+                1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0,
+                1.0, 0.0,
+            ];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::KINICH_LOOP_SHOT | icd_group::KINICH_SCALESPIKER_CANNON => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::ORORON_BURST => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::AINO_BURST_MOON_HIT => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::JAHODA_BURST => {
+            if val < 20 && val % 4 == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::JAHODA_CONS => {
+            if val < 10 && val % 2 == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::ALYOSHA_BURST
+        | icd_group::ANASTASYA_SKILL
+        | icd_group::SANDRONE_SWEEPING_FIRE
+        | icd_group::VALERIY_BURST
+        | icd_group::VESNA_SKILL => seq2(val),
+        icd_group::ANASTASYA_HONOR_NA => {
+            const SEQ: [f64; 8] = [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::ODETTE_DANCE_DUO | icd_group::MIZUKI_SKILL => {
+            const SEQ: [f64; 4] = [1.0, 0.0, 0.0, 0.0];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
         _ => 1.0,
     }
+}
+
+/// Short alternating element sequence `[1, 0, 0, ...]`: the hit counter repeats the last entry.
+fn seq2(val: i32) -> f64 {
+    if val == 0 { 1.0 } else { 0.0 }
 }
 
 pub fn damage_seq(group: usize, val: i32) -> f64 {
@@ -180,6 +324,14 @@ pub fn damage_seq(group: usize, val: i32) -> f64 {
         icd_group::REACTION_B => {
             if val == 0 { 1.0 } else { 0.0 }
         }
+        // Snezhnaya groups: every hit deals damage (sequences of all ones).
+        icd_group::ALYOSHA_BURST
+        | icd_group::ANASTASYA_HONOR_NA
+        | icd_group::ANASTASYA_SKILL
+        | icd_group::ODETTE_DANCE_DUO
+        | icd_group::SANDRONE_SWEEPING_FIRE
+        | icd_group::VALERIY_BURST
+        | icd_group::VESNA_SKILL => 1.0,
         _ => 1.0,
     }
 }
@@ -197,6 +349,17 @@ pub mod reaction_type {
     pub const AGGRAVATE: &str = "aggravate";
     pub const SPREAD: &str = "spread";
     pub const BLOOM: &str = "bloom";
+    pub const LUNAR_CHARGED: &str = "lunarcharged";
+    pub const LUNAR_BLOOM: &str = "lunarbloom";
+    pub const LUNAR_CRYSTALLIZE: &str = "lunarcrystallize";
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct SpecialReaction {
+    pub target: usize,
+    pub trigger: usize,
+    pub credit: usize,
+    pub contributors: [bool; 4],
 }
 
 #[derive(Clone, Debug)]
@@ -261,9 +424,58 @@ impl TraceSource {
 }
 
 #[derive(Clone, Debug)]
+pub struct TraceBaseInput {
+    pub stat: &'static str,
+    pub value: f64,
+    pub per: f64,
+    pub rate: f64,
+    pub cap: f64,
+}
+
+impl TraceBaseInput {
+    pub fn to_value(&self) -> serde_json::Value {
+        serde_json::json!({
+            "stat": self.stat,
+            "value": self.value,
+            "per": self.per,
+            "rate": self.rate,
+            "cap": self.cap,
+        })
+    }
+}
+
+/// Go `info.CritGroup`: hits sharing a group roll crit once per target.
+#[derive(Clone)]
+pub struct CritGroup(Rc<RefCell<HashMap<i32, bool>>>);
+
+impl CritGroup {
+    pub fn new() -> Self {
+        CritGroup(Rc::new(RefCell::new(HashMap::new())))
+    }
+    /// The first hit on a target decides the crit for the whole group.
+    pub fn resolve(&self, target: i32, rolled: bool) -> bool {
+        let mut group = self.0.borrow_mut();
+        if let Some(first) = group.get(&target) {
+            return *first;
+        }
+        group.insert(target, rolled);
+        rolled
+    }
+}
+
+impl std::fmt::Debug for CritGroup {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_list().entries(self.0.borrow().values()).finish()
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct AttackInfo {
+    pub crit_group: Option<CritGroup>,
     pub trace_flat: Vec<TraceSource>,
     pub trace_elevation: Vec<TraceSource>,
+    pub trace_base_mods: [f64; 4],
+    pub trace_base_inputs: [Option<TraceBaseInput>; 4],
     pub trace_transform: Option<serde_json::Map<String, serde_json::Value>>,
     pub trace_catalyze: Option<serde_json::Map<String, serde_json::Value>>,
     pub actor_index: usize,
@@ -298,13 +510,18 @@ pub struct AttackInfo {
     pub hitlag_on_headshot_only: bool,
     pub hit_weak_point: bool,
     pub no_impulse: bool,
+    pub additional_tags: Vec<i32>,
+    pub trace_preview: bool,
 }
 
 impl AttackInfo {
     pub fn new(actor_index: usize, abil: &str, attack_tag: i32, element: Element) -> Self {
         AttackInfo {
+            crit_group: None,
             trace_flat: Vec::new(),
             trace_elevation: Vec::new(),
+            trace_base_mods: [0.0; 4],
+            trace_base_inputs: [None, None, None, None],
             trace_transform: None,
             trace_catalyze: None,
             actor_index,
@@ -339,7 +556,72 @@ impl AttackInfo {
             hitlag_on_headshot_only: false,
             hit_weak_point: false,
             no_impulse: false,
+            additional_tags: Vec::new(),
+            trace_preview: false,
         }
+    }
+
+    pub fn add_lunar_base_dmg(&mut self, tracing: bool, slot: usize, stat: &'static str, value: f64, per: f64, rate: f64, cap: f64) {
+        let bonus = (value / per * rate).min(cap);
+        self.base_dmg_bonus += bonus;
+        if tracing && slot < 4 {
+            self.trace_base_mods[slot] += bonus;
+            self.trace_base_inputs[slot] = Some(TraceBaseInput { stat, value, per, rate, cap });
+        }
+    }
+    pub fn crit_group_resolve(&self, target: i32, rolled: bool) -> bool {
+        match &self.crit_group {
+            None => rolled,
+            Some(group) => group.resolve(target, rolled),
+        }
+    }
+    /// Go `TraceBaseStat`: record the operand of a base DMG bonus for the trace and
+    /// return the stat value; the caller applies the bonus itself.
+    pub fn trace_base_stat(&mut self, enabled: bool, slot: usize, stat: &'static str, value: f64, per: f64, rate: f64, cap: f64) -> f64 {
+        if enabled && slot < 4 {
+            self.trace_base_inputs[slot] = Some(TraceBaseInput { stat, value, per, rate, cap });
+        }
+        value
+    }
+    pub fn has_tag(&self, t: i32) -> bool {
+        self.attack_tag == t || self.additional_tags.contains(&t)
+    }
+    pub fn is_nightsoul(&self) -> bool {
+        self.has_tag(tag::NIGHTSOUL)
+    }
+    pub fn with_nightsoul(mut self) -> Self {
+        if !self.additional_tags.contains(&tag::NIGHTSOUL) {
+            self.additional_tags.push(tag::NIGHTSOUL);
+        }
+        self
+    }
+    pub fn trace_scale(
+        &mut self,
+        tracing: bool,
+        key: &str,
+        stage: &'static str,
+        source: usize,
+        stat: &str,
+        value: f64,
+        rate: f64,
+        stacks: Option<f64>,
+    ) -> f64 {
+        let amt = match stacks {
+            Some(st) => value * rate * st,
+            None => value * rate,
+        };
+        if tracing && amt.abs() > 1e-12 {
+            let mut src = TraceSource::base(key, stage, amt);
+            src.source = Some(source);
+            src.stat = Some(stat.to_string());
+            src.value = value;
+            src.rate = rate;
+            if let Some(st) = stacks {
+                src.stacks = st;
+            }
+            self.trace_flat.push(src);
+        }
+        amt
     }
 }
 
@@ -365,6 +647,9 @@ impl Snapshot {
         }
     }
     pub fn trace_stats(&mut self, key: &str, stage: &'static str, values: &Stats) {
+        self.trace_stats_owned(key, stage, None, values);
+    }
+    pub fn trace_stats_owned(&mut self, key: &str, stage: &'static str, owner: Option<usize>, values: &Stats) {
         if !self.tracing {
             return;
         }
@@ -377,6 +662,7 @@ impl Snapshot {
             {
                 let mut src = TraceSource::base(key, stage, *amount);
                 src.column = k;
+                src.source = owner;
                 self.trace_bonuses.push(src);
             }
         }
@@ -409,6 +695,7 @@ pub struct AttackEvent {
     pub trace_reactions: Vec<String>,
     pub attack_sequence: i32,
     pub attack_id: u64,
+    pub special_reaction: Option<SpecialReaction>,
 }
 
 impl AttackEvent {
@@ -423,6 +710,7 @@ impl AttackEvent {
             trace_reactions: Vec::new(),
             attack_sequence: 0,
             attack_id: 0,
+            special_reaction: None,
         }
     }
 }

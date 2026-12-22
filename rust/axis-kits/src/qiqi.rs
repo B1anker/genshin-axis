@@ -40,11 +40,8 @@ const SKILL_PARTICLE_ICD_KEY: &str = "qiqi-particle-icd";
 const TALISMAN_KEY: &str = "qiqi-talisman";
 const TALISMAN_ICD_KEY: &str = "qiqi-talisman-icd";
 const BURST_HITMARK: i32 = 82;
+use axis_core::stellar::{POLESTAR_FIELD_KEY, RADIANCE_SWIRL_KEY};
 const STELLAR_CONDUCT_TEXT: &str = " (Stellar-Conduct)";
-/// Matches `axis_core::stellar::POLESTAR_FIELD_KEY` / Go `reactable.PolestarFieldKey`.
-const POLESTAR_FIELD_KEY: &str = "polestar-field";
-/// Matches `axis_core::stellar::RADIANCE_SWIRL_KEY` / Go `reactable.RadianceSwirlKey`.
-const RADIANCE_SWIRL_KEY: &str = "stellar-swirl";
 const C1_KEY: &str = "qiqi-c1";
 const C1_ICD_KEY: &str = "qiqi-c1-icd";
 const C2_KEY: &str = "qiqi-c2";
