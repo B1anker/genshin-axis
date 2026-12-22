@@ -11,6 +11,22 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 CHAR_KEYS = [
+    "baizhu",
+    "beidou",
+    "chongyun",
+    "ganyu",
+    "hutao",
+    "keqing",
+    "lanyan",
+    "qiqi",
+    "shenhe",
+    "xiao",
+    "xinyan",
+    "yanfei",
+    "yaoyao",
+    "yelan",
+    "yunjin",
+    "zhongli",
     "bennett",
     "raidenshogun",
     "xiangling",

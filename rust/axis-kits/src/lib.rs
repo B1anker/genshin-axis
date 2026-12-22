@@ -19,7 +19,6 @@ pub mod common;
 pub mod freminet;
 pub mod furina;
 pub mod emilie;
-pub mod gaming;
 pub mod columbina;
 pub mod flins;
 pub mod iansan;
@@ -53,10 +52,27 @@ pub mod weapons;
 pub mod xiangling;
 pub mod xilonen;
 pub mod xingqiu;
-pub mod xianyun;
 pub mod yaemiko;
 pub mod yumemizukimizuki;
 pub mod zibai;
+pub mod baizhu;
+pub mod beidou;
+pub mod chongyun;
+pub mod gaming;
+pub mod ganyu;
+pub mod hutao;
+pub mod keqing;
+pub mod lanyan;
+pub mod qiqi;
+pub mod shenhe;
+pub mod xianyun;
+pub mod xiao;
+pub mod xinyan;
+pub mod yanfei;
+pub mod yaoyao;
+pub mod yelan;
+pub mod yunjin;
+pub mod zhongli;
 
 use axis_core::sim::Sim;
 use axis_core::trace::TraceRecorder;
@@ -153,14 +169,6 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(charlotte::CharlotteKit));
             }
-            "gaming" => {
-                sim.chars[i].energy_max = 60.0;
-                sim.chars[i].normal_hit_num = 4;
-                sim.chars[i].skill_con = 3;
-                sim.chars[i].burst_con = 5;
-                sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(gaming::GamingKit));
-            }
             "navia" => {
                 sim.chars[i].energy_max = 60.0;
                 sim.chars[i].normal_hit_num = 4;
@@ -256,15 +264,6 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 3;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(lynette::LynetteKit));
-            }
-            "xianyun" => {
-                sim.chars[i].energy_max = 70.0;
-                sim.chars[i].normal_hit_num = 4;
-                sim.chars[i].skill_con = 5;
-                sim.chars[i].burst_con = 3;
-                sim.chars[i].normal_con = -1;
-                sim.chars[i].particle_delay = 100;
-                sim.chars[i].kit = Some(Box::new(xianyun::XianyunBurstKit));
             }
             "freminet" => {
                 sim.chars[i].energy_max = 60.0;
@@ -562,6 +561,168 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = -1;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(valeriy::ValeriyKit));
+            }
+            "beidou" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(beidou::BeidouKit));
+            }
+            "chongyun" => {
+                sim.chars[i].energy_max = 40.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(chongyun::ChongyunKit));
+            }
+            "shenhe" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(shenhe::ShenheKit));
+            }
+            "yunjin" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(yunjin::YunjinKit));
+            }
+            "yelan" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(yelan::YelanKit));
+            }
+            "ganyu" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 6;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(ganyu::GanyuKit));
+            }
+            "hutao" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 6;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(hutao::HutaoKit));
+            }
+            "keqing" => {
+                sim.chars[i].energy_max = 40.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(keqing::KeqingKit));
+            }
+            "xinyan" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(xinyan::XinyanKit));
+            }
+            "yanfei" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(yanfei::YanfeiKit));
+            }
+            "baizhu" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(baizhu::BaizhuKit));
+            }
+            "lanyan" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(lanyan::LanyanKit));
+            }
+            "qiqi" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(qiqi::QiqiKit));
+            }
+            "yaoyao" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(yaoyao::YaoyaoKit));
+            }
+            "zhongli" => {
+                sim.chars[i].energy_max = 40.0;
+                sim.chars[i].normal_hit_num = 6;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(zhongli::ZhongliKit));
+            }
+            "gaming" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(gaming::GamingKit));
+            }
+            "xianyun" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(xianyun::XianyunKit));
+            }
+            "xiao" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 6;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(xiao::XiaoKit));
             }
             other => return Err(format!("invalid character: {other}")),
         }

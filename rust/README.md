@@ -15,9 +15,9 @@ fixtures: Charlotte, Chevreuse, Clorinde, Emilie, Escoffier, Freminet, Furina,
 Lynette, Lyney, Navia, Neuvillette, Sigewinne and Wriothesley. Arlecchino and
 Gaming and both Hydro Traveler variants are also covered. Fixtures exercise reactions, healing, elemental
 absorption, multiple targets and boosted plunges where the Go kit supports them.
-Xianyun's C0 burst provides the plunge boost; her other actions and constellations
-are not implemented. These fixtures do not establish parity for every possible
-team or rotation. Chiori and Sethos do not have Rust kits yet.
+Xianyun's kit is integrated from the Liyue migration; the Fontaine fixtures
+verify her burst and teammate plunge paths. These fixtures do not establish
+parity for every possible team or rotation. Chiori and Sethos do not have Rust kits yet.
 
 Stellar Conduct and Stellar Swirl use the shared reaction engine. The
 `wriothesley-mitya-c*.txt` fixtures exercise Wriothesley with Mitya enabling a
@@ -115,7 +115,7 @@ the 3x gate needs an optimization pass before switching engines.
 
 - Registered kits include the Fontaine, Natlan, Nod-Krai and Snezhnaya
   batches; `KNOWN_CHARS` in `axis-gcsl/src/attr.rs` lists accepted characters.
-  Xianyun currently supports C0 burst and its plunge assistance only. Weapons
+  Weapons
   and sets are limited to those listed in the Rust parser and catalog.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),

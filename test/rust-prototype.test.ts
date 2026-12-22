@@ -50,6 +50,7 @@ for (const name of [
   'chevreuse-dash-c0',
   'chevreuse-team-dash-c0',
   'charlotte-xianyun-c0',
+  'charlotte-xianyun-c2',
   'charlotte-xianyun-c6',
   'charlotte-xianyun-eight',
   'charlotte-xianyun-multi',
