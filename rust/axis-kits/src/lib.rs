@@ -29,6 +29,7 @@ pub mod raiden;
 pub mod sandrone;
 pub mod sets;
 pub mod sucrose;
+pub mod sumeru;
 pub mod valeriy;
 pub mod varesa;
 pub mod vesna;
@@ -585,6 +586,32 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(xiao::XiaoKit));
+            }
+            "tighnari" | "layla" | "faruzan" | "dori" | "candace" | "kaveh" | "sethos" | "dehya"
+            | "alhaitham" | "cyno" | "nahida" | "nilou" | "wanderer" => {
+                let (energy_max, normal_hit_num, skill_con, burst_con, normal_con) = match key.as_str() {
+                    "tighnari" => (40.0, 4, 5, 3, -1),
+                    "layla" => (40.0, 3, 3, 5, -1),
+                    "faruzan" => (80.0, 4, 3, 5, -1),
+                    "dori" => (80.0, 3, 5, 3, -1),
+                    "candace" => (60.0, 4, 5, 3, -1),
+                    "kaveh" => (80.0, 4, 5, 3, -1),
+                    "sethos" => (60.0, 3, -1, 5, 3),
+                    "dehya" => (70.0, 4, 5, 3, -1),
+                    "alhaitham" => (70.0, 5, 3, 5, -1),
+                    "cyno" => (80.0, 4, 5, 3, -1),
+                    "nahida" => (50.0, 4, 3, 5, -1),
+                    "nilou" => (70.0, 3, 5, 3, -1),
+                    "wanderer" => (60.0, 3, 5, 3, -1),
+                    _ => unreachable!(),
+                };
+                sim.chars[i].energy_max = energy_max;
+                sim.chars[i].normal_hit_num = normal_hit_num;
+                sim.chars[i].burst_con = burst_con;
+                sim.chars[i].skill_con = skill_con;
+                sim.chars[i].normal_con = normal_con;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(sumeru::SumeruKit));
             }
             other => return Err(format!("invalid character: {other}")),
         }

@@ -209,6 +209,7 @@ fn new_stele(sim: &mut Sim, idx: usize, dur: i32) {
         on_kill: None,
         on_expiry: None,
         stellar: None,
+        bountiful: false,
     };
     sim.add_gadget(g);
     sim.add_task(
