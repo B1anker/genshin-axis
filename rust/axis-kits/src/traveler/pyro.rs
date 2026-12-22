@@ -150,7 +150,22 @@ impl CharacterKit for Kit {
         s.chars[i].nightsoul_max = 80.0;
         scorching(s, i);
         if s.chars[i].ascension >= 4 {
-            on_react(s, PYRO_REACTIONS, "travelerpyro-a4", move |s, r| {
+            for ev_id in [EV_BURNING, EV_VAPORIZE, EV_MELT, EV_OVERLOAD, EV_CRYSTALLIZE_PYRO] {
+                s.subscribe(ev_id, "travelerpyro-a4", move |s, ev| {
+                    let actor = match ev {
+                        Event::Burning { actor, .. }
+                        | Event::Vaporize { actor, .. }
+                        | Event::Melt { actor, .. }
+                        | Event::Overload { actor, .. }
+                        | Event::CrystallizePyro { actor, .. } => *actor,
+                        _ => return,
+                    };
+                    if actor == s.active && s.ns_has_blessing(i) && icd(s, i, "travelerpyro-a4-icd", 720) {
+                        s.add_energy(i, "travelerpyro-a4-energy", 5.0);
+                    }
+                });
+            }
+            on_react(s, &["burgeon", "swirl-pyro"], "travelerpyro-a4-extra", move |s, r| {
                 if r.actor == s.active && s.ns_has_blessing(i) && icd(s, i, "travelerpyro-a4-icd", 720) {
                     s.add_energy(i, "travelerpyro-a4-energy", 5.0);
                 }

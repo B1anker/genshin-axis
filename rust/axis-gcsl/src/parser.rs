@@ -276,8 +276,19 @@ impl Parser {
         }
     }
     fn take_number(&mut self) -> PResult<f64> {
+        let sign = match self.peek() {
+            Tok::Minus => {
+                self.next();
+                -1.0
+            }
+            Tok::Plus => {
+                self.next();
+                1.0
+            }
+            _ => 1.0,
+        };
         match self.next() {
-            Tok::Number(n) => Ok(n),
+            Tok::Number(n) => Ok(sign * n),
             n => Err(format!("expected number, got {}", n.describe())),
         }
     }

@@ -112,14 +112,9 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
             });
         }
         "frostbreath" => {
-            const KINDS: &[&str] = &[
-                "melt", "freeze", "shatter", "superconduct", "swirl-cryo", "swirl-hydro", "crystallize-cryo",
-                "crystallize-hydro", "vaporize", "electrocharged", "bloom", "lunarcharged", "lunarbloom",
-                "lunarcrystallize", "stellar-conduct", "stellar-swirl",
-            ];
             on_init(s, g, move |s| {
-                on_react(s, KINDS, &g.key("frostbreath-on-hydro-or-cryo-reaction"), move |s, e| {
-                    if e.actor != i || !icd(s, i, "frostbreath-buff-icd", 960) {
+                let trigger = move |s: &mut Sim, actor: usize| {
+                    if actor != i || !icd(s, i, "frostbreath-buff-icd", 960) {
                         return;
                     }
                     stat(s, i, "frostbreath-atk", 900, &[(ATKP, 0.15 + r * 0.05)]);
@@ -128,6 +123,32 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
                             energy(s, c, "frostbreath-energy", 4.5 + r * 1.5);
                         }
                     }
+                };
+                for ev_id in [
+                    EV_MELT, EV_FROZEN, EV_SUPERCONDUCT, EV_CRYSTALLIZE_CRYO,
+                    EV_CRYSTALLIZE_HYDRO, EV_VAPORIZE, EV_ELECTROCHARGED,
+                    EV_LUNAR_CHARGED, EV_LUNAR_BLOOM, EV_LUNAR_CRYSTALLIZE,
+                ] {
+                    s.subscribe(ev_id, &g.key("frostbreath-on-hydro-or-cryo-reaction"), move |s, ev| {
+                        let actor = match ev {
+                            Event::Melt { actor, .. }
+                            | Event::Frozen { actor, .. }
+                            | Event::Superconduct { actor, .. }
+                            | Event::CrystallizeCryo { actor, .. }
+                            | Event::CrystallizeHydro { actor, .. }
+                            | Event::Vaporize { actor, .. }
+                            | Event::ElectroCharged { actor, .. }
+                            | Event::LunarCharged { actor, .. }
+                            | Event::LunarBloom { actor, .. }
+                            | Event::LunarCrystallize { actor, .. } => *actor,
+                            _ => return,
+                        };
+                        trigger(s, actor);
+                    });
+                }
+                const EXTRA: &[&str] = &["bloom", "swirl-cryo", "swirl-hydro", "shatter", "stellar-conduct", "stellar-swirl"];
+                on_react(s, EXTRA, &g.key("frostbreath-on-hydro-or-cryo-reaction-extra"), move |s, e| {
+                    trigger(s, e.actor);
                 });
             });
         }

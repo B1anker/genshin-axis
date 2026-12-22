@@ -64,10 +64,11 @@ pub fn pat_circle_on_pos(pos: Point, r: f64) -> AttackPattern {
 
 pub fn pat_box_player_to_primary(sim: &Sim, offset: Option<Point>, w: f64, h: f64) -> AttackPattern {
     let e = sim.primary_target();
-    let dir = calc_direction(sim.player_pos, sim.enemies[e].pos);
+    let ep = sim.enemies[e].pos;
+    let dir = calc_direction(sim.player_pos, ep);
     let center = match offset {
-        Some(off) => calc_offset_point(sim.player_pos, off, dir),
-        None => sim.player_pos,
+        Some(off) => calc_offset_point(ep, off, dir),
+        None => ep,
     };
     AttackPattern::new_box(center, w, h, dir)
 }

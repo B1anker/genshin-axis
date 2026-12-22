@@ -77,7 +77,7 @@ fn infuse(sim: &mut Sim, idx: usize, active: usize) {
     let dur = (T::INFUSEDUR[talent] * 60.0) as i32;
     if sim.chars[idx].cons >= 2 {
         let cd_mod: CdFn = Box::new(|a| match a {
-            Action::Skill | Action::Burst => -0.15,
+            Action::Skill | Action::Burst | Action::SpecialSkill => -0.15,
             _ => 0.0,
         });
         sim.chars[active].mods.retain(|m| m.key != "chongyun-c2");
@@ -189,6 +189,22 @@ impl CharacterKit for ChongyunKit {
                 },
             );
         });
+        if sim.chars[idx].cons >= 6 && sim.flags.damage_mode {
+            let f: AttackFn = Box::new(move |sim, _, ai, key, is_enemy| {
+                if !is_enemy || ai.attack_tag != tag::ELEMENTAL_BURST {
+                    return None;
+                }
+                let en = sim.enemies.iter().find(|e| e.key == key)?;
+                if en.max_hp > 0.0 && en.hp / en.max_hp < sim.chars[idx].hp_ratio {
+                    let mut st = new_stats();
+                    st[DMG_P] = 0.15;
+                    Some(st)
+                } else {
+                    None
+                }
+            });
+            sim.add_attack_mod(idx, "chongyun-c6", -1, false, f);
+        }
         sim.subscribe(EV_CHARACTER_SWAP, &format!("chongyun-field-{idx}"), move |sim, _| {
             if !sim.core_status_active(SKILL_FIELD_KEY) {
                 return;

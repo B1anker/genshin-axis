@@ -749,9 +749,16 @@ impl CharacterKit for OdetteKit {
             Action::Attack => {
                 let n = sim.chars[idx].normal_counter as usize;
                 let talent = char_talent(sim, idx, 0);
-                let mut ap = sim.pat_circle_on_player(Some(Point::new(0.0, 1.0)), ATTACK_HITBOXES[n][0]);
+                let offsets = [
+                    Point::new(0.0, 1.0),
+                    Point::new(0.0, 0.5),
+                    Point::new(0.0, 0.4),
+                    Point::new(-0.2, -0.6),
+                    Point::new(0.0, 0.4),
+                ];
+                let mut ap = sim.pat_circle_on_player(Some(offsets[n]), ATTACK_HITBOXES[n][0]);
                 if n == 3 {
-                    ap = sim.pat_box_on_player(Some(Point::new(-0.2, -0.6)), ATTACK_HITBOXES[n][0], ATTACK_HITBOXES[n][1]);
+                    ap = sim.pat_box_on_player(Some(offsets[n]), ATTACK_HITBOXES[n][0], ATTACK_HITBOXES[n][1]);
                 }
                 for (i, mult) in T::ATTACK[n].iter().enumerate() {
                     let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);

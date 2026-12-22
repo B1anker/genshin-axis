@@ -1,0 +1,74 @@
+options iteration=1 duration=20 workers=1 swap_delay=12;
+target lvl=95 hp=233149 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+energy every interval=72,197 amount=3;
+rosaria char lvl=40/40 cons=0 talent=9,5,10 +params=[start_hp%=100];
+rosaria add weapon="prototypestarglitter" refine=5 lvl=90/90;
+rosaria add set="maidenbeloved" count=4;
+rosaria add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 cryo%=0.466;
+beidou char lvl=20/40 cons=5 talent=2,9,5 +params=[start_hp%=100];
+beidou add weapon="portablepowersaw" refine=2 lvl=90/90;
+beidou add set="echoesofanoffering" count=4;
+beidou add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+qiqi char lvl=60/70 cons=1 talent=3,7,5 +params=[start_hp%=100];
+qiqi add weapon="skywardblade" refine=1 lvl=90/90;
+qiqi add set="echoesofanoffering" count=4;
+qiqi add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 cryo%=0.466;
+vodyanitsa char lvl=80/90 cons=6 talent=4,5,6 +params=[start_hp%=68];
+vodyanitsa add weapon="oathsworneye" refine=1 lvl=90/90;
+vodyanitsa add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 hydro%=0.466;
+active rosaria;
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.burst.ready { qiqi burst; }
+qiqi attack:2;
+if .qiqi.skill.ready { qiqi skill; }
+qiqi attack:1;
+qiqi attack:2;
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.skill.ready { qiqi skill; }
+beidou attack:2;
+if .vodyanitsa.burst.ready { vodyanitsa burst; }
+if .vodyanitsa.skill.ready { vodyanitsa skill; }
+if .beidou.skill.ready { beidou skill; }
+rosaria attack:1;
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.burst.ready { qiqi burst; }
+if .beidou.dash.ready { beidou dash; }
+vodyanitsa attack:3;
+if .vodyanitsa.burst.ready { vodyanitsa burst; }
+if .qiqi.dash.ready { qiqi dash; }
+if .qiqi.burst.ready { qiqi burst; }
+qiqi attack:2;
+if .qiqi.skill.ready { qiqi skill; }
+qiqi attack:2;
+if .qiqi.skill.ready { qiqi skill; }
+if .qiqi.burst.ready { qiqi burst; }
+if .qiqi.charge.ready { qiqi attack; qiqi charge; }
+qiqi attack:1;
+if .vodyanitsa.skill.ready { vodyanitsa skill; }
+if .qiqi.burst.ready { qiqi burst; }
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.skill.ready { rosaria skill; }
+rosaria attack:3;
+beidou attack:2;
+if .rosaria.charge.ready { rosaria attack; rosaria charge; }
+rosaria attack:2;
+rosaria attack:3;
+rosaria jump;
+rosaria attack:2;
+rosaria attack:3;
+if .rosaria.dash.ready { rosaria dash; }
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.skill.ready { rosaria skill; }
+if .qiqi.charge.ready { qiqi attack; qiqi charge; }
+if .qiqi.charge.ready { qiqi attack; qiqi charge; }
+if .rosaria.burst.ready { rosaria burst; }
+rosaria attack:2;
+if .rosaria.charge.ready { rosaria attack; rosaria charge; }
+if .rosaria.skill.ready { rosaria skill; }
+if .rosaria.skill.ready { rosaria skill; }
+if .vodyanitsa.dash.ready { vodyanitsa dash; }
+vodyanitsa attack:2;
+if .beidou.skill.ready { beidou skill; }

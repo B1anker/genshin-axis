@@ -4,6 +4,7 @@ use std::rc::Rc;
 
 use axis_core::action::*;
 use axis_core::combat::*;
+use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::sim::*;
 use axis_data::talents::yunjin as T;
@@ -110,6 +111,34 @@ impl CharacterKit for YunjinKit {
                 sim.chars[actor].tags.insert(BURST_BUFF_KEY.to_string(), left - 1);
             })),
         );
+        if sim.chars[idx].cons >= 4 {
+            for ev_id in [
+                EV_CRYSTALLIZE_CRYO,
+                EV_CRYSTALLIZE_ELECTRO,
+                EV_CRYSTALLIZE_PYRO,
+                EV_CRYSTALLIZE_HYDRO,
+                EV_LUNAR_CRYSTALLIZE,
+            ] {
+                sim.subscribe(ev_id, "yunjin-c4", move |sim, ev| {
+                    let actor = match ev {
+                        Event::CrystallizeCryo { actor, .. }
+                        | Event::CrystallizeElectro { actor, .. }
+                        | Event::CrystallizePyro { actor, .. }
+                        | Event::CrystallizeHydro { actor, .. }
+                        | Event::LunarCrystallize { actor, .. } => *actor,
+                        _ => return,
+                    };
+                    if actor == idx {
+                        let f: StatFn = Box::new(|_, _| {
+                            let mut st = new_stats();
+                            st[DEFP] = 0.2;
+                            Some(st)
+                        });
+                        sim.add_stat_mod(idx, "yunjin-c4", 12 * 60, true, DEFP, false, f, None);
+                    }
+                });
+            }
+        }
         Ok(())
     }
 

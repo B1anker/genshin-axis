@@ -144,10 +144,11 @@ fn pat_circle_from_player_toward_primary(
     r: f64,
 ) -> AttackPattern {
     let ei = sim.primary_target();
-    let dir = calc_direction(sim.player_pos, sim.enemies[ei].pos);
+    let ep = sim.enemies[ei].pos;
+    let dir = calc_direction(sim.player_pos, ep);
     let center = match offset {
-        Some(off) if off.x != 0.0 || off.y != 0.0 => calc_offset_point(sim.player_pos, off, dir),
-        _ => sim.player_pos,
+        Some(off) if off.x != 0.0 || off.y != 0.0 => calc_offset_point(ep, off, dir),
+        _ => ep,
     };
     AttackPattern::new_circle(center, r, dir, 360.0)
 }
@@ -265,7 +266,6 @@ fn make_c4_ricochet_cb(
     idx: usize,
     ele: Element,
     attack_tag: i32,
-    snap: Snapshot,
 ) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if sim.chars[idx].cons < 4 {
@@ -311,7 +311,7 @@ fn make_c4_ricochet_cb(
         let ap = sim.pat_circle_on_enemy(target, 1.5);
         sim.queue_attack_with_snap(
             ai,
-            snap.clone(),
+            cb.snapshot.clone(),
             ap,
             63,
             vec![make_a4_cb(idx), make_c1_cb(idx), make_c2_cb(idx)],
@@ -415,7 +415,7 @@ fn skill_convert(sim: &mut Sim, idx: usize) -> ActionInfo {
     sim.add_task(
         Box::new(move |sim| {
             let snap = sim.make_snapshot(idx, &mut ai);
-            let c4_cb = make_c4_ricochet_cb(idx, ele, tag::ELEMENTAL_ART, snap.clone());
+            let c4_cb = make_c4_ricochet_cb(idx, ele, tag::ELEMENTAL_ART);
             let ae = AttackEvent {
                 info: ai,
                 pattern: ap,
@@ -534,7 +534,7 @@ impl CharacterKit for PruneKit {
                     Box::new(move |sim| {
                         let snap = sim.make_snapshot(idx, &mut ai);
                         let c4_cb =
-                            make_c4_ricochet_cb(idx, ele, tag::ELEMENTAL_BURST, snap.clone());
+                            make_c4_ricochet_cb(idx, ele, tag::ELEMENTAL_BURST);
                         let ae = AttackEvent {
                             info: ai,
                             pattern: ap,

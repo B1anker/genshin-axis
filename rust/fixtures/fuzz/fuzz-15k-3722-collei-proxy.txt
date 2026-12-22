@@ -1,0 +1,77 @@
+options iteration=1 duration=18 workers=1 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+energy every interval=86,175 amount=4;
+hurt every interval=230,442 amount=100,800 element=physical;
+aetherdendro char lvl=50/60 cons=6 talent=6,4,1 +params=[start_hp%=100];
+aetherdendro add weapon="toukaboushigure" refine=4 lvl=90/90;
+aetherdendro add set="scarletproof" count=4;
+aetherdendro add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 dendro%=0.466;
+noelle char lvl=80/90 cons=3 talent=7,6,1 +params=[start_hp%=100];
+noelle add weapon="whiteirongreatsword" refine=1 lvl=90/90;
+noelle add set="goldentroupe" count=2;
+noelle add set="resolutionofsojourner" count=2;
+noelle add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+columbina char lvl=20/20 cons=6 talent=6,2,10 +params=[start_hp%=53];
+columbina add weapon="hakushinring" refine=5 lvl=90/90;
+columbina add set="nighttimewhispersintheechoingwoods" count=4;
+columbina add stats random rarity=5 sand=def% goblet=hydro% circlet=cr;
+collei char lvl=80/90 cons=4 talent=3,9,9 +params=[start_hp%=100];
+collei add weapon="flowerwreathedfeathers" refine=1 lvl=90/90;
+collei add set="thunderingfury" count=4;
+collei add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 dendro%=0.466;
+active aetherdendro;
+aetherdendro attack:3;
+if .aetherdendro.skill.ready { aetherdendro skill; }
+if .aetherdendro.burst.ready { aetherdendro burst; }
+if .aetherdendro.skill.ready { aetherdendro skill; }
+if .aetherdendro.dash.ready { aetherdendro dash; }
+if .noelle.skill.ready { noelle skill; }
+if .noelle.skill.ready { noelle skill; }
+noelle attack:1;
+if .noelle.dash.ready { noelle dash; }
+if .noelle.skill.ready { noelle skill; }
+noelle attack:2;
+collei attack:1;
+if .collei.burst.ready { collei burst; }
+collei attack:1;
+if .collei.burst.ready { collei burst; }
+collei attack:1;
+if .aetherdendro.burst.ready { aetherdendro burst; }
+if .columbina.skill.ready { columbina skill; }
+if .columbina.skill.ready { columbina skill; }
+if .columbina.skill.ready { columbina skill; }
+noelle attack:3;
+if .noelle.charge.ready { noelle attack; noelle charge; }
+noelle jump;
+noelle attack:3;
+if .collei.charge.ready { collei attack; collei charge; }
+collei attack:1;
+if .collei.skill.ready { collei skill; }
+if .aetherdendro.burst.ready { aetherdendro burst; }
+if .aetherdendro.burst.ready { aetherdendro burst; }
+if .collei.charge.ready { collei attack; collei charge; }
+if .collei.dash.ready { collei dash; }
+if .collei.dash.ready { collei dash; }
+collei attack:3;
+noelle jump;
+if .noelle.charge.ready { noelle attack; noelle charge; }
+noelle attack:2;
+noelle jump;
+if .noelle.charge.ready { noelle attack; noelle charge; }
+if .noelle.burst.ready { noelle burst; }
+if .aetherdendro.burst.ready { aetherdendro burst; }
+if .aetherdendro.skill.ready { aetherdendro skill; }
+aetherdendro attack:1;
+if .aetherdendro.charge.ready { aetherdendro attack; aetherdendro charge; }
+if .aetherdendro.dash.ready { aetherdendro dash; }
+if .aetherdendro.skill.ready { aetherdendro skill; }
+if .aetherdendro.skill.ready { aetherdendro skill; }
+aetherdendro attack:2;
+if .collei.skill.ready { collei skill; }
+noelle attack:2;
+if .noelle.burst.ready { noelle burst; }
+noelle jump;
+if .collei.burst.ready { collei burst; }
+wait(12);
+if .collei.charge.ready { collei attack; collei charge; }
+collei attack:3;

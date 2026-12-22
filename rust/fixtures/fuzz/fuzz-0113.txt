@@ -1,0 +1,75 @@
+options iteration=1 duration=20 workers=1 swap_delay=12;
+target lvl=100 type=hilichurl[hp_mult=2.5,particles=1] pos=0,0 radius=1;
+energy every interval=71,134 amount=6;
+hurt every interval=190,409 amount=100,800 element=physical;
+yunjin char lvl=60/70 cons=5 talent=4,3,1 +params=[start_hp%=100];
+yunjin add weapon="deathmatch" refine=2 lvl=90/90;
+yunjin add set="noblesseoblige" count=4;
+yunjin add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+yanfei char lvl=80/90 cons=4 talent=10,10,2 +params=[start_hp%=100];
+yanfei add weapon="eyeofperception" refine=1 lvl=90/90;
+yanfei add set="disenchantmentindeepshadow" count=4;
+yanfei add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 pyro%=0.466;
+mitya char lvl=20/40 cons=2 talent=8,6,10 +params=[start_hp%=100];
+mitya add weapon="otherworldlystory" refine=1 lvl=90/90;
+mitya add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+kaveh char lvl=20/20 cons=2 talent=7,10,8 +params=[start_hp%=51];
+kaveh add weapon="verdict" refine=3 lvl=90/90;
+kaveh add set="adaycarvedfromrisingwinds" count=4;
+kaveh add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 dendro%=0.466;
+active yunjin;
+yunjin jump;
+if .yunjin.skill.ready { yunjin skill; }
+yunjin attack:1;
+if .mitya.charge.ready { mitya attack; mitya charge; }
+if .mitya.burst.ready { mitya burst; }
+if .mitya.dash.ready { mitya dash; }
+if .mitya.skill.ready { mitya skill; }
+if .mitya.charge.ready { mitya attack; mitya charge; }
+if .yunjin.burst.ready { yunjin burst; }
+yunjin attack:2;
+if .yunjin.dash.ready { yunjin dash; }
+yunjin jump;
+yunjin attack:1;
+if .yanfei.charge.ready { yanfei attack; yanfei charge; }
+if .yanfei.burst.ready { yanfei burst; }
+if .yunjin.burst.ready { yunjin burst; }
+if .kaveh.dash.ready { kaveh dash; }
+if .kaveh.skill.ready { kaveh skill; }
+kaveh attack:2;
+if .kaveh.skill.ready { kaveh skill; }
+if .mitya.burst.ready { mitya burst; }
+if .mitya.skill.ready { mitya skill; }
+if .yunjin.skill.ready { yunjin skill; }
+if .yunjin.skill.ready { yunjin skill; }
+if .yunjin.burst.ready { yunjin burst; }
+if .yunjin.skill.ready { yunjin skill; }
+if .yunjin.skill.ready { yunjin skill; }
+yunjin attack:1;
+if .yunjin.dash.ready { yunjin dash; }
+if .yunjin.burst.ready { yunjin burst; }
+wait(18);
+yunjin attack:1;
+if .yunjin.skill.ready { yunjin skill; }
+wait(15);
+if .mitya.burst.ready { mitya burst; }
+if .mitya.charge.ready { mitya attack; mitya charge; }
+mitya jump;
+mitya attack:3;
+if .yanfei.skill.ready { yanfei skill; }
+yanfei attack:3;
+if .yanfei.burst.ready { yanfei burst; }
+yanfei attack:2;
+if .yanfei.burst.ready { yanfei burst; }
+if .yunjin.dash.ready { yunjin dash; }
+if .yunjin.burst.ready { yunjin burst; }
+if .yunjin.burst.ready { yunjin burst; }
+if .yunjin.dash.ready { yunjin dash; }
+if .kaveh.skill.ready { kaveh skill; }
+if .kaveh.skill.ready { kaveh skill; }
+if .kaveh.skill.ready { kaveh skill; }
+if .kaveh.burst.ready { kaveh burst; }
+if .kaveh.skill.ready { kaveh skill; }
+if .kaveh.charge.ready { kaveh attack; kaveh charge; }
+wait(16);
+if .mitya.skill.ready { mitya skill; }

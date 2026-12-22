@@ -1,0 +1,76 @@
+options iteration=1 duration=22 workers=1 swap_delay=12;
+target lvl=90 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+target lvl=90 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+target lvl=95 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=-1.5,1 radius=1;
+hurt every interval=206,341 amount=100,800 element=physical;
+kamisatoayaka char lvl=50/60 cons=2 talent=5,7,3 +params=[start_hp%=100];
+kamisatoayaka add weapon="kagotsurubeisshin" refine=3 lvl=90/90;
+kamisatoayaka add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 cryo%=0.466;
+chevreuse char lvl=70/80 cons=5 talent=10,3,2 +params=[start_hp%=100];
+chevreuse add weapon="prospectorsshovel" refine=3 lvl=90/90;
+chevreuse add set="thundersoother" count=4;
+chevreuse add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 pyro%=0.466;
+xianyun char lvl=70/80 cons=1 talent=6,10,1 +params=[start_hp%=40];
+xianyun add weapon="sunnymorningsleepin" refine=2 lvl=90/90;
+xianyun add set="unfinishedreverie" count=4;
+xianyun add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+luminegeo char lvl=70/80 cons=5 talent=9,8,9 +params=[start_hp%=100];
+luminegeo add weapon="sturdybone" refine=4 lvl=90/90;
+luminegeo add set="empyreansojourn" count=4;
+luminegeo add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+active kamisatoayaka;
+kamisatoayaka attack:1;
+if .kamisatoayaka.burst.ready { kamisatoayaka burst; }
+if .kamisatoayaka.burst.ready { kamisatoayaka burst; }
+if .kamisatoayaka.dash.ready { kamisatoayaka dash; }
+kamisatoayaka attack:1;
+kamisatoayaka attack:3;
+kamisatoayaka attack:3;
+kamisatoayaka attack:3;
+if .kamisatoayaka.charge.ready { kamisatoayaka attack; kamisatoayaka charge; }
+kamisatoayaka attack:2;
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.dash.ready { luminegeo dash; }
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.dash.ready { luminegeo dash; }
+if .luminegeo.dash.ready { luminegeo dash; }
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.burst.ready { luminegeo burst; }
+if .xianyun.skill.ready { xianyun skill; }
+xianyun attack:3;
+if .xianyun.skill.ready { xianyun skill; }
+if .xianyun.dash.ready { xianyun dash; }
+xianyun jump;
+luminegeo attack:1;
+luminegeo attack:3;
+kamisatoayaka attack:3;
+if .kamisatoayaka.skill.ready { kamisatoayaka skill; }
+if .kamisatoayaka.skill.ready { kamisatoayaka skill; }
+if .kamisatoayaka.dash.ready { kamisatoayaka dash; }
+if .kamisatoayaka.burst.ready { kamisatoayaka burst; }
+kamisatoayaka attack:2;
+kamisatoayaka jump;
+if .kamisatoayaka.charge.ready { kamisatoayaka attack; kamisatoayaka charge; }
+if .kamisatoayaka.burst.ready { kamisatoayaka burst; }
+chevreuse attack:1;
+xianyun attack:1;
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.skill.ready { luminegeo skill; }
+if .luminegeo.skill.ready { luminegeo skill; }
+luminegeo attack:2;
+if .luminegeo.charge.ready { luminegeo attack; luminegeo charge; }
+if .luminegeo.burst.ready { luminegeo burst; }
+luminegeo attack:3;
+luminegeo attack:1;
+if .luminegeo.skill.ready { luminegeo skill; }
+if .xianyun.burst.ready { xianyun burst; }
+luminegeo attack:2;
+if .luminegeo.burst.ready { luminegeo burst; }
+kamisatoayaka attack:3;
+chevreuse attack:3;
+if .chevreuse.burst.ready { chevreuse burst; }
+if .chevreuse.charge.ready { chevreuse attack; chevreuse charge; }
+if .chevreuse.skill.ready { chevreuse skill; }
+if .chevreuse.skill.ready { chevreuse skill; }
+if .chevreuse.skill.ready { chevreuse skill; }
+if .chevreuse.skill.ready { chevreuse skill; }

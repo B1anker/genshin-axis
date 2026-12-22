@@ -304,8 +304,34 @@ fn plunge_collision(sim: &mut Sim, idx: usize, delay: i32) {
 
 impl CharacterKit for NoelleKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
-        // Note: A1 (OnPlayerHPDrain shield when active char HP < 30%) is not wired
-        // because axis-core has no player HP drain event.
+        // A1 (Devotion): when active character's HP falls below 30% on HP drain,
+        // create a shield equal to 400% of Noelle's DEF for 20s (60s CD).
+        if sim.chars[idx].ascension >= 1 {
+            sim.subscribe(EV_HP_DRAIN, "noelle-a1", move |sim, ev| {
+                let Event::HpDrain { amount, .. } = ev else { return };
+                if *amount <= 0.0 || sim.mod_active(idx, "noelle-a1-icd") {
+                    return;
+                }
+                let active = sim.active;
+                if sim.chars[active].hp_ratio >= 0.3 {
+                    return;
+                }
+                sim.add_status(idx, "noelle-a1-icd", 3600, false);
+                let mut ai = AttackInfo::new(idx, "Devotion (A1)", tag::NONE, Element::NoElement);
+                let snap = sim.make_snapshot(idx, &mut ai);
+                let def = snap.stats[BASE_DEF] * (1.0 + snap.stats[DEFP]) + snap.stats[DEF];
+                let hp = def * 4.0;
+                sim.add_shield(
+                    idx,
+                    shield_type::NOELLE_A1,
+                    "Devotion (Shield)",
+                    active as i32,
+                    hp,
+                    1200,
+                    Element::Cryo,
+                );
+            });
+        }
 
         // C2: Decreases stamina consumption of Charged Attacks by 20% and increases
         // Charged Attack DMG by 15%.
@@ -347,11 +373,11 @@ impl CharacterKit for NoelleKit {
 
         // C4: When Breastplate's duration expires or it is destroyed by DMG, explode for 400% ATK Geo DMG.
         if sim.chars[idx].cons >= 4 {
-            sim.subscribe(EV_SHIELD_BREAK, "noelle-c4-shield-break", move |sim, ev| {
-                if let Event::ShieldBreak { typ } = ev {
-                    if *typ == shield_type::NOELLE_SKILL && sim.ivar(idx, "shield_timer") > 0 {
-                        explode_shield(sim, idx);
-                    }
+            sim.on_shield(shield_type::NOELLE_SKILL, move |sim, what| {
+                if matches!(what, ShieldHook::Expire | ShieldHook::Damage { broke: true, .. })
+                    && sim.ivar(idx, "shield_timer") > 0
+                {
+                    explode_shield(sim, idx);
                 }
             });
         }

@@ -177,7 +177,12 @@ impl CharacterKit for LanyanKit {
                     if ai.hitlag_halt_frames > 0.0 {
                         ai.hitlag_factor = 0.01;
                     }
-                    let ap = sim.pat_circle_player_to_primary(1.0);
+                    let ap = match nc {
+                        0 => sim.pat_box_on_player(Some(Point::new(0.0, -0.2)), 2.2, 3.0),
+                        1 => sim.pat_box_on_player(Some(Point::new(0.0, -0.2)), 2.3, 3.0),
+                        2 => sim.pat_circle_on_player(Some(Point::new(0.0, 0.3)), 2.2),
+                        _ => sim.pat_circle_fan_on_player(Some(Point::new(0.0, 0.5)), 2.4, 240.0),
+                    };
                     sim.queue_attack(ai, ap, hm, hm, Vec::new());
                 }
                 let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, ATTACK_CQA[nc]);

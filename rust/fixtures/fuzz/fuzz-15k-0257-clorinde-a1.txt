@@ -1,0 +1,78 @@
+options iteration=1 duration=18 workers=1 swap_delay=12;
+target lvl=90 hp=259280 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+target lvl=100 hp=230002 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+target lvl=100 hp=127670 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=-1.5,1 radius=1;
+energy every interval=83,188 amount=5;
+hurt every interval=235,389 amount=100,800 element=physical;
+furina char lvl=40/40 cons=5 talent=5,5,2 +params=[start_hp%=100];
+furina add weapon="royallongsword" refine=3 lvl=90/90;
+furina add set="shimenawasreminiscence" count=4;
+furina add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 hydro%=0.466;
+gorou char lvl=80/90 cons=2 talent=2,9,2 +params=[start_hp%=100];
+gorou add weapon="predator" refine=2 lvl=90/90;
+gorou add set="scrolloftheheroofcindercity" count=4;
+gorou add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+nahida char lvl=1/20 cons=4 talent=9,8,7 +params=[start_hp%=66];
+nahida add weapon="sunnymorningsleepin" refine=3 lvl=90/90;
+nahida add set="desertpavilionchronicle" count=4;
+nahida add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 dendro%=0.466;
+clorinde char lvl=60/70 cons=2 talent=5,10,4 +params=[start_hp%=30];
+clorinde add weapon="beyondthechrysalis" refine=3 lvl=90/90;
+clorinde add set="obsidiancodex" count=4;
+clorinde add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+active furina;
+furina attack:1;
+nahida attack:1;
+if .clorinde.skill.ready { clorinde skill; }
+nahida attack:1;
+nahida attack:1;
+furina attack:1;
+if .furina.skill.ready { furina skill; }
+furina attack:3;
+if .clorinde.skill.ready { clorinde skill; }
+clorinde attack:2;
+if .clorinde.skill.ready { clorinde skill; }
+wait(17);
+if .furina.skill.ready { furina skill; }
+if .furina.dash.ready { furina dash; }
+furina attack:2;
+furina attack:1;
+if .furina.skill.ready { furina skill; }
+furina attack:3;
+if .nahida.charge.ready { nahida attack; nahida charge; }
+gorou jump;
+if .gorou.dash.ready { gorou dash; }
+if .gorou.skill.ready { gorou skill; }
+furina attack:2;
+if .furina.charge.ready { furina attack; furina charge; }
+furina attack:1;
+furina attack:2;
+if .furina.dash.ready { furina dash; }
+if .furina.burst.ready { furina burst; }
+if .furina.burst.ready { furina burst; }
+nahida attack:2;
+if .nahida.burst.ready { nahida burst; }
+if .nahida.burst.ready { nahida burst; }
+if .nahida.skill.ready { nahida skill; }
+nahida attack:3;
+if .nahida.skill.ready { nahida skill; }
+if .nahida.burst.ready { nahida burst; }
+nahida attack:1;
+wait(9);
+if .nahida.skill.ready { nahida skill; }
+if .gorou.dash.ready { gorou dash; }
+gorou attack:1;
+if .gorou.skill.ready { gorou skill; }
+if .nahida.skill.ready { nahida skill; }
+if .nahida.skill.ready { nahida skill; }
+if .nahida.dash.ready { nahida dash; }
+if .gorou.dash.ready { gorou dash; }
+if .gorou.skill.ready { gorou skill; }
+gorou attack:3;
+if .nahida.burst.ready { nahida burst; }
+if .clorinde.skill.ready { clorinde skill; }
+nahida attack:3;
+if .nahida.dash.ready { nahida dash; }
+clorinde attack:3;
+if .furina.dash.ready { furina dash; }
+if .furina.skill.ready { furina skill; }

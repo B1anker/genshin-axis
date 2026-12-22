@@ -128,8 +128,8 @@ impl Sim {
             }
         }
         self.gadgets[g].timer += 1;
-        // Only Guoba-like gadgets flame on a timer; stellar gadgets just sit there.
-        if kind != 0 || self.gadgets[g].stellar.is_some() {
+        // Only Guoba-like gadgets flame on a timer; stellar and other gadgets (e.g. Yuegui) do not.
+        if kind != 0 || self.gadgets[g].stellar.is_some() || self.gadgets[g].guoba_flame_range <= 0.0 {
             return;
         }
         let timer = self.gadgets[g].timer;

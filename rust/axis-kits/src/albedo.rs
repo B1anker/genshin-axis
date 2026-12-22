@@ -603,7 +603,7 @@ fn skill_hook(sim: &mut Sim, idx: usize) {
             return;
         }
         let area = skill_area(sim, idx);
-        if !sim.attack_will_land_enemy(*enemy, &area) {
+        if !sim.enemy_within_area(*enemy, &area) {
             return;
         }
         sim.add_status(idx, SKILL_ICD_KEY, 120, false);

@@ -73,7 +73,8 @@ fn charge(s: &mut Sim, i: usize, ai: AttackInfo, start: i32) {
     let area = s.pat_circle_on_enemy(anchor, 4.0);
     let mut cuts = vec![Cut::Enemy(anchor)];
     cuts.extend(s.enemies_within_area(&area).into_iter().filter(|&e| e != anchor).map(Cut::Enemy));
-    let gadgets = (0..s.gadgets.len()).filter(|&g| s.gadgets[g].alive && s.attack_will_land_gadget(g, &area));
+    let gadgets = (0..s.gadgets.len())
+        .filter(|&g| s.gadgets[g].alive && (s.gadgets[g].kind == 1 || matches!(s.gadgets[g].typ, 3 | 4)) && s.point_in_area(s.gadgets[g].pos, &area));
     cuts.extend(gadgets.map(|g| Cut::Gadget(s.gadgets[g].pos)));
     for cut in cuts.into_iter().take(5) {
         let cut = Rc::new(cut);

@@ -1,0 +1,77 @@
+options iteration=1 duration=22 workers=1 swap_delay=12;
+target lvl=95 hp=222183 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=1;
+target lvl=100 hp=254839 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=1.5,0 radius=1;
+target lvl=100 hp=287811 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=-1.5,1 radius=1;
+hurt every interval=298,451 amount=100,800 element=physical;
+luminegeo char lvl=50/60 cons=4 talent=8,8,10 +params=[start_hp%=100];
+luminegeo add weapon="harbingerofdawn" refine=1 lvl=90/90;
+luminegeo add set="obsidiancodex" count=4;
+luminegeo add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 geo%=0.466;
+prune char lvl=50/60 cons=1 talent=8,7,9 +params=[start_hp%=100];
+prune add weapon="reliquaryoftruth" refine=3 lvl=90/90;
+prune add set="paleflame" count=4;
+prune add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 anemo%=0.466;
+flins char lvl=20/20 cons=4 talent=9,3,6 +params=[start_hp%=100];
+flins add weapon="disasterandremorse" refine=4 lvl=90/90;
+flins add set="wandererstroupe" count=4;
+flins add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 electro%=0.466;
+wriothesley char lvl=20/20 cons=6 talent=5,2,7 +params=[start_hp%=100];
+wriothesley add weapon="starsealededict" refine=4 lvl=90/90;
+wriothesley add set="vourukashasglow" count=4;
+wriothesley add stats hp=4780 atk=311 er=0.518 cr=0.55 cd=1.0 em=120 atk%=0.466 hp%=0.25 def%=0.25 cryo%=0.466;
+active luminegeo;
+wriothesley attack:1;
+if .wriothesley.burst.ready { wriothesley burst; }
+wriothesley attack:1;
+if .wriothesley.dash.ready { wriothesley dash; }
+if .wriothesley.skill.ready { wriothesley skill; }
+if .prune.burst.ready { prune burst; }
+wriothesley attack:1;
+luminegeo attack:3;
+if .luminegeo.skill.ready { luminegeo skill; }
+luminegeo attack:3;
+luminegeo jump;
+wait(13);
+luminegeo attack:2;
+luminegeo attack:3;
+if .luminegeo.charge.ready { luminegeo attack; luminegeo charge; }
+if .wriothesley.skill.ready { wriothesley skill; }
+wriothesley attack:1;
+if .wriothesley.charge.ready { wriothesley attack; wriothesley charge; }
+if .luminegeo.skill.ready { luminegeo skill; }
+if .luminegeo.charge.ready { luminegeo attack; luminegeo charge; }
+if .luminegeo.skill.ready { luminegeo skill; }
+if .luminegeo.charge.ready { luminegeo attack; luminegeo charge; }
+wait(17);
+if .prune.burst.ready { prune burst; }
+if .prune.skill.ready { prune skill; }
+if .flins.charge.ready { flins attack; flins charge; }
+if .flins.burst.ready { flins burst; }
+if .prune.charge.ready { prune attack; prune charge; }
+prune jump;
+prune attack:3;
+if .prune.burst.ready { prune burst; }
+if .luminegeo.charge.ready { luminegeo attack; luminegeo charge; }
+luminegeo attack:2;
+luminegeo attack:1;
+luminegeo attack:3;
+if .luminegeo.burst.ready { luminegeo burst; }
+wait(7);
+wriothesley attack:2;
+if .wriothesley.dash.ready { wriothesley dash; }
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.burst.ready { luminegeo burst; }
+if .luminegeo.skill.ready { luminegeo skill; }
+if .luminegeo.skill.ready { luminegeo skill; }
+if .flins.burst.ready { flins burst; }
+prune attack:2;
+if .luminegeo.dash.ready { luminegeo dash; }
+if .luminegeo.dash.ready { luminegeo dash; }
+if .luminegeo.dash.ready { luminegeo dash; }
+if .flins.charge.ready { flins attack; flins charge; }
+flins attack:3;
+flins jump;
+if .flins.dash.ready { flins dash; }
+flins attack:3;
+wait(10);
+if .flins.skill.ready { flins skill; }
