@@ -1,3 +1,4 @@
+mod gear;
 pub mod aino;
 pub mod arlecchino;
 pub mod clorinde;
@@ -84,7 +85,6 @@ pub mod varka;
 pub mod venti;
 pub mod vesna;
 pub mod vodyanitsa;
-pub mod weapons;
 pub mod xiangling;
 pub mod xilonen;
 pub mod xingqiu;
@@ -1119,7 +1119,9 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
             return Err(format!("unrecognized weapon {wkey} for character {key}"));
         }
         let refine = sim.chars[i].weapon_refine;
-        weapons::init_weapon(&mut sim, i, &wkey, refine);
+        if !gear::init_weapon(&mut sim, i, &wkey, refine) {
+            return Err(format!("unrecognized weapon {wkey} for character {key}"));
+        }
         let sets_list = sim.chars[i].sets.clone();
         for (set_key, count) in sets_list {
             sets::init_set(&mut sim, i, &set_key, count);

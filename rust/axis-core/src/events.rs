@@ -180,6 +180,8 @@ pub enum Event {
         catalyzed_type: &'static str,
         nightsoul: bool,
         weak_point: bool,
+        /// Total ATK in the attack's snapshot after attack modifiers.
+        total_atk: f64,
     },
     ElementApplied { enemy: usize, actor: usize, attack_tag: i32, element: Element, durability: f64 },
     AuraAdded { enemy: usize, key: usize },
@@ -196,7 +198,8 @@ pub enum Event {
     ParticleReceived { element: Element, num: f64 },
     EnergyChange { char_idx: usize, pre: f64, amount: f64, src: String, is_particle: bool },
     EnergyBurst { char_idx: usize, pre: f64, amount: f64 },
-    StateChange { prev: AnimState, next: AnimState },
+    /// `segmented` marks a charged attack that continues the previous one.
+    StateChange { prev: AnimState, next: AnimState, segmented: bool },
     ActionFailed { char_idx: usize, action: Action, reason: Failure },
     ActionExec { char_idx: usize, action: Action },
     Burst { char_idx: usize },
@@ -240,7 +243,8 @@ pub enum Event {
     ShieldBreak { typ: i32 },
     Shatter { enemy: usize, actor: usize },
     ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
-    HpDrain { target: usize, ability: String, amount: f64 },
+    /// `external` marks damage taken, as opposed to a cost paid by the character's own kit.
+    HpDrain { target: usize, ability: String, amount: f64, external: bool },
     CrystallizePickup { actor: usize, element: Element },
     HpDebt { target: usize, change: f64 },
     /// Active character was hit (self-damage or enemy attack); Go `OnPlayerHit`.

@@ -6,7 +6,6 @@
 // - Charge/Dash stamina costs are wired through CharacterKit::action_stam, and
 //   Dash/Jump are implemented (including Windfavored Dash's Gales of Reverie
 //   proc and the skill-end falling delay).
-// - A1 absorb check inspects enemy auras only (no gadget/player auras).
 // - C1+ constellations are omitted (cons=0 fixtures).
 
 use std::cell::RefCell;
@@ -311,25 +310,7 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn aura_contains(en: &Enemy, ele: Element) -> bool {
-    en.has_aura(ele)
-        || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR)
-        || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR)
-}
 
-fn absorb_check_one(sim: &Sim, pat: &AttackPattern, valid: &[Element]) -> Element {
-    for &ele in valid {
-        for e in 0..sim.enemies.len() {
-            if !sim.attack_will_land_enemy(e, pat) {
-                continue;
-            }
-            if aura_contains(&sim.enemies[e], ele) {
-                return ele;
-            }
-        }
-    }
-    Element::NoElement
-}
 
 fn add_a1_buff(sim: &mut Sim, idx: usize, ele: Element) {
     match ele {
@@ -362,7 +343,6 @@ fn add_a1_buff(sim: &mut Sim, idx: usize, ele: Element) {
     }
 }
 
-// shortcut: absorb check only inspects enemies, not gadget/player auras, upgrade if team tests need them.
 fn absorb_check_a1(sim: &mut Sim, idx: usize) {
     let pat = sim.pat_circle_on_player(None, 5.0);
     let mut valid = vec![
@@ -372,7 +352,7 @@ fn absorb_check_a1(sim: &mut Sim, idx: usize) {
         Element::Cryo,
     ];
     for _ in 0..2 {
-        let ele = absorb_check_one(sim, &pat, &valid);
+        let ele = sim.absorb_check(idx, &pat, &valid).unwrap_or(Element::NoElement);
         if ele == Element::NoElement {
             continue;
         }
@@ -792,7 +772,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
         EV_STATE_CHANGE,
         &format!("wanderer-onremoved-{idx}"),
         move |sim, ev| {
-            if let Event::StateChange { prev, next } = ev {
+            if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::Burst
                     && *next == AnimState::Swap
                     && sim.active == idx

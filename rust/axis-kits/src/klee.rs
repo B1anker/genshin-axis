@@ -577,7 +577,7 @@ impl CharacterKit for KleeKit {
                     if sim.f == start_f {
                         return;
                     }
-                    let Event::StateChange { prev, next } = ev else {
+                    let Event::StateChange { prev, next, .. } = ev else {
                         return;
                     };
                     if *prev != AnimState::NormalAttack || done_rm.get() || cancel_rm.get() {

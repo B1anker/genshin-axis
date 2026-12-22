@@ -107,11 +107,9 @@ pub fn char_talent(sim: &Sim, idx: usize, which: usize) -> usize {
     sim.chars[idx].talent_lvl(which)
 }
 
-pub fn make_ability(action: Action) -> Result<ActionInfo, String> {
-    Err(format!(
-        "action {} not implemented for prototype team",
-        action.name()
-    ))
+/// Fallback for actions a kit does not define; see `UNHANDLED_ACTION`.
+pub fn make_ability(_action: Action) -> Result<ActionInfo, String> {
+    Err(UNHANDLED_ACTION.into())
 }
 
 /// Standard one-particle-generation-per-skill callback used by the ported kits.

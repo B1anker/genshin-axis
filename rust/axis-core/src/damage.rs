@@ -221,9 +221,8 @@ impl Sim {
         if cr < 0.0 { cr = 0.0; }
         if cr > 1.0 { cr = 1.0; }
         let active = self.active;
-        let (char_stats, _) = self.trace_stats_collect(active);
         let def_ign = info.ignore_def_percent.min(1.0);
-        let def = char_stats[DEF] * (1.0 - def_ign);
+        let def = self.char_total_def(active) * (1.0 - def_ign);
         let snap_lvl = ae.snapshot.char_lvl as f64;
         let defmod = 1.0 - def / (def + 5.0 * snap_lvl + 500.0);
         damage *= defmod;
@@ -245,9 +244,12 @@ impl Sim {
             damage *= info.amp_mult * (1.0 + em_bonus + react_bonus);
         }
         let amp_total = info.amp_mult * (1.0 + em_bonus + react_bonus);
-        let grp_mult = 1.0;
-        let elev = info.elevation;
-        damage *= 1.0 + elev;
+        let grp_mult = if info.source_is_sim {
+            1.0
+        } else {
+            self.player_damage_mult(info.icd_tag, info.icd_group, info.actor_index)
+        };
+        damage *= grp_mult;
         let damage_pre_shield = damage;
         let damage_after = self.shields_on_damage(active, damage, info.element);
         if self.debug {
@@ -323,7 +325,7 @@ impl Sim {
             self.log_w(calc, "target", 0);
         }
         if damage_after > 0.0 {
-            self.drain_hp(active, &info.abil, damage_after);
+            self.drain_hp_from(active, &info.abil, damage_after, true);
         }
     }
 
@@ -803,6 +805,8 @@ impl Sim {
                     sim.log_w(log_idx, "actual_damage", actual);
                 }
                 sim.total_damage += actual;
+                let st = &ae_for_task.snapshot.stats;
+                let total_atk = st[BASE_ATK] * (1.0 + st[ATKP]) + st[ATK];
                 sim.emit(Event::EnemyDamage {
                     enemy: e,
                     enemy_key,
@@ -822,6 +826,7 @@ impl Sim {
                     catalyzed_type,
                     nightsoul,
                     weak_point,
+                    total_atk,
                 });
                 let cb = AttackCB {
                     target_key: enemy_key,
@@ -1568,6 +1573,28 @@ impl Sim {
         let val = *en.icd_tag_counter.get(&key).unwrap_or(&0);
         en.icd_tag_counter.insert(key, val + 1);
         ele_application_seq(group, val)
+    }
+
+    /// `group_tag_damage_mult` for hits on the player.
+    fn player_damage_mult(&mut self, tag: u32, group: usize, char_idx: usize) -> f64 {
+        let key = (char_idx, tag, group);
+        let n = match self.player_dmg_counter.get_mut(&key) {
+            Some(n) => {
+                *n += 1;
+                *n
+            }
+            None => {
+                self.player_dmg_counter.insert(key, 0);
+                self.add_task(
+                    Box::new(move |sim: &mut Sim| {
+                        sim.player_dmg_counter.remove(&key);
+                    }),
+                    icd_reset_timer(group) - 1,
+                );
+                0
+            }
+        };
+        damage_seq(group, n as _)
     }
 
     pub fn group_tag_damage_mult(&mut self, e: usize, tag: u32, group: usize, char_idx: usize) -> f64 {

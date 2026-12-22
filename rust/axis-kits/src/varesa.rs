@@ -296,7 +296,7 @@ impl CharacterKit for VaresaKit {
         }
 
         sim.subscribe(EV_STATE_CHANGE, "varesa-plunge-exit", move |s, ev| {
-            if let Event::StateChange { prev, next } = ev {
+            if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::PlungeAttack {
                     clear_nightsoul_cb(s, idx, *next);
                     s.set_var(idx, "varesa_short_burst", 0.0);

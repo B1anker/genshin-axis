@@ -142,6 +142,9 @@ fn make_bunny(sim: &mut Sim, idx: usize) {
     g.info = ai;
     g.snapshot = snap;
     g.callbacks = vec![make_particle_cb(idx)];
+    g.on_hit = Some(Rc::new(RefCell::new(|s: &mut Sim, g: usize, ae: &mut AttackEvent| {
+        s.gadget_apply_element(g, ae, serde_json::json!("Bunny"));
+    })));
     let pat_kill = pat.clone();
     g.on_kill = Some(Box::new(move |sim, key| explode_bunny(sim, key, pat_kill)));
     g.on_expiry = Some(Box::new(move |sim, key| explode_bunny(sim, key, pat)));

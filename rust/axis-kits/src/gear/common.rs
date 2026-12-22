@@ -100,9 +100,92 @@ pub fn sacrificial(s: &mut Sim, g: G) {
 }
 
 pub fn wavebreaker(s: &mut Sim, g: G) {
-    on_init(s, g, move |s| {
+    on_ev(s, EV_INITIALIZE, &g.key("wavebreaker"), move |s| {
         let total: f64 = s.chars.iter().map(|c| c.energy_max).sum();
         let bonus = ((0.09 + 0.03 * g.r) * total / 100.0).min(0.3 + 0.1 * g.r);
         atk(s, g.i, "wavebreaker", -1, BURST, &[(DMG_P, bonus)]);
+    });
+}
+
+/// Leaf of Consciousness/Revival: `v` for whoever is on field `pickup_delay` after a Dendro reaction.
+pub fn leaf(s: &mut Sim, g: G, icd_key: &'static str, buff: &'static str, v: (usize, f64)) {
+    const KINDS: &[&str] =
+        &["burning", "quicken", "aggravate", "spread", "bloom", "lunarbloom", "hyperbloom", "burgeon"];
+    let delay = param(s, g.i, "pickup_delay").unwrap_or(0);
+    on_react(s, KINDS, &g.key(icd_key), move |s, e| {
+        let gadget = matches!(e.kind, "hyperbloom" | "burgeon");
+        if e.actor != g.i || (!gadget && e.enemy.is_none()) || !icd(s, g.i, icd_key, 1200) || delay <= 0 {
+            return;
+        }
+        core_later(s, delay, move |s| stat(s, s.active, buff, 720, &[v]));
+    });
+}
+
+/// Heals grant up to 3 symbols that the next Skill or Burst spends: `f(sim, symbols)`.
+pub fn heal_symbols(s: &mut Sim, g: G, name: &'static str, f: impl Fn(&mut Sim, f64) + 'static) {
+    let (symbol, cd) = (format!("{name}-symbol"), format!("{name}-icd"));
+    let n = var(0);
+    let (gain, sym) = (n.clone(), symbol.clone());
+    on_heal(s, &g.key(&format!("{name}-heal")), move |s, h| {
+        if (h.caller == g.i || h.target == g.i) && h.amount > 0.0 {
+            stack(s, g.i, &sym, &gain, 3);
+            st(s, g.i, &sym, 30 * 60);
+        }
+    });
+    let spend = Rc::new(move |s: &mut Sim| {
+        if on(s, g.i, &symbol) && !on(s, g.i, &cd) {
+            st(s, g.i, &cd, 15 * 60);
+            s.delete_mod(g.i, &symbol);
+            f(s, n.replace(0) as f64);
+        }
+    });
+    for ev in [EV_BURST, EV_SKILL] {
+        let spend = spend.clone();
+        on_own(s, g, ev, &g.key(name), move |s| spend(s));
+    }
+}
+
+/// Elemental Skill damage up; its hits trade 3 energy for three delayed refunds.
+pub fn skill_energy(s: &mut Sim, g: G, name: &'static str) {
+    atk(s, g.i, &format!("{name}-skill-dmg-buff"), -1, ART, &[(DMG_P, 0.045 + g.r * 0.015)]);
+    on_dmg(s, g, &g.key(name), move |s, h| {
+        if h.is(ART) && icd(s, g.i, &format!("{name}-icd"), 600) {
+            energy(s, g.i, name, -3.0);
+            for t in [120, 240, 360] {
+                later(s, g.i, t, move |s| energy(s, g.i, name, 2.5 + g.r * 0.5));
+            }
+        }
+    });
+}
+
+/// More damage against enemies carrying one of `eles`.
+pub fn vs_aura(s: &mut Sim, g: G, key: &str, eles: &'static [Element], dmg: f64) {
+    atk_fn(s, g.i, key, -1, move |s, _, e| aura(s, e?, eles).then(|| sv(&[(DMG_P, dmg)])));
+}
+
+/// Non-extra Elemental Mastery turned into `k` for the holder and 30% of it for the others.
+pub fn em_share(s: &mut Sim, g: G, name: &'static str, k: usize, rate: f64) {
+    fn update(s: &mut Sim, g: G, name: &'static str, k: usize, rate: f64) {
+        let v = rate * s.non_extra_stat(g.i, EM);
+        stat_extra(s, g.i, name, 12 * 60, k, move |_| v);
+        for c in all(s).filter(|c| *c != g.i) {
+            stat_extra(s, c, &g.key(name), 12 * 60, k, move |_| v * 0.3);
+        }
+        later(s, g.i, 10 * 60, move |s| update(s, g, name, k, rate));
+    }
+    on_init(s, g, move |s| update(s, g, name, k, rate));
+}
+
+/// Dragonspine weapons: a chance at an icicle, stronger on enemies affected by Cryo.
+pub fn frozen_proc(s: &mut Sim, g: G, name: &'static str, abil: &'static str) {
+    on_field_dmg(s, g, &g.key(name), move |s, h| {
+        let cd = format!("{name}-icd");
+        if on(s, g.i, &cd) || !h.is(NACA) || s.rng.float64() >= 0.5 + g.r * 0.1 {
+            return;
+        }
+        st(s, g.i, &cd, 600);
+        let mult =
+            if aura(s, h.enemy, &[Element::Cryo, Element::Frozen]) { 1.6 + g.r * 0.4 } else { 0.65 + g.r * 0.15 };
+        hit_enemy(s, proc(g, abil, mult), h.enemy, 3.0, 1);
     });
 }

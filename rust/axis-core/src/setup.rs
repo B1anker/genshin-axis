@@ -196,34 +196,28 @@ impl Sim {
                     for idx in 0..self.chars.len() {
                         self.add_stat_mod(idx, "dendro-res-50", -1, false, EM, false, dendro_em_mod(50.0), None);
                     }
-                    // Burning, Bloom, Lunar Bloom and Quicken: +30 EM; Aggravate and Spread: +20 EM.
-                    let two_el = move |sim: &mut Sim, ev: &crate::events::Event| {
-                        match ev {
-                            crate::events::Event::Burning { .. }
-                            | crate::events::Event::Bloom { .. }
-                            | crate::events::Event::LunarBloom { .. }
-                            | crate::events::Event::Quicken { .. } => {}
-                            _ => return,
-                        }
+                    // Reactions on enemies are seen through `Reaction`, which is raised before every
+                    // kit and gear listener, just like the resonance is the first listener in Go.
+                    let grant = |sim: &mut Sim, key: &str, em: f64| {
                         for idx in 0..sim.chars.len() {
-                            sim.add_stat_mod(idx, "dendro-res-30", 6 * 60, true, EM, false, dendro_em_mod(30.0), None);
+                            sim.add_stat_mod(idx, key, 6 * 60, true, EM, false, dendro_em_mod(em), None);
                         }
                     };
-                    for ev in [crate::events::EV_BURNING, crate::events::EV_BLOOM, crate::events::EV_LUNAR_BLOOM, crate::events::EV_QUICKEN] {
-                        self.subscribe(ev, "dendro-res", two_el);
-                    }
-                    let three_el = move |sim: &mut Sim, ev: &crate::events::Event| {
-                        match ev {
-                            crate::events::Event::Aggravate { .. } | crate::events::Event::Spread { .. } => {}
-                            _ => return,
+                    self.subscribe(crate::events::EV_REACTION, "dendro-res", move |sim, ev| {
+                        let crate::events::Event::Reaction { reaction, .. } = ev else { return };
+                        match reaction.as_str() {
+                            "burning" | "bloom" | "lunarbloom" | "quicken" => grant(sim, "dendro-res-30", 30.0),
+                            "aggravate" | "spread" => grant(sim, "dendro-res-20", 20.0),
+                            _ => {}
                         }
-                        for idx in 0..sim.chars.len() {
-                            sim.add_stat_mod(idx, "dendro-res-20", 6 * 60, true, EM, false, dendro_em_mod(20.0), None);
+                    });
+                    // Hyperbloom and Burgeon count when the core is hit.
+                    self.subscribe(crate::events::EV_HYPERBLOOM, "dendro-res", move |sim, _| grant(sim, "dendro-res-20", 20.0));
+                    self.subscribe(crate::events::EV_REACT, "dendro-res", move |sim, ev| {
+                        if matches!(ev, crate::events::Event::React { kind: "burgeon", .. }) {
+                            grant(sim, "dendro-res-20", 20.0);
                         }
-                    };
-                    for ev in [crate::events::EV_AGGRAVATE, crate::events::EV_SPREAD] {
-                        self.subscribe(ev, "dendro-res", three_el);
-                    }
+                    });
                 }
                 Element::Geo => {
                     let geo_active = |sim: &Sim| -> bool {

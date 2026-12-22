@@ -219,7 +219,7 @@ impl CharacterKit for SigewinneKit {
             }
         });
         s.subscribe(EV_STATE_CHANGE, "sigewinne-end-shield", move |s, e| {
-            if let Event::StateChange { prev, next } = e {
+            if let Event::StateChange { prev, next, .. } = e {
                 if s.anim_state_char != idx as i32
                     || !matches!(prev, AnimState::Skill | AnimState::Burst)
                 {

@@ -336,7 +336,7 @@ impl CharacterKit for NoelleKit {
 
         // Clear Charge Attack state and cancel pending CA sub-actions on exiting ChargeAttackState.
         sim.subscribe(EV_STATE_CHANGE, "noelle-ca-state", move |sim, ev| {
-            if let Event::StateChange { prev, next } = ev {
+            if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::ChargeAttack && *next != AnimState::ChargeAttack {
                     reset_ca_state(sim, idx);
                     let seq = sim.ivar(idx, "ca_seq") + 1;
@@ -579,6 +579,7 @@ impl CharacterKit for NoelleKit {
 
                 sim.set_var(idx, "ca_counter", ((ca_counter + 1) % CHARGE_HIT_NUM) as f64);
 
+                sim.next_segmented = ca_start_f != 0;
                 Ok(ActionInfo {
                     frames,
                     animation_length: anim_len,

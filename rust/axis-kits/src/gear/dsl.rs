@@ -41,6 +41,7 @@ pub const ELES: [Element; 7] = [
 /// Every reaction in Go's `ReactionEventStartDelim..ReactionEventEndDelim`.
 pub const ALL_REACTIONS: &[&str] = &["*"];
 pub const SWIRLS: &[&str] = &["swirl-hydro", "swirl-cryo", "swirl-electro", "swirl-pyro"];
+pub const STELLAR_KINDS: &[&str] = &["stellar-conduct", "stellar-swirl"];
 pub const CRYSTALLIZES: &[&str] =
     &["crystallize-hydro", "crystallize-cryo", "crystallize-electro", "crystallize-pyro"];
 
@@ -95,6 +96,10 @@ pub fn stat_v(s: &mut Sim, i: usize, key: &str, dur: i32, st: Stats) {
 pub fn stat_fn(s: &mut Sim, i: usize, key: &str, dur: i32, affected: usize, f: impl Fn(&Sim) -> Option<Stats> + 'static) {
     s.add_stat_mod(i, key, dur, dur > 0, affected, false, Box::new(move |s, _| f(s)), None);
 }
+/// Go `Extra: true` modifier of one stat, left out of `NonExtraStat`.
+pub fn stat_extra(s: &mut Sim, i: usize, key: &str, dur: i32, k: usize, f: impl Fn(&Sim) -> f64 + 'static) {
+    s.add_stat_mod(i, key, dur, dur > 0, k, true, Box::new(move |s, _| Some(sv(&[(k, f(s))]))), None);
+}
 pub fn atk(s: &mut Sim, i: usize, key: &str, dur: i32, tags: &'static [i32], v: &[(usize, f64)]) {
     let st = sv(v);
     atk_fn(s, i, key, dur, move |_, ai, _| tags.contains(&ai.attack_tag).then_some(st));
@@ -113,6 +118,24 @@ pub fn atk_fn(s: &mut Sim, i: usize, key: &str, dur: i32, f: impl Fn(&Sim, &Atta
 }
 pub fn react(s: &mut Sim, i: usize, key: &str, dur: i32, f: impl Fn(&Sim, &AttackInfo) -> f64 + 'static) {
     s.add_react_bonus_mod(i, key, dur, dur > 0, Box::new(move |s, _, ai| f(s, ai)));
+}
+
+/// `stat` and `atk_fn` with a duration that hitlag does not extend.
+pub fn stat_nh(s: &mut Sim, i: usize, key: &str, dur: i32, v: &[(usize, f64)]) {
+    let st = sv(v);
+    s.add_stat_mod(i, key, dur, false, NO_STAT, false, Box::new(move |_, _| Some(st)), None);
+}
+pub fn atk_nh(s: &mut Sim, i: usize, key: &str, dur: i32, tags: &'static [i32], v: &[(usize, f64)]) {
+    let st = sv(v);
+    s.add_attack_mod(i, key, dur, false, Box::new(move |_, _, ai, _, _| tags.contains(&ai.attack_tag).then_some(st)));
+}
+/// Flat reaction bonus for attacks tagged with one of `tags`.
+pub fn react_tags(s: &mut Sim, i: usize, key: &str, dur: i32, tags: &'static [i32], v: f64) {
+    react(s, i, key, dur, move |_, ai| if tags.contains(&ai.attack_tag) { v } else { 0.0 });
+}
+/// Weapon `+params` value from the config.
+pub fn param(s: &Sim, i: usize, key: &str) -> Option<i32> {
+    s.cfg.characters[i].weapon.params.get(key).copied()
 }
 
 // ---- statuses ----
@@ -170,6 +193,8 @@ pub struct Hit {
     pub crit: bool,
     pub dur: f64,
     pub weak: bool,
+    /// Total ATK in the attack's snapshot.
+    pub atk: f64,
 }
 impl Hit {
     pub fn is(&self, tags: &[i32]) -> bool {
@@ -179,7 +204,7 @@ impl Hit {
 /// `OnEnemyDamage` for any attacker.
 pub fn on_any_dmg(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, &Hit) + 'static) {
     s.on(EV_ENEMY_DAMAGE, key, move |s, ev| {
-        if let Event::EnemyDamage { enemy, enemy_key, actor, attack_tag, element, strike_type, dmg, crit, durability, weak_point, .. } = ev {
+        if let Event::EnemyDamage { enemy, enemy_key, actor, attack_tag, element, strike_type, dmg, crit, durability, weak_point, total_atk, .. } = ev {
             let h = Hit {
                 enemy: *enemy,
                 enemy_key: *enemy_key,
@@ -191,6 +216,7 @@ pub fn on_any_dmg(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, &Hit) + 'static) 
                 crit: *crit,
                 dur: *durability,
                 weak: *weak_point,
+                atk: *total_atk,
             };
             f(s, &h);
         }
@@ -276,6 +302,16 @@ pub fn on_drain(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize, f64) + 'stat
         }
     });
 }
+/// `OnPlayerHPDrain` caused by an attack that took HP: the target.
+pub fn on_hurt(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize) + 'static) {
+    s.on(EV_HP_DRAIN, key, move |s, ev| {
+        if let Event::HpDrain { target, amount, external: true, .. } = ev {
+            if *amount > 0.0 {
+                f(s, *target);
+            }
+        }
+    });
+}
 /// `OnHPDebt`: `(target, change)`; a gained bond is negative.
 pub fn on_debt(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize, f64) + 'static) {
     s.on(EV_HP_DEBT, key, move |s, ev| {
@@ -328,7 +364,7 @@ pub fn on_energy(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, usize, f64, bool) 
 }
 pub fn on_state(s: &mut Sim, key: &str, f: impl Fn(&mut Sim, AnimState, AnimState) + 'static) {
     s.on(EV_STATE_CHANGE, key, move |s, ev| {
-        if let Event::StateChange { prev, next } = ev {
+        if let Event::StateChange { prev, next, .. } = ev {
             f(s, *prev, *next);
         }
     });
@@ -355,6 +391,25 @@ pub fn hit_enemy(s: &mut Sim, ai: AttackInfo, e: usize, radius: f64, delay: i32)
 pub fn energy(s: &mut Sim, i: usize, src: &str, e: f64) {
     s.add_energy(i, src, e);
 }
+/// Queue `ai` in a `size`-wide square on enemy `e`.
+pub fn hit_box(s: &mut Sim, ai: AttackInfo, e: usize, size: f64, delay: i32) {
+    let pat = AttackPattern::new_box(s.enemies[e].pos, size, size, default_direction());
+    s.queue_attack(ai, pat, 0, delay, Vec::new());
+}
+/// Queue `ai` on enemy `e` alone.
+pub fn hit_one(s: &mut Sim, ai: AttackInfo, enemy_key: i32, delay: i32) {
+    s.queue_attack(ai, AttackPattern::single_target(enemy_key), 0, delay, Vec::new());
+}
+pub fn all(s: &Sim) -> std::ops::Range<usize> {
+    0..s.chars.len()
+}
+pub fn burning(s: &Sim, e: usize) -> bool {
+    [mod_key::BURNING_FUEL, mod_key::BURNING].iter().all(|k| s.enemies[e].aura_dura(*k) > ZERO_DUR)
+}
+/// Holds the Polestar Field or Radiance Swirl effect.
+pub fn radiance(s: &Sim, i: usize) -> bool {
+    on(s, i, POLESTAR_FIELD_KEY) || on(s, i, RADIANCE_SWIRL_KEY)
+}
 /// How many party members (including the holder) match.
 pub fn count(s: &Sim, f: impl Fn(&Char) -> bool) -> i32 {
     s.chars.iter().filter(|c| f(c)).count() as i32
@@ -363,4 +418,72 @@ pub fn count(s: &Sim, f: impl Fn(&Char) -> bool) -> i32 {
 pub fn others_by_element(s: &Sim, g: G) -> (i32, i32) {
     let same = count(s, |c| c.element == g.el) - 1;
     (same, s.chars.len() as i32 - 1 - same)
+}
+
+/// Closest living enemy within `r` of the player that satisfies `keep`.
+pub fn closest(s: &Sim, from: Point, r: f64, keep: impl Fn(&Sim, usize) -> bool) -> Option<usize> {
+    let pat = AttackPattern::new_circle(from, r, default_direction(), 360.0);
+    let mut best: Option<(usize, f64)> = None;
+    for e in s.enemies_within_area(&pat) {
+        let d = from.sub(s.enemies[e].pos).mag_sq();
+        if keep(s, e) && best.map_or(true, |(_, b)| d < b) {
+            best = Some((e, d));
+        }
+    }
+    best.map(|(e, _)| e)
+}
+
+/// Attack callback run for each enemy the attack lands on: `(sim, enemy, damage)`.
+pub fn on_land(f: impl Fn(&mut Sim, usize, f64) + 'static) -> AttackCallback {
+    Rc::new(std::cell::RefCell::new(move |s: &mut Sim, a: &AttackCB| {
+        if a.target_is_enemy {
+            if let Some(e) = s.enemies.iter().position(|e| e.key == a.target_key) {
+                f(s, e, a.damage);
+            }
+        }
+    }))
+}
+/// Go `Constructs.ConstructsByType(GeoConstructLunarCrystallize)` closer than `r` to the player.
+pub fn moondrift_within(s: &Sim, r: f64) -> bool {
+    s.constructs_by_type(axis_core::sim::CONSTRUCT_LUNAR_CRYSTALLIZE)
+        .iter()
+        .any(|c| s.player_pos.distance(c.pos) < r)
+}
+
+/// Go `stacks.MultipleRefreshNoRemove`: each stack lasts its own hitlag-extended time and a new
+/// one replaces the oldest when all slots are taken.
+pub struct RefreshStacks {
+    /// `(frame gained, id)`; ids tell apart stacks gained on the same frame.
+    slots: Vec<Cell<Option<(i32, u32)>>>,
+    next: Cell<u32>,
+}
+impl RefreshStacks {
+    pub fn new(max: usize) -> Self {
+        RefreshStacks { slots: vec![Cell::new(None); max], next: Cell::new(0) }
+    }
+    pub fn count(&self) -> usize {
+        self.slots.iter().filter(|c| c.get().is_some()).count()
+    }
+    pub fn add(this: &Rc<Self>, s: &mut Sim, i: usize, dur: i32) {
+        let mut idx = 0;
+        for (k, slot) in this.slots.iter().enumerate() {
+            match (slot.get(), this.slots[idx].get()) {
+                (None, _) => {
+                    idx = k;
+                    break;
+                }
+                (Some(a), Some(b)) if a.0 < b.0 => idx = k,
+                _ => {}
+            }
+        }
+        let own = Some((s.f, this.next.get()));
+        this.next.set(this.next.get() + 1);
+        this.slots[idx].set(own);
+        let this = this.clone();
+        later(s, i, dur, move |_| {
+            if this.slots[idx].get() == own {
+                this.slots[idx].set(None);
+            }
+        });
+    }
 }

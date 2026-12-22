@@ -129,24 +129,6 @@ fn hurricane_box_pat(sim: &Sim) -> AttackPattern {
     AttackPattern::new_box(center, 0.1, 15.0, dir)
 }
 
-fn absorb_check_at(sim: &Sim, pat: &AttackPattern) -> Element {
-    for ele in [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo] {
-        for e in 0..sim.enemies.len() {
-            if !sim.attack_will_land_enemy(e, pat) {
-                continue;
-            }
-            let en = &sim.enemies[e];
-            // Go AuraContains counts Burning as Pyro and Frozen as Cryo.
-            let hit = en.has_aura(ele)
-                || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR)
-                || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR);
-            if hit {
-                return ele;
-            }
-        }
-    }
-    Element::NoElement
-}
 
 fn hexerei_active(sim: &Sim, idx: usize) -> bool {
     sim.chars[idx].is_hexerei && sim.get_hexerei_count() >= 2
@@ -488,7 +470,7 @@ fn schedule_absorb_check_q(
             if count == maxcount {
                 return;
             }
-            let ele = absorb_check_at(sim, &absorb_loc);
+            let ele = sim.absorb_check(idx, &absorb_loc, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]).unwrap_or(Element::NoElement);
             sim.set_var(idx, VAR_Q_ABSORB, elem_to_code(ele));
             if ele != Element::NoElement {
                 {

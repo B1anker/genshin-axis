@@ -465,6 +465,7 @@ impl Sim {
                     return false;
                 }
                 consumed = self.reduce_element(e, Element::Pyro, ae.info.durability, 1.0);
+                self.burning_check(e);
             }
             Element::Pyro => {
                 if self.enemies[e].aura_dura(mod_key::ELECTRO) < ZERO_DUR {
@@ -1027,6 +1028,13 @@ impl Sim {
             return false;
         }
         let actor = ae.info.actor_index;
+        ae.trace_reactions.push("aggravate".to_string());
+        let key = self.enemies[e].key;
+        let abil = ae.info.abil.clone();
+        let sf = ae.source_frame;
+        self.record_reaction(actor, "aggravate", &abil, key, sf);
+        self.emit(Event::Aggravate { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        // EM is read after the listeners ran, so it includes what they grant.
         let em = self.stat(actor, EM);
         ae.info.catalyzed = true;
         ae.info.catalyzed_type = "aggravate";
@@ -1036,12 +1044,6 @@ impl Sim {
         terms.insert("reaction_coefficient".into(), serde_json::json!(1.15));
         terms.insert("reaction_flat".into(), serde_json::json!(flat));
         ae.info.trace_catalyze = Some(terms);
-        ae.trace_reactions.push("aggravate".to_string());
-        let key = self.enemies[e].key;
-        let abil = ae.info.abil.clone();
-        let sf = ae.source_frame;
-        self.record_reaction(actor, "aggravate", &abil, key, sf);
-        self.emit(Event::Aggravate { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1050,6 +1052,13 @@ impl Sim {
             return false;
         }
         let actor = ae.info.actor_index;
+        ae.trace_reactions.push("spread".to_string());
+        let key = self.enemies[e].key;
+        let abil = ae.info.abil.clone();
+        let sf = ae.source_frame;
+        self.record_reaction(actor, "spread", &abil, key, sf);
+        self.emit(Event::Spread { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        // EM is read after the listeners ran, so it includes what they grant.
         let em = self.stat(actor, EM);
         ae.info.catalyzed = true;
         ae.info.catalyzed_type = "spread";
@@ -1059,12 +1068,6 @@ impl Sim {
         terms.insert("reaction_coefficient".into(), serde_json::json!(1.25));
         terms.insert("reaction_flat".into(), serde_json::json!(flat));
         ae.info.trace_catalyze = Some(terms);
-        ae.trace_reactions.push("spread".to_string());
-        let key = self.enemies[e].key;
-        let abil = ae.info.abil.clone();
-        let sf = ae.source_frame;
-        self.record_reaction(actor, "spread", &abil, key, sf);
-        self.emit(Event::Spread { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         true
     }
 
@@ -1179,6 +1182,7 @@ impl Sim {
                 on_expiry: None,
                 stellar: None,
                 bountiful: false,
+                proxy: None,
             };
             let expiry = sim.f + duration;
             let gi = sim.add_gadget_indexed(g);
@@ -1355,7 +1359,9 @@ impl Sim {
             if self.enemies[e].burning_tick_src == -1 {
                 let src = self.f;
                 self.enemies[e].burning_tick_src = src;
-                self.queue_enemy_task(e, Box::new(move |sim: &mut Sim| sim.next_burning_tick(e, src, 1)), 15);
+                if !self.enemies[e].proxy {
+                    self.queue_enemy_task(e, Box::new(move |sim: &mut Sim| sim.next_burning_tick(e, src, 1)), 15);
+                }
             }
             return true;
         }
@@ -1747,6 +1753,7 @@ impl Sim {
                 on_expiry: None,
                 stellar: None,
                 bountiful: false,
+                proxy: None,
             };
             sim.add_gadget(g);
             if sim.debug {

@@ -676,7 +676,7 @@ impl CharacterKit for MavuikaKit {
         });
 
         sim.subscribe(EV_STATE_CHANGE, "mavuika-ca-state", move |s, ev| {
-            if let Event::StateChange { prev, next } = ev {
+            if let Event::StateChange { prev, next, .. } = ev {
                 if *prev == AnimState::ChargeAttack && *next != AnimState::ChargeAttack && s.ivar(idx, "mav_ca_start") != 0 {
                     reset_ca_state(s, idx);
                 }
@@ -880,7 +880,9 @@ impl CharacterKit for MavuikaKit {
                     let buffered = *params.get("buffered").unwrap_or(&MAX_BUFFERED_CA_FRAMES);
                     let targets = build_hittable_enemies(sim, idx);
                     let mut skip = 0;
+                    sim.next_segmented = true;
                     if sim.anim_state != AnimState::ChargeAttack || sim.ivar(idx, "mav_ca_start") == 0 {
+                        sim.next_segmented = false;
                         reset_ca_state(sim, idx);
                         let sf = sim.f;
                         sim.set_var(idx, "mav_ca_start", sf as f64);
