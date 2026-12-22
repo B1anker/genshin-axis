@@ -85,11 +85,19 @@ the 3x gate needs an optimization pass before switching engines.
   `bennett`, `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), the
   Natlan (Nightsoul) and Nod-Krai (lunar reaction) batches, the 9 Snezhnaya
   characters (`sandrone`, `odette`, `vesna`, `mitya`, `anastasya`, `danica`,
-  `alyosha`, `vodyanitsa`, `valeriy`) and `yaemiko`/`yumemizukimizuki`
+  `alyosha`, `vodyanitsa`, `valeriy`) and all 17 Inazuma characters
   (`KNOWN_CHARS` in `axis-gcsl/src/attr.rs` is the full list). Tartaglia and
   Arlecchino are tagged FATUI in the catalog and are not ported. Weapons and
   sets are mostly stat sticks; `KNOWN_WEAPONS` lists the accepted keys. Other
   inputs fail to parse or report an unknown kit.
+- All 17 Inazuma characters have cons 0, single-character, seed 1 fixtures that
+  match Go on panels, damage and hit timing, sample formulas, energy and
+  cooldowns. The 14 fixtures predating the stellar adaptation retain the replay
+  metadata exclusions documented above. These cover one fixed script per
+  character; they do not establish full Go parity. Shields expose status and
+  `shield_hp` state but do not absorb incoming damage, particularly limiting
+  Kirara and Thoma. Mizuki's snacks use timed automatic triggers rather than
+  full collision and pickup mechanics.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),

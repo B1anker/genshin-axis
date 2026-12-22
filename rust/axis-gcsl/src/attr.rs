@@ -212,7 +212,7 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 56] = [
+pub const KNOWN_CHARS: [CharMeta; 70] = [
     CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
     CharMeta { key: "xingqiu", aliases: &[] },
     CharMeta { key: "bennett", aliases: &[] },
@@ -249,6 +249,20 @@ pub const KNOWN_CHARS: [CharMeta; 56] = [
     CharMeta { key: "alyosha", aliases: &[] },
     CharMeta { key: "vodyanitsa", aliases: &[] },
     CharMeta { key: "valeriy", aliases: &[] },
+    CharMeta { key: "aratakiitto", aliases: &["itto"] },
+    CharMeta { key: "chiori", aliases: &[] },
+    CharMeta { key: "gorou", aliases: &[] },
+    CharMeta { key: "kaedeharakazuha", aliases: &["kazuha"] },
+    CharMeta { key: "kamisatoayaka", aliases: &["ayaka"] },
+    CharMeta { key: "kamisatoayato", aliases: &["ayato"] },
+    CharMeta { key: "kirara", aliases: &[] },
+    CharMeta { key: "kujousara", aliases: &["sara"] },
+    CharMeta { key: "kukishinobu", aliases: &["kuki", "shinobu"] },
+    CharMeta { key: "sangonomiyakokomi", aliases: &["kokomi"] },
+    CharMeta { key: "sayu", aliases: &[] },
+    CharMeta { key: "shikanoinheizou", aliases: &["heizou"] },
+    CharMeta { key: "thoma", aliases: &[] },
+    CharMeta { key: "yoimiya", aliases: &[] },
     CharMeta { key: "yaemiko", aliases: &["yae"] },
     CharMeta { key: "yumemizukimizuki", aliases: &["mizuki"] },
     CharMeta { key: "baizhu", aliases: &[] },
