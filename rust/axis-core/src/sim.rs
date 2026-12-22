@@ -141,11 +141,18 @@ pub trait CharacterKit {
     fn condition(&mut self, _sim: &Sim, _idx: usize, _fields: &[String]) -> Option<Result<f64, String>> {
         None
     }
-    fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
-    fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
-    fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
+    fn action_ready(
+        &self,
+        _sim: &Sim,
+        _idx: usize,
+        _action: Action,
+        _p: &HashMap<String, i32>,
+    ) -> Option<(bool, Failure)> {
         None
     }
+    fn snapshot(&self, _sim: &Sim, _idx: usize, _ai: &mut AttackInfo) {}
+    fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
+    fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
     }

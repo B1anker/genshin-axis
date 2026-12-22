@@ -44,6 +44,14 @@ impl CharacterKit for SumeruKit {
         Ok(())
     }
 
+    fn snapshot(&self, sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+        match sim.chars[idx].key.as_str() {
+            "alhaitham" => alhaitham::snapshot(sim, idx, ai),
+            "kaveh" => kaveh::snapshot(sim, idx, ai),
+            _ => {}
+        }
+    }
+
     fn action_ready(
         &self,
         sim: &Sim,
@@ -72,7 +80,12 @@ impl CharacterKit for SumeruKit {
         }
     }
 
-    fn next_queue_item_is_valid(&self, sim: &Sim, idx: usize, action: Action) -> Option<Result<(), String>> {
+    fn next_queue_item_is_valid(
+        &self,
+        sim: &Sim,
+        idx: usize,
+        action: Action,
+    ) -> Option<Result<(), String>> {
         match sim.chars[idx].key.as_str() {
             "cyno" => cyno::next_queue_item_is_valid(sim, idx, action),
             _ => None,
@@ -86,7 +99,13 @@ impl CharacterKit for SumeruKit {
         }
     }
 
-    fn reduce_action_cooldown(&mut self, sim: &mut Sim, idx: usize, action: Action, v: i32) -> bool {
+    fn reduce_action_cooldown(
+        &mut self,
+        sim: &mut Sim,
+        idx: usize,
+        action: Action,
+        v: i32,
+    ) -> bool {
         match sim.chars[idx].key.as_str() {
             "cyno" => cyno::reduce_action_cooldown(sim, idx, action, v),
             _ => false,

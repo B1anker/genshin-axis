@@ -1,8 +1,7 @@
 // Kaveh C0 port: normals, skill, burst (Dendro normals), Dendro-core rupture on
 // skill/burst, and A1 healing when hit by bloom/hyperbloom/burgeon self-damage.
-// C2/C4/C6 are out of scope for C0. Burst's Dendro normal-attack conversion is
-// emulated at snapshot frame with a one-frame synthetic infusion so the core
-// snapshot picks it up.
+// C1+ constellations are omitted. Burst's Dendro normal-attack conversion is
+// applied through the CharacterKit::snapshot hook.
 
 use std::collections::HashMap;
 
@@ -38,7 +37,6 @@ const ATTACK_RADII: [f64; 4] = [2.2, 2.2, 2.3, 2.3];
 const ATTACK_RADII_BURST: [f64; 4] = [3.1, 3.1, 3.2, 3.1];
 
 const BURST_KEY: &str = "kaveh-q";
-const SYNTH_INFUSE_KEY: &str = "kaveh-q-snapshot-infuse";
 
 fn rupture_dendro_cores(sim: &mut Sim, ap: &AttackPattern) {
     for g in 0..sim.gadgets.len() {
@@ -65,31 +63,6 @@ fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         radii[n],
         ATTACK_FAN[n],
     );
-    // Go's Snapshot overrides Normal/Extra/Plunge element to Dendro while the
-    // burst status is active at snapshot frame. The prep task runs before the
-    // queued snapshot task on the same frame.
-    sim.add_task(
-        Box::new(move |sim| {
-            if sim.mod_active(idx, BURST_KEY) {
-                sim.infusions[idx] = Some(Infusion {
-                    key: SYNTH_INFUSE_KEY.to_string(),
-                    ele: Element::Dendro,
-                    tags: vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
-                    expiry: (sim.f + 1) as f64,
-                    ignore_override: false,
-});
-            } else if sim
-                .infusions
-                .get(idx)
-                .and_then(|i| i.as_ref())
-                .map(|i| i.key == SYNTH_INFUSE_KEY)
-                .unwrap_or(false)
-            {
-                sim.infusions[idx] = None;
-            }
-        }),
-        hm,
-    );
     let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
     ai.icd_tag = icd_tag::NORMAL_ATTACK;
     ai.icd_group = icd_group::DEFAULT;
@@ -108,7 +81,12 @@ fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 
 fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Artistic Ingenuity", tag::ELEMENTAL_ART, Element::Dendro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Artistic Ingenuity",
+        tag::ELEMENTAL_ART,
+        Element::Dendro,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -193,7 +171,9 @@ pub fn init(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension >= 1 {
         sim.subscribe(EV_PLAYER_HIT, "kaveh-a1", move |sim, ev| {
             let (target, attack_tag) = match ev {
-                Event::PlayerHit { target, attack_tag, .. } => (*target, *attack_tag),
+                Event::PlayerHit {
+                    target, attack_tag, ..
+                } => (*target, *attack_tag),
                 _ => return,
             };
             if target != idx {
@@ -214,7 +194,9 @@ pub fn init(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension >= 4 {
         sim.subscribe(EV_ENEMY_HIT, "kaveh-a4", move |sim, ev| {
             let (actor, attack_tag) = match ev {
-                Event::EnemyHit { actor, attack_tag, .. } => (*actor, *attack_tag),
+                Event::EnemyHit {
+                    actor, attack_tag, ..
+                } => (*actor, *attack_tag),
                 _ => return,
             };
             let stacks = sim.ivar(idx, "kaveh_a4_stacks");
@@ -244,16 +226,15 @@ pub fn init(sim: &mut Sim, idx: usize) {
         for ci in 0..sim.chars.len() {
             sim.delete_mod(ci, "kaveh-q-dmg-bonus");
         }
-        if sim
-            .infusions
-            .get(idx)
-            .and_then(|i| i.as_ref())
-            .map(|i| i.key == SYNTH_INFUSE_KEY)
-            .unwrap_or(false)
-        {
-            sim.infusions[idx] = None;
-        }
     });
+}
+
+pub fn snapshot(sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+    if sim.mod_active(idx, BURST_KEY)
+        && matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA | tag::PLUNGE)
+    {
+        ai.element = Element::Dendro;
+    }
 }
 
 pub fn action(

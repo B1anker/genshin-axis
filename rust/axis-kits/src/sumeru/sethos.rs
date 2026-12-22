@@ -1,6 +1,6 @@
 // Sethos C0 port: normals (and Dusk Bolts during burst), aimed shots including
 // Shadowpiercing Shot with A1 charge-skip/energy-drain and A4 stacks, skill
-// (with reaction energy refund) and burst. C2/C4/C6 are out of scope for C0.
+// (with reaction energy refund) and burst. C1+ constellations are omitted.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -74,17 +74,60 @@ fn refund_reaction(sim: &mut Sim, idx: usize, actor: usize, abil: &str, source_f
 fn subscribe_refund(sim: &mut Sim, idx: usize, ev: usize) {
     sim.subscribe(ev, "sethos-e-refund", move |sim, event| {
         let (actor, abil, sf) = match event {
-            Event::Overload { actor, abil, source_frame, .. }
-            | Event::ElectroCharged { actor, abil, source_frame, .. }
-            | Event::LunarCharged { actor, abil, source_frame, .. }
-            | Event::Superconduct { actor, abil, source_frame, .. }
-            | Event::StellarConduct { actor, abil, source_frame, .. }
-            | Event::SwirlElectro { actor, abil, source_frame, .. }
-            | Event::Hyperbloom { actor, abil, source_frame, .. }
-            | Event::Quicken { actor, abil, source_frame, .. }
-            | Event::Aggravate { actor, abil, source_frame, .. } => {
-                (*actor, abil.as_str(), *source_frame)
+            Event::Overload {
+                actor,
+                abil,
+                source_frame,
+                ..
             }
+            | Event::ElectroCharged {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::LunarCharged {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::Superconduct {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::StellarConduct {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::SwirlElectro {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::Hyperbloom {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::Quicken {
+                actor,
+                abil,
+                source_frame,
+                ..
+            }
+            | Event::Aggravate {
+                actor,
+                abil,
+                source_frame,
+                ..
+            } => (*actor, abil.as_str(), *source_frame),
             _ => return,
         };
         refund_reaction(sim, idx, actor, abil, sf);
@@ -208,7 +251,12 @@ fn regular_aimed(
         idx,
         Box::new(move |sim| {
             let talent = char_talent(sim, idx, 0);
-            let mut ai = AttackInfo::new(idx, "Fully-Charged Aimed Shot", tag::EXTRA, Element::Electro);
+            let mut ai = AttackInfo::new(
+                idx,
+                "Fully-Charged Aimed Shot",
+                tag::EXTRA,
+                Element::Electro,
+            );
             ai.icd_tag = icd_tag::NONE;
             ai.icd_group = icd_group::DEFAULT;
             ai.strike_type = StrikeType::Pierce;
@@ -264,11 +312,7 @@ fn shadow_pierce(
             sim.add_status(idx, A4_KEY, 5 * 60, true);
             if !sim.mod_active(idx, A4_ICD_KEY) {
                 sim.add_status(idx, A4_ICD_KEY, 15 * 60, true);
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim| a4_summon(sim, idx)),
-                    15 * 60,
-                );
+                sim.queue_char_task(idx, Box::new(move |sim| a4_summon(sim, idx)), 15 * 60);
             }
         }
         let new_count = count + 1;

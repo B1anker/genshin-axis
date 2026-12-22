@@ -1,7 +1,8 @@
 // Nahida C0 port: Tri-Karma uses the core NahidaSkill ICD group and triggers
 // from the core's generic reaction event plus the explicit reaction/Bloom-family
 // damage events, covering swirl/shatter/burning/crystallize and the lunar/stellar
-// reaction events carried by Event::Reaction. C1/C2/C4/C6 are not implemented.
+// reaction events carried by Event::Reaction. C1 burst element count is
+// included; C2/C4/C6 are not implemented.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -184,13 +185,11 @@ fn subscribe_reactions(sim: &mut Sim, idx: usize) {
         | Event::ElectroCharged { enemy, .. }
         | Event::Quicken { enemy, .. }
         | Event::Bloom { enemy } => trigger_tri_karma(sim, idx, *enemy),
-        Event::EnemyDamage { enemy, attack_tag, catalyzed, catalyzed_type, .. } => {
-            let reaction_dmg = matches!(
-                *attack_tag,
-                tag::BLOOM | tag::HYPERBLOOM | tag::BURGEON
-            );
-            let catalyzed_hit = *catalyzed && matches!(*catalyzed_type, "aggravate" | "spread");
-            if reaction_dmg || catalyzed_hit {
+        Event::EnemyDamage {
+            enemy, attack_tag, ..
+        } => {
+            let reaction_dmg = matches!(*attack_tag, tag::BLOOM | tag::HYPERBLOOM | tag::BURGEON);
+            if reaction_dmg {
                 trigger_tri_karma(sim, idx, *enemy);
             }
         }
@@ -207,16 +206,36 @@ fn subscribe_reactions(sim: &mut Sim, idx: usize) {
         let h = hook.clone();
         sim.subscribe(ev, key, move |sim, e| h(sim, e));
     };
-    sub(sim, EV_OVERLOAD, &format!("nahida-tri-karma-overload-{idx}"));
-    sub(sim, EV_SUPERCONDUCT, &format!("nahida-tri-karma-superconduct-{idx}"));
+    sub(
+        sim,
+        EV_OVERLOAD,
+        &format!("nahida-tri-karma-overload-{idx}"),
+    );
+    sub(
+        sim,
+        EV_SUPERCONDUCT,
+        &format!("nahida-tri-karma-superconduct-{idx}"),
+    );
     sub(sim, EV_MELT, &format!("nahida-tri-karma-melt-{idx}"));
-    sub(sim, EV_VAPORIZE, &format!("nahida-tri-karma-vaporize-{idx}"));
+    sub(
+        sim,
+        EV_VAPORIZE,
+        &format!("nahida-tri-karma-vaporize-{idx}"),
+    );
     sub(sim, EV_FROZEN, &format!("nahida-tri-karma-frozen-{idx}"));
-    sub(sim, EV_ELECTROCHARGED, &format!("nahida-tri-karma-ec-{idx}"));
+    sub(
+        sim,
+        EV_ELECTROCHARGED,
+        &format!("nahida-tri-karma-ec-{idx}"),
+    );
     sub(sim, EV_QUICKEN, &format!("nahida-tri-karma-quicken-{idx}"));
     sub(sim, EV_BLOOM, &format!("nahida-tri-karma-bloom-{idx}"));
     sub(sim, EV_ENEMY_DAMAGE, &format!("nahida-tri-karma-dmg-{idx}"));
-    sub(sim, EV_REACTION, &format!("nahida-tri-karma-reaction-{idx}"));
+    sub(
+        sim,
+        EV_REACTION,
+        &format!("nahida-tri-karma-reaction-{idx}"),
+    );
 }
 
 fn mark_cb(idx: usize) -> AttackCallback {
@@ -294,12 +313,7 @@ fn normal(sim: &mut Sim, idx: usize) -> ActionInfo {
     ai.durability = 25.0;
     ai.mult = T::ATTACK[n][talent];
     let off = Point::new(0.0, ATTACK_OFFSETS[n]);
-    let ap = pat_box_player_to_primary(
-        sim,
-        off,
-        ATTACK_HITBOXES[n][0],
-        ATTACK_HITBOXES[n][1],
-    );
+    let ap = pat_box_player_to_primary(sim, off, ATTACK_HITBOXES[n][0], ATTACK_HITBOXES[n][1]);
     let hm = ATTACK_HITMARKS[n];
     sim.queue_attack(ai, ap, hm, hm, Vec::new());
     let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, ATTACK_FRAMES[n][SWAP]);
@@ -308,7 +322,11 @@ fn normal(sim: &mut Sim, idx: usize) -> ActionInfo {
 }
 
 fn charge(sim: &mut Sim, idx: usize) -> ActionInfo {
-    let windup = if sim.anim_state == AnimState::NormalAttack { 10 } else { 0 };
+    let windup = if sim.anim_state == AnimState::NormalAttack {
+        10
+    } else {
+        0
+    };
     let talent = char_talent(sim, idx, 0);
     let mut ai = AttackInfo::new(idx, "Charge Attack", tag::EXTRA, Element::Dendro);
     ai.icd_tag = icd_tag::NONE;
@@ -340,7 +358,12 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> ActionInfo
     let talent = char_talent(sim, idx, 1);
     let cb = mark_cb(idx);
     if hold_param == 0 {
-        let mut ai = AttackInfo::new(idx, "All Schemes to Know (Press)", tag::ELEMENTAL_ART, Element::Dendro);
+        let mut ai = AttackInfo::new(
+            idx,
+            "All Schemes to Know (Press)",
+            tag::ELEMENTAL_ART,
+            Element::Dendro,
+        );
         ai.icd_tag = icd_tag::NONE;
         ai.icd_group = icd_group::DEFAULT;
         ai.strike_type = StrikeType::Default;
@@ -360,7 +383,12 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> ActionInfo
         ActionInfo::abil(fr, fr[SWAP], AnimState::Skill)
     } else {
         let hold = hold_param.clamp(1, 300) - 1;
-        let mut ai = AttackInfo::new(idx, "All Schemes to Know (Hold)", tag::ELEMENTAL_ART, Element::Dendro);
+        let mut ai = AttackInfo::new(
+            idx,
+            "All Schemes to Know (Hold)",
+            tag::ELEMENTAL_ART,
+            Element::Dendro,
+        );
         ai.icd_tag = icd_tag::NONE;
         ai.icd_group = icd_group::DEFAULT;
         ai.strike_type = StrikeType::Default;
@@ -454,7 +482,16 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
                                         None
                                     }
                                 });
-                                sim.add_stat_mod(ci, "nahida-a1", 60, false, EM, true, amount, None);
+                                sim.add_stat_mod(
+                                    ci,
+                                    "nahida-a1",
+                                    60,
+                                    false,
+                                    EM,
+                                    true,
+                                    amount,
+                                    None,
+                                );
                             }
                         }
                     }),

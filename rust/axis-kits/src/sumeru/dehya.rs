@@ -7,8 +7,8 @@
 //   field coordinated attacks and particles, A1 reduction status scaffolding.
 //
 // Approximations / known gaps:
-// - Player-damage/shield subsystem is absent in the Rust core: Redmane's Blood
-//   mitigation, self-DoT and A4 healing are not implemented.
+// - Redmane's Blood mitigation, self-DoT and A4 healing are not implemented
+//   (player damage mitigation is outside the current core model).
 // - Skill/Attack readiness overrides for field recast and burst/kick are wired
 //   through the core CharacterKit::action_ready hook.
 // - C1+ effects are not implemented (fixture uses cons=0).
@@ -67,7 +67,6 @@ struct DehyaState {
     sanctum_icd: i32,
     burst_counter: i32,
     burst_hit_src: i32,
-    field_src: i32,
 }
 
 impl DehyaState {
@@ -83,7 +82,6 @@ impl DehyaState {
             sanctum_icd: 0,
             burst_counter: 0,
             burst_hit_src: 0,
-            field_src: 0,
         }
     }
 }
@@ -142,7 +140,12 @@ fn add_field(sim: &mut Sim, idx: usize, dur: i32) {
     sim.add_status(idx, FIELD_STATUS, dur, false);
     let talent = char_talent(sim, idx, 1);
     let max_hp = sim.char_max_hp(idx);
-    let mut ai = AttackInfo::new(idx, "Molten Inferno (DoT)", tag::ELEMENTAL_ART, Element::Pyro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Molten Inferno (DoT)",
+        tag::ELEMENTAL_ART,
+        Element::Pyro,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -153,20 +156,10 @@ fn add_field(sim: &mut Sim, idx: usize, dur: i32) {
     ai.hitlag_factor = 0.01;
     ai.is_deployable = true;
     let snap = sim.make_snapshot(idx, &mut ai);
-    let src = update_state(idx, |st| {
+    update_state(idx, |st| {
         st.skill_attack_info = Some(ai);
         st.skill_snapshot = Some(snap);
-        st.field_src += 1;
-        st.field_src
     });
-    sim.add_task(
-        Box::new(move |sim| {
-            let cur = read_state(idx, |st| st.field_src);
-            if cur == src && !sim.mod_active(idx, FIELD_STATUS) {
-                        }
-        }),
-        dur,
-    );
 }
 
 fn burst_punch_func(sim: &mut Sim, idx: usize, src: i32) {
@@ -178,7 +171,12 @@ fn burst_punch_func(sim: &mut Sim, idx: usize, src: i32) {
     }
     let talent = char_talent(sim, idx, 2);
     let max_hp = sim.char_max_hp(idx);
-    let mut ai = AttackInfo::new(idx, "Flame-Mane's Fist", tag::ELEMENTAL_BURST, Element::Pyro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Flame-Mane's Fist",
+        tag::ELEMENTAL_BURST,
+        Element::Pyro,
+    );
     ai.icd_tag = icd_tag::ELEMENTAL_BURST;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Blunt;
@@ -194,15 +192,8 @@ fn burst_punch_func(sim: &mut Sim, idx: usize, src: i32) {
             st.burst_hit_src
         });
         sim.add_status(idx, KICK_STATUS, BURST_KICK_HITMARK, true);
-            sim.add_task(
-            Box::new(move |sim| burst_kick_func(sim, idx, new_src)),
-            BURST_KICK_HITMARK,
-        );
         sim.add_task(
-            Box::new(move |sim| {
-                if !sim.mod_active(idx, BURST_STATUS) && !sim.mod_active(idx, KICK_STATUS) {
-                                }
-            }),
+            Box::new(move |sim| burst_kick_func(sim, idx, new_src)),
             BURST_KICK_HITMARK,
         );
         return;
@@ -227,7 +218,12 @@ fn burst_kick_func(sim: &mut Sim, idx: usize, src: i32) {
     }
     let talent = char_talent(sim, idx, 2);
     let max_hp = sim.char_max_hp(idx);
-    let mut ai = AttackInfo::new(idx, "Incineration Drive", tag::ELEMENTAL_BURST, Element::Pyro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Incineration Drive",
+        tag::ELEMENTAL_BURST,
+        Element::Pyro,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Blunt;
@@ -278,10 +274,7 @@ fn use_burst_action(sim: &mut Sim, idx: usize) -> Option<ActionInfo> {
     if sim.mod_active(idx, BURST_STATUS) {
         let counter = read_state(idx, |st| st.burst_counter);
         let hm = PUNCH_HITMARKS[counter.clamp(0, 15) as usize];
-        sim.add_task(
-            Box::new(move |sim| burst_punch_func(sim, idx, src)),
-            hm,
-        );
+        sim.add_task(Box::new(move |sim| burst_punch_func(sim, idx, src)), hm);
         return Some(ActionInfo {
             frames: Frames::Constant(hm),
             animation_length: hm,
@@ -365,8 +358,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
         s.borrow_mut().insert(idx, DehyaState::new());
     });
     sim.subscribe(EV_CHARACTER_SWAP, "dehya-exit", move |sim, _ev| {
-        let burst_or_kick =
-            sim.mod_active(idx, BURST_STATUS) || sim.mod_active(idx, KICK_STATUS);
+        let burst_or_kick = sim.mod_active(idx, BURST_STATUS) || sim.mod_active(idx, KICK_STATUS);
         if !burst_or_kick {
             return;
         }
@@ -380,7 +372,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
                 BURST_KICK_HITMARK,
             );
         }
-        });
+    });
     sim.subscribe(EV_ENEMY_DAMAGE, "dehya-skill", move |sim, ev| {
         let Event::EnemyDamage { enemy, dmg, .. } = ev else {
             return;
@@ -402,8 +394,9 @@ pub fn init(sim: &mut Sim, idx: usize) {
             return;
         }
         sim.add_status(idx, SKILL_ICD, 150, false);
-        let (ai_opt, snap_opt) =
-            read_state(idx, |st| (st.skill_attack_info.clone(), st.skill_snapshot.clone()));
+        let (ai_opt, snap_opt) = read_state(idx, |st| {
+            (st.skill_attack_info.clone(), st.skill_snapshot.clone())
+        });
         let (Some(ai), Some(snap)) = (ai_opt, snap_opt) else {
             return;
         };
@@ -448,7 +441,7 @@ pub fn action(
                 } else {
                     update_state(idx, |st| st.has_recast_skill = true);
                     let info = skill_recast(sim, idx);
-                                    return Ok(info);
+                    return Ok(info);
                 }
             }
             update_state(idx, |st| {
@@ -465,8 +458,7 @@ pub fn action(
             ai.mult = T::SKILL[talent];
             let snap = sim.make_snapshot(idx, &mut ai);
             update_state(idx, |st| st.skill_snapshot = Some(snap.clone()));
-            let skill_pos =
-                calc_offset_point(sim.player_pos, Point::new(0.0, 0.8), sim.player_dir);
+            let skill_pos = calc_offset_point(sim.player_pos, Point::new(0.0, 0.8), sim.player_dir);
             update_state(idx, |st| {
                 st.skill_area_x = skill_pos.x;
                 st.skill_area_y = skill_pos.y;
@@ -505,14 +497,7 @@ pub fn action(
                         st.burst_counter = 0;
                     });
                     sim.add_status(idx, BURST_STATUS, BURST_DURATION, true);
-                                    burst_punch_func(sim, idx, 0);
-                    sim.add_task(
-                        Box::new(move |sim| {
-                            if !sim.mod_active(idx, KICK_STATUS) {
-                                                        }
-                        }),
-                        BURST_DURATION,
-                    );
+                    burst_punch_func(sim, idx, 0);
                 }),
                 BURST_PUNCH1_HITMARK,
             );

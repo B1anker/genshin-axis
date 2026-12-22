@@ -418,7 +418,7 @@ impl CharacterKit for NingguangKit {
                     on_kill: None,
                     on_expiry: None,
                     stellar: None,
-        bountiful: false,
+                    bountiful: false,
                 };
                 sim.add_gadget(g);
                 sim.add_task(

@@ -2,7 +2,7 @@
 // CharacterKit::action_ready. A1 Bountiful Cores replace dendro cores via
 // Event::DendroCore when the Golden Chalice's Bounty is active, and the
 // Dendro-hit EM buff uses Event::PlayerHit. Tranquility Aura uses the core Nilou
-// ICD group. C1+ effects are not implemented.
+// ICD group. C1+ effects are not fully implemented.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -156,11 +156,7 @@ fn nilou_a4_update(sim: &mut Sim, idx: usize, src: i32) {
     let max_hp = sim.char_max_hp(idx);
     let bonus = ((max_hp - 30000.0) * 0.001 * 0.09).clamp(0.0, 4.0);
     sim.set_var(idx, "a4_bonus", bonus);
-    sim.queue_char_task(
-        idx,
-        Box::new(move |sim| nilou_a4_update(sim, idx, src)),
-        30,
-    );
+    sim.queue_char_task(idx, Box::new(move |sim| nilou_a4_update(sim, idx, src)), 30);
 }
 
 fn nilou_a4(sim: &mut Sim, idx: usize) {
@@ -242,14 +238,22 @@ fn sword_dance(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Acti
     let mut ai = AttackInfo::new(idx, &abil, tag::ELEMENTAL_ART, Element::Hydro);
     ai.icd_tag = icd_tag::ELEMENTAL_ART;
     ai.icd_group = icd_group::DEFAULT;
-    ai.strike_type = if s == 2 { StrikeType::Pierce } else { StrikeType::Slash };
+    ai.strike_type = if s == 2 {
+        StrikeType::Pierce
+    } else {
+        StrikeType::Slash
+    };
     ai.durability = 25.0;
     ai.flat_dmg = T::SWORDDANCE[s][talent] * sim.char_max_hp(idx);
     let off = Point::new(0.0, SWORD_DANCE_OFFSETS[s]);
     let ap = if s == 2 {
         sim.pat_circle_player_to_primary(SWORD_DANCE_HITBOXES[s][0])
     } else if s == 0 {
-        sim.pat_box_on_player(Some(off), SWORD_DANCE_HITBOXES[s][0], SWORD_DANCE_HITBOXES[s][1])
+        sim.pat_box_on_player(
+            Some(off),
+            SWORD_DANCE_HITBOXES[s][0],
+            SWORD_DANCE_HITBOXES[s][1],
+        )
     } else {
         sim.pat_circle_on_player(Some(off), SWORD_DANCE_HITBOXES[s][0])
     };
@@ -327,7 +331,8 @@ fn lingering_aeon_cb(idx: usize) -> AttackCallback {
             e,
             Box::new(move |sim| {
                 let talent = char_talent(sim, idx, 2);
-                let mut ai = AttackInfo::new(idx, "Lingering Aeon", tag::ELEMENTAL_BURST, Element::Hydro);
+                let mut ai =
+                    AttackInfo::new(idx, "Lingering Aeon", tag::ELEMENTAL_BURST, Element::Hydro);
                 ai.icd_tag = icd_tag::NONE;
                 ai.icd_group = icd_group::DEFAULT;
                 ai.strike_type = StrikeType::Default;
@@ -373,7 +378,9 @@ pub fn init(sim: &mut Sim, idx: usize) {
         });
         sim.subscribe(EV_PLAYER_HIT, "nilou-a1", move |sim, ev| {
             let (target, element) = match ev {
-                Event::PlayerHit { target, element, .. } => (*target, *element),
+                Event::PlayerHit {
+                    target, element, ..
+                } => (*target, *element),
                 _ => return,
             };
             if target >= sim.chars.len() || !sim.mod_active(target, "nilou-a1") {
@@ -396,7 +403,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
         sim.delete_mod(idx, PIROUETTE);
         sim.delete_mod(idx, LUNAR_PRAYER);
         set_step(sim, idx, 0);
-        });
+    });
 }
 
 fn normal(sim: &mut Sim, idx: usize) -> ActionInfo {
@@ -467,18 +474,29 @@ pub fn action(
                 return Ok(pirouette(sim, idx, params, false));
             }
             let talent = char_talent(sim, idx, 1);
-            let mut ai = AttackInfo::new(idx, "Dance of Haftkarsvar", tag::ELEMENTAL_ART, Element::Hydro);
+            let mut ai = AttackInfo::new(
+                idx,
+                "Dance of Haftkarsvar",
+                tag::ELEMENTAL_ART,
+                Element::Hydro,
+            );
             ai.icd_tag = icd_tag::ELEMENTAL_ART;
             ai.icd_group = icd_group::DEFAULT;
             ai.strike_type = StrikeType::Default;
             ai.durability = 25.0;
             ai.flat_dmg = T::SKILL[talent] * sim.char_max_hp(idx);
             let ap = sim.pat_circle_on_player(None, 2.5);
-            sim.queue_attack(ai, ap, SKILL_HITMARK, SKILL_HITMARK, vec![initial_particle_cb(idx)]);
+            sim.queue_attack(
+                ai,
+                ap,
+                SKILL_HITMARK,
+                SKILL_HITMARK,
+                vec![initial_particle_cb(idx)],
+            );
             set_step(sim, idx, 0);
             sim.add_status(idx, PIROUETTE, 10 * 60, true);
             sim.set_cd(idx, Action::Skill, SKILL_CD);
-                    let mut fr = init_abil_slice(22);
+            let mut fr = init_abil_slice(22);
             fr[ATTACK] = 19;
             fr[SKILL] = 19;
             fr[DASH] = 17;

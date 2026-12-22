@@ -100,6 +100,41 @@ for (const name of snezhnayaFixtures) {
   )
 }
 
+const legacyInazumaFixtures = [
+  'aratakiitto',
+  'chiori',
+  'gorou',
+  'kaedeharakazuha',
+  'kamisatoayaka',
+  'kamisatoayato',
+  'kirara',
+  'kujousara',
+  'kukishinobu',
+  'sangonomiyakokomi',
+  'sayu',
+  'shikanoinheizou',
+  'thoma',
+  'yoimiya',
+]
+
+for (const name of legacyInazumaFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Inazuma fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare([
+        '--input',
+        `rust/fixtures/inazuma/${name}.txt`,
+        '--seeds',
+        '1',
+        '--skip-batch',
+        '--skip-replay-metadata',
+      ])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
 const inazumaFixtures = ['yaemiko', 'yumemizukimizuki']
 
 for (const name of inazumaFixtures) {

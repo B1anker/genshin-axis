@@ -1,3 +1,7 @@
+// Tighnari C0 port: normal attacks, aimed/wreath shots, skill and burst.
+// A1/A4 and partial C1/C6 helpers follow the Go source; C2/C4 are omitted and
+// cons>0 paths are not covered by the C0 differential fixtures.
+
 use std::collections::HashMap;
 
 use axis_core::action::*;
@@ -63,8 +67,9 @@ pub fn init(sim: &mut Sim, idx: usize) {
     }
 }
 
-fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
     let n = sim.chars[idx].normal_counter as usize;
+    let travel = params.get("travel").copied().unwrap_or(10);
     let talent = char_talent(sim, idx, 0);
     for (i, &hm) in ATTACK_HITMARKS[n].iter().enumerate() {
         let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
@@ -74,7 +79,7 @@ fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         ai.durability = 25.0;
         ai.mult = tighnari::ATTACK[n][i][talent];
         let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
-        sim.queue_attack(ai, ap, hm, hm + 10, Vec::new());
+        sim.queue_attack(ai, ap, hm, hm + travel, Vec::new());
     }
     let last = *ATTACK_HITMARKS[n].last().unwrap();
     let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
@@ -82,7 +87,12 @@ fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     Ok(info)
 }
 
-fn regular_aimed(sim: &mut Sim, idx: usize, hold: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
+fn regular_aimed(
+    sim: &mut Sim,
+    idx: usize,
+    hold: usize,
+    params: &HashMap<String, i32>,
+) -> Result<ActionInfo, String> {
     let travel = *params.get("travel").unwrap_or(&10);
     let weakspot = *params.get("weakspot").unwrap_or(&0) == 1;
     let talent = char_talent(sim, idx, 0);
@@ -108,7 +118,11 @@ fn regular_aimed(sim: &mut Sim, idx: usize, hold: usize, params: &HashMap<String
     Ok(ActionInfo::abil(AIMED_FRAMES[hold], hm, AnimState::Aim))
 }
 
-fn wreath_aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
+fn wreath_aimed(
+    sim: &mut Sim,
+    idx: usize,
+    params: &HashMap<String, i32>,
+) -> Result<ActionInfo, String> {
     let travel = *params.get("travel").unwrap_or(&10);
     let wreath_travel = *params.get("wreath").unwrap_or(&35);
     let weakspot = *params.get("weakspot").unwrap_or(&0) == 1;
@@ -174,7 +188,13 @@ fn wreath_aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Res
             let snap = sim.make_snapshot(idx, &mut c_ai);
             let pat = sim.pat_circle_player_to_primary(1.0);
             for _ in 0..4 {
-                sim.queue_attack_with_snap(c_ai.clone(), snap.clone(), pat.clone(), wreath_travel, Vec::new());
+                sim.queue_attack_with_snap(
+                    c_ai.clone(),
+                    snap.clone(),
+                    pat.clone(),
+                    wreath_travel,
+                    Vec::new(),
+                );
             }
             if cons6 {
                 let mut c6 = AttackInfo::new(
@@ -213,17 +233,32 @@ fn aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     }
 }
 
-fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
+    let travel = params.get("travel").copied().unwrap_or(5);
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Vijnana-Phala Mine", tag::ELEMENTAL_ART, Element::Dendro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Vijnana-Phala Mine",
+        tag::ELEMENTAL_ART,
+        Element::Dendro,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
     ai.mult = tighnari::SKILL[talent];
-    let cb = particle_cb("tighnari", Element::Dendro, "tighnari-particle-icd", 18, true, 3.0, 0.5, 4.0);
+    let cb = particle_cb(
+        "tighnari",
+        Element::Dendro,
+        "tighnari-particle-icd",
+        18,
+        true,
+        3.0,
+        0.5,
+        4.0,
+    );
     let ap = sim.pat_circle_on_player(None, 6.0);
-    sim.queue_attack(ai, ap, 15, 20, vec![cb]);
+    sim.queue_attack(ai, ap, 15, 15 + travel, vec![cb]);
     sim.set_cd_with_delay(idx, Action::Skill, 12 * 60, 13);
     sim.add_task(
         Box::new(move |sim| {
@@ -242,9 +277,15 @@ fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     Ok(ActionInfo::abil(fr, 20, AnimState::Skill))
 }
 
-fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+fn burst(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
+    let travel = params.get("travel").copied().unwrap_or(0);
     let talent = char_talent(sim, idx, 2);
-    let mut ai = AttackInfo::new(idx, "Tanglevine Shaft", tag::ELEMENTAL_BURST, Element::Dendro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Tanglevine Shaft",
+        tag::ELEMENTAL_BURST,
+        Element::Dendro,
+    );
     ai.icd_tag = icd_tag::ELEMENTAL_BURST;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Pierce;
@@ -254,13 +295,19 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let secondary = [147, 153, 160, 161, 171, 175];
     let ap = sim.pat_circle_on_player(None, 1.0);
     for &hm in &primary {
-        sim.queue_attack(ai.clone(), ap.clone(), 77, hm, Vec::new());
+        sim.queue_attack(ai.clone(), ap.clone(), 77, hm + travel, Vec::new());
     }
     let mut ai2 = ai.clone();
     ai2.abil = "Secondary Tanglevine Shaft".to_string();
     ai2.mult = tighnari::BURSTSECOND[talent];
     for i in 0..6 {
-        sim.queue_attack(ai2.clone(), ap.clone(), primary[i], secondary[i], Vec::new());
+        sim.queue_attack(
+            ai2.clone(),
+            ap.clone(),
+            primary[i] + travel,
+            secondary[i] + travel,
+            Vec::new(),
+        );
     }
     sim.consume_energy(idx, 7);
     sim.set_cd(idx, Action::Burst, 12 * 60);
@@ -280,10 +327,10 @@ pub fn action(
     params: &HashMap<String, i32>,
 ) -> Result<ActionInfo, String> {
     match action {
-        Action::Attack => normal(sim, idx),
+        Action::Attack => normal(sim, idx, params),
         Action::Aim => aimed(sim, idx, params),
-        Action::Skill => skill(sim, idx),
-        Action::Burst => burst(sim, idx),
+        Action::Skill => skill(sim, idx, params),
+        Action::Burst => burst(sim, idx, params),
         other => make_ability(other),
     }
 }

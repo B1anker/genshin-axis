@@ -56,14 +56,18 @@ fn burst_infuse_fn(sim: &mut Sim, idx: usize, char_idx: usize, src: i32) {
         return;
     }
     let wc = sim.chars[char_idx].weapon_class;
-    if matches!(wc, WeaponClass::Claymore | WeaponClass::Spear | WeaponClass::Sword) {
-        sim.infusions[char_idx] = Some(Infusion {
-            key: "candace-q-infuse".to_string(),
-            ele: Element::Hydro,
-            tags: vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
-            expiry: (sim.f + 60) as f64,
-            ignore_override: false,
-});
+    if matches!(
+        wc,
+        WeaponClass::Claymore | WeaponClass::Spear | WeaponClass::Sword
+    ) {
+        sim.set_weapon_infusion(
+            char_idx,
+            "candace-q-infuse",
+            Element::Hydro,
+            vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
+            60,
+            false,
+        );
     }
     sim.queue_char_task(
         idx,

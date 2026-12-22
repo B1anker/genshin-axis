@@ -35,30 +35,41 @@ pub fn init(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension < 1 {
         return;
     }
-    sim.subscribe(EV_REACTION, &format!("dori-a1-reaction-{idx}"), move |sim, ev| {
-        if let Event::Reaction { actor, reaction, .. } = ev {
-            let ok = matches!(
-                reaction.as_str(),
-                "overload"
-                    | "electrocharged"
-                    | "lunarcharged"
-                    | "superconduct"
-                    | "stellar-conduct"
-                    | "quicken"
-                    | "aggravate"
-                    | "crystallize-electro"
-                    | "swirl-electro"
-            );
-            if ok {
+    sim.subscribe(
+        EV_REACTION,
+        &format!("dori-a1-reaction-{idx}"),
+        move |sim, ev| {
+            if let Event::Reaction {
+                actor, reaction, ..
+            } = ev
+            {
+                let ok = matches!(
+                    reaction.as_str(),
+                    "overload"
+                        | "electrocharged"
+                        | "lunarcharged"
+                        | "superconduct"
+                        | "stellar-conduct"
+                        | "quicken"
+                        | "aggravate"
+                        | "crystallize-electro"
+                        | "swirl-electro"
+                );
+                if ok {
+                    dori_a1_try(sim, idx, *actor);
+                }
+            }
+        },
+    );
+    sim.subscribe(
+        EV_HYPERBLOOM,
+        &format!("dori-a1-hb-{idx}"),
+        move |sim, ev| {
+            if let Event::Hyperbloom { actor, .. } = ev {
                 dori_a1_try(sim, idx, *actor);
             }
-        }
-    });
-    sim.subscribe(EV_HYPERBLOOM, &format!("dori-a1-hb-{idx}"), move |sim, ev| {
-        if let Event::Hyperbloom { actor, .. } = ev {
-            dori_a1_try(sim, idx, *actor);
-        }
-    });
+        },
+    );
 }
 
 fn dori_a1_try(sim: &mut Sim, idx: usize, actor: usize) {
@@ -110,7 +121,12 @@ fn after_sales_cb(idx: usize, talent: usize, after_count: usize) -> AttackCallba
         }
         done.set(true);
         let _ = cb;
-        let mut ae = AttackInfo::new(idx, "After-Sales Service Round", tag::ELEMENTAL_ART, Element::Electro);
+        let mut ae = AttackInfo::new(
+            idx,
+            "After-Sales Service Round",
+            tag::ELEMENTAL_ART,
+            Element::Electro,
+        );
         ae.icd_tag = icd_tag::ELEMENTAL_ART;
         ae.icd_group = icd_group::DEFAULT;
         ae.strike_type = StrikeType::Default;
@@ -145,7 +161,12 @@ fn a4_cb(idx: usize, er: f64) -> AttackCallback {
 fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
     let talent = char_talent(sim, idx, 1);
     let travel = *params.get("travel").unwrap_or(&10);
-    let mut ai = AttackInfo::new(idx, "Troubleshooter Shot", tag::ELEMENTAL_ART, Element::Electro);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Troubleshooter Shot",
+        tag::ELEMENTAL_ART,
+        Element::Electro,
+    );
     ai.icd_tag = icd_tag::ELEMENTAL_ART;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -237,7 +258,11 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                     src,
                     heal_bonus,
                 );
-                sim.add_energy(active, "Alcazarzaray's Exactitude: Energy Regen", energy_regen);
+                sim.add_energy(
+                    active,
+                    "Alcazarzaray's Exactitude: Energy Regen",
+                    energy_regen,
+                );
             }),
             120 * i + 11,
         );

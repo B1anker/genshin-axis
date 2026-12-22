@@ -1,6 +1,6 @@
 // Faruzan C0 port: normals, aimed shots (including the Hurricane Arrow and
 // Pressurized Collapse vortex with its particles), skill and burst. A4 is a
-// team-wide OnEnemyHit hook. C6 is omitted (cons=0).
+// team-wide OnEnemyHit hook. C1+ constellations are omitted (cons=0).
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -140,10 +140,10 @@ fn queue_anemo_attack(
     );
 }
 
-fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+fn normal(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
     let n = sim.chars[idx].normal_counter as usize;
     let talent = char_talent(sim, idx, 0);
-    let travel = 10;
+    let travel = params.get("travel").copied().unwrap_or(10);
     let hm = ATTACK_HITMARKS[n];
     let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
     ai.icd_tag = icd_tag::NONE;
@@ -213,7 +213,12 @@ fn queue_anemo_attack_timed(
 
 fn pressurized_collapse(sim: &mut Sim, idx: usize, pos: Point) {
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Pressurized Collapse", tag::ELEMENTAL_ART, Element::Anemo);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Pressurized Collapse",
+        tag::ELEMENTAL_ART,
+        Element::Anemo,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -284,15 +289,17 @@ fn aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
     };
     let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.5)), 0.1, 1.0);
     let cbs: Vec<AttackCallback> = if skill_active && hold == 1 {
-        vec![Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-            if !cb.target_is_enemy {
-                return;
-            }
-            if let Some(e) = sim.enemies.iter().position(|en| en.key == cb.target_key) {
-                let pos = sim.enemies[e].pos;
-                pressurized_collapse(sim, idx, pos);
-            }
-        }))]
+        vec![Rc::new(RefCell::new(
+            move |sim: &mut Sim, cb: &AttackCB| {
+                if !cb.target_is_enemy {
+                    return;
+                }
+                if let Some(e) = sim.enemies.iter().position(|en| en.key == cb.target_key) {
+                    let pos = sim.enemies[e].pos;
+                    pressurized_collapse(sim, idx, pos);
+                }
+            },
+        ))]
     } else {
         Vec::new()
     };
@@ -303,7 +310,12 @@ fn aimed(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
 fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.set_var(idx, "faruzan-hurricane", 1.0);
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Wind Realm of Nasamjnin", tag::ELEMENTAL_ART, Element::Anemo);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Wind Realm of Nasamjnin",
+        tag::ELEMENTAL_ART,
+        Element::Anemo,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -352,7 +364,12 @@ fn apply_burst_buff(sim: &mut Sim, ci: usize, val: f64) {
 
 fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let talent = char_talent(sim, idx, 2);
-    let mut ai = AttackInfo::new(idx, "The Wind's Secret Ways", tag::ELEMENTAL_BURST, Element::Anemo);
+    let mut ai = AttackInfo::new(
+        idx,
+        "The Wind's Secret Ways",
+        tag::ELEMENTAL_BURST,
+        Element::Anemo,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -387,7 +404,14 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                         continue;
                     }
                     if pat.shape.point_in_shape(sim.enemies[e].pos) {
-                        sim.add_enemy_resist_mod(e, "faruzan-q-shred", Element::Anemo, -0.3, 240, true);
+                        sim.add_enemy_resist_mod(
+                            e,
+                            "faruzan-q-shred",
+                            Element::Anemo,
+                            -0.3,
+                            240,
+                            true,
+                        );
                     }
                 }
             }),
@@ -457,7 +481,7 @@ pub fn action(
     params: &HashMap<String, i32>,
 ) -> Result<ActionInfo, String> {
     match action {
-        Action::Attack => normal(sim, idx),
+        Action::Attack => normal(sim, idx, params),
         Action::Aim => aimed(sim, idx, params),
         Action::Skill => skill(sim, idx),
         Action::Burst => burst(sim, idx),

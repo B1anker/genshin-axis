@@ -7,6 +7,7 @@
 //   Dash/Jump are implemented (including Windfavored Dash's Gales of Reverie
 //   proc and the skill-end falling delay).
 // - A1 absorb check inspects enemy auras only (no gadget/player auras).
+// - C1+ constellations are omitted (cons=0 fixtures).
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -418,7 +419,12 @@ fn skill_activate(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.set_var(idx, "wanderer_max_points", 100.0);
     sim.add_task(Box::new(move |sim| deplete_tick(sim, idx)), 6);
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Hanega: Song of the Wind", tag::ELEMENTAL_ART, Element::Anemo);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Hanega: Song of the Wind",
+        tag::ELEMENTAL_ART,
+        Element::Anemo,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -755,14 +761,23 @@ fn dash(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Acti
 fn jump(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let delay = check_for_skill_end(sim, idx);
     if sim.mod_active(idx, SKILL_KEY) {
-        return Ok(ActionInfo::abil(JUMP_FRAMES_E, JUMP_FRAMES_E[SKILL], AnimState::Jump));
+        return Ok(ActionInfo::abil(
+            JUMP_FRAMES_E,
+            JUMP_FRAMES_E[SKILL],
+            AnimState::Jump,
+        ));
     }
     let length = sim.jump_length(idx) + delay;
     let fr = init_abil_slice(length);
     Ok(ActionInfo::abil(fr, length, AnimState::Jump))
 }
 
-pub fn action_stam(sim: &Sim, idx: usize, action: Action, _params: &HashMap<String, i32>) -> Option<f64> {
+pub fn action_stam(
+    sim: &Sim,
+    idx: usize,
+    action: Action,
+    _params: &HashMap<String, i32>,
+) -> Option<f64> {
     if matches!(action, Action::Charge | Action::Dash) && sim.mod_active(idx, SKILL_KEY) {
         return Some(0.0);
     }
@@ -773,18 +788,22 @@ pub fn init(sim: &mut Sim, idx: usize) {
     // C1+ constellations are omitted (cons=0 fixtures).
     sim.set_var(idx, "wanderer_max_points", 100.0);
     sim.set_var(idx, "wanderer_a4_prob", 0.16);
-    sim.subscribe(EV_STATE_CHANGE, &format!("wanderer-onremoved-{idx}"), move |sim, ev| {
-        if let Event::StateChange { prev, next } = ev {
-            if *prev == AnimState::Burst
-                && *next == AnimState::Swap
-                && sim.active == idx
-                && sim.mod_active(idx, SKILL_KEY)
-                && sim.ivar(idx, "wanderer_points") <= 0
-            {
-                skill_end_routine(sim, idx);
+    sim.subscribe(
+        EV_STATE_CHANGE,
+        &format!("wanderer-onremoved-{idx}"),
+        move |sim, ev| {
+            if let Event::StateChange { prev, next } = ev {
+                if *prev == AnimState::Burst
+                    && *next == AnimState::Swap
+                    && sim.active == idx
+                    && sim.mod_active(idx, SKILL_KEY)
+                    && sim.ivar(idx, "wanderer_points") <= 0
+                {
+                    skill_end_routine(sim, idx);
+                }
             }
-        }
-    });
+        },
+    );
 }
 
 pub fn action(

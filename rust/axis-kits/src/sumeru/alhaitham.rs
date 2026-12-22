@@ -45,16 +45,13 @@ const ATTACK_DEFHALT: [&[bool]; 5] = [&[true], &[true], &[false, true], &[false]
 
 fn set_mirrors(sim: &mut Sim, idx: usize, count: i32) {
     sim.set_var(idx, "mirrors", count as f64);
-    if count > 0 {
-        sim.infusions[idx] = Some(Infusion {
-            key: "alhaitham-mirrors".to_string(),
-            ele: Element::Dendro,
-            tags: vec![tag::NORMAL, tag::PLUNGE, tag::EXTRA],
-            expiry: -1.0,
-            ignore_override: false,
-});
-    } else {
-        sim.infusions[idx] = None;
+}
+
+pub fn snapshot(sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+    if sim.ivar(idx, "mirrors") > 0
+        && matches!(ai.attack_tag, tag::NORMAL | tag::PLUNGE | tag::EXTRA)
+    {
+        ai.element = Element::Dendro;
     }
 }
 
@@ -72,7 +69,10 @@ fn mirror_loss(sim: &mut Sim, idx: usize, src: i32, consumed: i32) {
     let new_count = (count - consumed).max(0);
     set_mirrors(sim, idx, new_count);
     if new_count > 0 {
-        sim.add_task(Box::new(move |sim| mirror_loss(sim, idx, src, 1)), MIRROR_INTERVAL);
+        sim.add_task(
+            Box::new(move |sim| mirror_loss(sim, idx, src, 1)),
+            MIRROR_INTERVAL,
+        );
     }
 }
 
@@ -83,14 +83,20 @@ fn mirror_gain(sim: &mut Sim, idx: usize, generated: i32) {
     if sim.ivar(idx, "mirrors") == 0 {
         let src = sim.f;
         sim.set_var(idx, "last_infusion_src", src as f64);
-        sim.add_task(Box::new(move |sim| mirror_loss(sim, idx, src, 1)), MIRROR_INTERVAL);
+        sim.add_task(
+            Box::new(move |sim| mirror_loss(sim, idx, src, 1)),
+            MIRROR_INTERVAL,
+        );
     }
     let count = sim.ivar(idx, "mirrors") + generated;
     if count > 3 {
         let f = sim.f;
         if f != sim.ivar(idx, "last_infusion_src") {
             sim.set_var(idx, "last_infusion_src", f as f64);
-            sim.add_task(Box::new(move |sim| mirror_loss(sim, idx, f, 1)), MIRROR_INTERVAL);
+            sim.add_task(
+                Box::new(move |sim| mirror_loss(sim, idx, f, 1)),
+                MIRROR_INTERVAL,
+            );
         }
         set_mirrors(sim, idx, 3);
         return;
@@ -110,14 +116,21 @@ fn projection_cb(idx: usize) -> AttackCallback {
         if mirrors == 0 {
             return;
         }
-        if cb.attack_tag != tag::NORMAL && cb.attack_tag != tag::EXTRA && cb.attack_tag != tag::PLUNGE {
+        if cb.attack_tag != tag::NORMAL
+            && cb.attack_tag != tag::EXTRA
+            && cb.attack_tag != tag::PLUNGE
+        {
             return;
         }
         if !cb.target_is_enemy {
             return;
         }
         let snapshot_timing = [20, 22, 26][(mirrors - 1) as usize];
-        let strike_type = if mirrors == 3 { StrikeType::Spear } else { StrikeType::Slash };
+        let strike_type = if mirrors == 3 {
+            StrikeType::Spear
+        } else {
+            StrikeType::Slash
+        };
         let talent = char_talent(sim, idx, 1);
         let mut ai = AttackInfo::new(
             idx,
@@ -138,18 +151,38 @@ fn projection_cb(idx: usize) -> AttackCallback {
                 &[32, 41, 51],
             ),
             2 => {
-                let hm: &'static [i32] = if sim.rng.float64() < 0.5 { &[26, 35] } else { &[28, 37] };
-                (sim.pat_circle_fan_on_player(Some(Point::new(0.0, -0.1)), 5.5, 180.0), hm)
+                let hm: &'static [i32] = if sim.rng.float64() < 0.5 {
+                    &[26, 35]
+                } else {
+                    &[28, 37]
+                };
+                (
+                    sim.pat_circle_fan_on_player(Some(Point::new(0.0, -0.1)), 5.5, 180.0),
+                    hm,
+                )
             }
             _ => {
-                let hm: &'static [i32] = if sim.rng.float64() < 0.5 { &[40] } else { &[39] };
+                let hm: &'static [i32] = if sim.rng.float64() < 0.5 {
+                    &[40]
+                } else {
+                    &[39]
+                };
                 (sim.pat_box_on_player(None, 7.0, 3.0), hm)
             }
         };
 
         for i in 0..mirrors as usize {
             let hm = hitmarks[i];
-            let pc = particle_cb("alhaitham", Element::Dendro, "alhaitham-particle-icd", 90, true, 1.0, 0.0, 0.0);
+            let pc = particle_cb(
+                "alhaitham",
+                Element::Dendro,
+                "alhaitham-particle-icd",
+                90,
+                true,
+                1.0,
+                0.0,
+                0.0,
+            );
             sim.queue_attack(ai.clone(), ap.clone(), snapshot_timing, hm, vec![pc]);
         }
         sim.add_status(idx, "alhaitham-projection-icd", 96, true);
@@ -161,7 +194,11 @@ fn a1_cb(idx: usize) -> AttackCallback {
         if !cb.target_is_enemy {
             return;
         }
-        let active = sim.statuses.get("alhaitham-a1-icd").map(|s| s.expiry > sim.f).unwrap_or(false);
+        let active = sim
+            .statuses
+            .get("alhaitham-a1-icd")
+            .map(|s| s.expiry > sim.f)
+            .unwrap_or(false);
         if active {
             return;
         }
@@ -184,7 +221,9 @@ fn pat_circle_on_primary_with_offset(sim: &Sim, offset: Option<Point>, r: f64) -
 pub fn init(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension >= 4 {
         let amount: AttackFn = Box::new(|sim, ci, ai, _target, _is_enemy| {
-            if ai.attack_tag != tag::ELEMENTAL_BURST && ai.icd_group != icd_group::ALHAITHAM_PROJECTION_ATTACK {
+            if ai.attack_tag != tag::ELEMENTAL_BURST
+                && ai.icd_group != icd_group::ALHAITHAM_PROJECTION_ATTACK
+            {
                 return None;
             }
             let mut st = new_stats();
@@ -208,7 +247,11 @@ pub fn init(sim: &mut Sim, idx: usize) {
 fn normal(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let n = sim.chars[idx].normal_counter as usize;
     let talent = char_talent(sim, idx, 0);
-    let strike = if n == 1 { StrikeType::Spear } else { StrikeType::Slash };
+    let strike = if n == 1 {
+        StrikeType::Spear
+    } else {
+        StrikeType::Slash
+    };
     for (i, &hm) in ATTACK_HITMARKS[n].iter().enumerate() {
         let mut ai = AttackInfo::new(idx, &format!("Normal {n}"), tag::NORMAL, Element::Physical);
         ai.icd_tag = icd_tag::NORMAL_ATTACK;
@@ -266,14 +309,28 @@ fn charge(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
     let hold = *params.get("hold").unwrap_or(&0) == 1;
     let talent = char_talent(sim, idx, 1);
-    let (hitmark, mirror_delay, offset, abil, frames, can_queue): (i32, i32, f64, &str, [i32; FRAMES_LEN], i32) = if hold {
+    let (hitmark, mirror_delay, offset, abil, frames, can_queue): (
+        i32,
+        i32,
+        f64,
+        &str,
+        [i32; FRAMES_LEN],
+        i32,
+    ) = if hold {
         let mut fr = init_abil_slice(87);
         fr[ATTACK] = 86;
         fr[LOW_PLUNGE] = 35;
         fr[SKILL] = 80;
         fr[WALK] = 86;
         fr[SWAP] = 85;
-        (28, 23, 2.0, "Universality: An Elaboration on Form (Hold)", fr, 35)
+        (
+            28,
+            23,
+            2.0,
+            "Universality: An Elaboration on Form (Hold)",
+            fr,
+            35,
+        )
     } else {
         let mut fr = init_abil_slice(44);
         fr[ATTACK] = 27;
@@ -284,13 +341,16 @@ fn skill(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
         fr[SWAP] = 36;
         (19, 15, 1.0, "Universality: An Elaboration on Form", fr, 27)
     };
-    sim.add_task(Box::new(move |sim| {
-        if sim.ivar(idx, "mirrors") == 0 {
-            mirror_gain(sim, idx, 2);
-        } else {
-            mirror_gain(sim, idx, 1);
-        }
-    }), mirror_delay);
+    sim.add_task(
+        Box::new(move |sim| {
+            if sim.ivar(idx, "mirrors") == 0 {
+                mirror_gain(sim, idx, 2);
+            } else {
+                mirror_gain(sim, idx, 1);
+            }
+        }),
+        mirror_delay,
+    );
     let mut ai = AttackInfo::new(idx, abil, tag::ELEMENTAL_ART, Element::Dendro);
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
@@ -332,12 +392,16 @@ fn burst(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let last_src = sim.ivar(idx, "last_infusion_src");
     let generated = 3 - mirrors;
     mirror_loss(sim, idx, last_src, mirrors);
-    sim.queue_char_task(idx, Box::new(move |sim| {
-        if sim.active != idx {
-            return;
-        }
-        mirror_gain(sim, idx, generated);
-    }), 184);
+    sim.queue_char_task(
+        idx,
+        Box::new(move |sim| {
+            if sim.active != idx {
+                return;
+            }
+            mirror_gain(sim, idx, generated);
+        }),
+        184,
+    );
     let mut fr = init_abil_slice(91);
     fr[ATTACK] = 88;
     fr[SKILL] = 89;

@@ -47,22 +47,30 @@ pub fn init(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "layla-shoot-src", -1.0);
     sim.set_var(idx, "layla-particle-switch", 0.0);
     sim.set_var(idx, "layla-a1-stacks", 0.0);
-    sim.subscribe(EV_SKILL, &format!("layla-stars-skill-{idx}"), move |sim, _ev| {
-        if shield_active(sim, idx) {
-            add_night_stars(sim, idx, 2, NightStarIcd::Skill);
-        }
-    });
-    sim.subscribe(EV_SHIELD_BREAK, &format!("layla-shield-break-{idx}"), move |sim, ev| {
-        if let Event::ShieldBreak { typ } = ev {
-            if *typ == shield_type::LAYLA_SKILL {
-                if sim.ivar(idx, "layla-shooting") == 0 {
-                    sim.set_var(idx, "layla-stars", 0.0);
-                }
-                sim.set_var(idx, "layla-a1-stacks", 0.0);
-                sim.shield_bonus_mods.retain(|m| m.key != "layla-a1");
+    sim.subscribe(
+        EV_SKILL,
+        &format!("layla-stars-skill-{idx}"),
+        move |sim, _ev| {
+            if shield_active(sim, idx) {
+                add_night_stars(sim, idx, 2, NightStarIcd::Skill);
             }
-        }
-    });
+        },
+    );
+    sim.subscribe(
+        EV_SHIELD_BREAK,
+        &format!("layla-shield-break-{idx}"),
+        move |sim, ev| {
+            if let Event::ShieldBreak { typ } = ev {
+                if *typ == shield_type::LAYLA_SKILL {
+                    if sim.ivar(idx, "layla-shooting") == 0 {
+                        sim.set_var(idx, "layla-stars", 0.0);
+                    }
+                    sim.set_var(idx, "layla-a1-stacks", 0.0);
+                    sim.shield_bonus_mods.retain(|m| m.key != "layla-a1");
+                }
+            }
+        },
+    );
 }
 
 fn shield_active(sim: &Sim, _idx: usize) -> bool {
@@ -87,7 +95,11 @@ fn refresh_a1_shield_mod(sim: &mut Sim, idx: usize) {
 fn create_or_refresh_shield(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 1);
     if sim.shield_of_type(shield_type::LAYLA_SKILL).is_some() {
-        if let Some(sh) = sim.shields.iter_mut().find(|s| s.typ == shield_type::LAYLA_SKILL) {
+        if let Some(sh) = sim
+            .shields
+            .iter_mut()
+            .find(|s| s.typ == shield_type::LAYLA_SKILL)
+        {
             sh.expiry = sim.f + 12 * 60;
         }
     } else {
@@ -127,7 +139,11 @@ fn closest_enemy_point_circle(sim: &Sim, center: Point, radius: f64) -> Option<u
 
 fn make_particle_cb(sim: &mut Sim, idx: usize) -> AttackCallback {
     let sw = sim.ivar(idx, "layla-particle-switch");
-    sim.set_var(idx, "layla-particle-switch", if sw == 0 { 1.0 } else { 0.0 });
+    sim.set_var(
+        idx,
+        "layla-particle-switch",
+        if sw == 0 { 1.0 } else { 0.0 },
+    );
     let key = if sw == 0 {
         "layla-particle-icd-1"
     } else {
@@ -240,7 +256,9 @@ fn shoot_stars(sim: &mut Sim, idx: usize, src: i32, last: Option<usize>, pcb: At
             Some(e) => {
                 let pcb2 = pcb.clone();
                 sim.add_task(
-                    Box::new(move |sim: &mut Sim| shoot_stars(sim, idx, src, Some(e), pcb2.clone())),
+                    Box::new(move |sim: &mut Sim| {
+                        shoot_stars(sim, idx, src, Some(e), pcb2.clone())
+                    }),
                     30,
                 );
                 return;
@@ -354,7 +372,12 @@ fn charge(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 
 fn skill(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Nights of Formal Focus", tag::ELEMENTAL_ART, Element::Cryo);
+    let mut ai = AttackInfo::new(
+        idx,
+        "Nights of Formal Focus",
+        tag::ELEMENTAL_ART,
+        Element::Cryo,
+    );
     ai.icd_tag = icd_tag::NONE;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
@@ -405,15 +428,16 @@ fn burst(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<Act
                     None => return,
                 };
                 let done = Rc::new(Cell::new(false));
-                let cb: AttackCallback = Rc::new(RefCell::new(move |sim: &mut Sim, _cb: &AttackCB| {
-                    if done.get() {
-                        return;
-                    }
-                    done.set(true);
-                    if shield_active(sim, idx) {
-                        add_night_stars(sim, idx, 1, NightStarIcd::Burst);
-                    }
-                }));
+                let cb: AttackCallback =
+                    Rc::new(RefCell::new(move |sim: &mut Sim, _cb: &AttackCB| {
+                        if done.get() {
+                            return;
+                        }
+                        done.set(true);
+                        if shield_active(sim, idx) {
+                            add_night_stars(sim, idx, 1, NightStarIcd::Burst);
+                        }
+                    }));
                 let enemy_pos = sim.enemies[enemy].pos;
                 let dir = calc_direction(sim.player_pos, enemy_pos);
                 let pat = AttackPattern::new_circle(enemy_pos, 1.5, dir, 360.0);
