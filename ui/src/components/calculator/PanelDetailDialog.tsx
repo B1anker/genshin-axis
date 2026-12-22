@@ -8,38 +8,41 @@ import { Avatar, GearImage, compactName } from '@/components/common/GenshinMedia
 import { coverage } from '@public/mechanics.ts'
 import { bonusText, combatSkills } from '@public/talent-editor.ts'
 import { talentBonuses } from '@public/talents.ts'
-import { elementNames, fmt } from '@public/ui.ts'
+import { fmt } from '@public/ui.ts'
+import { localizeElement, useLocale, useT } from '@/lib/i18n'
 
-const names = {
-  hp: '生命值',
-  atk: '攻击力',
-  def: '防御力',
-  'hp%': '生命值',
-  'atk%': '攻击力',
-  'def%': '防御力',
-  base_hp: '基础生命',
-  base_atk: '基础攻击',
-  base_def: '基础防御',
-  em: '元素精通',
-  er: '元素充能效率',
-  cr: '暴击率',
-  cd: '暴击伤害',
-  heal: '治疗加成',
-  'dmg%': '通用伤害加成',
-  'atkspd%': '攻击速度加成',
-  'phys%': '物理伤害加成',
-}
 const damageKeys = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].map((e) => e + '%')
-for (const key of damageKeys) names[key] = elementNames[key.slice(0, -1)] + '元素伤害加成'
 
 const isRate = (k) => k.endsWith('%') || ['er', 'cr', 'cd', 'heal'].includes(k)
 const percent = (v) => (v * 100).toFixed(1) + '%'
 const show = (k, v) => (isRate(k) ? percent(v) : fmt(v))
 const signed = (k, v) =>
   (v > 0 ? '+' : '') + (isRate(k) ? Number((v * 100).toFixed(2)) + '%' : Number(v.toFixed(2)).toLocaleString('en-US'))
-const fullName = (k) => (k === 'hp' ? '生命值上限' : names[k])
 
 export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, panels, db, onEditMember }) {
+  const [locale] = useLocale()
+  const t = useT()
+  const names: Record<string, string> = {
+    hp: t('stat.hp'),
+    atk: t('stat.atk'),
+    def: t('stat.def'),
+    'hp%': t('stat.hp'),
+    'atk%': t('stat.atk'),
+    'def%': t('stat.def'),
+    base_hp: t('stat.baseHp'),
+    base_atk: t('stat.baseAtk'),
+    base_def: t('stat.baseDef'),
+    em: t('stat.em'),
+    er: t('stat.er'),
+    cr: t('stat.cr'),
+    cd: t('stat.cd'),
+    heal: t('stat.heal'),
+    'dmg%': t('stat.dmgAll'),
+    'atkspd%': t('stat.atkspd'),
+    'phys%': t('stat.physDmg'),
+  }
+  for (const key of damageKeys) names[key] = t('stat.elemDmg', { elem: localizeElement(key.slice(0, -1), locale) })
+  const fullName = (k: string) => (k === 'hp' ? t('stat.hpMax') : names[k])
   const [selected, setIndex] = useState<number>()
   const index = selected ?? initialIndex ?? 0
   const detail = useCatalogPart(db.partsPath, open && team?.[index] && panels?.length ? 'char-' + team[index].id : '')
@@ -64,7 +67,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
   const warnings = coverage(members).warnings
   const dmgKey = c.element + '%'
   const dmgFields = [dmgKey, ...damageKeys.filter((k) => k !== dmgKey), 'phys%', 'dmg%', 'atkspd%']
-  const talentTypes = ['普通攻击', '元素战技', '元素爆发']
+  const talentTypes = [t('panel.talentNormal'), t('panel.talentSkill'), t('panel.talentBurst')]
 
   const renderFields = (keys) => (
     <dl className="mt-1.5 grid grid-cols-1 gap-x-7 text-[13px] sm:grid-cols-2">
@@ -95,7 +98,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,680px)]">
         <DialogHeader>
-          <DialogTitle>{c.name} · 初始面板</DialogTitle>
+          <DialogTitle>{t('panel.title', { name: c.name })}</DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-4 pt-4">
           <div className="grid grid-cols-4 gap-1.5">
@@ -105,7 +108,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                 <button
                   key={m.id}
                   type="button"
-                  aria-label={`查看${m.name}初始面板`}
+                  aria-label={t('card.viewPanelAria', { name: m.name })}
                   aria-pressed={pressed}
                   onClick={() => setIndex(i)}
                   className={cn(
@@ -125,11 +128,11 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#455e71]">
             <strong className="text-foreground">
-              Lv.{c.level} · {c.cons} 命
+              Lv.{c.level} · {t('card.consShort', { cons: c.cons })}
             </strong>
             <span className="flex items-center gap-1.5">
               <GearImage item={weapon} className="!w-6.5 rounded-md" />
-              {weapon?.name} Lv.{c.weaponLevel} · 精炼 {c.refine}
+              {t('panel.weaponInfo', { name: weapon?.name ?? '', lvl: c.weaponLevel, refine: c.refine })}
             </span>
             {sets.length ? (
               sets.map((set) => (
@@ -139,20 +142,20 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                 </span>
               ))
             ) : (
-              <span>无套装加成</span>
+              <span>{t('panel.noSetBonus')}</span>
             )}
           </div>
 
           <div className="rounded-xl bg-muted/85 px-4 py-3.5">
             <div className="flex items-center">
-              <h3 className="text-[15px] font-semibold">基础属性</h3>
+              <h3 className="text-[15px] font-semibold">{t('panel.baseStats')}</h3>
               <span className="ml-auto text-xs text-muted-foreground">
-                基础值 <i className="not-italic text-primary">+ 加成</i>
+                {t('panel.baseLabel')} <i className="not-italic text-primary">{t('panel.bonusLabel')}</i>
               </span>
             </div>
             {renderFields(mainKeys)}
             <div className="flex items-center gap-2 pt-2.5 text-xs text-[#4f6476]">
-              <span>当前生命值</span>
+              <span>{t('panel.currentHp')}</span>
               <strong className="ml-auto text-foreground">
                 {fmt(p.currentHP)} / {fmt(s.hp)}
               </strong>
@@ -173,25 +176,24 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                 {label} <b className="text-foreground">Lv.{p.levels[i]}</b>
                 {bonuses[i].length > 0 && (
                   <small className="mt-0.5 block text-[11px] text-primary">
-                    基础 {c.talents[i]} · {bonusText(bonuses[i], members)}
+                    {t('panel.talentBase', { lvl: c.talents[i], bonus: bonusText(bonuses[i], members) })}
                   </small>
                 )}
               </div>
             ))}
           </div>
 
-          <p className="text-xs text-muted-foreground">天赋等级含命座与队友加成。技能倍率在出招时结算。</p>
+          <p className="text-xs text-muted-foreground">{t('panel.talentNote')}</p>
 
           <div>
-            <h3 className="text-[15px] font-semibold mb-1">伤害与攻速加成</h3>
+            <h3 className="text-[15px] font-semibold mb-1">{t('panel.dmgAndSpeed')}</h3>
             {renderFields(dmgFields)}
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-[15px] font-semibold">开场属性来源</h3>
+            <h3 className="text-[15px] font-semibold">{t('panel.sourcesTitle')}</h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              {members[0].name}
-              在前台，尚未行动。攻击白值包含武器。下列加成已计入上方面板，需出招、命中或触发反应的效果另算。
+              {t('panel.sourcesNote', { name: members[0].name })}
             </p>
             {warnings.map((w, i) => (
               <p key={i} className="text-xs text-destructive">
@@ -225,7 +227,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
             }}
           >
             <Pencil className="size-3.5" />
-            编辑配装
+            {t('panel.editBuild')}
           </Button>
         </DialogFooter>
       </DialogContent>

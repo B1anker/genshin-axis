@@ -6,40 +6,34 @@ import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/input'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { damageFormula, number } from '@public/hit-formula.ts'
-
-const states = {
-  match: '复算一致',
-  mismatch: '存在差异',
-  partial: '部分复算',
-  missing: '记录不足',
-}
+import { getLocale, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 const shortFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const coeffFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 4 })
 const amount = (n) => (Number.isFinite(n) ? shortFmt.format(n) : '—')
 const display = (n) => (Number.isFinite(n) ? number(n) : '—')
 const pct = (n) => number(n * 100) + '%'
-const attributes = {
-  hp: '生命上限',
-  atk: '攻击力',
-  def: '防御力',
-  em: '元素精通',
-  heal: '累计治疗量',
-}
 const signed = (n, isPercent) => (n > 0 ? '+' : '') + (isPercent ? pct(n) : number(n))
 const factorText = ({ op, operand }) => op + (op === '×' ? coeffFmt : shortFmt).format(operand.value)
 
 function sourceMath(f) {
   if (!f) return ''
+  const locale = getLocale()
   const count =
-    f.stacks == null ? '' : (f.unit === '精炼' ? '精' + number(f.stacks) : number(f.stacks) + ' 战意') + ' × '
+    f.stacks == null
+      ? ''
+      : (f.unit === '精炼'
+          ? translate(locale, 'formula.stack.refine', { n: number(f.stacks) })
+          : translate(locale, 'formula.stack.fightingSpirit', { n: number(f.stacks) })) + ' × '
   const rate = pct(f.rate)
-  if (f.stat) return `${number(f.value)} ${attributes[f.stat]} × ${count}${rate}`
+  if (f.stat) return `${number(f.value)} ${translate(locale, `formula.attr.${f.stat}`)} × ${count}${rate}`
   const sum = count + rate + (f.extra ? ' + ' + pct(f.extra) : '')
   return f.factor === 1 ? sum : `(${sum}) × ${number(f.factor)}`
 }
 
 export function FormulaPreviewLine({ hit, names, onDetail }: { hit: any; names: any; onDetail?: () => void }) {
+  const t = useT()
   const r: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const compact = r.stages
     .reduce((v, s) => (s.op === '+' ? '(' + v + ' ' + factorText(s) + ')' : v + ' ' + factorText(s)), '')
@@ -53,10 +47,10 @@ export function FormulaPreviewLine({ hit, names, onDetail }: { hit: any; names: 
           onClick={onDetail}
           className="shrink-0 cursor-pointer font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
         >
-          查看公式 ›
+          {t('formula.previewBtn')}
         </button>
       ) : (
-        <b className="shrink-0 font-semibold text-primary">点击展开公式</b>
+        <b className="shrink-0 font-semibold text-primary">{t('formula.previewHint')}</b>
       )}
       <span className="min-w-0 break-all">{math}</span>
     </div>
@@ -256,6 +250,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
 }
 
 export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
+  const t = useT()
   const r: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const defaultStage = useMemo(
     () =>
@@ -312,19 +307,19 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
       )}
     >
       <div className="flex flex-wrap items-center gap-2.5">
-        <b className="text-[15px] font-semibold">伤害公式 · {r.title}</b>
-        <Badge variant={issue ? 'warning' : 'default'}>{states[r.status]}</Badge>
+        <b className="text-[15px] font-semibold">{t('formula.title', { title: r.title })}</b>
+        <Badge variant={issue ? 'warning' : 'default'}>{t(`formula.state.${r.status}`)}</Badge>
         {r.raw && (
           <Button variant="outline" size="xs" onClick={handleCopy} className="ml-auto text-primary">
             {copyState === 'copied' ? (
               <>
                 <Check className="size-3.5" />
-                已复制
+                {t('formula.copied')}
               </>
             ) : (
               <>
                 <Copy className="size-3.5" />
-                {copyState === 'manual' ? '请手动复制' : '复制算式'}
+                {copyState === 'manual' ? t('formula.copyManual') : t('formula.copy')}
               </>
             )}
           </Button>
@@ -333,20 +328,18 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
 
       <div className="mt-1 mb-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-[#5a7180]">
         <b
-          title={`逐项复算 ${display(r.value)}`}
+          title={t('formula.recalcTitle', { val: display(r.value) })}
           className={cn('text-2xl font-bold tracking-tight', issue ? 'text-[#a54d16]' : 'text-primary')}
         >
           {amount(r.value)}
         </b>
-        <span>
-          引擎记录 {display(r.recorded)}　差值 {display(delta)}
-        </span>
-        {r.raw && <span className="sm:ml-auto">悬停或点选数字，查看对应步骤和来源</span>}
+        <span>{t('formula.recorded', { recorded: display(r.recorded), delta: display(delta) })}</span>
+        {r.raw && <span className="sm:ml-auto">{t('formula.interactHint')}</span>}
       </div>
 
       {r.differences.map((d, i) => (
         <div key={i} className="my-1.5 text-xs text-[#a54d16]">
-          {d.label} · 复算 {display(d.value)}，引擎 {display(d.logged)}
+          {t('formula.diff', { label: d.label, val: display(d.value), logged: display(d.logged) })}
         </div>
       ))}
       {r.limits.map((l, i) => (
@@ -390,8 +383,8 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
           <div className="my-3.5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(250px,37%)_minmax(0,1fr)] items-start">
             <div className="space-y-1">
               <div className="flex justify-between px-2.5 pb-1 text-xs text-[#536d7b]">
-                <span>计算步骤</span>
-                <span>该步结算后</span>
+                <span>{t('formula.col.step')}</span>
+                <span>{t('formula.col.after')}</span>
               </div>
               {r.stages.map(({ label, op, operand, after }, i) => {
                 const selected = i === selectedStage
@@ -473,7 +466,7 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
           <Collapsible open={rawOpen} onOpenChange={setRawOpen} className="mt-2">
             <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-primary hover:underline">
               <ChevronDown className={cn('size-3.5 transition-transform', rawOpen && 'rotate-180')} />
-              完整代入过程与未舍入算式
+              {t('formula.rawToggle')}
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 space-y-2 text-xs text-[#506a7c]">
               <div className="font-medium text-foreground/90">{r.symbolic}</div>
@@ -496,14 +489,14 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
               </div>
               <Textarea
                 ref={textareaRef}
-                aria-label="完整数值算式"
+                aria-label={t('formula.rawAria')}
                 rows={3}
                 readOnly
                 spellCheck={false}
                 value={r.raw}
                 onClick={(e) => e.currentTarget.select()}
               />
-              <div>图中数字已简写，复算与复制使用未舍入的数值。可直接粘贴到表格。</div>
+              <div>{t('formula.rawNote')}</div>
             </CollapsibleContent>
           </Collapsible>
         </>

@@ -1,6 +1,8 @@
 import { RotateCcw } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 
 /** Only the highest tier (C6) gets the multicolour blue → violet fill. */
 export const CS_MAX_GRADIENT = 'linear-gradient(90deg, #1b3fd9 0%, #2f5bf2 38%, #7550ff 72%, #a855f7 100%)'
@@ -76,9 +78,11 @@ export function ConstellationSlider({
   headerExtra,
   disabled = false,
   className,
-  'aria-label': ariaLabel = '命座等级',
+  'aria-label': ariaLabel,
   onValueChange,
 }: ConstellationSliderProps) {
+  const t = useT()
+  const resolvedAriaLabel = ariaLabel ?? t('cs.ariaLabel')
   const rangeId = useId()
   const maxIndex = Math.max(0, max)
   const safeVal = maxIndex === 0 ? 0 : Math.max(0, Math.min(maxIndex, Number.isFinite(value) ? value : 0))
@@ -105,7 +109,7 @@ export function ConstellationSlider({
   const accent = atMaxTier ? `color-mix(in srgb, ${baseAccent} 70%, var(--foreground))` : 'var(--primary)'
   const fillGradient = constellationFillGradient(safeVal, maxIndex)
   const energy = constellationMotionEnergy(progress)
-  const displayTitle = activeLabel ?? (maxIndex === 0 ? '暂无命座' : `${safeVal} 命`)
+  const displayTitle = activeLabel ?? (maxIndex === 0 ? t('cs.none') : t('cs.level', { n: safeVal }))
   const stopCount = maxIndex + 1
   const stops = Array.from({ length: stopCount }, (_, i) => i)
   const thumbPosition = `${progress * 100}%`
@@ -121,7 +125,7 @@ export function ConstellationSlider({
       <div className="flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1">
         <div className="flex min-w-0 flex-[1_1_6rem] items-center gap-2">
           <label htmlFor={rangeId} className="shrink-0 text-[13px] font-medium">
-            命座
+            {t('cs.label')}
           </label>
           <span
             key={`cs-title-${safeVal}`}
@@ -136,8 +140,8 @@ export function ConstellationSlider({
           {headerExtra}
           <button
             type="button"
-            aria-label="重置为 0 命"
-            title="重置为 0 命"
+            aria-label={t('cs.resetAria')}
+            title={t('cs.resetAria')}
             disabled={isDisabled || safeVal === 0}
             onClick={() => onValueChange(0)}
             className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-35"
@@ -241,7 +245,7 @@ export function ConstellationSlider({
           step={1}
           value={safeVal}
           disabled={isDisabled}
-          aria-label={ariaLabel}
+          aria-label={resolvedAriaLabel}
           aria-valuetext={displayTitle}
           onChange={(e) => {
             const next = Number(e.target.value)
@@ -280,7 +284,7 @@ export function ConstellationSlider({
                 )}
                 style={active ? { color: accent } : undefined}
               >
-                {level}命
+                {t('card.consShort', { cons: level })}
               </button>
             )
           })}

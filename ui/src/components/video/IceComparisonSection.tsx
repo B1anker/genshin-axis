@@ -7,6 +7,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { sameTrials } from '@public/video-comparison.ts'
 import { fmt } from '@public/ui.ts'
+import { useT } from '@/lib/i18n'
+import '@/lib/locales/audit'
 
 const diff = (v, base) => (v / base - 1) * 100
 const pct = (v) => (v > 0 ? '+' : '') + v.toFixed(2) + '%'
@@ -20,6 +22,7 @@ function DeviationSpan({ dps, actual }) {
 }
 
 export function IceComparisonSection({ team, batch, energy, policy }) {
+  const t = useT()
   const [detailOpen, setDetailOpen] = useState(false)
   const [missOpen, setMissOpen] = useState(false)
 
@@ -27,7 +30,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
   if (energy === 'loading') {
     return (
       <Card className="p-5">
-        <p className="text-xs text-muted-foreground">正在核对固定轴和动态轴…</p>
+        <p className="text-xs text-muted-foreground">{t('audit.ice.loading')}</p>
       </Card>
     )
   }
@@ -64,7 +67,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
       </div>
       <b className={kind === 'now' ? 'text-primary' : ''}>{fmt(dps)}</b>
       {kind === 'real' ? (
-        <span className="text-muted-foreground">基准</span>
+        <span className="text-muted-foreground">{t('audit.common.baseline')}</span>
       ) : (
         <DeviationSpan dps={dps} actual={actual} />
       )}
@@ -84,8 +87,8 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
     ? Object.entries<number>(policy.adaptive.counts)
         .filter(([q, cnt]) => Number(q) < 6 && cnt > 0)
         .sort(([a], [b]) => Number(b) - Number(a))
-        .map(([q, cnt]) => `${cnt} 场 ${q} 次`)
-        .join('、')
+        .map(([q, cnt]) => t('audit.ice.remainingItem', { cnt, q }))
+        .join(t('audit.common.listSep'))
     : ''
 
   const validated =
@@ -96,89 +99,97 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] text-[13px]">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[17px] font-semibold">全队 DPS</h2>
+            <h2 className="text-[17px] font-semibold">{t('audit.common.teamDps')}</h2>
             <span className="ml-auto text-xs text-muted-foreground">
-              {team.duration} 秒 · 同配装 · {dynamic ? '各 ' : ''}
-              {count} 场自然暴击
+              {t(dynamic ? 'audit.ice.metaEach' : 'audit.ice.metaSingle', { duration: team.duration, count })}
             </span>
           </div>
           <div className="flex flex-wrap items-baseline gap-x-3 text-primary font-semibold">
-            <span>{dynamic ? '动态' : '固定'}轴均值</span>
+            <span>{t(dynamic ? 'audit.ice.adaptiveMean' : 'audit.ice.fixedMean')}</span>
             <strong className="text-3xl font-bold tracking-tight">{fmt(primary.meanDps)}</strong>
             <span className="text-muted-foreground font-normal">
               {dynamic ? (
-                `较固定轴 ${pct(diff(dynamic.meanDps, fixed.meanDps))}`
+                t('audit.ice.vsFixed', { pct: pct(diff(dynamic.meanDps, fixed.meanDps)) })
               ) : (
                 <>
-                  较实机 <DeviationSpan dps={primary.meanDps} actual={actual} />
+                  {t('audit.ice.vsLive')} <DeviationSpan dps={primary.meanDps} actual={actual} />
                 </>
               )}
             </span>
           </div>
 
           <div className="grid grid-cols-[64px_1fr_65px_67px_76px] gap-2.5 text-right text-xs text-muted-foreground">
-            <span className="text-left">手法</span>
+            <span className="text-left">{t('audit.ice.colRotation')}</span>
             <span />
             <span>DPS</span>
-            <span>较实机</span>
-            <span>冰神 6 Q</span>
+            <span>{t('audit.ice.vsLive')}</span>
+            <span>{t('audit.ice.colArchon6Q')}</span>
           </div>
-          {renderCompareRow('实机录像', actual, '1 / 1', 'real')}
-          {renderCompareRow('固定轴', fixed.meanDps, `${fixedSix} / ${count}`, 'old')}
-          {dynamic && renderCompareRow('动态轴', dynamic.meanDps, `${six(dynamic)} / ${count}`, 'now')}
+          {renderCompareRow(t('audit.ice.rowLive'), actual, '1 / 1', 'real')}
+          {renderCompareRow(t('audit.ice.rowFixed'), fixed.meanDps, `${fixedSix} / ${count}`, 'old')}
+          {dynamic &&
+            renderCompareRow(t('audit.ice.rowAdaptive'), dynamic.meanDps, `${six(dynamic)} / ${count}`, 'now')}
 
           {paired ? (
             <>
               <p className="pt-1 leading-relaxed text-muted-foreground">
-                动态轴较固定轴 <b className="text-foreground">{signed(paired.gainedDps)} DPS</b>
-                。原来少开 Q 的 {count - six(policy.baseline)} 场中有 {paired.recovered} 场补到 6 次，原来开满的{' '}
-                {six(policy.baseline)} 场{paired.lost ? `中有 ${paired.lost} 场没再开满` : '全部保住'}。
-                {remainingText ? `其余 ${remainingText}。` : ''}
+                {t('audit.ice.pairedIntro')}
+                <b className="text-foreground">{signed(paired.gainedDps)} DPS</b>
+                {t('audit.ice.pairedBody', {
+                  missed: count - six(policy.baseline),
+                  recovered: paired.recovered,
+                  full: six(policy.baseline),
+                  lostText: paired.lost
+                    ? t('audit.ice.pairedLost', { lost: paired.lost })
+                    : t('audit.ice.pairedKeptAll'),
+                })}
+                {remainingText ? t('audit.ice.pairedRemaining', { text: remainingText }) : ''}
               </p>
-              <p className="text-xs text-muted-foreground">
-                动态轴改变了出招和接球时机，与单场录像的差值不等于模型误差。
-              </p>
+              <p className="text-xs text-muted-foreground">{t('audit.ice.adaptiveCaveat')}</p>
             </>
           ) : (
-            <p className="text-xs text-muted-foreground">动态对照尚未生成或与这批固定轴模拟不匹配。</p>
+            <p className="text-xs text-muted-foreground">{t('audit.ice.pairedMissing')}</p>
           )}
         </div>
 
         <div className="space-y-2 border-t border-border pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
           <div className="flex items-center">
-            <h2 className="text-[17px] font-semibold">固定轴和实机为什么有差距？</h2>
+            <h2 className="text-[17px] font-semibold">{t('audit.ice.whyGap')}</h2>
             <a
               href="#ice-energy"
               className="ml-auto inline-flex items-center gap-0.5 text-xs text-primary hover:underline"
             >
-              逐帧充能 <ChevronRight className="size-3.5" />
+              {t('audit.common.frameEnergy')} <ChevronRight className="size-3.5" />
             </a>
           </div>
           <p className="leading-relaxed text-muted-foreground">
-            录像里冰神放了 6 次 Q。西风触发和接球时机有波动。
+            {t('audit.ice.gapIntro')}
             {n && sixQ && (
               <>
-                计入少开 Q 的 <b className="text-foreground">{n} 场</b>后，均值比 6 Q 组{gap >= 0 ? '低' : '高'}{' '}
-                {fmt(Math.abs(gap))} DPS。
+                {t('audit.ice.gapWithMissedPrefix')}
+                <b className="text-foreground">{t('audit.common.nRuns', { n })}</b>
+                {t(gap >= 0 ? 'audit.ice.gapWithMissedLower' : 'audit.ice.gapWithMissedHigher', {
+                  gap: fmt(Math.abs(gap)),
+                })}
               </>
             )}
           </p>
           <div className="grid grid-cols-[1fr_65px_65px] gap-2.5 text-right text-xs text-muted-foreground">
-            <span className="text-left">固定轴分组</span>
-            <span>全队 DPS</span>
-            <span>较实机</span>
+            <span className="text-left">{t('audit.ice.colFixedGroup')}</span>
+            <span>{t('audit.common.teamDps')}</span>
+            <span>{t('audit.ice.vsLive')}</span>
           </div>
-          {n > 0 && renderSplitRow(`不足 6 次 Q · ${n} 场`, missedDps)}
-          {sixQ && renderSplitRow(`开出 6 次 Q · ${sixQ.count} 场`, sixQ.meanDps)}
+          {n > 0 && renderSplitRow(t('audit.ice.groupUnder6', { n }), missedDps)}
+          {sixQ && renderSplitRow(t('audit.ice.group6', { n: sixQ.count }), sixQ.meanDps)}
           {film ? (
             <div className="rounded-xl bg-[#edf7f5] px-3 py-2">
-              {renderSplitRow('按录像判暴 · 1 场', film.dps)}
+              {renderSplitRow(t('audit.ice.groupFilm'), film.dps)}
               <p className="mt-1 text-xs text-muted-foreground">
-                仅此场按录像对齐 {film.condition.filter((m) => m.matched).length} 次命中的暴击结果，未计入自然模拟均值。
+                {t('audit.ice.filmNote', { n: film.condition.filter((m) => m.matched).length })}
               </p>
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">判暴重放与当前配置不匹配或尚未生成。</p>
+            <p className="text-xs text-muted-foreground">{t('audit.ice.filmMissing')}</p>
           )}
         </div>
       </div>
@@ -188,14 +199,14 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
           <div className="flex flex-wrap items-center gap-2">
             {policy.example && (
               <a href="#ice-adaptive" className="inline-flex items-center gap-0.5 text-primary hover:underline">
-                逐帧比较固定轴和动态轴 · 同一种子 {policy.example.seed}
+                {t('audit.ice.compareSeedLink', { seed: policy.example.seed })}
                 <ChevronRight className="size-3.5" />
               </a>
             )}
             <Button variant="outline" size="xs" asChild className="ml-auto">
               <a download href="/video-ice-adaptive.txt">
                 <Download className="size-3.5" />
-                下载动态轴
+                {t('audit.ice.downloadAdaptive')}
               </a>
             </Button>
           </div>
@@ -203,43 +214,59 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
           <Collapsible open={detailOpen} onOpenChange={setDetailOpen}>
             <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 py-1 text-xs font-medium text-primary hover:underline">
               <ChevronDown className={cn('size-3.5 transition-transform', detailOpen && 'rotate-180')} />
-              查看动态手法和复测结果
+              {t('audit.ice.viewAdaptiveDetails')}
             </CollapsibleTrigger>
             <CollapsibleContent className="pt-1.5 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
               {policy.training && (
                 <p>
-                  先用另外 {policy.training.count} 个种子，按全队平均 DPS 从 {policy.training.candidates.length}{' '}
-                  套手法中选出一套。每场都用这套规则，按实际触发情况出招。
+                  {t('audit.ice.trainingNote', {
+                    count: policy.training.count,
+                    candidates: policy.training.candidates.length,
+                  })}
                 </p>
               )}
               <p className="font-semibold text-foreground">{policy.adaptive.title}</p>
               <p>{policy.adaptive.note}</p>
               {Number.isFinite(policy.adaptive.meanQ) && Number.isFinite(policy.baseline.meanQ) && (
                 <p>
-                  冰神每场平均施放 Q　固定轴 {policy.baseline.meanQ.toFixed(2)} 次，动态轴{' '}
-                  {policy.adaptive.meanQ.toFixed(2)} 次。
+                  {t('audit.ice.meanQNote', {
+                    fixed: policy.baseline.meanQ.toFixed(2),
+                    adaptive: policy.adaptive.meanQ.toFixed(2),
+                  })}
                 </p>
               )}
               <p>
-                自然暴击 P10–P90 范围　固定轴 {range(policy.baseline)} DPS，动态轴 {range(policy.adaptive)} DPS。
+                {t('audit.ice.rangeNote', {
+                  fixed: range(policy.baseline),
+                  adaptive: range(policy.adaptive),
+                })}
               </p>
               <p>
-                同种子配对，动态轴与固定轴的平均 DPS 差为 {signed(paired.gainedDps)}，95% 置信区间为{' '}
-                {signed(paired.gainedDps - paired.ci95)} 至 {signed(paired.gainedDps + paired.ci95)}。
-                {Math.abs(paired.gainedDps) <= paired.ci95 && '区间含 0，尚无法确定哪种手法更高。'}
+                {t('audit.ice.ciNote', {
+                  diff: signed(paired.gainedDps),
+                  lo: signed(paired.gainedDps - paired.ci95),
+                  hi: signed(paired.gainedDps + paired.ci95),
+                })}
+                {Math.abs(paired.gainedDps) <= paired.ci95 && t('audit.ice.ciIncludesZero')}
               </p>
               {validated && (
                 <p>
-                  另用 {policy.holdout.count} 组新种子复测，固定轴平均 {fmt(policy.holdout.baseline.meanDps)}{' '}
-                  DPS，动态轴平均 {fmt(policy.holdout.adaptive.meanDps)} DPS，差值{' '}
-                  {signed(policy.holdout.adaptive.meanDps - policy.holdout.baseline.meanDps)}。
+                  {t('audit.ice.holdoutNote', {
+                    count: policy.holdout.count,
+                    fixed: fmt(policy.holdout.baseline.meanDps),
+                    adaptive: fmt(policy.holdout.adaptive.meanDps),
+                    diff: signed(policy.holdout.adaptive.meanDps - policy.holdout.baseline.meanDps),
+                  })}
                   {policy.holdout.adaptive.counts &&
                     policy.holdout.baseline.counts &&
-                    `冰神开出 6 次 Q 的场数从 ${six(policy.holdout.baseline)} 场变为 ${six(policy.holdout.adaptive)} 场。`}
+                    t('audit.ice.holdout6QNote', {
+                      from: six(policy.holdout.baseline),
+                      to: six(policy.holdout.adaptive),
+                    })}
                 </p>
               )}
               <a href="/video-policy.json" download className="inline-block text-primary hover:underline">
-                下载动态对照数据
+                {t('audit.ice.downloadPolicyJson')}
               </a>
             </CollapsibleContent>
           </Collapsible>
@@ -248,23 +275,21 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
             <Collapsible open={missOpen} onOpenChange={setMissOpen}>
               <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 py-1 text-xs font-medium text-primary hover:underline">
                 <ChevronDown className={cn('size-3.5 transition-transform', missOpen && 'rotate-180')} />
-                查看动态轴仍漏掉的 {policy.misses.length} 次 Q
+                {t('audit.ice.missesToggle', { n: policy.misses.length })}
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-2 space-y-2">
-                <p className="text-xs text-muted-foreground">
-                  下表取该轮最后一次尝试开 Q 的模拟帧。西风次数统计本轮开始至该帧，后续满能时间只追踪到本轮结束。
-                </p>
+                <p className="text-xs text-muted-foreground">{t('audit.ice.missesNote')}</p>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>种子</TableHead>
-                      <TableHead>轮次</TableHead>
-                      <TableHead>检查帧</TableHead>
-                      <TableHead>能量</TableHead>
-                      <TableHead>还差</TableHead>
-                      <TableHead>剩余冷却</TableHead>
-                      <TableHead>西风触发</TableHead>
-                      <TableHead>何时补满</TableHead>
+                      <TableHead>{t('audit.ice.colSeed')}</TableHead>
+                      <TableHead>{t('audit.ice.colCycle')}</TableHead>
+                      <TableHead>{t('audit.ice.colCheckFrame')}</TableHead>
+                      <TableHead>{t('audit.ice.colEnergy')}</TableHead>
+                      <TableHead>{t('audit.ice.colDeficit')}</TableHead>
+                      <TableHead>{t('audit.ice.colRemainingCd')}</TableHead>
+                      <TableHead>{t('audit.ice.colFavProcs')}</TableHead>
+                      <TableHead>{t('audit.ice.colFullAt')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -277,10 +302,12 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
                           {w.value.toFixed(2)} / {w.need}
                         </TableCell>
                         <TableCell>{w.deficit.toFixed(2)}</TableCell>
-                        <TableCell>{w.cd} 帧</TableCell>
-                        <TableCell>{w.favonius.length} 次</TableCell>
+                        <TableCell>{t('audit.common.nFrames', { n: w.cd })}</TableCell>
+                        <TableCell>{t('audit.common.nTimes', { n: w.favonius.length })}</TableCell>
                         <TableCell>
-                          {w.fullFrame ? `再过 ${w.fullFrame - w.frame} 帧 · ${w.fullSource}` : '本轮未满'}
+                          {w.fullFrame
+                            ? t('audit.ice.fullAfterFrames', { n: w.fullFrame - w.frame, source: w.fullSource })
+                            : t('audit.ice.notFullThisCycle')}
                         </TableCell>
                       </TableRow>
                     ))}

@@ -13,6 +13,8 @@ import {
   timelineHitLabel,
 } from './timelineHits'
 import { frostGlint, frostIce } from './FrostSealFrame'
+import { getLocale, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 export const MIN_SPAN_FRAMES = 120
 
@@ -1538,10 +1540,20 @@ export function PixiRotationCanvas({
       const { item: bestItem, folded, openFrame } = picked
       const { hit: h, frame, seg } = folded ?? bestItem
       const { clusterCount, clusterDamage, sameFrame } = bestItem.cluster
-      const more = openFrame ? ' · 点击查看同帧详情' : folded ? ' · 点击定位此段' : ''
+      const locale = getLocale()
+      const more = openFrame
+        ? translate(locale, 'pixi.hit.openFrame')
+        : folded
+          ? translate(locale, 'pixi.hit.locateSeg')
+          : ''
       const subtitle =
         clusterCount > 1
-          ? `${sameFrame ? '同帧' : '相邻帧'}共 ${clusterCount} 段命中 · 合计 ${fmt(clusterDamage)}${more}`
+          ? translate(locale, 'pixi.hit.cluster', {
+              kind: translate(locale, sameFrame ? 'pixi.hit.sameFrame' : 'pixi.hit.nearFrame'),
+              count: clusterCount,
+              damage: fmt(clusterDamage),
+              more,
+            })
           : undefined
       return {
         kind: 'hit',
@@ -1590,7 +1602,13 @@ export function PixiRotationCanvas({
             }
           }
           const dur = ((hitTurn.end - hitTurn.start) / 60).toFixed(2)
-          let title = `${clock(hitTurn.start)} – ${clock(hitTurn.end)}（驻场 ${dur}s） · ${turnLabel(hitTurn, winStart, winEnd)}`
+          const locale = getLocale()
+          let title = translate(locale, 'pixi.turn.title', {
+            start: clock(hitTurn.start),
+            end: clock(hitTurn.end),
+            dur,
+            label: turnLabel(hitTurn, winStart, winEnd),
+          })
           let subtitle = ''
           if (activeAction) {
             const hVisibleActions = hitTurn.actions.filter((a: any) => a.frame >= winStart && a.frame < winEnd)
@@ -1616,12 +1634,18 @@ export function PixiRotationCanvas({
                 }
               }
               title = `${label} · ${clock(activeAction.frame)}`
-              subtitle = moveCount > 0 ? `造成 ${fmt(moveDamage)} 伤害 · ${moveCount} 次命中` : '无直接命中'
+              subtitle =
+                moveCount > 0
+                  ? translate(locale, 'pixi.turn.moveSub', { damage: fmt(moveDamage), count: moveCount })
+                  : translate(locale, 'pixi.turn.moveNoHit')
             }
           }
           if (!subtitle) {
             const st = turnStats.get(hitTurn) ?? { damage: 0, count: 0 }
-            subtitle = st.count > 0 ? `本段总伤害 ${fmt(st.damage)} · ${st.count} 次命中` : '本段无直接命中'
+            subtitle =
+              st.count > 0
+                ? translate(locale, 'pixi.turn.totalSub', { damage: fmt(st.damage), count: st.count })
+                : translate(locale, 'pixi.turn.totalNoHit')
           }
           return {
             kind: 'turn',
@@ -1667,19 +1691,29 @@ export function PixiRotationCanvas({
             }
             const meter = sealSeries[l - 1]?.data
             if (meter && Number.isFinite(meter.total)) {
-              meterText = `解封进度 ${meter.progress}/${meter.total} · `
+              meterText = translate(getLocale(), 'pixi.seal.progress', {
+                progress: meter.progress,
+                total: meter.total,
+              })
             }
           }
+          const locale = getLocale()
           return {
             kind: 'seal',
             seal: hitSeal,
             jumpFrame: release ? hitSeal.end : Math.floor(frameAtX),
             anchorY: laneTop + 3,
             barBottom: resolvedRowBottoms[idx + 1] - 3,
-            title: `✦ ${selfSeal ? '慈爱自封' : '冰封封存'} · ${chars[idx]?.name ?? ''}（${clock(hitSeal.start)} – ${clock(hitSeal.end)}，${dur}s）`,
+            title: translate(locale, 'pixi.seal.title', {
+              kind: translate(locale, selfSeal ? 'pixi.seal.selfTitle' : 'pixi.seal.otherTitle'),
+              name: chars[idx]?.name ?? '',
+              start: clock(hitSeal.start),
+              end: clock(hitSeal.end),
+              dur,
+            }),
             subtitle: release
-              ? `点击跳至解封 · ${clock(hitSeal.end)} · ${hitSeal.end} 帧`
-              : `${meterText}无法切入站场，后台回能与冷却继续`,
+              ? translate(locale, 'pixi.seal.releaseSub', { time: clock(hitSeal.end), frame: hitSeal.end })
+              : translate(locale, 'pixi.seal.bodySub', { progress: meterText }),
           }
         }
       }
@@ -2117,6 +2151,7 @@ export function PixiEffectsRuler({
     return rect ? e.clientX - rect.left : 0
   }
 
+  const t = useT()
   const cursorStyle = dragging ? 'grabbing' : hovered ? (hovered.offscreen ? 'pointer' : 'ew-resize') : 'grab'
 
   return (
@@ -2124,7 +2159,7 @@ export function PixiEffectsRuler({
       ref={hostRef}
       style={{ height: FX_RULER_H + 'px', cursor: cursorStyle }}
       className="relative min-w-0 select-none touch-pan-y"
-      title="标尺滚轮缩放 · 拖拽平移或拖动播放头"
+      title={t('pixi.ruler.title')}
       onPointerDown={(e) => {
         if (e.button !== 0 || width <= 0) return
         const x = localXOf(e)
@@ -2511,7 +2546,7 @@ export function PixiEffectsCanvas({
         rowKey: row.rowKey,
         rowIdx: ri,
         spanIdx: bestInstant.gi,
-        tip: `${row.title} · ${hasBar ? '触发 ' : ''}${clock(bestInstant.g.start)}`,
+        tip: `${row.title} · ${hasBar ? translate(getLocale(), 'pixi.fx.triggerPrefix') : ''}${clock(bestInstant.g.start)}`,
         detail:
           row.scope && row.detail && !row.detail.startsWith(row.scope)
             ? `${row.scope} · ${row.detail}`

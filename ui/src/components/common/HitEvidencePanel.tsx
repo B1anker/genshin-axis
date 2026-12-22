@@ -4,18 +4,18 @@ import { cn } from '@/lib/utils'
 import { auraText } from '@public/aura-log.ts'
 import { hitKind } from '@public/bonuses.ts'
 import { reactions } from '@public/ui.ts'
+import { getLocale, localizeReaction, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 const numeric = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const percent = (n: number) => `${numeric.format(n * 100)}%`
-const reactionName = (r: string) => reactions[r] || (r ? '其他反应' : '—')
-
-const typeLabels: Record<string, string> = {
-  skill: '技能',
-  set: '圣遗物',
-  weapon: '武器',
-  team: '队伍',
+const reactionName = (r: string) => {
+  const locale = getLocale()
+  if (r && reactions[r]) return localizeReaction(r, locale)
+  return r ? translate(locale, 'analysis.otherReaction') : '—'
 }
 
+const typeLabelKeys = ['skill', 'set', 'weapon', 'team'] as const
 const kindOrder = ['skill', 'set', 'weapon', 'team']
 const weightColors = ['#0f766e', '#6c57ad', '#2563eb', '#b45309']
 
@@ -36,13 +36,16 @@ function buildBuffPills(mods: any[] | undefined, names: string[], totals: any): 
   const reactionMap = new Map<string, GroupedPill>()
   const otherMap = new Map<string, GroupedPill>()
 
+  const locale = getLocale()
   for (const m of mods) {
     if (!m) continue
-    const kind = m.kind && typeLabels[m.kind] ? String(m.kind) : 'skill'
+    const kind = m.kind && (typeLabelKeys as readonly string[]).includes(String(m.kind)) ? String(m.kind) : 'skill'
     const label = String(m.label ?? '')
     const detail = String(m.detail ?? '')
     const actor = m.source != null ? (names[m.source] ?? '') : ''
-    const title = [[typeLabels[kind], actor, label].filter(Boolean).join(' · '), detail].filter(Boolean).join(' ')
+    const title = [[translate(locale, `timeline.type.${kind}`), actor, label].filter(Boolean).join(' · '), detail]
+      .filter(Boolean)
+      .join(' ')
 
     if (m.key?.startsWith('base-dmg-')) {
       const compactVal = detail.replace(/^基础伤害加成\s*/, '')
@@ -75,7 +78,7 @@ function buildBuffPills(mods: any[] | undefined, names: string[], totals: any): 
     result.push({
       key: 'base-dmg-grouped',
       kind: 'team',
-      label: '基础伤害加成',
+      label: translate(locale, 'hitEv.baseDmgLabel'),
       detail: baseEntries.map((e) => e.text).join(' · '),
       count: 1,
       title: baseEntries.map((e) => e.title).join('\n'),
@@ -155,6 +158,7 @@ export function HitEvidencePanel({
   names: string[]
   mathRows: Array<[string, string]>
 }) {
+  const t = useT()
   const [showRaw, setShowRaw] = useState(false)
   const c = hit.calc
   const kind = hitKind(hit)
@@ -176,33 +180,39 @@ export function HitEvidencePanel({
     if (!c) return [] as Array<{ label: string; value: string }>
     const items: Array<{ label: string; value: string }> = []
     if (c.talent && Number.isFinite(c.total_scaling)) {
-      const statLabel = c.use_def ? '防御力' : c.use_hp ? '生命上限' : c.use_em ? '精通基数' : '攻击力'
+      const statLabel = c.use_def
+        ? t('hit.math.def')
+        : c.use_hp
+          ? t('hit.math.hp')
+          : c.use_em
+            ? t('hit.math.emBase')
+            : t('hit.math.atk')
       items.push({ label: statLabel, value: numeric.format(c.total_scaling) })
     }
     if (Number.isFinite(c.em)) {
-      items.push({ label: '元素精通', value: numeric.format(c.em) })
+      items.push({ label: t('hit.math.em'), value: numeric.format(c.em) })
     }
     if (Number.isFinite(c.cr) || Number.isFinite(c.cd)) {
       const crText = Number.isFinite(c.cr) ? percent(c.cr) : '—'
       const cdText = Number.isFinite(c.cd) ? percent(c.cd) : '—'
-      items.push({ label: '暴击 / 暴伤', value: `${crText} / ${cdText}` })
+      items.push({ label: t('hitEv.critPair'), value: `${crText} / ${cdText}` })
     }
     if (Number.isFinite(c.res)) {
-      items.push({ label: '实际抗性', value: percent(c.res) })
+      items.push({ label: t('hit.math.res'), value: percent(c.res) })
     }
     if (Number.isFinite(c.ignore_def) && c.ignore_def > 0) {
-      items.push({ label: '无视防御', value: percent(c.ignore_def) })
+      items.push({ label: t('hit.math.ignoreDef'), value: percent(c.ignore_def) })
     } else if (Number.isFinite(c.def_adj) && c.def_adj !== 0 && !(c.ignore_def >= 1)) {
-      items.push({ label: '防御修正', value: percent(c.def_adj) })
+      items.push({ label: t('hit.math.defAdj'), value: percent(c.def_adj) })
     }
     if (Number.isFinite(c.amp_mult_total) && c.amp_mult_total) {
-      items.push({ label: '总增幅', value: `×${Number(c.amp_mult_total.toFixed(4))}` })
+      items.push({ label: t('hitEv.totalAmp'), value: `×${Number(c.amp_mult_total.toFixed(4))}` })
     }
     if (Number.isFinite(c.elevation_bonus) && c.elevation_bonus) {
-      items.push({ label: '提升', value: percent(c.elevation_bonus) })
+      items.push({ label: t('hitEv.elevation'), value: percent(c.elevation_bonus) })
     }
     return items
-  }, [c])
+  }, [c, t])
 
   const aura = hit.aura
   const beforeText = aura ? auraText(aura.before) : ''
@@ -214,15 +224,15 @@ export function HitEvidencePanel({
       {/* Band 1: Context & Aura Strip */}
       <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
         <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-0.5 tabular-nums text-muted-foreground">
-          第 <b className="mx-0.5 font-semibold text-foreground">{hit.frame}</b> 帧
+          {t('analysis.atFrame', { frame: hit.frame })}
           {hit.sourceFrame != null && hit.sourceFrame !== hit.frame && (
-            <span className="ml-1 text-muted-foreground">· 快照帧 {hit.sourceFrame}</span>
+            <span className="ml-1 text-muted-foreground">{t('hitEv.snapshotFrame', { frame: hit.sourceFrame })}</span>
           )}
         </span>
 
         {hit.target != null && (
           <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-0.5 text-muted-foreground">
-            目标 <b className="ml-1 font-semibold tabular-nums text-foreground">{hit.target}</b>
+            {t('analysis.target', { id: hit.target })}
           </span>
         )}
 
@@ -241,7 +251,7 @@ export function HitEvidencePanel({
                 : 'bg-muted/60 text-muted-foreground',
             )}
           >
-            元素底：
+            {t('hitEv.auraPrefix')}
             {auraChanged ? (
               <b className="font-semibold text-foreground">
                 {beforeText} → {afterText}
@@ -261,25 +271,25 @@ export function HitEvidencePanel({
                 : 'bg-muted/60 text-muted-foreground',
             )}
           >
-            {aura.applied ? `附着 ${numeric.format(aura.applied / 25)}U` : '未附着（冷却）'}
+            {aura.applied ? t('hitEv.appliedU', { val: numeric.format(aura.applied / 25) }) : t('hitEv.icd')}
           </span>
         )}
 
         {aura?.triggers?.length > 0 && (
           <span className="inline-flex items-center rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-medium text-primary">
-            触发 {aura.triggers.map(reactionName).join('、')}
+            {t('hitEv.triggered', { list: aura.triggers.map(reactionName).join(t('timeline.scope.listSep')) })}
           </span>
         )}
 
         {kind !== 'ordinary' && (
           <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-0.5 text-muted-foreground">
-            不计普通增伤
+            {t('hitCard.noDmgBonus')}
           </span>
         )}
 
         {(kind === 'stellar' || kind === 'lunar') && c?.talent === 0 && (
           <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-0.5 text-muted-foreground">
-            仅固定伤害
+            {t('hitEv.flatOnly')}
           </span>
         )}
       </div>
@@ -288,12 +298,12 @@ export function HitEvidencePanel({
       {hit.shared ? (
         <div className="space-y-2 border-t border-border/60 pt-2.5">
           {!contributors.length ? (
-            <p className="text-xs text-muted-foreground">这次反应按多人的贡献结算，日志不足以核实各自的数值。</p>
+            <p className="text-xs text-muted-foreground">{t('hitEv.sharedMissing')}</p>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-                <span className="font-medium text-foreground">多人共算贡献权重</span>
-                <span>记在 {names[hit.index]} 名下 · 各自判定暴击后加权合计再算抗性</span>
+                <span className="font-medium text-foreground">{t('hitEv.sharedWeightTitle')}</span>
+                <span>{t('hitEv.sharedWeightNote', { name: names[hit.index] })}</span>
               </div>
               <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 {contributors.map((p: any, i: number) => {
@@ -304,7 +314,7 @@ export function HitEvidencePanel({
                       key={`${p.index}-${i}`}
                       className="h-full first:rounded-l-full last:rounded-r-full"
                       style={{ width: `${weight}%`, backgroundColor: color }}
-                      title={`${names[p.index]} 权重 ${percent(Number(p?.mult) || 0)}`}
+                      title={t('hitEv.weightTitle', { name: names[p.index], pct: percent(Number(p?.mult) || 0) })}
                     />
                   )
                 })}
@@ -325,17 +335,19 @@ export function HitEvidencePanel({
                           {p.level ? <span className="font-normal text-muted-foreground">Lv.{p.level}</span> : null}
                         </span>
                         <span className="rounded bg-background/80 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-foreground">
-                          权重 {Number.isFinite(p.mult) ? percent(p.mult) : '—'}
+                          {t('hitEv.weight', { pct: Number.isFinite(p.mult) ? percent(p.mult) : '—' })}
                         </span>
                         <span className="text-[11px] tabular-nums text-muted-foreground">
-                          {Number.isFinite(p.em) ? `精通 ${numeric.format(p.em)}` : '精通 —'} ·{' '}
-                          {Number.isFinite(p.cr) ? `暴击 ${percent(p.cr)}` : '暴击 —'} ·{' '}
-                          {Number.isFinite(p.cd) ? `暴伤 ${percent(p.cd)}` : '暴伤 —'}
+                          {Number.isFinite(p.em)
+                            ? t('hitEv.emShort', { val: numeric.format(p.em) })
+                            : t('hitEv.emMissing')}{' '}
+                          · {Number.isFinite(p.cr) ? t('hitEv.crShort', { pct: percent(p.cr) }) : t('hitEv.crMissing')}{' '}
+                          · {Number.isFinite(p.cd) ? t('hitEv.cdShort', { pct: percent(p.cd) }) : t('hitEv.cdMissing')}
                         </span>
                         <span className="ml-auto inline-flex items-center gap-1.5 tabular-nums font-semibold text-primary">
                           {p.crit && (
                             <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
-                              暴击
+                              {t('analysis.crit')}
                             </span>
                           )}
                           {Number.isFinite(p.damage) ? numeric.format(p.damage) : '—'} ×{' '}
@@ -356,7 +368,7 @@ export function HitEvidencePanel({
         <div className="space-y-2 border-t border-border/60 pt-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span className="font-medium text-foreground">
-              生效增益
+              {t('hitEv.activeBuffs')}
               {pills.length > 0 && (
                 <span className="ml-1 font-normal tabular-nums text-muted-foreground">({pills.length})</span>
               )}
@@ -366,7 +378,7 @@ export function HitEvidencePanel({
                 {presentKinds.map((k) => (
                   <span key={k} className={cn(`fx-${k}`, 'inline-flex items-center gap-1')}>
                     <i className="size-1.5 rounded-full bg-[var(--fx)]" />
-                    {typeLabels[k]}
+                    {t(`timeline.type.${k}`)}
                   </span>
                 ))}
               </div>
@@ -375,7 +387,7 @@ export function HitEvidencePanel({
           {pills.length > 0 ? (
             <BuffPills pills={pills} names={names} ownerIndex={hit.index} hideOwner />
           ) : (
-            <p className="text-[11px] text-muted-foreground">无额外生效增益</p>
+            <p className="text-[11px] text-muted-foreground">{t('hitEv.noBuffs')}</p>
           )}
         </div>
       )}
@@ -383,7 +395,7 @@ export function HitEvidencePanel({
       {/* Band 3: Key Snapshot Strip + Collapsible Raw Params */}
       <div className="space-y-2 border-t border-border/60 pt-2.5">
         {!c ? (
-          <p className="text-[11px] text-muted-foreground">缺少本击计算记录</p>
+          <p className="text-[11px] text-muted-foreground">{t('hitCard.missingCalc')}</p>
         ) : (
           snapshotItems.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg bg-muted/45 px-2.5 py-1.5 text-[11px]">
@@ -406,7 +418,7 @@ export function HitEvidencePanel({
               className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-primary"
             >
               <ChevronDown className={cn('size-3.5 transition-transform duration-150', showRaw && 'rotate-180')} />
-              原始引擎参数 ({mathRows.length})
+              {t('hitEv.rawParams', { count: mathRows.length })}
             </button>
             {showRaw && (
               <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-lg border border-border/60 bg-muted/25 px-2.5 py-2 text-[11px] sm:grid-cols-4 md:grid-cols-6">

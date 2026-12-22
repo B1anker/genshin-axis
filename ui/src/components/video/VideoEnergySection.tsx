@@ -6,7 +6,9 @@ import { Alert } from '@/components/ui/alert'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { abilityName } from '@public/ability-names.ts'
-import { elementNames, fmt } from '@public/ui.ts'
+import { fmt } from '@public/ui.ts'
+import { localizeElement, useT } from '@/lib/i18n'
+import '@/lib/locales/audit'
 
 const archon = 'anastasya'
 const fixed = (x) => (Number.isFinite(x) ? x.toFixed(2) : '—')
@@ -14,20 +16,13 @@ const precise = (x) => (Number.isFinite(x) ? Number(x.toFixed(6)) : '—')
 const seconds = (x) => fixed(x) + ' s'
 const energyFmt = (x) => (x > 0 ? '+' : '') + fixed(x)
 const percent = (x) => (Number.isFinite(x) ? fixed(100 * x) + '%' : '—')
-const stamp = (t, f) => [t == null ? '' : seconds(t), f == null ? '' : 'F' + f].filter(Boolean).join(' · ') || '未确认'
+const stamp = (t, f, unconfirmedLabel) =>
+  [t == null ? '' : seconds(t), f == null ? '' : 'F' + f].filter(Boolean).join(' · ') || unconfirmedLabel
 const inside = (c, t) => t != null && t >= c.from && t < c.to
 const startingEnergy = (ledger, c, id) =>
   ledger.events
     .findLast((e) => e.t < c.from && e.recipients.some((r) => r.id === id))
     ?.recipients.find((r) => r.id === id).post ?? ledger.opening[id]
-
-const recoveryLabels = {
-  favonius: '西风可触发，补 A',
-  finish: '接近满能，补 A',
-  swap: '切人接球',
-  pickup: '开 Q 前等球',
-  cd: '满能等冷却',
-}
 
 function VideoEnergyCollapsible({ title, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen)
@@ -43,15 +38,16 @@ function VideoEnergyCollapsible({ title, defaultOpen = false, children }) {
 }
 
 function VideoEnergyReceipt({ e, r, who }) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const particle = e.type === 'particle'
   const kind = particle
-    ? (e.element === 'none' ? '无色' : (elementNames[e.element] ?? e.element)) + '微粒 × ' + e.count
+    ? t('audit.energy.particleKind', { elem: localizeElement(e.element), count: e.count })
     : e.type === 'drain'
-      ? '消耗'
-      : '直接回复'
+      ? t('audit.energy.drain')
+      : t('audit.energy.flat')
   const crit = (e.critHits ?? []).map((h) => abilityName(e.sourceId, h.ability, h.tag))
-  const more = crit.length ? '同帧暴击 · ' + crit.join('、') + '　' : ''
+  const more = crit.length ? t('audit.energy.sameFrameCrit', { hits: crit.join(t('audit.common.listSep')) }) : ''
   const recipient = e.activeId ? who(e.activeId) : '—'
 
   return (
@@ -83,7 +79,7 @@ function VideoEnergyReceipt({ e, r, who }) {
           {recipient}
           {particle && (
             <small className="block text-[11px] text-muted-foreground">
-              {r.active ? '前台' : '后台'} · {percent(r.er)}
+              {t(r.active ? 'audit.energy.onField' : 'audit.energy.offField')} · {percent(r.er)}
             </small>
           )}
         </span>
@@ -93,7 +89,9 @@ function VideoEnergyReceipt({ e, r, who }) {
         <span>
           <b className={r.delta < 0 ? 'text-[#b14917]' : 'text-primary'}>{energyFmt(r.delta)}</b>
           {r.overflow > 0 && (
-            <small className="block text-[11px] text-muted-foreground">溢出 {fixed(r.overflow)}</small>
+            <small className="block text-[11px] text-muted-foreground">
+              {t('audit.energy.overflow', { amount: fixed(r.overflow) })}
+            </small>
           )}
         </span>
         <ChevronRight className={cn('size-3 text-muted-foreground transition-transform', open && 'rotate-90')} />
@@ -101,13 +99,20 @@ function VideoEnergyReceipt({ e, r, who }) {
       <CollapsibleContent className="px-3 pb-3 pt-1 text-xs leading-relaxed text-muted-foreground">
         <div>
           {more}
-          {particle ? `飞行 ${e.frame - e.produced} 帧` : '直接结算'} · {e.key}
+          {particle ? t('audit.energy.flightFrames', { frames: e.frame - e.produced }) : t('audit.energy.directSettle')}{' '}
+          · {e.key}
         </div>
         {e.recipients.map((x, i) => (
           <div key={i}>
             {who(x.id)}
-            {x.active != null && `（${x.active ? '前台' : '后台'} · ${percent(x.er)}）`}　{precise(x.pre)} →{' '}
-            {precise(x.post)}　应计 {precise(x.amount)} · 实得 {precise(x.delta)} · 溢出 {precise(x.overflow)}
+            {x.active != null &&
+              `（${t(x.active ? 'audit.energy.onField' : 'audit.energy.offField')} · ${percent(x.er)}）`}
+            　{precise(x.pre)} → {precise(x.post)}　
+            {t('audit.energy.receiptDetail', {
+              amount: precise(x.amount),
+              delta: precise(x.delta),
+              overflow: precise(x.overflow),
+            })}
           </div>
         ))}
       </CollapsibleContent>
@@ -116,7 +121,10 @@ function VideoEnergyReceipt({ e, r, who }) {
 }
 
 export function VideoEnergySection({ data, people, initialAdaptive = false }) {
+  const t = useT()
   const [state, setState] = useState({ cycle: 5, run: 'baseline', person: archon })
+  const unconfirmed = t('audit.common.unconfirmed')
+  const fmtStamp = (time, frame) => stamp(time, frame, unconfirmed)
 
   useEffect(() => {
     if (initialAdaptive && data?.policy && data.runs) {
@@ -127,30 +135,30 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
   }, [initialAdaptive, data])
 
   if (data === 'loading') {
-    return <p className="p-5 text-xs text-muted-foreground">正在读取逐帧能量…</p>
+    return <p className="p-5 text-xs text-muted-foreground">{t('audit.energy.loading')}</p>
   }
   if (!data || data === 'error') {
     return (
       <div className="p-5">
-        <Alert variant="warning">逐帧充能数据加载失败。请检查实机核验数据，再重新打开此页签。</Alert>
+        <Alert variant="warning">{t('audit.energy.error')}</Alert>
       </div>
     )
   }
 
   const run = data.runs.find((r) => r.id === state.run) ?? data.runs[0]
   const c = data.cycles.find((x) => x.cycle === state.cycle) ?? data.cycles[0]
-  const who = (id) => people.get(id)?.name ?? id ?? '未知'
+  const who = (id) => people.get(id)?.name ?? id ?? t('audit.common.unknown')
   const { ledger } = run
 
   const groups = [
-    ['单次西风对照', 'baseline', 'paired', 'danica'],
-    ['引擎与手法', 'current', 'revised', 'entry'],
-    ['全程判暴与飞行', 'film', 'travel', 'travelFilm'],
+    [t('audit.energy.group.fav'), 'baseline', 'paired', 'danica'],
+    [t('audit.energy.group.engine'), 'current', 'revised', 'entry'],
+    [t('audit.energy.group.film'), 'film', 'travel', 'travelFilm'],
   ]
-  if (data.policy) groups.push(['动态补能', 'adaptive', 'fixed'])
+  if (data.policy) groups.push([t('audit.energy.group.adaptive'), 'adaptive', 'fixed'])
   const activeGroup = groups.find((g) => g.includes(run.id)) ?? groups[0]
   const { revised } = data.experiments
-  const isAdaptive = activeGroup[1] === 'adaptive'
+  const isAdaptive = run.id === 'adaptive' || run.id === 'fixed'
   const distribution = isAdaptive ? data.policy.adaptive : revised
 
   // Decision list for recovery
@@ -163,8 +171,9 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
   const skills = data.skills.filter((s) => s.cycle === c.cycle)
   const favRows = data.favonius.filter((f) => f.cycle === c.cycle)
   const favIds = [...new Set([...favRows.map((f) => f.id), ...procs.map((e) => e.sourceId)])]
-  const inference = (f) => (f.proc == null ? '未确认' : f.proc ? '推测触发' : '推测未触发')
-  const pickup = (e) => (e.activeId ? stamp(e.t, e.frame) + ' · ' + who(e.activeId) : '飞行中')
+  const inference = (f) =>
+    f.proc == null ? unconfirmed : t(f.proc ? 'audit.energy.procLikely' : 'audit.energy.procUnlikely')
+  const pickup = (e) => (e.activeId ? fmtStamp(e.t, e.frame) + ' · ' + who(e.activeId) : t('audit.energy.inFlight'))
 
   const tFn = (frame) => (frame - run.ledger.startFrame) / data.simulationFps
   const onFieldHits = run.attempts.filter((a) => a.id === a.active && inside(c, tFn(a.frame)))
@@ -186,17 +195,20 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
   const late = allEvents.filter((e) => inside(c, e.producedT) && e.t >= c.to)
   const qResult = (q) =>
     q.cast
-      ? '施放'
+      ? t('audit.energy.qCast')
       : q.ready
-        ? '可用'
-        : [q.deficit ? '差 ' + fixed(q.deficit) : '', q.cdFrames ? '冷却剩 ' + q.cdFrames + ' 帧' : '']
+        ? t('audit.energy.qReady')
+        : [
+            q.deficit ? t('audit.energy.qDeficit', { n: fixed(q.deficit) }) : '',
+            q.cdFrames ? t('audit.energy.qCdLeft', { n: q.cdFrames }) : '',
+          ]
             .filter(Boolean)
-            .join(' · ') || '不可用'
+            .join(' · ') || t('audit.energy.qUnavailable')
 
   return (
     <div id="ice-energy" className="p-4 sm:p-5 text-[13px] space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex flex-wrap gap-1.5" aria-label="定位冰神输出轮次">
+        <div className="flex flex-wrap gap-1.5" aria-label={t('audit.energy.cycleAria')}>
           {data.cycles.map((x) => {
             const pressed = x.cycle === c.cycle
             return (
@@ -208,7 +220,7 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
                 onClick={() => setState((s) => ({ ...s, cycle: x.cycle }))}
                 className={cn(pressed && 'border-primary bg-[#edf9f7] text-[#08665e]')}
               >
-                第 {x.cycle} 轮
+                {t('audit.energy.cycleN', { n: x.cycle })}
               </Button>
             )
           })}
@@ -216,7 +228,7 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
         <Button variant="outline" size="xs" asChild className="ml-auto text-xs">
           <a href={run.id === 'adaptive' ? '/video-policy.json' : '/video-energy.json'} download>
             <Download className="size-3.5" />
-            下载充能 JSON
+            {t('audit.energy.downloadJson')}
           </a>
         </Button>
       </div>
@@ -238,20 +250,27 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
           )
         })}
         <span className="ml-auto text-xs text-muted-foreground">
-          {isAdaptive ? '动态轴' : '固定轴'}自然暴击 · {distribution.counts[6] ?? 0} /{' '}
-          {isAdaptive ? data.policy.count : revised.count} 场开出 6 次 Q
+          {t('audit.energy.axisDist', {
+            axis: t(isAdaptive ? 'audit.ice.rowAdaptive' : 'audit.ice.rowFixed'),
+            six: distribution.counts[6] ?? 0,
+            total: isAdaptive ? data.policy.count : revised.count,
+          })}
         </span>
       </div>
 
       {/* Runs selector cards */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3" aria-label="切换模拟版本">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3" aria-label={t('audit.energy.runSwitchAria')}>
         {activeGroup.slice(1).map((id) => {
           const r = data.runs.find((x) => x.id === id)
           if (!r) return null
           const w = r.windows.find((x) => x.cycle === c.cycle)
           const need = w?.need ?? r.ledger.decisions.find((d) => d.id === archon)?.need
           const gap = need - w?.value
-          const note = w?.cast ? '已施放' : gap > 1e-6 ? '差 ' + fixed(gap) : '未施放'
+          const note = w?.cast
+            ? t('audit.energy.castDone')
+            : gap > 1e-6
+              ? t('audit.energy.qDeficit', { n: fixed(gap) })
+              : t('audit.energy.castMissed')
           const count = r.windows.filter((x) => x.cast).length
           const pressed = r.id === run.id
           return (
@@ -269,7 +288,9 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
             >
               <div className="flex items-baseline gap-1.5">
                 <span className="font-medium">{r.title}</span>
-                <small className="ml-auto text-xs text-muted-foreground">全程 {count} Q</small>
+                <small className="ml-auto text-xs text-muted-foreground">
+                  {t('audit.energy.totalQ', { n: count })}
+                </small>
               </div>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <b className="text-[22px] leading-tight">{fixed(w?.value)}</b>
@@ -283,8 +304,12 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
                 />
               </span>
               <small className="block text-xs text-muted-foreground">
-                轮初 {fixed(startingEnergy(r.ledger, c, archon))} ·{' '}
-                {w ? `检查 ${stamp((w.frame - r.ledger.startFrame) / 60, w.frame)}` : '无检查记录'}
+                {t('audit.energy.cycleStartCheck', {
+                  val: fixed(startingEnergy(r.ledger, c, archon)),
+                  check: w
+                    ? t('audit.energy.checkedAt', { stamp: fmtStamp((w.frame - r.ledger.startFrame) / 60, w.frame) })
+                    : t('audit.energy.noCheckRecord'),
+                })}
               </small>
             </button>
           )
@@ -292,11 +317,9 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
       </div>
 
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        上方显示第 {c.cycle} 轮冰神 Q 检查时的能量。
-        <b className="text-foreground">
-          {run.title} · 单次重放 {fmt(run.dps)} DPS
-        </b>
-        　{run.note}
+        {t('audit.energy.summaryPrefix', { cycle: c.cycle })}
+        <b className="text-foreground">{t('audit.energy.summaryRun', { title: run.title, dps: fmt(run.dps) })}</b>　
+        {run.note}
       </p>
 
       {ledger.warnings.map((w, i) => (
@@ -306,16 +329,25 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
       ))}
 
       {run.recovery && (
-        <VideoEnergyCollapsible title={`第 ${c.cycle} 轮的动态调整 · ${recoveryRows.length} 次`} defaultOpen>
+        <VideoEnergyCollapsible
+          title={t('audit.energy.recoveryTitle', { cycle: c.cycle, n: recoveryRows.length })}
+          defaultOpen
+        >
           {recoveryRows.length ? (
             recoveryRows.map((e, i) => (
               <p key={i}>
-                {stamp(e.frame / 60, e.frame)}　{who(run.ledger.team[e.index].id)} · {recoveryLabels[e.kind]}　本人能量{' '}
-                {fixed(e.energy)} / {e.max}，预计前台接球 +{fixed(e.incoming)}
+                {t('audit.energy.recoveryRow', {
+                  stamp: fmtStamp(e.frame / 60, e.frame),
+                  who: who(run.ledger.team[e.index].id),
+                  kind: t('audit.energy.recovery.' + e.kind),
+                  energy: fixed(e.energy),
+                  max: e.max,
+                  incoming: fixed(e.incoming),
+                })}
               </p>
             ))
           ) : (
-            <p>本轮没有触发额外操作。</p>
+            <p>{t('audit.energy.recoveryEmpty')}</p>
           )}
         </VideoEnergyCollapsible>
       )}
@@ -323,18 +355,18 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
       {/* Evidence Box */}
       <div className="rounded-xl bg-muted/85 p-4 space-y-2.5 text-xs">
         <div className="grid grid-cols-3 gap-3 pb-2.5 border-b border-border md:grid-cols-[160px_repeat(3,1fr)]">
-          <b className="col-span-3 md:col-span-1 text-sm">录像 · 冰神</b>
+          <b className="col-span-3 md:col-span-1 text-sm">{t('audit.energy.videoArchon')}</b>
           <div>
-            <small className="block text-muted-foreground">长 E 命中</small>
-            {stamp(c.skill, c.skillFrame)}
+            <small className="block text-muted-foreground">{t('audit.energy.holdEHit')}</small>
+            {fmtStamp(c.skill, c.skillFrame)}
           </div>
           <div>
-            <small className="block text-muted-foreground">Q 槽闪光 → 满槽</small>
-            {stamp(null, c.flashFrame)} → {stamp(null, c.readyFrame)}
+            <small className="block text-muted-foreground">{t('audit.energy.qSlotFlash')}</small>
+            {fmtStamp(null, c.flashFrame)} → {fmtStamp(null, c.readyFrame)}
           </div>
           <div>
-            <small className="block text-muted-foreground">Q 命中</small>
-            {stamp(c.burst, c.burstFrame)}
+            <small className="block text-muted-foreground">{t('audit.energy.qHit')}</small>
+            {fmtStamp(c.burst, c.burstFrame)}
           </div>
         </div>
 
@@ -343,27 +375,31 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
           const sim = procs.filter((e) => e.sourceId === id)
           return (
             <div key={id} className="grid grid-cols-1 gap-2 border-b border-border pb-2.5 md:grid-cols-[160px_1fr_1fr]">
-              <b>{who(id)} · 西风</b>
+              <b>{t('audit.energy.whoFav', { who: who(id) })}</b>
               <div>
-                <small className="block text-muted-foreground">录像</small>
+                <small className="block text-muted-foreground">{t('audit.energy.video')}</small>
                 {seen.length
                   ? seen.map((f, i) => (
                       <p key={i}>
                         <b>{inference(f)}</b> · {f.label}
-                        {(f.clock != null || f.frame != null) && ` · ${stamp(f.clock, f.frame)}`}
+                        {(f.clock != null || f.frame != null) && ` · ${fmtStamp(f.clock, f.frame)}`}
                       </p>
                     ))
-                  : '未标注'}
+                  : t('audit.energy.unmarked')}
               </div>
               <div>
-                <small className="block text-muted-foreground">模拟</small>
+                <small className="block text-muted-foreground">{t('audit.common.sim')}</small>
                 {sim.length
                   ? sim.map((e, i) => (
                       <p key={i}>
-                        {stamp(e.producedT, e.produced)} 产 {e.count} 球 → {pickup(e)}
+                        {t('audit.energy.simSpawnPickup', {
+                          stamp: fmtStamp(e.producedT, e.produced),
+                          count: e.count,
+                          pickup: pickup(e),
+                        })}
                       </p>
                     ))
-                  : '本轮未触发'}
+                  : t('audit.energy.notTriggeredThisCycle')}
               </div>
             </div>
           )
@@ -371,10 +407,10 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
 
         <div className="space-y-1.5">
           <div className="hidden md:grid grid-cols-[1fr_1fr_1.3fr_1.4fr] gap-3 text-muted-foreground">
-            <span>技能产球</span>
-            <span>录像命中</span>
-            <span>模拟产球</span>
-            <span>模拟接球</span>
+            <span>{t('audit.energy.skillParticles')}</span>
+            <span>{t('audit.energy.videoHit')}</span>
+            <span>{t('audit.energy.simSpawn')}</span>
+            <span>{t('audit.energy.simPickup')}</span>
           </div>
           {skills.map((s, i) => {
             const batches = particles.filter((e) => !e.favonius && e.sourceId === s.id && e.kind === 'skill')
@@ -387,21 +423,22 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
                   {who(s.id)} · {abilityName(s.id, s.ability, s.tag)}
                 </b>
                 <div>
-                  <small className="md:hidden block text-muted-foreground">录像命中</small>
-                  {stamp(s.clock, s.frame)}
+                  <small className="md:hidden block text-muted-foreground">{t('audit.energy.videoHit')}</small>
+                  {fmtStamp(s.clock, s.frame)}
                 </div>
                 <div>
-                  <small className="md:hidden block text-muted-foreground">模拟产球</small>
+                  <small className="md:hidden block text-muted-foreground">{t('audit.energy.simSpawn')}</small>
                   {batches.length
                     ? batches.map((e, j) => (
                         <div key={j}>
-                          {stamp(e.producedT, e.produced)} · {elementNames[e.element] ?? '无元素'} × {e.count}
+                          {fmtStamp(e.producedT, e.produced)} ·{' '}
+                          {e.element ? localizeElement(e.element) : t('audit.common.noElement')} × {e.count}
                         </div>
                       ))
-                    : '无对应产球'}
+                    : t('audit.energy.noMatchingSpawn')}
                 </div>
                 <div>
-                  <small className="md:hidden block text-muted-foreground">模拟接球</small>
+                  <small className="md:hidden block text-muted-foreground">{t('audit.energy.simPickup')}</small>
                   {batches.length ? batches.map((e, j) => <div key={j}>{pickup(e)}</div>) : '—'}
                 </div>
               </div>
@@ -409,39 +446,44 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
           })}
         </div>
 
-        <p className="text-muted-foreground pt-1">
-          录像 30 帧/秒，模拟 60 帧/秒。按木桩计时对齐，F 为各自从 0
-          起算的帧号。录像中的西风触发根据在场暴击和冷却推断，技能每批 5
-          颗按角色机制估算。画面无法核实每颗球的到达帧、接球人和能量变化。
-        </p>
+        <p className="text-muted-foreground pt-1">{t('audit.energy.fpsNote')}</p>
 
-        <VideoEnergyCollapsible title={`辅助 Q 录像帧与模拟西风判定（前台 ${onFieldHits.length} 击）`}>
+        <VideoEnergyCollapsible title={t('audit.energy.supportFavTitle', { n: onFieldHits.length })}>
           <p>
-            录像 · {who('alyosha')} Q 首次显示冷却 F{data.supportCasts.alyosha[c.cycle - 1]}　{who('danica')} Q 特写 F
-            {data.supportCasts.danica[c.cycle - 1]}
+            {t('audit.energy.supportFavVideo', {
+              alyosha: who('alyosha'),
+              af: data.supportCasts.alyosha[c.cycle - 1],
+              danica: who('danica'),
+              df: data.supportCasts.danica[c.cycle - 1],
+            })}
           </p>
-          <p className="text-muted-foreground">
-            模拟只列西风持有者在前台时的命中。两把精 5 西风各有 6 秒冷却，每把武器同帧多击只可触发一次。
-          </p>
+          <p className="text-muted-foreground">{t('audit.energy.supportFavNote')}</p>
           <div className="divide-y divide-border">
             <div className="hidden md:grid grid-cols-[1fr_.7fr_2.5fr_.9fr] gap-2 py-1 text-muted-foreground">
-              <span>模拟命中</span>
-              <span>角色</span>
-              <span>技能 · 伤害 · 暴击</span>
-              <span>西风判定</span>
+              <span>{t('audit.energy.colSimHit')}</span>
+              <span>{t('audit.common.char')}</span>
+              <span>{t('audit.energy.colSkillDmgCrit')}</span>
+              <span>{t('audit.energy.colFavVerdict')}</span>
             </div>
             {[...attemptFrames.values()].map((group, idx) => {
               const [h] = group
-              const outcome = h.procFrame != null ? '触发一组' : h.icd ? `冷却剩 ${h.icd} 帧` : '未触发'
+              const outcome =
+                h.procFrame != null
+                  ? t('audit.energy.favTriggered')
+                  : h.icd
+                    ? t('audit.energy.qCdLeft', { n: h.icd })
+                    : t('audit.energy.favNotTriggered')
               return (
                 <div key={idx} className="grid grid-cols-1 gap-1.5 py-1.5 md:grid-cols-[1fr_.7fr_2.5fr_.9fr]">
-                  <span>{stamp(tFn(h.frame), h.frame)}</span>
+                  <span>{fmtStamp(tFn(h.frame), h.frame)}</span>
                   <span>{who(h.id)}</span>
                   <span>
                     {group.map((a, j) => (
                       <div key={j}>
                         {abilityName(a.id, a.ability, a.tag)} · {fmt(a.damage)} ·{' '}
-                        {a.crit == null ? '判暴未知' : a.crit ? '暴击' : '未暴击'}
+                        {a.crit == null
+                          ? t('audit.energy.critUnknown')
+                          : t(a.crit ? 'audit.common.crit' : 'audit.common.nonCrit')}
                       </div>
                     ))}
                   </span>
@@ -453,7 +495,7 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
         </VideoEnergyCollapsible>
 
         {c.notes?.length > 0 && (
-          <VideoEnergyCollapsible title={`原片逐帧观察（${c.notes.length}）`}>
+          <VideoEnergyCollapsible title={t('audit.energy.observationsTitle', { n: c.notes.length })}>
             {c.notes.map((note, i) => (
               <p key={i}>{note}</p>
             ))}
@@ -464,8 +506,8 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
       {/* Receipts */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <b>模拟明细</b>
-          <div className="flex flex-wrap gap-1.5" aria-label="查看角色能量">
+          <b>{t('audit.energy.simDetails')}</b>
+          <div className="flex flex-wrap gap-1.5" aria-label={t('audit.energy.charEnergyAria')}>
             {ledger.team.map((m) => {
               const pressed = m.id === state.person
               return (
@@ -484,24 +526,27 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
             })}
           </div>
           <span className="ml-auto text-xs">
-            轮初 {fixed(opening)} → 轮末 {fixed(closing)}
+            {t('audit.energy.cycleEnergyRange', { open: fixed(opening), close: fixed(closing) })}
           </span>
         </div>
 
         <div className="text-xs text-muted-foreground space-y-1">
-          <p>
-            桩计时 {seconds(c.from)} 至 {seconds(c.to)}·
-            按结算时间分轮，展开可看全队能量。前台接球列下方显示所选角色的前后台与充能效率。
-          </p>
+          <p>{t('audit.energy.receiptNote', { from: seconds(c.from), to: seconds(c.to) })}</p>
           <VideoEnergyCollapsible
-            title={`${who(state.person)} Q 检查与施放（${queries.length}） · 全队上场记录（${swaps.length}）`}
+            title={t('audit.energy.checksAndSwapsTitle', {
+              who: who(state.person),
+              qCount: queries.length,
+              swapCount: swaps.length,
+            })}
           >
             {[...swaps, ...queries]
               .sort((a, b) => a.frame - b.frame)
               .map((q, i) => (
                 <p key={i}>
-                  {stamp(q.t, q.frame)}　
-                  {q.cast == null ? `${who(q.id)}上场` : `${precise(q.value)} / ${q.need} · ${qResult(q)}`}
+                  {fmtStamp(q.t, q.frame)}　
+                  {q.cast == null
+                    ? t('audit.energy.whoOnField', { who: who(q.id) })
+                    : `${precise(q.value)} / ${q.need} · ${qResult(q)}`}
                 </p>
               ))}
           </VideoEnergyCollapsible>
@@ -509,24 +554,29 @@ export function VideoEnergySection({ data, people, initialAdaptive = false }) {
 
         <div className="rounded-xl border border-border bg-white overflow-hidden">
           <div className="hidden md:grid grid-cols-[.8fr_1.8fr_.8fr_1.2fr_1.2fr_.8fr_14px] gap-2 bg-muted px-3 py-2 text-right text-xs font-medium text-muted-foreground">
-            <span className="text-left">接球 / 结算</span>
-            <span className="text-left">来源</span>
-            <span>产球</span>
-            <span>前台接球</span>
-            <span>结算前 → 后</span>
-            <span>实得</span>
+            <span className="text-left">{t('audit.energy.colPickupSettle')}</span>
+            <span className="text-left">{t('audit.energy.colSource')}</span>
+            <span>{t('audit.energy.colSpawn')}</span>
+            <span>{t('audit.energy.colOnFieldPickup')}</span>
+            <span>{t('audit.energy.colPrePost')}</span>
+            <span>{t('audit.energy.colGained')}</span>
             <span />
           </div>
           {receiptRows.length ? (
             receiptRows.map(({ e, r }, i) => <VideoEnergyReceipt key={i} e={e} r={r} who={who} />)
           ) : (
-            <p className="py-8 text-center text-xs text-muted-foreground">本轮该角色无能量结算</p>
+            <p className="py-8 text-center text-xs text-muted-foreground">{t('audit.energy.noEnergyThisCycle')}</p>
           )}
         </div>
 
         {late.map((e, i) => (
           <p key={i} className="rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
-            {stamp(e.producedT, e.produced)} · {e.label} · {e.count} 球，轮末仍在飞行，预计 {stamp(e.t, e.frame)} 到达。
+            {t('audit.energy.lateNote', {
+              stamp: fmtStamp(e.producedT, e.produced),
+              label: e.label,
+              count: e.count,
+              arrival: fmtStamp(e.t, e.frame),
+            })}
           </p>
         ))}
       </div>

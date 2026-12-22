@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { dec, elementNames, fmt } from '@public/ui.ts'
+import { dec, fmt } from '@public/ui.ts'
+import { localizeElement, useLocale, useT } from '@/lib/i18n'
 
 export const compactName = (name) => (name ?? '').replace(' (', '（').replace('元素)', '）')
 
@@ -59,10 +60,11 @@ export function GearImage({ item, className }: { item: any; className?: string }
 }
 
 export function RarityStars({ item, className }: { item: any; className?: string }) {
+  const t = useT()
   if (!item) return null
   const r = rarityOf(item)
   return (
-    <span className={cn('stars', `rarity-${r}`, className)} aria-label={`${r} 星`}>
+    <span className={cn('stars', `rarity-${r}`, className)} aria-label={t('media.starsAria', { r })}>
       {'★'.repeat(r)}
     </span>
   )
@@ -70,16 +72,6 @@ export function RarityStars({ item, className }: { item: any; className?: string
 
 const statRate = (k) => k.endsWith('%') || ['er', 'cr', 'cd', 'heal'].includes(k)
 export const formatPanelValue = (k, v) => (statRate(k) ? (v * 100).toFixed(1) + '%' : fmt(v))
-
-const statNames = {
-  hp: '生命值上限',
-  atk: '攻击力',
-  def: '防御力',
-  em: '元素精通',
-  cr: '暴击率',
-  cd: '暴击伤害',
-  er: '元素充能效率',
-}
 
 export function StatGrid({
   char,
@@ -92,17 +84,29 @@ export function StatGrid({
   columns?: number
   className?: string
 }) {
+  const [locale] = useLocale()
+  const t = useT()
   if (!char || !panel) return null
   const dmgKey = char.element + '%'
+  const elemLabel = localizeElement(char.element, locale)
+  const statNames = {
+    hp: t('stat.hpMax'),
+    atk: t('stat.atk'),
+    def: t('stat.def'),
+    em: t('stat.em'),
+    cr: t('stat.cr'),
+    cd: t('stat.cd'),
+    er: t('stat.er'),
+  }
   const rows = [
-    ['hp', '生命'],
-    ['atk', '攻击'],
-    ['def', '防御'],
-    ['em', '精通'],
-    ['cr', '暴击'],
-    ['cd', '暴伤'],
-    ['er', '充能'],
-    [dmgKey, (elementNames[char.element] ?? '') + '伤'],
+    ['hp', t('stat.short.hp')],
+    ['atk', t('stat.short.atk')],
+    ['def', t('stat.short.def')],
+    ['em', t('stat.short.em')],
+    ['cr', t('stat.short.cr')],
+    ['cd', t('stat.short.cd')],
+    ['er', t('stat.short.er')],
+    [dmgKey, t('stat.short.elemDmg', { elem: elemLabel })],
   ]
   return (
     <span
@@ -114,7 +118,7 @@ export function StatGrid({
     >
       {rows.map(([k, label]) => {
         const value = formatPanelValue(k, panel.stats[k])
-        const full = k === dmgKey ? `${elementNames[char.element]}元素伤害加成` : statNames[k]
+        const full = k === dmgKey ? t('stat.elemDmg', { elem: elemLabel }) : statNames[k]
         return (
           <span
             key={k}

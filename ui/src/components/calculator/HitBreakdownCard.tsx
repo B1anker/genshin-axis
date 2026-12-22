@@ -6,6 +6,8 @@ import { hitActionLabel } from './hitEffects'
 import { hitKind, hitLabel, hitSourceName } from '@public/bonuses.ts'
 import { damageFormula } from '@public/hit-formula.ts'
 import { elementNames, fmt, reactions } from '@public/ui.ts'
+import { getLocale, localizeElement, translate, useT } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 const numFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const multFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 3 })
@@ -30,21 +32,30 @@ function hitTitle(hit: any, char: any) {
 }
 
 function stageTooltip(stage: any, idx: number, hit: any) {
+  const locale = getLocale()
   const c = hit.calc
   const exact = Number.isFinite(stage.operand?.value) ? String(Number(stage.operand.value.toFixed(6))) : '—'
   const lines = [`${stage.label}：${idx === 0 ? exact : `${stage.op}${exact}`}`]
   if (c) {
     if (stage.label === '普通增伤' && Number.isFinite(c.ele_per) && Number.isFinite(c.bonus_dmg)) {
-      const elem = elementNames[hit.element] ?? '元素'
-      lines.push(`${elem}伤 ${pct(c.ele_per)} + 通用 ${pct(c.bonus_dmg - c.ele_per)}`)
+      const elem = elementNames[hit.element]
+        ? localizeElement(hit.element, locale)
+        : translate(locale, 'hit.elemPrefix')
+      lines.push(
+        translate(locale, 'hitCard.tipDmgBonus', {
+          elem,
+          elemPct: pct(c.ele_per),
+          genPct: pct(c.bonus_dmg - c.ele_per),
+        }),
+      )
     } else if (stage.label === '抗性' && Number.isFinite(c.res)) {
-      lines.push(`实际抗性 ${pct(c.res)}`)
+      lines.push(translate(locale, 'hitCard.tipRes', { pct: pct(c.res) }))
     } else if (stage.label === '暴击' && hit.crit && Number.isFinite(c.cd)) {
-      lines.push(`暴击伤害 ${pct(c.cd)}`)
+      lines.push(translate(locale, 'hitCard.tipCd', { pct: pct(c.cd) }))
     } else if (stage.label === '防御' && c.ignore_def) {
-      lines.push(`无视防御 ${pct(c.ignore_def)}`)
+      lines.push(translate(locale, 'hitCard.tipIgnoreDef', { pct: pct(c.ignore_def) }))
     } else if (stage.label === '反应增伤' && Number.isFinite(c.react_bonus)) {
-      lines.push(`反应增伤 ${pct(c.react_bonus)}`)
+      lines.push(translate(locale, 'hitCard.tipReactBonus', { pct: pct(c.react_bonus) }))
     }
   }
   return lines.join('\n')
@@ -63,6 +74,7 @@ export function FrameHitPicker({
   names: string[]
   onSelectHit: (h: any) => void
 }) {
+  const t = useT()
   const hit = hits[selectedHit] ?? hits[0]
   const mixedActors = hits.some((h) => h.index !== hit.index)
   const mixedTargets = hits.some((h) => h.target !== hit.target)
@@ -70,20 +82,22 @@ export function FrameHitPicker({
   return (
     <div
       role="group"
-      aria-label="同帧命中"
+      aria-label={t('hitCard.pickerAria')}
       className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar"
     >
-      <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">同帧 {hits.length} 击</span>
+      <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">
+        {t('hitCard.pickerCount', { count: hits.length })}
+      </span>
       {hits.map((h, hi) => {
         const active = hi === selectedHit
-        const actor = h.shared ? '多人共算' : names[h.index]
+        const actor = h.shared ? t('analysis.shared') : names[h.index]
         const title = hitTitle(h, chars[h.index])
         return (
           <button
             key={hi}
             type="button"
             aria-pressed={active}
-            aria-label={`${actor} · ${title} · 目标 ${h.target} · ${fmt(h.damage)}`}
+            aria-label={`${actor} · ${title} · ${t('analysis.target', { id: h.target })} · ${fmt(h.damage)}`}
             onClick={() => onSelectHit(h)}
             className={cn(
               'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
@@ -94,7 +108,7 @@ export function FrameHitPicker({
           >
             {hi + 1} · {mixedActors && actor + ' · '}
             {mixedReactions ? title : hitActionLabel(h, chars[h.index])}
-            {mixedTargets && ' · 目标 ' + h.target} {fmt(h.damage)}
+            {mixedTargets && ' · ' + t('analysis.target', { id: h.target })} {fmt(h.damage)}
           </button>
         )
       })}
@@ -133,11 +147,12 @@ export function HitBreakdownCard({
   onSelectHit?: (h: any) => void
   onDetail: () => void
 }) {
+  const t = useT()
   const kind = hitKind(hit)
   const stellar = kind === 'stellar'
   const hitElement = hit.element || chars[hit.index]?.element
   const formula: any = useMemo(() => damageFormula(hit, names), [hit, names])
-  const actorName = hit.shared ? '多人共算' : names[hit.index]
+  const actorName = hit.shared ? t('analysis.shared') : names[hit.index]
   const sourceTitle = hitTitle(hit, chars[hit.index])
 
   return (
@@ -148,8 +163,8 @@ export function HitBreakdownCard({
           <div className="inline-flex shrink-0 items-center gap-1">
             <button
               type="button"
-              aria-label="上一命中帧"
-              title="上一命中帧 (快捷键 [)"
+              aria-label={t('hitCard.prevAria')}
+              title={t('hitCard.prevTitle')}
               disabled={!hasPrev}
               onClick={onPrevHit}
               className="inline-grid size-7 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary disabled:opacity-35"
@@ -158,8 +173,8 @@ export function HitBreakdownCard({
             </button>
             <button
               type="button"
-              aria-label="下一命中帧"
-              title="下一命中帧 (快捷键 ])"
+              aria-label={t('hitCard.nextAria')}
+              title={t('hitCard.nextTitle')}
               disabled={!hasNext}
               onClick={onNextHit}
               className="inline-grid size-7 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary disabled:opacity-35"
@@ -172,11 +187,11 @@ export function HitBreakdownCard({
         <button
           type="button"
           onClick={isPrevious && onSelectHit ? () => onSelectHit(hit) : onDetail}
-          title={isPrevious && onSelectHit ? '定位到上一击' : '查看代入公式与复算差值'}
+          title={isPrevious && onSelectHit ? t('hitCard.prevJumpTitle') : t('hitCard.formulaTitle')}
           className="shrink-0 cursor-pointer rounded-md bg-accent px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-accent-foreground transition-colors hover:brightness-95"
         >
-          {isPrevious && (onSelectHit ? '回看上一击 · ' : '上一击 · ')}
-          {clock(frame)} · {frame} 帧
+          {isPrevious && (onSelectHit ? t('hitCard.reviewPrev') : t('hitCard.prevPrefix'))}
+          {clock(frame)} · {t('analysis.frame', { frame })}
         </button>
 
         <div className={cn('flex min-w-0 items-center gap-1.5', hitElement)}>
@@ -195,16 +210,16 @@ export function HitBreakdownCard({
         </div>
 
         <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-          目标 {hit.target}
+          {t('analysis.target', { id: hit.target })}
         </span>
         {hit.crit && (
           <span className="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/12 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-            暴击
+            {t('analysis.crit')}
           </span>
         )}
         {kind !== 'ordinary' && (
           <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
-            不计普通增伤
+            {t('hitCard.noDmgBonus')}
           </span>
         )}
 
@@ -212,7 +227,7 @@ export function HitBreakdownCard({
           <button
             type="button"
             onClick={onDetail}
-            title="点击查看完整代入公式与复算差值"
+            title={t('hitCard.openFormulaTitle')}
             className={cn(
               hitElement,
               'cursor-pointer font-serif text-lg font-bold italic leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline',
@@ -225,7 +240,7 @@ export function HitBreakdownCard({
             onClick={onDetail}
             className="cursor-pointer rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/18"
           >
-            完整公式 ›
+            {t('hitCard.fullFormula')}
           </button>
         </div>
       </div>
@@ -249,7 +264,7 @@ export function HitBreakdownCard({
                 onDetail()
               }
             }}
-            title="点击查看完整代入公式与复算差值"
+            title={t('hitCard.openFormulaTitle')}
             className="group cursor-pointer overflow-x-auto overflow-y-hidden rounded-xl border border-border/70 bg-muted/45 px-3 py-2 transition-colors hover:border-primary/40 hover:bg-muted/70 thin-scrollbar"
           >
             <div className="mx-auto flex w-fit items-center gap-1.5 sm:gap-2">
@@ -273,7 +288,9 @@ export function HitBreakdownCard({
               ))}
               <span className="shrink-0 select-none px-0.5 text-sm font-semibold text-muted-foreground">=</span>
               <div className="min-w-[84px] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_1px_2px_rgba(8,126,121,0.06)]">
-                <div className="text-[10px] font-medium leading-tight text-accent-foreground/80">最终伤害</div>
+                <div className="text-[10px] font-medium leading-tight text-accent-foreground/80">
+                  {t('hitCard.finalDamage')}
+                </div>
                 <div className="mt-0.5 text-sm font-bold leading-tight tabular-nums text-accent-foreground">
                   {fmt(hit.damage)}
                 </div>
@@ -282,7 +299,7 @@ export function HitBreakdownCard({
           </div>
         ) : (
           <div className="flex min-h-[54px] items-center justify-center rounded-xl border border-border/60 bg-muted/45 px-3 text-xs text-muted-foreground">
-            {formula.limits?.length ? formula.limits.join(' ') : '缺少本击计算记录'}
+            {formula.limits?.length ? formula.limits.join(' ') : t('hitCard.missingCalc')}
           </div>
         )}
       </div>

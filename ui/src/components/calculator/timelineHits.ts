@@ -1,5 +1,7 @@
 import { hitKind, hitSourceLabel } from '@public/bonuses.ts'
-import { elementNames, fmt } from '@public/ui.ts'
+import { fmt } from '@public/ui.ts'
+import { getLocale, localizeElement, translate } from '@/lib/i18n'
+import '@/lib/locales/analysis'
 
 // The legend and the Pixi plot use the same outlines, centred on (0, 0) in a 16-unit box.
 export const reactionPaths = {
@@ -174,17 +176,21 @@ export function critState(hit: Hit): CritState {
 
 function sharedHitNote(hit: Hit) {
   if (!hit.shared) return ''
-  if (hit.reaction === 'lunarcharged' || hit.tag === 30) return '雷暴云定期劈雷'
-  if (hit.reaction === 'lunarcrystallize' || hit.tag === 31) return '协同伤害'
-  if (hit.reaction === 'stellar-swirl' || hit.tag === 35) return '反应与旋涡'
-  return '多人共算'
+  const locale = getLocale()
+  if (hit.reaction === 'lunarcharged' || hit.tag === 30) return translate(locale, 'timeline.hit.sharedLunarCharged')
+  if (hit.reaction === 'lunarcrystallize' || hit.tag === 31)
+    return translate(locale, 'timeline.hit.sharedLunarCrystallize')
+  if (hit.reaction === 'stellar-swirl' || hit.tag === 35) return translate(locale, 'timeline.hit.sharedStellarSwirl')
+  return translate(locale, 'analysis.shared')
 }
 
 export function timelineHitLabel(hit: Hit, char: { id: string }) {
-  const element = hitKind(hit) === 'stellar' ? elementNames[hit.element] : ''
+  const locale = getLocale()
+  const element = hitKind(hit) === 'stellar' && hit.element ? localizeElement(hit.element, locale) : ''
   const label = (element ?? '') + hitSourceLabel(hit, char)
   const state = critState(hit)
-  const crit = state === 'neutral' ? sharedHitNote(hit) : state ? '暴击' : '未暴击'
+  const crit =
+    state === 'neutral' ? sharedHitNote(hit) : translate(locale, state ? 'analysis.crit' : 'analysis.nonCrit')
   return [label, fmt(hit.damage), crit].filter(Boolean).join(' · ')
 }
 

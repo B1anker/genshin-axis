@@ -13,7 +13,9 @@ import { TimelineView } from './TimelineView'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@public/ability-names.ts'
-import { dec, fmt, reactions } from '@public/ui.ts'
+import { dec, fmt } from '@public/ui.ts'
+import { localizeReaction, useLocale, useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 
 const warningNames = {
   swap_cd: '切人冷却',
@@ -36,6 +38,8 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
 }
 
 export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compact = false }) {
+  const [locale] = useLocale()
+  const t = useT()
   const [hoverIdx, setHoverIdx] = useState(null)
   const damage = useMemo(() => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [], [best])
   const baseDamage = useMemo(
@@ -63,7 +67,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       viewBox="0 0 600 108"
       preserveAspectRatio="none"
       role="img"
-      aria-label={`逐秒平均伤害，峰值 ${fmt(max)}`}
+      aria-label={t('report.chartAria', { max: fmt(max) })}
       className={compact ? 'lab-spark' : 'block h-[87px] w-full overflow-visible'}
     >
       <defs>
@@ -102,10 +106,10 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
   return (
     <div className="mt-2">
       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-        <span>逐秒平均伤害 · 峰值 {fmt(max)}</span>
+        <span>{t('report.chartHeader', { max: fmt(max) })}</span>
         <span className="flex items-center gap-2">
-          {basePath && <span className="text-[#c57d28]">--- 对照组</span>}
-          {onJumpSecond && <span>点击跳至时间轴</span>}
+          {basePath && <span className="text-[#c57d28]">{t('report.baselineLegend')}</span>}
+          {onJumpSecond && <span>{t('report.clickToTimeline')}</span>}
         </span>
       </div>
       <div
@@ -140,7 +144,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
               }}
             >
               {hoverIdx}–{hoverIdx + 1}s · {fmt(damage[hoverIdx])}
-              {baseDamage ? `（对照 ${fmt(baseDamage[hoverIdx])}）` : ''}
+              {baseDamage ? t('report.baselineTooltip', { val: fmt(baseDamage[hoverIdx]) }) : ''}
             </div>
           </>
         )}
@@ -150,21 +154,31 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
 }
 
 function SearchNoteBanner({ data }) {
+  const [locale] = useLocale()
+  const t = useT()
   const { optimization: o, firstPass, best: b } = data
   const gain = b.dps - firstPass
   const close = gain < (2 * Math.hypot(o.initial.sd, b.sd)) / Math.sqrt(b.iterations)
   const score =
-    gain > 0 ? `首轮最佳 ${fmt(firstPass)} → ${fmt(b.dps)} DPS${close ? '，差距较小' : ''}` : '保留首轮最佳手法'
+    gain > 0
+      ? t('report.searchImproved', {
+          first: fmt(firstPass),
+          best: fmt(b.dps),
+          close: close ? t('report.searchClose') : '',
+        })
+      : t('report.searchKept')
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[13px] font-medium text-primary">
-      <span>配装不变 · {data.ranking.length} 套手法</span>
-      {o.reserveGuard && <span>达妮卡优先上盾</span>}
+      <span>{t('report.searchCount', { count: data.ranking.length })}</span>
+      {o.reserveGuard && <span>{t('report.reserveGuard')}</span>}
       <span className="text-foreground">{score}</span>
     </div>
   )
 }
 
 function StatsTab({ best, chars }) {
+  const [locale] = useLocale()
+  const t = useT()
   const totals = {}
   for (const c of best.characters) {
     for (const [key, v] of Object.entries(c.reactions)) {
@@ -172,27 +186,25 @@ function StatsTab({ best, chars }) {
     }
   }
   const fields: [string, number, boolean?][] = [
-    ['攻击力', 5],
-    ['生命值', 3],
-    ['防御力', 2],
-    ['元素精通', 8],
-    ['暴击率', 9, true],
-    ['暴击伤害', 10, true],
-    ['元素充能效率', 7, true],
+    [t('stat.atk'), 5],
+    [t('stat.hp'), 3],
+    [t('stat.def'), 2],
+    [t('stat.em'), 8],
+    [t('stat.cr'), 9, true],
+    [t('stat.cd'), 10, true],
+    [t('stat.er'), 7, true],
   ]
 
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">元素反应</h3>
-        <p className="text-xs text-muted-foreground">
-          每格是对应角色在 {best.duration} 秒内的平均触发次数。绽放和后续引爆分开统计。
-        </p>
+        <h3 className="text-[15px] font-semibold">{t('report.reactions')}</h3>
+        <p className="text-xs text-muted-foreground">{t('report.reactionsDesc', { duration: best.duration })}</p>
         {Object.keys(totals).length ? (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>反应 / 合计</TableHead>
+                <TableHead>{t('report.reactionHeader')}</TableHead>
                 {chars.map((c) => (
                   <TableHead key={c.id}>{c.name}</TableHead>
                 ))}
@@ -204,7 +216,10 @@ function StatsTab({ best, chars }) {
                 .map(([key, v]) => (
                   <TableRow key={key}>
                     <TableCell>
-                      {reactions[key] ?? '其他反应'} · {dec(v)}
+                      {localizeReaction(key, locale) === key
+                        ? t('report.otherReaction')
+                        : localizeReaction(key, locale)}{' '}
+                      · {dec(v)}
                     </TableCell>
                     {best.characters.map((c) => (
                       <TableCell key={c.id}>{c.reactions[key] ? dec(c.reactions[key]) : '—'}</TableCell>
@@ -214,16 +229,16 @@ function StatsTab({ best, chars }) {
             </TableBody>
           </Table>
         ) : (
-          <p className="text-sm text-muted-foreground">此手法未触发元素反应。</p>
+          <p className="text-sm text-muted-foreground">{t('report.noReactions')}</p>
         )}
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">技能与初始面板</h3>
+        <h3 className="text-[15px] font-semibold">{t('report.skillsAndPanels')}</h3>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>统计项</TableHead>
+              <TableHead>{t('report.statItem')}</TableHead>
               {chars.map((c) => (
                 <TableHead key={c.id}>{c.name}</TableHead>
               ))}
@@ -231,22 +246,26 @@ function StatsTab({ best, chars }) {
           </TableHeader>
           <TableBody>
             <TableRow>
-              <TableCell>战技次数</TableCell>
+              <TableCell>{t('report.skillUses')}</TableCell>
               {best.characters.map((c) => (
                 <TableCell key={c.id}>{dec(c.actions.skill)}</TableCell>
               ))}
             </TableRow>
             <TableRow>
-              <TableCell>爆发次数</TableCell>
+              <TableCell>{t('report.burstUses')}</TableCell>
               {best.characters.map((c) => (
                 <TableCell key={c.id}>{dec(c.actions.burst)}</TableCell>
               ))}
             </TableRow>
             <TableRow>
-              <TableCell>平均结束能量</TableCell>
+              <TableCell>{t('report.endEnergy')}</TableCell>
               {best.characters.map((c) => (
                 <TableCell key={c.id}>
-                  {c.id === 'mavuika' ? '使用战意' : c.id === 'skirk' ? '使用蛇之狡谋' : dec(c.energy)}
+                  {c.id === 'mavuika'
+                    ? t('report.usesFightingSpirit')
+                    : c.id === 'skirk'
+                      ? t('report.usesSerpentsSubtlety')
+                      : dec(c.energy)}
                 </TableCell>
               ))}
             </TableRow>
@@ -260,13 +279,11 @@ function StatsTab({ best, chars }) {
             ))}
           </TableBody>
         </Table>
-        <p className="text-xs text-muted-foreground">
-          这里按入选手法的起手角色计算。上方角色卡按队伍首位在前台计算。命中时的动态加成可在逐击详情中查看。
-        </p>
+        <p className="text-xs text-muted-foreground">{t('report.snapshotNote')}</p>
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">伤害来源 · DPS</h3>
+        <h3 className="text-[15px] font-semibold">{t('report.damageSources')}</h3>
         <div className="divide-y divide-border rounded-xl border border-border bg-white">
           {best.characters.map((c, i) => (
             <CharacterSourceBreakdown key={c.id} char={chars[i]} charStats={c} />
@@ -278,6 +295,7 @@ function StatsTab({ best, chars }) {
 }
 
 function CharacterSourceBreakdown({ char, charStats }) {
+  const [locale] = useLocale()
   const [open, setOpen] = useState(false)
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
@@ -297,7 +315,11 @@ function CharacterSourceBreakdown({ char, charStats }) {
                 key={k}
                 className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5"
               >
-                <span className="truncate">{reactions[k] ?? abilityName(charStats.id, k, undefined)}</span>
+                <span className="truncate">
+                  {localizeReaction(k, locale) !== k
+                    ? localizeReaction(k, locale)
+                    : abilityName(charStats.id, k, undefined)}
+                </span>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                   <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.min(100, pct)}%` }} />
                 </div>
@@ -312,12 +334,14 @@ function CharacterSourceBreakdown({ char, charStats }) {
 }
 
 function RankingTab({ data, chars }) {
+  const [locale] = useLocale()
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
   const nameOf = (id) => chars.find((c) => c.id === id)?.name ?? id
-  const missing = o.traced < o.leaders ? `其中 ${o.leaders - o.traced} 套领先手法缺少逐帧记录，只用了常规统计。` : ''
+  const missing = o.traced < o.leaders ? t('rank.missingTrace', { count: o.leaders - o.traced }) : ''
   const refined = data.refined - o.timed
-  const strategy = refined ? `，调整连段与技能后增加 ${refined} 套` : ''
+  const strategy = refined ? t('rank.refinedExtra', { count: refined }) : ''
   const recovery = rows.find((r) => r.kind === 'adaptive')
   const original = rows.find((r) => r.kind !== 'adaptive' && r.kind !== 'policy')
   const prior = rows.find((r) => r.kind !== 'policy')
@@ -351,22 +375,33 @@ function RankingTab({ data, chars }) {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-[15px] font-semibold">固定配装下的手法优化</h3>
+      <h3 className="text-[15px] font-semibold">{t('rank.title')}</h3>
       <SearchNoteBanner data={data} />
       <p className="text-xs leading-relaxed text-muted-foreground">
-        首轮 {o.initialCount} 套{strategy}，再根据元素附着、反应和能量循环比较 {o.timed - (o.policy ?? 0)} 套。
-        {missing}每套使用同一组随机种子模拟 {b.iterations} 次，每次 {b.duration} 秒。
+        {t('rank.summary1', {
+          initial: o.initialCount,
+          strategy,
+          timed: o.timed - (o.policy ?? 0),
+          missing,
+          iters: b.iterations,
+          duration: b.duration,
+        })}
       </p>
       {recovery && (
         <p className="text-sm">
-          其中 {o.adaptive} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高 {fmt(recovery.dps)} DPS，原手法最高{' '}
-          {fmt(original.dps)} DPS。
+          {t('rank.adaptiveSummary', {
+            count: o.adaptive,
+            adaptiveDps: fmt(recovery.dps),
+            origDps: fmt(original.dps),
+          })}
         </p>
       )}
       {o.policy > 0 && prior && (
         <p className="text-sm">
-          排轴器 V2 另比较了 {o.policy} 套起手、增益、站场和收尾策略。
-          {b.dps > prior.dps ? `最高平均 DPS 从 ${fmt(prior.dps)} 提高到 ${fmt(b.dps)}。` : '保留前一阶段的最佳手法。'}
+          {t('rank.policySummary', { count: o.policy })}
+          {b.dps > prior.dps
+            ? t('rank.policyImproved', { from: fmt(prior.dps), to: fmt(b.dps) })
+            : t('rank.policyKept')}
         </p>
       )}
 
@@ -374,10 +409,10 @@ function RankingTab({ data, chars }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>首轮最佳 → 入选</TableHead>
-              <TableHead>E 次数</TableHead>
-              <TableHead>Q 次数</TableHead>
-              <TableHead className="text-left whitespace-normal">各角色平均触发次数</TableHead>
+              <TableHead>{t('rank.diffHeader')}</TableHead>
+              <TableHead>{t('rank.eCount')}</TableHead>
+              <TableHead>{t('rank.qCount')}</TableHead>
+              <TableHead className="text-left whitespace-normal">{t('rank.avgTriggers')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -393,7 +428,7 @@ function RankingTab({ data, chars }) {
                     {keys.length
                       ? keys.map((k) => (
                           <span key={k} className="mr-3.5 inline-block whitespace-nowrap">
-                            {reactions[k] ?? k} {pair(prev.reactions[k], c.reactions[k])}
+                            {localizeReaction(k, locale)} {pair(prev.reactions[k], c.reactions[k])}
                           </span>
                         ))
                       : '—'}
@@ -406,21 +441,21 @@ function RankingTab({ data, chars }) {
       )}
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">按整场平均 DPS 排名</h3>
+        <h3 className="text-[15px] font-semibold">{t('rank.rankingHeading')}</h3>
         <p className="text-xs text-muted-foreground">
-          {data.close ? '前两名差距在约两倍合并标准误内，排名可能随抽样改变。' : ''}
-          结果只代表本轮候选。表中列出循环中的队友顺序，开局动作和实际回切以时间轴为准。
-          {chars.some((c) => c.id === 'danica') && '达妮卡的战技次数包含切入时自动触发的护持之志。'}
+          {data.close ? t('rank.closeWarning') : ''}
+          {t('rank.rankingNote')}
+          {chars.some((c) => c.id === 'danica') && t('rank.danicaNote')}
         </p>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>站场角色</TableHead>
-              <TableHead>策略</TableHead>
-              <TableHead>队友顺序</TableHead>
-              <TableHead>平均 DPS</TableHead>
-              <TableHead>落后首位</TableHead>
-              <TableHead>单轮标准差</TableHead>
+              <TableHead>{t('rank.colDriver')}</TableHead>
+              <TableHead>{t('rank.colStrategy')}</TableHead>
+              <TableHead>{t('rank.colOrder')}</TableHead>
+              <TableHead>{t('rank.colAvgDps')}</TableHead>
+              <TableHead>{t('rank.colGap')}</TableHead>
+              <TableHead>{t('rank.colSd')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -442,35 +477,34 @@ function RankingTab({ data, chars }) {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[15px] font-semibold">选中手法的配置</h3>
+          <h3 className="text-[15px] font-semibold">{t('rank.configHeading')}</h3>
           <div className="ml-auto flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleCopy}>
               {copied ? <Check className="size-3.5 text-primary" /> : <Copy className="size-3.5" />}
-              {copied ? '已复制' : '复制配置'}
+              {copied ? t('common.copied') : t('rank.copyConfig')}
             </Button>
             <Button variant="outline" size="sm" onClick={handleExport}>
               <Download className="size-3.5" />
-              导出配置
+              {t('rank.exportConfig')}
             </Button>
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          {data.engine} · 版本 <code title={data.version}>{data.version?.slice(0, 12)}</code>
-          {' · '}批量首种子 {data.optimization?.firstSeed} · 单场种子 {data.sample?.seed}
+          {data.engine} · {t('rank.version')} <code title={data.version}>{data.version?.slice(0, 12)}</code>
+          {' · '}
+          {t('rank.firstSeed')} {data.optimization?.firstSeed} · {t('rank.sampleSeed')} {data.sample?.seed}
         </p>
         {data.optimization?.diagnostics?.length > 0 && (
           <details className="text-xs text-muted-foreground">
-            <summary className="cursor-pointer">排轴诊断种子与单场结果</summary>
+            <summary className="cursor-pointer">{t('rank.diagSummary')}</summary>
             <ul className="mt-1 space-y-1">
               {data.optimization.diagnostics.map((d) => (
                 <li key={d.driver}>
                   {chars.find((c) => c.id === d.driver)?.name ?? d.driver} · {d.seed}
-                  {d.failed ? '（诊断失败）' : !d.traced ? '（无完整记录）' : ''}
+                  {d.failed ? t('rank.diagFailed') : !d.traced ? t('rank.diagNoTrace') : ''}
                 </li>
               ))}
-              <li>
-                时间轴单场 DPS {fmt(data.sample.dps)} · 总伤害 {fmt(data.sample.totalDamage)}
-              </li>
+              <li>{t('rank.diagSample', { dps: fmt(data.sample.dps), total: fmt(data.sample.totalDamage) })}</li>
             </ul>
           </details>
         )}
@@ -502,22 +536,32 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
   const high = carry.meta
   const rivalDiff = rival ? b.dps - rival.dps : 0
   const similar = rival && rivalDiff < (2 * Math.hypot(rival.sd, b.sd)) / Math.sqrt(b.iterations)
+  const [locale] = useLocale()
+  const t = useT()
   const comparison = rival
-    ? `与${chars.find((c) => c.id === rival.driver).name}站场的最佳候选相比，队伍平均 DPS 高 ${fmt(rivalDiff)}。${similar ? '两者很接近，排名可能随抽样变化。' : ''}`
+    ? t('report.rivalCompare', {
+        name: chars.find((c) => c.id === rival.driver).name,
+        diff: fmt(rivalDiff),
+        similar: similar ? t('report.rivalSimilar') : '',
+      })
     : ''
-  const focus = high.id !== driver.id ? `${high.name}贡献了全队 ${percentage(carry.dps, b.dps)} 的伤害。` : ''
+  const focus =
+    high.id !== driver.id ? t('report.carryShare', { name: high.name, share: percentage(carry.dps, b.dps) }) : ''
   const warns = Object.keys(b.warnings)
     .filter((k) => b.warnings[k] === true)
-    .map((k) => warningNames[k] ?? k)
+    .map((k) => {
+      const key = `report.warn.${k}` as const
+      return warningNames[k] ? t(key as any) : k
+    })
 
   const tabLabels = {
-    overview: '伤害总览',
-    timeline: '输出时间轴',
-    energy: '能量与爆发',
-    aura: '元素底与反应',
-    stats: '反应与面板',
-    ranking: '手法对比',
-    hits: '逐击详情',
+    overview: t('report.tabOverview'),
+    timeline: t('report.tabTimeline'),
+    energy: t('report.tabEnergy'),
+    aura: t('report.tabAura'),
+    stats: t('report.tabStats'),
+    ranking: t('report.tabRanking'),
+    hits: t('report.tabHits'),
   }
 
   const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'timeline' : tab
@@ -542,7 +586,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
     <section className="lab-report">
       <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
         <div className="lab-reports-bar">
-          <TabsList aria-label="模拟结果" className="lab-tabs">
+          <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
             {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map((key) => (
               <TabsTrigger key={key} value={key}>
                 {activeTab === key && <img src="/lab-star.webp" alt="" />}
@@ -553,7 +597,12 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
           </TabsList>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="lab-more" aria-label="更多分析" title="更多分析">
+              <button
+                type="button"
+                className="lab-more"
+                aria-label={t('report.moreAnalysis')}
+                title={t('report.moreAnalysis')}
+              >
                 <Ellipsis />
               </button>
             </DropdownMenuTrigger>
@@ -571,7 +620,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
               <Card className="px-5 py-4.5">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[17px] font-semibold">队伍平均 DPS</h2>
+                  <h2 className="text-[17px] font-semibold">{t('cmd.avgDps')}</h2>
                   <Button
                     variant={baseline ? 'secondary' : 'outline'}
                     size="xs"
@@ -579,7 +628,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     className="ml-auto text-xs"
                   >
                     <Pin className="size-3.5" />
-                    {baseline ? '清除对照' : '设为对照'}
+                    {baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
                   </Button>
                 </div>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
@@ -600,13 +649,13 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     )}
                   </div>
                   <div className="ml-auto text-xs text-muted-foreground">
-                    总伤害 <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
+                    {t('report.totalDamage')} <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
                   </div>
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {baseline
-                    ? `对照组 ${baseline.names} · ${fmt(baseline.dps)} DPS`
-                    : `${b.iterations} 次均值　中间 50% 的结果为 ${fmt(b.q1)} – ${fmt(b.q3)}`}
+                    ? t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })
+                    : t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
                 </div>
                 <DpsAreaChart
                   best={b}
@@ -617,18 +666,18 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
               <Card className="px-5 py-4.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[17px] font-semibold">伤害贡献</h2>
+                  <h2 className="text-[17px] font-semibold">{t('report.contribution')}</h2>
                   <span className="ml-auto text-xs text-muted-foreground">
-                    {driver.meta.name}站场 · {b.title}
+                    {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <div className="min-w-[330px]">
                     <div className="mt-2.5 grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 text-xs text-muted-foreground h-7">
-                      <span>角色</span>
-                      <span className="text-right">站场</span>
-                      <span>伤害占比</span>
-                      <span className="text-right">DPS</span>
+                      <span>{t('card.driverBadge')}</span>
+                      <span className="text-right">{t('report.fieldTime')}</span>
+                      <span>{t('report.share')}</span>
+                      <span className="text-right">{t('report.charDps')}</span>
                     </div>
                     {ranked.map((c) => {
                       const share = percentage(c.dps, b.dps)
@@ -702,7 +751,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               <div className="flex flex-wrap items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-semibold">
-                    {driver.meta.name}站场 · {b.title}
+                    {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </h3>
                   {(comparison || focus) && (
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -711,7 +760,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {b.reason} 时间轴取自单次模拟，实际施放会随能量和冷却变化。
+                    {t('report.timelineReplayNote', { reason: b.reason })}
                   </p>
                 </div>
                 {jumpReq?.fromTab && (
@@ -725,14 +774,14 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     }}
                   >
                     <ArrowLeft className="size-3.5" />
-                    返回「{tabLabels[jumpReq.fromTab]}」
+                    {t('common.back')} · {tabLabels[jumpReq.fromTab]}
                   </Button>
                 )}
               </div>
               <SearchNoteBanner data={data} />
               {warns.length > 0 && (
                 <p className="text-xs text-muted-foreground">
-                  引擎记录到等待或限制（{warns.join('、')}），耗时已计入。
+                  {t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}
                 </p>
               )}
             </div>
@@ -751,7 +800,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
           {traceAvailable && (
             <TabsContent value="aura" className="space-y-3">
-              <h3 className="text-base font-semibold">元素底与反应</h3>
+              <h3 className="text-base font-semibold">{t('report.tabAura')}</h3>
               <AuraLogView
                 hits={data.sample.hits}
                 chars={chars}

@@ -7,6 +7,7 @@
     "bun": ">=1.2"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "setup": "bun run build:engine && bun run build:wasm && bun run build",
     "build:engine": "bun scripts/build-engine.ts",
     "build:wasm": "bun scripts/build-wasm.ts",
@@ -59,5 +60,9 @@
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "i18next": "^27.2.16",
+    "react-i18next": "^18.0.4"
   }
 }

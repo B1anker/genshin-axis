@@ -1,6 +1,8 @@
 import * as React from 'react'
 import { Minus, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useT } from '@/lib/i18n'
+import '@/lib/locales/dialogs'
 
 export interface InputNumberProps {
   id?: string
@@ -44,6 +46,7 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
     },
     ref,
   ) => {
+    const t = useT()
     const trimmed = String(value ?? '').trim()
     const parsed = trimmed === '' ? Number.NaN : Number(trimmed)
     const isFiniteNum = Number.isFinite(parsed)
@@ -76,7 +79,9 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
         <button
           type="button"
           tabIndex={-1}
-          aria-label={decrementLabel ?? (ariaLabel ? `减少${ariaLabel}` : '减少')}
+          aria-label={
+            decrementLabel ?? (ariaLabel ? t('input.decrementLabel', { label: ariaLabel }) : t('input.decrement'))
+          }
           disabled={atMin}
           onClick={() => handleStep(-1)}
           className={cn(
@@ -109,7 +114,9 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
         <button
           type="button"
           tabIndex={-1}
-          aria-label={incrementLabel ?? (ariaLabel ? `增加${ariaLabel}` : '增加')}
+          aria-label={
+            incrementLabel ?? (ariaLabel ? t('input.incrementLabel', { label: ariaLabel }) : t('input.increment'))
+          }
           disabled={atMax}
           onClick={() => handleStep(1)}
           className={cn(
