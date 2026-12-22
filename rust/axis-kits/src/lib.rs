@@ -220,6 +220,12 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
         if axis_data::weapon(&wkey).is_none() {
             return Err(format!("unrecognized weapon {wkey} for character {key}"));
         }
+    }
+    // Every character's construction-time state (Moonsign, Hexerei flag, ...) is set
+    // before any weapon or set initialises, like Go: characters are all constructed
+    // first and only then equipped (`player.go` InitializeTeam).
+    for i in 0..sim.chars.len() {
+        let wkey = sim.chars[i].weapon_key.clone();
         let refine = sim.chars[i].weapon_refine;
         let weapon_params = sim.chars[i].weapon_params.clone();
         weapons::init_weapon(&mut sim, i, &wkey, refine, &weapon_params);

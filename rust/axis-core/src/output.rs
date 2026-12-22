@@ -31,10 +31,13 @@ pub fn character_details_json(sim: &Sim) -> Value {
             "max_level": c.max_level,
             "weapon": {"name": c.weapon_key, "refine": c.weapon_refine, "level": c.weapon_level, "max_level": c.weapon_max_level},
             "talents": {"attack": c.talents[0], "skill": c.talents[1], "burst": c.talents[2]},
-            "sets": Value::Object(sets),
             "stats": stats_json(&c.profile_stats),
             "snapshot": stats_json(&snap),
         });
+        if !sets.is_empty() {
+            // Go omits the field for a character without artifact sets
+            detail["sets"] = Value::Object(sets);
+        }
         if c.cons != 0 {
             detail["cons"] = json!(c.cons);
         }

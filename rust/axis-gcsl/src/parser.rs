@@ -195,8 +195,13 @@ impl Parser {
         }
     }
     fn take_number(&mut self) -> PResult<f64> {
+        // a value may carry a leading sign (target pos=-1.5,2, like Go's parser)
+        let neg = matches!(self.peek(), Tok::Minus);
+        if neg {
+            let _ = self.next();
+        }
         match self.next() {
-            Tok::Number(n) => Ok(n),
+            Tok::Number(n) => Ok(if neg { -n } else { n }),
             n => Err(format!("expected number, got {}", n.describe())),
         }
     }

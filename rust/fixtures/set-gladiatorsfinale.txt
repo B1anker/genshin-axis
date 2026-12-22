@@ -1,0 +1,14 @@
+options iteration=1 duration=10 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+noelle char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+noelle add weapon="oldmercspal" refine=1 lvl=90/90;
+noelle add set="gladiatorsfinale" count=4;
+noelle add stats hp=4780 atk=344 atk%=0.763 def=19 em=61 er=0.33 cr=0.641 cd=0.854 geo%=0.466;
+
+active noelle;
+while 1 {
+  noelle attack:3;
+  if .noelle.skill.ready { noelle skill; }
+  if .noelle.burst.ready { noelle burst; }
+}

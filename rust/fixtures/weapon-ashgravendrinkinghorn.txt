@@ -1,0 +1,17 @@
+options iteration=1 duration=10 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+lisa char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+lisa add set="emblemofseveredfate" count=4;
+lisa add weapon="ashgravendrinkinghorn" refine=1 lvl=90/90;
+lisa add stats hp=4780 atk=344 atk%=0.763 def=19 em=61 er=0.33 cr=0.641 cd=0.854 electro%=0.466;
+
+active lisa;
+while 1 {
+  lisa attack;
+  if .lisa.skill.ready { lisa skill; }
+  if .lisa.burst.ready { lisa burst; }
+  lisa attack;
+  lisa attack;
+  lisa attack;
+}

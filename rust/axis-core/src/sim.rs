@@ -549,12 +549,23 @@ impl Sim {
         if enemies.is_empty() {
             return Err("config does not contain any targets".into());
         }
-        let default_target_key = enemies[0].key;
-        let mut player_dir = default_direction();
+        // Go setup.go: the default (primary) target is the living enemy closest to the
+        // player (ties keep config order) and the player faces it.
         let player_pos = Point::new(player_x, player_y);
-        if let Some(e) = enemies.first() {
-            player_dir = calc_direction(player_pos, e.pos);
-        }
+        let dist_sq = |p: Point| {
+            let dx = p.x - player_pos.x;
+            let dy = p.y - player_pos.y;
+            dx * dx + dy * dy
+        };
+        let default_idx = enemies
+            .iter()
+            .enumerate()
+            .filter(|(_, e)| e.alive)
+            .min_by(|(_, a), (_, b)| dist_sq(a.pos).total_cmp(&dist_sq(b.pos)))
+            .map(|(i, _)| i)
+            .ok_or("config does not contain any targets")?;
+        let default_target_key = enemies[default_idx].key;
+        let player_dir = calc_direction(player_pos, enemies[default_idx].pos);
         let flags = Flags {
             enable_hitlag: cfg.settings.enable_hitlag,
             def_halt: cfg.settings.def_halt,
@@ -923,7 +934,9 @@ impl Sim {
 
     // ---- target queries ----
     pub fn primary_target(&self) -> usize {
-        self.enemies.iter().position(|e| e.key == self.default_target_key && e.alive).unwrap_or(0)
+        // Go PrimaryTarget(): the default target even when it is dead (attacks on it
+        // simply do not land), never a fallback to another enemy.
+        self.primary_enemy_idx()
     }
     // ---- enemy status/def mods (aliases of the mechanics.rs API) ----
     pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {

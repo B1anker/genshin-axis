@@ -1,0 +1,26 @@
+options iteration=1 duration=15 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+bennett char lvl=90/90 cons=4 talent=9,9,9 +params=[start_hp%=100];
+bennett add weapon="dullblade" refine=1 lvl=90/90;
+bennett add set="emblemofseveredfate" count=4;
+bennett add stats hp=4780 hp%=0.467 atk=344 atk%=0.763 def=19 er=1.0 cr=0.641 cd=0.854 em=61 pyro%=0.466;
+
+kaeya char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+kaeya add weapon="silversword" refine=1 lvl=90/90;
+kaeya add set="emblemofseveredfate" count=4;
+kaeya add stats hp=4780 hp%=0.467 atk=344 atk%=0.763 def=19 er=0.33 cr=0.641 cd=0.854 em=61 cryo%=0.466;
+
+active bennett;
+bennett burst;
+bennett skill[hold=2];
+bennett attack:2;
+kaeya skill;
+bennett attack:2;
+bennett skill[hold_c4=1];
+bennett attack:2;
+while 1 {
+  if .bennett.skill.ready { bennett skill[hold=2]; }
+  if .kaeya.skill.ready { kaeya skill; }
+  bennett attack:2;
+}
