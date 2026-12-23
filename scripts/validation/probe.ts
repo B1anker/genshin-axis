@@ -24,6 +24,7 @@ export type Probe = {
   oldHonor?: boolean
   oldICD?: boolean
   oldHandoff?: boolean
+  oldTransfer?: boolean
   dance?: number[]
   firstHorn?: number
   c6Delay?: number
@@ -104,6 +105,8 @@ export function ablation(options: Record<string, boolean>): Probe {
     oldHonor: off('honorTiming'),
     oldICD: off('applicationTimer'),
     oldHandoff: off('handoff'),
+    // All published recording studies predate the delayed Odette A1 transfer.
+    oldTransfer: true,
   }
 }
 
@@ -119,6 +122,7 @@ export const videoProfile: Probe = {
   oldSnapshot: true,
   oldHonor: true,
   oldHandoff: true,
+  oldTransfer: true,
 }
 
 const run = promisify(execFile)

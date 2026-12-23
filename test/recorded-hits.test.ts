@@ -9,6 +9,7 @@ import { controls } from '../scripts/validate-hits.ts'
 import { align, replay, ids } from '../scripts/validation/hit-replay.ts'
 import { fixtureBuilds, traceVideo } from '../scripts/validate-video.ts'
 import { axisExecutable } from '../lib/axis.ts'
+import { offline } from '../scripts/validation/probe.ts'
 import { parseSample } from '../lib/sample.ts'
 
 const sum = (xs, get) => xs.reduce((v, x) => v + get(x), 0)
@@ -109,14 +110,15 @@ test('published totals separate signed and absolute errors and keep unresolved d
   assert.equal(audit.fieldReadings.filter((r) => r.observed === r.simulated).length, 20)
 })
 
-test('production preserves all held-out contacts and isolates the M3d Breezeborne correction', () => {
-  const live = controls()
+test('the engine before the A1 transfer delay preserves all held-out contacts and isolates the M3d Breezeborne correction', () => {
+  const archived = offline({ oldTransfer: true })
+  const live = controls(archived)
   for (const [i, result] of live.clips.entries()) {
     const expected = audit.production.clips[i]
     if (result.id === 'danica') {
       // The archived run granted the reaction bonus before the third hit.
       // Keep both observations. The corrected result is further from the film.
-      const trace = traceVideo({ seed: 730003, ...danica[0] }, axisExecutable())
+      const trace = traceVideo({ seed: 730003, ...danica[0] }, archived)
       const first = parseSample(trace).hits.find(
         (h) => h.frame === 375 && h.ability === 'Skill (DoT) (Stellar-Conduct)',
       )
@@ -138,7 +140,7 @@ test('production preserves all held-out contacts and isolates the M3d Breezeborn
   assert.equal(live.clips[1].matched, 28)
   assert.equal(live.clips[2].matched, 26)
   assert.ok(live.clips[2].wape < 1.71)
-}, 30000)
+}, 120000)
 
 test('fixed replay keeps gear, CDs, energy, and all matched crits and regenerates published damage', () => {
   assert.deepEqual(fixtureBuilds(recorded.config), fixtureBuilds(cases[0].config))

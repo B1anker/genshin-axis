@@ -510,7 +510,7 @@ export function withPreviousObserver(
 ) {
   const probe =
     options.timing === false
-      ? { oldTiming: true, oldICD: true, oldHonor: true, oldAnchor: true }
+      ? { oldTiming: true, oldICD: true, oldHonor: true, oldAnchor: true, oldTransfer: true }
       : ablation(options.precision ?? {})
   return fn(offline({ ...probe, ...experiment }))
 }

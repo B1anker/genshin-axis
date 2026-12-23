@@ -12,6 +12,8 @@ import (
 const (
 	a1Key      = "odette-a1"
 	a1TickRate = float64(59.25)
+	// recordings place stack transfers 6-12 frames after the 59.25 grid from the summon
+	a1TickDelay = 8
 )
 
 // When Odette summons her Solo Dance Double, she also obtains 4 stacks of Marvelous Splendor.
@@ -109,8 +111,13 @@ func (c *char) a1OnDanceSummon() {
 	c.a1StacksSelf = c.a1MaxStacks()
 	c.a1StacksOthers = 0
 
-	c.a1Src = c.Core.F
-	c.a1Ticker(c.a1Src, 0)
+	src := c.Core.F
+	c.a1Src = src
+	if probe := c.Core.Probe(); probe != nil && probe.OldTransfer {
+		c.a1Ticker(src, 0)
+		return
+	}
+	c.QueueCharTask(func() { c.a1Ticker(src, 0) }, a1TickDelay)
 }
 
 func (c *char) a1MaxStacks() int {

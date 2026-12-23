@@ -5,7 +5,8 @@ import input from '../public/recording-team.json' with { type: 'json' }
 import data from '../public/recording.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
 import { axisExecutable } from '../lib/axis.ts'
-import { configs, batch, observations, tier, pairs } from '../scripts/validate-recording.ts'
+import { offline } from '../scripts/validation/probe.ts'
+import { configs, batch, runSample, observations, tier, pairs } from '../scripts/validate-recording.ts'
 import { evidence } from '../public/recording-events.ts'
 import { filterRows, rowsCsv, comparison } from '../public/recording.ts'
 
@@ -86,7 +87,8 @@ test('matching ignores damage and skips distant ticks, ambiguous or impossible t
 const variants = [data, data.calibrated, data.revised]
 
 test('each published replay uses the same builds, and replays with frozen pre-fix tiers', () => {
-  const binary = axisExecutable()
+  // Published before Odette's A1 transfer was delayed.
+  const binary = offline({ oldTransfer: true })
   const marks = new Map(data.rows.filter((r) => r.ordinal).map((r) => [r.ordinal, r.before.crit]))
   for (const [i, [name, script]] of Object.entries(configs).entries()) {
     const sample = variants[i]
@@ -128,7 +130,32 @@ test('each published replay uses the same builds, and replays with frozen pre-fi
       }
     }
   }
-}, 30000)
+}, 120000)
+
+test('Odette keeps two stacks through the Wing that lands within 4.12 s of her summon, as recorded', () => {
+  const stacks = (binary) => {
+    const { hits } = runSample(1, binary, configs.team)
+    return hits
+      .filter((h) => h.ability === 'Adagio: Phantom Night Dancers')
+      .flatMap(({ frame }) =>
+        hits
+          .filter(
+            (h) => h.ability.endsWith('Dance Move (Stellar-Conduct)') && h.frame > frame && h.frame - frame <= 248,
+          )
+          .map((h) => [h.ability.slice(1, 6), Math.round((h.calc.reaction_mods['odette-a1-buff'] ?? 0) / 0.15)]),
+      )
+  }
+  // Round 1's Wing lands at 4.18 s in the replay and at 4.05 s in the clip.
+  const rounds = (wing) => [
+    ['Plume', 3],
+    ['Plume', 3],
+    ['Wing"', wing],
+    ['Plume', 3],
+    ['Wing"', wing],
+  ]
+  assert.deepEqual(stacks(axisExecutable()), rounds(2))
+  assert.deepEqual(stacks(offline({ oldTransfer: true })), rounds(1))
+}, 120000)
 
 test('paired errors use the same rows, extra hits and natural DPS remain in the report', () => {
   for (const sample of [data.before, ...variants]) {

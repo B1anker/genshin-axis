@@ -10,6 +10,7 @@ import { cases as ice } from './validation/ice.ts'
 import { cases as danica } from './validation/danica.ts'
 import { cases as swirl } from './validation/swirl.ts'
 import { replay, prior, readRun } from './validation/hit-replay.ts'
+import type { Observer } from './validation/probe.ts'
 import { hitReport } from './validation/hit-report.ts'
 
 export const variants = {
@@ -21,8 +22,7 @@ export const variants = {
   coord: { coord: false },
   snapshot: { snapshot: false },
 }
-export function controls() {
-  const binary = axisExecutable()
+export function controls(binary: Observer = axisExecutable()) {
   const clips = [...ice, ...danica, ...swirl].map((c) => {
     const result = observeVideo({ seed: 730003, ...c }, binary)
     const matched = result.hits.filter((h) => h.status === 'matched')

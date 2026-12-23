@@ -14,8 +14,8 @@ type Probe struct {
 	Isolated            string
 
 	// Ablations. False is the production behavior for each field.
-	OldGuard, OldContacts, OldAnchor, OldDance, OldLink, OldSnapshot bool
-	OldHonor, OldICD, OldHandoff, OldEnergy, OldVideo, OldTiming     bool
+	OldGuard, OldContacts, OldAnchor, OldDance, OldLink, OldSnapshot, OldTransfer bool
+	OldHonor, OldICD, OldHandoff, OldEnergy, OldVideo, OldTiming                  bool
 
 	// Single-factor timing experiments.
 	Dance                                                                       [2]int

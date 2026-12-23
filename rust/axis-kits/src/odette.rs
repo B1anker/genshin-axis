@@ -43,6 +43,8 @@ const BURST_HITMARKS: [i32; 3] = [112, 112 + 16, 112 + 16 + 12];
 const BURST_FINAL_HITMARK: i32 = 112 + 16 + 12 + 4;
 
 const A1_TICK_RATE: f64 = 59.25;
+/// Recordings place stack transfers 6-12 frames after the 59.25 grid from the summon.
+const A1_TICK_DELAY: i32 = 8;
 
 // dance double attack types: 0 = plume, 1 = wing
 const DANCE_PLUME: i32 = 0;
@@ -262,7 +264,7 @@ fn a1_on_dance_summon(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "a1_stacks_others", 0.0);
     let src = sim.f;
     sim.set_var(idx, "a1_src", src as f64);
-    a1_ticker(sim, idx, src, 0.0);
+    sim.queue_char_task(idx, Box::new(move |sim| a1_ticker(sim, idx, src, 0.0)), A1_TICK_DELAY);
 }
 
 fn c2_init(sim: &mut Sim, idx: usize) {
