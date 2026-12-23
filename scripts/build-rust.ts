@@ -1,46 +1,16 @@
 // Phase 0 Rust prototype build: native CLI and, when the wasm target is
 // installed, the browser module. Artifacts land in .engine alongside Axis.
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { rustSourceHash } from './rust-build.ts'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
-import { engineDir } from '../lib/axis.ts'
+import { engineDir, hashFile } from '../lib/axis.ts'
 
 const root = join(import.meta.dir, '..')
 const rustDir = join(root, 'rust')
 const dir = engineDir()
 mkdirSync(dir, { recursive: true })
-
-function hashFile(file: string) {
-  return createHash('sha256').update(readFileSync(file)).digest('hex')
-}
-function sourceHash() {
-  const hash = createHash('sha256')
-  const files: string[] = []
-  const walk = (d: string) => {
-    for (const entry of readdirSync(d, { withFileTypes: true })) {
-      if (['target', 'dist'].includes(entry.name)) continue
-      const full = join(d, entry.name)
-      if (entry.isDirectory()) walk(full)
-      else if (
-        /\.(rs|toml|json)$/.test(entry.name) &&
-        !full.includes('axis-data/data/') &&
-        !full.endsWith('Cargo.lock')
-      ) {
-        files.push(full)
-      }
-    }
-  }
-  walk(rustDir)
-  for (const file of files.sort()) {
-    hash
-      .update(file.slice(rustDir.length + 1))
-      .update('\0')
-      .update(hashFile(file))
-  }
-  return hash.digest('hex')
-}
 
 const env = { ...process.env }
 const version = 'rust-prototype'
@@ -54,7 +24,7 @@ const stamp = {
   version,
   platform: process.platform,
   arch: process.arch,
-  source: sourceHash(),
+  source: rustSourceHash(),
   binary: hashFile(target),
 }
 writeFileSync(join(dir, 'rust-build.json'), JSON.stringify(stamp) + '\n')
