@@ -212,21 +212,25 @@ test('Existing Stellar Swirl parties without Vodyanitsa use the same geometry an
   assert.equal(vortices(logs).filter((e) => e.logs.phase === 'create').length, 2)
 })
 
-test('One opening AoE does not triple-stack in a group, six total applications detonate early', async () => {
+test('One opening AoE counts once and A4 advances the early detonation by two reactions', async () => {
   const i = pair(1.5)
   i.enemy.count = 3
   i.team[2] = member('sucrose')
   i.team[2].cons = 1
-  const { logs } = await play(
-    i,
-    'active anastasya; anastasya skill; sucrose skill:2; kaedeharakazuha skill; wait(380);',
-  )
-  const events = vortices(logs)
-  const first = events.find((e) => e.logs.phase === 'create')
-  assert.ok(events.filter((e) => e.frame === first.frame).every((e) => e.logs.stacks === 1))
-  const boom = events.find((e) => e.logs.phase === 'detonate')
-  assert.equal(boom.logs.stacks, 6)
-  assert.ok(boom.frame - first.frame < 181)
+  for (const level of [90, 50]) {
+    i.team[3].level = level
+    const { logs } = await play(
+      i,
+      'active anastasya; anastasya skill; sucrose skill:2; kaedeharakazuha skill; wait(380);',
+    )
+    const events = vortices(logs)
+    const first = events.find((e) => e.logs.phase === 'create')
+    assert.ok(events.filter((e) => e.frame === first.frame).every((e) => e.logs.stacks === 1))
+    const boom = events.find((e) => e.logs.phase === 'detonate')
+    assert.equal(boom.logs.upgraded, level === 90)
+    assert.equal(boom.logs.stacks, level === 90 ? 4 : 6)
+    assert.ok(boom.frame - first.frame < 181)
+  }
 })
 
 function checkParty(others, cons = 0) {

@@ -7,7 +7,7 @@ import { cases } from '../scripts/validation/ice.ts'
 import { cases as danica } from '../scripts/validation/danica.ts'
 import { controls } from '../scripts/validate-hits.ts'
 import { align, replay, ids } from '../scripts/validation/hit-replay.ts'
-import { fixtureBuilds, traceVideo } from '../scripts/validate-video.ts'
+import { fixtureBuilds, observeVideo, traceVideo } from '../scripts/validate-video.ts'
 import { axisExecutable } from '../lib/axis.ts'
 import { parseSample } from '../lib/sample.ts'
 
@@ -109,32 +109,69 @@ test('published totals separate signed and absolute errors and keep unresolved d
   assert.equal(audit.fieldReadings.filter((r) => r.observed === r.simulated).length, 20)
 })
 
-test('production preserves all held-out contacts and isolates the M3d Breezeborne correction', () => {
+test('production checks held-out contacts and the last energy gate with the measured Plume timing', () => {
   const live = controls()
   for (const [i, result] of live.clips.entries()) {
     const expected = audit.production.clips[i]
+    const frames = expected.frames.slice()
     if (result.id === 'danica') {
       // The archived run granted the reaction bonus before the third hit.
       // Keep both observations. The corrected result is further from the film.
       const trace = traceVideo({ seed: 730003, ...danica[0] }, axisExecutable())
       const first = parseSample(trace).hits.find(
-        (h) => h.frame === 375 && h.ability === 'Skill (DoT) (Stellar-Conduct)',
+        (h) => h.frame === 397 && h.ability === 'Skill (DoT) (Stellar-Conduct)',
       )
       near(first.calc.react_bonus, 0.5)
       near(first.damage, 3416.5905158740193)
       near(expected.dps, 320056.61877265066)
       near(expected.wape, 0.042908912417406526)
-      near(result.dps, 314512.49061777233)
+      // Tap at F249, first crown at +142, second at +119. The two
+      // observed contacts at video frames 145/148 are the second pair.
+      frames[6] = 249 + 142 + 119
+      frames[7] = frames[6] + 6
+      // No more additional crown hits after Triumph until the next Q.
+      const crown = trace.logs.filter(
+        (e) =>
+          e.event === 'calc' &&
+          (e.msg.startsWith('Burst (DoT)') || e.msg.startsWith('Triumph') || e.msg === 'To the New World'),
+      )
+      assert.deepEqual(
+        crown.filter((e) => e.frame >= 2479 && e.frame <= 2743).map((e) => e.frame),
+        [2479, 2566, 2705, 2743],
+      )
+      near(result.dps, 337027.0365113338)
       near(result.wape, 0.8568249981118393)
+    } else if (result.id === 'swirl') {
+      // Replacing the dance and moving Wind Pinions to their impact frames
+      // both change the particle arrivals before Vesna's first burst.
+      frames[8] = 320 + 3
+      frames[19] = 2199
+      frames[21] = 3795
+      frames[25] = 6813
+      near(expected.dps, 178280.48631787166)
+      near(result.dps, 177824.42698047834)
+      near(result.wape, 1.0577006089915573)
+      assert.ok(result.wape < expected.wape)
     } else {
-      near(result.dps, expected.dps)
-      near(result.wape, expected.wape)
+      // Moving the first Plume changes the rolls on this frozen seed.
+      // Keep the failed sixth burst visible and verify the last energy check.
+      const last = observeVideo(cases[0], axisExecutable()).hits.at(-1)
+      assert.equal(last.status, 'missing')
+      assert.equal(last.failedChecks.at(-1).need, 50)
+      near(last.failedChecks.at(-1).value, 47.43856)
+      frames[frames.length - 1] = null
+      assert.equal(result.matched, 33)
+      // Earlier anchor contacts move two field boundaries. This seed's
+      // 56.79s and 76.62s bursts are further from the P1 observations.
+      near(result.dps, 136292.25245501308)
+      near(result.wape, 3.455552351824561)
     }
-    assert.deepEqual(result.frames, expected.frames)
-    assert.equal(result.actions, expected.actions)
+    assert.deepEqual(result.frames, frames)
+    assert.equal(result.actions, expected.actions - (result.id === 'ice' ? 3 : 0))
   }
-  near(live.recorded.dps, audit.production.recorded.dps)
-  assert.equal(live.recorded.count, audit.production.recorded.count)
+  // P1 has no Wing at frame 5193 between the two Adagio summons.
+  near(live.recorded.dps, 143739.60430506567)
+  assert.equal(live.recorded.count, audit.production.recorded.count - 2)
   assert.equal(live.clips[1].matched, 28)
   assert.equal(live.clips[2].matched, 26)
   assert.ok(live.clips[2].wape < 1.71)
@@ -145,7 +182,7 @@ test('fixed replay keeps gear, CDs, energy, and all matched crits and regenerate
   assert.equal(recorded.config.split('wait(')[0], cases[0].config.split('wait(')[0])
   assert.equal(recorded.config, audit.rotation.config)
   assert.ok(Object.values(audit.rotation.initial).every((p) => !p.energy))
-  const run = replay()
+  const run = replay({}, recorded, { oldDanceReset: true, oldAnchorContact: true, oldHonorHits: true })
   near(run.dps, audit.stages.at(-1).dps)
   near(run.raw.dps, audit.stages[0].dps)
   // The delayed fourth normal changes the order of RNG draws. Check

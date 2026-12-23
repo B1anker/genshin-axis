@@ -325,7 +325,7 @@ impl Sim {
         }
     }
 
-    pub fn record_reaction(&mut self, actor: usize, reaction: &str, abil: &str, target_key: i32, source_frame: i32) {
+    pub(crate) fn log_reaction(&mut self, actor: usize, reaction: &str, abil: &str, target_key: i32, source_frame: i32) {
         if let Some(st) = self.stats.as_mut() {
             st.chars[actor].reaction_events.push(ReactionEv {
                 frame: source_frame,
@@ -334,6 +334,10 @@ impl Sim {
                 reaction: reaction.to_string(),
             });
         }
+    }
+
+    pub fn record_reaction(&mut self, actor: usize, reaction: &str, abil: &str, target_key: i32, source_frame: i32) {
+        self.log_reaction(actor, reaction, abil, target_key, source_frame);
         // Gear subscribes before any kit does in Go, so it hears about the reaction first.
         // Hyperbloom and burgeon raise React when the core is hit, before their damage is queued.
         if let Some(kind) = crate::events::REACT_KINDS.iter().copied().find(|k| *k == reaction) {
@@ -341,6 +345,10 @@ impl Sim {
             let (attack_tag, element) = self.react_ctx;
             self.emit(crate::events::Event::React { kind, enemy, actor, attack_tag, element });
         }
+        self.emit_reaction(actor, reaction, target_key);
+    }
+
+    pub(crate) fn emit_reaction(&mut self, actor: usize, reaction: &str, target_key: i32) {
         self.emit(crate::events::Event::Reaction {
             actor,
             reaction: reaction.to_string(),

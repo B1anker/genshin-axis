@@ -29,17 +29,16 @@ const (
 type char struct {
 	*tmpl.Character
 
-	decode               float64
-	currSweepingFireTick int
-	caLength             int
-	caToMaxDecode        bool
-	caSrc                int
-	decodeReduceSrc      int
-	currFagio            fagioState
-	a1DecreasedDecode    float64
-	a1RefinedTactics     int
-	c2stacks             int
-	c6stacks             int
+	decode            float64
+	caLength          int
+	caToMaxDecode     bool
+	caSrc             int
+	decodeReduceSrc   int
+	currFagio         fagioState
+	a1DecreasedDecode float64
+	a1RefinedTactics  int
+	c2stacks          int
+	c6stacks          int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {

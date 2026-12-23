@@ -43,7 +43,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		}
 
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 0.5)
-		c.Core.QueueAttack(ai, ap, 5, 5+travel, c.particleCB)
+		const first = 5
+		c.Core.QueueAttack(ai, ap, first, first+travel, c.particleCB)
 
 		switch c.getRadiance() {
 		case radianceStellarConduct:
@@ -60,8 +61,11 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			ai.IgnoreDefPercent = 1
 		}
 
+		// Keep the pre-consumption multiplier. The second shot snapshots
+		// at its own launch, about 0.30 s after the first shot.
 		ai.Mult *= c.a1OnSkill()
-		c.Core.QueueAttack(ai, ap, 5, 5+travel, c.particleCB)
+		const second = first + 18
+		c.Core.QueueAttack(ai, ap, second, second+travel, c.particleCB)
 
 		c.reduceDecode(100)
 	}, 15)

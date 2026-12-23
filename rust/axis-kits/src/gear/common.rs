@@ -31,6 +31,7 @@ pub fn favonius(s: &mut Sim, g: G) {
         if s.rng.float64() > prob {
             return;
         }
+        s.log_new("weapon", g.i as i32, "favonius proc'd");
         let delay = s.chars[g.i].particle_delay;
         s.queue_particle(&g.key("favonius"), 3.0, Element::NoElement, delay);
         st(s, g.i, "favonius-cd", cd);
@@ -95,6 +96,7 @@ pub fn sacrificial(s: &mut Sim, g: G) {
         if s.rng.float64() < prob {
             s.reset_action_cooldown(g.i, Action::Skill);
             st(s, g.i, "sacrificial-cd", cd);
+            s.log_new("weapon", g.i as i32, "sacrificial proc'd");
         }
     });
 }

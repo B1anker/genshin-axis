@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -86,7 +87,16 @@ func (c *Core) applySpecialReactionAttackWithSnap(r info.SpecialReaction, ai inf
 			terms = &info.TraceContribution{Sources: sources}
 		}
 		bonus := char.TraceReactBonus(atk.Info, sources)
-		damage := combat.CalcSpecialReactionDmg(terms, char.Base.Level, bonus, atk.Info, stats[attributes.EM]) * ai.Mult
+		// The archived video observer applied the Swirl coefficient after
+		// flat bonuses. Preserve that experiment, including its trace terms.
+		post := 1.0
+		if p := c.Probe(); p != nil && p.OldVideo && atk.Info.AttackTag == attacks.AttackTagReactionStellarSwirl {
+			post, atk.Info.Mult = atk.Info.Mult, 1
+		}
+		damage := combat.CalcSpecialReactionDmg(terms, char.Base.Level, bonus, atk.Info, stats[attributes.EM]) * post
+		if terms != nil {
+			terms.Multiplier *= post
+		}
 		crit := c.Rand.Float64() <= stats[attributes.CR]
 		if crit {
 			damage *= 1 + stats[attributes.CD]
@@ -115,7 +125,7 @@ func (c *Core) applySpecialReactionAttackWithSnap(r info.SpecialReaction, ai inf
 	for i, part := range parts {
 		aggregate.Info.FlatDmg += part.damage * weights[i]
 		if c.Flags.LogDebug {
-			c.logContribution(part, i+1, weights[i], ai.Mult)
+			c.logContribution(part, i+1, weights[i])
 		}
 	}
 	for _, f := range callbacks {
@@ -126,7 +136,7 @@ func (c *Core) applySpecialReactionAttackWithSnap(r info.SpecialReaction, ai inf
 	c.Combat.ApplyAttack(&aggregate)
 }
 
-func (c *Core) logContribution(part specialReactionContrib, rank int, weight, multiplier float64) {
+func (c *Core) logContribution(part specialReactionContrib, rank int, weight float64) {
 	atk := part.attack
 	r := atk.SpecialReaction
 	stats := &atk.Snapshot.Stats
@@ -141,7 +151,7 @@ func (c *Core) logContribution(part specialReactionContrib, rank int, weight, mu
 		Write("damage", part.damage).
 		Write("crit", part.crit).
 		Write("mult", weight).
-		Write("special_multiplier", multiplier).
+		Write("special_multiplier", terms.Multiplier).
 		Write("cr", stats[attributes.CR]).
 		Write("cd", stats[attributes.CD]).
 		Write("em", stats[attributes.EM]).

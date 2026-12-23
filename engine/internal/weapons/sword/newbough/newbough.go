@@ -30,7 +30,7 @@ const (
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
 	w := &Weapon{}
 	var procAttack int
-	var procATK float64
+	var procATK, procEM float64
 	normalATK := 0.03 + 0.01*float64(p.Refine)
 	normalEM := 15 + 5*float64(p.Refine)
 	radianceATK := 0.045 + 0.015*float64(p.Refine)
@@ -56,6 +56,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 		if procAttack != 0 && atk.AttackSequence == procAttack {
 			atk.Snapshot.Stats[attributes.ATKP] += procATK
+			atk.Snapshot.Stats[attributes.EM] += procEM
 			return
 		}
 		if char.StatusIsActive(icdKey) {
@@ -69,9 +70,12 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			w.stacks++
 			if !atk.Info.AttackTag.IsReaction() || atk.Info.AttackTag.IsDirect() {
 				procAttack = atk.AttackSequence
-				procATK = normalATK
-				if isRadiance(char) { procATK = radianceATK }
+				procATK, procEM = normalATK, normalEM
+				if isRadiance(char) {
+					procATK, procEM = radianceATK, 0
+				}
 				atk.Snapshot.Stats[attributes.ATKP] += procATK
+				atk.Snapshot.Stats[attributes.EM] += procEM
 			}
 		}
 

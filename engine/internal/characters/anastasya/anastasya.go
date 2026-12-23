@@ -16,6 +16,7 @@ type char struct {
 	sealMode blessingState
 	burstLoveToSeal bool
 	unsealPoints    float64
+	nextUnsealHit   int
 	unsealReady     [4]bool
 	c6LoveReady     bool
 	c6a1Override    bool

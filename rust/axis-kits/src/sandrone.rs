@@ -43,7 +43,6 @@ const V_CA_SRC: &str = "sandrone_ca_src";
 const V_DR_SRC: &str = "sandrone_dr_src";
 const V_CA_LEN: &str = "sandrone_ca_len";
 const V_CA_MAX: &str = "sandrone_ca_max";
-const V_SWEEP_TICK: &str = "sandrone_sweep_tick";
 const V_A1_DEC: &str = "sandrone_a1_dec";
 const V_A1_STACKS: &str = "sandrone_a1_stacks";
 const V_C2: &str = "sandrone_c2stacks";
@@ -65,9 +64,8 @@ const ATTACK_OFFSETS: [f64; 3] = [0.5, -1.3, -0.8];
 const CHARGE_FIRST_TICK: i32 = 18;
 const OVERDRIVE_FIRST_TICK: i32 = 21;
 const BEAM_TICK_RATE: i32 = 60;
-const SWEEPING_FIRE_TICK_RATE: [i32; 24] = [
-    24, 18, 25, 15, 18, 24, 18, 18, 22, 18, 18, 24, 18, 18, 24, 18, 18, 24, 18, 18, 24, 18, 18, 24,
-];
+const SWEEP_INTERVAL: i32 = 20;
+const SWEEP_TRAVEL: i32 = 10;
 
 const BURST_HITMARKS: [i32; 3] = [123, 135, 147];
 const RAY_HITMARK: i32 = 177;
@@ -135,11 +133,12 @@ fn radiance(sim: &Sim, idx: usize) -> i32 {
     R_NONE
 }
 
-/// `stellarInit`: Stellar Glimmer grants Base DMG equal to 0.35% of Sandrone's ATK per
-/// 100 ATK, capped at 7%, to the party's stellar hits.
+/// Each 100 ATK grants 0.7% base damage to the party's Stellar hits, up to 14%.
 fn stellar_base_dmg(sim: &mut Sim, idx: usize, atk: &mut AttackInfo) {
-    let val = atk.trace_base_stat(sim.tracing, idx, "atk", total_atk(sim, idx), 100.0, 0.0035, 0.07);
-    let bonus = (val / 100.0 * 0.0035).min(0.07);
+    const RATE: f64 = 0.007;
+    const CAP: f64 = 0.14;
+    let val = atk.trace_base_stat(sim.tracing, idx, "atk", total_atk(sim, idx), 100.0, RATE, CAP);
+    let bonus = (val / 100.0 * RATE).min(CAP);
     if sim.debug {
         let e = sim.log_new("character", idx as i32, "sandrone adding stellar base damage");
         sim.log_w(e, "bonus", bonus);
@@ -273,6 +272,26 @@ fn sweeping_fire_ticker(sim: &mut Sim, idx: usize, src: i32) {
         return;
     }
 
+    sweeping_fire(sim, idx, 0);
+    // In all seven recorded strings the last round survives the change
+    // to Overdrive. Check the same charge at launch, before release.
+    // Estimate its travel using the other cannon shots (see stellar-windows.md).
+    sim.add_task(
+        Box::new(move |s| {
+            if s.var(idx, V_CA_SRC) as i32 != src || fagio(s, idx) != FAGIO_DECODING {
+                return;
+            }
+            if s.var(idx, V_DECODE) >= MAX_DECODE {
+                sweeping_fire(s, idx, SWEEP_TRAVEL);
+            } else {
+                s.add_task(Box::new(move |s| sweeping_fire_ticker(s, idx, src)), SWEEP_TRAVEL);
+            }
+        }),
+        SWEEP_INTERVAL - SWEEP_TRAVEL,
+    );
+}
+
+fn sweeping_fire(sim: &mut Sim, idx: usize, travel: i32) {
     let t = char_talent(sim, idx, 0);
     let mut ai = AttackInfo::new(idx, "Sweeping Fire", tag::EXTRA, Element::Cryo);
     ai.icd_tag = icd_tag::SANDRONE_EXTRA_ATTACK_SWEEPING_FIRE;
@@ -282,13 +301,7 @@ fn sweeping_fire_ticker(sim: &mut Sim, idx: usize, src: i32) {
     ai.mult = T::CHARGESWEEP[t];
 
     let pat = sim.pat_box_on_player(Some(Point::new(0.0, -7.5)), 3.0, 15.0);
-    sim.queue_attack(ai, pat, 0, 0, Vec::new());
-
-    let tick = sim.var(idx, V_SWEEP_TICK) as usize;
-    let delay = SWEEPING_FIRE_TICK_RATE[tick];
-    let tick = (tick + 1) % SWEEPING_FIRE_TICK_RATE.len();
-    sim.set_var(idx, V_SWEEP_TICK, tick as f64);
-    sim.add_task(Box::new(move |s| sweeping_fire_ticker(s, idx, src)), delay);
+    sim.queue_attack(ai, pat, 0, travel, Vec::new());
 }
 
 fn overdrive_ticker(sim: &mut Sim, idx: usize, src: i32) {
@@ -494,7 +507,7 @@ impl CharacterKit for SandroneKit {
             sim.add_stat_mod(idx, "sandrone-a4", -1, false, EM, true, amt, None);
         }
 
-        // C1: +30% reaction bonus on direct stellar conduct hits for the whole team while decoding
+        // C1 applies to both direct and shared Stellar damage while decoding.
         if sim.chars[idx].cons >= 1 {
             let n = sim.chars.len();
             for i in 0..n {
@@ -502,7 +515,7 @@ impl CharacterKit for SandroneKit {
                     if fagio(s, idx) != FAGIO_DECODING {
                         return 0.0;
                     }
-                    if ai.attack_tag != tag::DIRECT_STELLAR_CONDUCT {
+                    if !tag::is_stellar(ai.attack_tag) {
                         return 0.0;
                     }
                     0.3
@@ -634,7 +647,6 @@ impl CharacterKit for SandroneKit {
                     _ => 0,
                 };
 
-                sim.set_var(idx, V_SWEEP_TICK, 0.0);
                 sim.set_var(idx, V_CA_LEN, 0.0);
 
                 let frames = params.get("frames").copied();
@@ -731,7 +743,10 @@ impl CharacterKit for SandroneKit {
                         }
 
                         ai.mult *= a1_on_skill(s, idx);
-                        s.queue_attack(ai, pat, 5, 5 + travel, vec![pcb]);
+                        // The second round leaves the cannon about 0.30 s later.
+                        // Keep the pre-consumption heat bonus, but snapshot at launch.
+                        let second = 5 + 18;
+                        s.queue_attack(ai, pat, second, second + travel, vec![pcb]);
 
                         reduce_decode(s, idx, 100.0);
                     }),

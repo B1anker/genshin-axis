@@ -2,15 +2,12 @@
 // Usage: bun scripts/compare-rust-bulk.ts [--seeds 1,2] [--jobs 4] [--no-meta] <file|dir>...
 // Prints one line per failing fixture and exits 1 when any differs. For the full gate on one
 // fixture (panel, batch, formula audit) use compare-rust.ts.
-import { execFile } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { cpus, tmpdir } from 'node:os'
+import { cpus } from 'node:os'
 import { basename, join } from 'node:path'
-import { promisify } from 'node:util'
 import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { parseSeeds, replay, replayField } from './rust-replay.ts'
 
-const exec = promisify(execFile)
 const args = process.argv.slice(2)
 const take = (name: string) => {
   const i = args.indexOf(name)
@@ -20,7 +17,7 @@ const flag = (name: string) => {
   const i = args.indexOf(name)
   return i >= 0 && args.splice(i, 1).length > 0
 }
-const seeds = (take('--seeds') ?? '1').split(',').map(Number)
+const seeds = parseSeeds(take('--seeds') ?? '1')
 const jobs = Number(take('--jobs') ?? cpus().length)
 const meta = !flag('--no-meta')
 const files = args.flatMap((p) =>
@@ -31,6 +28,7 @@ const files = args.flatMap((p) =>
     : [p],
 )
 const goBin = axisExecutable()
+if (!files.length || !Number.isSafeInteger(jobs) || jobs <= 0) throw Error('Expected fixtures and positive --jobs')
 const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
 if (!existsSync(rustBin)) throw new Error(`missing ${rustBin}; run bun run build:rust`)
 
@@ -73,27 +71,7 @@ const damage = (t: any) =>
       damage,
     }))
 
-async function replay(bin: string, config: string, seed: number) {
-  const dir = await mkdtemp(join(tmpdir(), 'axis-bulk-'))
-  try {
-    await writeFile(join(dir, 'team.txt'), config)
-    await exec(bin, ['replay', String(seed)], { cwd: dir, timeout: 120000, maxBuffer: 64 * 1024 * 1024 })
-    return JSON.parse(await readFile(join(dir, 'trace.json'), 'utf8'))
-  } catch (e: any) {
-    return {
-      error: String(e.stderr || e.stdout || e.message)
-        .trim()
-        .split('\n')
-        .slice(-3)
-        .join(' | '),
-    }
-  } finally {
-    await rm(dir, { recursive: true, force: true })
-  }
-}
-
 function check(go: any, ru: any): string | undefined {
-  if (go.error || ru.error) return go.error ? `Go: ${go.error}` : `Rust: ${ru.error}`
   const hits = damage(go)
   const d =
     diff(hits, damage(ru), 'hits') ??
@@ -103,7 +81,7 @@ function check(go: any, ru: any): string | undefined {
   const keys = ['frames', 'initial_character', 'character_details', 'target_details', 'active', 'total_damage', 'dps']
   if (meta) keys.push('auras', 'enemies', 'decisions', 'statMods', 'players', 'bursts')
   for (const k of keys) {
-    const m = diff(go[k], ru[k], k)
+    const m = diff(replayField(go, k), replayField(ru, k), k)
     if (m) return m
   }
 }
@@ -118,7 +96,12 @@ await Promise.all(
       const config = readFileSync(file, 'utf8')
       const go = await replay(goBin, config, seed)
       const ru = await replay(rustBin, config, seed)
-      const d = check(go, ru)
+      const d =
+        go.kind !== 'ok'
+          ? `Go ${go.kind}: ${go.reason}`
+          : ru.kind !== 'ok'
+            ? `Rust ${ru.kind}: ${ru.reason}`
+            : check(go.trace, ru.trace)
       if (d) {
         failed++
         console.log(`FAIL ${basename(file, '.txt')} seed ${seed}: ${d.slice(0, 400)}`)

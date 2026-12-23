@@ -588,7 +588,7 @@ impl CharacterKit for DanicaKit {
 
         // skillInit: the anchor's coordinated attack on the driver's Electro/Cryo hits.
         sim.subscribe(EV_ENEMY_DAMAGE, "danica-skill", move |sim, ev| {
-            let Event::EnemyDamage { enemy, actor, attack_tag, element, .. } = ev else {
+            let Event::EnemyDamage { enemy, actor, attack_tag, element, strike_type, .. } = ev else {
                 return;
             };
             if sim.active == idx {
@@ -614,13 +614,22 @@ impl CharacterKit for DanicaKit {
             if sim.mod_active(idx, SKILL_ICD_KEY) {
                 return;
             }
+            // The extra 15f is an estimate of re-arming time. Keep it
+            // separate from the delay between a successful trigger and damage.
             sim.add_status(idx, SKILL_ICD_KEY, 15 + 90, true);
+            // Measured on Lisa normals, Adagio and Skill (Hold). Piercing
+            // Honor attacks and direct stellar hits still take about 10f.
+            let contact = if *strike_type == StrikeType::Default && matches!(*attack_tag, tag::NORMAL | tag::ELEMENTAL_ART) {
+                7
+            } else {
+                10
+            };
             let talent = char_talent(sim, idx, 1);
             let mut ai = AttackInfo::new(idx, "Skill (Coordinated)", tag::ELEMENTAL_ART, Element::Electro);
             ai.durability = 25.0;
             ai.mult = T::SKILLCOORD[talent];
             let pat = sim.pat_circle_on_enemy(*enemy, 2.0);
-            sim.queue_attack(ai, pat, 10, 10, Vec::new());
+            sim.queue_attack(ai, pat, contact, contact, Vec::new());
         });
 
         // skillInit: swap-in entry skill when Will is full.

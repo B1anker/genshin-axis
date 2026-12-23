@@ -96,7 +96,10 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		nextAttack = c.danceDoubleNextAtk
 		refresh = true
 	}
-	c.QueueCharTask(func() { c.startDanceDouble(nextAttack, burstFirstTickDelay, refresh) }, burstSummonFrame)
+	c.QueueCharTask(func() {
+		c.adagioPlumeAt = 0
+		c.startDanceDouble(nextAttack, burstFirstTickDelay, refresh)
+	}, burstSummonFrame)
 
 	c.AddStatus(skillRecastKey, 6*60+burstSummonFrame, false)
 	c.ConsumeEnergy(7)

@@ -233,6 +233,15 @@ func (c *CharWrapper) Index() int {
 	return c.index
 }
 
+// The outgoing character may still swap out at zero HP. The player checks
+// the incoming character separately.
+func (c *CharWrapper) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
+	if a != action.ActionSwap && c.CurrentHPRatio() <= 0 {
+		return false, action.CharacterDeceased
+	}
+	return c.Character.ActionReady(a, p)
+}
+
 func (c *CharWrapper) SetWeapon(w info.Weapon) {
 	c.Equip.Weapon = w
 }

@@ -171,8 +171,17 @@ func (c *char) skillInit() {
 			return
 		}
 
+		// The extra 15f is an estimate of re-arming time, independent of
+		// contact. Lisa normals, Adagio and Skill (Hold) measure about 7f.
+		// Piercing Honor attacks and direct stellar hits take about 10f.
 		anchorResponse, anchorContact := 15, 10
+		if atk.Info.StrikeType == attacks.StrikeTypeDefault && (tag == attacks.AttackTagNormal || tag == attacks.AttackTagElementalArt) {
+			anchorContact = 7
+		}
 		if probe != nil {
+			if probe.OldAnchorContact {
+				anchorContact = 10
+			}
 			if probe.OldAnchor || probe.ShortGate {
 				anchorResponse = 0
 			}

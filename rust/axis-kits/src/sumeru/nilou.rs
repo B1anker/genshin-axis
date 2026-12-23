@@ -68,24 +68,6 @@ const WHIRLING_OFFSETS: [[f64; 2]; 3] = [[0.0, 0.3], [0.0, 0.6], [0.2, -2.0]];
 
 const CHARGE_HITMARKS: [i32; 2] = [26, 27];
 
-fn enemy_add_status(sim: &mut Sim, e: usize, key: &str, dur: i32, hitlag: bool) {
-    let expiry = if dur < 0 { -1 } else { sim.f + dur };
-    let m = EnemyMod {
-        key: key.to_string(),
-        hitlag,
-        expiry,
-        extension: 0,
-        event_idx: axis_core::log::NO_LOG,
-        kind: EnemyModKind::Status,
-    };
-    let en = &mut sim.enemies[e];
-    if let Some(slot) = en.mods.iter_mut().find(|x| x.key == key) {
-        *slot = m;
-    } else {
-        en.mods.push(m);
-    }
-}
-
 fn initial_particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy {
@@ -349,7 +331,7 @@ fn lingering_aeon_cb(idx: usize) -> AttackCallback {
         let Some(e) = sim.enemies.iter().position(|en| en.key == cb.target_key) else {
             return;
         };
-        enemy_add_status(sim, e, "lingeringaeon", 121, false);
+        sim.add_enemy_status(e, "lingeringaeon", 121, false);
         let key = sim.enemies[e].key;
         sim.queue_enemy_task(
             e,

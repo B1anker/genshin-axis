@@ -20,9 +20,13 @@ func CalcReactionBaseDmg(lvl int) float64 {
 
 func CalcSpecialReactionDmg(trace *info.TraceContribution, lvl int, reactBonus float64, atk info.AttackInfo, em float64) float64 {
 	var reactionMultiplier float64
+	specialMultiplier := atk.Mult
 	switch atk.AttackTag {
 	case attacks.AttackTagReactionStellarSwirl:
-		reactionMultiplier = 1
+		// Both the Anemo hit and the Cryo detonation scale the level term
+		// before adding flat bonuses such as Vodyanitsa's Lead Vocal.
+		reactionMultiplier = atk.Mult
+		specialMultiplier = 1
 	case attacks.AttackTagReactionLunarCharge:
 		reactionMultiplier = 3
 	case attacks.AttackTagReactionLunarCrystallize:
@@ -35,6 +39,7 @@ func CalcSpecialReactionDmg(trace *info.TraceContribution, lvl int, reactBonus f
 		trace.Level = lvl
 		trace.Base = base
 		trace.Coefficient = reactionMultiplier
+		trace.Multiplier = specialMultiplier
 		trace.EMBonus = emBonus
 		trace.ReactBonus = reactBonus
 		trace.BaseBonus = atk.BaseDmgBonus
@@ -43,7 +48,7 @@ func CalcSpecialReactionDmg(trace *info.TraceContribution, lvl int, reactBonus f
 		trace.BaseMods = atk.TraceBaseMods
 		trace.BaseInputs = atk.TraceBaseInputs
 	}
-	return (reactionMultiplier*(1+emBonus+reactBonus)*base*(1+atk.BaseDmgBonus) + atk.FlatDmg) * (1 + atk.Elevation)
+	return (reactionMultiplier*(1+emBonus+reactBonus)*base*(1+atk.BaseDmgBonus) + atk.FlatDmg) * (1 + atk.Elevation) * specialMultiplier
 }
 
 func CalcReactionDmg(lvl int, src reactionBonusSrc, atk info.AttackInfo, em float64) (float64, info.Snapshot, map[string]any) {

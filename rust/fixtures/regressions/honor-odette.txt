@@ -1,0 +1,63 @@
+options polestar_ms=3910 iteration=1 duration=33 workers=1 swap_delay=6;
+target lvl=110 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+danica char lvl=90/90 cons=0 talent=1,10,10 +params=[start_hp%=100,start_energy=0];
+danica add weapon="torrentsofspring" refine=1 lvl=90/90;
+danica add set="tenacityofthemillelith" count=4;
+danica add stats hp=4780 atk%=1.684 er=0.421 atk=415 hp%=0.204 cr=0.113 def=181 em=35 def%=0.066 cd=0.124;
+
+odette char lvl=90/90 cons=0 talent=1,10,8 +params=[plume_frames=109,wing_frames=125,start_hp%=100,start_energy=0];
+odette add weapon="newbough" refine=5 lvl=90/90;
+odette add set="heartofthefurnace" count=4;
+odette add stats hp=5378 cr=0.498 cd=1.15 atk%=1.043 hp%=0.058 atk=348 er=0.337 em=44 def=54;
+
+anastasya char lvl=100/100 cons=6 talent=1,8,8 +params=[start_hp%=100,start_energy=0];
+anastasya add weapon="silverdawn" refine=1 lvl=90/90;
+anastasya add set="disenchantmentindeepshadow" count=4;
+anastasya add stats hp=5348 cr=0.299 def=128 def%=0.109 cd=1.251 atk=408 atk%=1.055 er=0.142;
+
+vodyanitsa char lvl=90/90 cons=2 talent=1,10,1 +params=[start_hp%=100,start_energy=0];
+vodyanitsa add weapon="hymnofthemaelstrom" refine=1 lvl=90/90;
+vodyanitsa add set="tenacityofthemillelith" count=4;
+vodyanitsa add stats hp=7977 cd=0.241 er=0.487 hp%=1.707 cr=0.066 atk=327 em=77 atk%=0.111 def=19;
+set_particle_delay("danica",60);
+set_particle_delay("odette",60);
+set_particle_delay("anastasya",60);
+set_particle_delay("vodyanitsa",60);
+
+active danica;
+wait(28 - f()); danica skill;
+wait(80 - f()); odette swap;
+wait(90 - f()); odette skill;
+wait(138 - f()); odette skill;
+wait(233 - f()); vodyanitsa swap;
+wait(243 - f()); vodyanitsa skill;
+wait(298 - f()); danica swap;
+wait(394 - f()); anastasya swap;
+wait(404 - f()); anastasya skill[hold=1];
+wait(455 - f()); anastasya attack;
+wait(476 - f()); anastasya attack;
+wait(513 - f()); anastasya attack;
+wait(544 - f()); anastasya attack[cut=1];
+wait(558 - f()); if .anastasya.status.anastasya-c6-honor-ready > 0 && .anastasya.skill.ready { anastasya skill; }
+wait(660 - f()); anastasya attack;
+wait(685 - f()); anastasya attack;
+wait(722 - f()); anastasya attack;
+wait(753 - f()); anastasya attack;
+wait(801 - f()); anastasya attack;
+wait(872 - f()); anastasya attack;
+wait(899 - f()); anastasya attack;
+wait(933 - f()); anastasya attack;
+wait(964 - f()); anastasya attack;
+wait(1012 - f()); anastasya attack;
+wait(1086 - f()); anastasya attack;
+wait(1106 - f()); anastasya attack;
+wait(1140 - f()); anastasya attack;
+wait(1172 - f()); anastasya attack;
+wait(1221 - f()); anastasya attack;
+wait(1295 - f()); anastasya attack;
+wait(1321 - f()); anastasya attack;
+wait(1356 - f()); anastasya attack;
+wait(1388 - f()); anastasya attack[cut=1];
+wait(1388 - f()); odette swap;
+wait(720);

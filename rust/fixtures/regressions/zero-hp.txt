@@ -1,0 +1,16 @@
+options iteration=1 duration=8 workers=1 swap_delay=12;
+target lvl=95 resist=0.1 pos=0,0 radius=1;
+hurt once interval=30 amount=80000,80001 element=physical;
+kaeya char lvl=1/20 cons=0 talent=1,1,1;
+kaeya add weapon="dullblade" refine=1 lvl=1/20;
+bennett char lvl=90/90 cons=0 talent=6,6,6;
+bennett add weapon="dullblade" refine=1 lvl=1/20;
+active kaeya;
+delay(50);
+kaeya attack;
+if .kaeya.skill.ready { kaeya skill; }
+bennett attack;
+wait(90);
+kaeya attack;
+bennett skill;
+wait(90);

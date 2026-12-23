@@ -33,6 +33,11 @@ func init() {
 }
 
 func (c *char) Attack(p map[string]int) (action.Info, error) {
+	// Isolated shots 1.65s apart are both N1. Allow a full second of
+	// idle after recovery before restarting the string.
+	if c.Core.Player.CurrentState() == action.Idle && c.Core.F-c.Core.Player.CurrentStateStart() >= 60 {
+		c.NormalCounter = 0
+	}
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       fmt.Sprintf("Normal %v", c.NormalCounter),

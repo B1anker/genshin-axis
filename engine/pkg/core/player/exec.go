@@ -27,9 +27,24 @@ var (
 	ErrPlayerNotReady        = errors.New("player still in animation; cannot execute action")
 	ErrInvalidAirborneAction = errors.New("player must use low_plunge or high_plunge while airborne")
 	ErrActionNoOp            = errors.New("action is a noop")
+	ErrCharacterDeceased     = errors.New("character is at zero HP")
 	// shared character-specific errors
 	ErrInvalidChargeAction = errors.New("need to use attack right before charge")
 )
+
+// SkipActionAtZeroHP checks the actor, or the destination for a swap. This
+// also covers forced actions and swaps that finish several frames later.
+func (h *Handler) SkipActionAtZeroHP(t action.Action, k keys.Char) bool {
+	i := h.active
+	if t == action.ActionSwap {
+		i = h.charPos[k]
+	}
+	if h.chars[i].CurrentHPRatio() <= 0 {
+		h.Log.NewEvent("skipped action at zero HP", glog.LogWarnings, i).Write("action", t.String())
+		return true
+	}
+	return false
+}
 
 // ReadyCheck returns nil action is ready, else returns error representing why action is not ready
 func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int) error {
@@ -42,6 +57,10 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 	// TODO: make sure there is a default check for charge attack/dash stams in char implementation
 	// this should deal with Ayaka/Mona's drain vs straight up consumption
 	if ok, reason := char.ActionReady(t, param); !ok {
+		// Mualani also returns CharacterDeceased during her attack cooldown.
+		if reason == action.CharacterDeceased && char.CurrentHPRatio() <= 0 {
+			return ErrCharacterDeceased
+		}
 		if reason == action.Unsupported {
 			return fmt.Errorf("%v: %w %v", char.Base.Key, ErrActionUnsupported, t)
 		}
@@ -83,6 +102,9 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 			return ErrActionNotReady
 		}
 	case action.ActionSwap:
+		if h.chars[h.charPos[k]].CurrentHPRatio() <= 0 {
+			return ErrCharacterDeceased
+		}
 		if h.active == h.charPos[k] {
 			// even though noop this action is still ready
 			return nil
@@ -103,11 +125,17 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 // The separation allows for forcefully execution of certain actions such as swap bypassing
 // swapCD if any
 func (h *Handler) Exec(t action.Action, k keys.Char, param map[string]int) error {
+	if h.SkipActionAtZeroHP(t, k) {
+		return ErrCharacterDeceased
+	}
 	char := h.chars[h.active]
 
 	// special airborne handler; if airborne the next action MUST be attack otherwise error
 	if h.airborne != Grounded && t != action.ActionLowPlunge && t != action.ActionHighPlunge {
-		return ErrInvalidAirborneAction
+		if t != action.ActionSwap || char.CurrentHPRatio() > 0 {
+			return ErrInvalidAirborneAction
+		}
+		h.airborne = Grounded
 	}
 
 	var err error

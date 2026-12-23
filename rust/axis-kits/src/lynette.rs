@@ -319,17 +319,17 @@ impl CharacterKit for LynetteKit {
                         _ => 0.0,
                     };
                     ai.can_be_defense_halted = n < 2 || (n == 2 && i == 0);
+                    // Lock the hitbox at attack start. The first N3 hit can kill
+                    // the primary target and turn the player before the second.
+                    let pat = match n {
+                        0 => sim.pat_circle_on_player(Some(Point::new(0.0, 0.3)), 2.0),
+                        1 => sim.pat_box_on_player(Some(Point::new(0.0, -0.3)), 1.8, 2.8),
+                        2 => sim.pat_box_on_player(None, 1.5, 2.5),
+                        _ => sim.pat_box_on_player(None, 2.2, 2.5),
+                    };
                     sim.queue_char_task(
                         idx,
-                        Box::new(move |s| {
-                            let pat = match n {
-                                0 => s.pat_circle_on_player(Some(Point::new(0.0, 0.3)), 2.0),
-                                1 => s.pat_box_on_player(Some(Point::new(0.0, -0.3)), 1.8, 2.8),
-                                2 => s.pat_box_on_player(Some(Point::new(0.0, 0.0)), 1.5, 2.5),
-                                _ => s.pat_box_on_player(Some(Point::new(0.0, 0.0)), 2.2, 2.5),
-                            };
-                            s.queue_attack(ai, pat, 0, 0, Vec::new());
-                        }),
+                        Box::new(move |s| s.queue_attack(ai, pat, 0, 0, Vec::new())),
                         hit,
                     );
                 }

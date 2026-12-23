@@ -670,7 +670,7 @@ impl CharacterKit for MonaKit {
             && sim.last_action.kind == Action::Attack
             && sim.chars[idx].normal_counter == 0
         {
-            return Some(Err("invalid charge action".to_string()));
+            return Some(Err(NEEDS_ATTACK.into()));
         }
         None
     }

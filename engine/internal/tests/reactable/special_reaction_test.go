@@ -19,14 +19,14 @@ import (
 
 func TestSpecialReactionWeights(t *testing.T) {
 	for _, tc := range []struct {
-		tag                     attacks.AttackTag
-		element                 attributes.Element
-		coefficient, multiplier float64
+		tag                           attacks.AttackTag
+		element                       attributes.Element
+		mult, coefficient, multiplier float64
 	}{
-		{attacks.AttackTagReactionLunarCharge, attributes.Electro, 3, 1},
-		{attacks.AttackTagReactionLunarCrystallize, attributes.Geo, 1.6, 1},
-		{attacks.AttackTagReactionStellarSwirl, attributes.Anemo, 1, .75},
-		{attacks.AttackTagReactionStellarSwirl, attributes.Cryo, 1, 3.3},
+		{attacks.AttackTagReactionLunarCharge, attributes.Electro, 1, 3, 1},
+		{attacks.AttackTagReactionLunarCrystallize, attributes.Geo, 1, 1.6, 1},
+		{attacks.AttackTagReactionStellarSwirl, attributes.Anemo, .75, .75, 1},
+		{attacks.AttackTagReactionStellarSwirl, attributes.Cryo, 3.3, 3.3, 1},
 	} {
 		for n := 1; n <= info.MaxChars; n++ {
 			t.Run(fmt.Sprintf("%v/%v/%d", tc.tag, tc.element, n), func(t *testing.T) {
@@ -37,7 +37,7 @@ func TestSpecialReactionWeights(t *testing.T) {
 					Level: 100, HP: 1e6, Pos: info.Coord{R: 1}, Resist: attributes.ElementMap{tc.element: .1},
 				})
 				c.Combat.AddEnemy(target)
-				ai := info.AttackInfo{Abil: "test", AttackTag: tc.tag, Element: tc.element, Mult: tc.multiplier, IgnoreDefPercent: 1}
+				ai := info.AttackInfo{Abil: "test", AttackTag: tc.tag, Element: tc.element, Mult: tc.mult, IgnoreDefPercent: 1}
 				r := info.SpecialReaction{Target: target, Trigger: 2, Credit: 3}
 				var snaps [info.MaxChars]info.Snapshot
 				reads, events, hits := 0, 0, 0
@@ -88,7 +88,8 @@ func TestSpecialReactionWeights(t *testing.T) {
 					}
 					val := log.Logs["damage"].(float64)
 					if log.CharIndex != rank || log.Msg != fmt.Sprint("test contributor ", rank+1) || math.Abs(val-want) > 1e-7 ||
-						log.Logs["mult"] != weight[rank] || log.Logs["crit"] != true || log.Logs["react_bonus"] != .25 {
+						log.Logs["mult"] != weight[rank] || log.Logs["crit"] != true || log.Logs["react_bonus"] != .25 ||
+						log.Logs["reaction_coefficient"] != tc.coefficient || log.Logs["special_multiplier"] != tc.multiplier {
 						t.Fatalf("wrong contributor %d: %+v", rank, log)
 					}
 					total += val * weight[rank]

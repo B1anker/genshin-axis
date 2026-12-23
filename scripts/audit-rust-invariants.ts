@@ -5,28 +5,25 @@
  * (i.e. shared Go+Rust bugs inherited during migration, plus Rust-only panics):
  *   1. Ascension gating: at lvl=1/20 (A0), no *-a1* or *-a4* mods/effects may activate.
  *   2. Constellation gating: at cons=0, no *-c1*..*-c6* mods/effects may activate.
- *   3. Low-ascension & C6 stability: all 136 characters must run cleanly at A0/C0 and A6/C6.
+ *   3. Low-ascension & C6 stability: run each character at A0/C0, A6/C0 and A6/C6.
  *   4. Numerical & state sanity: no NaN/Inf, no negative damage, HP in [0, max_hp],
  *      energy in [0, max_energy], stamina in [0, 240], finite DPS, non-negative frame counts.
- *   5. Dead-character guard: in damage_mode, once a character dies (HP <= 0), they may not execute actions.
+ *   5. Report combat actions performed at zero HP, allowing immediate revivals.
  *   6. Randomized stress sweep: N random 4-char teams (weapons/sets/cons/asc/damage_mode/hurt)
  *      checked against all numerical & state invariants.
  *
  * Usage:
- *   bun scripts/audit-rust-invariants.ts [--stress 500] [--seed 20261223] [--jobs 8]
+ *   bun scripts/audit-rust-invariants.ts [--stress 500] [--seed 20261223] [--jobs 8] [--compare-go]
  */
-import { execFile } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { promisify } from 'node:util'
+import { join } from 'node:path'
+import { axisExecutable, engineDir } from '../lib/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
+import { compareCombat, replay } from './rust-replay.ts'
 
-const exec = promisify(execFile)
-const ROOT = resolve(import.meta.dir, '..')
-const RUST_BIN = join(ROOT, '.engine/axis-rust')
+const RUST_BIN = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
 
 const args = process.argv.slice(2)
+const compareGo = args.includes('--compare-go')
 const opt = (flag: string, def: string) => {
   const i = args.indexOf(flag)
   return i >= 0 && args[i + 1] ? args[i + 1] : def
@@ -34,6 +31,9 @@ const opt = (flag: string, def: string) => {
 const STRESS_COUNT = Number(opt('--stress', '500'))
 const BASE_SEED = Number(opt('--seed', '20261223'))
 const JOBS = Number(opt('--jobs', '8'))
+if (![STRESS_COUNT, BASE_SEED, JOBS].every((n) => Number.isSafeInteger(n) && n >= 0) || !JOBS) {
+  throw new Error('Expected non-negative integer arguments and positive --jobs')
+}
 
 function mulberry32(seed: number) {
   let a = seed >>> 0
@@ -56,19 +56,9 @@ for (const w of catalog.weapons as { id: string; weaponType: string }[]) {
 }
 const SETS = (catalog.sets as { id: string }[]).map((a) => a.id)
 
-async function runRust(config: string, seed: number): Promise<{ trace?: any; error?: string }> {
-  const dir = await mkdtemp(join(tmpdir(), 'axis-inv-'))
-  try {
-    await writeFile(join(dir, 'team.txt'), config)
-    await exec(RUST_BIN, ['replay', String(seed)], { cwd: dir, timeout: 60000, maxBuffer: 64 * 1024 * 1024 })
-    return { trace: JSON.parse(await readFile(join(dir, 'trace.json'), 'utf8')) }
-  } catch (e: any) {
-    const raw = String(e.stderr || e.stdout || e.message).trim()
-    return { error: raw.split('\n').slice(-3).join(' | ') }
-  } finally {
-    await rm(dir, { recursive: true, force: true })
-  }
-}
+// These setup markers exist even when the passive is locked. Its activation
+// is visible as an ICD (Mona, Lauma, Kaveh), EM stacks, or a burst extension.
+const setupMarkers = new Set(['mona-c2-hexerei-post-burst-ca', 'lauma-c1', 'kaveh-a4', 'collei-a4-modcheck'])
 
 function checkInvariants(
   trace: any,
@@ -101,6 +91,8 @@ function checkInvariants(
   for (const e of logs) {
     const l = e.logs ?? {}
     if (e.event === 'damage') {
+      // Valeriy emits a separate pre-hit additive buff log with no target or hit damage.
+      if (e.msg === 'Valeriy CA buff proc dmg add' && !('target' in l) && !('damage' in l)) continue
       const dmg = l.damage
       if (typeof dmg !== 'number' || !Number.isFinite(dmg) || dmg < -1e-9) {
         violations.push(`f=${e.frame} damage=${dmg} (${e.msg})`)
@@ -112,6 +104,8 @@ function checkInvariants(
           '',
         )
         for (const k of Object.keys(l)) {
+          if (k === 'kaveh-a4' && Array.isArray(l[k]) && l[k].every((s: string) => /^(status|expiry_frame):/.test(s)))
+            continue
           if (k.includes(opts.a0CharKey) || (prefix.length >= 4 && k.includes(prefix))) {
             if (opts.a0CharIdx !== undefined && aLeakRe.test(k) && !seenLeaks.has(`a:${k}`)) {
               seenLeaks.add(`a:${k}`)
@@ -124,8 +118,18 @@ function checkInvariants(
           }
         }
       }
+    } else if (
+      e.event === 'snapshot' &&
+      opts.a0CharIdx !== undefined &&
+      l['kaveh-a4']?.some((s: string) => s.startsWith('em:'))
+    ) {
+      violations.push(`A0 leak in Kaveh A4 EM (f=${e.frame})`)
     } else if (e.event === 'status') {
       const key = String(l.key ?? '')
+      if (setupMarkers.has(key)) continue
+      if (opts.a0CharIdx !== undefined && key === 'collei-burst' && e.ended - e.frame > 378) {
+        violations.push(`A0 leak in Collei A4 burst extension (f=${e.frame})`)
+      }
       if (opts.a0CharKey && key) {
         const prefix = opts.a0CharKey.replace(
           /^kamisato|^kaedehara|^sangonomiya|^shikanoin|^arataki|^kuki|^raiden|^yae|^yumemizuki/,
@@ -174,8 +178,12 @@ function checkInvariants(
         deadChars.add(e.char_index)
       }
     } else if (e.event === 'action' && opts.checkDeadActions) {
-      if (deadChars.has(e.char_index) && String(e.msg).startsWith('executed ')) {
-        violations.push(`f=${e.frame} dead char ${e.char_index} executed ${e.msg}`)
+      if (deadChars.has(e.char_index) && l.action && String(e.msg).startsWith('executed ')) {
+        // Hurt is logged before on-drain callbacks. C6 revivals set HP directly,
+        // so an additional heal event is not required for a legitimate action.
+        const hp = trace.players?.[e.char_index]?.findLast((p) => p.frame <= e.frame)?.data.hp
+        if (hp > 0) deadChars.delete(e.char_index)
+        else violations.push(`f=${e.frame} dead char ${e.char_index} ${e.msg}`)
       }
     }
     if (violations.length >= 10) break
@@ -184,11 +192,22 @@ function checkInvariants(
   return violations
 }
 
-function makeSoloConfig(c: (typeof CHARS)[number], lvl: string, cons: number, talent: string): string {
+const useCharge = (c: CharEntry) =>
+  !['bow', 'claymore'].includes(c.weaponClass.toLowerCase()) && c.key !== 'tartaglia' && c.key !== 'prune'
+
+function actionIfReady(c: CharEntry, action: string) {
+  const conditions = [`.${c.key}.${action}.ready`]
+  if (action === 'charge') conditions.push(`.${c.key}.normal > 1`)
+  if (action === 'charge' && c.key === 'xilonen') conditions.push('.xilonen.nightsoul.state == 0')
+  if (action === 'charge' && c.key === 'kamisatoayato') conditions.push('.kamisatoayato.status.soukaikanka == 0')
+  if (action === 'skill' && c.key === 'kinich') conditions.push('.kinich.nightsoul.state == 0')
+  if (action === 'dash' && c.key === 'lauma') conditions.push('.lauma.status.lauma-spirit-envoy == 0')
+  return `if ${conditions.join(' && ')} { ${c.key} ${action}; }`
+}
+
+function makeSoloConfig(c: CharEntry, lvl: string, cons: number, talent: string): string {
   const weap = WEAPONS_BY_CLASS[c.weaponClass.toLowerCase()][0]
   const ele = c.element.toLowerCase()
-  const useCharge =
-    !['bow', 'claymore'].includes(c.weaponClass.toLowerCase()) && c.key !== 'tartaglia' && c.key !== 'prune'
   const helpers = [
     ['barbara', 'thrillingtalesofdragonslayers'],
     ['fischl', 'favoniuswarbow'],
@@ -211,11 +230,11 @@ function makeSoloConfig(c: (typeof CHARS)[number], lvl: string, cons: number, ta
     `active ${c.key};`,
     ...helpers.map(([k]) => `if .${k}.skill.ready { ${k} skill; }`),
     `for let i = 0; i < 4; i = i + 1 {`,
-    `  if .${c.key}.skill.ready { ${c.key} skill; }`,
-    `  if .${c.key}.burst.ready { ${c.key} burst; }`,
+    actionIfReady(c, 'skill'),
+    actionIfReady(c, 'burst'),
     `  ${c.key} attack:3;`,
-    ...(useCharge ? [`  if .${c.key}.charge.ready { ${c.key} charge; }`] : []),
-    `  if .${c.key}.dash.ready { ${c.key} dash; }`,
+    ...(useCharge(c) ? [actionIfReady(c, 'charge')] : []),
+    actionIfReady(c, 'dash'),
     `}`,
   ]
   return lines.join('\n')
@@ -232,9 +251,11 @@ function makeStressConfig(seed: number): string {
   }
   const dmgMode = rng() < 0.4
   const dur = 12 + Math.floor(rng() * 10)
+  // The parser enables damage mode when the target has HP.
+  const hp = 150000 + Math.floor(rng() * 250000)
   const lines = [
-    `options iteration=1 duration=${dur} workers=1 swap_delay=12${dmgMode ? ' damage_mode=true' : ''};`,
-    `target lvl=95 hp=${150000 + Math.floor(rng() * 250000)} resist=0.1 pos=0,0 radius=1;`,
+    `options iteration=1 duration=${dur} damage_mode_duration=${dur} workers=1 swap_delay=12;`,
+    `target lvl=95${dmgMode ? ' hp=' + hp : ''} resist=0.1 pos=0,0 radius=1;`,
     'energy every interval=80,140 amount=5;',
     'hurt every interval=120,240 amount=300,1200 element=physical;',
   ]
@@ -256,8 +277,9 @@ function makeStressConfig(seed: number): string {
   for (let i = 0; i < 30; i++) {
     const c = pick(team)
     const act = pick(['skill', 'burst', 'attack:2', 'charge', 'dash'])
-    if (act.startsWith('attack')) lines.push(`${c.key} ${act};`)
-    else lines.push(`if .${c.key}.${act}.ready { ${c.key} ${act}; }`)
+    if (act === 'charge' && useCharge(c)) lines.push(`${c.key} attack;`, actionIfReady(c, act))
+    else if (act === 'charge' || act === 'attack:2') lines.push(`${c.key} attack:2;`)
+    else lines.push(actionIfReady(c, act))
   }
   return lines.join('\n')
 }
@@ -277,7 +299,7 @@ async function runPool<T>(items: T[], fn: (item: T, idx: number) => Promise<void
 
 async function main() {
   const t0 = Date.now()
-  console.log(`=== Phase 1: All ${CHARS.length} characters A0/C0 & A6/C6 invariant audit ===`)
+  console.log(`=== Phase 1: All ${CHARS.length} characters A0/C0, A6/C0 & A6/C6 invariant audit ===`)
   const phase1Issues: string[] = []
   let phase1Ok = 0
 
@@ -287,9 +309,9 @@ async function main() {
     const c6Cfg = makeSoloConfig(c, '90/90', 6, '8,8,8')
 
     const [a0, c0, c6] = await Promise.all([
-      runRust(a0Cfg, 1000 + idx),
-      runRust(c0Cfg, 2000 + idx),
-      runRust(c6Cfg, 3000 + idx),
+      replay(RUST_BIN, a0Cfg, 1000 + idx),
+      replay(RUST_BIN, c0Cfg, 2000 + idx),
+      replay(RUST_BIN, c6Cfg, 3000 + idx),
     ])
 
     let ok = true
@@ -298,12 +320,9 @@ async function main() {
       ['A6/C0', c0, { c0CharIdx: 0, a0CharKey: c.key }],
       ['A6/C6', c6, {}],
     ] as const) {
-      if (res.error) {
-        // Ignore expected action-validity errors like "charge requires attack first"
-        if (!res.error.includes('need to use') && !res.error.includes('cannot ') && !res.error.includes('only ')) {
-          phase1Issues.push(`[${c.key} ${tag}] ERROR: ${res.error}`)
-          ok = false
-        }
+      if (res.kind !== 'ok') {
+        phase1Issues.push(`[${c.key} ${tag}] ${res.kind}: ${res.reason}`)
+        ok = false
         continue
       }
       const v = checkInvariants(res.trace, { label: `${c.key} ${tag}`, ...extra })
@@ -321,24 +340,40 @@ async function main() {
   console.log(`\n=== Phase 2: ${STRESS_COUNT} randomized stress teams ===`)
   const phase2Issues: string[] = []
   let phase2Ok = 0
+  let rejected = 0
+  let errors = 0
+  let crashes = 0
+  let goMatches = 0
+  let violations = 0
 
   await runPool(
     Array.from({ length: STRESS_COUNT }, (_, i) => i + 1),
     async (i) => {
       const cfg = makeStressConfig(BASE_SEED + i)
-      const res = await runRust(cfg, i)
-      if (res.error) {
-        // Script/action precondition errors are expected in random action sequences
-        if (res.error.includes('panic') || res.error.includes('SIG') || res.error.includes('overflow')) {
-          phase2Issues.push(`[stress #${i}] CRASH: ${res.error}`)
-        } else {
-          phase2Ok++
-        }
+      const [res, go] = await Promise.all([
+        replay(RUST_BIN, cfg, i),
+        compareGo ? replay(axisExecutable(), cfg, i) : null,
+      ])
+      const label = `stress #${i} input=${BASE_SEED + i} replay=${i}`
+      if (res.kind === 'rejected' && (!go || (go.kind === 'rejected' && go.reason === res.reason))) {
+        rejected++
         return
       }
-      const v = checkInvariants(res.trace, { label: `stress #${i}`, checkDeadActions: true })
+      if (res.kind !== 'ok') {
+        if (res.kind === 'crash') crashes++
+        else errors++
+        phase2Issues.push(`[${label}] ${res.kind}: ${res.reason}`)
+        return
+      }
+      const v = checkInvariants(res.trace, { label, checkDeadActions: true })
+      if (v.length) violations++
+      if (go) {
+        const issue = go.kind === 'ok' ? compareCombat(go.trace, res.trace) : `${go.kind}: ${go.reason}`
+        if (issue) v.push(`Go comparison: ${issue}`)
+        else goMatches++
+      }
       if (v.length > 0) {
-        phase2Issues.push(`[stress #${i}] ${v.join('; ')}`)
+        phase2Issues.push(`[${label}] ${v.join('; ')}`)
       } else {
         phase2Ok++
       }
@@ -346,9 +381,12 @@ async function main() {
   )
 
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1)
-  console.log(`Phase 2 done: ${phase2Ok}/${STRESS_COUNT} clean (${phase2Issues.length} issues) in ${elapsed}s`)
+  console.log(
+    `Phase 2 done: ${phase2Ok}/${STRESS_COUNT} clean, ${rejected} rejected, ${errors} errors, ${crashes} crashes, ${violations} invariant violations in ${elapsed}s`,
+  )
+  if (compareGo) console.log(`Go comparison: ${goMatches} matched, ${STRESS_COUNT - rejected - goMatches} failed`)
   for (const s of phase2Issues.slice(0, 30)) console.log(`  ISSUE: ${s}`)
-  process.exit(phase1Issues.length + phase2Issues.length > 0 ? 1 : 0)
+  process.exit(phase1Issues.length || phase2Issues.length || (STRESS_COUNT > 0 && !phase2Ok) ? 1 : 0)
 }
 
-main()
+await main()

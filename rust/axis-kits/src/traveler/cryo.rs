@@ -100,7 +100,7 @@ impl Kit {
 
     fn charge(&self, s: &mut Sim, i: usize) -> ActionInfo {
         const ICD: &str = "travelercryo-special-ca-icd";
-        if self.icepoint.get() < 3 || !on(s, i, SKILL_KEY) || on(s, i, ICD) {
+        if self.icepoint.get() < 3 || on(s, i, ICD) {
             return charge(s, i, |s, ai, _| a1(s, i, ai), self.on_attack_hit(i));
         }
         let hit = CHARGE_HITMARKS[gender(s, i)][0];

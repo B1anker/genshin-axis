@@ -12,6 +12,8 @@ import (
 	_ "github.com/genshinsim/gcsim/internal/characters/linnea"
 	_ "github.com/genshinsim/gcsim/internal/characters/razor"
 	_ "github.com/genshinsim/gcsim/internal/characters/shenhe"
+	_ "github.com/genshinsim/gcsim/internal/characters/traveler/cryo/aether"
+	_ "github.com/genshinsim/gcsim/internal/characters/traveler/cryo/lumine"
 	_ "github.com/genshinsim/gcsim/internal/characters/vodyanitsa"
 	_ "github.com/genshinsim/gcsim/internal/characters/zibai"
 	"github.com/genshinsim/gcsim/pkg/core"
@@ -130,6 +132,44 @@ func TestSpecialReactionRazorC2(t *testing.T) {
 	check(1, 0)
 	c.Combat.DamageMode = false
 	check(0, 0)
+}
+
+func TestCryoTravelerIcepointWithoutSkill(t *testing.T) {
+	for _, key := range []keys.Char{keys.LumineCryo, keys.AetherCryo} {
+		t.Run(key.String(), func(t *testing.T) {
+			c, target := reactionTeam(t, key, 0)
+			w := c.Player.ActiveChar()
+			attack := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 1, AttackTag: attacks.AttackTagDirectStellarSwirl}}
+			for i := range 3 {
+				c.F = i * 120
+				c.Events.Emit(event.OnEnemyDamage, target, attack, 1.0, false)
+			}
+			if _, err := w.ChargeAttack(nil); err != nil {
+				t.Fatal(err)
+			}
+			for name, want := range map[string]int{"icepoint": 0, "frostglow": 2} {
+				if got, err := w.Condition([]string{name}); err != nil || got != want {
+					t.Fatalf("%s=%v want %d, err=%v", name, got, want, err)
+				}
+			}
+		})
+	}
+}
+
+func TestVodyanitsaNewVortexShred(t *testing.T) {
+	c, target := reactionTeam(t, keys.Vodyanitsa, 0)
+	if _, err := c.Player.ActiveChar().Skill(nil); err != nil {
+		t.Fatal(err)
+	}
+	g := gadget.New(c, target.Pos(), 1, info.GadgetTypStellarVortex)
+	c.Events.Emit(event.OnStellarVortex, g)
+	if g.GadgetTyp() != info.GadgetTypWanderingVortex || target.ResistModIsActive("vodyanitsa-a1") {
+		t.Fatal("the creating hit must precede the new Wandering Vortex's RES reduction")
+	}
+	advanceCoreFrame(c)
+	if !target.ResistModIsActive("vodyanitsa-a1") {
+		t.Fatal("expected the Anemo RES reduction on the next frame")
+	}
 }
 
 func TestVodyanitsaSharedCharges(t *testing.T) {

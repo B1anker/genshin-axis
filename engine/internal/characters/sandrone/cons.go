@@ -41,13 +41,7 @@ func (c *char) c1Init() {
 		char.AddReactBonusMod(character.ReactBonusMod{
 			Base: modifier.NewBase(c1Key, -1),
 			Amount: func(ai info.AttackInfo) float64 {
-				if c.currFagio != stateDecoding {
-					return 0
-				}
-
-				switch ai.AttackTag {
-				case attacks.AttackTagDirectStellarConduct:
-				default:
+				if c.currFagio != stateDecoding || !ai.AttackTag.IsStellar() {
 					return 0
 				}
 				return 0.3

@@ -19,7 +19,10 @@ const (
 	skillHoldKey        = "anastasya-skill-hold"
 	skillTapHitmark     = 17
 	skillHoldHitmark    = 44
-	skillFirstTickDelay = 139 - skillTapHitmark
+	skillFirstTickDelay = 142 // From the tap hit, observed 2.34–2.40s later.
+	crownWindup         = 60  // Model a strike committed half a cycle before impact.
+	crownInterval       = 119
+	crownBurstInterval  = 121
 	skillParticleICDKey = "anastasya-particle-icd"
 )
 
@@ -55,7 +58,15 @@ func (c *char) skillTap(_ map[string]int) (action.Info, error) {
 	src := c.Core.F
 	c.skillSrc = src
 
+	legacy := c.Core.Probe() != nil && c.Core.Probe().OldVideo
+	if legacy {
+		c.a1OnSkill(20 * 60)
+	}
 	c.QueueCharTask(func() {
+		if !legacy {
+			// Measured from tap impact. See examples/validation/stellar-windows.md.
+			c.a1OnSkill(20*60 + 39)
+		}
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       "Skill (Tap)",
@@ -71,7 +82,11 @@ func (c *char) skillTap(_ map[string]int) (action.Info, error) {
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 6)
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
 
-		c.QueueCharTask(func() { c.skillTicker(src) }, skillFirstTickDelay)
+		first := skillFirstTickDelay - crownWindup
+		if p := c.Core.Probe(); p != nil && p.OldVideo {
+			first = 139 - skillTapHitmark
+		}
+		c.QueueCharTask(func() { c.skillTicker(src) }, first)
 	}, skillTapHitmark)
 
 	c.clearDoom()
@@ -81,7 +96,6 @@ func (c *char) skillTap(_ map[string]int) (action.Info, error) {
 
 	c.SetCDWithDelay(action.ActionSkill, 15*60, 14)
 
-	c.a1OnSkill()
 	c.c2OnSkillLove()
 	c.c6OnSkillLove()
 
@@ -101,7 +115,21 @@ func (c *char) skillTicker(src int) {
 	if !c.StatusIsActive(skillTapKey) {
 		return
 	}
+	if p := c.Core.Probe(); p != nil && p.OldVideo {
+		c.crownImpact(src, 4, 4, 118)
+		return
+	}
+	// Recasting replaces the crown but does not cancel a pending strike.
+	c.QueueCharTask(func() {
+		interval := crownInterval
+		if c.StatusIsActive(burstLoveKey) {
+			interval = crownBurstInterval
+		}
+		c.crownImpact(src, 6, 20, interval-crownWindup)
+	}, crownWindup)
+}
 
+func (c *char) crownImpact(src, secondHit, burstHit, next int) {
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Skill (DoT)",
@@ -118,12 +146,12 @@ func (c *char) skillTicker(src int) {
 	c.Core.QueueAttack(ai, ap, 0, 0)
 
 	c.toStellar(&ai, skillCrownSSC[c.TalentLvlSkill()], skillCrownSSw[c.TalentLvlSkill()])
-	c.Core.QueueAttack(ai, ap, 4, 4)
+	c.Core.QueueAttack(ai, ap, secondHit, secondHit)
 
-	c.burstLoveOnSkillTick(ap)
+	c.burstLoveOnSkillTick(ap, burstHit)
 	c.QueueCharTask(func() {
 		c.skillTicker(src)
-	}, 118)
+	}, next)
 }
 
 func (c *char) skillHold(_ map[string]int) (action.Info, error) {
@@ -131,7 +159,7 @@ func (c *char) skillHold(_ map[string]int) (action.Info, error) {
 	c.skillSrc = src
 
 	c.QueueCharTask(func() {
-		c.a1OnSkill()
+		c.a1OnSkill(20 * 60)
 		c.clearDoom()
         c.DeleteStatus(skillTapKey)
         c.DeleteStatus(burstHonorKey)

@@ -1,0 +1,7 @@
+options iteration=1 duration=3 workers=1;
+target lvl=95 resist=0.1 pos=0,0 radius=1;
+target lvl=95 resist=0.1 pos=2,0 radius=1;
+xilonen char lvl=1/20 cons=5 talent=6,6,6;
+xilonen add weapon="dullblade" refine=1 lvl=1/20;
+active xilonen;
+wait(180);

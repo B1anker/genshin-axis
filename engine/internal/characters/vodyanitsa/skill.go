@@ -17,6 +17,8 @@ var skillFrames []int
 const (
 	skillHitmark   = 34
 	skillFirstTick = 190
+	hornInterval   = 176
+	hornTravel     = skillFirstTick - hornInterval
 	skillFirstHeal = 139
 	skillDur       = 1042
 	particleICDKey = "vodyanitsa-particle-icd"
@@ -98,7 +100,9 @@ func (c *char) skillAttackTask(src int) {
 			(c.skillSrc != src && c.Core.F >= c.skillSrc+skillHitmark) {
 			return
 		}
-	} else if c.skillSrc != src {
+	} else if c.skillSrc != src && (probe != nil && probe.OldHorn || c.Core.F >= src+skillDur+c.c2SkillDurBonus() ||
+		c.Core.F-hornTravel >= c.skillSrc+skillHitmark) {
+		// A horn launched before replacement can land just after a recast hits.
 		return
 	}
 
@@ -120,7 +124,9 @@ func (c *char) skillAttackTask(src int) {
 	c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
 
 	c.c2OnSkillAttack()
-	c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, 176)
+	if c.skillSrc == src {
+		c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, hornInterval)
+	}
 }
 
 func (c *char) skillHealTask(src int) {

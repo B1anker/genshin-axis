@@ -326,6 +326,19 @@ impl CharacterKit for DahliaKit {
             });
         }
 
+        if sim.chars[idx].cons >= 6 {
+            sim.subscribe(EV_HP_DRAIN, "dahlia-c6", move |sim, event| {
+                let Event::HpDrain { target, amount, .. } = *event else { return };
+                if amount <= 0.0 || target != sim.active || sim.chars[target].hp_ratio > 0.0
+                    || !sim.mod_active(idx, BURST_FAVONIAN_FAVOR) || sim.mod_active(idx, "dahlia-c6-icd")
+                {
+                    return;
+                }
+                sim.set_hp_ratio(target, 1.0);
+                sim.add_status(idx, "dahlia-c6-icd", 15 * 60 * 60, true);
+            });
+        }
+
         // A4: Swaps update Attack Speed buff and provide a new 0.5s timer for the on-fielder.
         if sim.chars[idx].ascension >= 4 {
             sim.subscribe(EV_CHARACTER_SWAP, ATTACK_SPEED_KEY, move |sim, ev| {

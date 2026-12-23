@@ -45,14 +45,20 @@ pub fn character_details_json(sim: &Sim) -> Value {
     Value::Array(arr)
 }
 
+// Freeze resistance affects simulation but is absent from Go's model.Enemy.
 pub fn target_details_json(sim: &Sim) -> Value {
     let mut arr = Vec::new();
     for (i, t) in sim.cfg.targets.iter().enumerate() {
         let en = sim.enemies.get(i);
         let mut resist = Map::new();
-        for ele in [Element::Anemo, Element::Cryo, Element::Dendro, Element::Electro, Element::Geo, Element::Hydro, Element::Physical, Element::Pyro] {
-            let rv = en.map(|e| e.resists[ele as usize]).unwrap_or(t.resist[ele as usize]);
-            resist.insert(ele.name().to_string(), json!(rv));
+        for ele in [
+            Element::NoElement, Element::Anemo, Element::Cryo, Element::Dendro, Element::Electro,
+            Element::Geo, Element::Hydro, Element::Physical, Element::Pyro,
+        ] {
+            if let Some(base) = t.resist[ele as usize] {
+                let rv = en.map(|e| e.resists[ele as usize]).unwrap_or(base);
+                resist.insert(ele.name().to_string(), json!(rv));
+            }
         }
         let mut pos = Map::new();
         if t.x != 0.0 {
@@ -65,12 +71,16 @@ pub fn target_details_json(sim: &Sim) -> Value {
             pos.insert("r".into(), json!(t.radius));
         }
         let mut obj = Map::new();
-        obj.insert("level".into(), json!(t.level));
+        if t.level != 0 {
+            obj.insert("level".into(), json!(t.level));
+        }
         let hp = en.map(|e| e.max_hp).unwrap_or(t.hp);
         if hp != 0.0 {
             obj.insert("hp".into(), json!(hp));
         }
-        obj.insert("resist".into(), Value::Object(resist));
+        if !resist.is_empty() {
+            obj.insert("resist".into(), Value::Object(resist));
+        }
         obj.insert("position".into(), Value::Object(pos));
         if t.particle_drop_threshold != 0.0 {
             obj.insert("particle_drop_threshold".into(), json!(t.particle_drop_threshold));
@@ -79,10 +89,6 @@ pub fn target_details_json(sim: &Sim) -> Value {
             obj.insert("particle_drop_count".into(), json!(t.particle_drop_count));
         }
         obj.insert("particle_element".into(), json!(t.particle_element.name()));
-        let fr = en.map(|e| e.freeze_resist).unwrap_or(t.freeze_resist);
-        if fr != 0.0 {
-            obj.insert("freeze_resist".into(), json!(fr));
-        }
         if let Some(name) = &t.target_type {
             if let Some(m) = axis_data::monster(name) {
                 obj.insert("name".into(), json!(m.key));
@@ -94,6 +100,31 @@ pub fn target_details_json(sim: &Sim) -> Value {
         arr.push(Value::Object(obj));
     }
     Value::Array(arr)
+}
+
+#[test]
+fn target_details_preserve_resistance_keys() {
+    fn target(fields: &str) -> Sim {
+        let src = format!("target {fields}; raidenshogun char lvl=90/90; active raidenshogun;");
+        Sim::new(axis_gcsl::parse(&src).unwrap(), src, 1, false).unwrap()
+    }
+
+    let bare = target("pos=0,0");
+    assert_eq!(target_details_json(&bare)[0], json!({"position": {"r": 1.0}, "particle_element": "none"}));
+    let frozen = target("lvl=90 freeze_resist=0.25");
+    assert_eq!(frozen.enemies[0].freeze_resist, 0.25);
+    let details = target_details_json(&frozen);
+    assert!(details[0].get("resist").is_none() && details[0].get("freeze_resist").is_none());
+
+    let partial = target("lvl=90 pyro=0 hydro=-0.1 geo=0.2 geo=-0.2");
+    assert_eq!(target_details_json(&partial)[0]["resist"], json!({"pyro": 0.0, "hydro": -0.1, "geo": 0.0}));
+    let all = target_details_json(&target("lvl=90 resist=0"));
+    assert_eq!(all[0]["resist"].as_object().unwrap().len(), 8);
+    assert_eq!(all[0]["resist"]["physical"], 0.0);
+    let preset = target_details_json(&target("lvl=90 pyro=0.2 type=dummy hydro=-0.1 none=0"));
+    assert_eq!(preset[0]["resist"]["pyro"], 0.1);
+    assert_eq!(preset[0]["resist"]["hydro"], 0.0);
+    assert_eq!(preset[0]["resist"]["none"], 0.0);
 }
 
 fn damage_logs(_sim: &Sim, stats: &IterStats) -> Value {
@@ -407,55 +438,28 @@ impl BatchAccum {
         self.iterations += 1;
     }
 
-    fn stream_for(&self, c: usize, list: &[Vec<(String, Vec<f64>)>], key: &str) -> Vec<f64> {
-        match list[c].iter().find(|(k, _)| k == key) {
-            Some((_, vals)) => {
-                let mut v = vals.clone();
-                v.resize(self.iterations, 0.0);
-                v
+    fn source_stats(&self, by_character: &[Vec<(String, Vec<f64>)>]) -> Vec<Value> {
+        by_character.iter().map(|sources| {
+            // Match Go's omitted empty map while retaining the character's slot.
+            if sources.is_empty() {
+                return json!({});
             }
-            None => vec![0.0; self.iterations],
-        }
+            let mut m = Map::new();
+            for (key, samples) in sources {
+                let mut vals = samples.clone();
+                vals.resize(self.iterations, 0.0);
+                m.insert(key.clone(), desc_from_values(&vals));
+            }
+            json!({"sources": m})
+        }).collect()
     }
 
     pub fn to_json(&self, sim: &Sim) -> Value {
-        let mut source_dps = Vec::new();
-        let mut source_instances = Vec::new();
-        let mut source_reactions = Vec::new();
-        let mut char_actions = Vec::new();
-        let mut source_energy = Vec::new();
-        for c in 0..self.nchars {
-            let mut m = Map::new();
-            for (k, _) in &self.source_dps[c] {
-                let vals = self.stream_for(c, &self.source_dps, k);
-                m.insert(k.clone(), desc_from_values(&vals));
-            }
-            source_dps.push(json!({"sources": Value::Object(m)}));
-            let mut m = Map::new();
-            for (k, _) in &self.source_instances[c] {
-                let vals = self.stream_for(c, &self.source_instances, k);
-                m.insert(k.clone(), desc_from_values(&vals));
-            }
-            source_instances.push(json!({"sources": Value::Object(m)}));
-            let mut m = Map::new();
-            for (k, _) in &self.source_reactions[c] {
-                let vals = self.stream_for(c, &self.source_reactions, k);
-                m.insert(k.clone(), desc_from_values(&vals));
-            }
-            source_reactions.push(json!({"sources": Value::Object(m)}));
-            let mut m = Map::new();
-            for (k, _) in &self.char_actions[c] {
-                let vals = self.stream_for(c, &self.char_actions, k);
-                m.insert(k.clone(), desc_from_values(&vals));
-            }
-            char_actions.push(json!({"sources": Value::Object(m)}));
-            let mut m = Map::new();
-            for (k, _) in &self.source_energy[c] {
-                let vals = self.stream_for(c, &self.source_energy, k);
-                m.insert(k.clone(), desc_from_values(&vals));
-            }
-            source_energy.push(json!({"sources": Value::Object(m)}));
-        }
+        let source_dps = self.source_stats(&self.source_dps);
+        let source_instances = self.source_stats(&self.source_instances);
+        let source_reactions = self.source_stats(&self.source_reactions);
+        let char_actions = self.source_stats(&self.char_actions);
+        let source_energy = self.source_stats(&self.source_energy);
         let character_dps: Vec<Value> = self.char_dps.iter().map(|v| desc_from_values(v)).collect();
         let field_time: Vec<Value> = self.field_time.iter().map(|v| desc_from_values(v)).collect();
         let end_stats: Vec<Value> = self

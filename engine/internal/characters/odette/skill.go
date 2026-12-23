@@ -15,6 +15,7 @@ var (
 )
 
 const (
+	danceDuration             = 1262
 	skillHitmark              = 23
 	particleICDKey            = "odette-particle-icd"
 	danceDoubleKey            = "odette-dance-double"
@@ -26,7 +27,6 @@ const (
 )
 
 var (
-	skillTickDelay         = []int{112, 127}
 	skillRecastDoTHitmarks = []int{11, 11 + 9, 11 + 9 + 8}
 )
 
@@ -68,6 +68,11 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		return c.skillRecast(p)
 	}
 
+	// Cancel old steps during Adagio's windup, before the new summon.
+	if probe := c.Core.Probe(); probe == nil || !(probe.OldVideo || probe.OldDanceReset) {
+		c.danceDoubleSrc = c.Core.F
+	}
+
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Adagio: Phantom Night Dancers",
@@ -93,7 +98,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}
 
 	c.QueueCharTask(func() {
-		c.startDanceDouble(0, skillFirstTickDelay-1, false)
+		c.adagioPlumeAt = c.Core.F + skillFirstTickDelay - 1
+		c.startDanceDouble(danceDoublePlume, skillFirstTickDelay-1, false)
 	}, skillHitmark+1)
 
 	c.AddStatus(skillRecastKey, 394, true)
@@ -156,13 +162,18 @@ func (c *char) skillRecast(_ map[string]int) (action.Info, error) {
 		c.c1OnSkillRecast(aiFinal.AttackTag)
 	}, skillRecastFinalHitmark)
 
-	// cancel existing dance tickers during the recast
-	src := c.Core.F
-	c.danceDoubleSrc = src
-	// restart dance double at the end of the recast
-	c.Core.Tasks.Add(func() {
-		c.danceDoubleTicker(src, danceDoublePlume)
-	}, skillRecastFinalHitmark+skillRecastFirstTickDelay)
+	// Early Coda upgrades Adagio's pending Plume in place. The character
+	// queue applies the upgrade before a dance task on the same frame.
+	probe := c.Core.Probe()
+	legacy := probe != nil && (probe.OldVideo || probe.OldDanceReset || probe.OldPlume)
+	if legacy || c.adagioPlumeAt < c.Core.F+skillRecastFinalHitmark {
+		// A late duet or a Burst summon restarts the sequence after Coda.
+		src := c.Core.F
+		c.danceDoubleSrc = src
+		c.Core.Tasks.Add(func() {
+			c.danceDoubleTicker(src, danceDoublePlume)
+		}, skillRecastFinalHitmark+skillRecastFirstTickDelay)
+	}
 
 	c.SetCD(action.ActionSpecialSkill, 15*60)
 	c.DeleteStatus(skillRecastKey)
@@ -177,7 +188,7 @@ func (c *char) skillRecast(_ map[string]int) (action.Info, error) {
 func (c *char) startDanceDouble(firstTickAttack danceDoubleAttackType, firstTickDelay int, refresh bool) {
 	src := c.Core.F
 	c.danceDoubleSrc = src
-	c.AddStatus(danceDoubleKey, 1262, false)
+	c.AddStatus(danceDoubleKey, danceDuration, false)
 	c.Core.Tasks.Add(func() { c.danceDoubleTicker(src, firstTickAttack) }, firstTickDelay)
 
 	if !refresh {
@@ -225,7 +236,7 @@ func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
 	c.Core.QueueAttack(ai, ap, 0, 0)
 	nextAttack := danceDoubleAttackType((int(attackType) + 1) % 2)
 	c.danceDoubleNextAtk = nextAttack
-	delay := skillTickDelay[int(attackType)]
+	delay := c.danceDelay[int(attackType)]
 	if probe := c.Core.Probe(); probe != nil {
 		if probe.OldDance {
 			delay = [2]int{109, 125}[attackType]
@@ -247,6 +258,7 @@ func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
 
 	aiStellar := info.AttackInfo{
 		ActorIndex:       c.Index(),
+		CritGroup:        ai.CritGroup,
 		ICDTag:           attacks.ICDTagNone,
 		ICDGroup:         attacks.ICDGroupDefault,
 		StrikeType:       attacks.StrikeTypeDefault,
@@ -266,7 +278,6 @@ func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
 	aiStellar.Mult = mults[radiance][c.TalentLvlSkill()] * c.a4StellarGlimmerMult()
 
 	if radiance == radianceStellarConduct {
-		aiStellar.CritGroup = ai.CritGroup
 		aiStellar.AttackTag = attacks.AttackTagDirectStellarConduct
 		aiStellar.Abil = baseAbil + stellarConductText
 	} else {

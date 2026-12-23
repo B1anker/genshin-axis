@@ -661,7 +661,7 @@ impl CharacterKit for PruneKit {
         action: Action,
     ) -> Option<Result<(), String>> {
         if action == Action::Charge && sim.chars[idx].normal_counter == 0 {
-            return Some(Err("invalid charge action".to_string()));
+            return Some(Err(NEEDS_ATTACK.into()));
         }
         None
     }

@@ -35,8 +35,13 @@ func (c *char) a1Init() {
 
 		if c.StatusIsActive(skillKey) {
 			g.SetGadgetTyp(info.GadgetTypWanderingVortex)
-			c.a1ApplyShred(g.Pos())
-			return
+			// The Anemo hit that creates the vortex resolves before its RES reduction.
+			pos := g.Pos()
+			if p := c.Core.Probe(); p != nil && p.OldVideo {
+				c.a1ApplyShred(pos)
+				return
+			}
+			c.Core.Tasks.Add(func() { c.a1ApplyShred(pos) }, 1)
 		}
 	}, a1Key)
 

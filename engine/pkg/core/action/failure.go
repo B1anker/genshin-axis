@@ -15,7 +15,7 @@ const (
 	BurstCD
 	InsufficientEnergy
 	InsufficientStamina
-	CharacterDeceased // TODO: need chars to die first
+	CharacterDeceased
 	DashCD
 	Unsupported
 )

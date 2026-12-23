@@ -19,6 +19,9 @@ const SKILL_KEY: &str = "vesna-skill";
 const PARTICLE_ICD_KEY: &str = "vesna-particle-icd";
 const A4_KEY: &str = "vesna-a4";
 const C1_KEY: &str = "vesna-c1";
+const C1_FINAL_BLADE_KEY: &str = "vesna-c1-final-blade";
+const SPIRIT3_DOT: &str = "Windborne Blade Lv. 3 Spirit Blade";
+const SPIRIT3_FINAL: &str = "Windborne Blade Lv. 3 Spirit Blade Final";
 const C2_KEY: &str = "vesna-c2";
 const C6_KEY: &str = "vesna-c6";
 const STELLAR_BONUS_KEY: &str = "vesna-ssw-bonus";
@@ -37,6 +40,11 @@ const C6_SPIRIT_BLADE_HITMARK: i32 = 45;
 const C6_PINION_HITMARK: i32 = 40;
 
 const ATTACK_HITMARKS: [&[i32]; 6] = [&[13], &[19], &[10, 21], &[21], &[20], &[29]];
+// Measured from input, including flight. N6 keeps its previous, unverified
+// timing. See examples/validation/stellar-windows.md for N1-N5 and charges.
+const PINION_HITMARKS: [&[i32]; 6] = [&[13 + 43], &[19 + 41], &[10 + 41, 21 + 41], &[21 + 39], &[20 + 36], &[30]];
+const CHARGE_HITMARK: i32 = 31;
+const CHARGE_PINION_HITMARK: i32 = CHARGE_HITMARK + 48;
 const ATTACK_HITLAG: [&[f64]; 6] = [&[0.05], &[0.05], &[0.03, 0.03], &[0.02], &[0.03], &[0.08]];
 const ATTACK_DEF_HALT: [&[bool]; 6] = [&[true], &[true], &[true, true], &[true], &[true], &[true]];
 const ATTACK_HITBOXES: [&[f64]; 6] = [&[1.7], &[2.0], &[1.0, 1.5], &[1.7], &[1.7], &[1.7]];
@@ -65,6 +73,20 @@ const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 6] = {
     t[5][WALK] = 49;
     t
 };
+// P12 N1 -> CA takes 40 frames on hit: 15 + 7 hitlag + 31 - 13.
+// Keep the uninfused animation and its cancels separate.
+const INFUSED_ATTACK_FRAMES: [[i32; FRAMES_LEN]; 6] = {
+    let mut t = ATTACK_FRAMES;
+    t[0][CHARGE] = 15;
+    t
+};
+// N3 can be interrupted between its two slashes. Keep the usual
+// follow-up attack and charge timings even when a swap is requested.
+const N3_CUT_FRAMES: [[i32; FRAMES_LEN]; 6] = {
+    let mut t = ATTACK_FRAMES;
+    t[2][SWAP] = ATTACK_HITMARKS[2][0];
+    t
+};
 const CHARGE_FRAMES: [i32; FRAMES_LEN] = {
     let mut t = init_abil_slice(59);
     t[ATTACK] = 56;
@@ -73,6 +95,11 @@ const CHARGE_FRAMES: [i32; FRAMES_LEN] = {
     t[DASH] = 31;
     t[JUMP] = 31;
     t[SWAP] = 31;
+    t
+};
+const INFUSED_CHARGE_FRAMES: [i32; FRAMES_LEN] = {
+    let mut t = CHARGE_FRAMES;
+    t[ATTACK] = 50; // CA -> N1: 50 + 6 hitlag + 13 - 31 = 38
     t
 };
 const SKILL_FRAMES: [i32; FRAMES_LEN] = {
@@ -89,7 +116,7 @@ const SKILL_FRAMES: [i32; FRAMES_LEN] = {
 const SPECIAL_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
     t[1] = init_abil_slice(27);
-    t[1][ATTACK] = 27;
+    t[1][ATTACK] = 24; // N1 lands 28f after Windborne Blade Lv. 1.
     t[1][SKILL] = 25;
     t[1][BURST] = 25;
     t[1][DASH] = 25;
@@ -97,7 +124,7 @@ const SPECIAL_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     t[1][WALK] = 24;
     t[1][SWAP] = 9;
     t[2] = init_abil_slice(49);
-    t[2][ATTACK] = 49;
+    t[2][ATTACK] = 42; // N1 lands 8f after the delayed Spirit Blade.
     t[2][SKILL] = 39;
     t[2][BURST] = 40;
     t[2][DASH] = 40;
@@ -310,7 +337,7 @@ fn skill_special(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                         let talent = char_talent(sim, idx, 1);
                         let mut ai = AttackInfo::new(
                             idx,
-                            &format!("Windborne Blade Lv. {lvl} Spirit Blade"),
+                            SPIRIT3_DOT,
                             tag::ELEMENTAL_ART,
                             Element::Anemo,
                         );
@@ -335,7 +362,7 @@ fn skill_special(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
                     let talent = char_talent(sim, idx, 1);
                     let mut ai = AttackInfo::new(
                         idx,
-                        &format!("Windborne Blade Lv. {lvl} Spirit Blade Final"),
+                        SPIRIT3_FINAL,
                         tag::ELEMENTAL_ART,
                         Element::Anemo,
                     );
@@ -372,6 +399,11 @@ fn skill_special(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     }
     let extra = if sim.chars[idx].cons >= 1 { 1 } else { 0 };
     if sim.ivar(idx, "vesna-skills-max-lvl-used") >= 3 + extra {
+        // Exhaust the stance immediately, but keep C1 on the five pending
+        // Spirit Blade hits of the fourth cast, including the last frame.
+        if sim.chars[idx].cons >= 1 {
+            sim.add_status(idx, C1_FINAL_BLADE_KEY, SKILL_SPIRIT3_FINAL_HITMARK + 1, true);
+        }
         sim.delete_mod(idx, SKILL_KEY);
     }
 
@@ -526,7 +558,10 @@ impl CharacterKit for VesnaKit {
                         t if t == tag::DIRECT_STELLAR_SWIRL || t == tag::REACTION_STELLAR_SWIRL => {}
                         _ => return 0.0,
                     }
-                    if !sim.mod_active(idx, SKILL_KEY) {
+                    let finishing = ai.attack_tag == tag::DIRECT_STELLAR_SWIRL
+                        && sim.mod_active(idx, C1_FINAL_BLADE_KEY)
+                        && matches!(ai.abil.strip_suffix(STELLAR_SWIRL_TEXT), Some(SPIRIT3_DOT | SPIRIT3_FINAL));
+                    if !sim.mod_active(idx, SKILL_KEY) && !finishing {
                         return 0.0;
                     }
                     0.2
@@ -625,7 +660,7 @@ impl CharacterKit for VesnaKit {
         sim: &mut Sim,
         idx: usize,
         action: Action,
-        _params: &HashMap<String, i32>,
+        params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
@@ -635,7 +670,9 @@ impl CharacterKit for VesnaKit {
                 let nc = sim.chars[idx].normal_counter as usize;
                 let talent = char_talent(sim, idx, 0);
                 let skill_active = sim.mod_active(idx, SKILL_KEY);
-                for (i, &hitmark) in ATTACK_HITMARKS[nc].iter().enumerate() {
+                let cut = nc == 2 && params.get("cut") == Some(&1);
+                let marks = if cut { &ATTACK_HITMARKS[nc][..1] } else { ATTACK_HITMARKS[nc] };
+                for (i, &hitmark) in marks.iter().enumerate() {
                     let mut ai = AttackInfo::new(idx, &format!("Normal {nc}"), tag::NORMAL, Element::Physical);
                     ai.icd_tag = icd_tag::NORMAL_ATTACK;
                     ai.icd_group = icd_group::DEFAULT;
@@ -660,10 +697,13 @@ impl CharacterKit for VesnaKit {
                     sim.queue_attack(ai, ap, hitmark, hitmark, cbs);
                 }
                 if skill_active {
-                    pinion_attack(sim, idx, 30);
+                    // A missed slash can still launch a pinion. An interrupted slash cannot.
+                    for &delay in &PINION_HITMARKS[nc][..marks.len()] {
+                        pinion_attack(sim, idx, delay);
+                    }
                 }
-                let last = *ATTACK_HITMARKS[nc].last().unwrap();
-                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, last);
+                let table = if cut { &N3_CUT_FRAMES } else if skill_active { &INFUSED_ATTACK_FRAMES } else { &ATTACK_FRAMES };
+                let info = normal_attack_info(sim, idx, table, nc, *marks.last().unwrap());
                 advance_normal(sim, idx);
                 Ok(info)
             }
@@ -685,11 +725,17 @@ impl CharacterKit for VesnaKit {
                     cbs.push(skill_stacks_cb(idx, 2));
                 }
                 let ap = sim.pat_box_on_player(Some(Point::new(0.0, -0.1)), 2.8, 4.8);
-                sim.queue_attack(ai, ap, 31, 31, cbs);
-                if sim.mod_active(idx, SKILL_KEY) {
-                    pinion_attack(sim, idx, 30);
-                }
-                Ok(ActionInfo::abil(CHARGE_FRAMES, 31, AnimState::ChargeAttack))
+                sim.queue_attack(ai, ap, CHARGE_HITMARK, CHARGE_HITMARK, cbs);
+                let frames = if sim.mod_active(idx, SKILL_KEY) {
+                    // Separate hits share the usual skill ICD and particle cooldown.
+                    for _ in 0..2 {
+                        pinion_attack(sim, idx, CHARGE_PINION_HITMARK);
+                    }
+                    INFUSED_CHARGE_FRAMES
+                } else {
+                    CHARGE_FRAMES
+                };
+                Ok(ActionInfo::abil(frames, CHARGE_HITMARK, AnimState::ChargeAttack))
             }
             Action::Skill => {
                 if sim.mod_active(idx, C6_KEY) {

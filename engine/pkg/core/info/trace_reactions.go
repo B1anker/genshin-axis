@@ -25,6 +25,7 @@ type TraceContribution struct {
 	Level       int
 	Base        float64
 	Coefficient float64
+	Multiplier  float64
 	EMBonus     float64
 	ReactBonus  float64
 	BaseBonus   float64

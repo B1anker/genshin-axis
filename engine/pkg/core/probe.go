@@ -16,6 +16,8 @@ type Probe struct {
 	// Ablations. False is the production behavior for each field.
 	OldGuard, OldContacts, OldAnchor, OldDance, OldLink, OldSnapshot bool
 	OldHonor, OldICD, OldHandoff, OldEnergy, OldVideo, OldTiming     bool
+	OldHonorSwap, OldHorn, OldDanceReset, OldPlume, OldAnchorContact bool
+	OldHonorHits                                                     bool
 
 	// Single-factor timing experiments.
 	Dance                                                                       [2]int

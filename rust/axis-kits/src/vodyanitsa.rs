@@ -26,6 +26,8 @@ const C6_KEY: &str = "vodyanitsa-c6";
 
 const SKILL_HITMARK: i32 = 34;
 const SKILL_FIRST_TICK: i32 = 190;
+const HORN_INTERVAL: i32 = 176;
+const HORN_TRAVEL: i32 = SKILL_FIRST_TICK - HORN_INTERVAL;
 const SKILL_FIRST_HEAL: i32 = 139;
 const SKILL_DUR: i32 = 1042;
 const BURST_HITMARK: i32 = 95;
@@ -129,6 +131,7 @@ fn a1_on_skill(sim: &mut Sim, idx: usize, src: i32) {
     }
     for (gi, pos) in convert {
         sim.set_gadget_typ(gi, gadget_typ::WANDERING_VORTEX);
+        sim.log_stellar_vortex(gi, "convert");
         a1_apply_shred(sim, idx, pos);
     }
 
@@ -169,7 +172,11 @@ fn skill_attack_task(sim: &mut Sim, idx: usize, src: i32) {
     if !sim.mod_active(idx, SKILL_KEY) {
         return;
     }
-    if skill_src(sim, idx) != src {
+    // The old horn can land just after a recast hits (28.26s -> 28.41s).
+    // Allow only the shot launched before replacement, never extend its lifetime.
+    let current = skill_src(sim, idx);
+    if current != src && (sim.f >= src + SKILL_DUR + c2_skill_dur_bonus(sim, idx)
+        || sim.f - HORN_TRAVEL >= current + SKILL_HITMARK) {
         return;
     }
 
@@ -187,7 +194,9 @@ fn skill_attack_task(sim: &mut Sim, idx: usize, src: i32) {
     sim.queue_attack(ai, ap, 0, 0, vec![particle_cb(idx)]);
 
     c2_on_skill_attack(sim, idx);
-    sim.add_task(Box::new(move |sim| skill_attack_task(sim, idx, src)), 176);
+    if current == src {
+        sim.add_task(Box::new(move |sim| skill_attack_task(sim, idx, src)), HORN_INTERVAL);
+    }
 }
 
 fn skill_heal_task(sim: &mut Sim, idx: usize, src: i32) {
@@ -364,7 +373,9 @@ impl CharacterKit for VodyanitsaKit {
                 }
                 sim.set_gadget_typ(g, gadget_typ::WANDERING_VORTEX);
                 let pos = sim.gadgets[g].pos;
-                a1_apply_shred(sim, idx, pos);
+                // The creating Anemo hit still sees the old resistance. The
+                // subsequent Stellar Swirl damage already benefits from A1.
+                sim.add_task(Box::new(move |s| a1_apply_shred(s, idx, pos)), 1);
             });
             sim.subscribe(EV_STELLAR_VORTEX_DETONATE, "vodyanitsa-ssw", move |sim, ev| {
                 let g = match ev {

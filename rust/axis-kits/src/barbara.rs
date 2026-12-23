@@ -209,7 +209,19 @@ impl CharacterKit for BarbaraKit {
         if sim.chars[idx].cons >= 1 {
             c1_tick(sim, idx, 1);
         }
-        // Note: C6 (OnPlayerHPDrain revive) is not wired because axis-core has no player HP drain event.
+        if sim.chars[idx].cons >= 6 {
+            sim.subscribe(EV_HP_DRAIN, "barbara-c6", move |sim, event| {
+                let Event::HpDrain { target, amount, .. } = *event else { return };
+                if amount <= 0.0 || target != sim.active || target == idx
+                    || sim.chars[target].hp_ratio > 0.0 || sim.f < sim.ivar(idx, "barbara-c6-until")
+                {
+                    return;
+                }
+                // Match the one-HP recovery used by Go's checkc6.
+                sim.set_hp_ratio(target, 1.0 / sim.char_max_hp(target));
+                sim.set_var(idx, "barbara-c6-until", (sim.f + 15 * 60 * 60) as f64);
+            });
+        }
         Ok(())
     }
 

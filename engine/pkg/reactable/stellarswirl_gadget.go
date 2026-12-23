@@ -59,8 +59,7 @@ func (r *Reactable) feedVortex(attack, owner int, contributors [info.MaxChars]bo
 		p.Gadget = gadget.New(r.core, r.self.Pos(), 1, info.GadgetTypStellarVortex)
 		p.ThinkInterval, p.Duration = 181, 181
 		p.OnKill, p.OnExpiry = p.explode, p.explode
-		// Anastasya A4 upgrades the damage and radius, not the trigger
-		// count. The existing +10% coefficient has the same unlock.
+		// Only the vortex created while Anastasya's A4 is ready gets the upgrade.
 		if sswUpgrade && r.core.Flags.Custom[StellarSwirlBonusMultKey] > 0 && r.core.Status.Duration(sswUpgradeCD) == 0 {
 			p.upgraded = true
 			r.core.Status.Add(sswUpgradeCD, 60)
@@ -81,9 +80,18 @@ func (r *Reactable) feedVortex(attack, owner int, contributors [info.MaxChars]bo
 	} else {
 		p.logVortex("feed")
 	}
-	if p.stacks >= sswMaxStacks {
+	// Keep raw trigger counts in the log. A4 starts at the third stack.
+	if p.full() {
 		p.Kill()
 	}
+}
+
+func (p *StellarVortex) full() bool {
+	required := sswMaxStacks
+	if p.upgraded {
+		required -= 2
+	}
+	return p.stacks >= required
 }
 
 // Vodyanitsa's skill converts existing gadgets in place. Time remaining,
@@ -138,13 +146,18 @@ func (p *StellarVortex) explode() {
 	}
 	ap := combat.NewCircleHitOnTarget(p, nil, radius)
 	ai.Mult = mult * (1 + p.Core.Flags.Custom[StellarSwirlBonusMultKey])
+	// An early A4 detonation lands after the triggering Swirl (+3f).
+	delay := 0
+	if p.upgraded && p.full() {
+		delay = 4
+	}
 	for _, e := range p.Core.Combat.Enemies() {
 		if willHit, _ := e.AttackWillLand(ap); !willHit {
 			continue
 		}
 		p.Core.QueueSpecialReactionAttack(info.SpecialReaction{
 			Target: e, Trigger: p.owner, Credit: p.owner, Contributors: p.contributors,
-		}, ai, 0, 0)
+		}, ai, delay, delay)
 	}
 
 	p.Core.Status.Add(player.StellarSwirlAirborneBuff, 5*60)

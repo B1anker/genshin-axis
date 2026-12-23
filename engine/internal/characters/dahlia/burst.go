@@ -83,8 +83,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		// Create shield
 		c.genShield()
 
-		// Start calculating Attack Speed buff
-		c.updateSpeedBuff(c.Core.Player.Active())()
+		if c.Base.Ascension >= 4 {
+			c.updateSpeedBuff(c.Core.Player.Active())()
+		}
 	}, burstShieldInitial)
 
 	return action.Info{

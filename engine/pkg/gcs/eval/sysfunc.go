@@ -494,6 +494,10 @@ func (e *Eval) executeAction(c *ast.CallExpr, env *Env) (Obj, error) {
 		if err != nil {
 			return nil, err
 		}
+		// A skipped implicit swap also skips the action that required it.
+		if !e.Core.Player.CharIsActive(charKey) {
+			return &null{}, nil
+		}
 	}
 	err = e.sendAction(c.Pos, &action.Eval{
 		Char:   charKey,

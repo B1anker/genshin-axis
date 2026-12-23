@@ -38,6 +38,7 @@ const SSC_THINK_INTERVAL: i32 = 4 * 60;
 // one frame longer than the pulse so it isn't constantly expiring and re-applying on the same frame
 const SSC_BUFF_DUR: i32 = SSC_THINK_INTERVAL + 1;
 const SSW_MAX_STACKS: i32 = 6;
+const SSW_UPGRADED_STACKS: i32 = SSW_MAX_STACKS - 2;
 const SSW_GROUP_RADIUS: f64 = 6.0;
 const SSW_GROUP_OPENING: bool = true;
 const SSW_UPGRADE: bool = true;
@@ -157,6 +158,23 @@ impl Sim {
 
     pub fn stellar_vortex(&self, gi: usize) -> Option<&StellarVortex> {
         self.vortex_of(gi)
+    }
+
+    pub fn log_stellar_vortex(&mut self, gi: usize, phase: &'static str) {
+        if !self.debug {
+            return;
+        }
+        let Some(v) = self.vortex_of(gi) else { return };
+        let (owner, level, stacks, upgraded) = (v.owner, v.level(), v.stacks, v.upgraded);
+        let origin = self.enemies[v.origin].key;
+        let event = self.log_new("character", owner as i32, "stellar vortex");
+        self.log_w(event, "phase", phase);
+        self.log_w(event, "vortex", self.gadgets[gi].key);
+        self.log_w(event, "origin", origin);
+        self.log_w(event, "level", level);
+        self.log_w(event, "stacks", stacks);
+        self.log_w(event, "wandering", self.gadgets[gi].typ == gadget_typ::WANDERING_VORTEX);
+        self.log_w(event, "upgraded", upgraded);
     }
 
     /// Go `Gadget.SetGadgetTyp`: Vodyanitsa converts a vortex in place.
@@ -390,7 +408,7 @@ impl Sim {
         let pos = self.gadgets[gi].pos;
         self.events.unsubscribe(EV_ELEMENT_APPLIED, &format!("stellarconduct-hook-{},{}", pos.x, pos.y));
         let other_field = (0..self.gadgets.len()).any(|i| {
-            self.gadgets[i].alive && matches!(self.gadgets[i].stellar, Some(StellarGadget::Field(_)))
+            i != gi && self.gadgets[i].alive && matches!(self.gadgets[i].stellar, Some(StellarGadget::Field(_)))
         });
         if !other_field {
             self.set_custom(SSC_RECORD_KEY, 0.0);
@@ -480,7 +498,7 @@ impl Sim {
         }
         let gi = match nearest {
             None => {
-                // Anastasya A4 upgrades the damage and radius, not the trigger count.
+                // Anastasya's A4 upgrades only the vortex created while ready.
                 let upgraded = SSW_UPGRADE && self.custom(STELLAR_SWIRL_BONUS_MULT_KEY) > 0.0 && self.core_status_duration(SSW_UPGRADE_CD) == 0;
                 if upgraded {
                     self.add_core_status(SSW_UPGRADE_CD, 60);
@@ -523,17 +541,21 @@ impl Sim {
                 gi
             }
         };
-        let stacks = match self.gadgets[gi].stellar.as_mut() {
+        let ready = match self.gadgets[gi].stellar.as_mut() {
             Some(StellarGadget::Vortex(v)) => {
                 v.owner = owner;
                 for i in 0..4 {
                     v.contributors[i] = v.contributors[i] || contributors[i];
                 }
-                v.stacks
+                // Upgraded vortices start at the third stack. Keep the
+                // logged count equal to the number of actual reactions.
+                let required = if v.upgraded { SSW_UPGRADED_STACKS } else { SSW_MAX_STACKS };
+                v.stacks >= required
             }
             _ => return,
         };
-        if stacks >= SSW_MAX_STACKS {
+        self.log_stellar_vortex(gi, if nearest.is_none() { "create" } else { "feed" });
+        if ready {
             self.kill_gadget(gi);
         }
     }
@@ -550,6 +572,10 @@ impl Sim {
         let owner = v.owner;
         let contributors = v.contributors;
         let level = v.level();
+        // An early A4 detonation lands after the triggering Swirl (+3f).
+        // Timed expiries have already waited the full lifetime.
+        let delay = if v.upgraded && v.stacks >= SSW_UPGRADED_STACKS { 4 } else { 0 };
+        self.log_stellar_vortex(gi, "detonate");
         let (pos, src) = (self.gadgets[gi].pos, self.gadgets[gi].key);
         let mut ai = AttackInfo::new(owner, "Stellar Swirl Detonation", tag::REACTION_STELLAR_SWIRL, Element::Cryo);
         ai.damage_src = src;
@@ -563,8 +589,8 @@ impl Sim {
             self.queue_special_reaction_attack(
                 SpecialReaction { target: t, trigger: owner, credit: owner, contributors },
                 ai.clone(),
-                0,
-                0,
+                delay,
+                delay,
                 Vec::new(),
             );
         }

@@ -103,6 +103,9 @@ func (h *Handler) SetSwapICD(delay int) {
 
 func (h *Handler) swap(to keys.Char) func() {
 	return func() {
+		if h.SkipActionAtZeroHP(action.ActionSwap, to) {
+			return
+		}
 		prev := h.active
 		h.active = h.charPos[to]
 

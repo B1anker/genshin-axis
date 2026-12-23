@@ -51,31 +51,6 @@ const ATTACK_HITMARKS: [i32; 4] = [23, 15, 26, 40];
 const ATTACK_HITBOXES: [[f64; 2]; 4] = [[2.0, 8.0], [2.5, 8.0], [2.5, 8.0], [3.0, 10.0]];
 const ATTACK_OFFSETS: [f64; 4] = [0.0, 0.0, 0.0, -1.5];
 
-fn enemy_status_active(sim: &Sim, e: usize, key: &str) -> bool {
-    sim.enemies[e]
-        .mods
-        .iter()
-        .any(|m| m.key == key && (m.exp() > sim.f || m.exp() == -1))
-}
-
-fn enemy_add_status(sim: &mut Sim, e: usize, key: &str, dur: i32, hitlag: bool) {
-    let expiry = if dur < 0 { -1 } else { sim.f + dur };
-    let m = EnemyMod {
-        key: key.to_string(),
-        hitlag,
-        expiry,
-        extension: 0,
-        event_idx: axis_core::log::NO_LOG,
-        kind: EnemyModKind::Status,
-    };
-    let en = &mut sim.enemies[e];
-    if let Some(slot) = en.mods.iter_mut().find(|x| x.key == key) {
-        *slot = m;
-    } else {
-        en.mods.push(m);
-    }
-}
-
 fn pat_box_player_to_primary(sim: &Sim, offset: Point, w: f64, h: f64) -> AttackPattern {
     let ei = sim.primary_enemy_idx();
     let ep = sim.enemies[ei].pos;
@@ -98,7 +73,8 @@ fn a4_tick(sim: &mut Sim, idx: usize) {
     }
     sim.set_var(idx, "a4_dmg_p", dmg_buff);
     sim.set_var(idx, "a4_cr", cr_buff);
-    sim.queue_char_task(idx, Box::new(move |sim| a4_tick(sim, idx)), 30);
+    // A4 samples EM every 30 world frames, even during character hitlag.
+    sim.add_task(Box::new(move |sim| a4_tick(sim, idx)), 30);
 }
 
 fn update_tri_karma_interval(sim: &mut Sim, idx: usize) {
@@ -121,7 +97,7 @@ fn trigger_tri_karma(sim: &mut Sim, idx: usize, enemy_idx: usize) {
     if sim.mod_active(idx, SKILL_ICD) {
         return;
     }
-    if !enemy_status_active(sim, enemy_idx, SKILL_MARK) {
+    if !sim.enemy_status_active(enemy_idx, SKILL_MARK) {
         return;
     }
     let interval = sim.ivar(idx, "tri_karma_interval");
@@ -130,7 +106,7 @@ fn trigger_tri_karma(sim: &mut Sim, idx: usize, enemy_idx: usize) {
     let mut done = false;
     let n_enemies = sim.enemies.len();
     for e in 0..n_enemies {
-        if !enemy_status_active(sim, e, SKILL_MARK) {
+        if !sim.enemy_status_active(e, SKILL_MARK) {
             continue;
         }
         let cbs = if !done {
@@ -238,7 +214,7 @@ fn mark_cb(idx: usize) -> AttackCallback {
         let Some(e) = sim.enemies.iter().position(|en| en.key == cb.target_key) else {
             return;
         };
-        enemy_add_status(sim, e, SKILL_MARK, 1500, true);
+        sim.add_enemy_status(e, SKILL_MARK, 1500, true);
         sim.set_var(idx, "mark_count", (count + 1) as f64);
     }))
 }
@@ -576,4 +552,21 @@ pub fn action(
         Action::Burst => Ok(burst(sim, idx)),
         other => make_ability(other),
     }
+}
+
+#[test]
+fn hitlag_does_not_delay_a4_em_refresh() {
+    let cfg = axis_gcsl::parse("target lvl=90; nahida char lvl=90/90; active nahida;").unwrap();
+    let mut sim = Sim::new(cfg, String::new(), 1, false).unwrap();
+    sim.chars[0].ascension = 4;
+    a4_tick(&mut sim, 0);
+    sim.chars[0].base_stats[EM] = 700.0;
+    sim.f = 29;
+    sim.apply_hitlag_char(0, 0.0, 5.0);
+    sim.core_tick();
+    assert_eq!(sim.var(0, "a4_dmg_p"), 0.0);
+    sim.f = 30;
+    sim.core_tick();
+    assert_eq!(sim.var(0, "a4_dmg_p"), 0.5);
+    assert!((sim.var(0, "a4_cr") - 0.15).abs() < 1e-12);
 }

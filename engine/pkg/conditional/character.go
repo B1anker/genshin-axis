@@ -135,7 +135,7 @@ func evalCharacterAbil(c *core.Core, char *character.CharWrapper, act action.Act
 		return char.Charges(act), nil
 	case "ready":
 		if act == action.ActionSwap {
-			return c.Player.SwapCD == 0 || c.Player.Active() == char.Index(), nil
+			return char.CurrentHPRatio() > 0 && (c.Player.SwapCD == 0 || c.Player.Active() == char.Index()), nil
 		}
 		// TODO: nil map may cause problems here??
 		ok, _ := char.ActionReady(act, nil)

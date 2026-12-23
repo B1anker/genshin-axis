@@ -9,6 +9,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
+	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player"
 	"github.com/genshinsim/gcsim/pkg/stats"
 )
@@ -265,17 +266,30 @@ func actionReadyCheckPhase(s *Simulation) (stateFn, error) {
 			return nil, errors.New("unexpected queue length is 0")
 		}
 		q := s.queue[0]
-
-		if q.Action == action.ActionSwap && s.C.Player.ActiveChar().Base.Key.String() == "anastasya" {
+		// A pending swap can have an implicit skill in front of it. Check the
+		// requested action before validating or casting that skill.
+		requested := s.queue[len(s.queue)-1]
+		if s.C.Player.SkipActionAtZeroHP(requested.Action, requested.Char) {
+			s.queue = s.queue[:0]
+			s.preActionDelay = 0
+			return s.advanceFrames(1, queuePhase)
+		}
+		char := s.C.Player.ActiveChar()
+		if q != requested && s.C.Player.SkipActionAtZeroHP(q.Action, q.Char) {
+			// The outgoing character fell while waiting. Keep the swap.
+			s.popQueue()
+			s.preActionDelay = 0
+			return s.advanceFrames(1, actionReadyCheckPhase)
+		}
+		if q.Action == action.ActionSwap && char.Base.Key == keys.Anastasya && char.CurrentHPRatio() > 0 {
 			if ch, ok := s.C.Player.ByKey(q.Char); ok && ch.StatusDuration("anastasya-doom-ready") > 0 {
-				cast := &action.Eval{Char: s.C.Player.ActiveChar().Base.Key, Action: action.ActionSkill, Param: map[string]int{"unseal": ch.Index() + 1}}
+				cast := &action.Eval{Char: char.Base.Key, Action: action.ActionSkill, Param: map[string]int{"unseal": ch.Index() + 1}}
 				s.queue = append([]*action.Eval{cast}, s.queue...)
 				return actionReadyCheckPhase, nil
 			}
 		}
 		// check if the next queue item is valid
 		// example: most sword characters can't do charge if the previous action was not attack
-		char := s.C.Player.ActiveChar()
 		if err := char.NextQueueItemIsValid(q.Char, q.Action, q.Param); err != nil {
 			switch {
 			case errors.Is(err, player.ErrInvalidChargeAction):

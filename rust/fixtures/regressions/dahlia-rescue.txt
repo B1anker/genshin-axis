@@ -1,0 +1,15 @@
+options iteration=1 duration=8 workers=1 swap_delay=12;
+target lvl=95 resist=0.1 pos=0,0 radius=1;
+hurt every interval=100,101 amount=2200,2201 element=physical;
+kaeya char lvl=1/20 cons=0 talent=1,1,1;
+kaeya add weapon="dullblade" refine=1 lvl=1/20;
+dahlia char lvl=90/90 cons=6 talent=6,6,6;
+dahlia add weapon="dullblade" refine=1 lvl=1/20;
+active dahlia;
+dahlia burst;
+kaeya attack;
+wait(200);
+kaeya skill;
+wait(120);
+kaeya attack;
+wait(50);

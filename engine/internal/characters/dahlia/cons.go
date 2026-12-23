@@ -69,7 +69,7 @@ func (c *char) c6() {
 		}
 
 		di := args[0].(*info.DrainInfo)
-		if di.Amount <= 0 {
+		if di.Amount <= 0 || di.ActorIndex != c.Core.Player.Active() {
 			return
 		}
 
@@ -82,8 +82,8 @@ func (c *char) c6() {
 		char := c.Core.Player.ActiveChar()
 		if char.CurrentHPRatio() <= 0 {
 			char.SetHPByRatio(1)
+			c.AddStatus(c6Icd, 15*60*60, true)
 		}
-		c.AddStatus(c6Icd, 15*60*60, true)
 	}, c6Key)
 }
 

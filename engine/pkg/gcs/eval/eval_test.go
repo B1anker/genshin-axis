@@ -239,6 +239,39 @@ func TestRunSyncCancel(t *testing.T) {
 	}
 }
 
+func TestWhileFrameLimit(t *testing.T) {
+	for _, advance := range []bool{false, true} {
+		file := ast.NewFile()
+		p := parser.New(file, `
+			let n = 0;
+			while n < 100001 {
+				n = n + 1;
+				if n == 100000 { wait(1); }
+			}`)
+		_, gcsl, err := p.Parse()
+		if err != nil {
+			t.Fatal(err)
+		}
+		c := &core.Core{}
+		e, err := NewEvaluator(file, gcsl, c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		err = e.RunSync(func(*action.Eval) bool {
+			if advance {
+				c.F++
+			}
+			return true
+		})
+		if advance && err != nil {
+			t.Fatal(err)
+		}
+		if !advance && (err == nil || err.Error() != "loop exceeded 100000 iterations without advancing a frame") {
+			t.Fatalf("unexpected same-frame loop result: %v", err)
+		}
+	}
+}
+
 func TestRunSyncTerminate(t *testing.T) {
 	// exec returning false stops the program right away, even inside a for loop's post statement
 	file := ast.NewFile()

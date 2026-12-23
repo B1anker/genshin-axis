@@ -34,6 +34,7 @@ const SKILL_HITMARK: i32 = 23;
 const SKILL_FIRST_TICK_DELAY: i32 = 134;
 const SKILL_RECAST_FINAL_HITMARK: i32 = 11 + 9 + 8 + 34;
 const SKILL_RECAST_FIRST_TICK_DELAY: i32 = 52;
+const DANCE_DURATION: i32 = 1262;
 const SKILL_TICK_DELAY: [i32; 2] = [112, 127];
 const SKILL_RECAST_DOT_HITMARKS: [i32; 3] = [11, 11 + 9, 11 + 9 + 8];
 
@@ -493,7 +494,7 @@ fn c4_init(sim: &mut Sim, idx: usize) {
 fn start_dance_double(sim: &mut Sim, idx: usize, first_tick_attack: i32, first_tick_delay: i32, refresh: bool) {
     let src = sim.f;
     sim.set_var(idx, "dance_double_src", src as f64);
-    sim.add_status(idx, DANCE_DOUBLE_KEY, 1262, false);
+    sim.add_status(idx, DANCE_DOUBLE_KEY, DANCE_DURATION, false);
     sim.add_task(Box::new(move |sim| dance_double_ticker(sim, idx, src, first_tick_attack)), first_tick_delay);
     if !refresh {
         a1_on_dance_summon(sim, idx);
@@ -536,7 +537,15 @@ fn dance_double_ticker(sim: &mut Sim, idx: usize, src: i32, attack_type: i32) {
 
     let next_attack = (attack_type + 1) % 2;
     sim.set_var(idx, "dance_double_next_atk", next_attack as f64);
-    let delay = SKILL_TICK_DELAY[attack_type as usize];
+    // The same steps have different measured intervals across recordings.
+    // Keep the default cadence unless both timings are supplied in frames.
+    let plume = crate::kit::char_param(sim, idx, "plume_frames");
+    let wing = crate::kit::char_param(sim, idx, "wing_frames");
+    let timings = match (plume, wing) {
+        (Some(p @ 1..=DANCE_DURATION), Some(w @ 1..=DANCE_DURATION)) => [p, w],
+        _ => SKILL_TICK_DELAY,
+    };
+    let delay = timings[attack_type as usize];
     sim.add_task(Box::new(move |sim| dance_double_ticker(sim, idx, src, next_attack)), delay);
 
     if !sim.mod_active(idx, DANCE_DOUBLE_UPGRADE_KEY) {
@@ -553,6 +562,9 @@ fn dance_double_ticker(sim: &mut Sim, idx: usize, src: i32, attack_type: i32) {
     ai_stellar.icd_tag = icd_tag::NONE;
     ai_stellar.icd_group = icd_group::DEFAULT;
     ai_stellar.ignore_def_percent = 1.0;
+    // Both damage numbers from one dance step share a roll per target,
+    // regardless of which radiance produced the second hit.
+    ai_stellar.crit_group = ai.crit_group;
 
     let a4 = a4_stellar_glimmer_mult(sim, idx);
     let base_abil = if attack_type == DANCE_PLUME {
@@ -565,7 +577,6 @@ fn dance_double_ticker(sim: &mut Sim, idx: usize, src: i32, attack_type: i32) {
         "\"Wing\" Dance Move"
     };
     if conduct {
-        ai_stellar.crit_group = ai.crit_group;
         ai_stellar.attack_tag = tag::DIRECT_STELLAR_CONDUCT;
         ai_stellar.abil = format!("{base_abil}{STELLAR_CONDUCT_TEXT}");
     } else {
@@ -628,14 +639,17 @@ fn skill_recast(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
         SKILL_RECAST_FINAL_HITMARK,
     );
 
-    // cancel existing dance tickers during the recast
-    let src = sim.f;
-    sim.set_var(idx, "dance_double_src", src as f64);
-    // restart dance double at the end of the recast
-    sim.add_task(
-        Box::new(move |sim| dance_double_ticker(sim, idx, src, DANCE_PLUME)),
-        SKILL_RECAST_FINAL_HITMARK + SKILL_RECAST_FIRST_TICK_DELAY,
-    );
+    // Early Coda upgrades Adagio's pending Plume in place. The character
+    // queue applies the upgrade before a dance task on the same frame.
+    if sim.ivar(idx, "adagio_plume_at") < sim.f + SKILL_RECAST_FINAL_HITMARK {
+        // A late duet or a Burst summon restarts the sequence after Coda.
+        let src = sim.f;
+        sim.set_var(idx, "dance_double_src", src as f64);
+        sim.add_task(
+            Box::new(move |sim| dance_double_ticker(sim, idx, src, DANCE_PLUME)),
+            SKILL_RECAST_FINAL_HITMARK + SKILL_RECAST_FIRST_TICK_DELAY,
+        );
+    }
 
     sim.set_cd(idx, Action::SpecialSkill, 15 * 60);
     sim.delete_mod(idx, SKILL_RECAST_KEY);
@@ -794,6 +808,9 @@ impl CharacterKit for OdetteKit {
                 if use_special_skill(sim, idx) {
                     return skill_recast(sim, idx);
                 }
+                // Re-summoning interrupts the old dance at cast. The new
+                // summon and transfer of A1 stacks still start after impact.
+                sim.set_var(idx, "dance_double_src", sim.f as f64);
                 let talent = char_talent(sim, idx, 1);
                 let mut ai = AttackInfo::new(idx, "Adagio: Phantom Night Dancers", tag::ELEMENTAL_ART, Element::Cryo);
                 ai.icd_tag = icd_tag::NONE;
@@ -806,7 +823,10 @@ impl CharacterKit for OdetteKit {
                 }
                 sim.queue_char_task(
                     idx,
-                    Box::new(move |sim| start_dance_double(sim, idx, DANCE_PLUME, SKILL_FIRST_TICK_DELAY - 1, false)),
+                    Box::new(move |sim| {
+                        sim.set_var(idx, "adagio_plume_at", (sim.f + SKILL_FIRST_TICK_DELAY - 1) as f64);
+                        start_dance_double(sim, idx, DANCE_PLUME, SKILL_FIRST_TICK_DELAY - 1, false);
+                    }),
                     SKILL_HITMARK + 1,
                 );
                 sim.add_status(idx, SKILL_RECAST_KEY, 394, true);
@@ -858,7 +878,10 @@ impl CharacterKit for OdetteKit {
                 };
                 sim.queue_char_task(
                     idx,
-                    Box::new(move |sim| start_dance_double(sim, idx, next_attack, BURST_FIRST_TICK_DELAY, refresh)),
+                    Box::new(move |sim| {
+                        sim.set_var(idx, "adagio_plume_at", 0.0);
+                        start_dance_double(sim, idx, next_attack, BURST_FIRST_TICK_DELAY, refresh);
+                    }),
                     BURST_SUMMON_FRAME,
                 );
                 sim.add_status(idx, SKILL_RECAST_KEY, 6 * 60 + BURST_SUMMON_FRAME, false);
