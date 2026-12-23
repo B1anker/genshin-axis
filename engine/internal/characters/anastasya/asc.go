@@ -60,13 +60,13 @@ func (c *char) a1SealedCount() int {
 	return count
 }
 
-func (c *char) a1OnSkill() {
+func (c *char) a1OnSkill(duration int) {
 	if c.Base.Ascension < 1 {
 		return
 	}
 
 	for _, char := range c.Core.Player.Chars() {
-		char.AddStatus(a1Key, 20*60, true)
+		char.AddStatus(a1Key, duration, true)
 	}
 }
 

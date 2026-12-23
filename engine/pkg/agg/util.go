@@ -20,7 +20,8 @@ func PadStreamStatToCount(ss *stats.StreamStats, count uint) {
 
 func ToDescriptiveStats(ss *stats.StreamStats) *model.DescriptiveStats {
 	sd := ss.StdDev()
-	if math.IsNaN(sd) {
+	// Constant samples have zero variance even if the running accumulator rounded up.
+	if ss.Min == ss.Max || math.IsNaN(sd) {
 		sd = 0
 	}
 

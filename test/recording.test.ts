@@ -6,6 +6,7 @@ import data from '../public/recording.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
 import { axisExecutable } from '../lib/axis.ts'
 import { configs, batch, observations, tier, pairs } from '../scripts/validate-recording.ts'
+import { offline } from '../scripts/validation/probe.ts'
 import { evidence } from '../public/recording-events.ts'
 import { filterRows, rowsCsv, comparison } from '../public/recording.ts'
 
@@ -86,7 +87,15 @@ test('matching ignores damage and skips distant ticks, ambiguous or impossible t
 const variants = [data, data.calibrated, data.revised]
 
 test('each published replay uses the same builds, and replays with frozen pre-fix tiers', () => {
-  const binary = axisExecutable()
+  // Keep every published row reproducible. The live observer below runs
+  // the same scripts and crit marks with both in-flight attacks enabled.
+  const binary = offline({
+    oldHonorSwap: true,
+    oldHorn: true,
+    oldPlume: true,
+    oldAnchorContact: true,
+    oldHonorHits: true,
+  })
   const marks = new Map(data.rows.filter((r) => r.ordinal).map((r) => [r.ordinal, r.before.crit]))
   for (const [i, [name, script]] of Object.entries(configs).entries()) {
     const sample = variants[i]
@@ -114,6 +123,16 @@ test('each published replay uses the same builds, and replays with frozen pre-fi
       critical,
     ]
     assert.deepEqual(run.rows.map(firstHit), sample.rows.filter((r) => r.status !== 'beforeOnly').map(firstHit))
+    const live = batch(1, axisExecutable(), script, marks)
+    assert.equal(live.mean, [394172.1928, 397590.266, 440683.3747][i])
+    assert.equal(live.matchedDps, [442960.7139, 445566.5772, 448696.1329][i])
+    assert.equal(live.rows.filter((r) => r.status === 'matched').length, 249)
+    const arrow = live.rows.find((r) => r.t === 23.73)
+    const horn = live.rows.find((r) => r.t === 29.16)
+    assert.equal(arrow.frame, 1423)
+    assert.equal(horn.frame, name === 'revised' ? 1752 : 1748)
+    assert.ok(Math.abs(horn.normal - horn.observed) < 1)
+    if (name === 'team') assert.ok(Math.abs(arrow.normal - arrow.observed) < 2)
     assert.equal(sample.rows.filter((r) => r.status === 'matched').length, 250)
     assert.equal(sample.rows.filter((r) => r.status === 'matched' && r.id === 'anastasya').length, 111)
     assert.equal(sample.rows.filter((r) => r.ordinal).length, 253)

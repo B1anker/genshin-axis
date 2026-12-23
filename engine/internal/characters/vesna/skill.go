@@ -30,6 +30,8 @@ const (
 	particleICDKey           = "vesna-particle-icd"
 	skillKey                 = "vesna-skill"
 	skillSpirit2Hitmark      = 17 + 30
+	skillSpirit3Name         = "Windborne Blade Lv. 3 Spirit Blade"
+	skillSpirit3FinalName    = skillSpirit3Name + " Final"
 	skillSpirit3FinalHitmark = 24 + 9 + 8 + 9 + 20
 	essencePerStack          = 6
 	maxSwordEssence          = 3 * essencePerStack
@@ -48,7 +50,7 @@ func init() {
 	skillSkillFrames = make([][]int, 4)
 	skillSkillFrames[0] = frames.InitAbilSlice(5000)
 	skillSkillFrames[1] = frames.InitAbilSlice(27)
-	skillSkillFrames[1][action.ActionAttack] = 27
+	skillSkillFrames[1][action.ActionAttack] = 24 // N1 lands 28f after the first blade.
 	skillSkillFrames[1][action.ActionSkill] = 25
 	skillSkillFrames[1][action.ActionBurst] = 25
 	skillSkillFrames[1][action.ActionDash] = 25
@@ -57,7 +59,7 @@ func init() {
 	skillSkillFrames[1][action.ActionSwap] = skillWindborneHitmarks[1]
 
 	skillSkillFrames[2] = frames.InitAbilSlice(49)
-	skillSkillFrames[2][action.ActionAttack] = 49
+	skillSkillFrames[2][action.ActionAttack] = 42 // N1 lands 8f after the delayed blade.
 	skillSkillFrames[2][action.ActionSkill] = 39
 	skillSkillFrames[2][action.ActionBurst] = 40
 	skillSkillFrames[2][action.ActionDash] = 40
@@ -133,6 +135,15 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 func (c *char) skillSpecial() (action.Info, error) {
 	lvl := min(c.skillLvl, skillMaxLvl)
+	nextFrame := frames.NewAbilFunc(skillSkillFrames[lvl])
+	if probe := c.Core.Probe(); probe != nil && probe.OldVideo {
+		nextFrame = func(next action.Action) int {
+			if next == action.ActionAttack {
+				return [...]int{0, 27, 49, 70}[lvl]
+			}
+			return skillSkillFrames[lvl][next]
+		}
+	}
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       fmt.Sprintf("Windborne Blade Lv. %d", lvl),
@@ -162,6 +173,10 @@ func (c *char) skillSpecial() (action.Info, error) {
 		}
 
 		if c.skillsMaxLvlUsed >= 3+c.c1ExtraMaxLvlSkills() {
+			// The stance ends on cast, but C1 still applies to this blade's delayed hits.
+			if c.Base.Cons >= 1 {
+				c.AddStatus(c1FinalBladeKey, skillSpirit3FinalHitmark+1, true)
+			}
 			c.DeleteStatus(skillKey)
 		}
 	}()
@@ -171,7 +186,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 		c.Core.QueueAttack(ai, ap, skillWindborneHitmarks[lvl], skillWindborneHitmarks[lvl], c.particleCB)
 
 		return action.Info{
-			Frames:          func(next action.Action) int { return skillSkillFrames[lvl][next] },
+			Frames:          nextFrame,
 			AnimationLength: skillSkillFrames[lvl][action.InvalidAction],
 			CanQueueAfter:   skillSkillCanQueueAfter[lvl], // earliest cancel
 			State:           action.SkillState,
@@ -203,7 +218,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 		}, skillSpirit2Hitmark)
 
 		return action.Info{
-			Frames:          func(next action.Action) int { return skillSkillFrames[lvl][next] },
+			Frames:          nextFrame,
 			AnimationLength: skillSkillFrames[lvl][action.InvalidAction],
 			CanQueueAfter:   skillSkillCanQueueAfter[lvl], // earliest cancel
 			State:           action.SkillState,
@@ -216,7 +231,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 				// level 3
 				aiDoT := info.AttackInfo{
 					ActorIndex: c.Index(),
-					Abil:       fmt.Sprintf("Windborne Blade Lv. %d Spirit Blade", lvl),
+					Abil:       skillSpirit3Name,
 					AttackTag:  attacks.AttackTagElementalArt,
 					ICDTag:     attacks.ICDTagElementalArt,
 					ICDGroup:   attacks.ICDGroupVesnaSkill,
@@ -238,7 +253,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 		c.QueueCharTask(func() {
 			aiFinale := info.AttackInfo{
 				ActorIndex: c.Index(),
-				Abil:       fmt.Sprintf("Windborne Blade Lv. %d Spirit Blade Final", lvl),
+				Abil:       skillSpirit3FinalName,
 				AttackTag:  attacks.AttackTagElementalArt,
 				ICDTag:     attacks.ICDTagElementalArt,
 				ICDGroup:   attacks.ICDGroupVesnaSkill,
@@ -259,7 +274,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 		c.c6OnMaxLvlSkill()
 
 		return action.Info{
-			Frames:          func(next action.Action) int { return skillSkillFrames[lvl][next] },
+			Frames:          nextFrame,
 			AnimationLength: skillSkillFrames[lvl][action.InvalidAction],
 			CanQueueAfter:   skillSkillCanQueueAfter[lvl], // earliest cancel
 			State:           action.SkillState,

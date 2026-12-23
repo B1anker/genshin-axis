@@ -1,0 +1,13 @@
+options iteration=1 duration=8 workers=1 swap_delay=12;
+target lvl=100 hp=54000 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,2 radius=0.5;
+target lvl=100 hp=500000 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=3,2 radius=0.5;
+target lvl=100 hp=500000 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=-3.5,2 radius=0.5;
+
+raidenshogun char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+raidenshogun add weapon="engulfinglightning" refine=1 lvl=90/90;
+raidenshogun add set="emblemofseveredfate" count=4;
+raidenshogun add stats hp=4780 cd=0.854 cr=0.641 er=0.848 atk%=0.297 atk=344 def=19 em=61 electro%=0.466;
+
+active raidenshogun;
+raidenshogun burst, attack, charge;
+wait(100);

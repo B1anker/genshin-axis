@@ -1,0 +1,10 @@
+options iteration=1 duration=3 workers=1;
+target lvl=95 hp=1100 pos=0,0 radius=1 resist=0.1;
+target lvl=95 hp=9999 pos=1.5,0 radius=1 resist=0.1;
+target lvl=90 hp=9999 pos=-1.5,1 radius=1 resist=0.1;
+lynette char lvl=1/20 cons=0 talent=2,4,6;
+lynette add weapon="newbough" refine=1 lvl=90/90;
+lynette add stats atk=311 cr=1 cd=1.0 atk%=0.466;
+active lynette;
+lynette attack:3;
+wait(60);

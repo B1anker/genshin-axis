@@ -22,6 +22,9 @@ var (
 
 const normalHitNum = 5
 
+// A single N4 arrow can already be in flight over a six-frame swap.
+const n4FirstRelease = 2
+
 func init() {
 	attackFrames = make([][]int, normalHitNum)
 
@@ -87,8 +90,40 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
+func (c *char) Snapshot(ai *info.AttackInfo) info.Snapshot {
+	snap := c.Character.Snapshot(ai)
+	// C2 can expire between two hits of one Honor normal. Converted
+	// finishers lose the ICD tag but retain the spear's strike type.
+	if ai.ICDTag == attacks.ICDTagAnastasyaHonorNA || (ai.StrikeType == attacks.StrikeTypePierce && ai.AttackTag.IsStellarDirect()) {
+		if probe := c.Core.Probe(); probe == nil || !probe.OldHonorHits {
+			ai.Mult *= 1 + c.c2MultBonus()
+		}
+	}
+	return snap
+}
+
+// N5 does not stall the next action. Model its observed extension of
+// Honor and C2 once per landed spear, independent of target count.
+func (c *char) honorN5Contact() info.AttackCBFunc {
+	landed := false
+	return func(a info.AttackCB) {
+		if landed || a.Target.Type() != info.TargettableEnemy || c.Core.Player.Active() != c.Index() {
+			return
+		}
+		landed = true
+		c.ExtendStatus(skillHoldKey, 2)
+		c.ExtendStatus(c2HonorKey, 2)
+	}
+}
+
 func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 	counter := c.NormalCounter
+	probe := c.Core.Probe()
+	legacy := probe != nil && probe.OldHonorHits
+	scale := 1.0
+	if legacy {
+		scale += c.c2MultBonus()
+	}
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),
 		Abil:             fmt.Sprintf("Normal %v", counter),
@@ -97,7 +132,7 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 		ICDGroup:         attacks.ICDGroupAnastasyaHonorNA,
 		StrikeType:       attacks.StrikeTypePierce,
 		Element:          attributes.Cryo,
-		Mult:             skillAttack[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus()),
+		Mult:             skillAttack[counter][c.TalentLvlSkill()] * scale,
 		HitlagFactor:     0.01,
 		HitlagHaltFrames: attackHonorHitHaltTime[counter] * 60,
 		Durability:       25,
@@ -109,8 +144,8 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 
 	marks := attackHonorHitmarks[counter]
 	follow := frames.NewAttackFunc(c.Character, attackHonorFrames)
-	probe := c.Core.Probe()
-	if probe != nil && (probe.OldHonor || probe.Fourth || probe.Fifth) {
+	timingProbe := probe != nil && (probe.OldHonor || probe.Fourth || probe.Fifth)
+	if timingProbe {
 		switch {
 		case counter == 3:
 			marks = []int{12, 20, 30}
@@ -124,12 +159,28 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 		override[counter] = frames.InitNormalCancelSlice(marks[len(marks)-1], override[counter][action.InvalidAction])
 		follow = frames.NewAttackFunc(c.Character, override)
 	}
-	if cut := p["cut"]; (counter == 4 || counter == 3 && (probe == nil || !probe.OldVideo)) && (cut == 1 || cut == 2) {
+	swapProbe := probe != nil && probe.Swap && counter == 3
+	swapFrame := 0
+	cut := p["cut"]
+	if (counter == 1 && cut == 1) ||
+		(counter == 4 || counter == 3 && (probe == nil || !probe.OldVideo)) && (cut == 1 || cut == 2) {
 		marks = marks[:cut]
+		// A cancelled N4 can leave its last arrow in flight. Skills
+		// still wait for the last retained contact.
+		if counter == 3 && (swapProbe || !timingProbe && (probe == nil || !probe.OldHonorSwap)) {
+			if cut == 2 {
+				swapFrame = marks[0]
+			} else if !legacy {
+				swapFrame = n4FirstRelease
+			}
+		}
 		full := follow
 		follow = func(next action.Action) int {
-			if probe != nil && probe.Swap && counter == 3 && cut == 2 && next == action.ActionSwap {
-				return 19
+			if swapFrame > 0 && next == action.ActionSwap {
+				if swapProbe {
+					return 19
+				}
+				return swapFrame
 			}
 			if next == action.ActionSkill || next == action.ActionBurst && (probe == nil || !probe.OldVideo) {
 				return marks[cut-1]
@@ -141,8 +192,8 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 		for i, delay := range marks {
 			delay -= elapsed
 			if i == len(attackHonorHitmarks[counter])-1 {
-				sscMult := skillAttackSSC[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
-				sswMult := skillAttackSSw[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
+				sscMult := skillAttackSSC[counter][c.TalentLvlSkill()] * scale
+				sswMult := skillAttackSSw[counter][c.TalentLvlSkill()] * scale
 				c.toStellar(&ai, sscMult, sswMult)
 			}
 			ap := combat.NewCircleHitOnTargetFanAngle(
@@ -152,10 +203,15 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 				180,
 			)
 			snapshot := delay
-			if probe != nil && probe.Swap && counter == 3 && i == 1 {
-				snapshot = marks[0]
+			// On-field effects still check the active character on impact.
+			if swapFrame > 0 && i == len(marks)-1 {
+				snapshot = swapFrame
 			}
-			c.Core.QueueAttack(ai, ap, snapshot, delay)
+			var contact info.AttackCBFunc
+			if counter == 4 && c.Core.Flags.EnableHitlag && !legacy {
+				contact = c.honorN5Contact()
+			}
+			c.Core.QueueAttack(ai, ap, snapshot, delay, contact)
 		}
 
 	}
@@ -180,8 +236,8 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 	}
 
 	queueAfter := marks[len(marks)-1]
-	if probe != nil && probe.Swap && counter == 3 && len(marks) == 2 {
-		queueAfter = marks[0]
+	if swapFrame > 0 {
+		queueAfter = swapFrame
 	}
 	var removed func(action.AnimationState)
 	if cut, explicit := p["cut"]; explicit && cut == 0 && counter == 4 && (probe == nil || !probe.OldVideo && !probe.OldTiming) && c.StatusIsActive(c6HonorReadyKey) {

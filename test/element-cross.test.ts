@@ -11,7 +11,8 @@ import { cohortCsv } from '../public/recording.ts'
 
 test('Axis resets elemental application exactly at the 150th frame on independent characters', () => {
   const binary = axisExecutable()
-  for (const [id, offset] of Object.entries({ lisa: 9, charlotte: -11, barbara: -4, yanfei: -3 })) {
+  // Lisa has fully returned to idle. Both shots now use N1's 26f hitmark.
+  for (const [id, offset] of Object.entries({ lisa: 1, charlotte: -11, barbara: -4, yanfei: -3 })) {
     for (const interval of [148, 149, 150]) {
       const config = `options iteration=1 duration=8 workers=1;
 target lvl=100 resist=0.1;

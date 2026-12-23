@@ -118,11 +118,13 @@ impl Sim {
             }
         }
         if expired {
-            self.gadgets[g].alive = false;
+            // Go removes the gadget after OnExpiry. Vodyanitsa's A4 still sees
+            // the wandering vortex while its detonation damage is calculated.
             if let Some(cb) = self.gadgets[g].on_expiry.take() {
                 let key = self.gadgets[g].key;
                 cb(self, key);
             }
+            self.gadgets[g].alive = false;
             if kind == 1 {
                 self.explode_core(g, "dendro core expired");
             }
@@ -405,22 +407,43 @@ impl Sim {
                     }
                     let q = self.queue[0].clone();
                     let active = self.active;
+                    // The last entry is the requested action. An implicit unseal
+                    // may be ahead of it while the incoming character loses HP.
+                    let requested = self.queue.last().unwrap();
+                    let actor = if requested.action == Action::Swap {
+                        self.char_index_by_key(&requested.char_key)
+                            .ok_or_else(|| format!("character {} not in team", requested.char_key))?
+                    } else {
+                        active
+                    };
+                    // Read live HP after on-drain effects, including same-frame revivals.
+                    // Spend a frame on a skipped command so a scripted loop can progress.
+                    if self.skip_at_zero_hp(actor, requested.action) {
+                        self.queue.clear();
+                        self.pre_action_delay = 0;
+                        phase = self.advance_frames(1, Phase::Queue)?;
+                        continue;
+                    }
+                    if self.queue.len() > 1 && self.skip_at_zero_hp(active, q.action) {
+                        self.pop_queue();
+                        self.pre_action_delay = 0;
+                        phase = self.advance_frames(1, Phase::ActionReadyCheck)?;
+                        continue;
+                    }
                     // Go run.go: swapping away from Anastasya while the target carries her
                     // doom-ready status first casts her skill to unseal that ally.
-                    if q.action == Action::Swap && self.chars[active].key == "anastasya" {
-                        if let Some(ci) = self.char_index_by_key(&q.char_key) {
-                            if self.mod_duration(ci, "anastasya-doom-ready") > 0 {
-                                let mut params = HashMap::new();
-                                params.insert("unseal".to_string(), ci as i32 + 1);
-                                let cast = EvalAction {
-                                    char_key: self.chars[active].key.clone(),
-                                    action: Action::Skill,
-                                    params,
-                                };
-                                self.queue.insert(0, cast);
-                                continue;
-                            }
-                        }
+                    if q.action == Action::Swap && self.chars[active].key == "anastasya"
+                        && self.chars[active].hp_ratio > 0.0 && self.mod_duration(actor, "anastasya-doom-ready") > 0
+                    {
+                        let mut params = HashMap::new();
+                        params.insert("unseal".to_string(), actor as i32 + 1);
+                        let cast = EvalAction {
+                            char_key: self.chars[active].key.clone(),
+                            action: Action::Skill,
+                            params,
+                        };
+                        self.queue.insert(0, cast);
+                        continue;
                     }
                     // Go NextQueueItemIsValid (kit override, then the sword/polearm charge rule).
                     let allow_charge = q.action == Action::Charge
@@ -578,7 +601,8 @@ impl Sim {
                     "charge" => Ok(self.charges(idx, act) as f64),
                     "ready" => {
                         if act == Action::Swap {
-                            return Ok(if self.swap_cd == 0 || self.active == idx { 1.0 } else { 0.0 });
+                            let ready = self.chars[idx].hp_ratio > 0.0 && (self.swap_cd == 0 || self.active == idx);
+                            return Ok(if ready { 1.0 } else { 0.0 });
                         }
                         let ok = self.action_ready(idx, act, &HashMap::new()).0;
                         if act == Action::Burst {
@@ -743,6 +767,10 @@ impl Host for Sim {
             if !self.exec_eval_action(swap)? {
                 return Ok(false);
             }
+            // A failed implicit swap cancels its follow-up, never run it on the previous actor.
+            if self.active != idx {
+                return Ok(true);
+            }
         }
         let act = EvalAction { char_key: target_key, action, params: p };
         self.exec_eval_action(act)
@@ -871,5 +899,48 @@ impl Host for Sim {
             let _ = ev.run(&body);
         });
         Ok(())
+    }
+}
+
+#[test]
+fn direct_readiness_checks_zero_hp_for_the_actor_or_swap_destination() {
+    let cfg = axis_gcsl::parse("target lvl=90; kaeya char lvl=90/90; bennett char lvl=90/90; active kaeya;").unwrap();
+    let mut sim = Sim::new(cfg, String::new(), 1, false).unwrap();
+    let params = HashMap::new();
+    sim.chars[1].hp_ratio = 0.0;
+    assert!(matches!(sim.ready_check(Action::Swap, "bennett", &params),
+        ReadyResult::Error(reason) if reason == "character is at zero HP"));
+    sim.chars[0].hp_ratio = 0.0;
+    sim.chars[1].hp_ratio = 1.0;
+    assert!(matches!(sim.ready_check(Action::Skill, "kaeya", &params),
+        ReadyResult::Error(reason) if reason == "character is at zero HP"));
+    assert!(matches!(sim.ready_check(Action::Swap, "bennett", &params), ReadyResult::Ready));
+}
+
+#[test]
+fn vortex_is_visible_during_both_detonation_paths() {
+    use crate::stellar::gadget_typ::WANDERING_VORTEX;
+
+    fn detonate(sim: &mut Sim, key: i32) {
+        let index = sim.gadget_index_by_key(key).unwrap();
+        assert!(sim.gadgets[index].alive);
+        sim.add_core_status("detonated", 1);
+    }
+
+    for expire in [true, false] {
+        let cfg = axis_gcsl::parse("target lvl=90; vodyanitsa char lvl=90/90; active vodyanitsa;").unwrap();
+        let mut sim = Sim::new(cfg, String::new(), 1, false).unwrap();
+        let mut vortex = Gadget::new(sim.player_pos, 1.0, WANDERING_VORTEX);
+        vortex.duration = 1;
+        vortex.on_expiry = Some(Box::new(detonate));
+        vortex.on_kill = Some(Box::new(detonate));
+        let index = sim.add_gadget_indexed(vortex);
+        if expire {
+            sim.gadget_tick(index);
+        } else {
+            sim.kill_gadget(index);
+        }
+        assert!(sim.core_status_active("detonated"));
+        assert!(!sim.gadgets[index].alive);
     }
 }

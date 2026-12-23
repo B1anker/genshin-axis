@@ -10,6 +10,10 @@ import { offline, type Observer } from './validation/probe.ts'
 function buildProbe({ dance, horn, field, normal, dual, cd, swap, contact, fifth }) {
   return offline({
     oldHonor: true,
+    oldHorn: true,
+    oldPlume: true,
+    oldAnchorContact: true,
+    oldHonorHits: true,
     oldICD: true,
     oldHandoff: true,
     oldDance: dance,

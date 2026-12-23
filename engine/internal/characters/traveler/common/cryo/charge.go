@@ -98,10 +98,6 @@ func (c *Traveler) chargeAttackTruemoon() func(*info.AttackInfo, *info.AttackPat
 		return nil
 	}
 
-	if !c.StatusIsActive(skillKey) {
-		return nil
-	}
-
 	if c.StatusIsActive(chargeTrueMoonICDKey) {
 		return nil
 	}

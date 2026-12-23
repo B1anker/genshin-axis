@@ -1,0 +1,24 @@
+options polestar_ms=3910 iteration=1 duration=33 workers=1 swap_delay=6;
+target lvl=110 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+danica char lvl=90/90 cons=0 talent=1,10,10 +params=[start_hp%=100,start_energy=0];
+danica add weapon="torrentsofspring" refine=1 lvl=90/90;
+danica add set="tenacityofthemillelith" count=4;
+danica add stats hp=4780 atk%=1.684 er=0.421 atk=415 hp%=0.204 cr=0.113 def=181 em=35 def%=0.066 cd=0.124;
+
+lisa char lvl=20/40 cons=0 talent=1,1,1;
+lisa add weapon="prototypeamber" refine=1 lvl=1/20;
+active danica;
+wait(23 - f()); danica skill;
+wait(83 - f()); lisa swap;
+wait(147 - f()); lisa attack;
+wait(246 - f()); lisa attack;
+wait(415 - f()); lisa attack;
+wait(536 - f()); lisa attack;
+wait(703 - f()); lisa attack;
+wait(858 - f()); lisa attack;
+wait(993 - f()); lisa attack;
+wait(1112 - f()); lisa attack;
+wait(1254 - f()); lisa attack;
+wait(1394 - f()); lisa attack;
+wait(600);

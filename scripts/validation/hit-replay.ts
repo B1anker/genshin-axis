@@ -55,14 +55,14 @@ export function conditioned(binary, config) {
 // Monotone sequence alignment within each actor/ability. Maximize coverage
 // within a fixed tolerance first, then minimize absolute timing error.
 // Damage and crit never enter the objective, including in ties.
-export function align(rows: any[], hits: any[], tolerance = 40) {
+export function align(rows: any[], hits: any[], tolerance = 40, roster = ids) {
   const pairs = Array(rows.length).fill(null)
   const used = new Set()
   // The first and last ordinary components of Danica's Q coincide
   // with the stellar components. Never match them to a middle tick.
   const isStar = (id, ability) => id === 'danica' && ability === 'Burst (Stellar-Conduct)'
   const stars = new Set(rows.filter((r) => isStar(r.id, r.ability)).map((r) => r.t))
-  const frames = new Set(hits.filter((h) => isStar(ids[h.index], h.ability)).map((h) => h.frame))
+  const frames = new Set(hits.filter((h) => isStar(roster[h.index], h.ability)).map((h) => h.frame))
   const group = (id, ability, paired) =>
     id + '/' + ability + (id === 'danica' && ability === 'Burst' && paired ? '#paired' : '')
   const groups = Object.groupBy(
@@ -70,7 +70,7 @@ export function align(rows: any[], hits: any[], tolerance = 40) {
     (r) => group(r.id, r.ability, stars.has(r.t)),
   )
   for (const [name, a] of Object.entries(groups)) {
-    const b = hits.filter((h) => group(ids[h.index], h.ability, frames.has(h.frame)) === name)
+    const b = hits.filter((h) => group(roster[h.index], h.ability, frames.has(h.frame)) === name)
     const dp = Array.from({ length: a.length + 1 }, () => new Float64Array(b.length + 1))
     const weight = (Math.min(a.length, b.length) + 1) * tolerance + 1
     for (let i = 1; i <= a.length; i++)

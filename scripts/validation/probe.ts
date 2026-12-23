@@ -18,12 +18,19 @@ export type Probe = {
   oldGuard?: boolean
   oldContacts?: boolean
   oldAnchor?: boolean
+  oldAnchorContact?: boolean
+  oldHonorHits?: boolean
   oldDance?: boolean
+  oldDanceReset?: boolean
+  oldPlume?: boolean
   oldLink?: boolean
   oldSnapshot?: boolean
   oldHonor?: boolean
+  oldHonorSwap?: boolean
+  oldHorn?: boolean
   oldICD?: boolean
   oldHandoff?: boolean
+  delayOdetteTransfer?: boolean
   dance?: number[]
   firstHorn?: number
   c6Delay?: number
@@ -110,6 +117,9 @@ export function ablation(options: Record<string, boolean>): Probe {
 // Archived video/energy studies predate the hit-level corrections.
 export const videoProfile: Probe = {
   oldVideo: true,
+  oldHonorHits: true,
+  oldHorn: true,
+  oldHonorSwap: true,
   oldICD: true,
   oldGuard: true,
   oldContacts: true,

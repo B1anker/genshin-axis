@@ -72,6 +72,74 @@ func combatLog(t *testing.T, cfg string, seed uint64) []combatEvent {
 	return events
 }
 
+func TestDahliaBurstBeforeAndAfterAscensionFour(t *testing.T) {
+	const cfg = `target lvl=100 resist=0.1;
+dahlia char lvl=%s cons=0 talent=1,1,1;
+dahlia add weapon="dullblade" refine=1 lvl=1/20;
+kaeya char lvl=90/90 cons=0 talent=9,9,9;
+kaeya add weapon="dullblade" refine=1 lvl=1/20;
+active dahlia;
+dahlia burst; kaeya attack:2; wait(120);`
+	for _, level := range []string{"60/60", "60/70"} {
+		t.Run(level, func(t *testing.T) {
+			var shield, attacked, speed bool
+			for _, e := range combatLog(t, fmt.Sprintf(cfg, level), 1) {
+				if e.Event == "shield" && e.Logs["name"] == "Radiant Psalter (Shield)" {
+					shield = true
+				}
+				if e.Event == "snapshot" && e.Actor == 1 {
+					attacked = true
+					speed = speed || e.Logs["dahlia-a4-atk-speed"] != nil
+				}
+			}
+			if !shield || !attacked || speed != (level == "60/70") {
+				t.Errorf("shield=%t attacked=%t speed=%t", shield, attacked, speed)
+			}
+		})
+	}
+}
+
+func TestZeroHPActionAndImplicitSwap(t *testing.T) {
+	const cfg = `options iteration=1 duration=5 workers=1;
+target lvl=100 resist=0.1;
+hurt once interval=3 amount=999999,999999 element=physical;
+kaeya char lvl=90/90 cons=0 talent=9,9,9;
+kaeya add weapon="dullblade" refine=1 lvl=1/20;
+bennett char lvl=90/90 cons=0 talent=9,9,9;
+bennett add weapon="dullblade" refine=1 lvl=1/20;
+active kaeya;
+wait(10);
+if .kaeya.skill.ready || .kaeya.burst.ready || .kaeya.swap.ready {wait(100);}
+delay(60); kaeya charge;
+bennett attack;
+delay(60); kaeya skill;
+bennett skill;`
+	r, err := sample(cfg, 5, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b := r.Bursts[0]; len(b) != 2 || !b[0].Data.Ready || b[1].Data.Ready {
+		t.Fatalf("unexpected burst readiness: %v", b)
+	}
+	var events []combatEvent
+	if err := json.Unmarshal(r.Logs, &events); err != nil {
+		t.Fatal(err)
+	}
+	var actions []string
+	for _, e := range events {
+		if e.Msg == "skipped action at zero HP" || e.Event == "action" && e.Logs["action"] != nil {
+			actions = append(actions, fmt.Sprintf("%d %s %v", e.Actor, e.Event, e.Logs["action"]))
+			if e.Frame >= 60 {
+				t.Errorf("unexpected delay at frame %d: %s", e.Frame, e.Msg)
+			}
+		}
+	}
+	const want = "0 warning charge,1 action swap,1 action attack,0 warning swap,1 action skill"
+	if got := strings.Join(actions, ","); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func TestVentiPressDoesNotForceCrit(t *testing.T) {
 	const cfg = `target lvl=100 resist=0.1;
 venti char lvl=90/90 cons=0 talent=9,9,9;

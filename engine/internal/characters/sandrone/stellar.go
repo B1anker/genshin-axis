@@ -40,16 +40,7 @@ func (c *char) stellarInit() {
 			return
 		}
 
-		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "atk", c.TotalAtk(), 100.0, 0.0035, 0.07)/100.0*0.0035, 0.07)
-
-		if c.Core.Flags.LogDebug {
-			c.Core.Log.NewEvent("sandrone adding stellar base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
-		}
-
-		atk.Info.BaseDmgBonus += bonus
-		if c.Tracing() {
-			atk.Info.TraceBaseMods[c.Index()] += bonus
-		}
+		c.addStellarBaseDamage(&atk.Info)
 	}, stellarBonusKey)
 
 	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
@@ -59,15 +50,19 @@ func (c *char) stellarInit() {
 			return
 		}
 
-		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "atk", c.TotalAtk(), 100.0, 0.0035, 0.07)/100.0*0.0035, 0.07)
-
-		if c.Core.Flags.LogDebug {
-			c.Core.Log.NewEvent("sandrone adding stellar base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
-		}
-
-		atk.Info.BaseDmgBonus += bonus
-		if c.Tracing() {
-			atk.Info.TraceBaseMods[c.Index()] += bonus
-		}
+		c.addStellarBaseDamage(&atk.Info)
 	}, stellarBonusKey+"-reaction")
+}
+
+func (c *char) addStellarBaseDamage(ai *info.AttackInfo) {
+	const rate, maxBonus = 0.007, 0.14
+	atk := ai.TraceBaseStat(c.Tracing(), c.Index(), "atk", c.TotalAtk(), 100, rate, maxBonus)
+	bonus := min(atk/100*rate, maxBonus)
+	if c.Core.Flags.LogDebug {
+		c.Core.Log.NewEvent("sandrone adding stellar base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
+	}
+	ai.BaseDmgBonus += bonus
+	if c.Tracing() {
+		ai.TraceBaseMods[c.Index()] += bonus
+	}
 }

@@ -148,11 +148,15 @@ impl Default for HurtSettings {
     }
 }
 
+// "resist" and monster presets set the eight damage types, excluding "none".
+const DAMAGE_ELEMENTS: std::ops::RangeInclusive<usize> = Element::Pyro as usize..=Element::Physical as usize;
+
 #[derive(Clone, Debug)]
 pub struct TargetConfig {
     pub level: i32,
     pub hp: f64,
-    pub resist: [f64; 10],
+    /// Go preserves explicit zeroes in the target's resistance map.
+    pub resist: [Option<f64>; 10],
     pub x: f64,
     pub y: f64,
     pub radius: f64,
@@ -173,7 +177,7 @@ impl Default for TargetConfig {
         TargetConfig {
             level: 0,
             hp: 0.0,
-            resist: [0.0; 10],
+            resist: [None; 10],
             x: 0.0,
             y: 0.0,
             radius: 0.0,
@@ -391,8 +395,8 @@ impl Parser {
                     if key == "resist" {
                         self.expect(&Tok::Assign)?;
                         let amt = self.take_number()?;
-                        for e in 0..9 {
-                            t.resist[e] += amt;
+                        for e in DAMAGE_ELEMENTS {
+                            *t.resist[e].get_or_insert(0.0) += amt;
                         }
                         t.modified = true;
                         continue;
@@ -460,8 +464,13 @@ impl Parser {
                                     }
                                 }
                             }
-                            t.resist = [0.0; 10];
-                            t.freeze_resist = 0.0;
+                            // Named monsters replace the profile. Dummy only replaces the
+                            // eight standard resistances, preserving any explicit "none".
+                            if name != "dummy" {
+                                t.resist[Element::NoElement as usize] = None;
+                                t.freeze_resist = 0.0;
+                            }
+                            t.resist[DAMAGE_ELEMENTS].fill(Some(0.0));
                             t.freeze_resist_override = None;
                             t.hp = 0.0;
                             t.hp_override = None;
@@ -478,6 +487,7 @@ impl Parser {
                         }
                         other => {
                             let ele = match other {
+                                "none" => Some(Element::NoElement),
                                 "pyro" => Some(Element::Pyro),
                                 "hydro" => Some(Element::Hydro),
                                 "cryo" => Some(Element::Cryo),
@@ -489,7 +499,7 @@ impl Parser {
                                 _ => None,
                             };
                             if let Some(e) = ele {
-                                t.resist[e as usize] += self.take_number()?;
+                                *t.resist[e as usize].get_or_insert(0.0) += self.take_number()?;
                                 t.modified = true;
                             } else {
                                 return Err(format!("unknown target key {other}"));

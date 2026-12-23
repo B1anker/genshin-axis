@@ -63,7 +63,11 @@ test('a single verified Axis compares both original paths without any old binary
   assert.ok(national.axis.chars[0].burst > 0)
   assert.ok(Object.keys(national.axis.chars[0].sources).length > 0)
   assert.equal(extended.standardToAxis, null)
-  assert.ok(Math.abs(extended.kqmToAxis.dps) < 1e-8)
+  // Frozen 05 predates the measured crown and anchor timing. Keep its
+  // original comparison intact and pin the resulting extra contacts.
+  assert.equal(extended.kqm.hits, 249)
+  assert.equal(extended.replay.hits, 252)
+  assert.ok(Math.abs(extended.kqmToAxis.dps - 1749.4646662561572) < 1e-8)
   assert.ok(Math.abs(crystal.standardToKqm.percent - 3.3527) < 0.0001)
   assert.equal(crystal.kqmToAxis.dps, crystal.axis.mean - crystal.kqm.mean)
   const failure = await runBatchEngine(verifyRuntime().runner, 'invalid {}')

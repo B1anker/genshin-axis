@@ -146,6 +146,7 @@ func (e *Eval) evalIfStmt(i *ast.IfStmt, env *Env) (Obj, error) {
 }
 
 func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
+	var frame, iterations int
 	for {
 		// if condition is false, break
 		cond, err := e.evalExpr(w.Condition, env)
@@ -154,6 +155,15 @@ func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
 		}
 		if !otob(cond) {
 			break
+		}
+
+		// A loop gated on unavailable actions may never yield to the sim.
+		if e.Core != nil && e.Core.F != frame {
+			frame, iterations = e.Core.F, 0
+		}
+		iterations++
+		if iterations > 100_000 {
+			return nil, errors.New("loop exceeded 100000 iterations without advancing a frame")
 		}
 
 		// execute block

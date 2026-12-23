@@ -186,14 +186,10 @@ func (c *Core) AddChar(p info.CharacterProfile) (int, error) {
 		char.StartHPRatio = hpRatio
 	}
 
-	// set the energy
+	// Only an omitted value starts full. Clamp explicit values to the usable range.
 	char.Energy = char.EnergyMax
 	if e, ok := p.Params["start_energy"]; ok {
-		char.Energy = float64(e)
-		// some sanity check in case user decide to set energy = 10000000
-		if char.Energy > char.EnergyMax {
-			char.Energy = char.EnergyMax
-		}
+		char.Energy = max(min(float64(e), char.EnergyMax), 0)
 	}
 
 	// initialize weapon

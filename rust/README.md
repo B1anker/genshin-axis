@@ -24,10 +24,8 @@ Stellar Conduct and Stellar Swirl use the shared reaction engine. The
 real Polestar Field and compare the resulting attacks against Go.
 
 The 16-iteration `charlotte-team-c6-batch.txt` and
-`freminet-freeze-c6-batch.txt` fixtures currently fail the strict batch gate:
-for constant superconduct/shatter DPS, Go reports an SD of roughly 1e-6 while
-Rust reports zero despite identical displayed minima and maxima. The cause is
-not yet confirmed; these batch fixtures are retained for investigation.
+`freminet-freeze-c6-batch.txt` fixtures check zero variance for constant
+source DPS and empty source maps for inactive teammates.
 
 ## Workspace
 
@@ -66,9 +64,8 @@ summary. Add `--seeds` or `--input` to override; the reaction fixtures use:
 bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1 --skip-batch
 ```
 
-`--skip-batch` avoids Go's single-iteration `sd: Infinity` edge case in the
-`options iteration=1` reaction fixtures; the batch gate is covered by
-`docs/engine/inputs/01.txt`.
+Use `--skip-batch` for the single-iteration reaction fixtures. All 22 frozen
+teams have a separate 160-iteration batch check.
 
 To replay many fixtures at once, `compare-rust-bulk.ts` runs both engines in
 parallel and prints the first difference per fixture. It skips the panel,
@@ -77,6 +74,54 @@ formula and batch checks, so it does not replace `compare:rust`:
 ```sh
 bun scripts/compare-rust-bulk.ts --seeds 1,2 rust/fixtures rust/fixtures/inazuma
 ```
+
+### Migration checks
+
+Run from the repository root after installing dependencies and the
+`wasm32-unknown-unknown` target. Rebuild both engines after source changes.
+
+```sh
+bun run setup && bun run build:rust
+bun test test/combat-regressions.test.ts test/wasm-loading.test.ts
+AXIS_FULL_PARITY=1 bun test test/rust-prototype.test.ts -t 'Rust frozen team'
+bun scripts/fuzz-rust.ts --count 1000 --seed 20261222 --jobs 2
+bun scripts/audit-rust-invariants.ts --stress 500 --seed 20261223 --jobs 2 --compare-go
+```
+
+- The same combat assertions run against Go, native Rust and the Rust WASM
+  module. Add a minimal failing input under `rust/fixtures/regressions/` and
+  an expected frame, target list or formula in `test/combat-regressions.ts`.
+  A bug shared by both engines can pass a differential check.
+- PRs verify the frozen input hashes, panels and batches, then replay seeds
+  1, 12 and 160 for most teams. Teams 13 and 14 use 1, 13, 29, 84, 125 and
+  160 to cover Nahida's refresh timing. Manual CI runs replay every seed from
+  1 through 160 for each team. The frozen-team gate also checks the UI's
+  `effectWindows` output. Use `--check-effects` with `compare-rust.ts` to
+  reproduce this on a single input. Go's map iteration can reorder initial
+  stat modifiers for one character and simultaneous UI effect windows.
+  These two comparisons retain all values, duplicate rows and frame bounds.
+  Actions and hits stay in their original order.
+- The fuzzer uses trial index + 1 as its combat seed. Starting energy is
+  independently sampled from omitted (full), 0, 20 and 45 without changing
+  the team or action sequence. Use `--legacy-inputs` to reproduce older
+  inputs and add `--replay-seed 1` for sweeps with a fixed combat seed.
+  Matching action rejections are counted separately, and
+  an all-rejected run fails. Inspect saved inputs under `.engine/fuzz/`
+  with `bun scripts/compare-rust.ts --input <file> --seeds <seed> --skip-batch`.
+- The independent audit covers A0/C0, A6/C0 and A6/C6 for every catalog
+  character and 500 stress teams. With `--compare-go`, each stress team also
+  runs in Go with the same combat seed. The audit checks hit order, damage,
+  energy, cooldowns, active characters and duration even if the Rust invariants
+  pass. Cases 251 and 483 exercise actions after
+  lethal Burning damage. At zero HP, a skipped command consumes one frame.
+  A skipped implicit swap cancels its follow-up. The script can still switch
+  to a living teammate. Healing and revival can enable actions again.
+  The C6 regressions follow the Go kits. Barbara restores one HP and Dahlia
+  restores full HP during Favonian Favor. Only a rescue consumes their cooldown.
+  The simulator does not automatically replace a fallen active character.
+  A `while` loop that exceeds 100,000 iterations in one frame fails with
+  a diagnostic, including loops that only poll unavailable skills.
+  These checks do not establish agreement with in-game measurements.
 
 The Xianyun team fixtures exercise the real C0 burst and boosted-jump path.
 For isolated plunge checks, build the Go and Rust test-only oracles, then run
@@ -156,25 +201,25 @@ the 3x gate needs an optimization pass before switching engines.
   `action`, `damage`, `calc`, `snapshot`, `character`, `status`, `energy`,
   `cooldown`, `element` and `weapon`. `damage`/`calc`/`snapshot`/`status`
   modifiers include enemy `resist_mods`/`def_mods` and snapshot modifiers.
-  This is not a line-for-line copy of every Go glog: `hitlag`, `icd`, `debug`,
-  `player`, `artifact`, `sim`, `pre_damage_mods`, `heal`, `hurt`, `construct`
-  logs are not emitted, and `character`/`status` counts differ (e.g. 12 vs 222
-  `character` logs on team 01; some status extensions differ).
+  Individual debug records can differ between the engines. The frozen teams
+  check the resulting UI effect intervals, including hitlag extensions.
+  The Xilonen regression also checks the target, element and value of each
+  resistance modifier emitted during initialization at frame zero.
 - New kit approximations (cons 0 only in differential tests): Sucrose A1/A4
   use public events/stats and only check enemy auras (no generic AbsorbCheck);
   Collei burst ICD is approximated with the public enemy ICD map, and A1/A4
   rely on events/tags because some reaction-specific Go events are absent.
-  Player self-auras/self-swirl (Jean, Barbara), non-DendroCore gadget
-  reactables (Amber's Baron Bunny), and `OnPlayerHPDrain`/`OnPlayerHit` hooks
-  (Barbara C6, Diluc C2, Noelle A1, Dahlia C6 revive) are not modeled in
-  `axis-core`. Cons > 0 paths for the prototype teams are mostly written
-  but only cons 0 is covered.
+  The fixture suite covers selected constellations and rotations. Player
+  self-auras, gadget interactions and combined HP-drain effects still need
+  broader coverage.
 - Chevreuse's skill callbacks are verified against enemy hits; gadget-only
   hits have not yet been exercised in a differential fixture. The Go engine
   currently invokes attack callbacks from enemy damage handling only.
-- Some characters' plunges, movement and
-  aimed actions, random substats, energy/hurt settings and
-  target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
+- Target metadata distinguishes omitted resistances, explicit zeroes and
+  per-element values, including overrides on `type=` presets. Energy and hurt
+  settings are exercised by the stress teams. Some characters' plunges,
+  movement and aimed actions have limited coverage.
+  Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
   and has no JS loader/worker replacement in `ui/` yet.
 - Snezhnaya kits are gated per character by `rust/fixtures/snez-<name>.txt`

@@ -193,10 +193,23 @@ impl<'a, H: Host> Evaluator<'a, H> {
                 }
             }
             Stmt::While(cond, body) => {
+                // A rotation gated entirely on unavailable actions can stop
+                // submitting work to the simulator, so its clock never advances.
+                let mut frame = self.host.now();
+                let mut iterations = 0;
                 loop {
                     let c = self.eval_expr(cond)?;
                     if !c.truthy() {
                         break;
+                    }
+                    let now = self.host.now();
+                    if now != frame {
+                        frame = now;
+                        iterations = 0;
+                    }
+                    iterations += 1;
+                    if iterations > 100_000 {
+                        return Err("loop exceeded 100000 iterations without advancing a frame".into());
                     }
                     match self.eval_stmt(body)? {
                         Flow::Break => break,

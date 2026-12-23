@@ -8,6 +8,7 @@ import (
 
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 func (c *CharWrapper) Stats() ([attributes.EndStatType]float64, []any) {
@@ -28,15 +29,15 @@ func (c *CharWrapper) TraceSnapshot(trace *info.Snapshot) ([attributes.EndStatTy
 		debugDetails = make([]any, 0, 2*len(c.mods))
 	}
 
-	n := 0
+	// Amount callbacks can read c.mods again via MaxHP or NonExtraStat.
+	// Finish compaction first so they never see a live modifier in two slots.
+	c.mods = slices.DeleteFunc(c.mods, func(v modifier.Mod) bool {
+		m, ok := v.(*StatMod)
+		return ok && m.Expiry() != -1 && m.Expiry() <= *c.f
+	})
 	for _, v := range c.mods {
 		m, ok := v.(*StatMod)
 		if !ok {
-			c.mods[n] = v
-			n++
-			continue
-		}
-		if m.Expiry() <= *c.f && m.Expiry() != -1 {
 			continue
 		}
 
@@ -46,9 +47,6 @@ func (c *CharWrapper) TraceSnapshot(trace *info.Snapshot) ([attributes.EndStatTy
 		for k, v := range amt {
 			stats[k] += v
 		}
-		c.mods[n] = m
-		n++
-
 		if !c.debug {
 			continue
 		}
@@ -74,8 +72,6 @@ func (c *CharWrapper) TraceSnapshot(trace *info.Snapshot) ([attributes.EndStatTy
 		debugDetails = append(debugDetails, sb.String(), modStatus)
 		sb.Reset()
 	}
-	c.mods = c.mods[:n]
-
 	return stats, debugDetails
 }
 

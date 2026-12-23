@@ -548,15 +548,16 @@ impl CharacterKit for LohenKit {
 
         // A4: Cryo reactions triggered by other party members grant +15% ATK to both Lohen and triggerer for 8s.
         if sim.chars[idx].ascension >= 4 {
-            sim.subscribe(EV_REACTION, "lohen-a4", move |sim, ev| {
-                let Event::Reaction { actor, reaction, .. } = ev else {
+            // Use the same enemy reaction hook as Sucrose A1, preserving party order.
+            sim.subscribe(EV_REACT, "lohen-a4", move |sim, ev| {
+                let Event::React { actor, kind, enemy: Some(_), .. } = ev else {
                     return;
                 };
                 if *actor == idx {
                     return;
                 }
                 if !matches!(
-                    reaction.as_str(),
+                    *kind,
                     "swirl-cryo"
                         | "crystallize-cryo"
                         | "superconduct"

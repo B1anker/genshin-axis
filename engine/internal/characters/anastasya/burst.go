@@ -17,9 +17,11 @@ import (
 )
 
 var (
-	burstFrames  []int
-	burstHitmark = 105
-	burstLoveKey = "anastasya-burst-love"
+	burstFrames   []int
+	burstHitmark  = 105
+	burstLoveKey  = "anastasya-burst-love"
+	burstCrownKey = "anastasya-burst-crown"
+	loveBonusKey  = "anastasya-love-bonus"
 
 	burstTriumphKey = "anastasya-burst-triumph"
 
@@ -80,6 +82,13 @@ func (c *char) burstLove(_ map[string]int) (action.Info, error) {
 
 		c.Core.QueueAttack(ai, ap, 0, 0)
 		c.pauseBlessing(skillTapKey, burstLoveKey, loveDuration)
+		c.AddStatus(burstCrownKey, loveDuration, false)
+		// Only the party bonus lingers after the 20 s crown window.
+		duration := loveDuration + 45
+		if p := c.Core.Probe(); p != nil && p.OldVideo {
+			duration = loveDuration
+		}
+		c.AddStatus(loveBonusKey, duration, true)
 		c.burstLoveToSeal = true
 	}, burstHitmark)
 
@@ -95,8 +104,8 @@ func (c *char) burstLove(_ map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) burstLoveOnSkillTick(ap info.AttackPattern) {
-	if !c.StatusIsActive(burstLoveKey) {
+func (c *char) burstLoveOnSkillTick(ap info.AttackPattern, delay int) {
+	if !c.StatusIsActive(burstCrownKey) {
 		return
 	}
 	ai := info.AttackInfo{
@@ -108,7 +117,8 @@ func (c *char) burstLoveOnSkillTick(ap info.AttackPattern) {
 		Mult:             burstLoveCrownSSC[c.TalentLvlBurst()],
 	}
 	c.toStellarWithDefault(&ai, burstLoveCrownSSC[c.TalentLvlBurst()], burstLoveCrownSSw[c.TalentLvlBurst()])
-	c.Core.QueueAttack(ai, ap, 4, 4)
+	// The extra burst hit follows both skill hits (18–22f from the first).
+	c.Core.QueueAttack(ai, ap, delay, delay)
 }
 
 func (c *char) burstInit() {
@@ -119,7 +129,7 @@ func (c *char) burstInit() {
 				if !ai.AttackTag.IsStellar() {
 					return 0
 				}
-				if !c.StatusIsActive(burstLoveKey) {
+				if !c.StatusIsActive(loveBonusKey) {
 					return 0
 				}
 				return burstLoveStellar[c.TalentLvlBurst()]
@@ -168,6 +178,12 @@ func (c *char) burstInit() {
 			return
 		}
 
+		if p := c.Core.Probe(); p == nil || !p.OldVideo {
+			if c.Core.F < c.nextUnsealHit {
+				return
+			}
+			c.nextUnsealHit = c.Core.F + loveUnsealHitICD
+		}
 		c.burstUnsealPoints(2)
 	}, "anastasya-burst")
 }
@@ -181,6 +197,8 @@ const (
 	c6LoveKey       = "anastasya-c6-love"
 	loveDuration    = 20 * 60
 	honorDuration   = 14 * 60
+	// Estimated from the seal cracks and unlocks in the Vesna and Sandrone clips.
+	loveUnsealHitICD = 12
 )
 
 // The seal restricts switching only. Do not suspend particle receipts,
@@ -193,6 +211,8 @@ func (c *char) startSeal(mode blessingState) {
 	if mode == love {
 		duration = loveDuration
 		c.unsealPoints = 100
+		// All party members and targets share one gate, including the opening interval.
+		c.nextUnsealHit = c.Core.F + loveUnsealHitICD
 	}
 	for _, ch := range c.Core.Player.Chars() {
 		if (ch.Index() == c.Index()) != (mode == love) {
@@ -294,6 +314,10 @@ func (c *char) resumeHonor() {
 	}
 }
 func (c *char) skillTriumph() (action.Info, error) {
+	// Triumph ends additional strikes without ending the party damage bonus.
+	if p := c.Core.Probe(); p == nil || !p.OldVideo {
+		c.DeleteStatus(burstCrownKey)
+	}
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),
 		Abil:             "Triumph",

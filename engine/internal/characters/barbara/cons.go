@@ -30,12 +30,10 @@ func (c *char) c2() {
 	}
 }
 
-// inspired from hutao c6
-// TODO: does this even work?
 func (c *char) c6() {
 	c.Core.Events.Subscribe(event.OnPlayerHPDrain, func(args ...any) {
 		di := args[0].(*info.DrainInfo)
-		if di.Amount <= 0 {
+		if di.Amount <= 0 || di.ActorIndex != c.Core.Player.Active() {
 			return
 		}
 		if c.Core.Player.Active() != c.Index() { // trigger only when not barbara
@@ -56,7 +54,6 @@ func (c *char) checkc6() {
 	// if dead, revive back to 1 hp
 	if char.CurrentHPRatio() <= 0 {
 		char.SetHPByAmount(1)
+		c.c6icd = c.Core.F + 60*60*15
 	}
-
-	c.c6icd = c.Core.F + 60*60*15
 }

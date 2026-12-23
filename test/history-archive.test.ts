@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { assertBaseline, baselineRows, history, scenarios, validateArchive } from '../scripts/impact/scenarios.ts'
 import { seed, measureConfig } from '../scripts/impact/run.ts'
 import { axisExecutable } from '../lib/axis.ts'
-import { replayTrace } from '../scripts/validation/probe.ts'
+import { offline, replayTrace } from '../scripts/validation/probe.ts'
 
 test('frozen comparisons cover all ordered seeds, builds and fixed inputs', () => {
   validateArchive(seed, 160)
@@ -28,7 +28,10 @@ test('Axis comparison preserves the frozen team, duration and seed in live repla
   assert.equal(row.seed, seed)
   assert.equal(row.frames, duration * 60)
   assert.ok(Math.abs(trace.dps - row.dps) < 1e-5)
-  assert.equal(row.dps, baselineRows('danica-long')[0].dps)
+  // The archive kept Odette's previous dance active during Adagio's windup.
+  const archived = replayTrace(offline({ oldDanceReset: true }), config, seed)
+  assert.equal(archived.dps, baselineRows('danica-long')[0].dps)
+  assert.equal(row.dps, 79842.74283953873)
 }, 120000)
 
 test('strict impact comparison catches cancelling errors, truncated runs and reordered seeds', () => {

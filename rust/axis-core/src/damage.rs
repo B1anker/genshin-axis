@@ -439,8 +439,11 @@ impl Sim {
         let core_pos = self.gadgets[g].pos;
         let core_char = self.gadgets[g].core_actor;
         let core_src = self.gadgets[g].core_src;
+        // Count the core trigger even if delayed damage falls beyond the simulation or misses.
+        let core_key = self.gadgets[g].key;
         match atk.info.element {
             Element::Electro => {
+                self.log_reaction(actor, "hyperbloom", &atk.info.abil, core_key, atk.source_frame);
                 let trigger_abil = atk.info.abil.clone();
                 let trigger_sf = atk.source_frame;
                 self.gadgets[g].alive = false;
@@ -477,7 +480,7 @@ impl Sim {
                         terms.insert("reaction_coefficient".into(), serde_json::json!(3.0));
                         terms.insert("reaction_flat".into(), serde_json::json!(ai.flat_dmg));
                         ai.trace_transform = Some(terms);
-                        sim.record_reaction(actor, "hyperbloom", "hyperbloom", key, sim.f);
+                        sim.emit_reaction(actor, "hyperbloom", key);
                         let pos = sim.enemies[e].pos;
                         let pat = AttackPattern::new_circle(pos, 1.0, default_direction(), 360.0);
                         sim.queue_attack_with_snap(ai.clone(), snap.clone(), pat.clone(), 0, Vec::new());
@@ -490,6 +493,7 @@ impl Sim {
                 }), 60, fnow);
             }
             Element::Pyro => {
+                self.log_reaction(actor, "burgeon", &atk.info.abil, core_key, atk.source_frame);
                 self.gadgets[g].alive = false;
                 self.emit(Event::React { kind: "burgeon", enemy: None, actor, attack_tag: atk.info.attack_tag, element: atk.info.element });
                 if self.debug {
@@ -510,7 +514,7 @@ impl Sim {
                     terms.insert("reaction_coefficient".into(), serde_json::json!(3.0));
                     terms.insert("reaction_flat".into(), serde_json::json!(ai.flat_dmg));
                     ai.trace_transform = Some(terms);
-                    sim.record_reaction(actor, "burgeon", "burgeon", 0, sim.f);
+                    sim.emit_reaction(actor, "burgeon", 0);
                     let pat = AttackPattern::new_circle(core_pos, 5.0, default_direction(), 360.0);
                     sim.queue_attack_with_snap(ai.clone(), snap.clone(), pat.clone(), 0, Vec::new());
                     let mut self_ai = ai;
@@ -1409,6 +1413,14 @@ impl Sim {
         let target_key = self.enemies[r.target].key;
         let pattern = AttackPattern::single_target(target_key);
         let seq = self.next_attack_sequence();
+        // Stellar Swirl's Anemo hit and Cryo detonation scale the level term
+        // only. Vodyanitsa's flat bonus is added after that coefficient.
+        let (coeff, special_multiplier) = match ai.attack_tag {
+            tag::REACTION_STELLAR_SWIRL => (ai.mult, 1.0),
+            tag::REACTION_LUNAR_CHARGE => (3.0, ai.mult),
+            tag::REACTION_LUNAR_CRYSTALLIZE => (1.6, ai.mult),
+            _ => (1.0, ai.mult),
+        };
         struct Contrib {
             atk: AttackEvent,
             damage: f64,
@@ -1442,11 +1454,6 @@ impl Sim {
             self.emit_special_contrib(r.target, &mut atk);
             let lvl = self.chars[i].level;
             let em = atk.snapshot.stats[EM];
-            let coeff = match atk.info.attack_tag {
-                tag::REACTION_LUNAR_CHARGE => 3.0,
-                tag::REACTION_LUNAR_CRYSTALLIZE => 1.6,
-                _ => 1.0,
-            };
             let base = crate::reaction::reaction_lvl_base(lvl);
             let em_bonus = (6.0 * em) / (2000.0 + em);
             let mut sources_opt = if self.debug {
@@ -1458,7 +1465,7 @@ impl Sim {
             let sources = sources_opt.unwrap_or_default();
             let mut damage = (coeff * (1.0 + em_bonus + react_bonus) * base * (1.0 + atk.info.base_dmg_bonus) + atk.info.flat_dmg)
                 * (1.0 + atk.info.elevation)
-                * ai.mult;
+                * special_multiplier;
             let crit = self.rng.float64() <= atk.snapshot.stats[CR];
             if crit {
                 damage *= 1.0 + atk.snapshot.stats[CD];
@@ -1508,7 +1515,7 @@ impl Sim {
                 self.log_w(eidx, "damage", part.damage);
                 self.log_w(eidx, "crit", part.crit);
                 self.log_w(eidx, "mult", weights[idx]);
-                self.log_w(eidx, "special_multiplier", ai.mult);
+                self.log_w(eidx, "special_multiplier", special_multiplier);
                 self.log_w(eidx, "cr", part.atk.snapshot.stats[CR]);
                 self.log_w(eidx, "cd", part.atk.snapshot.stats[CD]);
                 self.log_w(eidx, "em", part.atk.snapshot.stats[EM]);
@@ -1712,21 +1719,17 @@ impl Sim {
         let ext = new_frozen - old;
         self.chars[idx].frozen_frames = new_frozen;
         let f = self.f;
-        let mut extended: Vec<(String, i32, i32)> = Vec::new();
+        let mut extended = Vec::new();
         for m in self.chars[idx].mods.iter_mut() {
             if m.hitlag && m.exp() != -1 && m.exp() > f {
                 m.extension += ext;
-                extended.push((m.key.clone(), ext, m.exp()));
+                if self.debug {
+                    extended.push((m.event_idx, m.key.clone(), m.exp(), m.extension));
+                }
             }
         }
-        if self.debug {
-            for (k, amt, expiry) in extended {
-                let eidx = self.log_new("status", idx as i32, "mod extended");
-                self.log_w(eidx, "key", k);
-                self.log_w(eidx, "amt", amt);
-                self.log_w(eidx, "expiry", expiry);
-                self.log_w(eidx, "ext", ext);
-            }
+        for (event, key, expiry, total) in extended {
+            self.log_mod_extension(idx as i32, event, &key, ext, expiry, total);
         }
         self.char_queues[idx].extend(ext);
         if let Some(infusion) = &mut self.infusions[idx] {
@@ -1754,21 +1757,17 @@ impl Sim {
         let ext = new_frozen - old;
         self.enemies[e].frozen_frames = new_frozen;
         let f = self.f;
-        let mut extended: Vec<(String, i32, i32)> = Vec::new();
+        let mut extended = Vec::new();
         for m in self.enemies[e].mods.iter_mut() {
             if m.hitlag && m.exp() != -1 && m.exp() > f {
                 m.extension += ext;
-                extended.push((m.key.clone(), ext, m.exp()));
+                if self.debug {
+                    extended.push((m.event_idx, m.key.clone(), m.exp(), m.extension));
+                }
             }
         }
-        if self.debug {
-            for (k, amt, expiry) in extended {
-                let eidx = self.log_new("status", e as i32, "mod extended");
-                self.log_w(eidx, "key", k);
-                self.log_w(eidx, "amt", amt);
-                self.log_w(eidx, "expiry", expiry);
-                self.log_w(eidx, "ext", ext);
-            }
+        for (event, key, expiry, total) in extended {
+            self.log_mod_extension(-1, event, &key, ext, expiry, total);
         }
         self.enemy_queues[e].extend(ext);
     }

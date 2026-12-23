@@ -58,6 +58,14 @@ impl Sim {
             self.logs[idx].ended = ended;
         }
     }
+    pub(crate) fn log_mod_extension(&mut self, actor: i32, original: usize, key: &str, amt: i32, expiry: i32, total: i32) {
+        self.log_set_ended(original, expiry);
+        let event = self.log_new("status", actor, "mod extended");
+        self.log_w(event, "key", key);
+        self.log_w(event, "amt", amt);
+        self.log_w(event, "expiry", expiry);
+        self.log_w(event, "ext", total);
+    }
     pub fn log_event_value(&self, idx: usize, key: &str) -> Option<&Value> {
         if idx == NO_LOG {
             return None;

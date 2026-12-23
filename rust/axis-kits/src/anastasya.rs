@@ -24,12 +24,26 @@ const ATTACK_HONOR_HIT_HALT: [f64; 5] = [0.02, 0.03, 0.03, 0.03, 0.03];
 const AIMED_HITMARKS: [i32; 2] = [14, 86];
 const SKILL_TAP_HITMARK: i32 = 17;
 const SKILL_HOLD_HITMARK: i32 = 44;
-const SKILL_FIRST_TICK_DELAY: i32 = 139 - SKILL_TAP_HITMARK;
+// A single N4 arrow can already be in flight over a six-frame swap.
+const N4_FIRST_RELEASE: i32 = 2;
+// Scheduled from the tap hit. Seven observed first ticks were 2.34–2.40s later.
+const SKILL_FIRST_TICK_DELAY: i32 = 142;
+// Model the crown as committing a strike half a cycle before impact.
+// A new tap can replace the crown while its previous strike is in flight.
+const CROWN_WINDUP: i32 = 60;
+const CROWN_INTERVAL: i32 = 119;
+const CROWN_BURST_INTERVAL: i32 = 121;
 const SKILL_DASH_LENGTH: i32 = 14;
 const BURST_HITMARK: i32 = 105;
 const BURST_HONOR_SEAL: i32 = 100;
 const BURST_HONOR_HITMARK: i32 = 116;
 const LOVE_DURATION: i32 = 20 * 60;
+// Estimated from the seal cracks and unlocks in the Vesna and Sandrone clips.
+const LOVE_UNSEAL_HIT_ICD: i32 = 12;
+// Effective buff windows measured from impact, not extensions to the
+// seal, the crown or the pause. See examples/validation/stellar-windows.md.
+const TAP_MEDAL_DURATION: i32 = 20 * 60 + 39;
+const LOVE_BONUS_DURATION: i32 = LOVE_DURATION + 45;
 const HONOR_DURATION: i32 = 14 * 60;
 const SKILL_DOOM_HITMARKS: [&[i32]; 3] = [&[5, 10, 15, 25, 30, 35], &[19], &[74]];
 
@@ -37,6 +51,8 @@ const SKILL_TAP_KEY: &str = "anastasya-skill-tap";
 const SKILL_HOLD_KEY: &str = "anastasya-skill-hold";
 const SKILL_PARTICLE_ICD_KEY: &str = "anastasya-particle-icd";
 const BURST_LOVE_KEY: &str = "anastasya-burst-love";
+const BURST_CROWN_KEY: &str = "anastasya-burst-crown";
+const LOVE_BONUS_KEY: &str = "anastasya-love-bonus";
 const BURST_LOVE_BUFF_KEY: &str = "anastasya-burst-love-buff";
 const BURST_TRIUMPH_KEY: &str = "anastasya-burst-triumph";
 const BURST_HONOR_KEY: &str = "anastasya-burst-honor";
@@ -65,6 +81,7 @@ const BURST_SRC_VAR: &str = "anastasya-burst-src";
 const SEAL_MODE_VAR: &str = "anastasya-seal-mode";
 const BURST_LOVE_TO_SEAL_VAR: &str = "anastasya-burst-love-to-seal";
 const UNSEAL_POINTS_VAR: &str = "anastasya-unseal-points";
+const NEXT_UNSEAL_HIT_VAR: &str = "anastasya-next-unseal-hit";
 const C6_A1_OVERRIDE_VAR: &str = "anastasya-c6-a1-override";
 const N5_REMOVED_SUB_VAR: &str = "anastasya-n5-removed-sub";
 
@@ -258,12 +275,12 @@ fn c6a1_override_buffs(sim: &Sim, idx: usize) -> Stats {
     m
 }
 
-fn a1_on_skill(sim: &mut Sim, idx: usize) {
+fn a1_on_skill(sim: &mut Sim, idx: usize, duration: i32) {
     if sim.chars[idx].ascension < 1 {
         return;
     }
     for i in 0..sim.chars.len() {
-        sim.add_status(i, A1_KEY, 20 * 60, true);
+        sim.add_status(i, A1_KEY, duration, true);
     }
 }
 
@@ -345,7 +362,7 @@ fn particle_cb(idx: usize) -> AttackCallback {
 }
 
 fn burst_love_on_skill_tick(sim: &mut Sim, idx: usize, ap: AttackPattern) {
-    if !sim.mod_active(idx, BURST_LOVE_KEY) {
+    if !sim.mod_active(idx, BURST_CROWN_KEY) {
         return;
     }
     let t = char_talent(sim, idx, 2);
@@ -353,7 +370,8 @@ fn burst_love_on_skill_tick(sim: &mut Sim, idx: usize, ap: AttackPattern) {
     ai.ignore_def_percent = 1.0;
     ai.mult = T::BURSTLOVECROWNSSC[t];
     to_stellar_default(sim, idx, &mut ai, T::BURSTLOVECROWNSSC[t], T::BURSTLOVECROWNSSW[t]);
-    sim.queue_attack(ai, ap, 4, 4, Vec::new());
+    // The extra burst hit follows both skill hits (18–22f from the first).
+    sim.queue_attack(ai, ap, 20, 20, Vec::new());
 }
 
 fn skill_ticker(sim: &mut Sim, idx: usize, src: i32) {
@@ -363,6 +381,10 @@ fn skill_ticker(sim: &mut Sim, idx: usize, src: i32) {
     if !sim.mod_active(idx, SKILL_TAP_KEY) {
         return;
     }
+    sim.queue_char_task(idx, Box::new(move |s| crown_impact(s, idx, src)), CROWN_WINDUP);
+}
+
+fn crown_impact(sim: &mut Sim, idx: usize, src: i32) {
     let t = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(idx, "Skill (DoT)", tag::ELEMENTAL_ART, Element::Cryo);
     ai.icd_tag = icd_tag::ELEMENTAL_ART;
@@ -373,9 +395,10 @@ fn skill_ticker(sim: &mut Sim, idx: usize, src: i32) {
     let ap = sim.pat_circle_on_primary(6.0);
     sim.queue_attack(ai.clone(), ap.clone(), 0, 0, Vec::new());
     to_stellar(sim, idx, &mut ai, T::SKILLCROWNSSC[t], T::SKILLCROWNSSW[t]);
-    sim.queue_attack(ai, ap.clone(), 4, 4, Vec::new());
+    sim.queue_attack(ai, ap.clone(), 6, 6, Vec::new());
+    let interval = if sim.mod_active(idx, BURST_LOVE_KEY) { CROWN_BURST_INTERVAL } else { CROWN_INTERVAL };
     burst_love_on_skill_tick(sim, idx, ap);
-    sim.queue_char_task(idx, Box::new(move |sim| skill_ticker(sim, idx, src)), 118);
+    sim.queue_char_task(idx, Box::new(move |sim| skill_ticker(sim, idx, src)), interval - CROWN_WINDUP);
 }
 
 fn burst_honor_on_attack(sim: &mut Sim, idx: usize, counter: usize) {
@@ -415,6 +438,10 @@ fn start_seal(sim: &mut Sim, idx: usize, honor: bool) {
     sim.set_var(idx, SEAL_MODE_VAR, if honor { 1.0 } else { 0.0 });
     let (duration, points) = if honor { (HONOR_DURATION, 120.0) } else { (LOVE_DURATION, 100.0) };
     sim.set_var(idx, UNSEAL_POINTS_VAR, points);
+    if !honor {
+        // All party members and targets share one gate, including the opening interval.
+        sim.set_var(idx, NEXT_UNSEAL_HIT_VAR, (sim.f + LOVE_UNSEAL_HIT_ICD) as f64);
+    }
     for i in 0..sim.chars.len() {
         if (i == idx) != !honor {
             continue;
@@ -488,7 +515,7 @@ fn burst_init(sim: &mut Sim, idx: usize) {
             if !tag::is_stellar(ai.attack_tag) {
                 return 0.0;
             }
-            if !sim.mod_active(idx, BURST_LOVE_KEY) {
+            if !sim.mod_active(idx, LOVE_BONUS_KEY) {
                 return 0.0;
             }
             T::BURSTLOVESTELLAR[char_talent(sim, idx, 2)]
@@ -527,6 +554,10 @@ fn burst_init(sim: &mut Sim, idx: usize) {
         if !sealed(sim, idx) {
             return;
         }
+        if sim.f < sim.ivar(idx, NEXT_UNSEAL_HIT_VAR) {
+            return;
+        }
+        sim.set_var(idx, NEXT_UNSEAL_HIT_VAR, (sim.f + LOVE_UNSEAL_HIT_ICD) as f64);
         burst_unseal_points(sim, idx, 2.0);
     });
 }
@@ -646,6 +677,13 @@ fn c2_init(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].cons < 2 {
         return;
     }
+    // Honor N4 can lose C2 between its second hit and its stellar finisher.
+    // Converted finishers have no ICD tag, but keep the spear's strike type.
+    sim.chars[idx].on_snapshot = Some(Rc::new(move |sim, ai, _| {
+        if ai.icd_tag == icd_tag::ANASTASYA_HONOR_NA || (ai.strike_type == StrikeType::Pierce && tag::is_stellar_direct(ai.attack_tag)) {
+            ai.mult *= 1.0 + c2_mult_bonus(sim, idx);
+        }
+    }));
     for ci in 0..sim.chars.len() {
         let amount: AttackFn = Box::new(move |sim, _ci, info: &AttackInfo, _tkey, _is_enemy| {
             if !tag::is_stellar(info.attack_tag) {
@@ -734,19 +772,42 @@ fn c6_init(sim: &mut Sim, idx: usize) {
     });
 }
 
+// N5 does not stall the next action. Model its observed extension of
+// Honor and C2 once per landed spear, independent of target count.
+fn honor_n5_contact(idx: usize) -> AttackCallback {
+    let mut landed = false;
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if landed || !cb.target_is_enemy || sim.active != idx {
+            return;
+        }
+        landed = true;
+        sim.extend_status(idx, SKILL_HOLD_KEY, 2);
+        sim.extend_status(idx, C2_HONOR_KEY, 2);
+    }))
+}
+
 fn attack_honor_queue_hits(sim: &mut Sim, idx: usize, ai: &AttackInfo, nc: usize, marks: &[i32], elapsed: i32) {
     let t = char_talent(sim, idx, 1);
-    let c2mb = c2_mult_bonus(sim, idx);
     let ap = sim.pat_circle_fan_on_player(Some(Point::new(0.0, -0.5)), 5.0, 180.0);
     for (i, &mark) in marks.iter().enumerate() {
         let delay = mark - elapsed;
         let mut ai = ai.clone();
-        if i == marks.len() - 1 {
-            let ssc = T::SKILLATTACKSSC[nc][t] * (1.0 + c2mb);
-            let ssw = T::SKILLATTACKSSW[nc][t] * (1.0 + c2mb);
+        // Cancelling N4/N5 removes hits. It cannot move the original finisher's
+        // Stellar conversion onto an earlier Cryo hit.
+        if i + 1 == ATTACK_HONOR_HITMARKS[nc].len() {
+            let ssc = T::SKILLATTACKSSC[nc][t];
+            let ssw = T::SKILLATTACKSSW[nc][t];
             to_stellar(sim, idx, &mut ai, ssc, ssw);
         }
-        sim.queue_attack(ai, ap.clone(), delay, delay, Vec::new());
+        // Sample C2 with the individual hit's ATK. A cancelled N4 can
+        // leave its last arrow in flight, even if it only fired once.
+        let snapshot = match (nc, marks.len(), i) {
+            (3, 1, 0) => N4_FIRST_RELEASE,
+            (3, 2, 1) => marks[0],
+            _ => delay,
+        };
+        let callbacks = if nc == 4 && sim.flags.enable_hitlag { vec![honor_n5_contact(idx)] } else { Vec::new() };
+        sim.queue_attack(ai, ap.clone(), snapshot, delay, callbacks);
     }
 }
 
@@ -757,13 +818,11 @@ fn attack_honor(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Res
     ai.icd_tag = icd_tag::ANASTASYA_HONOR_NA;
     ai.icd_group = icd_group::ANASTASYA_HONOR_NA;
     ai.strike_type = StrikeType::Pierce;
-    ai.mult = T::SKILLATTACK[nc][t] * (1.0 + c2_mult_bonus(sim, idx));
+    ai.mult = T::SKILLATTACK[nc][t];
     ai.hitlag_factor = 0.01;
     ai.hitlag_halt_frames = ATTACK_HONOR_HIT_HALT[nc] * 60.0;
     ai.durability = 25.0;
-    if nc == 4 {
-        ai.is_deployable = true;
-    }
+    ai.is_deployable = nc == 4;
 
     let mut marks: Vec<i32> = ATTACK_HONOR_HITMARKS[nc].to_vec();
     let atk_spd = sim.stat(idx, ATK_SPD);
@@ -771,13 +830,19 @@ fn attack_honor(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Res
     // the first strike marker, independently of damage or target count.
     // Never transfer a pending strike into a later burst.
     let cut = *params.get("cut").unwrap_or(&-1);
-    let trimmed = if (nc == 4 || nc == 3) && (cut == 1 || cut == 2) {
+    // A skill can interrupt N2 after its first Cryo hit as well.
+    let trimmed = if (nc == 1 && cut == 1) || (matches!(nc, 3 | 4) && matches!(cut, 1 | 2)) {
         marks.truncate(cut as usize);
         Some(cut)
     } else {
         None
     };
-    let mut queue_after = marks[marks.len() - 1];
+    let swap_in_flight = nc == 3 && trimmed.is_some();
+    let mut queue_after = match (nc, trimmed) {
+        (3, Some(1)) => N4_FIRST_RELEASE,
+        (3, Some(2)) => marks[0],
+        _ => marks[marks.len() - 1],
+    };
     // probe is always nil: creditOnStart is false and the OldHonor/OldVideo
     // overrides never apply.
     let c6_cut0 = cut == 0 && nc == 4 && sim.mod_active(idx, C6_HONOR_READY_KEY);
@@ -790,6 +855,9 @@ fn attack_honor(sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Res
         let m = marks.clone();
         Frames::Dynamic(Rc::new(move |sim: &Sim, next: Action| {
             if let Some(cut) = trimmed {
+                if swap_in_flight && next == Action::Swap {
+                    return queue_after;
+                }
                 if next == Action::Skill || next == Action::Burst {
                     return m[cut as usize - 1];
                 }
@@ -877,6 +945,7 @@ fn skill_tap(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.queue_char_task(
         idx,
         Box::new(move |sim| {
+            a1_on_skill(sim, idx, TAP_MEDAL_DURATION);
             let mut ai = AttackInfo::new(idx, "Skill (Tap)", tag::ELEMENTAL_ART, Element::Cryo);
             ai.icd_tag = icd_tag::NONE;
             ai.icd_group = icd_group::DEFAULT;
@@ -885,7 +954,7 @@ fn skill_tap(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
             ai.mult = T::SKILLTAP[char_talent(sim, idx, 1)];
             let ap = sim.pat_circle_on_player(None, 6.0);
             sim.queue_attack(ai, ap, 0, 0, vec![particle_cb(idx)]);
-            sim.queue_char_task(idx, Box::new(move |sim| skill_ticker(sim, idx, src)), SKILL_FIRST_TICK_DELAY);
+            sim.queue_char_task(idx, Box::new(move |sim| skill_ticker(sim, idx, src)), SKILL_FIRST_TICK_DELAY - CROWN_WINDUP);
         }),
         SKILL_TAP_HITMARK,
     );
@@ -897,7 +966,6 @@ fn skill_tap(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 
     sim.set_cd_with_delay(idx, Action::Skill, 15 * 60, 14);
 
-    a1_on_skill(sim, idx);
     c2_on_skill_love(sim, idx);
     c6_on_skill_love(sim, idx);
 
@@ -911,7 +979,7 @@ fn skill_hold(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
     sim.queue_char_task(
         idx,
         Box::new(move |sim| {
-            a1_on_skill(sim, idx);
+            a1_on_skill(sim, idx, 20 * 60);
             clear_doom(sim);
             sim.delete_mod(idx, SKILL_TAP_KEY);
             sim.delete_mod(idx, BURST_HONOR_KEY);
@@ -942,6 +1010,9 @@ fn skill_hold(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 fn skill_triumph(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+    // Returning with Triumph ends the extra crown strikes. The party
+    // damage bonus and the paused skill lifetime still run to expiry.
+    sim.delete_mod(idx, BURST_CROWN_KEY);
     let t = char_talent(sim, idx, 2);
     let mut ai = AttackInfo::new(idx, "Triumph", tag::DIRECT_STELLAR_CONDUCT, Element::Cryo);
     ai.ignore_def_percent = 1.0;
@@ -1053,6 +1124,8 @@ fn burst_love(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
             let ap = sim.pat_box_on_player(Some(Point::new(0.0, -5.0)), 14.0, 12.0);
             sim.queue_attack(ai, ap, 0, 0, Vec::new());
             pause_blessing(sim, idx, SKILL_TAP_KEY, BURST_LOVE_KEY, LOVE_DURATION);
+            sim.add_status(idx, BURST_CROWN_KEY, LOVE_DURATION, false);
+            sim.add_status(idx, LOVE_BONUS_KEY, LOVE_BONUS_DURATION, true);
             sim.set_var(idx, BURST_LOVE_TO_SEAL_VAR, 1.0);
         }),
         BURST_HITMARK,

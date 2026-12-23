@@ -639,14 +639,17 @@ fn new_bough(s: &mut Sim, g: G) {
     let i = g.i;
     let (atk_n, em_n) = (0.03 + 0.01 * g.r, 15.0 + 5.0 * g.r);
     let (atk_rad, dmg_rad) = (0.045 + 0.015 * g.r, 0.06 + 0.02 * g.r);
-    let (n, seq, seq_atk) = (var(0), var(0), var(0.0));
+    let n = var(0);
+    let proc = var((0, 0.0, 0.0));
     on_own(s, g, EV_SKILL, &g.key("newbough-skill"), move |s| st(s, i, "newbough-skill", 720));
     on_hit(s, g, &g.key("newbough-verdant"), move |s, _, ae| {
         if !on(s, i, "newbough-skill") {
             return;
         }
-        if seq.get() != 0 && ae.attack_sequence == seq.get() {
-            ae.snapshot.stats[ATKP] += seq_atk.get();
+        let (seq, atk, em) = proc.get();
+        if seq != 0 && ae.attack_sequence == seq {
+            ae.snapshot.stats[ATKP] += atk;
+            ae.snapshot.stats[EM] += em;
             return;
         }
         if on(s, i, "newbough-icd") {
@@ -656,9 +659,11 @@ fn new_bough(s: &mut Sim, g: G) {
         stack(s, i, BUFF, &n, 3);
         let t = ae.info.attack_tag;
         if before < 3 && (!tag::is_reaction(t) || tag::is_direct(t)) {
-            seq.set(ae.attack_sequence);
-            seq_atk.set(if radiance(s, i) { atk_rad } else { atk_n });
-            ae.snapshot.stats[ATKP] += seq_atk.get();
+            // All targets of the triggering hit get the same new stack.
+            let (atk, em) = if radiance(s, i) { (atk_rad, 0.0) } else { (atk_n, em_n) };
+            proc.set((ae.attack_sequence, atk, em));
+            ae.snapshot.stats[ATKP] += atk;
+            ae.snapshot.stats[EM] += em;
         }
         let live = n.clone();
         stat_fn(s, i, BUFF, 360, NO_STAT, move |s| {

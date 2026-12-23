@@ -474,6 +474,7 @@ pub struct EvalAction {
 
 pub struct StatusEntry {
     pub expiry: i32,
+    event_idx: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1115,8 +1116,7 @@ impl Sim {
 
     // ---- global statuses ----
     pub fn status_add(&mut self, key: &str, dur: i32) {
-        let expiry = if dur < 0 { -1 } else { self.f + dur };
-        self.statuses.insert(key.to_string(), StatusEntry { expiry });
+        self.add_core_status(key, dur);
     }
     pub fn status_duration(&self, key: &str) -> i32 {
         match self.statuses.get(key) {
@@ -1126,7 +1126,7 @@ impl Sim {
         }
     }
     pub fn status_delete(&mut self, key: &str) {
-        self.statuses.remove(key);
+        self.delete_core_status(key);
     }
 
     // ---- constructs ----
@@ -1612,47 +1612,17 @@ impl Sim {
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Cooldown(amount), "cd");
     }
     pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {
-        let expiry = if dur < 0 { -1 } else { self.f + dur };
-        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
-            m.expiry = expiry;
-            m.extension = 0;
-            m.hitlag = hitlag;
-            m.kind = EnemyModKind::Status;
-        } else {
-            self.enemies[e].mods.push(EnemyMod {
-                key: key.to_string(),
-                hitlag,
-                expiry,
-                extension: 0,
-                event_idx: crate::log::NO_LOG,
-                kind: EnemyModKind::Status,
-            });
-        }
+        self.upsert_enemy_mod(e, key, dur, hitlag, EnemyModKind::Status);
     }
     pub fn enemy_status_active(&self, e: usize, key: &str) -> bool {
         let f = self.f;
         self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > f || m.exp() == -1))
     }
     pub fn delete_enemy_status(&mut self, e: usize, key: &str) {
-        self.enemies[e].mods.retain(|m| m.key != key);
+        self.delete_enemy_mod(e, key);
     }
     pub fn add_enemy_def_mod(&mut self, e: usize, key: &str, value: f64, dur: i32, hitlag: bool) {
-        let expiry = if dur < 0 { -1 } else { self.f + dur };
-        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
-            m.expiry = expiry;
-            m.extension = 0;
-            m.hitlag = hitlag;
-            m.kind = EnemyModKind::Def { value };
-        } else {
-            self.enemies[e].mods.push(EnemyMod {
-                key: key.to_string(),
-                hitlag,
-                expiry,
-                extension: 0,
-                event_idx: crate::log::NO_LOG,
-                kind: EnemyModKind::Def { value },
-            });
-        }
+        self.upsert_enemy_mod(e, key, dur, hitlag, EnemyModKind::Def { value });
     }
     pub fn emit(&mut self, ev: Event) {
         // Gear counts reactions on gadgets too; everything else only looks at enemies.
@@ -1869,7 +1839,6 @@ impl Sim {
                     self.log_w(eidx, "overwrite", true);
                     self.log_w(eidx, "key", key);
                     self.log_w(eidx, "expiry", expiry);
-                    self.log_set_ended(eidx, expiry);
                     self.log_set_ended(old_event, expiry);
                     event_idx = old_event;
                     let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
@@ -1939,6 +1908,8 @@ impl Sim {
             if m.key == key && m.active(f) {
                 if m.expiry != -1 {
                     m.extension += ext;
+                    let (event, expiry, total) = (m.event_idx, m.exp(), m.extension);
+                    self.log_mod_extension(idx as i32, event, key, ext, expiry, total);
                 }
                 return true;
             }
@@ -1947,39 +1918,45 @@ impl Sim {
     }
 
     pub fn add_enemy_resist_mod(&mut self, e: usize, key: &str, ele: Element, value: f64, dur: i32, hitlag: bool) {
+        self.upsert_enemy_mod(e, key, dur, hitlag, EnemyModKind::Resist { ele, value });
+    }
+    fn upsert_enemy_mod(&mut self, e: usize, key: &str, dur: i32, hitlag: bool, kind: EnemyModKind) {
         let expiry = if dur < 0 { -1 } else { self.f + dur };
-        let target = self.enemies[e].key;
-        let existed = self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > self.f || m.exp() == -1));
-        let old_event = self.enemies[e].mods.iter().find(|m| m.key == key).map(|m| m.event_idx);
-        let event_idx = if self.debug {
-            let msg = if existed { "enemy mod refreshed" } else { "enemy mod added" };
-            let idx = self.log_new("status", -1, msg);
-            self.log_w(idx, "overwrite", existed);
-            self.log_w(idx, "key", key);
-            self.log_w(idx, "expiry", expiry);
-            self.log_w(idx, "target", target);
-            self.log_w(idx, "ele", ele.name());
-            self.log_w(idx, "value", value);
-            self.log_set_ended(idx, expiry);
-            idx
-        } else {
-            crate::log::NO_LOG
-        };
-        if existed {
-            if let Some(old) = old_event {
-                if old != crate::log::NO_LOG { self.log_set_ended(old, expiry); }
+        let pos = self.enemies[e].mods.iter().position(|m| m.key == key);
+        let mut event_idx = crate::log::NO_LOG;
+        if self.debug {
+            let previous = pos.map(|i| &self.enemies[e].mods[i])
+                .filter(|m| m.exp() == -1 || m.exp() > self.f)
+                .map(|m| m.event_idx);
+            let msg = match (&kind, previous.is_some()) {
+                (EnemyModKind::Status, false) => "status mod added",
+                (EnemyModKind::Status, true) => "status mod refreshed",
+                (_, false) => "enemy mod added",
+                (_, true) => "enemy mod refreshed",
+            };
+            let event = self.log_new("status", -1, msg);
+            self.log_w(event, "overwrite", previous.is_some());
+            self.log_w(event, "key", key);
+            self.log_w(event, "expiry", expiry);
+            self.log_w(event, "target", self.enemies[e].key);
+            match &kind {
+                EnemyModKind::Resist { ele, value } => {
+                    self.log_w(event, "ele", ele.name());
+                    self.log_w(event, "value", *value);
+                }
+                EnemyModKind::Def { value } => self.log_w(event, "value", *value),
+                EnemyModKind::Status => {}
             }
+            event_idx = previous.unwrap_or(event);
+            self.log_set_ended(event_idx, expiry);
         }
-        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
+        if let Some(i) = pos {
+            let m = &mut self.enemies[e].mods[i];
             m.expiry = expiry;
             m.extension = 0;
             m.hitlag = hitlag;
-            m.kind = EnemyModKind::Resist { ele, value };
-            if existed && event_idx != crate::log::NO_LOG {
-                m.event_idx = old_event.unwrap_or(event_idx);
-            } else {
-                m.event_idx = event_idx;
-            }
+            m.kind = kind;
+            m.event_idx = event_idx;
         } else {
             self.enemies[e].mods.push(EnemyMod {
                 key: key.to_string(),
@@ -1987,7 +1964,7 @@ impl Sim {
                 expiry,
                 extension: 0,
                 event_idx,
-                kind: EnemyModKind::Resist { ele, value },
+                kind,
             });
         }
     }
@@ -2491,6 +2468,11 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
+        // A swap is checked against the incoming character. A fallen active
+        // character must still be able to leave the field.
+        if action != Action::Swap && self.chars[idx].hp_ratio <= 0.0 {
+            return (false, Failure::CharacterDeceased);
+        }
         if let Some(k) = &self.chars[idx].kit {
             if let Some(res) = k.action_ready(self, idx, action, params) {
                 return res;
@@ -2680,7 +2662,22 @@ impl Sim {
             self.ani = None;
         }
     }
+    pub(crate) fn skip_at_zero_hp(&mut self, idx: usize, action: Action) -> bool {
+        if self.chars[idx].hp_ratio > 0.0 {
+            return false;
+        }
+        if self.debug {
+            let log = self.log_new("warning", idx as i32, "skipped action at zero HP");
+            self.log_w(log, "action", action.name());
+        }
+        true
+    }
+
     pub fn swap(&mut self, to: usize) {
+        // A swap has its own animation delay. Check again when it completes.
+        if self.skip_at_zero_hp(to, Action::Swap) {
+            return;
+        }
         let prev = self.active;
         self.active = to;
         let target_key = self.chars[to].key.clone();
@@ -2711,6 +2708,10 @@ impl Sim {
         let idx = self.active;
         let (ok, reason) = self.action_ready(idx, action, params);
         if !ok {
+            // Mualani also uses CharacterDeceased during a retryable attack cooldown.
+            if reason == Failure::CharacterDeceased && self.chars[idx].hp_ratio <= 0.0 {
+                return ReadyResult::Error("character is at zero HP".into());
+            }
             if reason == Failure::Unsupported {
                 return ReadyResult::Error(format!("{}: unsupported action {}", self.chars[idx].key, action.name()));
             }
@@ -2741,6 +2742,9 @@ impl Sim {
                     Some(i) => i,
                     None => return ReadyResult::Error(format!("character {char_key} not in team")),
                 };
+                if self.chars[to].hp_ratio <= 0.0 {
+                    return ReadyResult::Error("character is at zero HP".into());
+                }
                 if self.active == to {
                     return ReadyResult::NoOp;
                 }
@@ -2783,11 +2787,18 @@ impl Sim {
 
     pub fn exec_action(&mut self, action: Action, char_key: &str, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
+        // Kits can directly request an action without going through the script queue.
+        if action != Action::Swap && self.skip_at_zero_hp(idx, action) {
+            return Err("noop".into());
+        }
         if let Some(kit) = &self.chars[idx].kit {
             if let Some(result) = kit.next_queue_item_is_valid(self, idx, action) { result?; }
         }
         if self.airborne != AirborneSource::Grounded && !matches!(action, Action::HighPlunge | Action::LowPlunge) {
-            return Err("player must use low_plunge or high_plunge while airborne".into());
+            if action != Action::Swap || self.chars[idx].hp_ratio > 0.0 {
+                return Err("player must use low_plunge or high_plunge while airborne".into());
+            }
+            self.airborne = AirborneSource::Grounded;
         }
         match action {
             Action::Attack | Action::Skill | Action::Burst | Action::Aim | Action::Dash => {
@@ -2808,7 +2819,7 @@ impl Sim {
                 let to = self
                     .char_index_by_key(char_key)
                     .ok_or_else(|| format!("character {char_key} not in team"))?;
-                if self.active == to {
+                if self.active == to || self.skip_at_zero_hp(to, action) {
                     return Err("noop".into());
                 }
                 if self.swap_cd > 0 {
@@ -3135,7 +3146,7 @@ fn generate_rand_subs(r: &axis_gcsl::parser::RandomSubstats, rng: &mut GoRand) -
 }
 
 fn enemy_from_config(t: &TargetConfig, key: i32) -> Result<Enemy, String> {
-    let mut res = [0.0; 10];
+    let mut res = t.resist.map(Option::unwrap_or_default);
     let mut hp = t.hp;
     let mut freeze_resist = t.freeze_resist;
     let mut particle_drops: Option<&'static [axis_data::MonsterHpDrop]> = None;
@@ -3147,9 +3158,8 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Result<Enemy, String> {
         if name == "dummy" {
             hp = t.hp_override.unwrap_or(562949953421311.0);
             for e in [Element::Electro, Element::Cryo, Element::Hydro, Element::Physical, Element::Pyro, Element::Geo, Element::Dendro, Element::Anemo] {
-                res[e as usize] = 0.1 + t.resist[e as usize];
+                res[e as usize] += 0.1;
             }
-            freeze_resist = t.freeze_resist_override.unwrap_or(0.0);
             particle_drops = None;
         } else {
             let m = axis_data::monster(name).ok_or_else(|| format!("invalid target name `{name}`"))?;
@@ -3167,7 +3177,7 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Result<Enemy, String> {
                 (Element::Physical, 7),
             ];
             for (e, idx) in eles {
-                res[e as usize] = m.resist[idx] + t.resist[e as usize];
+                res[e as usize] += m.resist[idx];
             }
             freeze_resist = t.freeze_resist_override.unwrap_or(m.freeze_resist);
             particle_drops = if t.particle_drop_threshold > 0.0 {
@@ -3177,10 +3187,6 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Result<Enemy, String> {
             } else {
                 Some(&[])
             };
-        }
-    } else {
-        for i in 0..10 {
-            res[i] = t.resist[i];
         }
     }
 
@@ -3392,18 +3398,18 @@ impl Sim {
         self.add_gadget(g);
         idx
     }
-    /// Go `Gadget.Kill`: dead first, then the kill hook.
+    /// Go's gadget list still includes the gadget during OnKill, just as on expiry.
     pub fn kill_gadget(&mut self, g: usize) {
         if !self.gadgets[g].alive {
             return;
         }
-        self.gadgets[g].alive = false;
         let key = self.gadgets[g].key;
         if let Some(cb) = self.gadgets[g].on_kill.take() {
             cb(self, key);
         } else if self.gadgets[g].kind == 1 {
             self.explode_core(g, "dendro core killed");
         }
+        self.gadgets[g].alive = false;
     }
     pub fn gadget_index_by_key(&self, key: i32) -> Option<usize> {
         self.gadgets.iter().position(|g| g.key == key)
@@ -3597,19 +3603,39 @@ impl Sim {
     }
     pub fn add_core_status(&mut self, key: &str, dur: i32) {
         let expiry = if dur < 0 { -1 } else { self.f + dur };
-        self.statuses.insert(key.to_string(), StatusEntry { expiry });
+        // A refresh updates the original interval. Its own event is instantaneous.
+        let previous = self.statuses.get(key)
+            .filter(|s| s.expiry == -1 || s.expiry > self.f)
+            .map(|s| s.event_idx);
+        let msg = if previous.is_some() { "status refreshed" } else { "status added" };
+        let event = self.log_new("status", -1, msg);
+        self.log_w(event, "key", key);
+        self.log_w(event, "expiry", expiry);
+        let event_idx = previous.unwrap_or(event);
+        self.log_set_ended(event_idx, expiry);
+        self.statuses.insert(key.to_string(), StatusEntry { expiry, event_idx });
     }
     pub fn extend_core_status(&mut self, key: &str, frames: i32) {
         let f = self.f;
         if let Some(s) = self.statuses.get_mut(key).filter(|s| s.expiry > f) {
             s.expiry += frames;
+            let (event_idx, expiry) = (s.event_idx, s.expiry);
+            self.log_set_ended(event_idx, expiry);
+            let event = self.log_new("status", -1, "status extended");
+            self.log_w(event, "key", key);
+            self.log_w(event, "amt", frames);
+            self.log_w(event, "expiry", expiry);
         }
     }
     pub fn core_status_active(&self, key: &str) -> bool {
         self.statuses.get(key).map(|s| s.expiry == -1 || s.expiry > self.f).unwrap_or(false)
     }
     pub fn delete_core_status(&mut self, key: &str) {
-        self.statuses.remove(key);
+        if let Some(s) = self.statuses.remove(key) {
+            if s.expiry == -1 || s.expiry > self.f {
+                self.log_set_ended(s.event_idx, self.f);
+            }
+        }
     }
     pub fn add_pre_dmg_hook(&mut self, key: &str, hook: PreDmgHook) {
         for slot in self.pre_dmg_hooks.iter_mut() {

@@ -1,0 +1,416 @@
+time	actor	ability	damage	inferred_crit
+2.46	odette	Adagio: Phantom Night Dancers	7340	1
+3.06	odette	Coda at Dawn's Tolling	3019	0
+3.21	odette	Coda at Dawn's Tolling	10826	1
+3.33	odette	Coda at Dawn's Tolling	10826	1
+3.93	odette	Coda at Dawn's Tolling (Stellar-Conduct)	474141	1
+4.71	odette	"Plume" Dance Move	5051	1
+4.71	odette	"Plume" Dance Move (Stellar-Conduct)	37021	1
+6.00	anastasya	Skill (Tap)	20605	1
+6.54	odette	"Wing" Dance Move	1922	0
+6.54	odette	"Wing" Dance Move (Stellar-Conduct)	17221	0
+7.20	anastasya	Triumph (C6) (Stellar-Conduct)	1166082	1
+7.29	sandrone	Prism Shot	3624	1
+7.59	sandrone	Prism Shot (Stellar-Conduct)	51363	1
+7.86	sandrone	Sweeping Fire	5942	1
+8.22	sandrone	Sweeping Fire	5942	1
+8.37	anastasya	Skill (DoT)	3299	0
+8.49	anastasya	Skill (DoT) (Stellar-Conduct)	22628	0
+8.55	sandrone	Sweeping Fire	5942	1
+8.64	odette	"Plume" Dance Move	6015	1
+8.64	odette	"Plume" Dance Move (Stellar-Conduct)	64009	1
+8.85	sandrone	Sweeping Fire	5942	1
+8.91	sandrone	Condensed Beam (Stellar-Conduct)	326564	1
+9.21	sandrone	Sweeping Fire	5942	1
+9.54	sandrone	Sweeping Fire	5942	1
+9.87	sandrone	Condensed Beam (Stellar-Conduct)	342204	1
+9.87	sandrone	Sweeping Fire	5942	1
+10.20	sandrone	Sweeping Fire	5942	1
+10.35	anastasya	Skill (DoT)	3373	0
+10.44	odette	"Wing" Dance Move	1965	0
+10.44	odette	"Wing" Dance Move (Stellar-Conduct)	19635	0
+10.47	anastasya	Skill (DoT) (Stellar-Conduct)	24625	0
+10.53	sandrone	Sweeping Fire	6075	1
+10.83	sandrone	Condensed Beam (Stellar-Conduct)	389418	1
+10.86	sandrone	Sweeping Fire	6075	1
+11.22	sandrone	Sweeping Fire	6075	1
+11.55	sandrone	Sweeping Fire	6075	1
+11.82	sandrone	Condensed Beam (Stellar-Conduct)	389418	1
+11.88	sandrone	Sweeping Fire	6075	1
+12.18	sandrone	Sweeping Fire	6075	1
+12.36	anastasya	Skill (DoT)	12590	1
+12.48	anastasya	Skill (DoT) (Stellar-Conduct)	114076	1
+12.51	odette	"Plume" Dance Move	6150	1
+12.51	odette	"Plume" Dance Move (Stellar-Conduct)	69657	1
+12.51	sandrone	Sweeping Fire	6075	1
+12.78	sandrone	Condensed Beam (Stellar-Conduct)	389418	1
+12.87	sandrone	Sweeping Fire	6075	1
+13.23	sandrone	Sweeping Fire	6075	1
+13.53	sandrone	Sweeping Fire	6075	1
+13.77	sandrone	Condensed Beam (Stellar-Conduct)	389418	1
+13.86	sandrone	Sweeping Fire	6075	1
+14.16	sandrone	Sweeping Fire	6075	1
+14.34	odette	"Wing" Dance Move	7300	1
+14.34	odette	"Wing" Dance Move (Stellar-Conduct)	70948	1
+14.34	anastasya	Skill (DoT)	3348	0
+14.46	anastasya	Skill (DoT) (Stellar-Conduct)	21392	0
+14.55	sandrone	Prism Shot	3705	1
+14.91	sandrone	Prism Shot (Stellar-Conduct)	253450	1
+15.12	sandrone	Sweeping Fire	6031	1
+15.48	sandrone	Sweeping Fire	6031	1
+15.81	sandrone	Sweeping Fire	6031	1
+16.11	sandrone	Sweeping Fire	6031	1
+16.17	sandrone	Condensed Beam (Stellar-Conduct)	345774	1
+16.32	anastasya	Skill (DoT)	12498	1
+16.44	odette	"Plume" Dance Move	6105	1
+16.44	odette	"Plume" Dance Move (Stellar-Conduct)	67774	1
+16.44	anastasya	Skill (DoT) (Stellar-Conduct)	110993	1
+16.47	sandrone	Sweeping Fire	6031	1
+16.83	sandrone	Sweeping Fire	6031	1
+17.13	sandrone	Sweeping Fire	6031	1
+17.16	sandrone	Condensed Beam (Stellar-Conduct)	362333	1
+17.49	sandrone	Sweeping Fire	6031	1
+17.82	sandrone	Sweeping Fire	6031	1
+18.09	sandrone	Condensed Beam (Stellar-Conduct)	378893	1
+18.12	sandrone	Sweeping Fire	6031	1
+18.24	odette	"Wing" Dance Move	7407	1
+18.24	odette	"Wing" Dance Move (Stellar-Conduct)	85538	1
+18.30	anastasya	Skill (DoT)	12682	1
+18.42	anastasya	Skill (DoT) (Stellar-Conduct)	117159	1
+18.48	sandrone	Sweeping Fire	6119	1
+18.81	sandrone	Sweeping Fire	6119	1
+19.11	sandrone	Condensed Beam (Stellar-Conduct)	399943	1
+19.14	sandrone	Sweeping Fire	6119	1
+19.47	sandrone	Sweeping Fire	6119	1
+19.83	sandrone	Sweeping Fire	6119	1
+20.07	sandrone	Condensed Beam (Stellar-Conduct)	399943	1
+20.16	sandrone	Sweeping Fire	6119	1
+20.34	odette	"Plume" Dance Move	6195	1
+20.34	odette	"Plume" Dance Move (Stellar-Conduct)	71539	1
+20.34	anastasya	Skill (DoT)	3397	0
+20.40	anastasya	Skill (DoT) (Stellar-Conduct)	25291	0
+20.49	sandrone	Sweeping Fire	6119	1
+20.85	sandrone	Sweeping Fire	6119	1
+21.03	sandrone	Condensed Beam (Stellar-Conduct)	399943	1
+21.18	sandrone	Sweeping Fire	6119	1
+21.48	sandrone	Sweeping Fire	6119	1
+22.11	odette	"Wing" Dance Move	6599	1
+22.11	odette	"Wing" Dance Move (Stellar-Conduct)	48772	1
+22.29	anastasya	Skill (DoT)	12590	1
+22.41	anastasya	Skill (DoT) (Stellar-Conduct)	21987	0
+23.67	odette	Adagio: Phantom Night Dancers	13508	1
+24.24	odette	Coda at Dawn's Tolling	3409	0
+24.27	anastasya	Skill (DoT)	12590	1
+24.39	anastasya	Skill (DoT) (Stellar-Conduct)	16710	0
+24.42	odette	Coda at Dawn's Tolling	12758	1
+24.54	odette	Coda at Dawn's Tolling	12758	1
+25.08	odette	Coda at Dawn's Tolling (Stellar-Conduct)	909857	1
+25.89	odette	"Plume" Dance Move	5940	1
+25.89	odette	"Plume" Dance Move (Stellar-Conduct)	66209	1
+25.89	anastasya	Skill (Tap)	6229	0
+26.25	anastasya	Skill (DoT)	3373	0
+26.34	anastasya	Skill (DoT) (Stellar-Conduct)	21547	0
+27.72	odette	"Wing" Dance Move	7354	1
+27.72	odette	"Wing" Dance Move (Stellar-Conduct)	79495	1
+28.05	anastasya	To the New World	39423	1
+28.29	anastasya	Skill (DoT)	12590	1
+28.38	anastasya	Skill (DoT) (Stellar-Conduct)	26982	0
+28.59	anastasya	Burst (DoT) (Stellar-Conduct)	8994	0
+29.07	anastasya	Triumph (C6) (Stellar-Conduct)	1521686	1
+29.22	sandrone	Prism Shot	4130	1
+29.52	sandrone	Prism Shot (Stellar-Conduct)	69485	1
+29.82	odette	"Plume" Dance Move	6762	1
+29.82	odette	"Plume" Dance Move (Stellar-Conduct)	86650	1
+29.85	sandrone	Sweeping Fire	6773	1
+30.18	sandrone	Sweeping Fire	6822	1
+30.33	anastasya	Skill (DoT)	3397	0
+30.45	anastasya	Skill (DoT) (Stellar-Conduct)	130465	1
+30.54	sandrone	Sweeping Fire	6822	1
+30.69	anastasya	Burst (DoT) (Stellar-Conduct)	9387	0
+30.84	sandrone	Sweeping Fire	6822	1
+30.90	sandrone	Condensed Beam (Stellar-Conduct)	430466	1
+31.20	sandrone	Sweeping Fire	6822	1
+31.53	sandrone	Sweeping Fire	6822	1
+31.62	odette	"Wing" Dance Move	8145	1
+31.62	odette	"Wing" Dance Move (Stellar-Conduct)	106406	1
+31.86	sandrone	Condensed Beam (Stellar-Conduct)	450339	1
+31.86	sandrone	Sweeping Fire	6822	1
+32.19	sandrone	Sweeping Fire	6822	1
+32.37	anastasya	Skill (DoT)	12682	1
+32.46	anastasya	Skill (DoT) (Stellar-Conduct)	28163	0
+32.52	sandrone	Sweeping Fire	6822	1
+32.70	anastasya	Burst (DoT) (Stellar-Conduct)	9387	0
+32.82	sandrone	Condensed Beam (Stellar-Conduct)	470212	1
+32.85	sandrone	Sweeping Fire	6822	1
+33.18	sandrone	Sweeping Fire	6822	1
+33.54	sandrone	Sweeping Fire	6822	1
+33.69	odette	"Plume" Dance Move	1747	0
+33.69	odette	"Plume" Dance Move (Stellar-Conduct)	20235	0
+33.78	sandrone	Condensed Beam (Stellar-Conduct)	470212	1
+33.84	sandrone	Sweeping Fire	6773	1
+34.17	sandrone	Sweeping Fire	6773	1
+34.38	anastasya	Skill (DoT)	3373	0
+34.47	anastasya	Skill (DoT) (Stellar-Conduct)	27422	0
+34.50	sandrone	Sweeping Fire	6773	1
+34.71	anastasya	Burst (DoT) (Stellar-Conduct)	42344	1
+34.74	sandrone	Condensed Beam (Stellar-Conduct)	457838	1
+34.89	sandrone	Sweeping Fire	6773	1
+35.19	sandrone	Sweeping Fire	6773	1
+35.55	odette	"Wing" Dance Move	8086	1
+35.55	odette	"Wing" Dance Move (Stellar-Conduct)	103606	1
+35.55	sandrone	Sweeping Fire	6773	1
+35.76	sandrone	Condensed Beam (Stellar-Conduct)	457838	1
+35.85	sandrone	Sweeping Fire	6773	1
+36.12	sandrone	Sweeping Fire	6773	1
+36.42	anastasya	Skill (DoT)	12590	1
+36.51	anastasya	Skill (DoT) (Stellar-Conduct)	24783	0
+36.75	anastasya	Burst (DoT) (Stellar-Conduct)	38269	1
+37.59	odette	"Plume" Dance Move	6762	1
+37.59	odette	"Plume" Dance Move (Stellar-Conduct)	77121	1
+38.16	sandrone	Bombardment	11863	1
+38.34	sandrone	Bombardment	11863	1
+38.46	anastasya	Skill (DoT)	12498	1
+38.55	anastasya	Skill (DoT) (Stellar-Conduct)	24114	0
+38.55	sandrone	Bombardment	11863	1
+38.76	anastasya	Burst (DoT) (Stellar-Conduct)	37235	1
+39.00	sandrone	Convective Inhibition Ray (Stellar-Conduct)	1391496	1
+39.42	odette	"Wing" Dance Move	8027	1
+39.42	odette	"Wing" Dance Move (Stellar-Conduct)	89720	1
+40.47	anastasya	Skill (DoT)	12498	1
+40.56	anastasya	Skill (DoT) (Stellar-Conduct)	111706	1
+40.83	anastasya	Burst (DoT) (Stellar-Conduct)	37235	1
+41.49	odette	"Plume" Dance Move	1849	0
+41.49	odette	"Plume" Dance Move (Stellar-Conduct)	18322	0
+42.51	anastasya	Skill (DoT)	3506	0
+42.57	anastasya	Skill (DoT) (Stellar-Conduct)	116970	1
+42.81	anastasya	Burst (DoT) (Stellar-Conduct)	38990	1
+43.32	odette	"Wing" Dance Move	7840	1
+43.32	odette	"Wing" Dance Move (Stellar-Conduct)	70305	1
+44.49	anastasya	Skill (DoT)	13823	1
+44.49	anastasya	Triumph (Stellar-Conduct)	934966	1
+44.67	anastasya	Skill (DoT) (Stellar-Conduct)	30455	0
+44.82	anastasya	Skill (Tap)	6840	0
+45.78	anastasya	Triumph (C6) (Stellar-Conduct)	1360450	1
+46.21	odette	Adagio: Phantom Night Dancers	18184	1
+46.77	odette	Coda at Dawn's Tolling	16125	1
+46.92	odette	Coda at Dawn's Tolling	16125	1
+47.04	odette	Coda at Dawn's Tolling	4137	0
+47.22	anastasya	Skill (DoT)	14026	1
+47.31	anastasya	Skill (DoT) (Stellar-Conduct)	22157	0
+47.58	odette	Coda at Dawn's Tolling (Stellar-Conduct)	1321358	1
+48.39	odette	"Plume" Dance Move	6819	1
+48.39	odette	"Plume" Dance Move (Stellar-Conduct)	89184	1
+48.69	sandrone	Prism Shot	4192	1
+48.96	sandrone	Prism Shot (Stellar-Conduct)	59411	1
+49.20	anastasya	Skill (DoT)	3758	0
+49.29	anastasya	Skill (DoT) (Stellar-Conduct)	23476	0
+49.32	sandrone	Sweeping Fire	6874	1
+49.65	sandrone	Sweeping Fire	6874	1
+50.01	sandrone	Sweeping Fire	6874	1
+50.22	odette	"Wing" Dance Move	8407	1
+50.22	odette	"Wing" Dance Move (Stellar-Conduct)	106321	1
+50.34	sandrone	Condensed Beam (Stellar-Conduct)	396129	1
+50.34	sandrone	Sweeping Fire	6874	1
+50.70	sandrone	Sweeping Fire	6874	1
+51.00	sandrone	Sweeping Fire	6874	1
+51.18	anastasya	Skill (DoT)	14026	1
+51.27	anastasya	Skill (DoT) (Stellar-Conduct)	27972	0
+51.33	sandrone	Condensed Beam (Stellar-Conduct)	429593	1
+51.33	sandrone	Sweeping Fire	6874	1
+51.66	sandrone	Sweeping Fire	6874	1
+51.99	sandrone	Sweeping Fire	6874	1
+52.29	odette	"Plume" Dance Move	7031	1
+52.29	odette	"Plume" Dance Move (Stellar-Conduct)	81533	1
+52.29	sandrone	Condensed Beam (Stellar-Conduct)	449226	1
+52.32	sandrone	Sweeping Fire	6874	1
+52.68	sandrone	Sweeping Fire	6874	1
+53.01	sandrone	Sweeping Fire	6874	1
+53.13	anastasya	Skill (DoT)	14026	1
+53.25	anastasya	Skill (DoT) (Stellar-Conduct)	129578	1
+53.28	sandrone	Condensed Beam (Stellar-Conduct)	449226	1
+53.34	sandrone	Sweeping Fire	6874	1
+53.67	sandrone	Sweeping Fire	6824	1
+54.00	sandrone	Sweeping Fire	6824	1
+54.09	odette	"Wing" Dance Move	2230	0
+54.09	odette	"Wing" Dance Move (Stellar-Conduct)	22378	0
+54.24	sandrone	Condensed Beam (Stellar-Conduct)	437405	1
+54.33	sandrone	Sweeping Fire	6824	1
+54.69	sandrone	Sweeping Fire	6824	1
+55.02	sandrone	Sweeping Fire	6824	1
+55.14	anastasya	Skill (DoT)	13924	1
+55.26	anastasya	Skill (DoT) (Stellar-Conduct)	126168	1
+55.26	sandrone	Condensed Beam (Stellar-Conduct)	437405	1
+55.35	sandrone	Sweeping Fire	6824	1
+55.59	sandrone	Sweeping Fire	6824	1
+56.07	sandrone	Prism Shot	4161	1
+56.19	odette	"Plume" Dance Move	1865	0
+56.19	odette	"Plume" Dance Move (Stellar-Conduct)	18715	0
+56.34	sandrone	Prism Shot (Stellar-Conduct)	292590	1
+56.67	sandrone	Sweeping Fire	6824	1
+57.00	sandrone	Sweeping Fire	6824	1
+57.15	anastasya	Skill (DoT)	13924	1
+57.24	anastasya	Skill (DoT) (Stellar-Conduct)	126168	1
+57.33	sandrone	Sweeping Fire	6874	1
+57.66	sandrone	Sweeping Fire	6874	1
+57.69	sandrone	Condensed Beam (Stellar-Conduct)	409959	1
+57.99	sandrone	Sweeping Fire	6874	1
+58.02	odette	"Wing" Dance Move	8407	1
+58.02	odette	"Wing" Dance Move (Stellar-Conduct)	97488	1
+58.32	sandrone	Sweeping Fire	6874	1
+58.65	sandrone	Condensed Beam (Stellar-Conduct)	429593	1
+58.65	sandrone	Sweeping Fire	6874	1
+59.01	sandrone	Sweeping Fire	6874	1
+59.13	anastasya	Skill (DoT)	14026	1
+59.22	anastasya	Skill (DoT) (Stellar-Conduct)	27972	0
+59.31	sandrone	Sweeping Fire	6874	1
+59.61	sandrone	Condensed Beam (Stellar-Conduct)	449226	1
+59.67	sandrone	Sweeping Fire	6874	1
+60.00	sandrone	Sweeping Fire	6874	1
+60.09	odette	"Plume" Dance Move	7031	1
+60.09	odette	"Plume" Dance Move (Stellar-Conduct)	81533	1
+60.33	sandrone	Sweeping Fire	6874	1
+60.60	sandrone	Condensed Beam (Stellar-Conduct)	449226	1
+60.63	sandrone	Sweeping Fire	6874	1
+60.99	sandrone	Sweeping Fire	6874	1
+61.11	anastasya	Skill (DoT)	14026	1
+61.20	anastasya	Skill (DoT) (Stellar-Conduct)	27235	0
+61.32	sandrone	Sweeping Fire	6824	1
+61.59	sandrone	Condensed Beam (Stellar-Conduct)	437405	1
+61.65	sandrone	Sweeping Fire	6824	1
+61.92	odette	"Wing" Dance Move	1965	0
+61.92	odette	"Wing" Dance Move (Stellar-Conduct)	19635	0
+61.98	sandrone	Sweeping Fire	6075	1
+62.34	sandrone	Sweeping Fire	6075	1
+62.55	sandrone	Condensed Beam (Stellar-Conduct)	389418	1
+62.64	sandrone	Sweeping Fire	6075	1
+62.82	sandrone	Sweeping Fire	6075	1
+63.09	anastasya	Skill (DoT)	12590	1
+63.18	anastasya	Skill (DoT) (Stellar-Conduct)	21987	0
+63.99	odette	"Plume" Dance Move	6150	1
+63.99	odette	"Plume" Dance Move (Stellar-Conduct)	60986	1
+64.89	odette	Adagio: Phantom Night Dancers	14388	1
+65.10	anastasya	Skill (DoT)	12498	1
+65.16	anastasya	Skill (DoT) (Stellar-Conduct)	16258	0
+67.08	odette	Presto: Bluebird Finale (Slash)	12118	1
+67.08	anastasya	Skill (DoT)	3156	0
+67.14	odette	Coda at Dawn's Tolling	11859	1
+67.17	anastasya	Skill (DoT) (Stellar-Conduct)	68602	1
+67.29	odette	Coda at Dawn's Tolling	3307	0
+67.41	odette	Coda at Dawn's Tolling	11859	1
+67.44	odette	Presto: Bluebird Finale (Slash)	3379	0
+67.59	odette	Presto: Bluebird Finale (Slash)	3379	0
+67.71	odette	Presto: Bluebird Finale (Final)	5222	0
+68.01	odette	Coda at Dawn's Tolling (Stellar-Conduct)	223011	0
+69.03	anastasya	Skill (DoT)	11122	1
+69.06	odette	"Plume" Dance Move	5444	1
+69.06	odette	"Plume" Dance Move (Stellar-Conduct)	67256	1
+69.12	anastasya	Skill (DoT) (Stellar-Conduct)	17521	0
+69.24	anastasya	Skill (Tap)	22743	1
+70.89	odette	"Wing" Dance Move	1922	0
+70.89	odette	"Wing" Dance Move (Stellar-Conduct)	21187	0
+71.34	anastasya	To the New World	10331	0
+71.58	anastasya	Skill (DoT)	3299	0
+71.64	anastasya	Skill (DoT) (Stellar-Conduct)	24794	0
+71.88	anastasya	Burst (DoT) (Stellar-Conduct)	8264	0
+72.75	anastasya	Triumph (C6) (Stellar-Conduct)	1398306	1
+72.78	sandrone	Prism Shot	4040	1
+72.96	odette	"Plume" Dance Move	6812	1
+72.96	odette	"Plume" Dance Move (Stellar-Conduct)	92907	1
+73.11	sandrone	Prism Shot (Stellar-Conduct)	71363	1
+73.47	sandrone	Sweeping Fire	6822	1
+73.62	anastasya	Skill (DoT)	12682	1
+73.71	anastasya	Skill (DoT) (Stellar-Conduct)	130465	1
+73.80	sandrone	Sweeping Fire	6822	1
+73.95	anastasya	Burst (DoT) (Stellar-Conduct)	43488	1
+74.13	sandrone	Sweeping Fire	6822	1
+74.46	sandrone	Sweeping Fire	6822	1
+74.49	sandrone	Condensed Beam (Stellar-Conduct)	430466	1
+74.79	odette	"Wing" Dance Move	8145	1
+74.79	odette	"Wing" Dance Move (Stellar-Conduct)	122788	1
+74.79	sandrone	Sweeping Fire	6822	1
+75.15	sandrone	Sweeping Fire	6822	1
+75.45	sandrone	Condensed Beam (Stellar-Conduct)	450339	1
+75.45	sandrone	Sweeping Fire	6822	1
+75.63	anastasya	Skill (DoT)	12682	1
+75.72	anastasya	Skill (DoT) (Stellar-Conduct)	130465	1
+75.78	sandrone	Sweeping Fire	6822	1
+75.96	anastasya	Burst (DoT) (Stellar-Conduct)	9387	0
+76.14	sandrone	Sweeping Fire	6822	1
+76.44	sandrone	Condensed Beam (Stellar-Conduct)	470212	1
+76.44	sandrone	Sweeping Fire	6822	1
+76.80	sandrone	Sweeping Fire	6773	1
+76.86	odette	"Plume" Dance Move	6762	1
+76.86	odette	"Plume" Dance Move (Stellar-Conduct)	99991	1
+77.13	sandrone	Sweeping Fire	6773	1
+77.40	sandrone	Condensed Beam (Stellar-Conduct)	457838	1
+77.49	sandrone	Sweeping Fire	6773	1
+77.67	anastasya	Skill (DoT)	12590	1
+77.76	anastasya	Skill (DoT) (Stellar-Conduct)	127032	1
+77.79	sandrone	Sweeping Fire	6773	1
+78.00	anastasya	Burst (DoT) (Stellar-Conduct)	42344	1
+78.12	sandrone	Sweeping Fire	6773	1
+78.39	sandrone	Condensed Beam (Stellar-Conduct)	457838	1
+78.45	sandrone	Sweeping Fire	6773	1
+78.69	odette	"Wing" Dance Move	8086	1
+78.69	odette	"Wing" Dance Move (Stellar-Conduct)	119557	1
+78.78	sandrone	Sweeping Fire	6773	1
+79.14	sandrone	Sweeping Fire	6773	1
+79.35	sandrone	Condensed Beam (Stellar-Conduct)	457838	1
+79.47	sandrone	Sweeping Fire	6773	1
+79.65	anastasya	Skill (DoT)	12590	1
+79.74	sandrone	Sweeping Fire	6773	1
+79.77	anastasya	Skill (DoT) (Stellar-Conduct)	114809	1
+80.01	anastasya	Burst (DoT) (Stellar-Conduct)	38269	1
+80.76	odette	"Plume" Dance Move	1734	0
+80.76	odette	"Plume" Dance Move (Stellar-Conduct)	20569	0
+81.72	anastasya	Skill (DoT)	12590	1
+81.78	sandrone	Bombardment	11950	1
+81.81	anastasya	Skill (DoT) (Stellar-Conduct)	24783	0
+81.96	sandrone	Bombardment	11950	1
+82.05	anastasya	Burst (DoT) (Stellar-Conduct)	38269	1
+82.14	sandrone	Bombardment	11950	1
+82.59	odette	"Wing" Dance Move	8086	1
+82.59	odette	"Wing" Dance Move (Stellar-Conduct)	108163	1
+82.59	sandrone	Convective Inhibition Ray (Stellar-Conduct)	1430149	1
+83.73	anastasya	Skill (DoT)	12590	1
+83.85	anastasya	Skill (DoT) (Stellar-Conduct)	114809	1
+84.03	anastasya	Burst (DoT) (Stellar-Conduct)	8261	0
+84.54	anastasya	Triumph (Stellar-Conduct)	868840	1
+84.66	odette	"Plume" Dance Move	1709	0
+84.66	odette	"Plume" Dance Move (Stellar-Conduct)	19458	0
+85.77	anastasya	Skill (DoT)	12406	1
+85.86	sandrone	Prism Shot	4070	1
+85.89	anastasya	Skill (DoT) (Stellar-Conduct)	108603	1
+86.19	sandrone	Prism Shot (Stellar-Conduct)	65729	1
+86.49	sandrone	Sweeping Fire	6674	1
+86.85	sandrone	Sweeping Fire	6674	1
+87.18	sandrone	Sweeping Fire	6674	1
+87.51	sandrone	Sweeping Fire	6674	1
+87.54	sandrone	Condensed Beam (Stellar-Conduct)	346551	1
+87.78	anastasya	Skill (DoT)	3323	0
+87.84	sandrone	Sweeping Fire	6674	1
+87.87	anastasya	Skill (DoT) (Stellar-Conduct)	97042	1
+88.17	sandrone	Sweeping Fire	6674	1
+88.50	sandrone	Condensed Beam (Stellar-Conduct)	362550	1
+88.50	sandrone	Sweeping Fire	6674	1
+88.83	sandrone	Sweeping Fire	6822	1
+89.22	sandrone	Sweeping Fire	6822	1
+89.49	sandrone	Condensed Beam (Stellar-Conduct)	410997	1
+89.49	sandrone	Sweeping Fire	6822	1
+89.79	anastasya	Skill (DoT)	12682	1
+89.85	sandrone	Sweeping Fire	6822	1
+89.88	anastasya	Skill (DoT) (Stellar-Conduct)	105360	1
+90.18	sandrone	Sweeping Fire	5454	1
+90.45	sandrone	Condensed Beam (Stellar-Conduct)	339717	1
+90.51	sandrone	Sweeping Fire	5454	1
+90.84	sandrone	Sweeping Fire	5454	1
+91.17	sandrone	Sweeping Fire	5454	1
+91.44	sandrone	Condensed Beam (Stellar-Conduct)	313776	1
+91.50	sandrone	Sweeping Fire	5454	1
+91.77	anastasya	Skill (DoT)	3202	0
+91.83	anastasya	Skill (DoT) (Stellar-Conduct)	21438	0
+91.83	sandrone	Sweeping Fire	5454	1
+92.19	sandrone	Sweeping Fire	5454	1
+92.40	sandrone	Condensed Beam (Stellar-Conduct)	313776	1
+92.52	sandrone	Sweeping Fire	5336	1
+92.76	sandrone	Sweeping Fire	5336	1

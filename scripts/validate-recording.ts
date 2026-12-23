@@ -512,7 +512,17 @@ export function withPreviousObserver(
     options.timing === false
       ? { oldTiming: true, oldICD: true, oldHonor: true, oldAnchor: true }
       : ablation(options.precision ?? {})
-  return fn(offline({ ...probe, ...experiment }))
+  return fn(
+    offline({
+      oldHorn: true,
+      oldPlume: true,
+      oldAnchorContact: true,
+      oldHonorHits: true,
+      oldHonorSwap: true,
+      ...probe,
+      ...experiment,
+    }),
+  )
 }
 
 export function audit(iterations = 160) {

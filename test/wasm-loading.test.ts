@@ -8,6 +8,7 @@ import { engineDir } from '../lib/axis.ts'
 import { rustWasmRuntime, wasmRuntime } from '../lib/wasm.ts'
 import { createAppServer } from '../server.ts'
 import { createWasmClient } from '../ui/src/engine/wasm-client.ts'
+import { combatRegressions } from './combat-regressions.ts'
 
 test('WASM-only server needs no native program, serves verified assets lazily and rejects stale URLs', async () => {
   const root = mkdtempSync(join(tmpdir(), 'axis-browser-'))
@@ -131,7 +132,7 @@ test('split WASM reuses matching parts and retires superseded workers only after
 })
 
 test.skipIf(!existsSync(join(engineDir(), 'rust-wasm.json')))(
-  'Rust WASM server serves verified assets without glue and module runs version/panel/replay',
+  'Rust WASM serves verified assets and runs panel, combat regressions and batch statistics',
   async () => {
     const root = mkdtempSync(join(tmpdir(), 'axis-rust-browser-'))
     const server = createAppServer({ engineRoot: root, wasmRust: true })
@@ -158,7 +159,7 @@ test.skipIf(!existsSync(join(engineDir(), 'rust-wasm.json')))(
       writeFileSync(join(root, 'axis-rust.wasm.br'), 'corrupt')
       assert.equal((await get('br')).status, 404)
 
-      // Instantiate the fetched Rust WASM bytes and call version + panel directly.
+      // Use the actual module served by the app for all calls.
       const { instance } = await WebAssembly.instantiate(rawBytes, {})
       const ex = instance.exports as any
       const enc = new TextEncoder()
@@ -183,9 +184,18 @@ test.skipIf(!existsSync(join(engineDir(), 'rust-wasm.json')))(
       const cfg = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/01.txt'), 'utf8')
       const panel = call('panel', cfg)
       assert.equal(panel.character_details.length, 4)
+      for (const scenario of combatRegressions) {
+        scenario.check(call('replay', scenario.config, BigInt(scenario.seed)))
+      }
+      const bloom = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/03.txt'), 'utf8')
+      const stats = call('batch', bloom).statistics
+      assert.equal(stats.iterations, 160)
+      // Reactions count on trigger, even if the last projectiles land after the simulation.
+      assert.ok(Math.abs(stats.source_reactions[2].sources.hyperbloom.mean * stats.iterations - 7075) < 1e-8)
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()))
       rmSync(root, { recursive: true, force: true })
     }
   },
+  60_000,
 )

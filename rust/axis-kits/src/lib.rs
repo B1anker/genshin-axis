@@ -1160,14 +1160,13 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
             gear::sets::init(&mut sim, i, &set_key, count);
         }
     }
-    // starting energy: default full; start_energy param not supported yet
-    for i in 0..sim.chars.len() {
-        let e = *sim.chars[i].params.get("start_energy").unwrap_or(&0);
-        if e > 0 {
-            sim.chars[i].energy = (e as f64).min(sim.chars[i].energy_max);
-        } else {
-            sim.chars[i].energy = sim.chars[i].energy_max;
-        }
+    // Only an omitted value starts full. The planner explicitly sets zero for
+    // empty starts, including when different teammates start at different levels.
+    for c in &mut sim.chars {
+        c.energy = match c.params.get("start_energy") {
+            Some(&value) => (value as f64).clamp(0.0, c.energy_max),
+            None => c.energy_max,
+        };
     }
     sim.setup_resonance();
     sim.tracing = tracing;

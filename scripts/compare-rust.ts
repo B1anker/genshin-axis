@@ -1,4 +1,4 @@
-// Differential gate for the Phase 0 Rust prototype against the Go Axis engine.
+// Differential gate for Rust against the Go Axis engine.
 // Compares panel, replay traces/damage logs and batch summaries for fixed seeds.
 import { execFile } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -6,14 +6,17 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { effectWindows } from '../lib/effects.ts'
 import { parseSample } from '../lib/sample.ts'
 import { damageFormula } from '../public/hit-formula.ts'
+import { parsePartyFromConfig } from './compare-engines.ts'
+import { parseSeeds, replayField } from './rust-replay.ts'
 
 const exec = promisify(execFile)
 const root = resolve(import.meta.dir, '..')
 const args = process.argv.slice(2)
 const inputPath = args.includes('--input') ? args[args.indexOf('--input') + 1] : join(root, 'docs/engine/inputs/01.txt')
-const seeds = (args.includes('--seeds') ? args[args.indexOf('--seeds') + 1] : '1,2,3,42,160').split(',').map(Number)
+const seeds = parseSeeds(args.includes('--seeds') ? args[args.indexOf('--seeds') + 1] : '1,2,3,42,160')
 const skipBatch = args.includes('--skip-batch')
 const skipReplayMetadata = args.includes('--skip-replay-metadata')
 const allow = args.includes('--max-rel') ? Number(args[args.indexOf('--max-rel') + 1]) : 1e-9
@@ -24,6 +27,8 @@ const rustPath = args.includes('--rust-bin')
   ? resolve(args[args.indexOf('--rust-bin') + 1])
   : (process.env.AXIS_RUST_BIN ?? join(engineDir(), rustBin))
 const config = await readFile(inputPath, 'utf8')
+const effectTeam = args.includes('--check-effects') ? parsePartyFromConfig(config) : null
+if (effectTeam && !effectTeam.length) throw Error('Cannot check timeline effects without party metadata')
 const maxFailures: string[] = []
 
 class Mismatch extends Error {}
@@ -98,25 +103,24 @@ function cooldownRows(trace: any) {
     .map((e: any) => ({ frame: e.frame, char_index: e.char_index, msg: e.msg, logs: e.logs }))
 }
 
-function sampleTeam(trace: any) {
-  return (trace.character_details ?? []).map((c: any) => ({
-    id: c.name,
-    name: c.name,
-    element: c.element,
-    level: c.level,
-    cons: c.cons ?? 0,
-    weapon: c.weapon?.name,
-    refine: c.weapon?.refine,
-    weaponLevel: c.weapon?.level,
-    sets: Object.keys(c.sets ?? {}),
-    talents: [c.talents?.attack, c.talents?.skill, c.talents?.burst],
-  }))
-}
-
 function energyRows(trace: any) {
   return (trace.logs ?? [])
     .filter((e: any) => e.event === 'energy')
     .map((e: any) => ({ frame: e.frame, char_index: e.char_index, msg: e.msg, ...e.logs }))
+}
+
+function timelineEffects(trace: any) {
+  // Go may enumerate simultaneous resistance debuffs in any order. Retain the
+  // full interval, source, recipient, target, description and duplicate rows.
+  return effectWindows(trace, effectTeam, trace.frames).sort(
+    (a, b) =>
+      a.start - b.start ||
+      a.key.localeCompare(b.key) ||
+      a.source - b.source ||
+      a.recipient - b.recipient ||
+      a.target - b.target ||
+      a.end - b.end,
+  )
 }
 
 function damageRows(trace: any) {
@@ -174,6 +178,13 @@ for (const seed of seeds) {
   try {
     const go = await run(goBin, 'replay', seed)
     const ru = await run(rustPath, 'replay', seed)
+    for (const trace of [go, ru]) {
+      if (String(trace.seed) !== String(seed)) throw new Mismatch(`expected seed ${seed}, got ${trace.seed}`)
+    }
+    const gh = damageRows(go)
+    const rh = damageRows(ru)
+    if (!gh.length) throw new Mismatch('go replay has no damage logs')
+    compare('logs', gh, rh, `replay[${seed}].hits`)
     const replayKeys = [
       'frames',
       'initial_character',
@@ -187,12 +198,8 @@ for (const seed of seeds) {
       replayKeys.push('auras', 'enemies', 'decisions', 'statMods', 'players', 'bursts')
     }
     for (const key of replayKeys) {
-      compare('replay', go[key], ru[key], `replay[${seed}].${key}`)
+      compare('replay', replayField(go, key), replayField(ru, key), `replay[${seed}].${key}`)
     }
-    const gh = damageRows(go)
-    const rh = damageRows(ru)
-    if (!gh.length) throw new Mismatch('go replay has no damage logs')
-    compare('logs', gh, rh, `replay[${seed}].hits`)
     // UI replay pipeline: parseSample + hit sources/effects + damage formula.
     const gteam = teamFromDetails(go)
     const rteam = teamFromDetails(ru)
@@ -200,11 +207,18 @@ for (const seed of seeds) {
     const rsample = parseSample(ru, rteam)
     compare('sample', gsample.actions, rsample.actions, `replay[${seed}].sample.actions`)
     compare('sample', gsample.hits, rsample.hits, `replay[${seed}].sample.hits`)
+    if (effectTeam) {
+      const windows = timelineEffects(ru)
+      compare('effects', timelineEffects(go), windows, `replay[${seed}].effectWindows`)
+      console.log(`PASS effects seed ${seed}: ${windows.length} windows`)
+    }
     const names = gteam.map((c: any) => c.name)
     for (let i = 0; i < rsample.hits.length; i++) {
       const formula = damageFormula(rsample.hits[i], names)
-      if (Math.abs(formula.delta) >= 1e-6) {
-        throw new Mismatch(`replay[${seed}].formula[${i}]: delta ${formula.delta}`)
+      if (formula.status !== 'match' || !Number.isFinite(formula.delta) || Math.abs(formula.delta) >= 1e-6) {
+        throw new Mismatch(
+          `replay[${seed}].formula[${i}]: ${formula.status}, delta ${formula.delta}, ${formula.limits.join(' ')}`,
+        )
       }
     }
     // Energy and cooldown log streams (particle, recovery, drain, CD transitions).
@@ -254,7 +268,7 @@ if (!skipBatch) {
 
 console.log(`max numeric difference: ${maxDiff}`)
 if (maxFailures.length) {
-  console.error(`${maxFailures.length} comparison(s) failed`)
+  console.error(`${maxFailures.length} comparison(s) failed for ${inputPath}\n${maxFailures.slice(0, 5).join('\n')}`)
   process.exit(1)
 }
 console.log('Rust prototype matches Go Axis for', inputPath)

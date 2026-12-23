@@ -35,7 +35,7 @@ test('达妮卡协同只在前台有效命中时出手，响应期和冷却各�
     let ready = 0
     for (const { frame } of normals) {
       if (id === 'barbara' || frame < ready) continue
-      expected.push(frame + 10)
+      expected.push(frame + 7)
       ready = frame + 15 + 90
     }
     const actual = hits.filter((h) => h.msg === 'Skill (Coordinated)').map((h) => h.frame)
@@ -53,10 +53,10 @@ test('直接星超导按前台攻击处理，协同尚未就绪时不补发', ()
     const contacts = hits.filter((h) => h.msg === 'Skill (Coordinated)').map((h) => h.frame)
     if (delay === 84) {
       assert.ok(stellar - start >= 100 && stellar - start < 105)
-      assert.deepEqual(contacts, [start + 10])
+      assert.deepEqual(contacts, [start + 7])
     } else {
       assert.ok(stellar - start > 105)
-      assert.deepEqual(contacts, [start + 10, stellar + 10])
+      assert.deepEqual(contacts, [start + 7, stellar + 10])
     }
   }
 })

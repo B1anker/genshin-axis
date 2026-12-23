@@ -388,7 +388,10 @@ impl CharacterKit for KinichKit {
             Action::Skill => {
                 if sim.ns_has_blessing(idx) {
                     if sim.ns_points(idx) != sim.chars[idx].nightsoul_max {
-                        return Err("cannot use Scalespiker Cannon without full Nightsoul points".into());
+                        return Err(format!(
+                            "kinich: Cannot use Scalespiker Cannon with {} Nightsoul points, should be {}",
+                            sim.ns_points(idx), sim.chars[idx].nightsoul_max
+                        ));
                     }
                     let mut hold = (*params.get("hold").unwrap_or(&0)).clamp(0, 181);
                     let travel = *params.get("travel").unwrap_or(&12);

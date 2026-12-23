@@ -1,5 +1,5 @@
 // BV1eZhd6fEGv, P12. Reconstructed totals apply only to this offline replay.
-const base = `options duration=122 iteration=160 workers=2 swap_delay=10;
+export const swirlOpening = `options duration=122 iteration=160 workers=2 swap_delay=10;
 target lvl=110 resist=0.1 freeze_resist=0 pos=0,1.5 radius=0.75;
 odette char lvl=90/90 cons=0 talent=1,10,6 +params=[start_energy=0];
 odette add weapon="silverlight" refine=5 lvl=90/90;
@@ -103,7 +103,7 @@ export const cases = [
     id: 'swirl',
     url: 'https://www.bilibili.com/video/BV1eZhd6fEGv/?p=12',
     fps: 30,
-    config: base + rotation,
+    config: swirlOpening + rotation,
     warmupFrames,
     duration: 120,
     reportedDps: 184528,

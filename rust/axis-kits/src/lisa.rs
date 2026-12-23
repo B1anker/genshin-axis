@@ -122,6 +122,11 @@ impl CharacterKit for LisaKit {
     fn action(&mut self, s: &mut Sim, i: usize, action: Action, p: &Params) -> Acted {
         Ok(match action {
             Action::Attack => {
+                // Isolated shots 1.65s apart are both N1. Allow a full
+                // second of idle after recovery before restarting the string.
+                if s.anim_state == AnimState::Idle && s.f - s.current_state_start() >= 60 {
+                    s.chars[i].normal_counter = 0;
+                }
                 let n = s.chars[i].normal_counter as usize;
                 let mut ai = attack_info(i, format!("Normal {n}"), tag::NORMAL, Element::Electro, T::ATTACK[n][char_talent(s, i, 0)]);
                 ai.icd_tag = icd_tag::LISA_ELECTRO;

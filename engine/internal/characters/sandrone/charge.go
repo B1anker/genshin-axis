@@ -13,12 +13,16 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
+const (
+	sweepInterval = 20
+	sweepTravel   = 10
+)
+
 var (
-	chargeEndFrames      []int
-	chargeFirstTick      = 18
-	overdriveFirstTick   = 21
-	sweepingFireTickRate = []int{24, 18, 25, 15, 18, 24, 18, 18, 22, 18, 18, 24, 18, 18, 24, 18, 18, 24, 18, 18, 24, 18, 18, 24}
-	beamTickRate         = 60
+	chargeEndFrames    []int
+	chargeFirstTick    = 18
+	overdriveFirstTick = 21
+	beamTickRate       = 60
 )
 
 func init() {
@@ -40,7 +44,6 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		windup = 25
 	}
 
-	c.currSweepingFireTick = 0
 	c.caLength = 0
 
 	frames, ok := p["frames"]
@@ -116,6 +119,22 @@ func (c *char) sweepingFireTicker(src int) {
 		return
 	}
 
+	c.sweepingFire(0)
+	// A full Decode commits the last round before the transition to
+	// Overdrive. Approximate its travel with the other cannon shots.
+	c.Core.Tasks.Add(func() {
+		if c.caSrc != src || c.currFagio != stateDecoding {
+			return
+		}
+		if c.decode >= maxDecode {
+			c.sweepingFire(sweepTravel)
+		} else {
+			c.Core.Tasks.Add(func() { c.sweepingFireTicker(src) }, sweepTravel)
+		}
+	}, sweepInterval-sweepTravel)
+}
+
+func (c *char) sweepingFire(travel int) {
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Sweeping Fire",
@@ -135,12 +154,7 @@ func (c *char) sweepingFireTicker(src int) {
 		15,
 	)
 
-	c.Core.QueueAttack(ai, ap, 0, 0)
-
-	delay := sweepingFireTickRate[c.currSweepingFireTick]
-	c.currSweepingFireTick += 1
-	c.currSweepingFireTick %= len(sweepingFireTickRate)
-	c.Core.Tasks.Add(func() { c.sweepingFireTicker(src) }, delay)
+	c.Core.QueueAttack(ai, ap, 0, travel)
 }
 
 func (c *char) overdriveTicker(src int) {

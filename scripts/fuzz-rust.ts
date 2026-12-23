@@ -1,18 +1,15 @@
 // Randomized differential fuzzer: generates random 4-character teams (C0-C6,
 // random ascensions, weapons, artifact sets, single/multi targets, damage_mode,
 // and random action scripts) and replays them on Go Axis and Rust side by side.
-// Any diverging case is saved as a regression fixture under --out.
-// Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--jobs 8] [--out rust/fixtures/fuzz]
-import { execFile } from 'node:child_process'
+// --seed controls generated inputs. Combat uses trial + 1, or --legacy-inputs --replay-seed 1 for historical sweeps.
+// Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--legacy-inputs] [--replay-seed 1] [--jobs 8] [--out dir]
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { cpus, tmpdir } from 'node:os'
+import { cpus } from 'node:os'
 import { join } from 'node:path'
-import { promisify } from 'node:util'
 import { axisExecutable, engineDir } from '../lib/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
+import { compareCombat, replay } from './rust-replay.ts'
 
-const exec = promisify(execFile)
 const args = process.argv.slice(2)
 const take = (name: string) => {
   const i = args.indexOf(name)
@@ -21,8 +18,18 @@ const take = (name: string) => {
 const count = Number(take('--count') ?? 1000)
 const baseSeed = Number(take('--seed') ?? 20261222)
 const jobs = Number(take('--jobs') ?? cpus().length)
-const outDir = take('--out') ?? 'rust/fixtures/fuzz'
+const fixedSeed = take('--replay-seed')
+const legacyInputs = args.includes('--legacy-inputs')
+const outDir = take('--out') ?? join(engineDir(), 'fuzz')
 const maxSave = Number(take('--max-save') ?? 50)
+
+if (
+  ![count, baseSeed, jobs, maxSave, Number(fixedSeed ?? 1)].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+  !jobs ||
+  !count
+) {
+  throw new Error('Expected non-negative integer arguments and positive --count and --jobs')
+}
 
 const goBin = axisExecutable()
 const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
@@ -71,7 +78,10 @@ const ELE_STAT: Record<string, string> = {
 }
 
 function genConfig(trial: number): string {
-  const rand = mulberry32(baseSeed ^ Math.imul(trial + 1, 0x9e3779b1))
+  const seed = baseSeed ^ Math.imul(trial + 1, 0x9e3779b1)
+  const rand = mulberry32(seed)
+  // Keep the original teams, gear and actions reproducible for each trial.
+  const energyRoll = mulberry32(~seed)
   const pick = <T>(arr: T[]): T => arr[Math.floor(rand() * arr.length)]
   const int = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1))
 
@@ -127,8 +137,10 @@ function genConfig(trial: number): string {
     const t2 = int(1, 10)
     const t3 = int(1, 10)
     const startHp = rand() < 0.2 ? int(30, 80) : 100
+    const startEnergy =
+      legacyInputs || energyRoll() < 0.5 ? '' : `,start_energy=${[0, 0, 20, 45][Math.floor(energyRoll() * 4)]}`
     lines.push(
-      `${c.id} char lvl=${lvl}/${maxLvl} cons=${cons} talent=${t1},${t2},${t3} +params=[start_hp%=${startHp}];`,
+      `${c.id} char lvl=${lvl}/${maxLvl} cons=${cons} talent=${t1},${t2},${t3} +params=[start_hp%=${startHp}${startEnergy}];`,
     )
 
     const wPool = weaponsByType.get(c.weaponType)!
@@ -188,81 +200,13 @@ function genConfig(trial: number): string {
   return lines.join('\n') + '\n'
 }
 
-const near = (a: number, b: number) =>
-  Math.abs(a - b) <= 1e-6 || Math.abs(a - b) <= 1e-8 * Math.max(Math.abs(a), Math.abs(b))
-
-function diff(a: any, b: any, path: string): string | undefined {
-  if (typeof a === 'number' && typeof b === 'number') return near(a, b) ? undefined : `${path}: ${a} != ${b}`
-  if (Array.isArray(a) && Array.isArray(b)) {
-    for (let i = 0; i < Math.min(a.length, b.length); i++) {
-      const d = diff(a[i], b[i], `${path}[${i}]`)
-      if (d) return d
-    }
-    return a.length === b.length ? undefined : `${path}: length ${a.length} != ${b.length}`
-  }
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-      if (!(k in a) || !(k in b)) return `${path}.${k}: only in ${k in a ? 'Go' : 'Rust'}`
-      const d = diff(a[k], b[k], `${path}.${k}`)
-      if (d) return d
-    }
-    return undefined
-  }
-  return a === b ? undefined : `${path}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`
-}
-
-const logs = (t: any, event: string) =>
-  (t.logs ?? [])
-    .filter((e: any) => e.event === event)
-    .map((e: any) => ({ frame: e.frame, char: e.char_index, msg: e.msg, ...e.logs }))
-const damage = (t: any) =>
-  logs(t, 'damage')
-    .filter((r: any) => r.target > 0)
-    .map(({ frame, char, msg, target, ele, amp, cata, crit, damage }: any) => ({
-      at: `${frame} ${char} ${msg}`,
-      target,
-      ele,
-      amp,
-      cata,
-      crit,
-      damage,
-    }))
-
-async function replay(bin: string, config: string, seed: number) {
-  const dir = await mkdtemp(join(tmpdir(), 'axis-fuzz-'))
-  try {
-    await writeFile(join(dir, 'team.txt'), config)
-    await exec(bin, ['replay', String(seed)], { cwd: dir, timeout: 60000, maxBuffer: 64 * 1024 * 1024 })
-    return JSON.parse(await readFile(join(dir, 'trace.json'), 'utf8'))
-  } catch (e: any) {
-    const raw = String(e.stderr || e.stdout || e.message).trim()
-    return {
-      panic: raw.includes('simulation panic occured') || raw.includes('runtime/debug.Stack'),
-      error: raw.split('\n').slice(-3).join(' | '),
-    }
-  } finally {
-    await rm(dir, { recursive: true, force: true })
-  }
-}
-
-function check(go: any, ru: any): string | undefined {
-  if (go.panic && !ru.error) return undefined // Go engine bug (e.g. Dahlia A4 nil slice panic)
-  if (go.error && ru.error) return undefined
-  if (go.error || ru.error) return go.error ? `Go error only: ${go.error}` : `Rust error only: ${ru.error}`
-  const d =
-    diff(damage(go), damage(ru), 'hits') ??
-    diff(logs(go, 'energy'), logs(ru, 'energy'), 'energy') ??
-    diff(logs(go, 'cooldown'), logs(ru, 'cooldown'), 'cooldown')
-  if (d) return d
-  for (const k of ['frames', 'total_damage', 'dps', 'active']) {
-    const m = diff(go[k], ru[k], k)
-    if (m) return m
-  }
-}
-
 let next = 0
 let done = 0
-let failed = 0
+let matched = 0
+let rejected = 0
+let mismatches = 0
+let errors = 0
+let crashes = 0
 let saved = 0
 const t0 = performance.now()
 
@@ -271,11 +215,22 @@ await Promise.all(
     while (next < count) {
       const trial = next++
       const config = genConfig(trial)
-      const [go, ru] = await Promise.all([replay(goBin, config, 1), replay(rustBin, config, 1)])
-      const d = check(go, ru)
+      const seed = fixedSeed === undefined ? trial + 1 : Number(fixedSeed)
+      const [go, ru] = await Promise.all([replay(goBin, config, seed), replay(rustBin, config, seed)])
       done++
+      let d: string | undefined
+      if (go.kind === 'ok' && ru.kind === 'ok') {
+        d = compareCombat(go.trace, ru.trace)
+        if (d) mismatches++
+        else matched++
+      } else if (go.kind === 'rejected' && ru.kind === 'rejected' && go.reason === ru.reason) {
+        rejected++
+      } else {
+        if (go.kind === 'crash' || ru.kind === 'crash') crashes++
+        else errors++
+        d = `Go ${go.kind}: ${go.kind === 'ok' ? '' : go.reason} | Rust ${ru.kind}: ${ru.kind === 'ok' ? '' : ru.reason}`
+      }
       if (d) {
-        failed++
         const teamLine = config
           .split('\n')
           .filter((l) => l.includes(' char '))
@@ -284,15 +239,20 @@ await Promise.all(
         let fileNote = ''
         if (saved < maxSave) {
           mkdirSync(outDir, { recursive: true })
-          const path = join(outDir, `fuzz-${String(trial).padStart(4, '0')}.txt`)
-          writeFileSync(path, config)
-          saved++
-          fileNote = ` -> ${path}`
+          const path = join(outDir, `fuzz-${baseSeed}-${trial}-seed-${seed}.txt`)
+          try {
+            writeFileSync(path, config, { flag: 'wx' })
+            saved++
+            fileNote = ` -> ${path}`
+          } catch (e) {
+            if (e.code !== 'EEXIST') throw e
+            fileNote = ` (preserved existing ${path})`
+          }
         }
-        console.log(`FAIL #${trial} [${teamLine}]: ${d.slice(0, 260)}${fileNote}`)
+        console.log(`FAIL #${trial} input=${baseSeed} replay=${seed} [${teamLine}]: ${d.slice(0, 260)}${fileNote}`)
       } else if (done % 100 === 0) {
         const s = ((performance.now() - t0) / 1000).toFixed(1)
-        console.log(`... ${done}/${count} (${failed} failed, ${s}s)`)
+        console.log(`... ${done}/${count} (${mismatches + errors + crashes} failed, ${s}s)`)
       }
     }
   }),
@@ -300,6 +260,7 @@ await Promise.all(
 
 const elapsed = ((performance.now() - t0) / 1000).toFixed(1)
 console.log(
-  `\nFUZZ SUMMARY: ${count - failed}/${count} matched (${failed} failed, ${saved} saved to ${outDir}) in ${elapsed}s`,
+  `\nFUZZ SUMMARY: ${matched}/${count} matched, ${rejected} rejected, ${mismatches} mismatches, ${errors} errors, ${crashes} crashes. ` +
+    `Input seed ${baseSeed}, replay ${fixedSeed ?? 'trial + 1'}, ${saved} saved to ${outDir} in ${elapsed}s`,
 )
-process.exit(failed ? 1 : 0)
+process.exit(matched === 0 || mismatches + errors + crashes > 0 ? 1 : 0)

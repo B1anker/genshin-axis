@@ -197,6 +197,11 @@ func (t *Trace) record(c *core.Core) {
 // NewSample runs the same simulator as a batch worker. Only this instance owns
 // its recorder, and only a traced sample installs the additional hooks.
 func NewSample(cfg *info.ActionList, ev action.Evaluator, c *core.Core, record bool) (*Simulation, error) {
+	// Character initialization can apply enemy modifiers before the first tick.
+	// Record their targets and values on the original event, not just refreshes.
+	if record {
+		c.Combat.Tracing = true
+	}
 	s, err := New(cfg, ev, c)
 	if err != nil || !record {
 		return s, err
@@ -213,7 +218,6 @@ func NewSample(cfg *info.ActionList, ev action.Evaluator, c *core.Core, record b
 			t.Decisions = append(t.Decisions, decision{c.F, ch.Index(), cast, burstAt(ch, c.F, ready)})
 		}
 	}
-	c.Combat.Tracing = true
 	c.Events.Tracing = true
 	reaction.TraceAttacks(c)
 	s.Trace = t

@@ -9,9 +9,13 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-var chargeFrames []int
+var chargeFrames, infusedChargeFrames []int
 
 const chargeHitmark = 31
+
+// P12 shows two distinct pinions arriving together after each charged slash.
+// Approximate the flight at melee range. See examples/validation/stellar-windows.md.
+const chargePinionDelay = 48
 
 func init() {
 	// charge -> x
@@ -22,6 +26,8 @@ func init() {
 	chargeFrames[action.ActionDash] = chargeHitmark
 	chargeFrames[action.ActionJump] = chargeHitmark
 	chargeFrames[action.ActionSwap] = chargeHitmark
+	infusedChargeFrames = append([]int(nil), chargeFrames...)
+	infusedChargeFrames[action.ActionAttack] = 50 // CA -> N1: 50 + 6 hitlag + 13 - 31 = 38
 }
 
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
@@ -50,11 +56,19 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -0.1}, 2.8, 4.8)
 
 	c.Core.QueueAttack(ai, ap, chargeHitmark, chargeHitmark, cb)
+	table := chargeFrames
 	if c.StatusIsActive(skillKey) {
-		c.pinionAttack(30)
+		if probe := c.Core.Probe(); probe != nil && probe.OldVideo {
+			c.pinionAttack(30)
+		} else {
+			table = infusedChargeFrames
+			for range 2 {
+				c.pinionAttack(chargeHitmark + chargePinionDelay)
+			}
+		}
 	}
 	return action.Info{
-		Frames:          frames.NewAbilFunc(chargeFrames),
+		Frames:          frames.NewAbilFunc(table),
 		AnimationLength: chargeFrames[action.InvalidAction],
 		CanQueueAfter:   chargeHitmark,
 		State:           action.ChargeAttackState,

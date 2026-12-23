@@ -12,15 +12,23 @@ type char struct {
 	*tmpl.Character
 	danceDoubleSrc     int
 	danceDoubleNextAtk danceDoubleAttackType
+	danceDelay         [2]int
+	adagioPlumeAt      int
 	a1Src              int
 	a1StacksSelf       int
 	a1StacksOthers     int
 	c2Src              int
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
+	c.danceDelay = [2]int{112, 127}
+	// Optional measured intervals for the two alternating dance steps.
+	plume, wing := p.Params["plume_frames"], p.Params["wing_frames"]
+	if plume > 0 && plume <= danceDuration && wing > 0 && wing <= danceDuration {
+		c.danceDelay = [2]int{plume, wing}
+	}
 
 	c.EnergyMax = 60
 	c.NormalHitNum = normalHitNum

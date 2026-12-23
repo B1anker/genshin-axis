@@ -18,6 +18,8 @@ const (
 	c2Key = "vesna-c2"
 	c6Key = "vesna-c6"
 
+	c1FinalBladeKey = "vesna-c1-final-blade"
+
 	c6TransposeHitmark   = 30
 	c6SpiritBladeHitmark = 45
 	c6PinionHitmark      = 40
@@ -43,10 +45,16 @@ func (c *char) c1Init() {
 				return 0
 			}
 
-			if !c.StatusIsActive(skillKey) {
-				return 0
+			if c.StatusIsActive(skillKey) {
+				return 0.2
 			}
-			return 0.2
+			if ai.AttackTag == attacks.AttackTagDirectStellarSwirl && c.StatusIsActive(c1FinalBladeKey) {
+				switch ai.Abil {
+				case skillSpirit3Name + stellarSwirlText, skillSpirit3FinalName + stellarSwirlText:
+					return 0.2
+				}
+			}
+			return 0
 		},
 	})
 }
