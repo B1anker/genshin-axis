@@ -101,8 +101,11 @@ bun scripts/audit-rust-invariants.ts --stress 500 --seed 20261223 --jobs 2 --com
   stat modifiers for one character and simultaneous UI effect windows.
   These two comparisons retain all values, duplicate rows and frame bounds.
   Actions and hits stay in their original order.
-- The fuzzer uses trial index + 1 as its combat seed. Use `--replay-seed 1`
-  for old sweeps. Matching action rejections are counted separately, and
+- The fuzzer uses trial index + 1 as its combat seed. Starting energy is
+  independently sampled from omitted (full), 0, 20 and 45 without changing
+  the team or action sequence. Use `--legacy-inputs` to reproduce older
+  inputs and add `--replay-seed 1` for sweeps with a fixed combat seed.
+  Matching action rejections are counted separately, and
   an all-rejected run fails. Inspect saved inputs under `.engine/fuzz/`
   with `bun scripts/compare-rust.ts --input <file> --seeds <seed> --skip-batch`.
 - The independent audit covers A0/C0, A6/C0 and A6/C6 for every catalog

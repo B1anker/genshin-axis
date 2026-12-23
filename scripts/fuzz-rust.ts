@@ -1,8 +1,8 @@
 // Randomized differential fuzzer: generates random 4-character teams (C0-C6,
 // random ascensions, weapons, artifact sets, single/multi targets, damage_mode,
 // and random action scripts) and replays them on Go Axis and Rust side by side.
-// --seed controls generated inputs. Combat uses trial + 1, or --replay-seed 1 for historical sweeps.
-// Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--replay-seed 1] [--jobs 8] [--out dir]
+// --seed controls generated inputs. Combat uses trial + 1, or --legacy-inputs --replay-seed 1 for historical sweeps.
+// Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--legacy-inputs] [--replay-seed 1] [--jobs 8] [--out dir]
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { cpus } from 'node:os'
 import { join } from 'node:path'
@@ -19,6 +19,7 @@ const count = Number(take('--count') ?? 1000)
 const baseSeed = Number(take('--seed') ?? 20261222)
 const jobs = Number(take('--jobs') ?? cpus().length)
 const fixedSeed = take('--replay-seed')
+const legacyInputs = args.includes('--legacy-inputs')
 const outDir = take('--out') ?? join(engineDir(), 'fuzz')
 const maxSave = Number(take('--max-save') ?? 50)
 
@@ -77,7 +78,10 @@ const ELE_STAT: Record<string, string> = {
 }
 
 function genConfig(trial: number): string {
-  const rand = mulberry32(baseSeed ^ Math.imul(trial + 1, 0x9e3779b1))
+  const seed = baseSeed ^ Math.imul(trial + 1, 0x9e3779b1)
+  const rand = mulberry32(seed)
+  // Keep the original teams, gear and actions reproducible for each trial.
+  const energyRoll = mulberry32(~seed)
   const pick = <T>(arr: T[]): T => arr[Math.floor(rand() * arr.length)]
   const int = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1))
 
@@ -133,8 +137,10 @@ function genConfig(trial: number): string {
     const t2 = int(1, 10)
     const t3 = int(1, 10)
     const startHp = rand() < 0.2 ? int(30, 80) : 100
+    const startEnergy =
+      legacyInputs || energyRoll() < 0.5 ? '' : `,start_energy=${[0, 0, 20, 45][Math.floor(energyRoll() * 4)]}`
     lines.push(
-      `${c.id} char lvl=${lvl}/${maxLvl} cons=${cons} talent=${t1},${t2},${t3} +params=[start_hp%=${startHp}];`,
+      `${c.id} char lvl=${lvl}/${maxLvl} cons=${cons} talent=${t1},${t2},${t3} +params=[start_hp%=${startHp}${startEnergy}];`,
     )
 
     const wPool = weaponsByType.get(c.weaponType)!

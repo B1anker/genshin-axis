@@ -1,10 +1,16 @@
 import { expect, test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { axisExecutable } from '../lib/axis.ts'
 import { loadCases } from '../scripts/compare-engines.ts'
 import { replay } from '../scripts/rust-replay.ts'
+import { cases as danica } from '../scripts/validation/danica.ts'
+import { cases as ice } from '../scripts/validation/ice.ts'
+import { recorded as iceRecorded } from '../scripts/validation/recorded.ts'
+import { cases as swirl } from '../scripts/validation/swirl.ts'
+import { p12 } from '../scripts/validation/swirl-p12.ts'
 
 const root = join(import.meta.dir, '..')
 const rust = join(
@@ -351,6 +357,40 @@ for (const name of ['charlotte-team-c6-batch', 'freminet-freeze-c6-batch']) {
   )
 }
 
+function compareFixtures(files: string[], seeds: number[]) {
+  const total = files.length * seeds.length
+  const out = execFileSync(
+    'bun',
+    ['scripts/compare-rust-bulk.ts', '--seeds', seeds.join(','), '--jobs', '3', ...files],
+    { cwd: root, encoding: 'utf8', timeout: 120_000 },
+  )
+  expect(out.trim()).toBe(`${total}/${total} replays match`)
+}
+
+// Reuse the recording inputs directly so parity and field diagnostics cannot
+// silently drift to different rotations. Raiden's multi-character fuzz case
+// complements the isolated hitbox assertion in combat-regressions.ts.
+test.skipIf(!existsSync(rust))(
+  'Rust matches Go on recorded rotations and the multi-target Raiden burst charge',
+  () => {
+    const dir = mkdtempSync(join(tmpdir(), 'axis-recording-parity-'))
+    try {
+      const inputs = { danica: danica[0], ice: ice[0], 'ice-recorded': iceRecorded, swirl: swirl[0], 'swirl-p12': p12 }
+      const files = ['examples/validation/recording/team.txt', 'rust/fixtures/raiden-burst-charge.txt']
+      for (const [name, { config }] of Object.entries(inputs)) {
+        const file = join(dir, name + '.txt')
+        writeFileSync(file, config)
+        files.push(file)
+      }
+      expect(new Set(files.map((file) => readFileSync(resolve(root, file), 'utf8').trim())).size).toBe(7)
+      compareFixtures(files, [1, 2, 3])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  },
+  120_000,
+)
+
 test.skipIf(!existsSync(rust))(
   'Rust replays the historical fuzz corpus with explicit negative cases',
   async () => {
@@ -369,18 +409,7 @@ test.skipIf(!existsSync(rust))(
       .filter((file) => file.endsWith('.txt') && !rejected.has(file))
       .map((file) => join(dir, file))
     expect(files.length).toBeGreaterThanOrEqual(36)
-    const seeds = [1, 2, 3, 42, 160]
-    const total = files.length * seeds.length
-    const out = execFileSync(
-      'bun',
-      ['scripts/compare-rust-bulk.ts', '--seeds', seeds.join(','), '--jobs', '3', ...files],
-      {
-        cwd: root,
-        encoding: 'utf8',
-        timeout: 120_000,
-      },
-    )
-    expect(out.trim()).toBe(`${total}/${total} replays match`)
+    compareFixtures(files, [1, 2, 3, 42, 160])
   },
   120_000,
 )

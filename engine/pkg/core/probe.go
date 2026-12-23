@@ -20,6 +20,7 @@ type Probe struct {
 	OldHonorHits                                                     bool
 
 	// Single-factor timing experiments.
+	DelayOdetteTransfer                                                         bool
 	Dance                                                                       [2]int
 	FirstHorn, C6Delay, Advance, Handoff, FrameScale                            int
 	NoGap, FinishHorn, LongField, Fourth, Fifth, Dual, ShortGate, Contact, Swap bool

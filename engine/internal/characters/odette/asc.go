@@ -109,8 +109,15 @@ func (c *char) a1OnDanceSummon() {
 	c.a1StacksSelf = c.a1MaxStacks()
 	c.a1StacksOthers = 0
 
-	c.a1Src = c.Core.F
-	c.a1Ticker(c.a1Src, 0)
+	src := c.Core.F
+	c.a1Src = src
+	// Offline comparison only. The 8-frame shift fits several Wing hits
+	// but delays the transfer past measured hits in the Sandrone team.
+	if p := c.Core.Probe(); p != nil && p.DelayOdetteTransfer {
+		c.QueueCharTask(func() { c.a1Ticker(src, 0) }, 8)
+		return
+	}
+	c.a1Ticker(src, 0)
 }
 
 func (c *char) a1MaxStacks() int {

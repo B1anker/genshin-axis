@@ -45,7 +45,14 @@ test.skipIf(process.platform === 'win32')('fuzz distinguishes matches, expected 
   const run = (...args: string[]) =>
     spawnSync(
       process.execPath,
-      [join(import.meta.dir, '../scripts/fuzz-rust.ts'), '--out', out, '--jobs', '2', ...args],
+      [
+        join(import.meta.dir, '../scripts/fuzz-rust.ts'),
+        '--out',
+        args.includes('--legacy-inputs') ? join(dir, 'legacy') : out,
+        '--jobs',
+        '2',
+        ...args,
+      ],
       {
         env: { ...process.env, TEYVAT_ENGINE_DIR: dir, AXIS_RUST_BIN: join(dir, 'axis-rust') },
         encoding: 'utf8',
@@ -76,6 +83,16 @@ printf '{"seed":"%s","logs":[],"active":[],"frames":60,"total_damage":0,"dps":0}
     expect(result.stdout).toContain('1/6 matched, 1 rejected, 0 mismatches, 3 errors, 1 crashes')
     expect(readdirSync(out)).toHaveLength(4)
 
+    // Recreate historical input generation without perturbing other RNG draws.
+    const legacy = join(dir, 'legacy')
+    expect(run('--count', '6', '--legacy-inputs').status).toBe(1)
+    const inputs = readdirSync(out).map((file) => {
+      const current = readFileSync(join(out, file), 'utf8')
+      const original = readFileSync(join(legacy, file), 'utf8')
+      expect(current.replace(/,start_energy=\d+/g, '')).toEqual(original)
+      return current
+    })
+    expect(inputs.join('')).toContain('start_energy=0')
     const saved = join(out, 'fuzz-20261222-4-seed-5.txt')
     expect(readFileSync(saved, 'utf8')).toContain('options iteration=1')
     writeFileSync(saved, 'preserve me')

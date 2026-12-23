@@ -1,9 +1,11 @@
 # M7 离线验证与历史数据
 
-在项目根目录完成 `bun run build:engine` 后，可独立执行下表命令。默认写入 `.engine/validation/`，也可用 `--out <目录>` 单独保存一次结果。仓库中的录像、配装和已发布报告保留原样。测试不依赖任何旧程序或旧引擎目录。
+在项目根目录运行 `bun run build:engine`。逐击回归和奥黛塔时序对照还需运行 `bun run build:rust`。默认写入 `.engine/validation/`，也可用 `--out <目录>` 单独保存一次结果。仓库中的录像、配装和已发布报告保留原样。测试不依赖任何旧程序或旧引擎目录。
 
 | 命令 | 主要输出 | 复核对象 |
 | --- | --- | --- |
+| `bun run validate:field` | field/field-report.md、field/field-report.json、field/field-decisions.csv | [11 段录像的 Rust 逐击回归](../../examples/validation/field/README.md) |
+| `bun run validate:odette` | odette-transfer.json | 奥黛塔首次层数转移延后 8 帧的离线对照 |
 | `bun run impact` | mechanics.json | 17 个固定场景、历史消融与生产版本的逐种子差值 |
 | `bun run validate:video` | results.json、results.md | 三个独立片段的自然试验、单击及爆发次数 |
 | `bun run validate:recording` | recording.json、team.txt、calibrated.txt、revised.txt | 73.29 秒原片、历史版本和两个独立的校准对照 |
@@ -32,4 +34,10 @@
 
 达妮卡对照片段使用种子 730003。M3d 分离了柔风游弦反应加成与触发状态的键，取消未叠满时误享的 24% 反应加成。首差出现在 F375 的战技持续星超导，反应加成 0.74 → 0.50，伤害 3963.2450 → 3416.5905。相同 160 个动作与 28 个标注命中保持原帧，单次 DPS 从 320056.62 降至 314512.49，逐击加权绝对百分比误差从 0.04291% 增至 0.85682%。保留这项偏差。冰神和星扩散对照片段的对应单次自然 DPS 各为 144342.44 和 178280.49，保持原值。
 
-`validate:video` 的历史列引用 `examples/validation/results.json` 中更早的 `video` 分组。该组与迁移前生产程序另有历史差异。种子 730001 至 730160 的当前均值为冰神 129949、达妮卡 318676、星扩散 176184。旧录像条件下的历史重放逐击对照、自然重放及强制判暴分别测试。录像结论来自已有逐击抄录，未新增实机证据。
+`validate:video` 的历史列引用 `examples/validation/results.json` 中更早的 `video` 分组。该组与迁移前生产程序另有历史差异。M7 阶段种子 730001 至 730160 的均值为冰神 129949、达妮卡 318676、星扩散 176184。旧录像条件下的历史重放逐击对照、自然重放及强制判暴分别测试。这些数据保留 M7 阶段的标注与引擎结果。
+
+## 后续实机回归
+
+[薇斯纳 P12 的 720p 逐帧读数](../../examples/validation/swirl.md#720p-原片的逐帧读数)补齐了四人的 543 条计分变化。在同一份 P12 重建轴上复查原有 26 个标注和新增 32 个标注。运行 `bun test test/swirl-recording.test.ts` 可分别核验 Go 和 Rust，旧的 26 条标注与存档配置保持独立。
+
+`validate:odette` 先核对 Rust 和离线 Go 在默认时序下的逐条误差与两段六命冰神的首轮舞步层数，再用 `axis_audit` 临时构建将奥黛塔第一次层数转移检查延后 8 帧。计时、命中数和配置都必须保持一致。输出的 `before` 和 `after` 是按战报档位计算的绝对伤害误差，数值越小越接近实测。该假设能解释五轮可辨认的旋翼层数，但令桑多涅 50.34 和 51.33 秒两击的误差从各 18 增至 13,812 和 14,474。保留此实验，正式引擎继续使用原有时序。

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { engineDir } from '../lib/axis.ts'
+import { firstDanceSteps } from '../scripts/validate-odette.ts'
+import { offline } from '../scripts/validation/probe.ts'
 import { fieldControls } from '../scripts/validation/field-controls.ts'
 import { align } from '../scripts/validation/hit-replay.ts'
 
@@ -94,3 +96,20 @@ test.skipIf(!existsSync(native))(
   },
   30000,
 )
+
+test('delaying the first transfer keeps two stacks on the first Wing in the five readable C6 rounds', () => {
+  const [old, fresh] = firstDanceSteps(offline({ delayOdetteTransfer: true }))
+  assert.deepEqual([old.id, fresh.id], ['old', 'new'])
+  // The last new round has no reliable stack reading. Do not infer its value.
+  const visible = [...old.rounds, ...fresh.rounds.slice(0, 2)]
+  assert.equal(visible.length, 5)
+  for (const steps of visible) {
+    assert.deepEqual(
+      steps.map((h) => [h.step, h.stacks]),
+      [
+        ['Plume', 3],
+        ['Wing', 2],
+      ],
+    )
+  }
+}, 120000)

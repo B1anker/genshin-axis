@@ -7,6 +7,7 @@ import { abilityName } from '../../public/ability-names.ts'
 import { observeVideo, traceVideo } from '../validate-video.ts'
 import { align } from './hit-replay.ts'
 import { cases as ice } from './ice.ts'
+import type { Observer } from './probe.ts'
 import { p12 } from './swirl-p12.ts'
 
 type Control = {
@@ -99,7 +100,7 @@ function score(c: Control, readings: Reading[], extras?: string[]) {
   }
 }
 
-function iceControl(binary: string) {
+function iceControl(binary: Observer) {
   const input = ice[0]
   const c = control('ice-p1', input.config, input.url, [input.hits, input.seed, input.duration])
   const rows = observeVideo(input, binary)
@@ -230,8 +231,8 @@ function swirl(c: Control, hits: any[], roster: string[]) {
   )
 }
 
-export function fieldControls(binary: string): Control[] {
-  const native = resolve(binary)
+export function fieldControls(binary: Observer): Control[] {
+  const native = typeof binary === 'string' ? resolve(binary) : binary
   const cases = [
     {
       id: 'sandrone-field',

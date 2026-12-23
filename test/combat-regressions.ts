@@ -581,9 +581,9 @@ export const combatRegressions = [
       assert.equal(actions(trace).find(([frame]) => frame === 2900)?.[2], points === 3 ? 'burst' : 'attack')
     },
   })),
-  {
-    name: 'Starting energy distinguishes explicit zero, partial, omitted and above-cap values',
-    config: fixture('starting-energy'),
+  ...[0, -17].map((start) => ({
+    name: `Starting energy handles start_energy=${start}, partial, omitted and above-cap values`,
+    config: fixture('starting-energy').replace('start_energy=0', `start_energy=${start}`),
     seed: 1,
     check(trace) {
       const expected = [0, 17, 80, 80]
@@ -601,7 +601,7 @@ export const combatRegressions = [
         ['skill'],
       )
     },
-  },
+  })),
   {
     name: 'Skip a delayed attack and a return swap at zero HP without losing the surviving teammate’s turn',
     config: fixture('zero-hp'),

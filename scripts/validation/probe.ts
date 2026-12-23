@@ -30,6 +30,7 @@ export type Probe = {
   oldHorn?: boolean
   oldICD?: boolean
   oldHandoff?: boolean
+  delayOdetteTransfer?: boolean
   dance?: number[]
   firstHorn?: number
   c6Delay?: number
