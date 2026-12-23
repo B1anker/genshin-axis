@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import data from '../examples/validation/results.json' with { type: 'json' }
 import { cases as ice } from '../scripts/validation/ice.ts'
 import { cases as danica } from '../scripts/validation/danica.ts'
-import { cases as swirl } from '../scripts/validation/swirl.ts'
+import { cases as swirl, recorded as swirlRecorded } from '../scripts/validation/swirl.ts'
 import { historicalObserver } from './historical-observer.ts'
 import { fixtureBuilds, observeVideo, traceVideo } from '../scripts/validate-video.ts'
 import { axisExecutable } from '../lib/axis.ts'
@@ -85,3 +85,12 @@ for (const c of [...ice, ...danica, ...swirl]) {
     }
   }, 120000)
 }
+
+test('the corrected swirl replay lands every labelled contact, including the closing charged attack', () => {
+  const t = observeVideo({ seed: 730003, ...swirlRecorded }, axisExecutable())
+  assert.equal(t.hits.length, 58)
+  for (const h of t.hits) {
+    assert.equal(h.status, 'matched', h.ability + ' ' + h.ordinal)
+    assert.ok(Math.abs(h.offset) < 0.4, h.ability + ' ' + h.ordinal + ' ' + h.offset)
+  }
+}, 120000)

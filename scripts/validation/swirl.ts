@@ -49,21 +49,46 @@ function carry(t: number, burst?: any, earlyBurst?: any) {
   }
   return actions + e.repeat(earlyBurst ? 2 : 1) + '\n'
 }
-let rotation = carry(7.13)
-for (const [odette, traveler, vodyanitsa, vesna, burst, earlyBurst] of [
-  [19.85, 22.1, 25.63, 27.05, 35.4],
-  [38.6, 41.3, 45.13, 46.55],
-  [57.53, 60.05, 63.55, 65.03, 72.8, true],
-  [77.5, 80.17, 83.77, 85.14],
-  [97.6, 99.4, 102.57, 103.94, 112],
-] as [number, number, number, number, number?, boolean?][]) {
-  rotation +=
-    at(odette, 'odette skill:2;') +
-    at(traveler, 'luminecryo skill; ' + q('luminecryo') + ' luminecryo attack,charge;') +
-    at(vodyanitsa, 'vodyanitsa skill;') +
-    carry(vesna, burst, earlyBurst)
+// [Odette EE, Traveler EQ, Vodyanitsa E, Vesna entry, Vesna Q, Q before the last two E]
+type Round = [number, number, number, number, number?, boolean?]
+const traveler = (t, tail = '') => at(t, 'luminecryo skill; ' + q('luminecryo') + tail)
+const n1cCryo = ' luminecryo attack,charge;'
+function rotate(rounds: Round[], lastOdette: number, lastTraveler: string) {
+  let rotation = carry(7.13)
+  for (const [odette, cryo, vodyanitsa, vesna, burst, earlyBurst] of rounds) {
+    rotation +=
+      at(odette, 'odette skill:2;') +
+      traveler(cryo, n1cCryo) +
+      at(vodyanitsa, 'vodyanitsa skill;') +
+      carry(vesna, burst, earlyBurst)
+  }
+  return rotation + at(lastOdette, 'odette skill:2;') + lastTraveler
 }
-rotation += at(116.8, 'odette skill:2;') + at(119.5, 'luminecryo skill; ' + q('luminecryo'))
+// Cues behind the archived results.json. Keep them unchanged, see `recorded`.
+const archivedRotation = rotate(
+  [
+    [19.85, 22.1, 25.63, 27.05, 35.4],
+    [38.6, 41.3, 45.13, 46.55],
+    [57.53, 60.05, 63.55, 65.03, 72.8, true],
+    [77.5, 80.17, 83.77, 85.14],
+    [97.6, 99.4, 102.57, 103.94, 112],
+  ],
+  116.8,
+  traveler(119.5),
+)
+// Cues re-timed on examples/validation/swirl-hits.tsv (720p copy). The clip also
+// shows the Traveler's normal and charged attack landing after the last Q.
+const recordedRotation = rotate(
+  [
+    [19.85, 22.1, 25.63, 26.78, 35.4],
+    [38.7, 41.76, 45.2, 46.25],
+    [57.01, 59.66, 63.26, 64.8, 72.8, true],
+    [77.91, 80.35, 83.77, 84.98],
+    [96.78, 99.19, 102.45, 103.47, 111.28],
+  ],
+  115.58,
+  traveler(118.05, n1cCryo),
+)
 
 const waterE = 'Rechitativ: Sonorous Dawn'
 const coda = "Coda at Dawn's Tolling"
@@ -103,7 +128,7 @@ export const cases = [
     id: 'swirl',
     url: 'https://www.bilibili.com/video/BV1eZhd6fEGv/?p=12',
     fps: 30,
-    config: base + rotation,
+    config: base + archivedRotation,
     warmupFrames,
     duration: 120,
     reportedDps: 184528,
@@ -112,3 +137,51 @@ export const cases = [
     hits,
   },
 ]
+
+const adagio = 'Adagio: Phantom Night Dancers'
+const codaSwirl = coda + ' (Stellar Swirl)'
+const fog = 'Ice Fog Piercer'
+const charge = (n: 0 | 1) => 'Charge ' + n + ' (Stellar Swirl)'
+// Extra contacts from the 720p copy. Only counters that changed by one readable hit.
+const laterHits = [
+  hit(18.13, 'odette', adagio, 8540, 2),
+  hit(19.59, 'odette', codaSwirl, 364831),
+  hit(20.49, 'luminecryo', fog, 4599, 2),
+  hit(37.53, 'odette', adagio, 8541, 3),
+  hit(38.99, 'odette', codaSwirl, 377485, 2),
+  hit(39.96, 'luminecryo', fog, 4896, 3),
+  hit(40.96, 'luminecryo', iceBurst, 61646, 6),
+  hit(42.36, 'luminecryo', charge(0), 96907, 2),
+  hit(42.63, 'luminecryo', charge(1), 108894, 2),
+  hit(56.26, 'odette', adagio, 2943, 4, false),
+  hit(57.63, 'odette', codaSwirl, 377485, 3),
+  hit(58.46, 'luminecryo', fog, 4896, 4),
+  hit(59.76, 'luminecryo', iceBurst, 61647, 11),
+  hit(76.23, 'odette', adagio, 8540, 5),
+  hit(77.66, 'odette', codaSwirl, 377486, 4),
+  hit(78.59, 'luminecryo', fog, 4896, 5),
+  hit(79.63, 'luminecryo', iceBurst, 61646, 16),
+  hit(81.03, 'luminecryo', charge(0), 25975, 4, false),
+  hit(81.26, 'luminecryo', charge(1), 108893, 4),
+  hit(95.09, 'odette', adagio, 2943, 6, false),
+  hit(96.53, 'odette', codaSwirl, 130087, 5, false),
+  hit(97.49, 'luminecryo', fog, 4896, 6),
+  hit(98.53, 'luminecryo', iceBurst, 61646, 21),
+  hit(99.93, 'luminecryo', charge(0), 102783, 5),
+  hit(100.19, 'luminecryo', charge(1), 115496, 5),
+  hit(113.89, 'odette', adagio, 8540, 7),
+  hit(115.33, 'odette', codaSwirl, 377485, 6),
+  hit(116.29, 'luminecryo', fog, 4896, 7),
+  hit(117.29, 'luminecryo', iceBurst, 61646, 26),
+  hit(118.23, 'luminecryo', 'Normal 0', 3786, 6),
+  hit(118.76, 'luminecryo', charge(0), 102783, 6),
+  hit(119.06, 'luminecryo', charge(1), 122081, 6),
+]
+// Corrected replay. Kept apart from `cases` because the published reports pin
+// the archived config by hash.
+export const recorded = {
+  ...cases[0],
+  id: 'swirl-recorded',
+  config: base + recordedRotation,
+  hits: [...hits, ...laterHits],
+}

@@ -557,7 +557,7 @@ test.skipIf(!existsSync(rust))(
       ],
       { cwd: root, encoding: 'utf8', timeout: 120_000 },
     )
-    if (!/^18\/18 replays match$/m.test(out)) throw Error(out)
+    if (!/^21\/21 replays match$/m.test(out)) throw Error(out)
   },
   120_000,
 )
