@@ -16,6 +16,7 @@ import {
   Repeat,
   RotateCcw,
   Save,
+  SlidersHorizontal,
   Sparkles,
   Square,
   Target,
@@ -40,7 +41,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu'
-import { ReportView, DpsAreaChart } from '@/components/calculator/ReportView'
+import { ReportView, DpsAreaChart, dominantDamageElement } from '@/components/calculator/ReportView'
 import {
   ArchiveDialog,
   BattleSettingsDialog,
@@ -51,6 +52,7 @@ import {
 import { CharacterEditDialog } from '@/components/calculator/CharacterEditDialog'
 import { PanelDetailDialog } from '@/components/calculator/PanelDetailDialog'
 import { ImportDialog } from '@/components/calculator/ImportDialog'
+import { ActionToast, type ToastMessage } from '@/components/common/ActionToast'
 import { useTheme } from '@/lib/theme'
 import {
   LanguageSwitcher,
@@ -246,17 +248,19 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   // Undo / Redo & Toast
   const [undoStack, setUndoStack] = useState([])
   const [redoStack, setRedoStack] = useState([])
-  const [, setToast] = useState(null) // { text, canUndo }
-  const toastTimerRef = useRef(null)
+  const [toast, setToast] = useState<ToastMessage | null>(null)
+  const [toastPaused, setToastPaused] = useState(false)
+  const toastSeqRef = useRef(0)
 
-  // Panels state
-  const [panelsRequested, setPanelsRequested] = useState(!wasm)
-  const [panelsState, setPanelsState] = useState({ status: wasm ? 'idle' : 'loading', panels: null, error: '' })
+  // Panels state: keep cards compact by default so simulation results stay above the fold
+  const [panelsExpanded, setPanelsExpanded] = useState(false)
+  const [panelsRequested, setPanelsRequested] = useState(false)
+  const [panelsState, setPanelsState] = useState({ status: 'idle', panels: null, error: '' })
   const [panelRefreshNonce, setPanelRefreshNonce] = useState(0)
 
   // Dialogs state
   const [dark, toggleTheme] = useTheme()
-  const [reportTab, setReportTab] = useState('timeline')
+  const [reportTab, setReportTab] = useState('overview')
   const [saveOpen, setSaveOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -308,11 +312,18 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     ])
   }, [state])
 
-  function showToast(text, canUndo = false) {
-    clearTimeout(toastTimerRef.current)
-    setToast({ text, canUndo })
-    toastTimerRef.current = setTimeout(() => setToast(null), 6000)
-  }
+  const showToast = useCallback((text: string, action?: 'undo' | 'redo') => {
+    toastSeqRef.current += 1
+    setToastPaused(false)
+    setToast({ id: toastSeqRef.current, text, action })
+  }, [])
+
+  useEffect(() => {
+    if (!toast || toastPaused) return
+    const ms = toast.action ? 6000 : 4000
+    const timer = setTimeout(() => setToast(null), ms)
+    return () => clearTimeout(timer)
+  }, [toast, toastPaused])
 
   function persist(key, data) {
     try {
@@ -379,8 +390,6 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
       try {
         const data = await client.simulate(targetState, ctrl.signal, (ev) => {
           if (ctrl.signal.aborted) return
-          // Cancel during download must not restart a cold worker for a panel.
-          if (wasm && ev.stage === 'initial' && ev.done === 0) setPanelsRequested(true)
           setSimProgress(ev)
         })
         if (ctrl.signal.aborted) return
@@ -420,7 +429,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     simCtrlRef.current = null
     setSimProgress(null)
     setSimStatus(simPack && simPack.stateKey === stateKey ? 'idle' : simPack ? 'dirty' : 'idle')
-    showToast(t('app.cancelled'), false)
+    showToast(t('app.cancelled'))
   }
 
   // Initial mount: restore cached result if matching, avoid auto-locking UI on heavy deep search
@@ -439,7 +448,13 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     return () => simCtrlRef.current?.abort()
   }, [])
 
-  function commitChange(nextState, andRun = false, toastLabel = '', recordHistory = true) {
+  function commitChange(
+    nextState,
+    andRun = false,
+    toastLabel = '',
+    recordHistory = true,
+    toastAction?: 'undo' | 'redo',
+  ) {
     simCtrlRef.current?.abort()
     simCtrlRef.current = null
     setSimProgress(null)
@@ -458,7 +473,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         history.replaceState(history.state, '', url)
       }
     }
-    if (toastLabel) showToast(toastLabel, recordHistory)
+    if (toastLabel) showToast(toastLabel, toastAction ?? (recordHistory ? 'undo' : undefined))
     if (andRun) {
       runSimulation(nextState)
     } else {
@@ -472,7 +487,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const prevState = undoStack[undoStack.length - 1]
     setUndoStack((s) => s.slice(0, -1))
     setRedoStack((s) => [...s.slice(-19), state])
-    commitChange(prevState, false, t('app.undone'), false)
+    commitChange(prevState, false, t('app.undone'), false, 'redo')
   }, [undoStack, state])
 
   const handleRedo = useCallback(() => {
@@ -480,7 +495,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const nextState = redoStack[redoStack.length - 1]
     setRedoStack((s) => s.slice(0, -1))
     setUndoStack((s) => [...s.slice(-19), state])
-    commitChange(nextState, false, t('app.redone'), false)
+    commitChange(nextState, false, t('app.redone'), false, 'undo')
   }, [redoStack, state])
 
   // Global Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z keyboard shortcuts
@@ -528,6 +543,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
   const result = simPack?.result ?? null
   const resultMembers = simPack?.members ?? members
+  const resultElement = useMemo(
+    () => (result ? dominantDamageElement(result.best, resultMembers) : ''),
+    [result, resultMembers],
+  )
   const isStale = Boolean(result) && (simStatus === 'dirty' || simPack?.stateKey !== stateKey)
 
   // Team mechanics tags
@@ -766,6 +785,23 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               </label>
               <div className="ml-auto flex items-center gap-1.5">
                 <Button
+                  variant={panelsExpanded ? 'secondary' : 'outline'}
+                  size="sm"
+                  aria-pressed={panelsExpanded}
+                  title={t('party.togglePanelsTitle')}
+                  aria-label={panelsExpanded ? t('party.collapsePanels') : t('party.expandPanels')}
+                  onClick={() => {
+                    const next = !panelsExpanded
+                    setPanelsExpanded(next)
+                    if (next) setPanelsRequested(true)
+                  }}
+                >
+                  <SlidersHorizontal className="size-3.5" />
+                  <span className="hidden sm:inline">
+                    {panelsExpanded ? t('party.collapsePanels') : t('party.expandPanels')}
+                  </span>
+                </Button>
+                <Button
                   variant="outline"
                   size="sm"
                   disabled={!undoStack.length}
@@ -789,17 +825,18 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               members={members}
               starts={starts}
               panelsState={panelsState}
-              onEdit={(slot) => {
-                setPanelsRequested(true)
-                setEditSlot(slot)
-              }}
+              panelsExpanded={panelsExpanded}
+              onEdit={(slot) => setEditSlot(slot)}
               onSwap={setSwapSlot}
               onMove={moveSlot}
               onPanel={(slot) => {
                 setPanelsRequested(true)
                 setPanelSlot(slot)
               }}
-              onRetry={() => setPanelRefreshNonce((n) => n + 1)}
+              onRetry={() => {
+                setPanelsRequested(true)
+                setPanelRefreshNonce((n) => n + 1)
+              }}
             />
 
             {/* Team Mechanics */}
@@ -937,7 +974,27 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               >
                 <span>{isStale ? t('cmd.lastDps') : t('cmd.avgDps')}</span>
                 <strong>{result ? fmt(result.best.dps) : '—'}</strong>
-                {result && <DpsAreaChart best={result.best} compact />}
+                {result &&
+                  baseline?.dps > 0 &&
+                  (() => {
+                    const diff = result.best.dps / baseline.dps - 1
+                    return (
+                      <em
+                        className={cn(
+                          'lab-dps-diff',
+                          Math.abs(diff) < 0.0005
+                            ? 'text-muted-foreground'
+                            : diff < 0
+                              ? 'text-[var(--danger)]'
+                              : 'text-[var(--positive)]',
+                        )}
+                      >
+                        {diff > 0.0005 ? '+' : ''}
+                        {(diff * 100).toFixed(1)}%
+                      </em>
+                    )
+                  })()}
+                {result && <DpsAreaChart best={result.best} element={resultElement} compact />}
               </button>
               {simStatus === 'running' ? (
                 <button type="button" className="lab-start" onClick={cancelSimulation}>
@@ -1017,13 +1074,17 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 chars={resultMembers}
                 baseline={baseline}
                 onToggleBaseline={() => {
-                  setBaseline((prev) => {
-                    const next = prev
-                      ? null
-                      : makeBaselineSnapshot(result, resultMembers, partyLabel, conditionsKey, findChar)
+                  if (baseline) {
+                    setBaseline(null)
+                    persist('baseline', null)
+                    showToast(t('toast.unpinnedBaseline'))
+                  } else {
+                    const resultLabel = resultMembers.map((c) => c.name).join(' / ')
+                    const next = makeBaselineSnapshot(result, resultMembers, resultLabel, conditionsKey, findChar)
+                    setBaseline(next)
                     persist('baseline', next)
-                    return next
-                  })
+                    showToast(t('toast.pinnedBaseline', { name: next.names }))
+                  }
                 }}
               />
             </div>
@@ -1077,7 +1138,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             if (persist('saved', next)) {
               setSavedList(next)
               setSaveOpen(false)
-              showToast(t('toast.savedArchive', { name }), false)
+              showToast(t('toast.savedArchive', { name }))
             }
           }}
         />
@@ -1092,18 +1153,25 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           }}
           onLoad={(loadedState) => commitChange(loadedState, true, t('toast.loadedArchive'))}
           onDelete={(idx) => {
+            const removed = savedList[idx]
             const next = savedList.filter((_, i) => i !== idx)
-            if (persist('saved', next)) setSavedList(next)
+            if (persist('saved', next)) {
+              setSavedList(next)
+              if (removed?.name) showToast(t('toast.deletedArchive', { name: removed.name }))
+            }
           }}
           onRename={(idx, nextName) => {
             const next = savedList.map((item, i) => (i === idx ? { ...item, name: nextName } : item))
-            if (persist('saved', next)) setSavedList(next)
+            if (persist('saved', next)) {
+              setSavedList(next)
+              showToast(t('toast.renamedArchive', { name: nextName }))
+            }
           }}
           onPinBaseline={(item) => {
             const next = item.summary ?? { names: item.name, dps: item.dps }
             setBaseline(next)
             persist('baseline', next)
-            showToast(t('toast.pinnedBaseline', { name: item.name }), false)
+            showToast(t('toast.pinnedBaseline', { name: item.name }))
           }}
           onImportArchives={(entries) => {
             const next = [...entries, ...savedList]
@@ -1120,7 +1188,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           roster={roster}
           onSaveRoster={(entries) => {
             saveRosterEntries(entries)
-            showToast(t('toast.savedRoster', { count: entries.length }), false)
+            showToast(t('toast.savedRoster', { count: entries.length }))
           }}
           onDeleteRosterChar={(id) => {
             setRoster((prev) => {
@@ -1163,7 +1231,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           onOpenChange={setSettingsOpen}
           state={state}
           db={db}
-          onApply={(patch, andRun) => commitChange({ ...state, ...patch }, andRun)}
+          onApply={(patch, andRun) => commitChange({ ...state, ...patch }, andRun, t('toast.updatedSettings'))}
         />
 
         <CharacterPickerDialog
@@ -1201,6 +1269,16 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           panels={panelsState.panels}
           db={db}
           onEditMember={(idx) => setEditSlot(idx)}
+        />
+
+        <ActionToast
+          toast={toast}
+          canUndo={undoStack.length > 0}
+          canRedo={redoStack.length > 0}
+          onUndo={handleUndo}
+          onRedo={handleRedo}
+          onDismiss={() => setToast(null)}
+          onPauseChange={setToastPaused}
         />
       </div>
     </TooltipProvider>

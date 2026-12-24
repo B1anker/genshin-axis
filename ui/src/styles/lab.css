@@ -235,6 +235,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   line-height: 1;
 }
 .lab-dps strong { font-style: italic; font-size: 2.1em; }
+.lab-dps-diff { font-style: normal; font-size: 0.78em; font-weight: 700; }
 .lab-spark { width: clamp(6rem, 8.5vw, 9.5rem); height: 1.85em; }
 .lab-start {
   flex: 0 0 auto;
@@ -294,8 +295,149 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   font-weight: 800;
   box-shadow: inset 0 -0.25rem var(--lab-gold);
 }
-.lab-more { padding: .25em; color: var(--muted-foreground); }
+.lab-more { padding: .25em; color: var(--muted-foreground); flex: none; }
 .lab-more svg { width: 1.15em; }
+.lab-report-actions { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; font-weight: 500; }
+.lab-overview-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent), var(--card) 74%) 0%, var(--card) 5.5rem);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.lab-overview-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lab-gold), color-mix(in srgb, var(--lab-gold), transparent 72%) 55%, transparent);
+  pointer-events: none;
+}
+.lab-overview-title, .lab-overview-dps {
+  font-family: var(--lab-font);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+}
+.lab-overview-dps { font-style: italic; }
+.dark .lab-overview-dps { color: var(--lab-active); }
+.lab-share-fill {
+  background: linear-gradient(90deg, var(--chart-bar-a, var(--bar)), var(--chart-bar-b, var(--bar)));
+}
+.lab-overview-card .lab-element {
+  fill: var(--chart-bar-a, var(--bar));
+}
+/* Vivid Genshin element colors for overview charts & bars (aligned with PixiTimeline) */
+.lab-page .cryo {
+  --chart-line: #12a8cc;
+  --chart-fill: #5ce0ec;
+  --chart-bar-a: #38c9ea;
+  --chart-bar-b: #74e6fc;
+  --chart-ink: #007e9a;
+}
+.lab-page .electro {
+  --chart-line: #9444e0;
+  --chart-fill: #c388f6;
+  --chart-bar-a: #a25cf0;
+  --chart-bar-b: #cc96fc;
+  --chart-ink: #8233c9;
+}
+.lab-page .hydro {
+  --chart-line: #1b82d6;
+  --chart-fill: #4eb8f5;
+  --chart-bar-a: #2e93e8;
+  --chart-bar-b: #64c4ff;
+  --chart-ink: #1d6ca8;
+}
+.lab-page .pyro {
+  --chart-line: #df5532;
+  --chart-fill: #ff8c52;
+  --chart-bar-a: #ea5e3c;
+  --chart-bar-b: #ff9c5c;
+  --chart-ink: #c43f2b;
+}
+.lab-page .dendro {
+  --chart-line: #52a61c;
+  --chart-fill: #8ad648;
+  --chart-bar-a: #64ba27;
+  --chart-bar-b: #9ce354;
+  --chart-ink: #467d18;
+}
+.lab-page .geo {
+  --chart-line: #c98c16;
+  --chart-fill: #f0c14b;
+  --chart-bar-a: #e0a628;
+  --chart-bar-b: #f7cf60;
+  --chart-ink: #956414;
+}
+.lab-page .anemo {
+  --chart-line: #14a07a;
+  --chart-fill: #4fd4ae;
+  --chart-bar-a: #24ba92;
+  --chart-bar-b: #64e6c2;
+  --chart-ink: #07805a;
+}
+.lab-page .physical {
+  --chart-line: #647482;
+  --chart-fill: #98a8b6;
+  --chart-bar-a: #7a8a99;
+  --chart-bar-b: #a8b6c2;
+  --chart-ink: #4a5b68;
+}
+.dark .lab-page .cryo {
+  --chart-line: #61d9f4;
+  --chart-fill: #61d9f4;
+  --chart-bar-a: #45cbe8;
+  --chart-bar-b: #8cecff;
+  --chart-ink: #8cecff;
+}
+.dark .lab-page .electro {
+  --chart-line: #c98ff8;
+  --chart-fill: #c388f6;
+  --chart-bar-a: #b474f2;
+  --chart-bar-b: #ddb3ff;
+  --chart-ink: #dfbeff;
+}
+.dark .lab-page .hydro {
+  --chart-line: #5cc0ff;
+  --chart-fill: #54a4df;
+  --chart-bar-a: #429ee6;
+  --chart-bar-b: #82ceff;
+  --chart-ink: #8ccbff;
+}
+.dark .lab-page .pyro {
+  --chart-line: #ff8e66;
+  --chart-fill: #eb7f5f;
+  --chart-bar-a: #ec6d4b;
+  --chart-bar-b: #ffaa78;
+  --chart-ink: #ffb39c;
+}
+.dark .lab-page .dendro {
+  --chart-line: #9ae058;
+  --chart-fill: #8bc448;
+  --chart-bar-a: #7bc43a;
+  --chart-bar-b: #b4eb74;
+  --chart-ink: #b5e878;
+}
+.dark .lab-page .geo {
+  --chart-line: #f4c855;
+  --chart-fill: #f2c65a;
+  --chart-bar-a: #e3b239;
+  --chart-bar-b: #fae082;
+  --chart-ink: #f2cb7e;
+}
+.dark .lab-page .anemo {
+  --chart-line: #5ee4be;
+  --chart-fill: #49be9d;
+  --chart-bar-a: #3cc29c;
+  --chart-bar-b: #82f0cf;
+  --chart-ink: #7ce6c7;
+}
+.dark .lab-page .physical {
+  --chart-line: #a4b5c6;
+  --chart-fill: #8fa3b8;
+  --chart-bar-a: #7f94a8;
+  --chart-bar-b: #b8c8d8;
+  --chart-ink: #d0dce8;
+}
 
 @media (max-width: 1100px) {
   .lab-command { gap: 1rem; }
