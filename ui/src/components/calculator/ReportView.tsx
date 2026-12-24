@@ -68,7 +68,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       preserveAspectRatio="none"
       role="img"
       aria-label={t('report.chartAria', { max: fmt(max) })}
-      className={compact ? 'lab-spark' : 'block h-[87px] w-full overflow-visible'}
+      className={compact ? 'lab-spark' : 'block h-[5.4375rem] w-full overflow-visible'}
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -105,7 +105,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
   if (compact) return chart
   return (
     <div className="mt-2">
-      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+      <div className="flex items-center justify-between text-[0.6875rem] text-muted-foreground">
         <span>{t('report.chartHeader', { max: fmt(max) })}</span>
         <span className="flex items-center gap-2">
           {basePath && <span className="text-[#c57d28]">{t('report.baselineLegend')}</span>}
@@ -113,7 +113,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
         </span>
       </div>
       <div
-        className={cn('relative mt-1 h-[106px] select-none', onJumpSecond && 'cursor-pointer')}
+        className={cn('relative mt-1 h-[6.625rem] select-none', onJumpSecond && 'cursor-pointer')}
         onPointerMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
           const x = (e.clientX - rect.left) / rect.width
@@ -126,7 +126,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
         }}
       >
         {chart}
-        <div className="flex justify-between text-[11px] text-muted-foreground">
+        <div className="flex justify-between text-[0.6875rem] text-muted-foreground">
           {[0, 0.25, 0.5, 0.75, 1].map((n) => (
             <span key={n}>{dec(n * best.duration)}s</span>
           ))}
@@ -134,13 +134,13 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
         {hoverIdx != null && (
           <>
             <div
-              className="pointer-events-none absolute top-0 h-[87px] border-r border-dashed border-[#508576]"
+              className="pointer-events-none absolute top-0 h-[5.4375rem] border-r border-dashed border-[#508576]"
               style={{ left: points[hoverIdx][0] / 6 + '%' }}
             />
             <div
               className="pointer-events-none absolute -top-2 z-10 rounded-md bg-[#1b2e40]/92 px-2 py-1 text-xs text-white shadow-md whitespace-nowrap"
               style={{
-                left: `clamp(0px, calc(${points[hoverIdx][0] / 6}% - 58px), calc(100% - 175px))`,
+                left: `clamp(0px, calc(${points[hoverIdx][0] / 6}% - 3.625rem), calc(100% - 10.9375rem))`,
               }}
             >
               {hoverIdx}–{hoverIdx + 1}s · {fmt(damage[hoverIdx])}
@@ -168,7 +168,7 @@ function SearchNoteBanner({ data }) {
         })
       : t('report.searchKept')
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[13px] font-medium text-primary">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[0.8125rem] font-medium text-primary">
       <span>{t('report.searchCount', { count: data.ranking.length })}</span>
       {o.reserveGuard && <span>{t('report.reserveGuard')}</span>}
       <span className="text-foreground">{score}</span>
@@ -198,7 +198,7 @@ function StatsTab({ best, chars }) {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">{t('report.reactions')}</h3>
+        <h3 className="text-[0.9375rem] font-semibold">{t('report.reactions')}</h3>
         <p className="text-xs text-muted-foreground">{t('report.reactionsDesc', { duration: best.duration })}</p>
         {Object.keys(totals).length ? (
           <Table>
@@ -234,7 +234,7 @@ function StatsTab({ best, chars }) {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">{t('report.skillsAndPanels')}</h3>
+        <h3 className="text-[0.9375rem] font-semibold">{t('report.skillsAndPanels')}</h3>
         <Table>
           <TableHeader>
             <TableRow>
@@ -283,7 +283,7 @@ function StatsTab({ best, chars }) {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">{t('report.damageSources')}</h3>
+        <h3 className="text-[0.9375rem] font-semibold">{t('report.damageSources')}</h3>
         <div className="divide-y divide-border rounded-xl border border-border bg-white">
           {best.characters.map((c, i) => (
             <CharacterSourceBreakdown key={c.id} char={chars[i]} charStats={c} />
@@ -313,7 +313,7 @@ function CharacterSourceBreakdown({ char, charStats }) {
             return (
               <div
                 key={k}
-                className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5"
+                className="grid grid-cols-[minmax(0,1fr)_5rem_3rem_4rem] items-center gap-2 text-[0.8125rem] py-0.5"
               >
                 <span className="truncate">
                   {localizeReaction(k, locale) !== k
@@ -375,7 +375,7 @@ function RankingTab({ data, chars }) {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-[15px] font-semibold">{t('rank.title')}</h3>
+      <h3 className="text-[0.9375rem] font-semibold">{t('rank.title')}</h3>
       <SearchNoteBanner data={data} />
       <p className="text-xs leading-relaxed text-muted-foreground">
         {t('rank.summary1', {
@@ -441,7 +441,7 @@ function RankingTab({ data, chars }) {
       )}
 
       <div className="space-y-2">
-        <h3 className="text-[15px] font-semibold">{t('rank.rankingHeading')}</h3>
+        <h3 className="text-[0.9375rem] font-semibold">{t('rank.rankingHeading')}</h3>
         <p className="text-xs text-muted-foreground">
           {data.close ? t('rank.closeWarning') : ''}
           {t('rank.rankingNote')}
@@ -477,7 +477,7 @@ function RankingTab({ data, chars }) {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[15px] font-semibold">{t('rank.configHeading')}</h3>
+          <h3 className="text-[0.9375rem] font-semibold">{t('rank.configHeading')}</h3>
           <div className="ml-auto flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleCopy}>
               {copied ? <Check className="size-3.5 text-primary" /> : <Copy className="size-3.5" />}
@@ -620,7 +620,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
               <Card className="px-5 py-4.5">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[17px] font-semibold">{t('cmd.avgDps')}</h2>
+                  <h2 className="text-[1.0625rem] font-semibold">{t('cmd.avgDps')}</h2>
                   <Button
                     variant={baseline ? 'secondary' : 'outline'}
                     size="xs"
@@ -633,7 +633,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                 </div>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
                   <div>
-                    <strong className="text-[34px] sm:text-[40px] font-bold leading-tight tracking-tight text-primary">
+                    <strong className="text-[2.125rem] sm:text-[2.5rem] font-bold leading-tight tracking-tight text-primary">
                       {fmt(b.dps)}
                     </strong>
                     {diff !== null && (
@@ -649,7 +649,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                     )}
                   </div>
                   <div className="ml-auto text-xs text-muted-foreground">
-                    {t('report.totalDamage')} <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
+                    {t('report.totalDamage')} <b className="ml-1 text-[0.9375rem] text-foreground">{fmt(b.total)}</b>
                   </div>
                 </div>
                 <div className="text-xs text-muted-foreground">
@@ -666,13 +666,13 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
               <Card className="px-5 py-4.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[17px] font-semibold">{t('report.contribution')}</h2>
+                  <h2 className="text-[1.0625rem] font-semibold">{t('report.contribution')}</h2>
                   <span className="ml-auto text-xs text-muted-foreground">
                     {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </span>
                 </div>
                 <div className="overflow-x-auto">
-                  <div className="min-w-[330px]">
+                  <div className="min-w-[20.625rem]">
                     <div className="mt-2.5 grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 text-xs text-muted-foreground h-7">
                       <span>{t('card.driverBadge')}</span>
                       <span className="text-right">{t('report.fieldTime')}</span>
@@ -688,17 +688,17 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                           key={c.id}
                           className={cn(
                             c.meta.element,
-                            'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[13px]',
+                            'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[0.8125rem]',
                           )}
                         >
                           <div className="flex min-w-0 items-center gap-2">
                             <Avatar char={c.meta} />
                             <strong className="truncate leading-snug">{c.meta.name}</strong>
                           </div>
-                          <span className="text-right text-xs sm:text-[13px]">
+                          <span className="text-right text-xs sm:text-[0.8125rem]">
                             {c.field.toFixed(1)}s
                             {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
-                              <small className="block text-[10px] text-muted-foreground">
+                              <small className="block text-[0.625rem] text-muted-foreground">
                                 {c.field - baseChar.field > 0 ? '+' : ''}
                                 {(c.field - baseChar.field).toFixed(1)}s
                               </small>
@@ -715,7 +715,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                             {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
                               <small
                                 className={cn(
-                                  'block text-[10px] font-medium',
+                                  'block text-[0.625rem] font-medium',
                                   charDiff < 0 ? 'text-[#b64429]' : 'text-primary',
                                 )}
                               >

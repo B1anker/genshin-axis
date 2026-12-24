@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { uiScale } from '@/lib/ui-scale'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Slider } from '@/components/ui/slider'
@@ -265,9 +266,9 @@ export function describeRowScope(
 function renderScopeDetail(scope: string, detail: string) {
   if (!scope && !detail) return null
   return (
-    <div className="flex flex-wrap items-center gap-1.5 text-[11px] leading-snug text-slate-200">
+    <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] leading-snug text-slate-200">
       {scope && (
-        <span className="inline-flex shrink-0 items-center rounded bg-white/14 px-1.5 py-0.5 text-[10px] font-medium leading-none text-sky-200">
+        <span className="inline-flex shrink-0 items-center rounded bg-white/14 px-1.5 py-0.5 text-[0.625rem] font-medium leading-none text-sky-200">
           {scope}
         </span>
       )}
@@ -564,7 +565,8 @@ function HitMark({
 }) {
   const id = React.useId()
   const { fill, edge, stroke, details } = hitStyle(shape, element, reaction, state, dark)
-  const { h, w } = hitMetrics(shape)
+  const { h, w } = hitMetrics(shape, 20, uiScale())
+  const glyphScale = uiScale()
   const scale = shape in reactionPaths ? `scale(${h / 16})` : undefined
   const body = typeof fill === 'string' ? fill : `url(#${id})`
   const slash = shape === 'physical' ? `M${-h * 0.16} ${(h - w) / 2} L${h * 0.16} ${(w - h) / 2}` : null
@@ -572,8 +574,8 @@ function HitMark({
   return (
     <svg
       viewBox={`${-boxW / 2} -9 ${boxW} 18`}
-      width={boxW}
-      height="18"
+      width={boxW * glyphScale}
+      height={18 * glyphScale}
       className="shrink-0 overflow-visible"
       aria-hidden="true"
       fill={body}
@@ -654,7 +656,7 @@ const TimelineLegend = React.memo(function TimelineLegend({
     <div
       aria-label={t('timeline.legend.aria')}
       role="group"
-      className="@container flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-border/65 px-2 py-1 text-[11px] font-medium sm:text-xs xl:text-[13px]"
+      className="@container flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-border/65 px-2 py-1 text-[0.6875rem] font-medium sm:text-xs xl:text-[0.8125rem]"
     >
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 @lg:gap-x-4 @5xl:gap-x-6">
         {legendItems.map(([shape, label, element, reaction]) => (
@@ -1013,8 +1015,10 @@ export function TimelineView({
   // atFrame also returns the last hit on empty frames. Keep it only for the formula recap.
   const currentHit = selectedHitObj?.frame === f ? selectedHitObj : null
 
+  // Fixed pixel metrics follow the root font-size so large screens scale the whole timeline.
+  const uiK = uiScale()
   const hasSharedHits = useMemo(() => hitFrames.some((e) => e.data.some((h: any) => h.shared)), [hitFrames])
-  const sharedLaneHeight = hasSharedHits ? 28 : 0
+  const sharedLaneHeight = hasSharedHits ? 28 * uiK : 0
   const rotationRowCount = chars.length + (hasSharedHits ? 1 : 0)
 
   // Measure Master Pane lane heights (no internal ruler; ruler lives in shared header above)
@@ -1059,12 +1063,12 @@ export function TimelineView({
     return () => ro.disconnect()
   }, [chars.length, hasSharedHits])
 
-  const fixedDamageHeight = clamp(Math.round(trackMetrics.laneH * 0.88), 52, 68)
+  const fixedDamageHeight = clamp(Math.round(trackMetrics.laneH * 0.88), 52 * uiK, 68 * uiK)
   const quantizedSpan = Math.max(1, Math.round(effectiveSpan / 8) * 8)
   const quantizedWidth = Math.max(200, Math.round(trackMetrics.trackW / 16) * 16)
   const damageStack = useMemo(
-    () => computeDamageStack(hitFrames, quantizedSpan, quantizedWidth, fixedDamageHeight),
-    [hitFrames, quantizedSpan, quantizedWidth, fixedDamageHeight],
+    () => computeDamageStack(hitFrames, quantizedSpan, quantizedWidth, fixedDamageHeight, uiK),
+    [hitFrames, quantizedSpan, quantizedWidth, fixedDamageHeight, uiK],
   )
 
   const alwaysRowKeySet = useMemo(() => {
@@ -1196,8 +1200,8 @@ export function TimelineView({
   }, [cabinMode, displayedFxRows.length, customCabinHeight])
 
   const narrowLabels = trackMetrics.labelW < 164
-  const rowHeight = narrowLabels && isHitView ? 42 : FX_ROW_H
-  const pinnedHeight = narrowLabels ? 42 : PINNED_ROW_H
+  const rowHeight = (narrowLabels && isHitView ? 42 : FX_ROW_H) * uiK
+  const pinnedHeight = (narrowLabels ? 42 : PINNED_ROW_H) * uiK
   const computedCabinMaxH = useMemo(() => {
     if (cabinMode === 'collapsed') return 0
     if (customCabinHeight != null) return customCabinHeight
@@ -1317,7 +1321,7 @@ export function TimelineView({
     const startY = e.clientY
     const startH = subScrollRef.current?.clientHeight ?? computedCabinMaxH
     const onMove = (ev: PointerEvent) => {
-      const next = clamp(Math.round(startH + (ev.clientY - startY)), 96, 520)
+      const next = clamp(Math.round(startH + (ev.clientY - startY)), 96 * uiK, 520 * uiK)
       setCustomCabinHeight(next)
     }
     const onUp = () => {
@@ -1508,7 +1512,7 @@ export function TimelineView({
         <HintTooltip
           side="top"
           align="start"
-          contentClassName="max-w-[300px] space-y-1"
+          contentClassName="max-w-[18.75rem] space-y-1"
           content={
             <>
               <div className="font-semibold text-white">{title}</div>
@@ -1516,7 +1520,7 @@ export function TimelineView({
               {match && (
                 <div
                   className={cn(
-                    'text-[11px] font-medium leading-snug',
+                    'text-[0.6875rem] font-medium leading-snug',
                     match.isSnapshot ? 'text-purple-300' : 'text-amber-300',
                   )}
                 >
@@ -1525,7 +1529,7 @@ export function TimelineView({
                   {match.detail ? `：${match.detail}` : ''}
                 </div>
               )}
-              <div className="border-t border-white/12 pt-1 text-[10.5px] text-slate-300/85">
+              <div className="border-t border-white/12 pt-1 text-[0.65625rem] text-slate-300/85">
                 {t('timeline.fx.clickHint')}
               </div>
             </>
@@ -1536,11 +1540,11 @@ export function TimelineView({
             aria-pressed={focused}
             onClick={() => setFocusedRowKey(focused ? null : rowKey)}
             onDoubleClick={() => jumpToRowSpan(meta)}
-            className="fx-name flex min-w-0 flex-1 cursor-pointer items-center gap-1 text-left text-[11.5px]"
+            className="fx-name flex min-w-0 flex-1 cursor-pointer items-center gap-1 text-left text-[0.71875rem]"
           >
             <span
               className={cn(
-                'inline-flex size-4 shrink-0 items-center justify-center rounded text-[10px] font-semibold',
+                'inline-flex size-4 shrink-0 items-center justify-center rounded text-[0.625rem] font-semibold',
                 fxElementTint[meta.tintKey],
               )}
             >
@@ -1557,7 +1561,7 @@ export function TimelineView({
             {match && ((!showValue && !narrowLabels) || match.isSnapshot) && (
               <span
                 className={cn(
-                  'shrink-0 rounded px-1 py-0.5 text-[9.5px] font-semibold leading-none',
+                  'shrink-0 rounded px-1 py-0.5 text-[0.59375rem] font-semibold leading-none',
                   match.isSnapshot
                     ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300'
                     : 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
@@ -1598,7 +1602,7 @@ export function TimelineView({
                 type="button"
                 aria-label={label + ' · ' + summary}
                 title={summary}
-                className="fx-hit-value ml-1 max-w-[60%] truncate rounded bg-amber-500/10 px-1 py-0.5 text-[10.5px] leading-tight font-medium text-amber-800 tabular-nums hover:bg-amber-500/20 dark:text-amber-300"
+                className="fx-hit-value ml-1 max-w-[60%] truncate rounded bg-amber-500/10 px-1 py-0.5 text-[0.65625rem] leading-tight font-medium text-amber-800 tabular-nums hover:bg-amber-500/20 dark:text-amber-300"
               >
                 {match.details.length > 1
                   ? match.details.map((v) => v.replace('攻击力 ', '攻').replace('暴击伤害 ', '暴伤')).join(' ')
@@ -1618,12 +1622,12 @@ export function TimelineView({
             </PopoverContent>
           </Popover>
         ) : pinned && !ledger && currentHit ? (
-          <span className="fx-hit-value text-[10px] text-muted-foreground">{t('timeline.fx.notRecorded')}</span>
+          <span className="fx-hit-value text-[0.625rem] text-muted-foreground">{t('timeline.fx.notRecorded')}</span>
         ) : (
           !ledger && (
             <span
               className={cn(
-                'ml-0.5 hidden rounded px-1 py-0.5 text-[10.5px] tabular-nums leading-none sm:inline-block',
+                'ml-0.5 hidden rounded px-1 py-0.5 text-[0.65625rem] tabular-nums leading-none sm:inline-block',
                 meta.inViewport && !countOnly && cov.uptimePct < 70
                   ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold'
                   : 'text-muted-foreground',
@@ -1730,7 +1734,7 @@ export function TimelineView({
                     <ChevronLeft className="size-3.5" />
                   </Button>
                 </HintTooltip>
-                <b className="min-w-[74px] text-center text-[11.5px] font-semibold tabular-nums text-foreground">
+                <b className="min-w-[4.625rem] text-center text-[0.71875rem] font-semibold tabular-nums text-foreground">
                   {Number((start / 60).toFixed(1))}–{Number((end / 60).toFixed(1))}s
                 </b>
                 <HintTooltip content={t('timeline.panRightTip')}>
@@ -1750,7 +1754,7 @@ export function TimelineView({
               <span className="hidden h-4 w-px bg-border sm:inline-block" />
 
               {/* Integrated Frame Scrubber */}
-              <div className="flex min-w-[200px] flex-1 items-center gap-1.5">
+              <div className="flex min-w-[12.5rem] flex-1 items-center gap-1.5">
                 <span className="shrink-0 font-semibold tabular-nums text-primary">
                   {clock(f)}{' '}
                   <small className="font-normal text-muted-foreground">
@@ -1774,7 +1778,7 @@ export function TimelineView({
                   step={1}
                   value={[f]}
                   onValueChange={([val]) => inspectFrame(val)}
-                  className="min-w-[84px] flex-1"
+                  className="min-w-[5.25rem] flex-1"
                 />
                 <Button
                   variant="outline"
@@ -1860,7 +1864,7 @@ export function TimelineView({
                     className="max-h-[var(--radix-popover-content-available-height)] w-80 max-w-[calc(100vw-1rem)] space-y-2.5 overflow-y-auto p-3.5 text-xs"
                   >
                     <div className="font-semibold text-foreground">{t('timeline.legend.popoverTitle')}</div>
-                    <div className="space-y-1.5 text-[11.5px] text-muted-foreground">
+                    <div className="space-y-1.5 text-[0.71875rem] text-muted-foreground">
                       <DamageKey />
                       <p>{t('timeline.legend.stackNote')}</p>
                       {seals.length > 0 && (
@@ -1883,7 +1887,7 @@ export function TimelineView({
                         </div>
                       )}
                     </div>
-                    <div className="border-t border-border pt-2 text-[11px] leading-relaxed text-muted-foreground">
+                    <div className="border-t border-border pt-2 text-[0.6875rem] leading-relaxed text-muted-foreground">
                       <b className="text-foreground">{t('timeline.legend.gesturesLabel')}</b>
                       {t('timeline.legend.gesturesPart1')}
                       <kbd>←/→</kbd> {t('timeline.legend.keyStepFrame')}
@@ -1898,8 +1902,8 @@ export function TimelineView({
             {/* Single Shared Time Ruler (100% X-aligned with Master + Pinned + Sub-tracks) */}
             <div className="timeline-axis-grid timeline-axis-sync bg-card">
               <div
-                style={{ height: `${FX_RULER_H}px` }}
-                className="relative flex items-end justify-between border-r border-border/60 px-2.5 pb-1.5 text-[11px] text-muted-foreground shadow-[inset_0_-1px_0_var(--track-rule)]"
+                style={{ height: `${FX_RULER_H * uiK}px` }}
+                className="relative flex items-end justify-between border-r border-border/60 px-2.5 pb-1.5 text-[0.6875rem] text-muted-foreground shadow-[inset_0_-0.0625rem_0_var(--track-rule)]"
               >
                 {activeSeal ? (
                   <div className="timeline-seal-status absolute inset-0">
@@ -1933,7 +1937,9 @@ export function TimelineView({
                   </span>
                 )}
                 {!activeSeal && (
-                  <span className="hidden text-[10.5px] opacity-75 lg:inline">{t('timeline.header.filterHint')}</span>
+                  <span className="hidden text-[0.65625rem] opacity-75 lg:inline">
+                    {t('timeline.header.filterHint')}
+                  </span>
                 )}
               </div>
               <PixiEffectsRuler
@@ -1980,7 +1986,7 @@ export function TimelineView({
                     <HintTooltip
                       side="top"
                       align="start"
-                      contentClassName="max-w-[280px] space-y-1"
+                      contentClassName="max-w-[17.5rem] space-y-1"
                       content={
                         <>
                           {activeSeal && (
@@ -1996,7 +2002,7 @@ export function TimelineView({
                               ）
                             </div>
                           )}
-                          <div className="text-[11px] text-slate-200">
+                          <div className="text-[0.6875rem] text-slate-200">
                             {t('timeline.char.filterTip', {
                               name: c.name,
                               cancel: isSelectedChar ? t('timeline.char.filterCancel') : '',
@@ -2020,7 +2026,7 @@ export function TimelineView({
                           <strong className="flex items-center gap-1 truncate">
                             <span className="truncate">{compactName(c.name)}</span>
                             {isSelectedChar && (
-                              <span className="rotation-filter-badge shrink-0 rounded bg-primary/15 px-1 text-[10px] font-sans font-semibold text-primary">
+                              <span className="rotation-filter-badge shrink-0 rounded bg-primary/15 px-1 text-[0.625rem] font-sans font-semibold text-primary">
                                 {t('timeline.char.filterBadge')}
                               </span>
                             )}
@@ -2183,7 +2189,7 @@ export function TimelineView({
                         if (cabinMode === 'collapsed') setCabinMode('compact')
                       }}
                       className={cn(
-                        'cursor-pointer rounded-md px-2 py-0.5 text-[11.5px] transition-colors',
+                        'cursor-pointer rounded-md px-2 py-0.5 text-[0.71875rem] transition-colors',
                         active
                           ? 'bg-accent font-semibold text-accent-foreground shadow-2xs'
                           : 'text-muted-foreground hover:text-foreground',
@@ -2200,7 +2206,7 @@ export function TimelineView({
                   type="button"
                   aria-label={t('timeline.charFilter.clearAria', { name: names[selectedCharFilter] })}
                   onClick={() => setSelectedCharFilter(null)}
-                  className="inline-flex shrink-0 items-center gap-0.5 rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-foreground hover:brightness-95"
+                  className="inline-flex shrink-0 items-center gap-0.5 rounded bg-accent px-1.5 py-0.5 text-[0.6875rem] font-medium text-accent-foreground hover:brightness-95"
                 >
                   {compactName(names[selectedCharFilter])}
                   <X className="size-3" />
@@ -2213,7 +2219,7 @@ export function TimelineView({
                     setCustomCabinHeight(null)
                     setCabinMode('compact')
                   }}
-                  className="flex min-w-0 flex-1 items-center gap-2 truncate text-left text-[11.5px] text-muted-foreground hover:text-foreground"
+                  className="flex min-w-0 flex-1 items-center gap-2 truncate text-left text-[0.71875rem] text-muted-foreground hover:text-foreground"
                 >
                   <span className="shrink-0 font-medium text-foreground">
                     {t('timeline.collapsed.dynamicCount', { count: activeDynamicEffects.length })}
@@ -2221,13 +2227,13 @@ export function TimelineView({
                   {activeDynamicEffects.slice(0, 3).map((list, idx) => (
                     <span
                       key={idx}
-                      className="hidden truncate rounded bg-card px-1.5 py-0.5 text-[11px] text-foreground/85 ring-1 ring-border sm:inline-block"
+                      className="hidden truncate rounded bg-card px-1.5 py-0.5 text-[0.6875rem] text-foreground/85 ring-1 ring-border sm:inline-block"
                     >
                       {list[0].label}
                     </span>
                   ))}
                   {firstEnemyAura && firstEnemyAura !== '无' && (
-                    <span className="hidden shrink-0 rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-foreground md:inline-block">
+                    <span className="hidden shrink-0 rounded bg-accent px-1.5 py-0.5 text-[0.6875rem] font-medium text-accent-foreground md:inline-block">
                       {t('timeline.collapsed.aura', { aura: firstEnemyAura })}
                     </span>
                   )}
@@ -2247,7 +2253,7 @@ export function TimelineView({
                           aria-pressed={!isHitView}
                           onClick={() => showScope(false)}
                           className={cn(
-                            'rounded-md px-2 py-0.5 text-[11.5px]',
+                            'rounded-md px-2 py-0.5 text-[0.71875rem]',
                             !isHitView
                               ? 'bg-accent font-semibold text-accent-foreground'
                               : 'text-muted-foreground hover:text-foreground',
@@ -2261,7 +2267,7 @@ export function TimelineView({
                             aria-pressed={isHitView}
                             onClick={() => showScope(true)}
                             className={cn(
-                              'rounded-md px-2 py-0.5 text-[11.5px] tabular-nums',
+                              'rounded-md px-2 py-0.5 text-[0.71875rem] tabular-nums',
                               isHitView
                                 ? 'bg-amber-500/15 font-semibold text-amber-800 dark:text-amber-300'
                                 : 'text-muted-foreground hover:text-foreground',
@@ -2289,7 +2295,7 @@ export function TimelineView({
                             aria-label={label + ' ' + (tabCounts[k] ?? 0)}
                             onClick={() => setBuffKind(k)}
                             className={cn(
-                              'cursor-pointer rounded-md px-2 py-0.5 text-[11.5px] transition-colors',
+                              'cursor-pointer rounded-md px-2 py-0.5 text-[0.71875rem] transition-colors',
                               buffKind === k
                                 ? 'bg-accent font-semibold text-accent-foreground'
                                 : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground',
@@ -2307,7 +2313,7 @@ export function TimelineView({
                             onClick={() =>
                               setSortMode((prev) => (prev === 'char' ? 'uptime' : prev === 'uptime' ? 'time' : 'char'))
                             }
-                            className="cursor-pointer rounded-md border border-border/80 bg-card px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+                            className="cursor-pointer rounded-md border border-border/80 bg-card px-2 py-0.5 text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground"
                           >
                             {t('timeline.sort.label', { mode: t(`timeline.sort.${sortMode}`) })}
                           </button>
@@ -2322,7 +2328,7 @@ export function TimelineView({
                             aria-pressed={hideAlways}
                             onClick={() => setHideAlways((v) => !v)}
                             className={cn(
-                              'inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
+                              'inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[0.6875rem] font-medium transition-colors',
                               hideAlways
                                 ? 'bg-accent text-accent-foreground'
                                 : 'bg-foreground/[0.05] text-muted-foreground hover:text-foreground',
@@ -2341,7 +2347,7 @@ export function TimelineView({
                               <PopoverTrigger asChild>
                                 <button
                                   type="button"
-                                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-[0.6875rem] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
                                 >
                                   {t('timeline.always.chip', { count: alwaysRows.length })}
                                   <ChevronDown className="size-3 text-muted-foreground" />
@@ -2355,7 +2361,7 @@ export function TimelineView({
                                   <button
                                     type="button"
                                     onClick={() => setHideAlways(false)}
-                                    className="text-[11px] font-medium text-primary hover:underline"
+                                    className="text-[0.6875rem] font-medium text-primary hover:underline"
                                   >
                                     {t('timeline.always.expand')}
                                   </button>
@@ -2367,7 +2373,7 @@ export function TimelineView({
                                     return (
                                       <HintTooltip
                                         key={meta.rowKey}
-                                        contentClassName="max-w-[280px] space-y-0.5"
+                                        contentClassName="max-w-[17.5rem] space-y-0.5"
                                         content={
                                           <>
                                             <div className="font-semibold text-white">{meta.title}</div>
@@ -2386,7 +2392,7 @@ export function TimelineView({
                                             setFocusedRowKey((prev) => (prev === meta.rowKey ? null : meta.rowKey))
                                           }
                                           className={cn(
-                                            'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-colors',
+                                            'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] transition-colors',
                                             isActive
                                               ? 'border-primary bg-accent font-medium text-accent-foreground'
                                               : isMatched
@@ -2396,7 +2402,7 @@ export function TimelineView({
                                         >
                                           <span
                                             className={cn(
-                                              'inline-flex size-4 items-center justify-center rounded text-[9.5px] font-semibold',
+                                              'inline-flex size-4 items-center justify-center rounded text-[0.59375rem] font-semibold',
                                               fxElementTint[meta.tintKey],
                                             )}
                                           >
@@ -2417,7 +2423,7 @@ export function TimelineView({
                   )}
 
                   {isLedgerLens && (
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-[0.6875rem] text-muted-foreground">
                       {activeLens === 'energy' ? t('timeline.ledger.energyHint') : t('timeline.ledger.auraHint')}
                       {currentHit && (
                         <button
@@ -2436,7 +2442,7 @@ export function TimelineView({
               {/* Right: Row Counter + 3-State Height Mode Switch */}
               <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 {cabinMode !== 'collapsed' && (
-                  <span className="hidden text-[11px] tabular-nums text-muted-foreground md:inline">
+                  <span className="hidden text-[0.6875rem] tabular-nums text-muted-foreground md:inline">
                     {pinnedInScope > 0 && t('timeline.rows.pinnedPrefix', { count: pinnedInScope })}
                     {activeInViewCount < displayedFxRows.length
                       ? t('timeline.rows.filtered', { active: activeInViewCount, total: displayedFxRows.length })
@@ -2458,7 +2464,7 @@ export function TimelineView({
                         setCabinMode(mode)
                       }}
                       className={cn(
-                        'cursor-pointer rounded-md px-2 py-0.5 text-[11px] transition-colors',
+                        'cursor-pointer rounded-md px-2 py-0.5 text-[0.6875rem] transition-colors',
                         cabinMode === mode
                           ? 'bg-accent font-semibold text-accent-foreground'
                           : 'text-muted-foreground hover:text-foreground',
@@ -2475,7 +2481,7 @@ export function TimelineView({
             {cabinMode !== 'collapsed' && (
               <div className="border-t border-border/60 bg-card">
                 {isHitView && currentHit && (
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border/60 bg-amber-500/[0.04] px-3 py-1 text-[11.5px]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border/60 bg-amber-500/[0.04] px-3 py-1 text-[0.71875rem]">
                     <span className="text-muted-foreground">
                       F{f}
                       {activeIndex != null &&
@@ -2635,10 +2641,10 @@ export function TimelineView({
             <div
               id="hitFocus"
               onKeyDown={keyboardInteraction.onKeyDown}
-              className="rounded-2xl border border-border bg-card px-4 py-2.5 text-xs shadow-[0_1px_2px_rgba(27,46,64,0.04)]"
+              className="rounded-2xl border border-border bg-card px-4 py-2.5 text-xs shadow-[0_0.0625rem_0.125rem_rgba(27,46,64,0.04)]"
             >
               {!latestHits || !selectedHitObj ? (
-                <div className="flex min-h-[76px] items-center justify-center gap-2 text-muted-foreground">
+                <div className="flex min-h-[4.75rem] items-center justify-center gap-2 text-muted-foreground">
                   <span>{t('timeline.focus.prompt')}</span>
                   <button
                     type="button"
@@ -2710,7 +2716,7 @@ export function TimelineView({
                               key={idx}
                               type="button"
                               onClick={() => jumpWithFilter(available ? 'energy' : 'all', frame)}
-                              className="grid w-full cursor-pointer grid-cols-[90px_1fr] items-center gap-x-3 gap-y-0.5 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors odd:bg-muted/65 hover:bg-accent sm:grid-cols-[123px_1.3fr_1fr]"
+                              className="grid w-full cursor-pointer grid-cols-[5.625rem_1fr] items-center gap-x-3 gap-y-0.5 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors odd:bg-muted/65 hover:bg-accent sm:grid-cols-[7.6875rem_1.3fr_1fr]"
                             >
                               <span className="font-medium text-primary">
                                 {clock(frame)}{' '}
@@ -2719,7 +2725,7 @@ export function TimelineView({
                                 </small>
                               </span>
                               <span className="flex flex-wrap gap-x-2">
-                                <b className={cn(chars[index].element, 'min-w-[78px] text-[var(--tone)]')}>
+                                <b className={cn(chars[index].element, 'min-w-[4.875rem] text-[var(--tone)]')}>
                                   {compactName(chars[index].name)}
                                 </b>
                                 <span className="text-foreground">{decisionLabel(kind)}</span>
@@ -2775,7 +2781,7 @@ export function TimelineView({
             {/* Left Card: 4-Column Live Stats & Burst Panel */}
             <aside className="min-w-0 space-y-2.5 rounded-2xl border border-border bg-card p-4 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <strong className="text-[15px] font-semibold text-foreground">{t('timeline.live.title')}</strong>
+                <strong className="text-[0.9375rem] font-semibold text-foreground">{t('timeline.live.title')}</strong>
                 <b className="tabular-nums text-primary">
                   {clock(f)} · {t('analysis.frame', { frame: f })}
                 </b>
@@ -2854,7 +2860,7 @@ export function TimelineView({
                                     <span>
                                       {qCurrent(q)}/{q.max}
                                     </span>
-                                    <div className="mt-0.5 h-[3px] w-full overflow-hidden rounded-full bg-muted">
+                                    <div className="mt-0.5 h-[0.1875rem] w-full overflow-hidden rounded-full bg-muted">
                                       <div
                                         className={cn(
                                           'h-full rounded-full transition-[width]',
@@ -2942,7 +2948,7 @@ export function TimelineView({
                   </Collapsible>
 
                   <div
-                    className="pt-1 text-[11px] leading-relaxed text-muted-foreground"
+                    className="pt-1 text-[0.6875rem] leading-relaxed text-muted-foreground"
                     title={t('timeline.live.legendTitle')}
                   >
                     <i className="not-italic font-semibold text-emerald-700 dark:text-emerald-400">
@@ -2997,7 +3003,7 @@ export function TimelineView({
                       ? auraText(atFrame(trace.auras[id], f))
                       : t('timeline.live.unrecorded')
                     return (
-                      <div key={id} title={full} className="space-y-1.5 text-[11.5px]">
+                      <div key={id} title={full} className="space-y-1.5 text-[0.71875rem]">
                         <div className="flex min-h-6 items-center gap-2">
                           <span className="shrink-0 font-medium text-foreground">{t('analysis.target', { id })}</span>
                           <span
@@ -3026,7 +3032,7 @@ export function TimelineView({
                     )
                   })}
                   {resistanceNotes(trace, f, currentHit ? latestHits : undefined) && (
-                    <div className="text-[11px] text-amber-700 dark:text-amber-400">
+                    <div className="text-[0.6875rem] text-amber-700 dark:text-amber-400">
                       {resistanceNotes(trace, f, currentHit ? latestHits : undefined)}
                     </div>
                   )}
@@ -3036,7 +3042,7 @@ export function TimelineView({
               {/* Current Frame Active Effects */}
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <strong className="text-[14px] font-semibold text-foreground">
+                  <strong className="text-[0.875rem] font-semibold text-foreground">
                     {t('timeline.live.activeEffects')}
                   </strong>
                   <span className="text-xs tabular-nums text-muted-foreground">· {groupedActiveEffects.length}</span>
@@ -3053,7 +3059,7 @@ export function TimelineView({
                           key={k}
                           className={cn(
                             `fx-${k}`,
-                            'rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold not-italic tabular-nums text-foreground/85',
+                            'rounded bg-muted px-1.5 py-0.5 text-[0.625rem] font-semibold not-italic tabular-nums text-foreground/85',
                           )}
                         >
                           {t(
@@ -3075,7 +3081,7 @@ export function TimelineView({
                     {activeDynamicEffects.length > 0 && (
                       <div className="space-y-1.5">
                         {!isLedgerLens && activeAlwaysEffects.length > 0 && (
-                          <div className="text-[11px] font-medium text-muted-foreground">
+                          <div className="text-[0.6875rem] font-medium text-muted-foreground">
                             {t('timeline.live.dynamicEffects', { count: activeDynamicEffects.length })}
                           </div>
                         )}
@@ -3132,7 +3138,7 @@ export function TimelineView({
                               >
                                 <span
                                   className={cn(
-                                    'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[11px] font-semibold',
+                                    'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[0.6875rem] font-semibold',
                                     fxElementTint[tintKey],
                                   )}
                                 >
@@ -3146,7 +3152,7 @@ export function TimelineView({
                                   <div className="font-medium text-foreground">
                                     {e.label}
                                     {isHitMatch && (
-                                      <span className="ml-1.5 rounded bg-amber-500/18 px-1 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                                      <span className="ml-1.5 rounded bg-amber-500/18 px-1 py-0.5 text-[0.625rem] font-semibold text-amber-800 dark:text-amber-300">
                                         {t('timeline.fx.hitActive')}
                                       </span>
                                     )}
@@ -3156,7 +3162,7 @@ export function TimelineView({
                                       </span>
                                     )}
                                   </div>
-                                  <div className="mt-0.5 flex flex-wrap gap-x-2 text-[11px] tabular-nums text-muted-foreground">
+                                  <div className="mt-0.5 flex flex-wrap gap-x-2 text-[0.6875rem] tabular-nums text-muted-foreground">
                                     {who && <span>{who}</span>}
                                     <span>{timeStr}</span>
                                   </div>
@@ -3170,7 +3176,7 @@ export function TimelineView({
 
                     {activeAlwaysEffects.length > 0 && (
                       <div className="space-y-1.5 border-t border-border/70 pt-2.5">
-                        <div className="text-[11px] font-medium text-muted-foreground">
+                        <div className="text-[0.6875rem] font-medium text-muted-foreground">
                           {t('timeline.live.alwaysSummary', { count: activeAlwaysEffects.length })}
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -3184,7 +3190,7 @@ export function TimelineView({
                             return (
                               <HintTooltip
                                 key={i}
-                                contentClassName="max-w-[280px] space-y-0.5"
+                                contentClassName="max-w-[17.5rem] space-y-0.5"
                                 content={
                                   <>
                                     <div className="font-semibold text-white">{e.label}</div>
@@ -3198,7 +3204,7 @@ export function TimelineView({
                                   onMouseLeave={() => setHoveredRowKey(null)}
                                   onClick={() => setFocusedRowKey((prev) => (prev === rowKey ? null : rowKey))}
                                   className={cn(
-                                    'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11.5px] transition-colors',
+                                    'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[0.71875rem] transition-colors',
                                     fxElementTint[tintKey],
                                     isActive
                                       ? 'border-primary font-semibold ring-1 ring-primary/40'
@@ -3242,7 +3248,7 @@ export function TimelineView({
 
           {/* Action Sequence Breakdown */}
           <div className="space-y-2 pt-2">
-            <h3 className="text-[15px] font-semibold">{t('timeline.actions.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold">{t('timeline.actions.title')}</h3>
             <div className="divide-y divide-border/60">
               {pageGroups.map((g, gi) => {
                 const c = chars[g.index]
@@ -3254,7 +3260,7 @@ export function TimelineView({
                     key={gi}
                     className={cn(
                       c.element,
-                      'grid grid-cols-[56px_72px_1fr] items-center gap-y-1 py-2 text-[13px] sm:grid-cols-[78px_100px_1fr]',
+                      'grid grid-cols-[3.5rem_4.5rem_1fr] items-center gap-y-1 py-2 text-[0.8125rem] sm:grid-cols-[4.875rem_6.25rem_1fr]',
                     )}
                   >
                     <time className="text-muted-foreground">
@@ -3347,7 +3353,7 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
       )}
     >
       <span className={cn('text-left leading-tight', group ? 'py-1 text-primary' : 'text-muted-foreground')}>
-        {category && <small className="block text-[10px] font-semibold">{title}</small>}
+        {category && <small className="block text-[0.625rem] font-semibold">{title}</small>}
         {label}
       </span>
       {chars.map((c: any, i: number) => {

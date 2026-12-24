@@ -11,7 +11,7 @@ export function FrameHitsDialog({ open, onOpenChange, frame, hits, selectedHit =
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(96vw,1000px)]">
+      <DialogContent className="w-[min(96vw,62.5rem)]">
         <DialogHeader>
           <DialogTitle>{t('frameDialog.title', { clock, frame })}</DialogTitle>
         </DialogHeader>

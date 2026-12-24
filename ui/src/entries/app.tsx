@@ -540,14 +540,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const best = simStatus === 'idle' && !isStale ? result?.best : null
     const info = coverage(team, best)
     info.labels.push('Genshin Axis')
-    const limits = []
-    const has = (id) => team.some((c) => c.id === id)
-    if (has('anastasya')) limits.push(t('app.limit.anastasya'))
-    if (has('danica')) limits.push(t('app.limit.danica'))
     if (state.enemy.count > 1 && info.reactions.some((r) => r.key === 'stellar-swirl')) {
-      limits.push(t('app.limit.swirl'))
+      info.warnings.push(t('app.limit.swirl') + (locale === 'en' ? '.' : '。'))
     }
-    if (limits.length) info.warnings.push(limits.join(locale === 'en' ? '. ' : '。') + (locale === 'en' ? '.' : '。'))
     return { info, best }
   }, [state, db, findChar, result, simStatus, isStale, locale])
 
@@ -727,7 +722,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 </Badge>
               )}
               {/* Team-wide standard tier preset */}
-              <div className="w-[155px] sm:w-[175px]">
+              <div className="w-[9.6875rem] sm:w-[10.9375rem]">
                 <Select
                   value=""
                   onValueChange={(tierId) => {
@@ -757,7 +752,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
               <label
                 title={t('party.zeroTitle')}
-                className="flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85 whitespace-nowrap select-none"
+                className="flex cursor-pointer items-center gap-2 text-[0.8125rem] text-foreground/85 whitespace-nowrap select-none"
               >
                 <Switch
                   aria-label={t('party.zeroAria')}
@@ -855,7 +850,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                         : t('tech.desc.skirkChargeCancel')
                   return (
                     <div key={c.id} className="flex flex-wrap items-center gap-3">
-                      <span className="text-[13px] font-semibold whitespace-nowrap">{t('tech.title', { name })}</span>
+                      <span className="text-[0.8125rem] font-semibold whitespace-nowrap">
+                        {t('tech.title', { name })}
+                      </span>
                       <div className="w-56">
                         <Select
                           value={c.technique ?? 'standard'}

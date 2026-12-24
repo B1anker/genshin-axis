@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
     ref={ref}
     data-slot="dialog-overlay"
     className={cn(
-      'fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-[3px]',
+      'fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-[0.1875rem]',
       'data-[state=open]:animate-in data-[state=closed]:animate-out',
       'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 duration-200',
       className,
@@ -42,7 +42,7 @@ const DialogContent = React.forwardRef<
         ref={ref}
         data-slot="dialog-content"
         className={cn(
-          'fixed top-[50%] left-[50%] z-50 flex max-h-[90dvh] w-[min(94vw,600px)] translate-x-[-50%] translate-y-[-50%] flex-col overflow-clip rounded-2xl border border-border bg-card text-card-foreground shadow-2xl',
+          'fixed top-[50%] left-[50%] z-50 flex max-h-[90dvh] w-[min(94vw,37.5rem)] translate-x-[-50%] translate-y-[-50%] flex-col overflow-clip rounded-2xl border border-border bg-card text-card-foreground shadow-2xl',
           'data-[state=open]:animate-in data-[state=closed]:animate-out',
           'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
           'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',

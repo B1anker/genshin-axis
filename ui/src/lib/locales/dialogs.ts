@@ -358,8 +358,6 @@ const zhCN = {
   'app.redone': '已重做修改',
   'app.replacedSlot': '已将第 {slot} 位更换为 {name}',
   'app.reordered': '已调整站位顺序',
-  'app.limit.anastasya': '冰神封存、裁灭可用期和荣勋转移可在时间轴查看',
-  'app.limit.danica': '达妮卡强化普攻已对照实机打桩，命中停顿和特殊战技帧数仍为估算值',
   'app.limit.swirl': '按约 6 米的合并半径模拟风旋。可在战斗设置调整目标间距',
 }
 
@@ -726,8 +724,6 @@ const en: Record<keyof typeof zhCN, string> = {
   'app.redone': 'Redid change',
   'app.replacedSlot': 'Replaced slot {slot} with {name}',
   'app.reordered': 'Reordered team slots',
-  'app.limit.anastasya': 'Anastasya’s seal, execution window, and honor transfers can be viewed on the timeline',
-  'app.limit.danica': 'Danica’s enhanced normals match recordings; hitlag and special skill frames are estimated',
   'app.limit.swirl': 'Stellar Swirl uses ~6 m merge radius. Adjust target spacing in Battle Settings',
 }
 
@@ -1088,8 +1084,6 @@ const ko: Record<keyof typeof zhCN, string> = {
   'app.redone': '변경사항을 다시 적용했습니다',
   'app.replacedSlot': '{slot}번 자리를 {name}(으)로 교체했습니다',
   'app.reordered': '파티 순서를 변경했습니다',
-  'app.limit.anastasya': '아나스타샤의 봉인/처형 구간과 명예 이전은 타임라인에서 확인할 수 있습니다',
-  'app.limit.danica': '다니카 강화 평타는 실전 영상 기준이며 역경직과 특수 스킬 프레임은 추정치입니다',
   'app.limit.swirl': '성 확산은 약 6m 병합 반경을 사용합니다. 전투 설정에서 간격을 조정하세요',
 }
 
@@ -1450,8 +1444,6 @@ const ja: Record<keyof typeof zhCN, string> = {
   'app.redone': '変更をやり直しました',
   'app.replacedSlot': '{slot}番を {name} に変更しました',
   'app.reordered': '並び順を変更しました',
-  'app.limit.anastasya': 'アナスタシャの封印・処刑時間と栄誉移転はタイムラインで確認できます',
-  'app.limit.danica': 'ダニーカの強化通常は実機基準、ヒットストップと特殊スキルフレームは推定値です',
   'app.limit.swirl': '星拡散は約6mの統合半径で計算します。戦闘設定で間隔を調整できます',
 }
 

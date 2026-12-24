@@ -70,7 +70,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
   const talentTypes = [t('panel.talentNormal'), t('panel.talentSkill'), t('panel.talentBurst')]
 
   const renderFields = (keys) => (
-    <dl className="mt-1.5 grid grid-cols-1 gap-x-7 text-[13px] sm:grid-cols-2">
+    <dl className="mt-1.5 grid grid-cols-1 gap-x-7 text-[0.8125rem] sm:grid-cols-2">
       {keys.map((k) => {
         const base = s['base_' + k]
         const bonus = s[k] - base
@@ -80,7 +80,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
             <dd className="ml-auto text-right text-sm font-semibold">
               {show(k, s[k])}
               {base != null && (
-                <small className="block text-[11px] font-normal text-muted-foreground">
+                <small className="block text-[0.6875rem] font-normal text-muted-foreground">
                   {fmt(base)}{' '}
                   <i className="not-italic text-primary">
                     {bonus >= 0 ? '+' : '−'} {fmt(Math.abs(bonus))}
@@ -96,7 +96,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,680px)]">
+      <DialogContent className="w-[min(94vw,42.5rem)]">
         <DialogHeader>
           <DialogTitle>{t('panel.title', { name: c.name })}</DialogTitle>
         </DialogHeader>
@@ -113,7 +113,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                   onClick={() => setIndex(i)}
                   className={cn(
                     m.element,
-                    'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs transition-all sm:flex-row sm:text-[13px]',
+                    'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs transition-all sm:flex-row sm:text-[0.8125rem]',
                     pressed
                       ? 'bg-[color-mix(in_srgb,var(--pastel),white_28%)] font-semibold text-[var(--tone)] shadow-2xs'
                       : 'text-foreground/80 hover:bg-muted',
@@ -126,7 +126,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#455e71]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem] text-[#455e71]">
             <strong className="text-foreground">
               Lv.{c.level} · {t('card.consShort', { cons: c.cons })}
             </strong>
@@ -148,7 +148,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
 
           <div className="rounded-xl bg-muted/85 px-4 py-3.5">
             <div className="flex items-center">
-              <h3 className="text-[15px] font-semibold">{t('panel.baseStats')}</h3>
+              <h3 className="text-[0.9375rem] font-semibold">{t('panel.baseStats')}</h3>
               <span className="ml-auto text-xs text-muted-foreground">
                 {t('panel.baseLabel')} <i className="not-italic text-primary">{t('panel.bonusLabel')}</i>
               </span>
@@ -175,7 +175,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                 />
                 {label} <b className="text-foreground">Lv.{p.levels[i]}</b>
                 {bonuses[i].length > 0 && (
-                  <small className="mt-0.5 block text-[11px] text-primary">
+                  <small className="mt-0.5 block text-[0.6875rem] text-primary">
                     {t('panel.talentBase', { lvl: c.talents[i], bonus: bonusText(bonuses[i], members) })}
                   </small>
                 )}
@@ -186,12 +186,12 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
           <p className="text-xs text-muted-foreground">{t('panel.talentNote')}</p>
 
           <div>
-            <h3 className="text-[15px] font-semibold mb-1">{t('panel.dmgAndSpeed')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold mb-1">{t('panel.dmgAndSpeed')}</h3>
             {renderFields(dmgFields)}
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-[15px] font-semibold">{t('panel.sourcesTitle')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold">{t('panel.sourcesTitle')}</h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
               {t('panel.sourcesNote', { name: members[0].name })}
             </p>
@@ -204,9 +204,9 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
               {p.sources.map(({ label, stats }, i) => (
                 <div
                   key={i}
-                  className="grid grid-cols-1 gap-1.5 py-2.5 text-xs text-[#4f6476] sm:grid-cols-[145px_1fr] sm:gap-3"
+                  className="grid grid-cols-1 gap-1.5 py-2.5 text-xs text-[#4f6476] sm:grid-cols-[9.0625rem_1fr] sm:gap-3"
                 >
-                  <strong className="text-[13px] text-foreground break-words">{label}</strong>
+                  <strong className="text-[0.8125rem] text-foreground break-words">{label}</strong>
                   <div className="flex flex-wrap gap-x-3.5 gap-y-1">
                     {Object.entries(stats).map(([k, v]) => (
                       <span key={k}>

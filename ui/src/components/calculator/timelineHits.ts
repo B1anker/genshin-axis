@@ -84,8 +84,8 @@ export function hitPaint(shape: HitShape, element: string, reaction?: string): P
 }
 
 // Marker size only follows the space between tracks. Fill conveys the crit result.
-export function hitMetrics(shape: HitShape, pitch = 20) {
-  const h = Math.min(16, Math.max(12, pitch - 2))
+export function hitMetrics(shape: HitShape, pitch = 20, scale = 1) {
+  const h = Math.min(16 * scale, Math.max(12 * scale, pitch - 2 * scale))
   if (shape === 'bar' || shape === 'physical') return { h: h * 0.97, w: h * 0.46 }
   const size = shape === 'dot' ? h * 0.68 : h
   return { h: size, w: size }
@@ -215,9 +215,9 @@ type Marker = HitPoint & {
 
 // The front glyph stays on the event's exact x. Back cards are a visual cue
 // for additional hits, so their offsets never change the underlying frames.
-export function stackHitRow(row: Marker[], center: number, pitch: number, width: number) {
+export function stackHitRow(row: Marker[], center: number, pitch: number, width: number, scale = 1) {
   const items = row.map((cluster) => {
-    const { w, h } = hitMetrics(cluster.shape, pitch)
+    const { w, h } = hitMetrics(cluster.shape, pitch, scale)
     const half = w / 2 + (cluster.shape === 'physical' ? h * 0.16 : 0)
     return {
       ...cluster,
@@ -251,13 +251,13 @@ export function stackHitRow(row: Marker[], center: number, pitch: number, width:
   return items
 }
 
-export function pickHit(items: ReturnType<typeof stackHitRow>, lane: number, x: number, y: number) {
+export function pickHit(items: ReturnType<typeof stackHitRow>, lane: number, x: number, y: number, scale = 1) {
   let best: (typeof items)[number] | undefined
   let bestDist = Infinity
   for (const item of items) {
-    if (item.lane !== lane || y < item.y - 3 || y > item.y + item.h + 3) continue
+    if (item.lane !== lane || y < item.y - 3 * scale || y > item.y + item.h + 3 * scale) continue
     const dx = Math.max(0, item.left - x, x - item.right)
-    if (dx > Math.max(2, 8 - item.w / 2)) continue
+    if (dx > Math.max(2 * scale, 8 * scale - item.w / 2)) continue
     const dist = dx + Math.abs(item.y + item.h / 2 - y)
     if (dist < bestDist) {
       bestDist = dist
@@ -283,6 +283,7 @@ export function layoutHitRows(
   selected?: Hit,
   highlighted?: Set<Hit>,
   critFocus: CritState | null = null,
+  scale = 1,
 ) {
   // Each character owns two independent baselines. The last one is for shared reactions.
   const rows: Marker[][] = Array.from({ length: characterCount * 2 + 1 }, () => [])
@@ -318,7 +319,7 @@ export function layoutHitRows(
 
   return rows.map((row, i) => {
     if (row.length < 2) return row
-    const spacing = i % 2 === 0 && i < characterCount * 2 ? 10 : 19
+    const spacing = (i % 2 === 0 && i < characterCount * 2 ? 10 : 19) * scale
     // Keep matching hits visible when overlapping hits have different crit results.
     row.sort(
       (a, b) =>

@@ -63,9 +63,9 @@ import {
   suggestedRollsForChar,
 } from '@public/quick-build.ts'
 
-const gearRow = 'grid items-start gap-3 sm:grid-cols-[minmax(255px,32%)_minmax(0,1fr)] sm:gap-5'
+const gearRow = 'grid items-start gap-3 sm:grid-cols-[minmax(15.9375rem,32%)_minmax(0,1fr)] sm:gap-5'
 const talentRow =
-  'grid grid-cols-[minmax(0,1fr)_100px_68px] items-center gap-2 max-[350px]:grid-cols-[minmax(0,1fr)_96px_56px] sm:grid-cols-[minmax(0,1fr)_112px_90px]'
+  'grid grid-cols-[minmax(0,1fr)_6.25rem_4.25rem] items-center gap-2 max-[350px]:grid-cols-[minmax(0,1fr)_6rem_3.5rem] sm:grid-cols-[minmax(0,1fr)_7rem_5.625rem]'
 const modeTab = 'px-3 py-1 text-xs hover:bg-card data-[state=active]:bg-card max-[360px]:px-2'
 
 const setModeKeys = ['four', 'mixed', 'two', 'none'] as const
@@ -306,7 +306,7 @@ function GearButton({ item, caption, label, invalid = false, onClick }) {
 
 function SectionTitle({ icon: Icon, children }) {
   return (
-    <h3 className="flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap">
+    <h3 className="flex items-center gap-2 text-[0.9375rem] font-semibold whitespace-nowrap">
       <Icon className="size-4.5 text-primary" />
       {children}
     </h3>
@@ -623,7 +623,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
           showCloseButton={false}
           className={cn(
             char.element,
-            'w-full max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none max-sm:border-0 sm:w-[min(96vw,1000px)]',
+            'w-full max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none max-sm:border-0 sm:w-[min(96vw,62.5rem)]',
           )}
         >
           <DialogHeader className="h-16 gap-2 overflow-hidden bg-linear-to-r from-[var(--pastel)] via-card to-card p-0 pr-2 sm:h-19 sm:gap-4 sm:pr-4">
@@ -633,7 +633,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
               className="!size-18 self-start !rounded-none !bg-transparent max-[370px]:hidden! sm:ml-3 sm:!size-22 [&_.face]:!bg-transparent"
             />
             <DialogTitle className="min-w-0 max-[370px]:pl-3">
-              <span className="block font-sans text-[11px] font-medium tracking-widest text-muted-foreground sm:text-xs">
+              <span className="block font-sans text-[0.6875rem] font-medium tracking-widest text-muted-foreground sm:text-xs">
                 {t('edit.headerTitle')}
               </span>
               <span className="mt-0.5 flex items-center gap-1.5">
@@ -642,7 +642,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                 </span>
                 <img
                   alt=""
-                  className="hidden size-6 drop-shadow-[0_1px_1px_var(--tone)] sm:block"
+                  className="hidden size-6 drop-shadow-[0_0.0625rem_0.0625rem_var(--tone)] sm:block"
                   src={`/lab-${char.element}.png`}
                 />
               </span>
@@ -667,9 +667,9 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                     onClick={() => selectMember(idx)}
                     className={cn(
                       m.element,
-                      'relative flex h-full items-center gap-2 px-1 text-[13px] transition-colors hover:bg-muted/60 focus-visible:outline-offset-[-3px] sm:px-2 lg:px-3',
+                      'relative flex h-full items-center gap-2 px-1 text-[0.8125rem] transition-colors hover:bg-muted/60 focus-visible:outline-offset-[-0.1875rem] sm:px-2 lg:px-3',
                       active
-                        ? 'font-semibold text-[var(--tone)] shadow-[inset_0_-3px_var(--tone)]'
+                        ? 'font-semibold text-[var(--tone)] shadow-[inset_0_-0.1875rem_var(--tone)]'
                         : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
@@ -711,7 +711,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
             aria-busy={!previewError && previewState.status === 'loading'}
             className="relative flex min-h-24 shrink-0 items-center gap-3 border-b border-border bg-muted/50 px-2 py-1.5 sm:min-h-16 sm:px-6"
           >
-            <strong className="border-r border-border pr-5 text-[13px] font-semibold text-muted-foreground max-md:sr-only">
+            <strong className="border-r border-border pr-5 text-[0.8125rem] font-semibold text-muted-foreground max-md:sr-only">
               {t('edit.previewLabel')}
             </strong>
             {previewError ? (
@@ -779,7 +779,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                         </Label>
                         <span
                           id="ed-level-range"
-                          className="text-[11px] whitespace-nowrap text-muted-foreground max-[360px]:sr-only"
+                          className="text-[0.6875rem] whitespace-nowrap text-muted-foreground max-[360px]:sr-only"
                         >
                           1–90、95、100
                         </span>
@@ -801,7 +801,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                           {t('edit.hpLabel')}
                           <span className="sr-only"> %</span>
                         </Label>
-                        <span id="ed-hp-range" className="text-[11px] text-muted-foreground max-[360px]:sr-only">
+                        <span id="ed-hp-range" className="text-[0.6875rem] text-muted-foreground max-[360px]:sr-only">
                           1–100%
                         </span>
                       </div>
@@ -881,7 +881,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                                     <div className="font-semibold">
                                       {t('cs.levelNamed', { n: r.level, name: r.name })}
                                     </div>
-                                    <p className="text-[11px] opacity-90 whitespace-pre-line">{r.description}</p>
+                                    <p className="text-[0.6875rem] opacity-90 whitespace-pre-line">{r.description}</p>
                                   </TooltipContent>
                                 </Tooltip>
                               )
@@ -892,7 +892,9 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                       onValueChange={(v) => updateDraft((d) => ({ ...d, cons: String(v) }))}
                     />
                     {liveValidation.fields.cons && (
-                      <p className="mt-1 text-[11px] leading-tight text-destructive">{liveValidation.fields.cons}</p>
+                      <p className="mt-1 text-[0.6875rem] leading-tight text-destructive">
+                        {liveValidation.fields.cons}
+                      </p>
                     )}
                   </div>
                 </section>
@@ -930,7 +932,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                               className="size-8 shrink-0 rounded-full bg-[var(--tone)] object-contain p-1 dark:bg-[color-mix(in_srgb,var(--tone)_55%,var(--card))]"
                             />
                             <span className="grid min-w-0">
-                              <span className="text-[13px] font-medium">{skillLabels[i]}</span>
+                              <span className="text-[0.8125rem] font-medium">{skillLabels[i]}</span>
                               <span className="truncate text-xs text-muted-foreground" title={s.name}>
                                 {s.name}
                               </span>
@@ -955,7 +957,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                           <div className={cn('text-center', extra > 0 && 'text-[var(--tone)]')}>
                             <b className="block text-sm font-semibold">Lv.{level ?? '—'}</b>
                             {extra > 0 && (
-                              <span className="block text-[11px] leading-tight">
+                              <span className="block text-[0.6875rem] leading-tight">
                                 {bonusText(bonuses, teamForTalents)}
                               </span>
                             )}
@@ -1004,13 +1006,13 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                       })
                     }
                   />
-                  <div className="grid grid-cols-2 items-start gap-3 min-[840px]:grid-cols-[108px_112px_minmax(0,1fr)] min-[840px]:gap-4">
+                  <div className="grid grid-cols-2 items-start gap-3 min-[840px]:grid-cols-[6.75rem_7rem_minmax(0,1fr)] min-[840px]:gap-4">
                     <div className="space-y-1">
                       <div className="flex items-baseline gap-2">
                         <Label htmlFor="ed-wl" className="text-xs font-medium text-muted-foreground">
                           {t('edit.weaponLevel')}
                         </Label>
-                        <span className="text-[11px] text-muted-foreground">1–{wInfo.level}</span>
+                        <span className="text-[0.6875rem] text-muted-foreground">1–{wInfo.level}</span>
                       </div>
                       <Input
                         id="ed-wl"
@@ -1047,7 +1049,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                             aria-label={`${equipped.passive} · ${t('gear.refineLabel', { r: wRank })}`}
                             className="group block w-full rounded text-left text-xs text-muted-foreground"
                           >
-                            <span className="flex items-center gap-1 text-[13px] font-medium text-primary group-hover:underline">
+                            <span className="flex items-center gap-1 text-[0.8125rem] font-medium text-primary group-hover:underline">
                               {equipped.passive} · {t('gear.refineLabel', { r: wRank })}
                               <ChevronDown
                                 className={cn('size-3.5 shrink-0 transition-transform', passiveOpen && 'rotate-180')}
@@ -1135,7 +1137,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                                     <div key={count} className="flex items-start gap-2.5">
                                       <Badge
                                         variant={variant}
-                                        className="mt-0.5 min-w-[108px] shrink-0 justify-center dark:bg-secondary dark:text-secondary-foreground"
+                                        className="mt-0.5 min-w-[6.75rem] shrink-0 justify-center dark:bg-secondary dark:text-secondary-foreground"
                                       >
                                         {t('edit.setPieceBadge', { count, stage: stage ? ` · ${stage}` : '' })}
                                       </Badge>
@@ -1305,19 +1307,19 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                       return (
                         <div key={i} className="min-w-0 space-y-1.5 rounded-xl bg-muted/70 p-2.5">
                           <div className="flex items-center justify-between px-0.5">
-                            <strong className="flex items-center gap-1.5 text-[13px] font-semibold">
+                            <strong className="flex items-center gap-1.5 text-[0.8125rem] font-semibold">
                               <SlotIcon index={i} />
                               {t(`slot.${i}`)}
                             </strong>
                             {pm.cv > 0 && (
-                              <span className="text-[11px] font-medium text-primary">
+                              <span className="text-[0.6875rem] font-medium text-primary">
                                 {t('edit.pieceScore', { cv: pm.cv })}
                               </span>
                             )}
                           </div>
 
                           <div className="space-y-0.5 pb-1">
-                            <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1">
+                            <div className="grid grid-cols-[minmax(0,1fr)_3rem] gap-1">
                               <Select
                                 value={p.main}
                                 disabled={mains.length <= 1}
@@ -1326,7 +1328,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                                 <SelectTrigger
                                   size="sm"
                                   aria-label={t('edit.mainTypeAria', { slot: t(`slot.${i}`) })}
-                                  className="h-8 gap-0.5 border-primary/30 bg-accent/60 px-1.5 text-[11.5px] font-semibold text-primary [&_svg]:size-3.5"
+                                  className="h-8 gap-0.5 border-primary/30 bg-accent/60 px-1.5 text-[0.71875rem] font-semibold text-primary [&_svg]:size-3.5"
                                 >
                                   <SelectValue />
                                 </SelectTrigger>
@@ -1361,7 +1363,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                               />
                             </div>
                             {liveValidation.pieceMainErrors.get(i) && (
-                              <div className="px-0.5 text-[10px] leading-tight text-destructive">
+                              <div className="px-0.5 text-[0.625rem] leading-tight text-destructive">
                                 {liveValidation.pieceMainErrors.get(i)}
                               </div>
                             )}
@@ -1371,14 +1373,14 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                             const rowErr = liveValidation.pieceSubErrors.get(`${i}-${j}`)
                             return (
                               <div key={j} className="space-y-0.5">
-                                <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1">
+                                <div className="grid grid-cols-[minmax(0,1fr)_3rem] gap-1">
                                   <Select value={sk} onValueChange={(v) => handleSubKeyChange(i, j, v)}>
                                     <SelectTrigger
                                       size="sm"
                                       aria-label={t('edit.subTypeAria', { slot: t(`slot.${i}`), n: j + 1 })}
                                       aria-invalid={Boolean(rowErr) || undefined}
                                       className={cn(
-                                        'h-8 gap-0.5 px-1.5 text-[11.5px] [&_svg]:size-3.5',
+                                        'h-8 gap-0.5 px-1.5 text-[0.71875rem] [&_svg]:size-3.5',
                                         rowErr && 'border-destructive',
                                       )}
                                     >
@@ -1413,7 +1415,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                                   />
                                 </div>
                                 {rowErr && (
-                                  <div className="px-0.5 text-[10px] leading-tight text-destructive">{rowErr}</div>
+                                  <div className="px-0.5 text-[0.625rem] leading-tight text-destructive">{rowErr}</div>
                                 )}
                               </div>
                             )

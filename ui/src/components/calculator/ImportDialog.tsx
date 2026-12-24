@@ -167,7 +167,7 @@ export function ImportDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(96vw,780px)]">
+      <DialogContent className="w-[min(96vw,48.75rem)]">
         <DialogHeader>
           <DialogTitle>{t('import.title')}</DialogTitle>
         </DialogHeader>
@@ -232,7 +232,7 @@ export function ImportDialog({
                     placeholder={t('import.pastePlaceholder')}
                     value={rawText}
                     onChange={(e) => setRawText(e.target.value)}
-                    className="min-h-[72px] flex-1"
+                    className="min-h-[4.5rem] flex-1"
                   />
                 </div>
                 <div className="mt-2 flex items-center justify-end gap-2">
@@ -260,7 +260,7 @@ export function ImportDialog({
                 <div className="flex flex-wrap items-center gap-2">
                   <Globe className="size-4 text-primary" />
                   <strong className="text-xs font-semibold text-foreground">{t('import.enkaTitle')}</strong>
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge variant="secondary" className="text-[0.6875rem]">
                     {t('import.enkaBadge')}
                   </Badge>
                 </div>
@@ -282,7 +282,7 @@ export function ImportDialog({
                     {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
                     {fetchingUid ? t('import.fetching') : t('import.fetchShowcase')}
                   </Button>
-                  <span className="text-[11px] text-muted-foreground">{t('import.enkaNote')}</span>
+                  <span className="text-[0.6875rem] text-muted-foreground">{t('import.enkaNote')}</span>
                 </div>
               </div>
 
@@ -361,7 +361,7 @@ export function ImportDialog({
                               </span>
                             </div>
                             {entry.warnings.length > 0 && (
-                              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#a65618]">
+                              <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] text-[#a65618]">
                                 <AlertTriangle className="size-3 shrink-0" />
                                 <span>{entry.warnings.join('；')}</span>
                               </div>
@@ -420,7 +420,7 @@ export function ImportDialog({
               </div>
 
               {rosterEntries.length ? (
-                <div className="max-h-[400px] divide-y divide-border overflow-y-auto rounded-xl border border-border bg-card thin-scrollbar">
+                <div className="max-h-[25rem] divide-y divide-border overflow-y-auto rounded-xl border border-border bg-card thin-scrollbar">
                   {rosterEntries.map((entry) => {
                     const w = findWeapon(entry.build.weapon)
                     const metrics = buildMetrics(entry.build.pieces)
@@ -431,11 +431,13 @@ export function ImportDialog({
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex flex-wrap items-center gap-x-2">
                             <strong className="text-sm text-foreground">{entry.char.name}</strong>
-                            <Badge variant="muted" className="text-[10px]">
+                            <Badge variant="muted" className="text-[0.625rem]">
                               {entry.source || t('import.customSource')}
                             </Badge>
                             {inTeamIdx >= 0 && (
-                              <Badge className="text-[10px]">{t('import.inTeamSlot', { slot: inTeamIdx + 1 })}</Badge>
+                              <Badge className="text-[0.625rem]">
+                                {t('import.inTeamSlot', { slot: inTeamIdx + 1 })}
+                              </Badge>
                             )}
                           </div>
                           <div className="flex flex-wrap gap-x-2.5 text-muted-foreground">

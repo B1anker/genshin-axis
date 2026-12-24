@@ -12,7 +12,7 @@ function MemberPortraitImg({ char }) {
   const src = char.image || `/icons/characters/${char.icon}.png`
   return (
     <img
-      className="face pointer-events-none absolute -right-2 -bottom-2.5 w-[54%] max-w-[151px] transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_4px_5px_rgba(43,51,65,0.12)]"
+      className="face pointer-events-none absolute -right-2 -bottom-2.5 w-[54%] max-w-[9.4375rem] transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0.25rem_0.3125rem_rgba(43,51,65,0.12)]"
       alt=""
       src={src}
       onError={() => setHidden(true)}
@@ -71,22 +71,24 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
               type="button"
               aria-label={t('card.configAria', { name: c.name })}
               onClick={() => onEdit(i)}
-              className="portrait-banner group relative block h-[106px] sm:h-[122px] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="portrait-banner group relative block h-[6.625rem] sm:h-[7.625rem] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span className="portrait-marks" aria-hidden="true">
                 ✦
               </span>
               <MemberPortraitImg char={c} />
               <span className="lab-profile relative z-10 flex h-full flex-col items-start justify-center gap-0.5 pl-3 sm:pl-3.5">
-                <span className="lab-level flex flex-wrap items-center gap-1 text-[11px] font-semibold text-[var(--tone)]">
+                <span className="lab-level flex flex-wrap items-center gap-1 text-[0.6875rem] font-semibold text-[var(--tone)]">
                   <span>
                     {localizeElement(c.element, locale)} Lv.{b.level} · {t('card.consShort', { cons: b.cons })}
                   </span>
                   {isDriver && (
-                    <span className="rounded bg-[var(--tone)] px-1 text-[9px] text-white">{t('card.driverBadge')}</span>
+                    <span className="rounded bg-[var(--tone)] px-1 text-[0.5625rem] text-white">
+                      {t('card.driverBadge')}
+                    </span>
                   )}
                   {isZero && (
-                    <span className="rounded bg-[#b64429] px-1 text-[9px] text-white">{t('card.zeroBadge')}</span>
+                    <span className="rounded bg-[#b64429] px-1 text-[0.5625rem] text-white">{t('card.zeroBadge')}</span>
                   )}
                 </span>
                 <strong className="max-w-full truncate leading-snug tracking-wide text-foreground" title={c.name}>
@@ -94,9 +96,9 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                 </strong>
                 <span
                   title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })}
-                  className="flex max-w-full items-center gap-1 text-[11px] text-muted-foreground"
+                  className="flex max-w-full items-center gap-1 text-[0.6875rem] text-muted-foreground"
                 >
-                  <GearImage item={w} className="!w-[20px] rounded-md" />
+                  <GearImage item={w} className="!w-[1.25rem] rounded-md" />
                   <span className="truncate">{w?.name}</span>
                   <span className="shrink-0 font-semibold text-foreground/80">
                     {t('card.refineShort', { refine: b.refine })}
@@ -104,9 +106,9 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                 </span>
                 <span
                   title={t('card.setTitle', { set: setInfo.text, talents: b.talents.join('/') })}
-                  className="flex max-w-full items-center gap-1 text-[10.5px] text-muted-foreground"
+                  className="flex max-w-full items-center gap-1 text-[0.65625rem] text-muted-foreground"
                 >
-                  {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} className="!w-[16px] rounded-sm" />}
+                  {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} className="!w-[1rem] rounded-sm" />}
                   <span className="truncate">{setInfo.text}</span>
                   <span className="shrink-0 opacity-80">· {b.talents.join('/')}</span>
                 </span>
@@ -125,7 +127,7 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                 }
               }}
               className={cn(
-                panelsState.status !== 'idle' && 'min-h-[124px]',
+                panelsState.status !== 'idle' && 'min-h-[7.75rem]',
                 'lab-stats block w-full px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
                 panelsState.status === 'loading' && !panel
                   ? 'cursor-wait'
@@ -150,7 +152,7 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                     {panelsState.status === 'loading' && (
                       <Loader2 className="ml-1.5 size-3 animate-spin text-muted-foreground" />
                     )}
-                    <span className="ml-auto flex items-center gap-0.5 text-[11px] font-medium text-[var(--tone)]">
+                    <span className="ml-auto flex items-center gap-0.5 text-[0.6875rem] font-medium text-[var(--tone)]">
                       {t('common.details')} <ChevronRight className="size-3.5" />
                     </span>
                   </span>

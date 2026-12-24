@@ -6,7 +6,7 @@ function Table({ className, ...props }: React.ComponentProps<'table'>) {
     <div className="relative w-full overflow-x-auto thin-scrollbar rounded-xl border border-border">
       <table
         data-slot="table"
-        className={cn('w-full caption-bottom border-collapse text-right text-[13px] whitespace-nowrap', className)}
+        className={cn('w-full caption-bottom border-collapse text-right text-[0.8125rem] whitespace-nowrap', className)}
         {...props}
       />
     </div>

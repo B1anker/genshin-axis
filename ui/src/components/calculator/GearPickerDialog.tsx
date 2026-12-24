@@ -107,7 +107,7 @@ export function GearPickerDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         overlayClassName="z-[60]"
-        className="z-[60] h-[min(740px,92dvh)] w-[min(960px,96vw)] max-h-[92dvh]"
+        className="z-[60] h-[min(46.25rem,92dvh)] w-[min(60rem,96vw)] max-h-[92dvh]"
       >
         <DialogHeader className="flex-wrap gap-y-1">
           <DialogTitle>{t('gear.title', { kind })}</DialogTitle>
@@ -117,7 +117,7 @@ export function GearPickerDialog({
           </Badge>
         </DialogHeader>
 
-        <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1.65fr)_minmax(0,1fr)] md:grid-cols-[minmax(0,1.86fr)_minmax(290px,1fr)] md:grid-rows-1">
+        <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1.65fr)_minmax(0,1fr)] md:grid-cols-[minmax(0,1.86fr)_minmax(18.125rem,1fr)] md:grid-rows-1">
           <section className="flex min-h-0 min-w-0 flex-col px-4 pt-3.5 md:px-5 md:pt-4">
             <div className="relative w-full">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#69808e]" />
@@ -191,22 +191,22 @@ export function GearPickerDialog({
                       className={cn(
                         'relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl border p-1.5 pb-2 text-center transition-all duration-150',
                         pressed
-                          ? 'border-primary bg-[#ebf8f6] text-[#065c56] shadow-[0_0_0_1px_var(--primary)]'
+                          ? 'border-primary bg-[#ebf8f6] text-[#065c56] shadow-[0_0_0_0.0625rem_var(--primary)]'
                           : 'border-[#e2e8eb] bg-white hover:border-[#9ac6bf] hover:bg-[#f8fbfa]',
                         'active:scale-[0.98]',
                       )}
                     >
                       <div className={cn('relative w-full', !isWeapons && 'grid [&_img]:min-h-0')}>
-                        <GearImage item={item} className="!h-[76px] !w-full !aspect-auto rounded-lg p-1.5" />
+                        <GearImage item={item} className="!h-[4.75rem] !w-full !aspect-auto rounded-lg p-1.5" />
                         {suggested && (
-                          <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                          <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[0.6875rem] font-semibold text-primary-foreground">
                             {t('gear.recommended')}
                           </span>
                         )}
                         {item.id === selected && (
                           <span
                             className={cn(
-                              'absolute left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[10px] text-white',
+                              'absolute left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[0.625rem] text-white',
                               suggested ? 'bottom-1' : 'top-1',
                             )}
                           >
@@ -214,13 +214,13 @@ export function GearPickerDialog({
                           </span>
                         )}
                         {pressed && (
-                          <span className="absolute top-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-primary text-white shadow-[0_0_0_2px_white]">
+                          <span className="absolute top-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-primary text-white shadow-[0_0_0_0.125rem_white]">
                             <Check className="size-3" />
                           </span>
                         )}
                       </div>
                       <strong className="w-full truncate text-xs font-semibold leading-tight">{item.name}</strong>
-                      <small className="w-full truncate text-[11px] font-normal text-[#607180]">
+                      <small className="w-full truncate text-[0.6875rem] font-normal text-[#607180]">
                         {summary || t('gear.noSubstat')}
                       </small>
                     </button>
