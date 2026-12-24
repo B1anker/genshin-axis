@@ -20,7 +20,19 @@ function MemberPortraitImg({ char }) {
   )
 }
 
-export function TeamCards({ db, state, members, starts, panelsState, onEdit, onSwap, onMove, onPanel, onRetry }) {
+export function TeamCards({
+  db,
+  state,
+  members,
+  starts,
+  panelsState,
+  panelsExpanded = false,
+  onEdit,
+  onSwap,
+  onMove,
+  onPanel,
+  onRetry,
+}) {
   const [dragIdx, setDragIdx] = useState<number | null>(null)
   const [locale] = useLocale()
   const t = useT()
@@ -129,14 +141,33 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                 }
               }}
               className={cn(
-                panelsState.status !== 'idle' && 'min-h-[7.75rem]',
+                panelsExpanded && panelsState.status !== 'idle' && 'min-h-[7.75rem]',
                 'lab-stats block w-full px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
                 panelsState.status === 'loading' && !panel
                   ? 'cursor-wait'
                   : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--pastel),transparent_78%)]',
               )}
             >
-              {panelsState.status === 'idle' ? (
+              {!panelsExpanded ? (
+                panelsState.status === 'loading' && !panel ? (
+                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <Loader2 className="size-3 animate-spin shrink-0" />
+                    <span className="truncate">{t('card.loadingPanel')}</span>
+                  </span>
+                ) : panelsState.status === 'error' && !panel ? (
+                  <span className="block truncate font-medium text-destructive">{t('card.panelError')}</span>
+                ) : (
+                  <span className="flex items-center justify-between font-medium text-[var(--tone)]">
+                    <span className="flex items-center gap-1.5">
+                      {t('card.viewPanel')}
+                      {panelsState.status === 'loading' && (
+                        <Loader2 className="size-3 animate-spin text-muted-foreground" />
+                      )}
+                    </span>
+                    <ChevronRight className="size-3.5 shrink-0" />
+                  </span>
+                )
+              ) : panelsState.status === 'idle' ? (
                 <span className="flex items-center justify-between font-medium text-[var(--tone)]">
                   {t('card.viewPanel')} <ChevronRight className="size-3.5" />
                 </span>
