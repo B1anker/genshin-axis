@@ -17,7 +17,7 @@ const reactionName = (r: string) => {
 
 const typeLabelKeys = ['skill', 'set', 'weapon', 'team'] as const
 const kindOrder = ['skill', 'set', 'weapon', 'team']
-const weightColors = ['#0f766e', '#6c57ad', '#2563eb', '#b45309']
+const weightColors = ['#36678e', '#7952b3', '#b88134', '#287467']
 
 interface GroupedPill {
   key: string
@@ -267,7 +267,7 @@ export function HitEvidencePanel({
             className={cn(
               'inline-flex items-center rounded-md px-2 py-0.5 tabular-nums',
               aura.applied
-                ? 'border border-teal-500/25 bg-teal-500/10 text-teal-800 dark:text-teal-200'
+                ? 'border border-[var(--info-border)] bg-[var(--info-soft)] text-primary'
                 : 'bg-muted/60 text-muted-foreground',
             )}
           >
@@ -346,7 +346,7 @@ export function HitEvidencePanel({
                         </span>
                         <span className="ml-auto inline-flex items-center gap-1.5 tabular-nums font-semibold text-primary">
                           {p.crit && (
-                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[0.625rem] font-semibold text-amber-700 dark:text-amber-300">
+                            <span className="rounded bg-[var(--warning-soft)] px-1.5 py-0.5 text-[0.625rem] font-semibold text-[var(--warning)]">
                               {t('analysis.crit')}
                             </span>
                           )}

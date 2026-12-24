@@ -120,7 +120,7 @@ export function GearPickerDialog({
         <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1.65fr)_minmax(0,1fr)] md:grid-cols-[minmax(0,1.86fr)_minmax(18.125rem,1fr)] md:grid-rows-1">
           <section className="flex min-h-0 min-w-0 flex-col px-4 pt-3.5 md:px-5 md:pt-4">
             <div className="relative w-full">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#69808e]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 ref={inputRef}
                 type="search"
@@ -134,7 +134,7 @@ export function GearPickerDialog({
                   if (e.key === 'Enter' && shown.length === 1) confirmSelection(shown[0])
                   if (e.key === 'ArrowDown') gridRef.current?.querySelector('button')?.focus()
                 }}
-                className="h-10 border-transparent bg-[#f4f7f8] pl-9 focus-visible:border-input focus-visible:bg-white"
+                className="h-10 border-transparent bg-muted pl-9 focus-visible:border-input focus-visible:bg-card"
               />
             </div>
 
@@ -149,7 +149,9 @@ export function GearPickerDialog({
                     onClick={() => setStarFilter(id)}
                     className={cn(
                       'cursor-pointer rounded-lg px-3 py-1 text-xs font-medium transition-colors',
-                      active ? 'bg-[#e0f3f0] text-[#016a60] font-semibold' : 'text-[#4c6475] hover:bg-muted',
+                      active
+                        ? 'bg-[var(--info-soft)] text-primary font-semibold'
+                        : 'text-muted-foreground hover:bg-muted',
                     )}
                   >
                     {label}
@@ -191,8 +193,8 @@ export function GearPickerDialog({
                       className={cn(
                         'relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl border p-1.5 pb-2 text-center transition-all duration-150',
                         pressed
-                          ? 'border-primary bg-[#ebf8f6] text-[#065c56] shadow-[0_0_0_0.0625rem_var(--primary)]'
-                          : 'border-[#e2e8eb] bg-white hover:border-[#9ac6bf] hover:bg-[#f8fbfa]',
+                          ? 'border-primary bg-[var(--info-soft)] text-primary shadow-[0_0_0_0.0625rem_var(--primary)]'
+                          : 'border-border bg-card hover:border-primary/45 hover:bg-accent/35',
                         'active:scale-[0.98]',
                       )}
                     >
@@ -206,7 +208,7 @@ export function GearPickerDialog({
                         {item.id === selected && (
                           <span
                             className={cn(
-                              'absolute left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[0.625rem] text-white',
+                              'absolute left-1 rounded-md bg-foreground/80 px-1.5 py-0.5 text-[0.625rem] text-background',
                               suggested ? 'bottom-1' : 'top-1',
                             )}
                           >
@@ -220,7 +222,7 @@ export function GearPickerDialog({
                         )}
                       </div>
                       <strong className="w-full truncate text-xs font-semibold leading-tight">{item.name}</strong>
-                      <small className="w-full truncate text-[0.6875rem] font-normal text-[#607180]">
+                      <small className="w-full truncate text-[0.6875rem] font-normal text-muted-foreground">
                         {summary || t('gear.noSubstat')}
                       </small>
                     </button>
@@ -240,7 +242,7 @@ export function GearPickerDialog({
             ref={previewRef}
             aria-label={t('gear.detailAria')}
             aria-live="polite"
-            className="overflow-y-auto border-t border-border bg-[#f6f8f8] p-4 md:border-t-0 md:border-l md:p-5 thin-scrollbar"
+            className="overflow-y-auto border-t border-border bg-muted/45 p-4 md:border-t-0 md:border-l md:p-5 thin-scrollbar"
           >
             {detail.status ? (
               detail.status
@@ -308,7 +310,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
 
         {item.effects.length > 1 && (
           <div
-            className="flex items-center gap-1.5 text-xs text-[#506978]"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground"
             role="group"
             aria-label={t('gear.refineGroupAria')}
           >
@@ -325,7 +327,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
                   onClick={() => onRefineChange(r)}
                   className={cn(
                     'w-7 cursor-pointer rounded-md py-1 text-center font-medium transition-colors',
-                    pressed ? 'bg-primary text-white' : 'bg-[#e8edef] text-foreground hover:bg-[#d8e2e5]',
+                    pressed ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-accent',
                   )}
                 >
                   {r}
@@ -337,11 +339,11 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
 
         {item.passive ? (
           <div>
-            <h3 className="text-sm font-semibold text-[#086e63]">
+            <h3 className="text-sm font-semibold text-primary">
               {item.passive}
               <small className="ml-2 font-normal text-muted-foreground">{t('gear.refineLabel', { r: rank })}</small>
             </h3>
-            <p className="mt-1.5 whitespace-pre-line text-xs leading-7 text-[#435a6b]">
+            <p className="mt-1.5 whitespace-pre-line text-xs leading-7 text-foreground/85">
               {item.effects[rank - 1] ?? ''}
             </p>
           </div>
@@ -368,14 +370,14 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
           const unused = b.count > count
           return (
             <section key={b.count}>
-              <h3 className={cn('text-sm font-semibold', unused ? 'text-muted-foreground' : 'text-[#086e63]')}>
+              <h3 className={cn('text-sm font-semibold', unused ? 'text-muted-foreground' : 'text-primary')}>
                 {t('gear.setCount', { count: b.count })}
                 {unused && <small className="ml-2 font-normal">{t('gear.inactiveBonus')}</small>}
               </h3>
               <p
                 className={cn(
                   'mt-1 whitespace-pre-line text-xs leading-7',
-                  unused ? 'text-muted-foreground' : 'text-[#435a6b]',
+                  unused ? 'text-muted-foreground' : 'text-foreground/85',
                 )}
               >
                 {b.description}
@@ -387,7 +389,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
 
       <div className="grid gap-2 border-t border-border pt-4">
         {item.pieces.map((p, i) => (
-          <span key={i} className="flex items-center gap-2 text-xs text-[#435a6b]">
+          <span key={i} className="flex items-center gap-2 text-xs text-foreground/85">
             <SlotIcon index={i} />
             {p.name}
           </span>

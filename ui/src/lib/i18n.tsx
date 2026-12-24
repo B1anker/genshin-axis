@@ -453,7 +453,15 @@ export function localizeTier(id: string, fallback: string, locale: Locale = getL
   return tierMap[locale]?.[id] ?? fallback
 }
 
-export function LanguageSwitcher({ className = '', compact = false }: { className?: string; compact?: boolean }) {
+export function LanguageSwitcher({
+  className = '',
+  compact = false,
+  variant = 'button',
+}: {
+  className?: string
+  compact?: boolean
+  variant?: 'button' | 'nav'
+}) {
   const [locale, updateLocale] = useLocale()
   const t = useT()
   const current = LOCALES.find((l) => l.code === locale) ?? LOCALES[0]
@@ -461,16 +469,28 @@ export function LanguageSwitcher({ className = '', compact = false }: { classNam
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size={compact ? 'icon-sm' : 'sm'}
-          aria-label={t('lang.switch')}
-          title={`${t('lang.label')}: ${current.label}`}
-          className={className}
-        >
-          <Globe className="size-4" />
-          {!compact && <span className="hidden sm:inline text-xs font-medium">{current.short}</span>}
-        </Button>
+        {variant === 'nav' ? (
+          <button
+            type="button"
+            aria-label={t('lang.switch')}
+            title={`${t('lang.label')}: ${current.label}`}
+            className={className}
+          >
+            <Globe />
+            {!compact && <span>{current.short}</span>}
+          </button>
+        ) : (
+          <Button
+            variant="ghost"
+            size={compact ? 'icon-sm' : 'sm'}
+            aria-label={t('lang.switch')}
+            title={`${t('lang.label')}: ${current.label}`}
+            className={className}
+          >
+            <Globe className="size-4" />
+            {!compact && <span className="hidden sm:inline text-xs font-medium">{current.short}</span>}
+          </Button>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-32">
         {LOCALES.map((item) => (

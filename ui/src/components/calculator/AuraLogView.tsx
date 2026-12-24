@@ -164,7 +164,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
   }, [filtered])
 
   if (!rows.length) {
-    return <div className="text-xs text-[#536c7b]">{t('aura.empty')}</div>
+    return <div className="text-xs text-muted-foreground">{t('aura.empty')}</div>
   }
 
   function reset() {
@@ -307,7 +307,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 type="button"
                 title={t('aura.sunfell.jumpTitle', { frame: h.frame })}
                 onClick={() => onJump(h.frame, h)}
-                className="group grid w-full cursor-pointer grid-cols-[7.5rem_1fr_auto] items-baseline gap-2 rounded-md px-1.5 py-1 text-left text-xs transition-colors hover:bg-white"
+                className="group grid w-full cursor-pointer grid-cols-[7.5rem_1fr_auto] items-baseline gap-2 rounded-md px-1.5 py-1 text-left text-xs transition-colors hover:bg-card"
               >
                 <span className="text-primary group-hover:underline">
                   {(h.frame / 60).toFixed(2)}s · {t('analysis.target', { id: h.target })}
@@ -315,7 +315,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 <span className="text-muted-foreground">
                   {t('aura.sunfell.before', { aura: auraText(h.aura?.before) })}
                 </span>
-                <b className={melted ? 'text-primary' : 'text-[#9b501d]'}>
+                <b className={melted ? 'text-primary' : 'text-[var(--warning)]'}>
                   {tag} · {fmt(h.damage)}
                 </b>
               </button>
@@ -325,7 +325,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       )}
 
       {meltSummary.length > 0 && (
-        <div className="rounded-xl bg-[#f0f8f7] px-3.5 py-2.5 space-y-1 text-xs">
+        <div className="rounded-xl border border-[var(--info-border)]/60 bg-[var(--info-soft)] px-3.5 py-2.5 space-y-1 text-xs">
           <strong className="block text-[0.8125rem]">{t('aura.melt.title')}</strong>
           {meltSummary.map((g, i) => {
             const factors = []
@@ -352,7 +352,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
               </div>
             )
           })}
-          <div className="text-[#536c7b]">{t('aura.melt.note')}</div>
+          <div className="text-muted-foreground">{t('aura.melt.note')}</div>
         </div>
       )}
 
@@ -381,17 +381,17 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
               )}
             </div>
           ))}
-          <div className="text-[#536c7b]">{t('aura.bike.note')}</div>
+          <div className="text-muted-foreground">{t('aura.bike.note')}</div>
         </div>
       )}
 
-      <div className="text-xs leading-relaxed text-[#536c7b]" aria-live="polite">
+      <div className="text-xs leading-relaxed text-muted-foreground" aria-live="polite">
         {filtered.length ? t('aura.countHint', { count: filtered.length, hint }) : t('aura.noMatch')}
       </div>
 
       {filtered.length > 0 && (
-        <div className="rounded-xl border border-border bg-white overflow-hidden">
-          <div className="hidden md:grid grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] gap-2.5 bg-muted px-3 py-2 text-xs font-medium text-[#536c7b]">
+        <div className="rounded-xl border border-border bg-card overflow-hidden">
+          <div className="hidden md:grid grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] gap-2.5 bg-muted px-3 py-2 text-xs font-medium text-muted-foreground">
             <span>{t('aura.col.time')}</span>
             <span>{t('aura.col.actor')}</span>
             <span>{t('aura.col.aura')}</span>
@@ -418,17 +418,17 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 type="button"
                 title={t('aura.jumpTitle', { frame: h.frame, ability })}
                 onClick={() => onJump(h.frame, h)}
-                className="grid w-full cursor-pointer grid-cols-[3.4375rem_minmax(0,1fr)_minmax(4.375rem,30%)] md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] items-center gap-2.5 border-b border-[#e6edef] px-3 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-[#f4faf9]"
+                className="grid w-full cursor-pointer grid-cols-[3.4375rem_minmax(0,1fr)_minmax(4.375rem,30%)] md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] items-center gap-2.5 border-b border-border/70 px-3 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-accent/45"
               >
                 <span className="font-medium text-primary">
                   {(h.frame / 60).toFixed(2)}s
-                  <small className="block text-[0.6875rem] font-normal text-[#536c7b]">
+                  <small className="block text-[0.6875rem] font-normal text-muted-foreground">
                     {t('analysis.frame', { frame: h.frame })}
                   </small>
                 </span>
                 <span className="min-w-0">
                   {name} · {t('analysis.target', { id: h.target })}
-                  <small className="block text-xs text-[#536c7b]">
+                  <small className="block text-xs text-muted-foreground">
                     {series ? t('aura.series', { series }) : ''}
                     {ability}
                   </small>
@@ -441,16 +441,18 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 </span>
                 <span className="col-span-2 md:col-span-1 min-w-0">
                   {h.aura ? `${auraText(h.aura.before)} → ${auraText(h.aura.after)}` : t('aura.unrecordedAura')}
-                  <small className={cn('block text-xs', app.isIcd ? 'text-[#9b501d]' : 'text-[#536c7b]')}>
+                  <small className={cn('block text-xs', app.isIcd ? 'text-[var(--warning)]' : 'text-muted-foreground')}>
                     {elementNames[h.element] ? localizeElement(h.element, locale) : t('analysis.otherElement')} ·{' '}
                     {app.text}
                   </small>
                 </span>
-                <span className={text ? 'font-semibold text-primary' : 'text-[#536c7b]'}>
+                <span className={text ? 'font-semibold text-primary' : 'text-muted-foreground'}>
                   {text || damageTag || '—'}
-                  {text && damageTag && <small className="block text-xs font-normal text-[#536c7b]">{damageTag}</small>}
+                  {text && damageTag && (
+                    <small className="block text-xs font-normal text-muted-foreground">{damageTag}</small>
+                  )}
                   {h.calc?.react_mult > 0 && h.calc?.amp_mult_total > 0 && (
-                    <small className="block text-xs font-normal text-[#536c7b]">
+                    <small className="block text-xs font-normal text-muted-foreground">
                       {t('aura.ampPair', {
                         base: factor(h.calc.react_mult),
                         actual: factor(h.calc.amp_mult_total),
@@ -461,7 +463,9 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 <strong className="text-right font-semibold">
                   {fmt(h.damage)}
                   {h.crit && (
-                    <small className="block text-[0.6875rem] font-normal text-[#9b501d]">{t('analysis.crit')}</small>
+                    <small className="block text-[0.6875rem] font-normal text-[var(--warning)]">
+                      {t('analysis.crit')}
+                    </small>
                   )}
                 </strong>
               </button>

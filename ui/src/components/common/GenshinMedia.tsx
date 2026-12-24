@@ -27,7 +27,7 @@ export function SlotIcon({ index, className }: { index: number; className?: stri
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={cn('shrink-0 text-[#4f807f]', className)}
+      className={cn('shrink-0 text-primary/75', className)}
     >
       <path d={slotPaths[index] ?? slotPaths[0]} />
     </svg>

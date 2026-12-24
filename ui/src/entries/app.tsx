@@ -652,7 +652,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 <Layers />
                 <span>{t('nav.myTeams')}</span>
               </button>
-              <LanguageSwitcher className="text-white/90 hover:text-white hover:bg-white/10" />
+              <LanguageSwitcher variant="nav" />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button type="button" aria-label={t('nav.settings')} title={t('nav.settings')}>
@@ -891,67 +891,69 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               </Card>
             )}
           </section>
-          <div className="lab-command">
-            <button
-              type="button"
-              className="lab-conditions"
-              onClick={() => setSettingsOpen(true)}
-              title={t('cmd.battleSettingsTitle', { level: state.enemy.level, count: state.enemy.count })}
-            >
-              <span>
-                <Settings />
-                {t('cmd.battleSettings')}
-              </span>
-              <span>
-                <Target />
-                {['', t('cmd.target1'), t('cmd.target2'), t('cmd.target3')][state.enemy.count]}
-                {state.enemy.count > 1 && t('cmd.spacing', { spacing: state.enemy.spacing ?? 1.5 })}
-              </span>
-              <span>
-                <Clock />
-                {t('cmd.seconds', { duration: state.duration })}
-                {state.polestarMs && state.polestarMs !== 4000 && enablesStellarConduct(state.team)
-                  ? t('cmd.polestar', { ms: state.polestarMs })
-                  : ''}
-              </span>
-              <span>
-                <Repeat />
-                {t('cmd.iterations', { count: state.iterations })}
-              </span>
-              <span>
-                <Wand2 />
-                {state.driver
-                  ? t('cmd.driverMode', { name: findChar(state.driver).name })
-                  : state.deep
-                    ? t('cmd.deepMode')
-                    : t('cmd.autoMode')}
-              </span>
-            </button>
-            <button
-              type="button"
-              className="lab-dps"
-              disabled={!result}
-              title={t('cmd.viewContrib')}
-              onClick={() => setReportTab('overview')}
-            >
-              <span>{isStale ? t('cmd.lastDps') : t('cmd.avgDps')}</span>
-              <strong>{result ? fmt(result.best.dps) : '—'}</strong>
-              {result && <DpsAreaChart best={result.best} compact />}
-            </button>
-            {simStatus === 'running' ? (
-              <button type="button" className="lab-start" onClick={cancelSimulation}>
-                <Square />
-                {t('cmd.cancelSim')}
+          <div className="lab-command-bar">
+            <div className="lab-command">
+              <button
+                type="button"
+                className="lab-conditions"
+                onClick={() => setSettingsOpen(true)}
+                title={t('cmd.battleSettingsTitle', { level: state.enemy.level, count: state.enemy.count })}
+              >
+                <span>
+                  <Settings />
+                  {t('cmd.battleSettings')}
+                </span>
+                <span>
+                  <Target />
+                  {['', t('cmd.target1'), t('cmd.target2'), t('cmd.target3')][state.enemy.count]}
+                  {state.enemy.count > 1 && t('cmd.spacing', { spacing: state.enemy.spacing ?? 1.5 })}
+                </span>
+                <span>
+                  <Clock />
+                  {t('cmd.seconds', { duration: state.duration })}
+                  {state.polestarMs && state.polestarMs !== 4000 && enablesStellarConduct(state.team)
+                    ? t('cmd.polestar', { ms: state.polestarMs })
+                    : ''}
+                </span>
+                <span>
+                  <Repeat />
+                  {t('cmd.iterations', { count: state.iterations })}
+                </span>
+                <span>
+                  <Wand2 />
+                  {state.driver
+                    ? t('cmd.driverMode', { name: findChar(state.driver).name })
+                    : state.deep
+                      ? t('cmd.deepMode')
+                      : t('cmd.autoMode')}
+                </span>
               </button>
-            ) : (
-              <button type="button" className="lab-start" onClick={() => runSimulation(state)}>
-                <Play />
-                {isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
+              <button
+                type="button"
+                className="lab-dps"
+                disabled={!result}
+                title={t('cmd.viewContrib')}
+                onClick={() => setReportTab('overview')}
+              >
+                <span>{isStale ? t('cmd.lastDps') : t('cmd.avgDps')}</span>
+                <strong>{result ? fmt(result.best.dps) : '—'}</strong>
+                {result && <DpsAreaChart best={result.best} compact />}
               </button>
-            )}
+              {simStatus === 'running' ? (
+                <button type="button" className="lab-start" onClick={cancelSimulation}>
+                  <Square />
+                  {t('cmd.cancelSim')}
+                </button>
+              ) : (
+                <button type="button" className="lab-start" onClick={() => runSimulation(state)}>
+                  <Play />
+                  {isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
+                </button>
+              )}
+            </div>
           </div>
           {isRecording && (
-            <p className="mb-3 text-xs text-muted-foreground">
+            <p className="lab-recording-note text-xs text-muted-foreground">
               {t('cmd.recordingNote')}
               <a href="/recording.html" className="ml-1 text-primary underline underline-offset-2">
                 {t('cmd.recordingLink')}

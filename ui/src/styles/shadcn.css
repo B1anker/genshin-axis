@@ -58,6 +58,16 @@
   --light: #f4f7f7;
   --shade: #f5f7f8;
   --brand: #087e79;
+  --positive: #287467;
+  --positive-soft: #eaf3f0;
+  --warning: #9e621f;
+  --warning-soft: #fbf2e1;
+  --warning-border: #e6cca0;
+  --danger: #b54534;
+  --danger-soft: #fcedea;
+  --danger-border: #e9beb6;
+  --info-soft: #e8f5f3;
+  --info-border: #c5e5df;
 }
 
 .dark {
@@ -85,6 +95,16 @@
   --light: #1a2834;
   --shade: #0e161d;
   --brand: #2cbdb2;
+  --positive: #68c9b4;
+  --positive-soft: rgba(104, 201, 180, 0.14);
+  --warning: #e9b96a;
+  --warning-soft: rgba(233, 185, 106, 0.14);
+  --warning-border: rgba(233, 185, 106, 0.35);
+  --danger: #ee8976;
+  --danger-soft: rgba(238, 137, 118, 0.14);
+  --danger-border: rgba(238, 137, 118, 0.35);
+  --info-soft: rgba(44, 189, 178, 0.14);
+  --info-border: rgba(44, 189, 178, 0.32);
   color-scheme: dark;
 }
 
@@ -257,11 +277,11 @@
 
 /* Bonus HTML summary styles (from public/bonuses.mjs) */
 .hit-bonus {
-  --bonus: #087b73;
+  --bonus: var(--primary);
   line-height: 1.55;
   font-size: 12px;
   text-align: left;
-  color: #41596b;
+  color: var(--muted-foreground);
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
@@ -274,23 +294,23 @@
   align-items: baseline;
 }
 .bonus-head b { color: var(--bonus); font-size: 13px; }
-.bonus-excluded { color: #637588; font-size: 11px; }
+.bonus-excluded { color: var(--muted-foreground); font-size: 11px; }
 .bonus-values { margin-top: 3px; }
-.bonus-values b, .bonus-person b { color: #203b50; font-weight: 600; }
+.bonus-values b, .bonus-person b { color: var(--foreground); font-weight: 600; }
 .bonus-person { display: block; margin-top: 5px; }
 .bonus-sources {
   padding-top: 5px;
   margin-top: 5px;
-  border-top: 1px solid #e5ecef;
+  border-top: 1px solid var(--border);
   font-size: 11px;
 }
 .bonus-sources b { color: var(--bonus); font-weight: 500; }
 .bonus-contribution {
   margin-top: 7px;
   padding-top: 5px;
-  border-top: 1px solid #e1ebef;
+  border-top: 1px solid var(--border);
   font-size: 11px;
-  color: #526c7e;
+  color: var(--muted-foreground);
 }
 .bonus-contribution .bonus-sources { border: none; padding: 0; margin-top: 1px; }
 
@@ -379,10 +399,10 @@
 }
 
 .fx-skill { --fx: #6c57ad; }
-.fx-set { --fx: #087e79; }
+.fx-set { --fx: var(--primary); }
 .fx-weapon { --fx: #ac6618; }
-.fx-team { --fx: #3574b8; }
-.fx-energy, .fx-aura { --fx: var(--tone, #287b95); }
+.fx-team { --fx: #4d7396; }
+.fx-energy, .fx-aura { --fx: var(--tone, var(--primary)); }
 
 .fx-span {
   position: absolute;

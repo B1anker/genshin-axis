@@ -76,7 +76,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
         const bonus = s[k] - base
         return (
           <div key={k} className="flex min-h-9 flex-wrap items-center gap-x-2 border-b border-border py-1.5">
-            <dt className="text-[#4f6476]">{fullName(k)}</dt>
+            <dt className="text-muted-foreground">{fullName(k)}</dt>
             <dd className="ml-auto text-right text-sm font-semibold">
               {show(k, s[k])}
               {base != null && (
@@ -126,7 +126,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem] text-[#455e71]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem] text-muted-foreground">
             <strong className="text-foreground">
               Lv.{c.level} · {t('card.consShort', { cons: c.cons })}
             </strong>
@@ -154,7 +154,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
               </span>
             </div>
             {renderFields(mainKeys)}
-            <div className="flex items-center gap-2 pt-2.5 text-xs text-[#4f6476]">
+            <div className="flex items-center gap-2 pt-2.5 text-xs text-muted-foreground">
               <span>{t('panel.currentHp')}</span>
               <strong className="ml-auto text-foreground">
                 {fmt(p.currentHP)} / {fmt(s.hp)}
@@ -164,7 +164,12 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
           </div>
 
           {detail.status}
-          <div className={cn(c.element, 'grid grid-cols-3 divide-x divide-border text-center text-xs text-[#4f6476]')}>
+          <div
+            className={cn(
+              c.element,
+              'grid grid-cols-3 divide-x divide-border text-center text-xs text-muted-foreground',
+            )}
+          >
             {talentTypes.map((label, i) => (
               <div key={label} className="px-2">
                 <img
@@ -200,11 +205,11 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                 {w}
               </p>
             ))}
-            <div className="divide-y divide-[#e8edef]">
+            <div className="divide-y divide-border/70">
               {p.sources.map(({ label, stats }, i) => (
                 <div
                   key={i}
-                  className="grid grid-cols-1 gap-1.5 py-2.5 text-xs text-[#4f6476] sm:grid-cols-[9.0625rem_1fr] sm:gap-3"
+                  className="grid grid-cols-1 gap-1.5 py-2.5 text-xs text-muted-foreground sm:grid-cols-[9.0625rem_1fr] sm:gap-3"
                 >
                   <strong className="text-[0.8125rem] text-foreground break-words">{label}</strong>
                   <div className="flex flex-wrap gap-x-3.5 gap-y-1">

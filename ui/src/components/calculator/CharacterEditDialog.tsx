@@ -964,7 +964,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                           </div>
                         </div>
                         {liveValidation.fields.talents[i] && (
-                          <div className="mt-1.5 text-xs text-[#96461a]">
+                          <div className="mt-1.5 text-xs text-[var(--warning)]">
                             {corrected !== null ? (
                               <button
                                 type="button"
@@ -975,7 +975,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                                     return { ...d, talents: next }
                                   })
                                 }
-                                className="cursor-pointer rounded bg-[#ffebd6] px-2 py-0.5 text-left text-xs underline underline-offset-2"
+                                className="cursor-pointer rounded bg-[var(--warning-soft)] px-2 py-0.5 text-left text-xs underline underline-offset-2"
                               >
                                 {t('edit.talentFix', { effective: draft.talents[i], base: corrected })}
                               </button>
@@ -1146,7 +1146,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                                   )
                                 })}
                                 {maxRarity < 5 && (
-                                  <p className="text-xs text-[#895322]">
+                                  <p className="text-xs text-[var(--warning)]">
                                     {t('edit.setMaxRarity', { rarity: maxRarity })}
                                   </p>
                                 )}
@@ -1448,7 +1448,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
             {discardConfirm && (
               <div
                 role="alert"
-                className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[#fff6e9] px-5 py-2.5 text-xs text-[#96461a]"
+                className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[var(--warning-soft)] px-5 py-2.5 text-xs text-[var(--warning)]"
               >
                 <span>{t('edit.discardPrompt')}</span>
                 <div className="flex items-center gap-2">

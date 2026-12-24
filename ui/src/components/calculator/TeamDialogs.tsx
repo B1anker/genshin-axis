@@ -317,7 +317,7 @@ export function HelpDialog({ open, onOpenChange, db }) {
         <DialogHeader>
           <DialogTitle>{t('dlg.help.title')}</DialogTitle>
         </DialogHeader>
-        <DialogBody className="space-y-4 text-sm leading-7 text-[#455d70]">
+        <DialogBody className="space-y-4 text-sm leading-7 text-foreground/85">
           <section>
             <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s1.title')}</h3>
             <p>{t('help.s1.body')}</p>
