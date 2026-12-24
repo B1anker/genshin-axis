@@ -1,8 +1,8 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { build } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare, Invalid } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
 import { energyReport, auditCasts } from '../lib/energy.ts'

@@ -1,10 +1,12 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { damageFormula } from '../public/hit-formula.ts'
-import { formulaHtml } from '../public/formula-view.ts'
+import { damageFormula } from '../shared/combat/hit-formula.ts'
+import { createElement } from 'react'
+import { renderExpanded } from './helpers/render.ts'
+import { FormulaPanel, sourceMath } from '../ui/src/components/common/FormulaPanel.tsx'
 import { axisExecutable } from '../lib/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { parseSample } from '../lib/sample.ts'
@@ -28,6 +30,7 @@ function meltExample() {
   return { hit, names: team.map((c) => c.name) }
 }
 const { hit, names } = meltExample()
+const panel = (hit) => renderExpanded(createElement(FormulaPanel, { hit, names }))
 
 test('Mavuika melt displays running damage and links the two different additive sources', () => {
   const f = damageFormula(hit, names)
@@ -64,26 +67,36 @@ test('Mavuika melt displays running damage and links the two different additive 
   assert.ok(resStep?.items?.length >= 2)
   assert.ok(crStep?.items?.length >= 2)
   assert.ok(cdStep?.items?.length >= 2)
-  const html = formulaHtml(f)
-  assert.match(html, /5,734\.694446 攻击力 × 200 战意 × 2\.88%/)
-  assert.match(html, /1,363\.8144 元素精通 × 200%/)
-  assert.match(html, /精5 × 7% \+ 21%/)
-  assert.match(html, /42,641\.102142/)
-  assert.match(html, /111%/)
-  for (const ref of ['0-附加基础伤害', '1-通用及技能增伤', '1-火伤加成', '5-精通加成']) {
-    assert.ok(html.includes('class="formula-token" data-ref="' + ref + '"'))
-    assert.ok(html.includes('class="formula-step" data-ref="' + ref + '"'))
-    assert.ok(html.includes('class="formula-inline" data-ref="' + ref + '"'))
-  }
+  const steps = JSON.stringify([
+    f.steps,
+    f.steps.flatMap((s) => s.items ?? []).map((item) => item.formula && sourceMath(item.formula)),
+  ])
+  assert.match(steps, /5,734\.694446 攻击力 × 200 战意 × 2\.88%/)
+  assert.match(steps, /1,363\.8144 元素精通 × 200%/)
+  assert.match(steps, /精5 × 7% \+ 21%/)
+  assert.match(steps, /42,641\.102142/)
+  assert.match(steps, /111%/)
+  for (const [stage, label] of [
+    [0, '附加基础伤害'],
+    [1, '通用及技能增伤'],
+    [1, '火伤加成'],
+    [5, '精通加成'],
+  ] as [number, string][])
+    assert.ok(f.stages[stage].steps.some((s) => s.label === label))
+  const html = panel(hit)
+  for (const { label } of f.stages) assert.ok(html.includes(label))
+  assert.ok(html.includes('附加基础伤害'))
 })
 
 test('old traces retain their damage and show unresolved sources without guessing a character', () => {
-  const f = damageFormula({ ...hit, sources: null }, names)
+  const old = { ...hit, sources: null }
+  const f = damageFormula(old, names)
   assert.equal(f.value, damageFormula(hit, names).value)
-  assert.match(formulaHtml(f), /未拆分的部分/)
+  assert.match(JSON.stringify(f.steps), /未拆分的部分/)
+  assert.doesNotMatch(panel(old), /undefined|NaN/)
   const unsafe = structuredClone(hit)
   unsafe.sources.dmg[0].label = '<script>'
-  assert.doesNotMatch(formulaHtml(damageFormula(unsafe, names)), /<script>/)
+  assert.doesNotMatch(panel(unsafe), /<script>/)
 })
 
 test('C6 Anastasya stellar conduct explains polestar mult, real talent names, resistance, elevation and split crit sources', async () => {

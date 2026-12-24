@@ -7,7 +7,7 @@ import { matchesReplay } from '../lib/replay.ts'
 import { effectWindows } from '../lib/effects.ts'
 import { parseSample } from '../lib/sample.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import {
   actionTitle,
   atFrame,
@@ -16,7 +16,7 @@ import {
   turnLabel,
   effectRows,
   resistanceNotes,
-} from '../public/timeline.ts'
+} from '../shared/combat/timeline.ts'
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, a + ' ≠ ' + b)
 

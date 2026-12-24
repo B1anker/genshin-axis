@@ -99,3 +99,16 @@ export function talentLevels(team, index) {
   const bonuses = talentBonuses(team, index)
   return team[index].talents.map((level, slot) => bonuses[slot].reduce((total, bonus) => total + bonus.amount, level))
 }
+
+export const combatSkills = (c) => ['normal', 'skill', 'burst'].map((kind) => c.skills.find((s) => s.kind === kind))
+export function bonusText(bonuses, team) {
+  return bonuses
+    .map((b) => (b.cons ? b.cons + ' 命' : team.find((c) => c.id === b.source).name) + ' +' + b.amount)
+    .join(' · ')
+}
+export function effectiveInput(base, bonuses) {
+  const extra = bonuses.reduce((n, b) => n + b.amount, 0)
+  const valid = Number.isInteger(base) && base >= 1 && base <= 10
+  const corrected = Number.isInteger(base) && base > 10 && base - extra <= 10 ? base - extra : null
+  return { extra, level: valid ? base + extra : null, corrected }
+}

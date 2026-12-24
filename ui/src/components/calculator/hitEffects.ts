@@ -1,6 +1,6 @@
-import { abilityName } from '@public/ability-names.ts'
-import { hitKind, hitLabel } from '@public/bonuses.ts'
-import { reactions } from '@public/ui.ts'
+import { abilityName } from '@shared/combat/ability-names.ts'
+import { hitKind, hitLabel } from '@shared/combat/hit-labels.ts'
+import { reactions } from '@shared/labels.ts'
 import { getLocale, translate } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 

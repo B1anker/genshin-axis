@@ -1,10 +1,10 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
-import { abilityName } from '../public/ability-names.ts'
-import { allowedSwitches, switches } from '../public/mechanics.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { abilityName } from '../shared/combat/ability-names.ts'
+import { allowedSwitches, switches } from '../shared/team/mechanics.ts'
 import { prepare } from '../lib/config.ts'
 
 test('revelation toggles survive a save round-trip and are sent to the character that owns them', () => {

@@ -1,9 +1,9 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { loadEquipment } from '../lib/equipment.ts'
-import { extraCharacters, recentCharacters, aliases } from '../public/roster.ts'
-import { initial } from '../public/settings.ts'
-import { coverage } from '../public/mechanics.ts'
+import { extraCharacters, recentCharacters, aliases } from '../shared/team/roster.ts'
+import { initial } from '../shared/team/settings.ts'
+import { coverage } from '../shared/team/mechanics.ts'
 import { initialPanel } from '../lib/panel.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
@@ -11,7 +11,7 @@ import { simulate, search } from '../lib/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { energyReport } from '../lib/energy.ts'
 import { annotateHits } from '../lib/aura.ts'
-import { talentLevels } from '../public/talents.ts'
+import { talentLevels } from '../shared/team/talents.ts'
 
 const { catalog } = loadEquipment()
 const make = (name, empty = false) => ({ ...initial(catalog, name), duration: 45, iterations: 8, empty })

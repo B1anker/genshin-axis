@@ -1,5 +1,5 @@
-import { hitKind, hitLabel } from './bonuses.ts'
-import { elementNames, reactions } from './ui.ts'
+import { hitKind, hitLabel } from './hit-labels.ts'
+import { elementNames, reactions } from '../labels.ts'
 
 const finite = Number.isFinite
 const digits = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 6 })

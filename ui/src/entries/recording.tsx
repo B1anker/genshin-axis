@@ -14,9 +14,9 @@ import { Avatar } from '@/components/common/GenshinMedia'
 import { AuditHeader } from '@/components/common/AuditHeader'
 import { localizeElement, localizeReaction, useDocumentTitle, useT } from '@/lib/i18n'
 import '@/lib/locales/audit'
-import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@public/recording.ts'
-import { evidence, gapReport, crossReport } from '@public/recording-events.ts'
-import { fmt } from '@public/ui.ts'
+import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@shared/validation/recording.ts'
+import { CrossReport, GapReport, RecordingEvidence, hasEvidence } from '@/components/recording/RecordingReports'
+import { fmt } from '@shared/format.ts'
 import '@/styles/shadcn.css'
 
 const finite = Number.isFinite
@@ -610,10 +610,6 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
     }
   }, [keyRows])
 
-  const evidenceHtml = useMemo(() => evidence(data), [data])
-  const crossHtml = useMemo(() => (cross ? crossReport(base, cross) : ''), [base, cross])
-  const gapHtml = useMemo(() => (checks ? gapReport(checks, base.legacy ?? base) : ''), [checks, base])
-
   const minimumNum = Number.parseFloat(minimumText) || 0
   const hasAvg = useMemo(() => rows.some((r) => finite(r.avg)), [rows])
   const selectedRows = useMemo(
@@ -1132,7 +1128,11 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               ))}
             </div>
 
-            {evidenceHtml && <div className="recording-html" dangerouslySetInnerHTML={{ __html: evidenceHtml }} />}
+            {hasEvidence(data) && (
+              <div className="recording-html">
+                <RecordingEvidence data={data} />
+              </div>
+            )}
 
             {fieldSampleInfo && (
               <CollapsibleBlock title={t('audit.rec.fieldCheckToggle')}>
@@ -1176,21 +1176,25 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
         </Card>
 
         {/* Cross validation */}
-        {crossHtml && (
+        {cross && (
           <Card id="cross" aria-label={t('audit.rec.crossAria')}>
             <CardContent className="pt-4">
-              <div className="recording-html" dangerouslySetInnerHTML={{ __html: crossHtml }} />
+              <div className="recording-html">
+                <CrossReport data={base} cross={cross} />
+              </div>
             </CardContent>
           </Card>
         )}
 
         {/* Historical gap experiments */}
-        {gapHtml && (
+        {checks && (
           <Card id="gaps">
             <CardContent className="pt-3">
               <CollapsibleBlock title={t('audit.rec.gapsToggle')} className="pt-0">
                 <div className="space-y-3">
-                  <div id="gap-results" className="recording-html" dangerouslySetInnerHTML={{ __html: gapHtml }} />
+                  <div id="gap-results" className="recording-html">
+                    <GapReport checks={checks} base={base.legacy ?? base} />
+                  </div>
                   <div>
                     <Button
                       variant="outline"

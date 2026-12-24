@@ -1,11 +1,11 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { loadEquipment } from '../lib/equipment.ts'
-import { matchingGear, maxRefine, orderedGear, weaponInfo } from '../public/gear.ts'
-import { build, recommendedSets } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
-import { combatSkills, bonusText, effectiveInput } from '../public/talent-editor.ts'
-import { talentBonuses, talentLevels } from '../public/talents.ts'
+import { matchingGear, maxRefine, orderedGear, weaponInfo } from '../shared/team/gear.ts'
+import { build, recommendedSets } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { combatSkills, bonusText, effectiveInput } from '../shared/team/talents.ts'
+import { talentBonuses, talentLevels } from '../shared/team/talents.ts'
 
 const { catalog: db } = loadEquipment()
 const find = (id, cons = 0) => ({ ...db.characters.find((c) => c.id === id), cons, talents: [10, 10, 10] })

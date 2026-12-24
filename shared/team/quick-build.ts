@@ -18,8 +18,6 @@ export const flatStats = new Set(['hp', 'atk', 'def', 'em'])
 export const subCap = (key) => (key === 'hp' ? 2000 : flatStats.has(key) ? 150 : 50)
 export const roundStat = (key, val) => +Math.max(0, Number(val) || 0).toFixed(flatStats.has(key) ? 1 : 2)
 
-export const quickMainKeys = ['hp', 'atk', 'hp%', 'atk%', 'def%', 'em', 'er', 'cr', 'cd', 'heal']
-
 export function pieceMetrics(piece) {
   let cv = 0
   let rolls = 0

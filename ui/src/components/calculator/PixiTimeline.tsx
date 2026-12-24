@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FillGradient, Graphics, GraphicsPath } from 'pixi.js'
-import { collapseActions, hitLevels, turnLabel } from '@public/timeline.ts'
-import { fmt } from '@public/ui.ts'
+import { collapseActions, hitLevels, turnLabel } from '@shared/combat/timeline.ts'
+import { fmt } from '@shared/format.ts'
 import {
   type CritState,
   hitStyle,

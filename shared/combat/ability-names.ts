@@ -1,5 +1,5 @@
 import { talents, literal, weapons } from './ability-data.ts'
-import { elementNames, reactions } from './ui.ts'
+import { elementNames, reactions } from '../labels.ts'
 
 // The simulator reuses generic log names across kits. Never translate the
 // stored ability field: frame matching, grouping and replay use its raw value.

@@ -16,14 +16,15 @@
     "useUnknownInCatchVariables": false,
     "paths": {
       "@/*": ["./ui/src/*"],
-      "@public/*": ["./public/*"]
+      "@lib/*": ["./lib/*"],
+      "@shared/*": ["./shared/*"]
     }
   },
   "include": [
     "server.ts",
     "vite.config.ts",
     "lib/**/*.ts",
-    "public/**/*.ts",
+    "shared/**/*.ts",
     "scripts/**/*.ts",
     "test/**/*.ts",
     "ui/src/**/*.ts",

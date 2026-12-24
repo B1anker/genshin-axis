@@ -2,13 +2,13 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { build } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
 import { parseSample } from '../lib/sample.ts'
-import { talentBonuses, talentLevels } from '../lib/talents.ts'
-import { talentLevels as editorLevels } from '../public/talents.ts'
+import { talentBonuses, talentLevels } from '../shared/team/talents.ts'
+import { talentLevels as editorLevels } from '../shared/team/talents.ts'
 import { verifyRuntime as verify } from '../lib/axis.ts'
 
 function details(id) {

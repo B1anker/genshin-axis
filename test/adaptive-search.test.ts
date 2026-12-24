@@ -6,7 +6,7 @@ import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { adaptiveVariants, shortlistAdaptive } from '../lib/optimizer.ts'
 import { prepareBurst, recoveryLog } from '../lib/adaptive.ts'
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { cases, adaptiveConfig } from '../scripts/validation/ice.ts'
 import report from '../examples/validation/policy.json' with { type: 'json' }

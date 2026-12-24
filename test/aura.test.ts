@@ -1,13 +1,13 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { annotateHits } from '../lib/aura.ts'
-import { auraChanged } from '../public/aura-log.ts'
+import { auraChanged } from '../shared/combat/aura.ts'
 import { verifyRuntime as verify } from '../lib/axis.ts'
 
 verify()

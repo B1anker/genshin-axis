@@ -5,8 +5,8 @@ import { effectWindows } from '../lib/effects.ts'
 import { simulate } from '../lib/engine.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
-import { initial } from '../public/settings.ts'
-import { effectRows } from '../public/timeline.ts'
+import { initial } from '../shared/team/settings.ts'
+import { effectRows } from '../shared/combat/timeline.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 
 const grass = '草行久超绽放'

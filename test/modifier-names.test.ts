@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial, presets } from '../public/settings.ts'
+import { initial, presets } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
 import { modifierName } from '../lib/modifier-names.ts'

@@ -40,17 +40,26 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar, GearImage, RarityStars, SlotIcon, StatGrid, compactName } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
-import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@public/builds.ts'
-import { allowedSwitches, switches } from '@public/mechanics.ts'
-import { maxLevel, maxRefine, weaponInfo } from '@public/gear.ts'
+import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@shared/team/builds.ts'
+import { allowedSwitches, switches } from '@shared/team/mechanics.ts'
+import { maxLevel, maxRefine, weaponInfo } from '@shared/team/gear.ts'
 import { isValidCharacterLevel } from '../../../../lib/config.ts'
 import { useCatalogPart } from '@/lib/catalog'
 import { getLocale, translate, useT } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
-import { effectStage } from '@public/sets.ts'
-import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.ts'
-import { talentBonuses } from '@public/talents.ts'
-import { attr, dec } from '@public/ui.ts'
+import {
+  chooseSet,
+  parseSets,
+  readSets,
+  selectedSets,
+  switchSetMode,
+  type SetMode,
+} from '@shared/team/set-selection.ts'
+import { effectStage } from '@shared/team/sets.ts'
+import { bonusText, combatSkills, effectiveInput } from '@shared/team/talents.ts'
+import { talentBonuses } from '@shared/team/talents.ts'
+import { attr } from '@shared/labels.ts'
+import { dec } from '@shared/format.ts'
 import {
   artifactRollTiers,
   buildMetrics,
@@ -61,7 +70,7 @@ import {
   rollValues,
   subCap,
   suggestedRollsForChar,
-} from '@public/quick-build.ts'
+} from '@shared/team/quick-build.ts'
 
 const gearRow = 'grid items-start gap-3 sm:grid-cols-[minmax(15.9375rem,32%)_minmax(0,1fr)] sm:gap-5'
 const talentRow =
@@ -70,20 +79,6 @@ const modeTab = 'px-3 py-1 text-xs hover:bg-card data-[state=active]:bg-card max
 
 const setModeKeys = ['four', 'mixed', 'two', 'none'] as const
 const slotLabel = (i: number, locale = getLocale()) => translate(locale, `slot.${i}`)
-
-function setsToState(sets: string[]): { mode: string; drafts: Record<string, string[]> } {
-  const [first, second] = (sets ?? []).filter(Boolean)
-  const mode = !first ? 'none' : !second ? 'two' : first === second ? 'four' : 'mixed'
-  return {
-    mode,
-    drafts: { [mode]: [...new Set((sets ?? []).filter(Boolean))] },
-  }
-}
-
-function readSets(setState) {
-  const [a = '', b = ''] = setState.drafts[setState.mode] ?? []
-  return setState.mode === 'four' ? [a, a] : [a, b]
-}
 
 export function makeSlotDraft(memberBuild, charId) {
   const legal = Object.keys(allowedSwitches(charId))
@@ -99,7 +94,7 @@ export function makeSlotDraft(memberBuild, charId) {
       refine: String(memberBuild.refine),
       pieces: structuredClone(memberBuild.pieces),
     },
-    setState: setsToState(memberBuild.sets),
+    setState: parseSets(memberBuild.sets),
   }
 }
 
@@ -259,7 +254,7 @@ export function validateSlotDraft(slotEntry, char, equipped) {
     }
   }
 
-  const selSets = setState.drafts[setState.mode] ?? []
+  const selSets = selectedSets(setState)
   const missingSet = selSets.indexOf('')
   if (missingSet >= 0) {
     fields.setIdx = missingSet
@@ -355,7 +350,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
     [charWeapons, activeSlot?.draft?.weapon],
   )
   const active = open && activeSlot
-  const currentSelectedSets = activeSlot ? (activeSlot.setState.drafts[activeSlot.setState.mode] ?? []) : []
+  const currentSelectedSets = activeSlot ? selectedSets(activeSlot.setState) : []
   const charDetail = useCatalogPart(db.partsPath, active && char ? 'char-' + char.id : '')
   const weaponDetail = useCatalogPart(db.partsPath, active && weapon ? 'weapon-' + weapon.id : '')
   const setDetails = [
@@ -488,16 +483,6 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
   const activeConsInfo = validCons > 0 ? consList?.find((r) => r.level === validCons) : null
   const quickRolls = extractSubstatRolls(numericPieces)
 
-  function switchSetMode(next) {
-    updateSetState((prev) => {
-      const { mode, drafts } = prev
-      const primary = drafts[mode]?.[0] || drafts.four?.[0] || drafts.mixed?.[0] || drafts.two?.[0] || ''
-      const nextDrafts = { ...drafts }
-      nextDrafts[next] ??= next === 'none' ? [] : next === 'mixed' ? [primary, ''] : [primary]
-      return { mode: next, drafts: nextDrafts }
-    })
-  }
-
   function handleChooseWeapon(item, rank) {
     const nextLimit = maxRefine(item)
     updateDraft((d) => ({
@@ -508,13 +493,8 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
     }))
   }
 
-  function handleChooseSet(sIdx, item) {
-    updateSetState((prev) => {
-      const arr = [...(prev.drafts[prev.mode] ?? [])]
-      if (item.id && arr[1 - sIdx] === item.id) return prev
-      arr[sIdx] = item.id
-      return { ...prev, drafts: { ...prev.drafts, [prev.mode]: arr } }
-    })
+  function handleChooseSet(slot, item) {
+    updateSetState((prev) => chooseSet(prev, slot, item.id))
   }
 
   function handleMainChange(pieceIdx, key) {
@@ -1070,7 +1050,10 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
               <section aria-label={t('edit.setSection')} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                   <SectionTitle icon={Flower2}>{t('edit.setSection')}</SectionTitle>
-                  <Tabs value={setState.mode} onValueChange={switchSetMode}>
+                  <Tabs
+                    value={setState.mode}
+                    onValueChange={(next) => updateSetState((prev) => switchSetMode(prev, next as SetMode))}
+                  >
                     <TabsList aria-label={t('edit.setBonus')}>
                       {setModeKeys.map((id) => (
                         <TabsTrigger key={id} value={id} className={modeTab}>

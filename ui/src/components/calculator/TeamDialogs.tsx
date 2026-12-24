@@ -10,11 +10,12 @@ import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
-import { elementNames, fmt } from '@public/ui.ts'
-import { aliases, recentCharacters } from '@public/roster.ts'
-import { enablesStellarConduct, enablesStellarSwirl, switches } from '@public/mechanics.ts'
-import { startFlags, startSettings } from '@public/settings.ts'
-import { build } from '@public/builds.ts'
+import { elementNames } from '@shared/labels.ts'
+import { fmt } from '@shared/format.ts'
+import { aliases, recentCharacters } from '@shared/team/roster.ts'
+import { enablesStellarConduct, enablesStellarSwirl, switches } from '@shared/team/mechanics.ts'
+import { startFlags, startSettings } from '@shared/team/settings.ts'
+import { build } from '@shared/team/builds.ts'
 
 export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existingNames = [], onSave }) {
   const t = useT()

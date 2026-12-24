@@ -1,5 +1,5 @@
 import React from 'react'
-import { elementNames } from '@public/ui.ts'
+import { elementNames } from '@shared/labels.ts'
 import { cn } from '@/lib/utils'
 
 const ELEMENT_ICONS: Record<string, { viewBox: string; d: string }> = {

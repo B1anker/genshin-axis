@@ -1,7 +1,7 @@
 import { prepare } from './config.ts'
 import { plans, refinements } from './planner.ts'
 import { partyShield } from './shields.ts'
-import { startFlags } from '../public/settings.ts'
+import { startFlags } from '../shared/team/settings.ts'
 import { parseSample } from './sample.ts'
 import { effectWindows, sealMeter } from './effects.ts'
 import { energyReport } from './energy.ts'
@@ -13,7 +13,7 @@ import { rotationFeedback } from './rotation-feedback.ts'
 import { timingVariants, shortlist, adaptiveVariants, shortlistAdaptive } from './optimizer.ts'
 import { recoveryLog } from './adaptive.ts'
 import { modifierName } from './modifier-names.ts'
-import { talentLevels } from './talents.ts'
+import { talentLevels } from '../shared/team/talents.ts'
 
 export interface SimulationRuntime {
   engineId: 'axis'

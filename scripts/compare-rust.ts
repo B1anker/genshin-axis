@@ -8,7 +8,7 @@ import { promisify } from 'node:util'
 import { axisExecutable, engineDir } from '../lib/axis.ts'
 import { effectWindows } from '../lib/effects.ts'
 import { parseSample } from '../lib/sample.ts'
-import { damageFormula } from '../public/hit-formula.ts'
+import { damageFormula } from '../shared/combat/hit-formula.ts'
 import { parsePartyFromConfig } from './compare-engines.ts'
 import { parseSeeds, replayField } from './rust-replay.ts'
 

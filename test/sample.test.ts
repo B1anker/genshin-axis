@@ -5,9 +5,9 @@ import { simulate } from '../lib/engine.ts'
 import { verifyRuntime as verify } from '../lib/axis.ts'
 import { parseSample } from '../lib/sample.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
-import { damageFormula } from '../public/hit-formula.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { damageFormula } from '../shared/combat/hit-formula.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 

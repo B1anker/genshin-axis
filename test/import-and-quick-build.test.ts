@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import { loadEquipment } from '../lib/equipment.ts'
 import { prepare } from '../lib/config.ts'
 import { search } from '../lib/engine.ts'
-import { initial } from '../public/settings.ts'
-import { aggregate } from '../public/builds.ts'
-import { parseImport } from '../public/importer.ts'
-import { applyTeamTier, buildMetrics, packSubstatRolls, suggestedRollsForChar } from '../public/quick-build.ts'
+import { initial } from '../shared/team/settings.ts'
+import { aggregate } from '../shared/team/builds.ts'
+import { parseImport } from '../shared/team/importer.ts'
+import { applyTeamTier, buildMetrics, packSubstatRolls, suggestedRollsForChar } from '../shared/team/quick-build.ts'
 
 const { catalog } = loadEquipment()
 

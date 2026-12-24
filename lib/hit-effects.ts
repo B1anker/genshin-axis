@@ -1,5 +1,5 @@
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { dmgLabelForKey } from '../public/effect-labels.ts'
+import { dmgLabelForKey } from '../shared/combat/effect-labels.ts'
 import { identify, statText } from './effects.ts'
 import { modifierName, talentLabel } from './modifier-names.ts'
 

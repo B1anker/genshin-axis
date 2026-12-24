@@ -6,8 +6,8 @@ import { join, relative } from 'node:path'
 import { engineDir, verifyRuntime } from '../lib/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import recordingTeam from '../public/recording-team.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { abilityName } from '../public/ability-names.ts'
+import { initial } from '../shared/team/settings.ts'
+import { abilityName } from '../shared/combat/ability-names.ts'
 import { createAppServer } from '../server.ts'
 import { matchesReplay } from '../lib/replay.ts'
 import { createPanelCache, initialPanel } from '../lib/panel.ts'

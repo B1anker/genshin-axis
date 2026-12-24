@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial, presets, startFlags } from '../public/settings.ts'
-import { teamTierPresets } from '../public/quick-build.ts'
+import { initial, presets, startFlags } from '../shared/team/settings.ts'
+import { teamTierPresets } from '../shared/team/quick-build.ts'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { StatGrid } from '../ui/src/components/common/GenshinMedia.tsx'
 import {

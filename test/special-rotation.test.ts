@@ -4,8 +4,8 @@ import { plans } from '../lib/planner.ts'
 import { simulate } from '../lib/engine.ts'
 import { prepare } from '../lib/config.ts'
 import { verifyRuntime as verify } from '../lib/axis.ts'
-import { build } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 
 verify()

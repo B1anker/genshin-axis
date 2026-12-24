@@ -1,5 +1,5 @@
-import { hitKind, hitSourceLabel } from '@public/bonuses.ts'
-import { fmt } from '@public/ui.ts'
+import { hitKind, hitSourceLabel } from '@shared/combat/hit-labels.ts'
+import { fmt } from '@shared/format.ts'
 import { getLocale, localizeElement, translate } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 

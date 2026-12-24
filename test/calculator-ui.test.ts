@@ -5,9 +5,9 @@ import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { build } from '../public/builds.ts'
-import { coverage } from '../public/mechanics.ts'
-import { initial, presets, startFlags } from '../public/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { coverage } from '../shared/team/mechanics.ts'
+import { initial, presets, startFlags } from '../shared/team/settings.ts'
 import { isValidCharacterLevel, prepare } from '../lib/config.ts'
 import {
   makeSlotDraft,

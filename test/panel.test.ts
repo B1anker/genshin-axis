@@ -1,8 +1,8 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { initialPanel } from '../lib/panel.ts'
-import { initial, presets } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
+import { initial, presets } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
 import { Invalid } from '../lib/config.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { verifyRuntime as verify } from '../lib/axis.ts'

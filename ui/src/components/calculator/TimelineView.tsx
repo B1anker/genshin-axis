@@ -51,10 +51,10 @@ import {
 } from './PixiTimeline'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
-import { auraText } from '@public/aura-log.ts'
-import { formatEffectDetail } from '@public/effect-labels.ts'
-import { reactionRows } from '@public/bonuses.ts'
-import { energyTracks } from '@public/energy.ts'
+import { auraText } from '@shared/combat/aura.ts'
+import { formatEffectDetail } from '@shared/combat/effect-labels.ts'
+import { reactionRows } from '@shared/combat/hit-labels.ts'
+import { energyTracks } from '@shared/combat/energy-tracks.ts'
 import {
   actionTitle,
   atFrame,
@@ -64,8 +64,9 @@ import {
   resistanceNotes,
   turnLabel,
   turns,
-} from '@public/timeline.ts'
-import { dec, elementNames, fmt, reactions } from '@public/ui.ts'
+} from '@shared/combat/timeline.ts'
+import { dec, fmt } from '@shared/format.ts'
+import { elementNames, reactions } from '@shared/labels.ts'
 import { getLocale, i18n, localizeElement, localizeReaction, translate, useT } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 

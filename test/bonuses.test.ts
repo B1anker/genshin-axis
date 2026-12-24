@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { atFrame, hitLevels } from '../public/timeline.ts'
-import { bonusHtml, hitKind, reactionRows } from '../public/bonuses.ts'
+import { initial } from '../shared/team/settings.ts'
+import { atFrame, hitLevels } from '../shared/combat/timeline.ts'
+import { hitKind, reactionRows } from '../shared/combat/hit-labels.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { simulate } from '../lib/engine.ts'
 import { parseSample } from '../lib/sample.ts'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createElement } from 'react'
+import { HitBonusSummary } from '../ui/src/components/common/HitBonusSummary.tsx'
+
+const bonusHtml = (hit, names) => renderToStaticMarkup(createElement(HitBonusSummary, { hit, names }))
 
 async function play(preset, driver, title) {
   const { team, base } = prepare({ ...initial(catalog, preset), duration: 20, iterations: 8 })

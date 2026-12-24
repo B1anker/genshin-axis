@@ -5,13 +5,14 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { prepare } from '../lib/config.ts'
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { axisExecutable } from '../lib/axis.ts'
 import { cases } from '../scripts/validation/ice.ts'
 import { energyLedger } from '../scripts/validation/energy-ledger.ts'
-import { energyView } from '../public/video-energy.ts'
+import { textOf } from './helpers/render.ts'
+import { VideoEnergySection } from '../ui/src/components/video/VideoEnergySection.tsx'
 import video from '../examples/validation/energy.json' with { type: 'json' }
 
 function observe(config, binary = axisExecutable()) {
@@ -159,12 +160,17 @@ test('each video window shows its own receipts and one Favonius verdict per on-f
       )
       const frames = new Set(attempts.map((a) => [a.id, a.frame].join('/')))
       for (const { id } of run.ledger.team) {
-        const html = energyView(video, { run: run.id, cycle, person: id }, people)
+        const text = textOf(VideoEnergySection, {
+          data: video,
+          people,
+          initialView: { run: run.id, cycle, person: id },
+        })
         const rows = run.ledger.events.filter((e) => visible(e.t) && e.recipients.some((r) => r.id === id))
-        assert.equal((html.match(/summary class="energy-row"/g) ?? []).length, rows.length)
-        assert.equal((html.match(/class="attempt-grid"/g) ?? []).length, frames.size)
-        assert.ok(html.includes('F' + readyFrame))
-        assert.ok(!/undefined|NaN|Infinity|\[object Object\]/.test(html))
+        assert.equal((text.match(/(飞行 -?\d+ 帧|直接结算) · /g) ?? []).length, rows.length)
+        const verdicts = /西风判定 (.*?)(原片逐帧观察|模拟明细)/.exec(text)?.[1] ?? ''
+        assert.equal((verdicts.match(/\d+\.\d{2} s · F\d+/g) ?? []).length, frames.size)
+        assert.ok(text.includes('F' + readyFrame))
+        assert.ok(!/undefined|NaN|Infinity|\[object Object\]/.test(text))
       }
     }
 })

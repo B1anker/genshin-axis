@@ -2,7 +2,7 @@
 // Keep the actual winning scripts so the comparison can be inspected offline.
 import { writeFile } from 'node:fs/promises'
 import { verifyRuntime } from '../lib/axis.ts'
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { search } from '../lib/engine.ts'
 import { plans } from '../lib/planner.ts'

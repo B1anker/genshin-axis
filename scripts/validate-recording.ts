@@ -11,8 +11,8 @@ import { axisExecutable, verifyRuntime } from '../lib/axis.ts'
 import { outputDir } from './validation/output.ts'
 import { offline, ablation, type Probe, type Observer } from './validation/probe.ts'
 import { traceVideo } from './validate-video.ts'
-import { abilityName } from '../public/ability-names.ts'
-import { reactions, elementNames } from '../public/ui.ts'
+import { abilityName } from '../shared/combat/ability-names.ts'
+import { reactions, elementNames } from '../shared/labels.ts'
 
 const dir = new URL('../examples/validation/recording/', import.meta.url)
 const read = (file) => readFileSync(new URL(file, dir), 'utf8').trim()

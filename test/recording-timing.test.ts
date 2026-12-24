@@ -2,7 +2,7 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import data from '../public/recording.json' with { type: 'json' }
 import timing from '../public/recording-timing.json' with { type: 'json' }
-import { timingCsv, timingHitCsv } from '../public/recording.ts'
+import { timingCsv, timingHitCsv } from '../shared/validation/recording.ts'
 import { measure, measuredProfile, replayInputs } from '../scripts/validate-timing.ts'
 import { configs, runSample, withPreviousObserver } from '../scripts/validate-recording.ts'
 

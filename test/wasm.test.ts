@@ -9,7 +9,7 @@ import { wasmRuntime, wasmAsset } from '../lib/wasm.ts'
 import { buildWasmParts } from '../scripts/wasm-parts.ts'
 import { assemble, teamParts } from '../ui/src/engine/wasm-parts.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 
 const input = {
   ...initial(catalog, '雷神国家队'),

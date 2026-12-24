@@ -11,7 +11,7 @@ import { prepare } from '../lib/config.ts'
 import { nativeRunner, simulate, summary } from '../lib/engine.ts'
 import { searchWith } from '../lib/simulation.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial, presets } from '../public/settings.ts'
+import { initial, presets } from '../shared/team/settings.ts'
 
 const baseline = '98785c5020930093052f0ed588c3d6fa2096f0cf'
 const { values, positionals } = parseArgs({
