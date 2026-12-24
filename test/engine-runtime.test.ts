@@ -18,7 +18,7 @@ import {
   isLastSimCompatible,
   makeBaselineSnapshot,
   simulationVersion,
-} from '../ui/src/entries/app.tsx'
+} from '../ui/src/lib/results.ts'
 
 async function withServer(opts: Parameters<typeof createAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
   const server = createAppServer(opts)

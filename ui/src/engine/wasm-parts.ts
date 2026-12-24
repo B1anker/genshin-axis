@@ -1,6 +1,6 @@
 import type { WasmRuntime } from '@lib/simulation/runtime.ts'
 import type formulaData from '@lib/formula-data.ts'
-import { getLocale, translate } from '../lib/i18n'
+import { getLocale, translate } from '../lib/i18n/core'
 import '../lib/locales/audit'
 
 // Only registration IDs affect the module. Levels, rolls, counts and slot

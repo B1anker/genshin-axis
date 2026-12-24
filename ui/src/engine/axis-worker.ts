@@ -4,7 +4,7 @@ import type { SimulationRunner, WasmRuntime } from '@lib/simulation/runtime.ts'
 import { compileTeam } from './wasm-parts.ts'
 import formulas from '@lib/active-formulas.ts'
 import capabilities from '../../../engine/cmd/axis/capabilities.json' with { type: 'json' }
-import { getLocale, translate } from '../lib/i18n'
+import { getLocale, translate } from '../lib/i18n/core'
 import '../lib/locales/audit'
 
 declare const Go: new () => {

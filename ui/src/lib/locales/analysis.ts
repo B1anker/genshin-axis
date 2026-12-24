@@ -1,4 +1,4 @@
-import { registerLocaleBundle, type Locale } from '../i18n'
+import { registerLocaleBundle, type Locale } from '../i18n/core'
 
 const zhCN = {
   // Common analysis labels

@@ -1,6 +1,7 @@
 import type { WasmRuntime } from '@lib/simulation/runtime.ts'
+import type { EngineClient } from './client'
 import { teamParts } from './wasm-parts.ts'
-import { getLocale, translate } from '../lib/i18n'
+import { getLocale, translate } from '../lib/i18n/core'
 import '../lib/locales/audit'
 
 type Job = 'panel' | 'simulate'
@@ -13,7 +14,8 @@ type Session = { key: string; worker?: Worker; pending: Map<number, Pending> }
 
 const spawnWorker = () => new Worker(new URL('./axis-worker.ts', import.meta.url), { type: 'module' })
 
-export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
+/** Runs simulations in this browser, one worker per loaded engine. */
+export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker): EngineClient {
   let nextId = 0
   let current: Session | undefined
   const sessions = new Map<string, Session>()
@@ -98,7 +100,7 @@ export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
 
   return {
     panel: (input: unknown, signal: AbortSignal) => request('panel', input, signal),
-    simulate: (input: unknown, signal: AbortSignal, progress: Pending['progress']) =>
+    simulate: (input: unknown, signal: AbortSignal, progress?: Pending['progress']) =>
       request('simulate', input, signal, progress),
   }
 }
