@@ -1,0 +1,27 @@
+options iteration=1 duration=45 workers=1 swap_delay=12;
+target lvl=100 resist=0.1 radius=1 pos=0,2.4 hp=999999999;
+
+lauma char lvl=90/90 cons=0 talent=1,9,9;
+lauma add weapon="apprenticesnotes" refine=1 lvl=1/20;
+lauma add stats hp=4780 em=300;
+
+columbina char lvl=90/90 cons=0 talent=1,9,9;
+columbina add weapon="apprenticesnotes" refine=1 lvl=1/20;
+columbina add stats hp=4780;
+
+nilou char lvl=90/90 cons=0 talent=1,9,9;
+nilou add weapon="dullblade" refine=1 lvl=1/20;
+nilou add stats hp=4780;
+
+nahida char lvl=90/90 cons=0 talent=1,9,9;
+nahida add weapon="apprenticesnotes" refine=1 lvl=1/20;
+nahida add stats hp=4780 em=100;
+
+active columbina;
+columbina skill;
+nahida skill;
+wait(300);
+lauma skill;
+wait(200);
+columbina skill;
+wait(1500);

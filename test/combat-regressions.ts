@@ -15,6 +15,12 @@ function row(trace: any, event: string, frame: number, msg: string) {
   return entries[0].logs
 }
 
+// Damage breakdowns of one ability in hit order.
+const calcs = (trace: any) => (msg: string) =>
+  trace.logs.filter((e) => e.event === 'calc' && e.msg === msg).map((e) => ({ frame: e.frame, ...e.logs }))
+const source = (sources: any[] | undefined, key: string) => sources?.find((s) => s.key === key)?.amount
+const totalDef = (c: any) => c.base_def * (1 + c.def_per) + c.flat_def
+
 function near(actual: number, expected: number) {
   assert.ok(Math.abs(actual - expected) < 1e-6, `got ${actual}, expected ${expected}`)
 }
@@ -774,6 +780,89 @@ export const combatRegressions = [
         checkSwirl(row(trace, 'element', 489, `Stellar Swirl Detonation contributor ${i}`), 3 * 1.1, 3023.04411492)
       }
       near(row(trace, 'damage', 489, 'Stellar Swirl Detonation').damage, 68583.81406391)
+    },
+  },
+  {
+    name: 'Zibai uses her Skill talent in Lunar Phase Shift and stacks the A1 and C2 stride bonuses',
+    config: fixture('zibai-team'),
+    seed: 1,
+    check(trace) {
+      const hits = calcs(trace)
+      const normals = hits('Normal 0')
+      // Skill level 10 inside the mode, Normal Attack level 1 after it.
+      near(normals[0].talent, 1.01843)
+      near(normals.at(-2).talent, 0.50554)
+      near(hits('Normal 4 (Lunar-Crystallize)')[0].talent, 0.53021)
+      const stride = hits("Spirit Steed's Stride (Lunar-Crystallize)")[0]
+      near(source(stride.flat_sources, 'skill-flat'), (0.6 + 5.5) * totalDef(stride))
+    },
+  },
+  {
+    name: 'Zibai C2 covers the last stride and briefly outlasts the mode',
+    config: fixture('zibai-team'),
+    seed: 1,
+    check(trace) {
+      const strides = calcs(trace)("Spirit Steed's Stride (Lunar-Crystallize)")
+      assert.equal(strides.length, 5)
+      near(strides[4].react_bonus, 0.3)
+      // The fifth cast is at 742: 86 and 158 frames later.
+      near(row(trace, 'calc', 828, 'Gravity Interference (Lunar-Crystallize)').react_bonus, 0.3)
+      near(row(trace, 'calc', 900, 'Lumi Heavy Overdrive Hammer').react_bonus, 0)
+    },
+  },
+  {
+    name: 'Illuga does not spend his own song on the burst that grants it',
+    config: fixture('zibai-team'),
+    seed: 1,
+    check(trace) {
+      const hits = calcs(trace)
+      assert.equal(source(hits('Shadowless Reflection')[0].flat_sources, 'illuga-burst-song'), undefined)
+      assert.ok(source(hits("Spirit Steed's Stride")[0].flat_sources, 'illuga-burst-song') > 0)
+      // Seven teammate hits, not six, call the first Aedon.
+      assert.equal(hits('Aedon C2 Hit')[0].frame, 471)
+    },
+  },
+  {
+    name: 'Illuga gains five song stacks when a teammate creates a Geo construct',
+    config: fixture('illuga-construct'),
+    seed: 1,
+    check(trace) {
+      const buffed = trace.logs.filter(
+        (e) => e.event === 'calc' && source(e.logs.flat_sources, 'illuga-burst-song') !== undefined,
+      )
+      assert.equal(buffed.length, 21 + 5)
+    },
+  },
+  {
+    name: 'Lumi lands the second pummel 21 frames after the first',
+    config: fixture('zibai-team'),
+    seed: 1,
+    check(trace) {
+      const hits = calcs(trace)
+      const [first] = hits('Lumi Pound-Pound Pummeler 1')
+      const [second] = hits('Lumi Pound-Pound Pummeler 2')
+      assert.equal(second.frame - first.frame, 21)
+    },
+  },
+  {
+    name: 'Rainsea Shield covers the active character for Geo resonance',
+    config: fixture('zibai-team'),
+    seed: 1,
+    check(trace) {
+      near(source(calcs(trace)('Dawnbearing Songbird (Tap)')[0].dmg_sources, 'geo-res'), 0.15)
+    },
+  },
+  {
+    name: 'Lauma Skill hits benefit from their own shred and A1 lasts 20 seconds',
+    config: fixture('lauma'),
+    seed: 1,
+    check(trace) {
+      const hits = calcs(trace)
+      near(hits('Hymn of Hunting (Press)')[0].res, 0.1 - 0.225)
+      // Cast at 376, so A1 ends at 1576.
+      const gravity = hits('Gravity Interference (Lunar-Bloom)')
+      assert.ok(gravity.some((h) => h.frame < 1576) && gravity.some((h) => h.frame > 1576))
+      for (const h of gravity) near(h.cd, h.frame < 1576 ? 0.7 : 0.5)
     },
   },
   ...['13', '14'].map((id) => ({

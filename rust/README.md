@@ -222,6 +222,10 @@ the 3x gate needs an optimization pass before switching engines.
   Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
   and has no JS loader/worker replacement in `ui/` yet.
+- Zibai, Illuga, Linnea, Columbina and Lauma were checked hit by hit against two
+  in-game recordings. `docs/engine/axis-timings.md` lists each correction and
+  its evidence; `regressions/zibai-team.txt`, `lauma.txt` and
+  `illuga-construct.txt` pin them in both engines.
 - Snezhnaya kits are gated per character by `rust/fixtures/snez-<name>.txt`
   and `rust/fixtures/stellar-core.txt`; their fixtures cover C0 only.
 
