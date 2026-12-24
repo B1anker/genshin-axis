@@ -213,7 +213,7 @@ export function HitBreakdownCard({
           {t('analysis.target', { id: hit.target })}
         </span>
         {hit.crit && (
-          <span className="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/12 px-1.5 py-0.5 text-[0.6875rem] font-semibold text-amber-700 dark:text-amber-300">
+          <span className="shrink-0 rounded-md border border-[var(--warning-border)] bg-[var(--warning-soft)] px-1.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--warning)]">
             {t('analysis.crit')}
           </span>
         )}

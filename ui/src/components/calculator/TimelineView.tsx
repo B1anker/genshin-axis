@@ -345,6 +345,30 @@ const elementSlot = {
   dendro: 18,
   physical: 19,
 }
+const auraElementKey: Record<string, keyof typeof fxElementTint> = {
+  pyro: 'pyro',
+  burning: 'pyro',
+  hydro: 'hydro',
+  cryo: 'cryo',
+  frozen: 'cryo',
+  electro: 'electro',
+  anemo: 'anemo',
+  geo: 'geo',
+  dendro: 'dendro',
+  quicken: 'dendro',
+  'dendro-fuel': 'dendro',
+}
+
+function parseAuraEntries(raw: unknown): { key: string; tint: keyof typeof fxElementTint; text: string }[] {
+  if (!Array.isArray(raw) || raw.length === 0) return []
+  return raw.map((entry) => {
+    const str = String(entry)
+    const m = /^([a-z-]+):\s*([0-9]+(?:\.[0-9]+)?)$/.exec(str)
+    if (!m) return { key: str, tint: 'team', text: str }
+    return { key: str, tint: auraElementKey[m[1]] ?? 'team', text: auraText([str]) }
+  })
+}
+
 const resistanceKeys = ['def', 'pyro', 'hydro', 'dendro', 'electro', 'cryo', 'anemo', 'geo', 'physical']
 const clock = (f: number) => (f / 60).toFixed(2) + 's'
 const pct = (v: number) => (v * 100).toFixed(1) + '%'
@@ -774,6 +798,8 @@ export function TimelineView({
   const [frameDialogOpen, setFrameDialogOpen] = useState(false)
   const [recoveryOpen, setRecoveryOpen] = useState(false)
   const [moreStatsOpen, setMoreStatsOpen] = useState(false)
+  const [panelCharFocus, setPanelCharFocus] = useState<number | null>(null)
+  const [effectKindFilter, setEffectKindFilter] = useState<string>('all')
   const [moveNotice, setMoveNotice] = useState<Record<number, string>>({})
   const [moveCounters, setMoveCounters] = useState<Record<string, number>>({})
   const [spanCycleCounts, setSpanCycleCounts] = useState<Record<string, number>>({})
@@ -916,6 +942,8 @@ export function TimelineView({
     setFocusedRowKey(null)
     setPinnedKeys([])
     setSpanCycleCounts({})
+    setPanelCharFocus(null)
+    setEffectKindFilter('all')
   }, [sample])
 
   const minSpan = Math.min(MIN_SPAN_FRAMES, Math.max(1, total))
@@ -1367,10 +1395,12 @@ export function TimelineView({
     [groupedActiveEffects, isLedgerLens, alwaysRowKeySet],
   )
 
-  // Live stats table data
+  // Live stats table data: keep active reaction bonuses in main and tuck unused placeholders into collapsible "more"
   const reactionBonusRows = useMemo(() => (available ? reactionRows(sample) : []), [available, sample])
   const liveStatMeta = useMemo(() => {
     if (!available) return { main: [], more: [] }
+    const activeReactionRows = reactionBonusRows.filter(([, k]) => k != null)
+    const unusedReactionRows = reactionBonusRows.filter(([, k]) => k == null)
     const fields = reactionBonusRows.some(([, k]) => k === 'stellar-conduct')
       ? [[t('timeline.live.stellarField'), 'stellar-conduct-coefficient', false, 'stellar']]
       : []
@@ -1382,7 +1412,7 @@ export function TimelineView({
       [t('timeline.live.ownElemDmg'), 'own', true],
       [t('timeline.live.allDmg'), 21, true],
       ...fields,
-      ...reactionBonusRows,
+      ...activeReactionRows,
       [t('timeline.live.er'), 7, true],
       [t('timeline.live.curHp'), 'hp'],
     ]
@@ -1391,6 +1421,7 @@ export function TimelineView({
       [t('timeline.live.def'), 2],
       [t('timeline.live.hb'), 11, true],
       [t('timeline.live.atkSpd'), 20, true],
+      ...unusedReactionRows,
       ...Object.entries(elementSlot).map(([e, i]) => [
         t('timeline.live.elemDmgBonus', { elem: localizeElement(e, locale) }),
         i,
@@ -1496,7 +1527,7 @@ export function TimelineView({
           meta.tone,
           meta.isLit && 'lit',
           index % 2 === 1 && 'bg-foreground/[0.02]',
-          match && !active && 'bg-amber-500/[0.07]',
+          match && !active && 'bg-[var(--warning-soft)]/70',
           active && 'bg-primary/12',
           !meta.inViewport && !active && !match && !pinned && 'opacity-50 hover:opacity-100',
         )}
@@ -1564,7 +1595,7 @@ export function TimelineView({
                   'shrink-0 rounded px-1 py-0.5 text-[0.59375rem] font-semibold leading-none',
                   match.isSnapshot
                     ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300'
-                    : 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+                    : 'bg-[var(--warning-soft)] text-[var(--warning)]',
                 )}
               >
                 {t(match.isSnapshot ? 'timeline.fx.snapshot' : 'timeline.fx.thisHit')}
@@ -1602,7 +1633,7 @@ export function TimelineView({
                 type="button"
                 aria-label={label + ' · ' + summary}
                 title={summary}
-                className="fx-hit-value ml-1 max-w-[60%] truncate rounded bg-amber-500/10 px-1 py-0.5 text-[0.65625rem] leading-tight font-medium text-amber-800 tabular-nums hover:bg-amber-500/20 dark:text-amber-300"
+                className="fx-hit-value ml-1 max-w-[60%] truncate rounded bg-[var(--warning-soft)] px-1 py-0.5 text-[0.65625rem] leading-tight font-medium text-[var(--warning)] tabular-nums hover:bg-accent"
               >
                 {match.details.length > 1
                   ? match.details.map((v) => v.replace('攻击力 ', '攻').replace('暴击伤害 ', '暴伤')).join(' ')
@@ -1629,7 +1660,7 @@ export function TimelineView({
               className={cn(
                 'ml-0.5 hidden rounded px-1 py-0.5 text-[0.65625rem] tabular-nums leading-none sm:inline-block',
                 meta.inViewport && !countOnly && cov.uptimePct < 70
-                  ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold'
+                  ? 'bg-[var(--warning-soft)] text-[var(--warning)] font-semibold'
                   : 'text-muted-foreground',
               )}
             >
@@ -1822,7 +1853,7 @@ export function TimelineView({
                       variant="ghost"
                       size="xs"
                       onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
-                      className="h-7 px-2 text-xs text-amber-700 dark:text-amber-400"
+                      className="h-7 px-2 text-xs text-[var(--warning)]"
                     >
                       {t('timeline.firstSkippedQ', { time: clock(firstSkippedQ.frame) })}
                     </Button>
@@ -2269,13 +2300,13 @@ export function TimelineView({
                             className={cn(
                               'rounded-md px-2 py-0.5 text-[0.71875rem] tabular-nums',
                               isHitView
-                                ? 'bg-amber-500/15 font-semibold text-amber-800 dark:text-amber-300'
+                                ? 'bg-[var(--warning-soft)] font-semibold text-[var(--warning)]'
                                 : 'text-muted-foreground hover:text-foreground',
                             )}
                           >
                             {t('timeline.buffScope.thisHitCount', { count: matchedHitMap.size })}
                             {!isHitView && matchedHitMap.size > visibleMatches && (
-                              <span className="text-amber-800 dark:text-amber-300">
+                              <span className="text-[var(--warning)]">
                                 {t('timeline.buffScope.visibleCount', { count: visibleMatches })}
                               </span>
                             )}
@@ -2396,7 +2427,7 @@ export function TimelineView({
                                             isActive
                                               ? 'border-primary bg-accent font-medium text-accent-foreground'
                                               : isMatched
-                                                ? 'border-amber-500/60 bg-amber-500/10 text-foreground'
+                                                ? 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-foreground'
                                                 : 'border-border bg-card text-foreground hover:border-primary/50',
                                           )}
                                         >
@@ -2481,7 +2512,7 @@ export function TimelineView({
             {cabinMode !== 'collapsed' && (
               <div className="border-t border-border/60 bg-card">
                 {isHitView && currentHit && (
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border/60 bg-amber-500/[0.04] px-3 py-1 text-[0.71875rem]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border/60 bg-[var(--warning-soft)]/50 px-3 py-1 text-[0.71875rem]">
                     <span className="text-muted-foreground">
                       F{f}
                       {activeIndex != null &&
@@ -2777,162 +2808,122 @@ export function TimelineView({
           )}
 
           {/* 2-Column Live Panel Diagnostics (Unified Semantic Theme Tokens) */}
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-            {/* Left Card: 4-Column Live Stats & Burst Panel */}
-            <aside className="min-w-0 space-y-2.5 rounded-2xl border border-border bg-card p-4 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <strong className="text-[0.9375rem] font-semibold text-foreground">{t('timeline.live.title')}</strong>
-                <b className="tabular-nums text-primary">
-                  {clock(f)} · {t('analysis.frame', { frame: f })}
-                </b>
-                <span className="ml-auto text-muted-foreground">
-                  {chars[activeIndex]?.name ?? ''}　
-                  {currentAction
-                    ? `${clock(currentAction.frame)}　${actionTitle(currentAction, chars)}`
-                    : t('timeline.live.opening')}
-                </span>
-              </div>
+          {(() => {
+            const matchesPanelChar = (list: any[]) => {
+              if (panelCharFocus == null) return true
+              return list.some(
+                (item: any) =>
+                  item.source === panelCharFocus ||
+                  item.recipient === panelCharFocus ||
+                  (item.recipient == null && item.target != null),
+              )
+            }
+            const charFilteredAll = groupedActiveEffects.filter(matchesPanelChar)
+            const kindCounts = charFilteredAll.reduce<Record<string, number>>((acc, list) => {
+              const k = list[0].kind
+              acc[k] = (acc[k] ?? 0) + 1
+              return acc
+            }, {})
+            const kindEntries = Object.entries(kindCounts)
+            const effectiveKind = effectKindFilter !== 'all' && kindCounts[effectKindFilter] ? effectKindFilter : 'all'
+            const matchesKind = (list: any[]) => effectiveKind === 'all' || list[0].kind === effectiveKind
+            const visibleDynamicEffects = activeDynamicEffects.filter(
+              (list) => matchesPanelChar(list) && matchesKind(list),
+            )
+            const visibleAlwaysEffects = activeAlwaysEffects.filter(
+              (list) => matchesPanelChar(list) && matchesKind(list),
+            )
+            const totalVisibleEffects = visibleDynamicEffects.length + visibleAlwaysEffects.length
+            const activeCharMeta = activeIndex != null ? chars[activeIndex] : null
 
-              {available ? (
-                <div className="space-y-0.5">
-                  <div className="grid grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center rounded-md bg-muted px-1.5 py-1 text-center font-semibold">
-                    <span className="text-left font-medium text-muted-foreground">{t('timeline.live.charCol')}</span>
-                    {chars.map((c, i) => (
+            return (
+              <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)]">
+                {/* Left Card: 4-Column Live Stats & Burst Panel */}
+                <aside className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-4 text-xs shadow-[0_1px_2px_rgba(48,57,84,0.04)]">
+                  <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-border/70 pb-2.5">
+                    <strong className="text-[0.9375rem] font-semibold text-foreground">
+                      {t('timeline.live.title')}
+                    </strong>
+                    <div className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-muted/55 px-1.5 py-0.5">
+                      <button
+                        type="button"
+                        disabled={f <= 0}
+                        aria-label={t('timeline.prevFrame')}
+                        title={t('timeline.prevFrame')}
+                        onClick={() => inspectFrame(f - 1, focusedRowKey)}
+                        className="inline-grid size-5 place-items-center rounded text-muted-foreground transition-colors hover:bg-card hover:text-foreground disabled:opacity-35"
+                      >
+                        <ChevronLeft className="size-3.5" />
+                      </button>
+                      <b className="px-1 text-[0.75rem] tabular-nums text-primary">
+                        {clock(f)} · {t('analysis.frame', { frame: f })}
+                      </b>
+                      <button
+                        type="button"
+                        disabled={f >= limit}
+                        aria-label={t('timeline.nextFrame')}
+                        title={t('timeline.nextFrame')}
+                        onClick={() => inspectFrame(f + 1, focusedRowKey)}
+                        className="inline-grid size-5 place-items-center rounded text-muted-foreground transition-colors hover:bg-card hover:text-foreground disabled:opacity-35"
+                      >
+                        <ChevronRight className="size-3.5" />
+                      </button>
+                    </div>
+                    {activeCharMeta && (
                       <span
-                        key={c.id}
                         className={cn(
-                          c.element,
-                          'truncate rounded px-1 py-0.5 leading-tight transition-shadow',
-                          i === activeIndex
-                            ? 'bg-[var(--tone)] text-white dark:bg-[var(--tone)]/25 dark:text-[var(--tone)] dark:ring-1 dark:ring-[var(--tone)]/60'
-                            : 'text-[var(--tone)]',
-                          highlightedOwnerIndex === i && 'ring-2 ring-primary ring-offset-1 ring-offset-card',
+                          activeCharMeta.element,
+                          'ml-auto inline-flex items-center gap-1.5 rounded-full bg-muted/75 px-2.5 py-1 text-[0.71875rem] text-muted-foreground',
                         )}
                       >
-                        {compactName(c.name)}
+                        <i className="size-1.5 rounded-full bg-[var(--bar)]" aria-hidden="true" />
+                        <b className="font-semibold text-[var(--tone)]">{compactName(activeCharMeta.name)}</b>
+                        <span className="tabular-nums">
+                          {currentAction
+                            ? `${clock(currentAction.frame)} ${actionTitle(currentAction, chars)}`
+                            : t('timeline.live.opening')}
+                        </span>
                       </span>
-                    ))}
+                    )}
                   </div>
 
-                  {liveStatMeta.main.map(([label, k, rate, group], idx) => (
-                    <LiveStatRow
-                      key={idx}
-                      label={label}
-                      k={k}
-                      rate={rate}
-                      group={group}
-                      chars={chars}
-                      initialPlayers={initialPlayers}
-                      currentPlayers={currentPlayers}
-                    />
-                  ))}
+                  {available ? (
+                    <div className="flex flex-1 flex-col space-y-0.5">
+                      <div className="grid grid-cols-[7.2em_repeat(4,minmax(0,1fr))] items-center gap-1 rounded-lg bg-muted/80 px-2 py-1.5 text-center font-semibold">
+                        <span className="text-left text-[0.71875rem] font-medium text-muted-foreground">
+                          {t('timeline.live.charCol')}
+                        </span>
+                        {chars.map((c, i) => {
+                          const isOnField = i === activeIndex
+                          const isColFiltered = panelCharFocus === i
+                          const isOwnerLit = highlightedOwnerIndex === i
+                          return (
+                            <button
+                              key={c.id}
+                              type="button"
+                              aria-pressed={isColFiltered}
+                              title={t('timeline.live.filterCharTip')}
+                              onClick={() => setPanelCharFocus((prev) => (prev === i ? null : i))}
+                              className={cn(
+                                c.element,
+                                'inline-flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-md px-1.5 py-1 leading-tight transition-all',
+                                isOnField
+                                  ? 'bg-[var(--pastel)] text-[var(--tone)] ring-1 ring-[var(--bar)]/75'
+                                  : 'text-[var(--tone)] hover:bg-card/80',
+                                isColFiltered && 'ring-2 ring-primary ring-offset-1 ring-offset-card',
+                                !isColFiltered && isOwnerLit && 'ring-1 ring-primary/70',
+                              )}
+                            >
+                              {isOnField && (
+                                <i className="size-1.5 shrink-0 rounded-full bg-[var(--tone)]" aria-hidden="true" />
+                              )}
+                              <span className="truncate">{compactName(c.name)}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
 
-                  {/* Live Burst status */}
-                  {sample.energy && (
-                    <div className="border-t border-border/70 pt-0.5">
-                      {[t('timeline.q.labelResource'), t('timeline.q.labelCd'), t('timeline.q.labelStatus')].map(
-                        (rowLabel, rowKind) => (
-                          <div
-                            key={rowLabel}
-                            className="grid min-h-6 grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center border-b border-border/50 px-1.5 text-right"
-                          >
-                            <span className="text-left text-muted-foreground">{rowLabel}</span>
-                            {chars.map((c, i) => {
-                              const q = atFrame(trace.bursts[i], f)
-                              const inCast = sample.energy.players[i].pending.some(
-                                ([a, b]: [number, number]) => f >= a && f < b,
-                              )
-                              const small = qIndependent(q.mode)
-                              const seal = seals.find((e: any) => e.recipient === i && e.start <= f && f < e.end)
-                              if (rowKind === 0) {
-                                return (
-                                  <span
-                                    key={c.id}
-                                    title={t('timeline.q.resourceTitle', {
-                                      resource: qResource(c.id),
-                                      value: Number(q.value.toFixed(2)),
-                                      max: q.max,
-                                      mode: qLabel(q.mode),
-                                      need: q.need,
-                                    })}
-                                    className="whitespace-nowrap pl-1 font-medium"
-                                  >
-                                    <span>
-                                      {qCurrent(q)}/{q.max}
-                                    </span>
-                                    <div className="mt-0.5 h-[0.1875rem] w-full overflow-hidden rounded-full bg-muted">
-                                      <div
-                                        className={cn(
-                                          'h-full rounded-full transition-[width]',
-                                          q.value >= q.need
-                                            ? 'bg-emerald-600 dark:bg-emerald-400'
-                                            : 'bg-muted-foreground/50',
-                                        )}
-                                        style={{
-                                          width: `${Math.min(100, Math.max(0, (q.value / (q.max || 1)) * 100))}%`,
-                                        }}
-                                      />
-                                    </div>
-                                  </span>
-                                )
-                              }
-                              if (rowKind === 1) {
-                                return (
-                                  <span
-                                    key={c.id}
-                                    title={t('timeline.q.cdTitle', {
-                                      independent: small ? t('timeline.q.cdIndependent') : '',
-                                      endsAt: q.until > f ? t('timeline.q.cdEndsAt', { time: clock(q.until) }) : '',
-                                    })}
-                                    className="whitespace-nowrap font-medium"
-                                  >
-                                    {inCast ? t('timeline.q.pendingCd') : q.until > f ? clock(q.until - f) : '0s'}
-                                  </span>
-                                )
-                              }
-                              let statusText = inCast
-                                ? t('timeline.q.casting')
-                                : q.ready
-                                  ? q.mode === 'flash'
-                                    ? t('timeline.q.flashReady')
-                                    : small
-                                      ? t('timeline.q.smallReady')
-                                      : t('timeline.q.ready')
-                                  : q.charges < 1 && !small
-                                    ? t('timeline.q.cooling')
-                                    : qShortfall(q) || t('timeline.q.notReady')
-                              let statusCls =
-                                !inCast && q.ready
-                                  ? 'text-emerald-700 dark:text-emerald-400'
-                                  : !inCast && q.value < q.need
-                                    ? 'text-amber-700 dark:text-amber-400'
-                                    : ''
-                              if (seal) {
-                                const meter = atFrame(trace.seal ?? [], f)
-                                statusText = meter
-                                  ? t('timeline.q.sealedProgress', { progress: meter.progress, total: meter.total })
-                                  : t('timeline.q.sealed')
-                                statusCls = 'text-amber-700 dark:text-amber-400'
-                              }
-                              return (
-                                <span key={c.id} className={cn('whitespace-nowrap font-medium', statusCls)}>
-                                  {statusText}
-                                </span>
-                              )
-                            })}
-                          </div>
-                        ),
-                      )}
-                    </div>
-                  )}
-
-                  <Collapsible open={moreStatsOpen} onOpenChange={setMoreStatsOpen} className="pt-1.5">
-                    <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline">
-                      <ChevronDown className={cn('size-3.5 transition-transform', moreStatsOpen && 'rotate-180')} />
-                      {t('timeline.live.moreStats')}
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pt-1">
-                      {liveStatMeta.more.map(([label, k, rate, group], idx) => (
+                      {liveStatMeta.main.map(([label, k, rate, group], idx) => (
                         <LiveStatRow
                           key={idx}
                           label={label}
@@ -2940,290 +2931,550 @@ export function TimelineView({
                           rate={rate}
                           group={group}
                           chars={chars}
+                          activeIndex={activeIndex}
+                          panelCharFocus={panelCharFocus}
                           initialPlayers={initialPlayers}
                           currentPlayers={currentPlayers}
                         />
                       ))}
-                    </CollapsibleContent>
-                  </Collapsible>
 
-                  <div
-                    className="pt-1 text-[0.6875rem] leading-relaxed text-muted-foreground"
-                    title={t('timeline.live.legendTitle')}
-                  >
-                    <i className="not-italic font-semibold text-emerald-700 dark:text-emerald-400">
-                      {t('timeline.live.up')}
-                    </i>{' '}
-                    /{' '}
-                    <em className="not-italic font-semibold text-amber-700 dark:text-amber-400">
-                      {t('timeline.live.down')}
-                    </em>
-                    {t('timeline.live.legendSuffix')}
-                  </div>
-                </div>
-              ) : (
-                <div className="rounded-lg bg-amber-500/12 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
-                  {trace.warning ?? t('timeline.live.missingPanel')}
-                </div>
-              )}
-            </aside>
-
-            {/* Right Card: Enemy Status + Current Frame Active Effects Breakdown */}
-            <section className="min-w-0 space-y-3 rounded-2xl border border-border bg-card p-4 text-xs">
-              {available && (
-                <div className="space-y-1.5 rounded-lg bg-muted/75 px-3 py-2.5 text-muted-foreground">
-                  {Object.entries<any>(trace.enemies).map(([id, row]) => {
-                    const cur = atFrame(row, f)
-                    const base = row[0].data
-                    const changed = resistanceKeys.flatMap((e, i) => {
-                      const label =
-                        i === 0
-                          ? t('timeline.live.defAdj')
-                          : t('timeline.live.resLabel', { elem: localizeElement(e, locale) })
-                      if (Math.abs(cur[i] - base[i]) < 1e-7) return []
-                      return [
-                        {
-                          label,
-                          value: `${dec(cur[i] * 100)}%`,
-                          tip: `${label} ${dec(base[i] * 100)}% → ${dec(cur[i] * 100)}%`,
-                        },
-                      ]
-                    })
-                    const full = resistanceKeys
-                      .map(
-                        (e, i) =>
-                          (i === 0
-                            ? t('timeline.live.defAdj')
-                            : t('timeline.live.resLabel', { elem: localizeElement(e, locale) })) +
-                          ' ' +
-                          pct(cur[i]),
-                      )
-                      .join('　')
-                    const bottom = trace.auras?.[id]
-                      ? auraText(atFrame(trace.auras[id], f))
-                      : t('timeline.live.unrecorded')
-                    return (
-                      <div key={id} title={full} className="space-y-1.5 text-[0.71875rem]">
-                        <div className="flex min-h-6 items-center gap-2">
-                          <span className="shrink-0 font-medium text-foreground">{t('analysis.target', { id })}</span>
-                          <span
-                            title={t('timeline.collapsed.aura', { aura: bottom })}
-                            className="min-w-0 truncate rounded bg-accent px-1.5 py-0.5 font-semibold tabular-nums text-accent-foreground"
-                          >
-                            {t('timeline.collapsed.aura', { aura: bottom })}
-                          </span>
-                        </div>
-                        <div className="flex min-h-6 flex-nowrap items-center gap-1.5 overflow-x-auto thin-scrollbar">
-                          {changed.length ? (
-                            changed.map((ch) => (
-                              <span
-                                key={ch.label}
-                                title={ch.tip}
-                                className="shrink-0 whitespace-nowrap rounded border border-border bg-card px-1.5 py-0.5 font-semibold tabular-nums text-primary"
+                      {/* Live Burst status */}
+                      {sample.energy && (
+                        <div className="mt-1 border-t border-border/80 pt-1">
+                          {[t('timeline.q.labelResource'), t('timeline.q.labelCd'), t('timeline.q.labelStatus')].map(
+                            (rowLabel, rowKind) => (
+                              <div
+                                key={rowLabel}
+                                className="grid min-h-7 grid-cols-[7.2em_repeat(4,minmax(0,1fr))] items-center gap-1 border-b border-border/45 px-2 text-right transition-colors hover:bg-muted/45"
                               >
-                                {ch.label} {ch.value}
-                              </span>
-                            ))
-                          ) : (
-                            <span className="shrink-0 text-muted-foreground">{t('timeline.live.resUnchanged')}</span>
+                                <span className="text-left text-muted-foreground">{rowLabel}</span>
+                                {chars.map((c, i) => {
+                                  const q = atFrame(trace.bursts[i], f)
+                                  const inCast = sample.energy.players[i].pending.some(
+                                    ([a, b]: [number, number]) => f >= a && f < b,
+                                  )
+                                  const small = qIndependent(q.mode)
+                                  const seal = seals.find((e: any) => e.recipient === i && e.start <= f && f < e.end)
+                                  const colTint =
+                                    panelCharFocus === i
+                                      ? 'bg-[var(--info-soft)]/55'
+                                      : i === activeIndex
+                                        ? `${c.element} bg-[var(--pastel)]/25`
+                                        : ''
+                                  if (rowKind === 0) {
+                                    return (
+                                      <span
+                                        key={c.id}
+                                        title={t('timeline.q.resourceTitle', {
+                                          resource: qResource(c.id),
+                                          value: Number(q.value.toFixed(2)),
+                                          max: q.max,
+                                          mode: qLabel(q.mode),
+                                          need: q.need,
+                                        })}
+                                        className={cn(
+                                          'flex flex-col justify-center rounded-sm px-1.5 py-1 whitespace-nowrap font-medium',
+                                          colTint,
+                                        )}
+                                      >
+                                        <span className="tabular-nums">
+                                          {qCurrent(q)}/{q.max}
+                                        </span>
+                                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                                          <div
+                                            className={cn(
+                                              'h-full rounded-full transition-[width]',
+                                              q.value >= q.need ? 'bg-[var(--positive)]' : 'bg-primary/45',
+                                            )}
+                                            style={{
+                                              width: `${Math.min(100, Math.max(0, (q.value / (q.max || 1)) * 100))}%`,
+                                            }}
+                                          />
+                                        </div>
+                                      </span>
+                                    )
+                                  }
+                                  if (rowKind === 1) {
+                                    return (
+                                      <span
+                                        key={c.id}
+                                        title={t('timeline.q.cdTitle', {
+                                          independent: small ? t('timeline.q.cdIndependent') : '',
+                                          endsAt: q.until > f ? t('timeline.q.cdEndsAt', { time: clock(q.until) }) : '',
+                                        })}
+                                        className={cn(
+                                          'rounded-sm px-1.5 py-0.5 whitespace-nowrap font-medium tabular-nums',
+                                          colTint,
+                                        )}
+                                      >
+                                        {inCast ? t('timeline.q.pendingCd') : q.until > f ? clock(q.until - f) : '0s'}
+                                      </span>
+                                    )
+                                  }
+                                  let statusText = inCast
+                                    ? t('timeline.q.casting')
+                                    : q.ready
+                                      ? q.mode === 'flash'
+                                        ? t('timeline.q.flashReady')
+                                        : small
+                                          ? t('timeline.q.smallReady')
+                                          : t('timeline.q.ready')
+                                      : q.charges < 1 && !small
+                                        ? t('timeline.q.cooling')
+                                        : qShortfall(q) || t('timeline.q.notReady')
+                                  let statusPill =
+                                    !inCast && q.ready
+                                      ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
+                                      : !inCast && (q.value < q.need || q.charges < 1)
+                                        ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                                        : 'text-muted-foreground'
+                                  if (seal) {
+                                    const meter = atFrame(trace.seal ?? [], f)
+                                    statusText = meter
+                                      ? t('timeline.q.sealedProgress', { progress: meter.progress, total: meter.total })
+                                      : t('timeline.q.sealed')
+                                    statusPill = 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                                  }
+                                  return (
+                                    <span key={c.id} className={cn('rounded-sm px-1 py-0.5', colTint)}>
+                                      <span
+                                        className={cn(
+                                          'inline-block rounded px-1.5 py-0.5 text-[0.6875rem] font-semibold whitespace-nowrap',
+                                          statusPill,
+                                        )}
+                                      >
+                                        {statusText}
+                                      </span>
+                                    </span>
+                                  )
+                                })}
+                              </div>
+                            ),
                           )}
                         </div>
+                      )}
+
+                      <Collapsible open={moreStatsOpen} onOpenChange={setMoreStatsOpen} className="pt-2">
+                        <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-xs font-medium text-primary hover:bg-[var(--info-soft)]">
+                          <ChevronDown className={cn('size-3.5 transition-transform', moreStatsOpen && 'rotate-180')} />
+                          {t('timeline.live.moreStats')}
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="pt-1">
+                          {liveStatMeta.more.map(([label, k, rate, group], idx) => (
+                            <LiveStatRow
+                              key={idx}
+                              label={label}
+                              k={k}
+                              rate={rate}
+                              group={group}
+                              chars={chars}
+                              activeIndex={activeIndex}
+                              panelCharFocus={panelCharFocus}
+                              initialPlayers={initialPlayers}
+                              currentPlayers={currentPlayers}
+                            />
+                          ))}
+                        </CollapsibleContent>
+                      </Collapsible>
+
+                      <div
+                        className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-2.5 text-[0.6875rem] leading-relaxed text-muted-foreground"
+                        title={t('timeline.live.legendTitle')}
+                      >
+                        <span>
+                          <i className="not-italic font-semibold text-[var(--positive)]">{t('timeline.live.up')}</i> /{' '}
+                          <em className="not-italic font-semibold text-[var(--warning)]">{t('timeline.live.down')}</em>
+                          {t('timeline.live.legendSuffix')}
+                        </span>
+                        {panelCharFocus != null && (
+                          <button
+                            type="button"
+                            onClick={() => setPanelCharFocus(null)}
+                            className="ml-auto inline-flex items-center gap-1 rounded-full border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-primary hover:bg-accent"
+                          >
+                            {compactName(chars[panelCharFocus]?.name)} · {t('timeline.live.clearCharFilter')}
+                            <X className="size-3" />
+                          </button>
+                        )}
                       </div>
-                    )
-                  })}
-                  {resistanceNotes(trace, f, currentHit ? latestHits : undefined) && (
-                    <div className="text-[0.6875rem] text-amber-700 dark:text-amber-400">
-                      {resistanceNotes(trace, f, currentHit ? latestHits : undefined)}
+                    </div>
+                  ) : (
+                    <div className="rounded-lg border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)]">
+                      {trace.warning ?? t('timeline.live.missingPanel')}
                     </div>
                   )}
-                </div>
-              )}
+                </aside>
 
-              {/* Current Frame Active Effects */}
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <strong className="text-[0.875rem] font-semibold text-foreground">
-                    {t('timeline.live.activeEffects')}
-                  </strong>
-                  <span className="text-xs tabular-nums text-muted-foreground">· {groupedActiveEffects.length}</span>
-                  {groupedActiveEffects.length > 0 && (
-                    <span className="ml-auto flex flex-wrap items-center gap-1">
-                      {Object.entries(
-                        groupedActiveEffects.reduce<Record<string, number>>((acc, list) => {
-                          const k = list[0].kind
-                          acc[k] = (acc[k] ?? 0) + 1
-                          return acc
-                        }, {}),
-                      ).map(([k, count]) => (
-                        <i
-                          key={k}
+                {/* Right Card: Enemy Status + Current Frame Active Effects Breakdown */}
+                <section className="flex min-w-0 flex-col space-y-3 rounded-xl border border-border bg-card p-4 text-xs shadow-[0_1px_2px_rgba(48,57,84,0.04)]">
+                  {available && (
+                    <div className="space-y-2 rounded-lg border border-border/70 bg-muted/45 px-3 py-2.5 text-muted-foreground">
+                      {Object.entries<any>(trace.enemies).map(([id, row]) => {
+                        const cur = atFrame(row, f)
+                        const base = row[0].data
+                        const changed = resistanceKeys.flatMap((e, i) => {
+                          const label =
+                            i === 0
+                              ? t('timeline.live.defAdj')
+                              : t('timeline.live.resLabel', { elem: localizeElement(e, locale) })
+                          if (Math.abs(cur[i] - base[i]) < 1e-7) return []
+                          return [
+                            {
+                              label,
+                              value: `${dec(cur[i] * 100)}%`,
+                              tip: `${label} ${dec(base[i] * 100)}% → ${dec(cur[i] * 100)}%`,
+                            },
+                          ]
+                        })
+                        const full = resistanceKeys
+                          .map(
+                            (e, i) =>
+                              (i === 0
+                                ? t('timeline.live.defAdj')
+                                : t('timeline.live.resLabel', { elem: localizeElement(e, locale) })) +
+                              ' ' +
+                              pct(cur[i]),
+                          )
+                          .join('　')
+                        const rawAura = trace.auras?.[id] ? atFrame(trace.auras[id], f) : undefined
+                        const auraPills = parseAuraEntries(rawAura)
+                        const bottom = rawAura !== undefined ? auraText(rawAura) : t('timeline.live.unrecorded')
+                        return (
+                          <div key={id} title={full} className="space-y-1.5 text-[0.71875rem]">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="shrink-0 font-semibold text-foreground">
+                                {t('analysis.target', { id })}
+                              </span>
+                              {auraPills.length > 0 ? (
+                                <div className="flex flex-wrap items-center gap-1">
+                                  {auraPills.map((pill) => (
+                                    <span
+                                      key={pill.key}
+                                      className={cn(
+                                        'inline-flex items-center rounded-md px-1.5 py-0.5 font-semibold tabular-nums',
+                                        fxElementTint[pill.tint],
+                                      )}
+                                    >
+                                      {pill.text}
+                                    </span>
+                                  ))}
+                                </div>
+                              ) : (
+                                <span
+                                  title={t('timeline.collapsed.aura', { aura: bottom })}
+                                  className="rounded-md bg-secondary px-1.5 py-0.5 font-medium tabular-nums text-secondary-foreground"
+                                >
+                                  {t('timeline.collapsed.aura', { aura: bottom })}
+                                </span>
+                              )}
+                              <span className="ml-auto flex flex-wrap items-center gap-1">
+                                {changed.length ? (
+                                  changed.map((ch) => (
+                                    <span
+                                      key={ch.label}
+                                      title={ch.tip}
+                                      className="shrink-0 whitespace-nowrap rounded-md border border-[var(--info-border)] bg-[var(--info-soft)] px-1.5 py-0.5 font-semibold tabular-nums text-primary"
+                                    >
+                                      {ch.label} {ch.value}
+                                    </span>
+                                  ))
+                                ) : (
+                                  <span className="shrink-0 text-[0.6875rem] text-muted-foreground">
+                                    {t('timeline.live.resUnchanged')}
+                                  </span>
+                                )}
+                              </span>
+                            </div>
+                          </div>
+                        )
+                      })}
+                      {resistanceNotes(trace, f, currentHit ? latestHits : undefined) && (
+                        <div className="text-[0.6875rem] text-[var(--warning)]">
+                          {resistanceNotes(trace, f, currentHit ? latestHits : undefined)}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Current Frame Active Effects */}
+                  <div className="flex flex-1 flex-col space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <strong className="text-[0.875rem] font-semibold text-foreground">
+                        {t('timeline.live.activeEffects')}
+                      </strong>
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold tabular-nums text-muted-foreground">
+                        {totalVisibleEffects}
+                        {panelCharFocus != null && totalVisibleEffects !== groupedActiveEffects.length
+                          ? ` / ${groupedActiveEffects.length}`
+                          : ''}
+                      </span>
+                      {panelCharFocus != null && (
+                        <button
+                          type="button"
+                          onClick={() => setPanelCharFocus(null)}
                           className={cn(
-                            `fx-${k}`,
-                            'rounded bg-muted px-1.5 py-0.5 text-[0.625rem] font-semibold not-italic tabular-nums text-foreground/85',
+                            chars[panelCharFocus]?.element,
+                            'inline-flex items-center gap-1 rounded-full bg-[var(--pastel)] px-2 py-0.5 text-[0.6875rem] font-semibold text-[var(--tone)] transition-opacity hover:opacity-85',
                           )}
                         >
-                          {t(
-                            `timeline.type.${k === 'energy' || k === 'aura' || (typeKeys as readonly string[]).includes(k) ? k : 'all'}`,
-                          )}{' '}
-                          {count}
-                        </i>
-                      ))}
-                    </span>
-                  )}
-                </div>
-
-                {groupedActiveEffects.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-muted-foreground">
-                    {t('timeline.live.noEffects')}
-                  </div>
-                ) : (
-                  <>
-                    {activeDynamicEffects.length > 0 && (
-                      <div className="space-y-1.5">
-                        {!isLedgerLens && activeAlwaysEffects.length > 0 && (
-                          <div className="text-[0.6875rem] font-medium text-muted-foreground">
-                            {t('timeline.live.dynamicEffects', { count: activeDynamicEffects.length })}
-                          </div>
-                        )}
-                        <div className="max-h-72 space-y-1.5 overflow-y-auto pr-0.5 thin-scrollbar">
-                          {activeDynamicEffects.map((list, i) => {
-                            const e = list[0]
-                            const rowKey = [e.kind, e.source, e.label].join('/')
-                            const tone =
-                              e.kind === 'aura' && elementSlot[e.key]
-                                ? e.key
-                                : e.source != null
-                                  ? (chars[e.source]?.element ?? 'team')
-                                  : 'team'
-                            const tintKey = fxElementTint[tone] ? tone : 'team'
-                            const isActive = hoveredRowKey === rowKey || focusedRowKey === rowKey
-                            const isHitMatch = !isLedgerLens && matchedHitMap.has(rowKey)
-                            const effectNames = new Set(
-                              list
-                                .map((item: any) => {
-                                  const by = item.source == null ? '' : chars[item.source]?.name
-                                  const dst =
-                                    item.recipient != null && item.recipient !== item.source
-                                      ? chars[item.recipient]?.name
-                                      : ''
-                                  return [by, dst, item.target != null ? t('analysis.target', { id: item.target }) : '']
-                                    .filter(Boolean)
-                                    .join(' → ')
-                                })
-                                .filter(Boolean),
+                          {compactName(chars[panelCharFocus]?.name)}
+                          <X className="size-3" />
+                        </button>
+                      )}
+                      {kindEntries.length > 0 && (
+                        <span className="ml-auto flex flex-wrap items-center gap-1">
+                          {kindEntries.length > 1 && (
+                            <button
+                              type="button"
+                              aria-pressed={effectiveKind === 'all'}
+                              onClick={() => setEffectKindFilter('all')}
+                              className={cn(
+                                'cursor-pointer rounded-md px-2 py-0.5 text-[0.6875rem] font-medium transition-colors',
+                                effectiveKind === 'all'
+                                  ? 'bg-[var(--info-soft)] font-semibold text-primary'
+                                  : 'bg-muted text-muted-foreground hover:text-foreground',
+                              )}
+                            >
+                              {t('timeline.type.all')} {charFilteredAll.length}
+                            </button>
+                          )}
+                          {kindEntries.map(([k, count]) => {
+                            const label = t(
+                              `timeline.type.${k === 'energy' || k === 'aura' || (typeKeys as readonly string[]).includes(k) ? k : 'all'}`,
                             )
-                            const who =
-                              e.target == null &&
-                              list.length >= 4 &&
-                              new Set(list.map((x: any) => x.recipient)).size === 4
-                                ? (e.source != null ? chars[e.source].name + ' → ' : '') + t('timeline.scope.fullTeam')
-                                : [...effectNames].join(t('timeline.scope.listSep'))
-                            const timeStr =
-                              e.end - e.start === 1 ? t('timeline.live.instant') : `${clock(e.start)} – ${clock(e.end)}`
+                            if (kindEntries.length === 1) {
+                              return (
+                                <span
+                                  key={k}
+                                  className="rounded-md bg-muted px-2 py-0.5 text-[0.6875rem] font-medium tabular-nums text-muted-foreground"
+                                >
+                                  {label} {count}
+                                </span>
+                              )
+                            }
+                            const active = effectiveKind === k
                             return (
                               <button
-                                key={i}
+                                key={k}
                                 type="button"
-                                onMouseEnter={() => setHoveredRowKey(rowKey)}
-                                onMouseLeave={() => setHoveredRowKey(null)}
-                                onClick={() => setFocusedRowKey((prev) => (prev === rowKey ? null : rowKey))}
+                                aria-pressed={active}
+                                onClick={() => setEffectKindFilter(active ? 'all' : k)}
                                 className={cn(
-                                  'flex w-full cursor-pointer items-start gap-2 rounded-lg border px-2.5 py-2 text-left leading-snug transition-colors',
-                                  isActive
-                                    ? 'border-primary bg-accent/70'
-                                    : isHitMatch
-                                      ? 'border-amber-500/45 bg-amber-500/[0.06] hover:border-primary/50'
-                                      : 'border-border bg-background/60 hover:border-primary/50',
+                                  'cursor-pointer rounded-md px-2 py-0.5 text-[0.6875rem] font-medium tabular-nums transition-colors',
+                                  active
+                                    ? 'bg-[var(--info-soft)] font-semibold text-primary'
+                                    : 'bg-muted text-muted-foreground hover:text-foreground',
                                 )}
                               >
-                                <span
-                                  className={cn(
-                                    'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[0.6875rem] font-semibold',
-                                    fxElementTint[tintKey],
-                                  )}
-                                >
-                                  {t(
-                                    ['skill', 'set', 'weapon', 'team', 'energy', 'aura'].includes(e.kind)
-                                      ? `timeline.badge.${e.kind}`
-                                      : 'timeline.badge.effect',
-                                  )}
-                                </span>
-                                <div className="min-w-0 flex-1 break-words">
-                                  <div className="font-medium text-foreground">
-                                    {e.label}
-                                    {isHitMatch && (
-                                      <span className="ml-1.5 rounded bg-amber-500/18 px-1 py-0.5 text-[0.625rem] font-semibold text-amber-800 dark:text-amber-300">
-                                        {t('timeline.fx.hitActive')}
-                                      </span>
-                                    )}
-                                    {e.detail && (
-                                      <span className="ml-1.5 font-normal text-muted-foreground">
-                                        {formatEffectDetail(e, sample.energy?.events)}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <div className="mt-0.5 flex flex-wrap gap-x-2 text-[0.6875rem] tabular-nums text-muted-foreground">
-                                    {who && <span>{who}</span>}
-                                    <span>{timeStr}</span>
-                                  </div>
-                                </div>
+                                {label} {count}
                               </button>
                             )
                           })}
-                        </div>
-                      </div>
-                    )}
+                        </span>
+                      )}
+                    </div>
 
-                    {activeAlwaysEffects.length > 0 && (
-                      <div className="space-y-1.5 border-t border-border/70 pt-2.5">
-                        <div className="text-[0.6875rem] font-medium text-muted-foreground">
-                          {t('timeline.live.alwaysSummary', { count: activeAlwaysEffects.length })}
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeAlwaysEffects.map((list, i) => {
-                            const e = list[0]
-                            const rowKey = [e.kind, e.source, e.label].join('/')
-                            const tone = e.source != null ? (chars[e.source]?.element ?? 'team') : 'team'
-                            const tintKey = fxElementTint[tone] ? tone : 'team'
-                            const isActive = hoveredRowKey === rowKey || focusedRowKey === rowKey
-                            const scope = scopeByRowKey.get(rowKey) ?? ''
-                            return (
-                              <HintTooltip
-                                key={i}
-                                contentClassName="max-w-[17.5rem] space-y-0.5"
-                                content={
-                                  <>
-                                    <div className="font-semibold text-white">{e.label}</div>
-                                    {renderScopeDetail(scope, formatEffectDetail(e, sample.energy?.events))}
-                                  </>
-                                }
-                              >
-                                <button
-                                  type="button"
-                                  onMouseEnter={() => setHoveredRowKey(rowKey)}
-                                  onMouseLeave={() => setHoveredRowKey(null)}
-                                  onClick={() => setFocusedRowKey((prev) => (prev === rowKey ? null : rowKey))}
-                                  className={cn(
-                                    'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[0.71875rem] transition-colors',
-                                    fxElementTint[tintKey],
-                                    isActive
-                                      ? 'border-primary font-semibold ring-1 ring-primary/40'
-                                      : 'border-transparent hover:border-primary/40',
-                                  )}
-                                >
-                                  <span>{e.label}</span>
-                                </button>
-                              </HintTooltip>
-                            )
-                          })}
-                        </div>
+                    {totalVisibleEffects === 0 ? (
+                      <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border px-3 py-6 text-center text-muted-foreground">
+                        {panelCharFocus != null && groupedActiveEffects.length > 0
+                          ? t('timeline.live.noEffectsForChar')
+                          : t('timeline.live.noEffects')}
                       </div>
+                    ) : (
+                      <>
+                        {visibleDynamicEffects.length > 0 && (
+                          <div className="space-y-1.5">
+                            {!isLedgerLens && visibleAlwaysEffects.length > 0 && (
+                              <div className="text-[0.6875rem] font-medium text-muted-foreground">
+                                {t('timeline.live.dynamicEffects', { count: visibleDynamicEffects.length })}
+                              </div>
+                            )}
+                            <div
+                              className={cn(
+                                'grid max-h-[26rem] gap-2 overflow-y-auto pr-0.5 thin-scrollbar',
+                                visibleDynamicEffects.length >= 2 ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1',
+                              )}
+                            >
+                              {visibleDynamicEffects.map((list, i) => {
+                                const e = list[0]
+                                const rowKey = [e.kind, e.source, e.label].join('/')
+                                const tone =
+                                  e.kind === 'aura' && elementSlot[e.key]
+                                    ? e.key
+                                    : e.source != null
+                                      ? (chars[e.source]?.element ?? 'team')
+                                      : 'team'
+                                const tintKey = fxElementTint[tone] ? tone : 'team'
+                                const isFocused = focusedRowKey === rowKey
+                                const isActive = hoveredRowKey === rowKey || isFocused
+                                const isHitMatch = !isLedgerLens && matchedHitMap.has(rowKey)
+                                const effectNames = new Set(
+                                  list
+                                    .map((item: any) => {
+                                      const by = item.source == null ? '' : chars[item.source]?.name
+                                      const dst =
+                                        item.recipient != null && item.recipient !== item.source
+                                          ? chars[item.recipient]?.name
+                                          : ''
+                                      return [
+                                        by,
+                                        dst,
+                                        item.target != null ? t('analysis.target', { id: item.target }) : '',
+                                      ]
+                                        .filter(Boolean)
+                                        .join(' → ')
+                                    })
+                                    .filter(Boolean),
+                                )
+                                const who =
+                                  e.target == null &&
+                                  list.length >= 4 &&
+                                  new Set(list.map((x: any) => x.recipient)).size === 4
+                                    ? (e.source != null ? chars[e.source].name + ' → ' : '') +
+                                      t('timeline.scope.fullTeam')
+                                    : [...effectNames].join(t('timeline.scope.listSep'))
+                                const isInstant = e.end - e.start <= 1
+                                const timeStr = isInstant
+                                  ? t('timeline.live.instant')
+                                  : `${clock(e.start)} – ${clock(e.end)}`
+                                const remainingSec = isInstant ? null : Math.max(0, (e.end - f) / 60).toFixed(2)
+                                const progressPct = isInstant
+                                  ? 100
+                                  : clamp(((f - e.start) / Math.max(1, e.end - e.start)) * 100, 0, 100)
+                                const detailText = e.detail ? formatEffectDetail(e, sample.energy?.events) : ''
+                                return (
+                                  <button
+                                    key={i}
+                                    type="button"
+                                    aria-pressed={isFocused}
+                                    onMouseEnter={() => setHoveredRowKey(rowKey)}
+                                    onMouseLeave={() => setHoveredRowKey(null)}
+                                    onClick={() => setFocusedRowKey((prev) => (prev === rowKey ? null : rowKey))}
+                                    className={cn(
+                                      'group relative flex w-full cursor-pointer flex-col justify-between gap-1.5 overflow-hidden rounded-lg border px-2.5 pt-2 pb-2.5 text-left leading-snug transition-all',
+                                      isFocused
+                                        ? 'border-primary bg-[var(--info-soft)]/80 ring-1 ring-primary/35'
+                                        : isActive
+                                          ? 'border-primary/60 bg-accent/55'
+                                          : isHitMatch
+                                            ? 'border-[var(--warning-border)] bg-[var(--warning-soft)]/55 hover:border-primary/50'
+                                            : 'border-border/85 bg-background/65 hover:border-primary/45 hover:bg-card',
+                                    )}
+                                  >
+                                    <div className="flex items-start gap-2">
+                                      <span
+                                        className={cn(
+                                          'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[0.6875rem] font-semibold',
+                                          fxElementTint[tintKey],
+                                        )}
+                                      >
+                                        {t(
+                                          ['skill', 'set', 'weapon', 'team', 'energy', 'aura'].includes(e.kind)
+                                            ? `timeline.badge.${e.kind}`
+                                            : 'timeline.badge.effect',
+                                        )}
+                                      </span>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5">
+                                          <span className="truncate font-semibold text-foreground">{e.label}</span>
+                                          {isHitMatch && (
+                                            <span className="shrink-0 rounded bg-[var(--warning-soft)] px-1 py-0.5 text-[0.59375rem] font-semibold text-[var(--warning)]">
+                                              {t('timeline.fx.hitActive')}
+                                            </span>
+                                          )}
+                                          {isFocused && <Pin className="ml-auto size-3 shrink-0 text-primary" />}
+                                        </div>
+                                        {detailText && (
+                                          <div className="mt-0.5 truncate text-[0.71875rem] font-medium text-primary">
+                                            {detailText}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pl-7 text-[0.6875rem] tabular-nums text-muted-foreground">
+                                      <span className="truncate">{who}</span>
+                                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                                        <span>{timeStr}</span>
+                                        {remainingSec != null && (
+                                          <span className="rounded bg-muted px-1 py-0.25 text-[0.625rem] font-semibold text-foreground/80">
+                                            {t('timeline.live.remaining', { time: remainingSec })}
+                                          </span>
+                                        )}
+                                      </span>
+                                    </div>
+                                    {!isInstant && (
+                                      <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[0.1875rem] bg-muted/80"
+                                      >
+                                        <span
+                                          className={cn(
+                                            'block h-full opacity-70 transition-[width]',
+                                            fxElementBorder[tintKey],
+                                          )}
+                                          style={{ width: `${100 - progressPct}%` }}
+                                        />
+                                      </span>
+                                    )}
+                                  </button>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                        {visibleAlwaysEffects.length > 0 && (
+                          <div className="space-y-1.5 border-t border-border/70 pt-2.5">
+                            <div className="text-[0.6875rem] font-medium text-muted-foreground">
+                              {t('timeline.live.alwaysSummary', { count: visibleAlwaysEffects.length })}
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                              {visibleAlwaysEffects.map((list, i) => {
+                                const e = list[0]
+                                const rowKey = [e.kind, e.source, e.label].join('/')
+                                const tone = e.source != null ? (chars[e.source]?.element ?? 'team') : 'team'
+                                const tintKey = fxElementTint[tone] ? tone : 'team'
+                                const isActive = hoveredRowKey === rowKey || focusedRowKey === rowKey
+                                const scope = scopeByRowKey.get(rowKey) ?? ''
+                                return (
+                                  <HintTooltip
+                                    key={i}
+                                    contentClassName="max-w-[17.5rem] space-y-0.5"
+                                    content={
+                                      <>
+                                        <div className="font-semibold text-white">{e.label}</div>
+                                        {renderScopeDetail(scope, formatEffectDetail(e, sample.energy?.events))}
+                                      </>
+                                    }
+                                  >
+                                    <button
+                                      type="button"
+                                      onMouseEnter={() => setHoveredRowKey(rowKey)}
+                                      onMouseLeave={() => setHoveredRowKey(null)}
+                                      onClick={() => setFocusedRowKey((prev) => (prev === rowKey ? null : rowKey))}
+                                      className={cn(
+                                        'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[0.71875rem] transition-colors',
+                                        fxElementTint[tintKey],
+                                        isActive
+                                          ? 'border-primary font-semibold ring-1 ring-primary/40'
+                                          : 'border-transparent hover:border-primary/40',
+                                      )}
+                                    >
+                                      <span>{e.label}</span>
+                                    </button>
+                                  </HintTooltip>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </>
                     )}
-                  </>
-                )}
+                  </div>
+                </section>
               </div>
-            </section>
-          </div>
+            )
+          })()}
 
           <div className="text-xs leading-relaxed text-muted-foreground">{t('timeline.live.footerNote')}</div>
 
@@ -3330,7 +3581,17 @@ export function TimelineView({
   )
 }
 
-function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlayers }: any) {
+function LiveStatRow({
+  label,
+  k,
+  rate,
+  group,
+  chars,
+  activeIndex,
+  panelCharFocus,
+  initialPlayers,
+  currentPlayers,
+}: any) {
   const t = useT()
   const locale = getLocale()
   const getVal = (p: any, i: number) =>
@@ -3348,8 +3609,8 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
   return (
     <div
       className={cn(
-        'grid min-h-6 grid-cols-[6.8em_repeat(4,minmax(0,1fr))] items-center border-b border-border/50 px-1.5 text-right',
-        group && 'bg-accent/35',
+        'grid min-h-6.5 grid-cols-[7.2em_repeat(4,minmax(0,1fr))] items-center gap-1 border-b border-border/45 px-2 text-right transition-colors hover:bg-muted/45',
+        group && 'bg-accent/30',
       )}
     >
       <span className={cn('text-left leading-tight', group ? 'py-1 text-primary' : 'text-muted-foreground')}>
@@ -3359,12 +3620,28 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
       {chars.map((c: any, i: number) => {
         const cur = currentPlayers[i]
         const baseP = initialPlayers[i]
-        if (!cur || !baseP) return <b key={c.id}>—</b>
+        const colTint =
+          panelCharFocus === i
+            ? 'bg-[var(--info-soft)]/55'
+            : i === activeIndex
+              ? `${c.element} bg-[var(--pastel)]/25`
+              : ''
+        if (!cur || !baseP) {
+          return (
+            <b key={c.id} className={cn('rounded-sm px-1.5 py-0.5 font-medium text-muted-foreground/70', colTint)}>
+              —
+            </b>
+          )
+        }
         const v = getVal(cur, i)
         const base = getVal(baseP, i)
         if (!Number.isFinite(v)) {
           return (
-            <b key={c.id} title={t('timeline.live.notInvolved')} className="font-medium">
+            <b
+              key={c.id}
+              title={t('timeline.live.notInvolved')}
+              className={cn('rounded-sm px-1.5 py-0.5 font-medium text-muted-foreground/70', colTint)}
+            >
               —
             </b>
           )
@@ -3372,7 +3649,11 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
         if (k === 'stellar-conduct-coefficient') {
           const stacks = cur.reactions.stacks
           return (
-            <b key={c.id} title={t('timeline.live.stellarCoeffTip', { name: c.name })} className="font-medium">
+            <b
+              key={c.id}
+              title={t('timeline.live.stellarCoeffTip', { name: c.name })}
+              className={cn('rounded-sm px-1.5 py-0.5 font-medium tabular-nums', colTint)}
+            >
               {(stacks == null ? '' : t('timeline.live.stacks', { count: stacks })) + '×' + Number(v.toFixed(2))}
             </b>
           )
@@ -3380,11 +3661,12 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
         const delta = v - base
         const displayed = formatVal(v)
         const changed = Number.isFinite(base) && displayed !== formatVal(base)
+        const deltaStr = changed ? `${delta > 0 ? '+' : '−'}${formatVal(Math.abs(delta))}` : ''
         const cls = changed
           ? delta > 0
-            ? 'font-semibold text-emerald-700 dark:text-emerald-400'
-            : 'font-semibold text-amber-700 dark:text-amber-400'
-          : 'font-medium'
+            ? 'font-semibold text-[var(--positive)]'
+            : 'font-semibold text-[var(--warning)]'
+          : 'font-medium text-foreground'
         const tip =
           t('timeline.live.statTipBase', { name: c.name, label, value: displayed }) +
           (Number.isFinite(base) ? t('timeline.live.statTipOpening', { base: formatVal(base) }) : '') +
@@ -3392,8 +3674,15 @@ function LiveStatRow({ label, k, rate, group, chars, initialPlayers, currentPlay
             ? t('timeline.live.statTipDelta', { sign: delta > 0 ? '+' : '−', delta: formatVal(Math.abs(delta)) })
             : '')
         return (
-          <b key={c.id} title={tip} className={cn('whitespace-nowrap', cls)}>
+          <b
+            key={c.id}
+            title={tip}
+            className={cn('rounded-sm px-1.5 py-0.5 whitespace-nowrap tabular-nums', colTint, cls)}
+          >
             {k === 'own' ? `${localizeElement(c.element, locale)} ${displayed}` : displayed}
+            {changed && (
+              <small className="ml-1 hidden text-[0.625rem] font-medium opacity-80 xl:inline">({deltaStr})</small>
+            )}
           </b>
         )
       })}

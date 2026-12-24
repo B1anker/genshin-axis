@@ -1,4 +1,4 @@
-/** Root font size in CSS pixels: 16px up to 1920px wide, then scaling with the viewport (100vw / 120). */
+/** Root font size in CSS pixels: 16px up to 1920px wide, then scaling gently up to 20px on large displays. */
 export function rootFontPx() {
   if (typeof window === 'undefined' || typeof getComputedStyle !== 'function') return 16
   const value = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
