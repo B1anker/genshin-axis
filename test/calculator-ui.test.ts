@@ -9,11 +9,7 @@ import { build } from '../shared/team/builds.ts'
 import { coverage } from '../shared/team/mechanics.ts'
 import { initial, presets, startFlags } from '../shared/team/settings.ts'
 import { isValidCharacterLevel, prepare } from '../lib/config.ts'
-import {
-  makeSlotDraft,
-  toMemberBuild,
-  validateSlotDraft,
-} from '../ui/src/components/calculator/CharacterEditDialog.tsx'
+import { makeSlotDraft, toMemberBuild, validateSlotDraft } from '../ui/src/components/calculator/member-draft.ts'
 import { validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
 import { InputNumber } from '../ui/src/components/ui/input-number.tsx'
 import {
