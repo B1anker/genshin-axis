@@ -47,7 +47,7 @@ func (c *char) a1StrideBonusDmg() float64 {
 		return 0.0
 	}
 
-	return (0.6 + c.c2A4Mult()) * c.TotalDef(false)
+	return (a4Mult + c.c2A4Mult()) * c.TotalDef(false)
 }
 
 // Other Geo party members increase Zibai's DEF by 15% each. Hydro party members increase her

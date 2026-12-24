@@ -68,7 +68,7 @@ func (c *char) a1Ascendant() {
 		char.AddAttackMod(character.AttackMod{
 			Base: modifier.NewBase("lauma-a1-ascendant", -1),
 			Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
-				if atk.Info.AttackTag == attacks.AttackTagDirectLunarBloom {
+				if atk.Info.AttackTag == attacks.AttackTagDirectLunarBloom && c.StatusIsActive(a1Key) {
 					return m
 				}
 				return nil

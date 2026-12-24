@@ -29,7 +29,7 @@ type Probe struct {
 	// Disputed timings. Separate switches avoid conflating the animation,
 	// summon lifetime and actual contact windows.
 	LinneaCancel, LinneaResummon, LinneaWindow, LinneaFourthFeed bool
-	LinneaFirst, LinneaCycle, LinneaGap, LinneaNearby            bool
+	LinneaFirst, LinneaCycle, LinneaNearby                       bool
 	MavuikaWheel, MavuikaDash                                    bool
 }
 

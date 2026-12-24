@@ -8,6 +8,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
+	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
@@ -93,7 +94,6 @@ func (c *char) skillPress() (action.Info, error) {
 		),
 		skillPressHitmark,
 		skillPressHitmark,
-		c.applySkillShredCB,
 	)
 
 	c.SetCDWithDelay(action.ActionSkill, 12*60, 13)
@@ -146,7 +146,6 @@ func (c *char) skillHold() (action.Info, error) {
 		),
 		skillHoldHitmark,
 		skillHoldHitmark,
-		c.applySkillShredCB,
 	)
 
 	c.QueueCharTask(func() {
@@ -165,7 +164,6 @@ func (c *char) skillHold() (action.Info, error) {
 			),
 			skillHoldHitmark-skillConsumeDew,
 			skillHoldHitmark-skillConsumeDew,
-			c.applySkillShredCB,
 		)
 	}, skillConsumeDew)
 
@@ -223,11 +221,28 @@ func (c *char) moonSongOnBurst() {
 	c.moonSongSrc = -1
 }
 
-func (c *char) applySkillShredCB(a info.AttackCB) {
-	e, ok := a.Target.(*enemy.Enemy)
-	if !ok {
-		return
-	}
+// Skill hits already benefit from the shred they apply.
+func (c *char) skillShredInit() {
+	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != c.Index() {
+			return
+		}
+		switch atk.Info.Abil {
+		case "Hymn of Hunting (Press)",
+			"Hymn of Eternal Rest (Hold)",
+			"Hymn of Eternal Rest (Hold) (Lunar-Bloom)",
+			"Frostgrove Sanctuary":
+		default:
+			return
+		}
+		if e, ok := args[0].(*enemy.Enemy); ok {
+			c.applySkillShred(e)
+		}
+	}, "lauma-skill-pre-shred")
+}
+
+func (c *char) applySkillShred(e *enemy.Enemy) {
 	shredAmount := skillResShred[c.TalentLvlSkill()]
 	e.AddResistMod(info.ResistMod{
 		Base:  modifier.NewBaseWithHitlag("lauma-skill-shred-dendro", 10*60),
@@ -271,7 +286,6 @@ func (c *char) frostgroveSantuaryTick(src int) func() {
 			0,
 			0,
 			c.particleCB,
-			c.applySkillShredCB,
 			c.c4RefundCB,
 		)
 

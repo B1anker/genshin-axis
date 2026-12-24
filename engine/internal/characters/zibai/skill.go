@@ -59,6 +59,7 @@ func (c *char) onExitField() {
 		}
 
 		c.DeleteStatus(skillKey)
+		c.DeleteStatus(c2LingerKey)
 		c.c4OnFieldExit()
 	}, "zibai-exit")
 }
@@ -170,6 +171,7 @@ func (c *char) skillSkill() (action.Info, error) {
 	c.c6ConsumeRadiance()
 	if c.skillsUsed >= c.c1MaxSkillsPerSkill() {
 		c.DeleteStatus(skillKey)
+		c.c2OnLastStride()
 	}
 
 	return action.Info{

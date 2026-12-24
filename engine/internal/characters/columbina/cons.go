@@ -71,7 +71,7 @@ func (c *char) c1OnGravityTick(maxReaction lunarReaction) {
 		// add shield
 		c.Core.Player.Shields.Add(&shield.Tmpl{
 			ActorIndex: c.Index(),
-			Target:     c.Index(),
+			Target:     -1, // covers whoever is on field, not only Columbina
 			Src:        c.Core.F,
 			ShieldType: shield.ColumbinaC1,
 			Name:       "Rainsea Shield",

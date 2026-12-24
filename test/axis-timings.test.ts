@@ -44,7 +44,6 @@ const combined = {
   linneaFirst: true,
   linneaResummon: true,
   linneaCycle: true,
-  linneaGap: true,
 }
 
 function contact(follow: string, probe?: Probe) {
@@ -73,11 +72,10 @@ test('Linnea timing hypotheses are independent and absent from normal battles', 
   assert.deepEqual(replayTrace(profile, short, 1).logs, play(short).logs)
   assert.throws(() => replayTrace(axisExecutable(), short, 1, { '225/1/1/Lumi Heavy Overdrive Hammer': true }), /离线/)
   assert.throws(() => play(short, { handoff: 31 }), /invalid timing probe/)
-  assert.deepEqual([live.first, live.cycle, live.gap], [114, 318, 12])
+  assert.deepEqual([live.first, live.cycle, live.gap], [114, 318, 21])
   assert.equal(contact('', { linneaWindow: true }).first, 126)
   assert.equal(contact('', { linneaFirst: true }).first, 158)
   assert.equal(contact('', { linneaCycle: true }).cycle, 274)
-  assert.equal(contact('', { linneaGap: true }).gap, 21)
   assert.equal(contact('', { linneaNearby: true }).first, 114)
   assert.equal(contact('', combined).first, 170)
 

@@ -17,6 +17,9 @@ const (
 	c6Key = "zibai-c6"
 
 	c2Mult = 5.5
+
+	c2LingerKey = c2Key + "-linger"
+	c2Linger    = 120
 )
 
 // After using the Elemental Skill Heaven and Earth Made Manifest, Zibai will immediately gain 100
@@ -82,7 +85,7 @@ func (c *char) c2Init() {
 		char.AddReactBonusMod(character.ReactBonusMod{
 			Base: modifier.NewBase(c2Key+"-buff", -1),
 			Amount: func(ai info.AttackInfo) float64 {
-				if !c.StatusIsActive(skillKey) {
+				if !c.StatusIsActive(skillKey) && !c.StatusIsActive(c2LingerKey) {
 					return 0
 				}
 
@@ -98,6 +101,15 @@ func (c *char) c2Init() {
 	}
 }
 
+// The last stride leaves the mode at cast, but its hits still get the C2 bonus. In recordings
+// the bonus is still there about 1.5 s after that cast and gone by 2.2 s.
+func (c *char) c2OnLastStride() {
+	if c.Base.Cons < 2 {
+		return
+	}
+	c.AddStatus(c2LingerKey, c2Linger, true)
+}
+
 func (c *char) c2A4Mult() float64 {
 	if c.Base.Cons < 2 {
 		return 0
@@ -107,7 +119,7 @@ func (c *char) c2A4Mult() float64 {
 		return 0
 	}
 
-	return c2Mult - a4Mult
+	return c2Mult
 }
 
 func (c *char) c4ResetNormalCount() {

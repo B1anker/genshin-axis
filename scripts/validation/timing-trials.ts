@@ -15,7 +15,6 @@ const cases: [string, (keyof Probe)[]][] = [
       'linneaResummon',
       'linneaFirst',
       'linneaCycle',
-      'linneaGap',
       'linneaNearby',
     ],
   ],

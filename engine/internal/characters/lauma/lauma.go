@@ -40,6 +40,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
+	c.skillShredInit()
 	c.lunarbloomInit()
 
 	chars := c.Core.Player.Chars()

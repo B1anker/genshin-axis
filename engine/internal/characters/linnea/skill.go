@@ -26,7 +26,7 @@ const (
 	skillRecastKey      = "linnea-skill-recast"
 	skillRecastDur      = 0.6 * 60
 	skillDur            = 25 * 60
-	skillSecondHitDelay = 12
+	skillSecondHitDelay = 21
 	skillSuperPower     = "linnea-super-power"
 	skillSuperStart     = 114 - skillRecastDur // 114 since E cast, but 78f after recast expiry
 
@@ -270,17 +270,13 @@ func (c *char) poundPoundHammer(src int) {
 	}
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3)
 	c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
-	gap := skillSecondHitDelay
-	if probe := c.Core.Probe(); probe != nil && probe.LinneaGap {
-		gap = 21
-	}
 	c.Core.Tasks.Add(func() {
 		if c.skillSrc != src {
 			return
 		}
 		ai.Abil = "Lumi Pound-Pound Pummeler 2"
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
-	}, gap)
+	}, skillSecondHitDelay)
 }
 
 func (c *char) heavyOverdriveHammer() {

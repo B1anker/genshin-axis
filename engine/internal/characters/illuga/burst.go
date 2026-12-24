@@ -17,6 +17,7 @@ var burstFrames []int
 const (
 	burstKey     = "haunted-night-oriole-song"
 	burstHitmark = 48
+	burstAbil    = "Shadowless Reflection"
 )
 
 func init() {
@@ -30,7 +31,7 @@ func init() {
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
-		Abil:       "Shadowless Reflection",
+		Abil:       burstAbil,
 		AttackTag:  attacks.AttackTagElementalBurst,
 		ICDTag:     attacks.ICDTagNone,
 		ICDGroup:   attacks.ICDGroupDefault,
@@ -109,6 +110,11 @@ func (c *char) burstBuffInit() {
 			return
 		}
 
+		// The cast grants the song but neither uses nor consumes it.
+		if atk.Info.ActorIndex == c.Index() && atk.Info.Abil == burstAbil {
+			return
+		}
+
 		if !c.StatusIsActive(burstKey) {
 			return
 		}
@@ -161,7 +167,8 @@ func (c *char) burstBuffInit() {
 			return
 		}
 
-		construct, ok := args[0].(construct.Construct)
+		// the handler emits a pointer to the interface value
+		spawned, ok := args[0].(*construct.Construct)
 
 		if !ok {
 			return
@@ -169,7 +176,7 @@ func (c *char) burstBuffInit() {
 
 		playerPos := c.Core.Combat.Player().Pos()
 
-		dist := playerPos.Distance(construct.Pos())
+		dist := playerPos.Distance((*spawned).Pos())
 
 		if dist > 30 {
 			return

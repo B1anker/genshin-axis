@@ -52,7 +52,6 @@ export type Probe = {
   linneaFourthFeed?: boolean
   linneaFirst?: boolean
   linneaCycle?: boolean
-  linneaGap?: boolean
   linneaNearby?: boolean
   mavuikaWheel?: boolean
   mavuikaDash?: boolean
