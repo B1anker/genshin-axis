@@ -3,15 +3,17 @@
   --track-rule: color-mix(in srgb, var(--foreground) 15%, transparent);
   --pointer: #d18a24;
   --amber-ink: #ac6e13;
-  --lane-height: clamp(4.75rem, 5.6vw, 5.25rem);
-  --lane-height: round(nearest, clamp(4.75rem, 5.6vw, 5.25rem), 1px);
-  --tl-label-w: clamp(12rem, 15.5vw, 17.5rem);
+  --lane-height: clamp(4.75rem, 5.2vw, 5.125rem);
+  --lane-height: round(nearest, clamp(4.75rem, 5.2vw, 5.125rem), 1px);
+  --tl-label-w: clamp(11.5rem, 14vw, 15.5rem);
 }
 
 .lab-page .timeline-dock {
   --tl-gutter: 0px;
-  padding-inline: clamp(0.5rem, 1.4vw, 1.5rem);
-  padding-top: 0.5rem;
+  max-width: var(--lab-max, 120rem);
+  margin-inline: auto;
+  padding-inline: var(--lab-gutter, clamp(0.75rem, 1.5vw, 1.75rem));
+  padding-top: 0.625rem;
 }
 
 .lab-page .timeline-dock-shell {
@@ -45,7 +47,7 @@
   height: var(--lane-height);
   display: flex;
   align-items: center;
-  font-size: clamp(1rem, 1.34vw, 1.25rem);
+  font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
   transition: background-color 140ms ease;
 }
 
@@ -263,9 +265,9 @@
 .lab-page .rotation-member.pyro { --tone: #ba3728; }
 
 .lab-page .rotation-details {
-  max-width: 120rem;
+  max-width: var(--lab-max, 120rem);
   margin-inline: auto;
-  padding: 0.75rem clamp(0.5rem, 1.4vw, 1.5rem) 1.25rem;
+  padding: 0.75rem var(--lab-gutter, clamp(0.75rem, 1.5vw, 1.75rem)) 1.25rem;
 }
 
 .dark .lab-page .rotation-view {

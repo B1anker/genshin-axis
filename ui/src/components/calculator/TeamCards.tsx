@@ -88,7 +88,9 @@ export function TeamCards({ db, state, members, starts, panelsState, onEdit, onS
                     </span>
                   )}
                   {isZero && (
-                    <span className="rounded bg-[#b64429] px-1 text-[0.5625rem] text-white">{t('card.zeroBadge')}</span>
+                    <span className="rounded bg-[var(--danger)] px-1 text-[0.5625rem] text-white">
+                      {t('card.zeroBadge')}
+                    </span>
                   )}
                 </span>
                 <strong className="max-w-full truncate leading-snug tracking-wide text-foreground" title={c.name}>

@@ -72,20 +72,20 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor={compact ? '#23c1df' : '#0caa94'} stopOpacity=".29" />
-          <stop offset="1" stopColor={compact ? '#23c1df' : '#0caa94'} stopOpacity=".02" />
+          <stop stopColor="var(--primary)" stopOpacity={compact ? '.24' : '.22'} />
+          <stop offset="1" stopColor="var(--primary)" stopOpacity=".02" />
         </linearGradient>
       </defs>
       {!compact &&
         [4, 54, 104].map((y) => (
-          <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeOpacity="0.6" strokeDasharray="4 4" />
+          <path key={y} d={`M0 ${y}h600`} stroke="var(--border)" strokeOpacity="0.8" strokeDasharray="4 4" />
         ))}
       <path d={`${path}L600 104H0Z`} fill={`url(#${gradientId})`} />
       {basePath && (
         <path
           d={basePath}
           fill="none"
-          stroke="#d4882a"
+          stroke="var(--warning)"
           strokeWidth="1.6"
           strokeDasharray="5 3"
           vectorEffect="non-scaling-stroke"
@@ -95,8 +95,8 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       <path
         d={path}
         fill="none"
-        stroke={compact ? '#15a7bf' : '#0b9789'}
-        strokeWidth={compact ? 1.4 : 2}
+        stroke="var(--primary)"
+        strokeWidth={compact ? 1.5 : 2}
         vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
       />
@@ -108,7 +108,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       <div className="flex items-center justify-between text-[0.6875rem] text-muted-foreground">
         <span>{t('report.chartHeader', { max: fmt(max) })}</span>
         <span className="flex items-center gap-2">
-          {basePath && <span className="text-[#c57d28]">{t('report.baselineLegend')}</span>}
+          {basePath && <span className="text-[var(--warning)]">{t('report.baselineLegend')}</span>}
           {onJumpSecond && <span>{t('report.clickToTimeline')}</span>}
         </span>
       </div>
@@ -134,11 +134,11 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
         {hoverIdx != null && (
           <>
             <div
-              className="pointer-events-none absolute top-0 h-[5.4375rem] border-r border-dashed border-[#508576]"
+              className="pointer-events-none absolute top-0 h-[5.4375rem] border-r border-dashed border-primary/60"
               style={{ left: points[hoverIdx][0] / 6 + '%' }}
             />
             <div
-              className="pointer-events-none absolute -top-2 z-10 rounded-md bg-[#1b2e40]/92 px-2 py-1 text-xs text-white shadow-md whitespace-nowrap"
+              className="pointer-events-none absolute -top-2 z-10 rounded-md bg-foreground/95 px-2 py-1 text-xs text-background shadow-md whitespace-nowrap"
               style={{
                 left: `clamp(0px, calc(${points[hoverIdx][0] / 6}% - 3.625rem), calc(100% - 10.9375rem))`,
               }}
@@ -168,7 +168,7 @@ function SearchNoteBanner({ data }) {
         })
       : t('report.searchKept')
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[0.8125rem] font-medium text-primary">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-[var(--info-border)]/70 bg-[var(--info-soft)] px-3.5 py-2 text-[0.8125rem] font-medium text-primary">
       <span>{t('report.searchCount', { count: data.ranking.length })}</span>
       {o.reserveGuard && <span>{t('report.reserveGuard')}</span>}
       <span className="text-foreground">{score}</span>
@@ -508,7 +508,9 @@ function RankingTab({ data, chars }) {
             </ul>
           </details>
         )}
-        <pre className="overflow-auto rounded-xl bg-[#f3f6f7] p-4 text-xs leading-relaxed">{data.config}</pre>
+        <pre className="overflow-auto rounded-xl border border-border bg-muted/60 p-4 text-xs leading-relaxed">
+          {data.config}
+        </pre>
       </div>
     </div>
   )
@@ -585,35 +587,37 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
   return (
     <section className="lab-report">
       <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
-        <div className="lab-reports-bar">
-          <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
-            {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map((key) => (
-              <TabsTrigger key={key} value={key}>
-                {activeTab === key && <img src="/lab-star.webp" alt="" />}
-                {tabLabels[key]}
-              </TabsTrigger>
-            ))}
-            {otherTabs.includes(tab) && <TabsTrigger value={tab}>{tabLabels[tab]}</TabsTrigger>}
-          </TabsList>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="lab-more"
-                aria-label={t('report.moreAnalysis')}
-                title={t('report.moreAnalysis')}
-              >
-                <Ellipsis />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {otherTabs.map((key) => (
-                <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
+        <div className="lab-reports-wrap">
+          <div className="lab-reports-bar">
+            <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
+              {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map((key) => (
+                <TabsTrigger key={key} value={key}>
+                  {activeTab === key && <img src="/lab-star.webp" alt="" />}
                   {tabLabels[key]}
-                </DropdownMenuItem>
+                </TabsTrigger>
               ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+              {otherTabs.includes(tab) && <TabsTrigger value={tab}>{tabLabels[tab]}</TabsTrigger>}
+            </TabsList>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="lab-more"
+                  aria-label={t('report.moreAnalysis')}
+                  title={t('report.moreAnalysis')}
+                >
+                  <Ellipsis />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {otherTabs.map((key) => (
+                  <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
+                    {tabLabels[key]}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
         <div className="lab-tab-body" key={replay.key}>
           <TabsContent value="overview" className="space-y-4">
@@ -640,7 +644,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                       <span
                         className={cn(
                           'ml-1.5 align-super text-xs font-semibold',
-                          diff < 0 ? 'text-[#b64429]' : 'text-primary',
+                          diff < 0 ? 'text-[var(--danger)]' : 'text-[var(--positive)]',
                         )}
                       >
                         {diff > 0 ? '+' : ''}
@@ -716,7 +720,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                               <small
                                 className={cn(
                                   'block text-[0.625rem] font-medium',
-                                  charDiff < 0 ? 'text-[#b64429]' : 'text-primary',
+                                  charDiff < 0 ? 'text-[var(--danger)]' : 'text-[var(--positive)]',
                                 )}
                               >
                                 {charDiff > 0 ? '+' : ''}
@@ -747,7 +751,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               jumpRequest={jumpReq}
               onOpenLedgerTab={(targetTab) => setTab(targetTab)}
             />
-            <div className="mx-auto max-w-7xl p-4 space-y-3">
+            <div className="rotation-details space-y-3">
               <div className="flex flex-wrap items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-semibold">

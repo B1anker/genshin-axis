@@ -54,9 +54,9 @@ function JumpStampButton({ frame, label, total, onJump, badge = '' }) {
       title={t('energy.jumpTitle', { label, frame })}
       aria-label={t('energy.jumpAria', { label, time: seconds(frame), frame })}
       onClick={() => onJump(frame)}
-      className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-xs text-primary transition-colors hover:bg-[#dcf0ed] hover:underline"
+      className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-xs text-primary transition-colors hover:bg-[var(--info-soft)] hover:underline"
     >
-      {badge && <span className="text-[0.6875rem] text-[#586f7e]">{badge}</span>}
+      {badge && <span className="text-[0.6875rem] text-muted-foreground">{badge}</span>}
       {seconds(frame)}
     </button>
   )
@@ -107,8 +107,8 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
       open={open}
       onOpenChange={setOpen}
       className={cn(
-        'grid grid-cols-[4.625rem_minmax(0,1fr)] md:grid-cols-[9.125rem_minmax(0,1fr)] items-center gap-x-2 border-b border-[#e6edef] px-2 transition-colors',
-        open ? 'bg-[#f4f9f9]' : 'hover:bg-[#f4f9f9]',
+        'grid grid-cols-[4.625rem_minmax(0,1fr)] md:grid-cols-[9.125rem_minmax(0,1fr)] items-center gap-x-2 border-b border-border/70 px-2 transition-colors',
+        open ? 'bg-accent/45' : 'hover:bg-accent/35',
       )}
     >
       <div className="flex flex-wrap items-center gap-0.5 py-2">
@@ -122,7 +122,7 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
               onJump={onJump}
             />
             {pending ? (
-              <small className="ml-1 text-xs text-[#a75016]">{t('energy.uncaught')}</small>
+              <small className="ml-1 text-xs text-[var(--warning)]">{t('energy.uncaught')}</small>
             ) : (
               <JumpStampButton
                 frame={e.frame}
@@ -146,12 +146,16 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
       <CollapsibleTrigger className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto_0.875rem] md:grid-cols-[minmax(0,1fr)_minmax(5.875rem,.55fr)_4.875rem_4.125rem_0.875rem] items-center gap-2.5 py-2.5 text-right text-[0.8125rem] text-foreground">
         <span className="text-left">
           <span className="font-medium">{e.label}</span>
-          <small className={cn(isElement && e.element, 'mt-0.5 block text-xs text-[var(--tone,#586f7e)]')}>{tag}</small>
+          <small
+            className={cn(isElement && e.element, 'mt-0.5 block text-xs text-[var(--tone,var(--muted-foreground))]')}
+          >
+            {tag}
+          </small>
         </span>
         <span className="hidden md:block text-left">
           {pending ? t('energy.simEnd') : target}
           {particle && e.active != null && (
-            <small className="mt-0.5 block text-xs text-[#586f7e]">
+            <small className="mt-0.5 block text-xs text-muted-foreground">
               {rows.length === 1
                 ? e.active === rows[0].index
                   ? t('energy.onField')
@@ -160,25 +164,25 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
             </small>
           )}
         </span>
-        <strong className={actual < 0 ? 'text-[#91521c]' : 'text-primary font-semibold'}>
+        <strong className={actual < 0 ? 'text-[var(--warning)]' : 'text-primary font-semibold'}>
           {pending ? '—' : changeFmt(actual)}
         </strong>
-        <span className={cn('hidden md:inline', lost > 0 ? 'text-[#a75016]' : 'text-[#586f7e]')}>
+        <span className={cn('hidden md:inline', lost > 0 ? 'text-[var(--warning)]' : 'text-muted-foreground')}>
           {pending || !lost ? '—' : numberFmt(lost)}
         </span>
         <ChevronDown
           className={cn(
-            'size-3.5 justify-self-center text-[#657e8e] transition-transform duration-150',
+            'size-3.5 justify-self-center text-muted-foreground transition-transform duration-150',
             open && 'rotate-180',
           )}
         />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="col-span-full mb-2.5 rounded-lg bg-white px-3 py-2.5 text-left text-xs">
-        <div className="pb-1.5 text-[#586f7e]">{notes.join(' · ')}</div>
+      <CollapsibleContent className="col-span-full mb-2.5 rounded-lg border border-border/70 bg-card px-3 py-2.5 text-left text-xs">
+        <div className="pb-1.5 text-muted-foreground">{notes.join(' · ')}</div>
         {!pending && (
           <>
-            <div className="hidden md:grid grid-cols-[minmax(6.5rem,1fr)_.7fr_minmax(9.6875rem,1.25fr)_.7fr_.65fr_.6fr] gap-2.5 py-1.5 text-right text-[#586f7e]">
+            <div className="hidden md:grid grid-cols-[minmax(6.5rem,1fr)_.7fr_minmax(9.6875rem,1.25fr)_.7fr_.65fr_.6fr] gap-2.5 py-1.5 text-right text-muted-foreground">
               <span className="text-left">{t('energy.col.char')}</span>
               <span>{t('energy.col.er')}</span>
               <span>{t('energy.col.beforeAfter')}</span>
@@ -189,7 +193,7 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
             {rows.map((r, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-3 gap-2 border-t border-[#e6edef] py-2 text-right md:grid-cols-[minmax(6.5rem,1fr)_.7fr_minmax(9.6875rem,1.25fr)_.7fr_.65fr_.6fr] md:items-center"
+                className="grid grid-cols-3 gap-2 border-t border-border/70 py-2 text-right md:grid-cols-[minmax(6.5rem,1fr)_.7fr_minmax(9.6875rem,1.25fr)_.7fr_.65fr_.6fr] md:items-center"
               >
                 <strong className="col-span-2 text-left md:col-span-1">
                   {chars[r.index]?.name}
@@ -197,7 +201,7 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
                     <small
                       className={cn(
                         'ml-1.5 inline-block text-[0.6875rem] font-normal',
-                        r.active ? 'font-semibold text-primary' : 'text-[#586f7e]',
+                        r.active ? 'font-semibold text-primary' : 'text-muted-foreground',
                       )}
                     >
                       {r.active ? t('energy.onField') : t('energy.offField')}
@@ -205,7 +209,7 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
                   )}
                 </strong>
                 {!e.resource && r.max === 0 ? (
-                  <span className="col-span-full md:col-span-5 text-left md:text-right text-[#586f7e]">
+                  <span className="col-span-full md:col-span-5 text-left md:text-right text-muted-foreground">
                     {t('timeline.recovery.noEnergy')}
                   </span>
                 ) : (
@@ -215,10 +219,10 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
                       {numberFmt(r.pre)} → {numberFmt(r.post)} / {numberFmt(r.max)}
                     </span>
                     <span>{changeFmt(r.amount)}</span>
-                    <span className={r.delta < 0 ? 'text-[#91521c]' : 'text-primary font-semibold'}>
+                    <span className={r.delta < 0 ? 'text-[var(--warning)]' : 'text-primary font-semibold'}>
                       {changeFmt(r.delta)}
                     </span>
-                    <span className={overflows(r) ? 'text-[#a75016]' : ''}>{numberFmt(r.overflow)}</span>
+                    <span className={overflows(r) ? 'text-[var(--warning)]' : ''}>{numberFmt(r.overflow)}</span>
                   </>
                 )}
               </div>
@@ -263,7 +267,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
   }, [rows, kind, actor, type, onlyOverflow])
 
   if (!events?.length) {
-    return <div className="py-2 text-xs text-[#586f7e]">{t('energy.empty')}</div>
+    return <div className="py-2 text-xs text-muted-foreground">{t('energy.empty')}</div>
   }
 
   const missed = filtered.filter(isPending).length
@@ -367,17 +371,17 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#586f7e]" aria-live="polite">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground" aria-live="polite">
         <b className="text-[0.8125rem] text-primary">
           {filtered.length ? t('energy.count', { count: filtered.length }) : t('energy.noMatch')}
         </b>
-        {missed > 0 && <span className="text-[#a75016]">{t('energy.missedCount', { count: missed })}</span>}
+        {missed > 0 && <span className="text-[var(--warning)]">{t('energy.missedCount', { count: missed })}</span>}
         {filtered.length > 0 && <span>{t('energy.countHint', { scope })}</span>}
       </div>
 
       {filtered.length > 0 && (
-        <div className="rounded-xl border border-border bg-white overflow-hidden">
-          <div className="hidden md:grid grid-cols-[9.125rem_minmax(0,1fr)_minmax(5.875rem,.55fr)_4.875rem_4.125rem_0.875rem] gap-2.5 bg-muted px-3 py-2 text-right text-xs font-medium text-[#586f7e]">
+        <div className="rounded-xl border border-border bg-card overflow-hidden">
+          <div className="hidden md:grid grid-cols-[9.125rem_minmax(0,1fr)_minmax(5.875rem,.55fr)_4.875rem_4.125rem_0.875rem] gap-2.5 bg-muted px-3 py-2 text-right text-xs font-medium text-muted-foreground">
             <span className="text-left">{t('energy.col.time')}</span>
             <span className="text-left">{t('energy.col.source')}</span>
             <span className="text-left">{t('energy.filter.actor')}</span>
@@ -443,15 +447,15 @@ function QJumpBtn({
   subtleBg?: boolean
 }) {
   const t = useT()
-  if (frame == null) return <span className="text-[#788896]">—</span>
+  if (frame == null) return <span className="text-muted-foreground/70">—</span>
   return (
     <button
       type="button"
       title={t('energy.jumpToFrameTitle', { frame })}
       onClick={() => onJump(frame)}
       className={cn(
-        'inline-block cursor-pointer rounded px-1.5 py-0.5 text-xs font-medium text-[#086f69] underline decoration-dotted decoration-[#86b7b4] underline-offset-3 transition-colors',
-        subtleBg ? 'bg-[#f1f8f7] hover:bg-[#dff1ee]' : 'hover:bg-[#e2f4f2]',
+        'inline-block cursor-pointer rounded px-1.5 py-0.5 text-xs font-medium text-primary underline decoration-dotted decoration-primary/45 underline-offset-3 transition-colors',
+        subtleBg ? 'bg-[var(--info-soft)] hover:bg-accent' : 'hover:bg-[var(--info-soft)]',
       )}
     >
       {text ?? seconds(frame)}
@@ -496,7 +500,9 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <h3 className="text-base font-semibold text-foreground">{t('energy.panel.title')}</h3>
         <span>{t('energy.panel.mode', { mode })}</span>
-        <span className={cn('ml-auto font-medium', warnings.length ? 'text-[#a65618]' : 'text-[#08765d]')}>
+        <span
+          className={cn('ml-auto font-medium', warnings.length ? 'text-[var(--warning)]' : 'text-[var(--positive)]')}
+        >
           {warnings.length
             ? t('energy.panel.check')
             : castCount
@@ -506,14 +512,17 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
       </div>
 
       {warnings.map((w, i) => (
-        <div key={i} className="rounded-lg bg-[#fdf1ed] px-3 py-2 text-xs text-[#b04c28]">
+        <div
+          key={i}
+          className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]"
+        >
           {w}
         </div>
       ))}
 
-      <div className="overflow-x-auto rounded-xl border border-border bg-white">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <div className="min-w-[28.75rem]">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center bg-[#f4f8f8] px-2.5 py-2 text-center text-xs text-[#526c7d]">
+          <div className="grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center bg-muted px-2.5 py-2 text-center text-xs text-muted-foreground">
             <span className="text-left">{t('energy.col.char')}</span>
             <span>{t('energy.panel.col.opening')}</span>
             <span>{t('energy.panel.col.produced')}</span>
@@ -530,7 +539,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                 key={c.id}
                 className={cn(
                   c.element,
-                  'grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-[#e9eef0] px-2.5 py-2 text-center text-xs',
+                  'grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-border/70 px-2.5 py-2 text-center text-xs',
                 )}
               >
                 <b className="text-left text-[var(--tone)]">{c.name}</b>
@@ -571,7 +580,9 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
             onClick={() => setSubTab(id)}
             className={cn(
               'cursor-pointer rounded-lg px-3 py-1.5 text-[0.8125rem] font-medium transition-colors',
-              subTab === id ? 'bg-[#dff1ee] text-[#096f66] font-semibold' : 'text-[#596f80] hover:bg-muted',
+              subTab === id
+                ? 'bg-[var(--info-soft)] text-primary font-semibold'
+                : 'text-muted-foreground hover:bg-muted',
             )}
           >
             {label}
@@ -600,7 +611,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
       {subTab === 'burst' && (
         <div className="space-y-2">
           {selectedPlayer && (
-            <div className="space-y-1 rounded-lg bg-[#f5f9fa] px-3 py-2 text-xs text-[#425668]">
+            <div className="space-y-1 rounded-lg bg-muted/65 px-3 py-2 text-xs text-foreground/85">
               <div className="flex flex-wrap items-center gap-2">
                 <span>{t('energy.burst.full')}</span>
                 {selectedPlayer.full.length
@@ -623,7 +634,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
             </div>
           )}
 
-          <div className="max-h-[21.5625rem] divide-y divide-[#edf1f3] overflow-y-auto thin-scrollbar">
+          <div className="max-h-[21.5625rem] divide-y divide-border/70 overflow-y-auto thin-scrollbar">
             {burstRows.length ? (
               burstRows.map((q, idx) => {
                 const c = chars[q.index]
@@ -647,16 +658,16 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                     </div>
                     <b className="text-[var(--tone)]">{c.name}</b>
                     <div>
-                      <strong className={cn('mr-2.5', q.cast ? 'text-[#08765d]' : 'text-[#a65618]')}>
+                      <strong className={cn('mr-2.5', q.cast ? 'text-[var(--positive)]' : 'text-[var(--warning)]')}>
                         {q.cast
                           ? t('energy.burst.cast', { label })
                           : t('energy.burst.skip', { label, reason: reasonOf(q) })}
                       </strong>
-                      <span className="text-[#536879]">
+                      <span className="text-muted-foreground">
                         {meter}（{cost}）{q.cast ? ` · ${actual}` : ''}
                       </span>
                       {q.cast && (
-                        <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[#607582]">
+                        <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-muted-foreground">
                           {q.drain != null && (
                             <QJumpBtn
                               frame={q.drain}
@@ -712,9 +723,9 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         <div className="space-y-2">
           <div className="text-xs text-muted-foreground">{t('energy.produce.note')}</div>
           {groups.length ? (
-            <div className="divide-y divide-[#edf1f3]">
+            <div className="divide-y divide-border/70">
               {groups.map((g, idx) => (
-                <div key={idx} className="py-2.5 text-[0.8125rem] text-[#475e70]">
+                <div key={idx} className="py-2.5 text-[0.8125rem] text-foreground/85">
                   <b>{g.label}</b> ·{' '}
                   {t('energy.produce.group', {
                     elem: elementNames[g.element] ? localizeElement(g.element, locale) : t('analysis.clear'),

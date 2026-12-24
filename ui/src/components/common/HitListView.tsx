@@ -120,7 +120,7 @@ export function HitDetailRow({
   }, [open, hit, names, c, t])
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="relative border-b border-[#e7edf1] transition-colors">
+    <Collapsible open={open} onOpenChange={setOpen} className="relative border-b border-border/70 transition-colors">
       <CollapsibleTrigger
         onMouseEnter={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
@@ -139,13 +139,13 @@ export function HitDetailRow({
         className={cn(
           'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[0.8125rem] transition-colors',
           'grid-cols-[4rem_minmax(0,1fr)_2.25rem_auto_1.125rem] md:grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.25rem_4.5rem_6.875rem_1.125rem]',
-          'hover:bg-[#f1f9f8]',
-          open && 'bg-[#f1f9f8]',
+          'hover:bg-accent/40',
+          open && 'bg-accent/45',
         )}
       >
-        <time className="text-xs text-[#526c7e]">{time}</time>
+        <time className="text-xs text-muted-foreground">{time}</time>
         <span className="hidden md:inline truncate font-medium text-foreground">{names[hit.index]}</span>
-        <span className="min-w-0 truncate text-xs text-[#526c7e]">
+        <span className="min-w-0 truncate text-xs text-muted-foreground">
           <span className="mr-1.5 font-medium text-foreground md:hidden">{names[hit.index]} ·</span>
           {ability}
         </span>
@@ -155,7 +155,9 @@ export function HitDetailRow({
           {hit.shared && (
             <span className="mr-1.5 text-[0.6875rem] font-medium text-primary">{t('hit.sharedBadge')}</span>
           )}
-          {hit.crit && <span className="mr-1.5 text-[0.6875rem] font-medium text-[#ac5818]">{t('analysis.crit')}</span>}
+          {hit.crit && (
+            <span className="mr-1.5 text-[0.6875rem] font-medium text-[var(--warning)]">{t('analysis.crit')}</span>
+          )}
           {Math.round(hit.damage).toLocaleString('zh-CN')}
         </strong>
         <ChevronDown
@@ -179,7 +181,7 @@ export function HitDetailRow({
         </div>
       )}
 
-      <CollapsibleContent className="space-y-3 bg-[#f8fbfc] px-3 py-3">
+      <CollapsibleContent className="space-y-3 bg-muted/45 px-3 py-3">
         {onJumpToFrame && (
           <div className="flex justify-end">
             <Button variant="outline" size="xs" onClick={() => onJumpToFrame(hit.frame, hit)} className="text-primary">
@@ -482,7 +484,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
             : t('hit.noMatch')}
       </div>
 
-      <div className="rounded-xl border border-border bg-white overflow-visible">
+      <div className="rounded-xl border border-border bg-card overflow-visible">
         <div className="hidden md:grid grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.25rem_4.5rem_6.875rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
           <span>{t('hit.col.time')}</span>
           <span>{t('hit.col.char')}</span>
