@@ -1,0 +1,138 @@
+// Read the damage log of a dummy-stage recording into hits.tsv.
+//   bun run read:log <video> [--total N] [--actor-total 名字=N] [--out dir]
+// Setup and limits: docs/recording-log.md
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, extname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
+import catalog from '../public/catalog.json' with { type: 'json' }
+import { engineDir } from '../lib/axis.ts'
+import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame } from './recording/log.ts'
+
+export function knownNames(aliases: string[] = []) {
+  const names = new Map<string, string>([[reactionName, 'reaction']])
+  const ids = new Set(catalog.characters.map((c) => c.id))
+  for (const c of catalog.characters) names.set(c.name, c.id)
+  for (const alias of aliases) {
+    const [name, id] = pair(alias, '--name')
+    if (!ids.has(id)) throw Error('--name 的角色标识不存在 ' + id)
+    names.set(name, id)
+  }
+  return names
+}
+function pair(text: string, option: string) {
+  const at = text.lastIndexOf('=')
+  if (at < 1 || at === text.length - 1) throw Error(option + ' 的格式是 名字=值，收到 ' + text)
+  return [text.slice(0, at), text.slice(at + 1)]
+}
+function amount(text: string, option: string) {
+  const n = Number(text.replaceAll(',', ''))
+  if (!Number.isFinite(n) || n <= 0) throw Error(option + ' 需要正数，收到 ' + text)
+  return n
+}
+
+export function parseFrames(jsonl: string) {
+  const lines = jsonl
+    .trimEnd()
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => JSON.parse(l))
+  return { meta: lines.find((l) => l.type === 'meta'), frames: lines.filter((l) => l.type === 'frame') as RawFrame[] }
+}
+
+async function recognize(video: string, raw: string, args: string[]) {
+  const local = join(engineDir(), 'ocr', 'bin', 'python')
+  const python = process.env.PYTHON || (existsSync(local) ? local : 'python3')
+  const script = fileURLToPath(new URL('./recording/ocr.py', import.meta.url))
+  const out = openSync(raw, 'w')
+  const child = Bun.spawn([python, script, video, ...args], { stdout: out, stderr: 'inherit' })
+  const code = await child.exited
+  closeSync(out)
+  if (code) throw Error('画面识别失败。依赖安装方法见 docs/recording-log.md')
+}
+
+const reasons = {
+  'few-reads': '可靠读数少于 3 帧',
+  contested: '各帧读数分歧大',
+  'no-time': '没读到时间',
+  'no-damage': '没读到伤害',
+  'time-order': '时间早于前一击',
+  'unknown-name': '不认识的名字，可用 --name 名字=角色标识 指定',
+  'after-gap': '之前可能有整屏命中漏读',
+}
+const describe = (h: Hit) => `${h.time?.toFixed(2) ?? '?'}秒 ${h.name ?? '?'} ${h.damage ?? '?'}`
+
+async function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      out: { type: 'string' },
+      fps: { type: 'string', default: '10' },
+      rows: { type: 'string', default: '10' },
+      roi: { type: 'string' },
+      run: { type: 'string' },
+      name: { type: 'string', multiple: true },
+      total: { type: 'string' },
+      'actor-total': { type: 'string', multiple: true },
+    },
+  })
+  const input = positionals[0]
+  if (positionals.length !== 1) throw Error('用法：bun run read:log <录像或 ocr.jsonl> [--total 总伤]')
+  if (!existsSync(input)) throw Error('找不到文件 ' + input)
+  const known = knownNames(values.name)
+  const total = values.total && amount(values.total, '--total')
+  const actorTotals = (values['actor-total'] ?? []).map((t) => {
+    const [name, n] = pair(t, '--actor-total')
+    return [name, amount(n, '--actor-total')] as const
+  })
+
+  const saved = extname(input) === '.jsonl'
+  const dir = resolve(values.out ?? join(engineDir(), 'recordings', basename(input, extname(input))))
+  mkdirSync(dir, { recursive: true })
+  const raw = saved ? input : join(dir, 'ocr.jsonl')
+  if (!saved)
+    await recognize(input, raw, [
+      ...['--fps', values.fps, '--rows', values.rows],
+      ...(values.roi ? ['--roi', values.roi] : []),
+    ])
+
+  const { meta, frames } = parseFrames(readFileSync(raw, 'utf8'))
+  const runs = readLog(frames, known)
+  if (!runs.length) throw Error('没有读到任何命中。检查战报区域，或用 --roi 指定')
+  runs.forEach((r, i) => {
+    const last = r.hits.findLast((h) => h.time !== null)
+    console.log(`第 ${i + 1} 局：${r.hits.length} 击，末击 ${last?.time?.toFixed(2) ?? '?'} 秒`)
+  })
+  const longest = runs.reduce((best, r, i) => (r.hits.length > runs[best].hits.length ? i : best), 0)
+  const pick = values.run ? +values.run - 1 : longest
+  const run = runs[pick]
+  if (!run) throw Error('--run 应为 1 到 ' + runs.length)
+
+  const checks = [
+    ...(total ? [{ name: '全队', total, ...checkTotal(run.hits, total) }] : []),
+    ...actorTotals.map(([name, n]) => {
+      const hits = run.hits.filter((h) => h.name === name || h.id === name)
+      return { name, total: n, ...checkTotal(hits, n) }
+    }),
+  ]
+  writeFileSync(join(dir, 'hits.tsv'), hitsTsv(run))
+  writeFileSync(join(dir, 'log.json'), JSON.stringify({ meta, run: pick + 1, checks, ...run }, null, 1) + '\n')
+
+  const flagged = run.hits.filter((h) => h.flags.length)
+  const missing = run.hits.filter((h) => h.time === null || h.damage === null).length
+  console.log(`\n采用第 ${pick + 1} 局。木桩 0 秒约在录像 ${run.start?.toFixed(2) ?? '?'} 秒`)
+  for (const h of flagged)
+    console.log(`待核对 ${describe(h)}，录像帧 ${h.first?.frame ?? '?'}：${h.flags.map((f) => reasons[f]).join('、')}`)
+  if (missing) console.log(`有 ${missing} 击读数不全，没有写入 hits.tsv，见 log.json`)
+  for (const c of checks)
+    console.log(`${c.name}合计 ${c.sum}，界面 ${c.total}，差 ${c.diff}：${c.ok ? '相符' : '不符，有漏读或错读'}`)
+  if (!checks.length) console.log('未核对总伤。可用 --total 填入木桩显示的总伤')
+  console.log('已写入 ' + dir)
+  if (checks.some((c) => !c.ok) || missing) process.exitCode = 2
+}
+
+if (import.meta.main)
+  await main().catch((e) => {
+    console.error(e.message)
+    process.exitCode = 1
+  })

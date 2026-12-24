@@ -1,0 +1,6 @@
+# bun run read:log 的 Python 依赖。识别接口随版本变动，固定 rapidocr-onnxruntime。
+rapidocr-onnxruntime==1.2.3
+onnxruntime>=1.17
+opencv-python>=4.9
+numpy>=1.26
+av>=12

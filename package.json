@@ -31,6 +31,7 @@
     "impact": "bun scripts/impact.ts",
     "compare:engines": "bun scripts/compare-engines.ts",
     "benchmark:planner": "bun scripts/benchmark-planner.ts",
+    "read:log": "bun scripts/read-log.ts",
     "validate:field": "bun scripts/validate-field.ts",
     "validate:odette": "bun scripts/validate-odette.ts",
     "validate:recording": "bun scripts/validate-recording.ts",
