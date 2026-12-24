@@ -1,0 +1,38 @@
+# 在 genshin-axis 上工作
+
+原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责配装、排轴与回放分析，`engine/` 是 Go 引擎（默认），`rust/` 是 Rust 移植版。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [docs/engine/README.md](docs/engine/README.md) 与 [rust/README.md](rust/README.md)。
+
+## 提交前检查
+
+- 环境：Bun 1.4.5（与 CI 一致，最低 1.2）、Go 1.27.0、Rust stable（含 `wasm32-unknown-unknown` 目标）。
+- 在新的 worktree 中先运行 `bun install --frozen-lockfile` 和 `bun run setup`（生成 `.engine/` 与前端产物）。
+- pre-commit 钩子（`.githooks/pre-commit`）会运行 `bun run format:check` 和 `bun run lint`，不要用 `--no-verify` 绕过。
+- 与 `.github/workflows/ci.yml` 保持一致，提交前本地运行：
+  - `bun run typecheck`
+  - `bun run lint`
+  - `bun run format:check`
+  - `bun test`
+- 涉及 Go 引擎时运行 `cd engine && go test ./pkg/agg ./pkg/core/player/character ./pkg/gcs/eval ./pkg/simulation ./cmd/axis`。
+- 涉及 Rust 引擎时运行 `cargo test --locked --manifest-path rust/Cargo.toml --workspace`、`bun run build:rust` 和 `bun run validate:field`；必要时再跑 `bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2 --compare-go` 和 `bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --out <目录>`。
+- 修复 bug 或新增机制时在 `test/` 补充对应的回归测试，用 `bun test` 运行。
+- GitHub Actions 已开启，PR 上会跑 CI。不要关闭或绕过 CI，也不要在 PR 里漏写没跑的检查。
+
+## 界面改动
+
+- 改了界面要在运行中的应用里实际走一遍正常交互，不能只看单元测试。
+- UI 改动必须在 PR 中附前后对比截图或视频，两边使用相同的输入、视口和主题。
+- 用 `gh pr create --attach './before.png#Before: ...' --attach './after.png#After: ...'` 把图贴到 PR 上（已有 PR 用 `gh pr comment --attach`），不要提交进仓库；只有文档明确引用的图片才放进仓库。需要 `gh` 2.99.0 或更新版本（用 `gh --version` 检查，过低先升级）。
+- 界面文字通过 `ui/src/lib/i18n.tsx` 的 `t(...)` 使用，并同步更新 `ui/src/lib/locales/` 下的 `zh-CN.ts`、`en.ts`、`ko.ts`、`ja.ts`；`test/i18n.test.ts` 会检查各语言的键和占位符一致。
+- 界面显示数据或交互有变化时，同步更新 `README.md` 中对应的使用说明。
+
+## 文档同步
+
+用户可见的行为、命令、配装、机制或术语变化时，更新 `README.md`；引擎改动同步更新 `docs/engine/` 与 `rust/README.md` 中相关文档。
+
+## 分支、提交与 PR
+
+- 从最新的 `main` 拉分支，按类型命名：`feat/…`、`fix/…`、`docs/…`、`chore/…`、`ci/…`、`style/…`、`perf/…`。
+- 不直接推 `main`，改动经 PR 合并。保持提交干净，只包含本次改动；可以用 rebase 和 squash 压缩无关提交。
+- 提交信息沿用仓库的 Conventional Commits 风格，如 `feat(i18n): …`、`fix(rust): …`，说明用中文写清原因。
+- 开 PR 时按 `.github/pull_request_template.md` 填写：改动摘要、界面前后对比（仅界面改动需要）、验证结果。验证结果要列出实际跑过的命令与结果，以及没有跑的检查。
+- 写 PR 说明、评审或回复时，像对同事说话一样平实具体、站在读者角度；发布前先把要发的话给本人看，除非本人要求直接发。
