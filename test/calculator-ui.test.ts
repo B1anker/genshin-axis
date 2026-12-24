@@ -26,6 +26,8 @@ import {
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
+import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
+import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
 import {
   TimelineView,
   computeRowCoverage,
@@ -60,14 +62,20 @@ function attributes(html: string, selector: string, name: string) {
   return values
 }
 
-function teamCards(state: ReturnType<typeof initial>) {
+function teamCards(state: ReturnType<typeof initial>, panelsExpanded = false) {
   return renderToStaticMarkup(
     createElement(TeamCards, {
       db: catalog,
       state,
       members: state.team.map((c) => character(c.id)),
       starts: startFlags(state),
-      panelsState: { status: 'ready', panels: state.team.map(() => ({ stats: {} })) },
+      panelsState: {
+        status: 'ready',
+        panels: state.team.map(() => ({
+          stats: { hp: 18000, atk: 2000, def: 800, em: 100, cr: 0.7, cd: 1.8, er: 1.3, 'cryo%': 0.466 },
+        })),
+      },
+      panelsExpanded,
       onMove() {},
       onEdit() {},
       onSwap() {},
@@ -92,6 +100,158 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
     party.map((c) => '替换' + c.name),
   )
   assert.ok(!html.includes('/lab-party.webp'))
+  // Compact by default even when panel data is ready, so results stay above the fold
+  assert.ok(html.includes('查看初始面板'))
+  assert.ok(!html.includes('lab-stats-grid'))
+  assert.ok(!html.includes('min-h-[7.75rem]'))
+
+  const expanded = teamCards(initial(catalog, '冰神双冰双雷'), true)
+  assert.ok(expanded.includes('lab-stats-grid'))
+  assert.ok(expanded.includes('min-h-[7.75rem]'))
+})
+
+test('ReportView promotes Overview to the primary tabs and exposes baseline toggle in the report bar', () => {
+  const sampleData = {
+    engine: 'Genshin Axis',
+    version: 'test',
+    config: '',
+    firstPass: 200000,
+    refined: 2,
+    close: false,
+    optimization: { initialCount: 4, timed: 2, leaders: 1, traced: 1, initial: { sd: 500, characters: [] } },
+    ranking: [
+      { driver: party[0].id, title: '主轴', order: party.map((c) => c.id), dps: 227884, sd: 500 },
+      { driver: party[1].id, title: '备选', order: party.map((c) => c.id), dps: 180000, sd: 500 },
+    ],
+    best: {
+      driver: party[0].id,
+      title: '主轴',
+      reason: '测试样本。',
+      dps: 227884,
+      total: 13673040,
+      q1: 225000,
+      q3: 230000,
+      sd: 500,
+      iterations: 48,
+      duration: 60,
+      bucketFrames: 60,
+      damage: Array(60).fill(227884),
+      warnings: {},
+      characters: party.map((c, idx) => ({
+        id: c.id,
+        dps: idx === 0 ? 150000 : 25961,
+        field: idx === 0 ? 30 : 10,
+        actions: { skill: 4, burst: 3 },
+        reactions: {},
+        sources: {},
+        snapshot: Array(12).fill(0),
+        energy: 0,
+      })),
+    },
+    sample: {
+      seed: 1,
+      dps: 227884,
+      totalDamage: 13673040,
+      trace: { frames: 3600 },
+      effects: [],
+      actions: [],
+      hits: [],
+    },
+  }
+
+  const overviewHtml = renderToStaticMarkup(
+    createElement(ReportView, {
+      data: sampleData,
+      chars: party,
+      baseline: null,
+      onToggleBaseline() {},
+      tab: 'overview',
+      setTab() {},
+    }),
+  )
+  assert.match(overviewHtml, /role="tab"[^>]*>.*总览<\/button>/)
+  assert.match(overviewHtml, /role="tab"[^>]*>.*时间轴<\/button>/)
+  assert.match(overviewHtml, /role="tab"[^>]*>.*充能<\/button>/)
+  assert.match(overviewHtml, /role="tab"[^>]*>.*伤害明细<\/button>/)
+  assert.match(overviewHtml, /lab-report-actions[^>]*>.*设为对照组/)
+  assert.match(overviewHtml, /lab-overview-card/)
+  assert.match(overviewHtml, /lab-chart-frame/)
+  assert.match(overviewHtml, /cryo lab-chart-frame/)
+  assert.match(overviewHtml, /lab-share-fill/)
+  assert.match(overviewHtml, /227,884/)
+  assert.match(overviewHtml, /伤害贡献/)
+  assert.match(overviewHtml, />角色<\/span>/)
+
+  // dominantDamageElement reflects elemental damage sources (including reactions like hyperbloom -> dendro)
+  assert.equal(dominantDamageElement(sampleData.best, party), 'cryo')
+  assert.equal(
+    dominantDamageElement(
+      {
+        characters: [
+          { id: 'kuki', dps: 35000, sources: { hyperbloom: 32000, skill: 3000 } },
+          { id: 'xingqiu', dps: 12000, sources: { burst: 12000 } },
+        ],
+      },
+      [{ element: 'electro' }, { element: 'hydro' }],
+    ),
+    'dendro',
+  )
+
+  // Baseline toggle and delta remain accessible directly in the report bar on non-overview tabs
+  const timelineHtml = renderToStaticMarkup(
+    createElement(ReportView, {
+      data: { ...sampleData, sample: { ...sampleData.sample, trace: { warning: 'no replay' } } },
+      chars: party,
+      baseline: { names: '对照队', dps: 200000, characters: [] },
+      onToggleBaseline() {},
+      tab: 'timeline',
+      setTab() {},
+    }),
+  )
+  assert.match(timelineHtml, /lab-report-actions[^>]*>.*对照 200,000/)
+  assert.match(timelineHtml, /\+13\.9%/)
+  assert.match(timelineHtml, /取消对照/)
+})
+
+test('ActionToast keeps an aria-live region and renders undo/redo/dismiss controls', () => {
+  const emptyHtml = renderToStaticMarkup(createElement(ActionToast, { toast: null, onDismiss() {} }))
+  assert.match(emptyHtml, /aria-live="polite"/)
+  assert.doesNotMatch(emptyHtml, /data-slot="action-toast"/)
+
+  const undoHtml = renderToStaticMarkup(
+    createElement(ActionToast, {
+      toast: { id: 1, text: '已调整站位顺序', action: 'undo' },
+      canUndo: true,
+      onUndo() {},
+      onDismiss() {},
+    }),
+  )
+  assert.match(undoHtml, /data-slot="action-toast"/)
+  assert.match(undoHtml, /已调整站位顺序/)
+  assert.match(undoHtml, /撤销/)
+  assert.match(undoHtml, /aria-label="关闭"/)
+
+  const redoHtml = renderToStaticMarkup(
+    createElement(ActionToast, {
+      toast: { id: 2, text: '已撤销上一步修改', action: 'redo' },
+      canRedo: true,
+      onRedo() {},
+      onDismiss() {},
+    }),
+  )
+  assert.match(redoHtml, /已撤销上一步修改/)
+  assert.match(redoHtml, /重做/)
+
+  // Without stack availability, undo button is suppressed
+  const noStackHtml = renderToStaticMarkup(
+    createElement(ActionToast, {
+      toast: { id: 3, text: '已保存存档', action: 'undo' },
+      canUndo: false,
+      onUndo() {},
+      onDismiss() {},
+    }),
+  )
+  assert.doesNotMatch(noStackHtml, /撤销/)
 })
 
 test('the cards follow team order when reordering or switching lineups', () => {
