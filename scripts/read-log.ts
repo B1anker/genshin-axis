@@ -92,7 +92,10 @@ async function main() {
   const raw = saved ? input : join(dir, 'ocr.jsonl')
   if (!saved)
     await recognize(input, raw, [
-      ...['--fps', values.fps, '--rows', values.rows],
+      '--fps',
+      values.fps,
+      '--rows',
+      values.rows,
       ...(values.roi ? ['--roi', values.roi] : []),
     ])
 
