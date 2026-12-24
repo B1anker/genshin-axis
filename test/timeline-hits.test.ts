@@ -11,7 +11,7 @@ import {
   pickHit,
   stackHitRow,
   timelineHitLabel,
-} from '../ui/src/components/calculator/timelineHits.ts'
+} from '../ui/src/components/timeline/hits.ts'
 
 const direct = { index: 0, damage: 100, tag: 1, element: 'cryo' }
 const star = { ...direct, tag: 36, reaction: 'stellar-conduct' }

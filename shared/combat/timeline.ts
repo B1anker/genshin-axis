@@ -190,16 +190,3 @@ export function mechanicBreakdown(sample, chars, seconds) {
   }
   return rows
 }
-
-// Separate close timestamps vertically without moving or merging any hit.
-// Positions in xs are sorted, in CSS pixels relative to this page's ruler.
-export function hitLevels(xs, spacing) {
-  const ends = []
-  const levels = xs.map((x) => {
-    const free = ends.findIndex((end) => x >= end)
-    const level = free < 0 ? ends.length : free
-    ends[level] = x + spacing
-    return level
-  })
-  return { depth: ends.length, levels }
-}

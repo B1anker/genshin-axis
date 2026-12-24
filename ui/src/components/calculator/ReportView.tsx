@@ -10,7 +10,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitListView } from '@/components/common/HitListView'
 import { ElementIcon } from './PartyArt'
-import { TimelineView } from './TimelineView'
+import { TimelineView } from '@/components/timeline/TimelineView'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@shared/combat/ability-names.ts'

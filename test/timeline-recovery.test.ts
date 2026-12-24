@@ -2,7 +2,7 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { recoveryLog } from '../lib/adaptive.ts'
 import { textOf } from './helpers/render.ts'
-import { TimelineView } from '../ui/src/components/calculator/TimelineView.tsx'
+import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
 
 const team = [
   { id: 'xingqiu', name: '行秋', element: 'hydro' },

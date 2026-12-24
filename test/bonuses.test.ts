@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { initial } from '../shared/team/settings.ts'
-import { atFrame, hitLevels } from '../shared/combat/timeline.ts'
+import { atFrame } from '../shared/combat/timeline.ts'
 import { hitKind, reactionRows } from '../shared/combat/hit-labels.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
@@ -27,16 +27,6 @@ async function play(preset, driver, title) {
   )
   return { trace, hits, names: team.map((c) => c.name) }
 }
-
-test('close hits in a narrow time ruler occupy separate rows and reuse free space', () => {
-  const xs = [0, 1, 1.3, 2, 6, 11.3, 12, 13, 40]
-  const { levels, depth } = hitLevels(xs, 5)
-  assert.equal(depth, 4)
-  for (let i = 0; i < xs.length; i++)
-    for (let j = 0; j < i; j++) {
-      if (xs[i] - xs[j] < 5) assert.notEqual(levels[i], levels[j])
-    }
-})
 
 test('the ice preset keeps one team buff without changing Danica in the Mitya preset', () => {
   const sets = (preset) =>
