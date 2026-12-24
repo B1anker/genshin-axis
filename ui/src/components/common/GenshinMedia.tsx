@@ -18,8 +18,8 @@ const slotPaths = [
 export function SlotIcon({ index, className }: { index: number; className?: string }) {
   return (
     <svg
-      width="17"
-      height="17"
+      width="1.0625rem"
+      height="1.0625rem"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

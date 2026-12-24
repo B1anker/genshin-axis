@@ -124,13 +124,13 @@ export function ConstellationSlider({
     >
       <div className="flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1">
         <div className="flex min-w-0 flex-[1_1_6rem] items-center gap-2">
-          <label htmlFor={rangeId} className="shrink-0 text-[13px] font-medium">
+          <label htmlFor={rangeId} className="shrink-0 text-[0.8125rem] font-medium">
             {t('cs.label')}
           </label>
           <span
             key={`cs-title-${safeVal}`}
             title={displayTitle}
-            className="cs-slider-title truncate text-[13px] font-semibold text-[var(--cs-slider-accent)]"
+            className="cs-slider-title truncate text-[0.8125rem] font-semibold text-[var(--cs-slider-accent)]"
           >
             {displayTitle}
           </span>

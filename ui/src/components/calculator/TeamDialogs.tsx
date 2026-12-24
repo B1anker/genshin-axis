@@ -42,7 +42,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,460px)]">
+      <DialogContent className="w-[min(94vw,28.75rem)]">
         <DialogHeader>
           <DialogTitle>{t('dlg.save.title')}</DialogTitle>
         </DialogHeader>
@@ -150,7 +150,7 @@ export function ArchiveDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,640px)]">
+      <DialogContent className="w-[min(94vw,40rem)]">
         <DialogHeader>
           <DialogTitle>
             {t('dlg.archive.title')} ({list.length})
@@ -313,49 +313,49 @@ export function HelpDialog({ open, onOpenChange, db }) {
   const t = useT()
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,640px)]">
+      <DialogContent className="w-[min(94vw,40rem)]">
         <DialogHeader>
           <DialogTitle>{t('dlg.help.title')}</DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-4 text-sm leading-7 text-[#455d70]">
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s1.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s1.title')}</h3>
             <p>{t('help.s1.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s2.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s2.title')}</h3>
             <p>{t('help.s2.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s3.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s3.title')}</h3>
             <p>{t('help.s3.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s4.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s4.title')}</h3>
             <p>{t('help.s4.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s5.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s5.title')}</h3>
             <p>{t('help.s5.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s6.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s6.title')}</h3>
             <p>{t('help.s6.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s7.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s7.title')}</h3>
             <p>{t('help.s7.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s8.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s8.title')}</h3>
             <p>{t('help.s8.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s9.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s9.title')}</h3>
             <p>{t('help.s9.body')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s10.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s10.title')}</h3>
             <p>
               {t('help.s10.body1', {
                 chars: db.characters.length,
@@ -366,7 +366,7 @@ export function HelpDialog({ open, onOpenChange, db }) {
             <p className="mt-2">{t('help.s10.body2')}</p>
           </section>
           <section>
-            <h3 className="text-[15px] font-semibold text-foreground mb-1">{t('help.s11.title')}</h3>
+            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s11.title')}</h3>
             <p>{t('help.s11.body')}</p>
           </section>
         </DialogBody>
@@ -458,7 +458,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,720px)]">
+      <DialogContent className="w-[min(94vw,45rem)]">
         <DialogHeader>
           <DialogTitle>{t('dlg.picker.title', { slot: slotIndex + 1 })}</DialogTitle>
         </DialogHeader>
@@ -482,7 +482,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                   gridRef.current?.querySelector('button:not(:disabled)')?.focus()
                 }
               }}
-              className="flex-1 min-w-[200px]"
+              className="flex-1 min-w-[12.5rem]"
             />
             {rosterCount > 0 && (
               <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground select-none whitespace-nowrap">
@@ -558,7 +558,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
           </div>
           <div
             ref={gridRef}
-            className="grid h-[min(420px,48dvh)] grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-6 thin-scrollbar"
+            className="grid h-[min(26.25rem,48dvh)] grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-6 thin-scrollbar"
           >
             {list.length ? (
               list.map((c) => {
@@ -583,7 +583,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                     {hasSaved && (
                       <span
                         title={t('picker.savedTitle')}
-                        className="absolute top-1 right-1 rounded bg-primary/90 px-1 text-[9px] font-medium text-primary-foreground"
+                        className="absolute top-1 right-1 rounded bg-primary/90 px-1 text-[0.5625rem] font-medium text-primary-foreground"
                       >
                         {t('picker.savedBadge')}
                       </span>
@@ -753,7 +753,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,640px)]">
+      <DialogContent className="w-[min(94vw,40rem)]">
         <DialogHeader>
           <DialogTitle>{t('dlg.settings.title')}</DialogTitle>
         </DialogHeader>
@@ -824,7 +824,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   }}
                 />
                 {validation.errors.duration && (
-                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.duration}</p>
+                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.duration}</p>
                 )}
               </div>
 
@@ -843,7 +843,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   }}
                 />
                 {validation.errors.delay && (
-                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.delay}</p>
+                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.delay}</p>
                 )}
               </div>
 
@@ -862,7 +862,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   }}
                 />
                 {validation.errors.particleDelay && (
-                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.particleDelay}</p>
+                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particleDelay}</p>
                 )}
               </div>
 
@@ -895,7 +895,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   }}
                 />
                 {validation.errors.particles && (
-                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.particles}</p>
+                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particles}</p>
                 )}
               </div>
             </div>
@@ -937,7 +937,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
             </div>
 
             <div className="border-t border-border pt-3">
-              <h3 className="mb-3 text-[15px] font-semibold text-foreground">{t('bs.enemySection')}</h3>
+              <h3 className="mb-3 text-[0.9375rem] font-semibold text-foreground">{t('bs.enemySection')}</h3>
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label>{t('bs.enemyPresetLabel')}</Label>
@@ -986,7 +986,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     }}
                   />
                   {validation.errors.enemyLvl && (
-                    <p className="text-[11px] leading-tight text-destructive">{validation.errors.enemyLvl}</p>
+                    <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.enemyLvl}</p>
                   )}
                 </div>
 
@@ -1022,7 +1022,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       }}
                     />
                     {validation.errors.spacing && (
-                      <p className="text-[11px] leading-tight text-destructive">{validation.errors.spacing}</p>
+                      <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.spacing}</p>
                     )}
                   </div>
                   <p className="text-xs leading-relaxed text-muted-foreground">{t('bs.spacingNote')}</p>
@@ -1051,7 +1051,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       }}
                     />
                     {validation.resErrors[k] && (
-                      <p className="text-[11px] leading-tight text-destructive">{validation.resErrors[k]}</p>
+                      <p className="text-[0.6875rem] leading-tight text-destructive">{validation.resErrors[k]}</p>
                     )}
                   </div>
                 ))}

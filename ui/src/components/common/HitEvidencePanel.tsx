@@ -128,7 +128,7 @@ function BuffPills({
             className={cn(
               `fx-${p.kind}`,
               'inline-flex max-w-full items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--fx)_24%,transparent)] bg-[color-mix(in_srgb,var(--fx)_9%,transparent)] leading-tight',
-              compact ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]',
+              compact ? 'px-2 py-0.5 text-[0.65625rem]' : 'px-2.5 py-1 text-[0.6875rem]',
             )}
           >
             <i className="size-1.5 shrink-0 rounded-full bg-[var(--fx)]" />
@@ -138,7 +138,7 @@ function BuffPills({
             </span>
             {p.detail && <b className="shrink-0 font-semibold tabular-nums text-foreground">{p.detail}</b>}
             {p.count > 1 && (
-              <span className="shrink-0 rounded bg-background/80 px-1 text-[10px] font-semibold tabular-nums text-[var(--fx)]">
+              <span className="shrink-0 rounded bg-background/80 px-1 text-[0.625rem] font-semibold tabular-nums text-[var(--fx)]">
                 ×{p.count}
               </span>
             )}
@@ -222,7 +222,7 @@ export function HitEvidencePanel({
   return (
     <div className="mt-2 space-y-3 rounded-xl border border-border/70 bg-card p-3">
       {/* Band 1: Context & Aura Strip */}
-      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem]">
         <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-0.5 tabular-nums text-muted-foreground">
           {t('analysis.atFrame', { frame: hit.frame })}
           {hit.sourceFrame != null && hit.sourceFrame !== hit.frame && (
@@ -301,7 +301,7 @@ export function HitEvidencePanel({
             <p className="text-xs text-muted-foreground">{t('hitEv.sharedMissing')}</p>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] text-muted-foreground">
                 <span className="font-medium text-foreground">{t('hitEv.sharedWeightTitle')}</span>
                 <span>{t('hitEv.sharedWeightNote', { name: names[hit.index] })}</span>
               </div>
@@ -334,10 +334,10 @@ export function HitEvidencePanel({
                           {names[p.index]}
                           {p.level ? <span className="font-normal text-muted-foreground">Lv.{p.level}</span> : null}
                         </span>
-                        <span className="rounded bg-background/80 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-foreground">
+                        <span className="rounded bg-background/80 px-1.5 py-0.5 text-[0.6875rem] font-semibold tabular-nums text-foreground">
                           {t('hitEv.weight', { pct: Number.isFinite(p.mult) ? percent(p.mult) : '—' })}
                         </span>
-                        <span className="text-[11px] tabular-nums text-muted-foreground">
+                        <span className="text-[0.6875rem] tabular-nums text-muted-foreground">
                           {Number.isFinite(p.em)
                             ? t('hitEv.emShort', { val: numeric.format(p.em) })
                             : t('hitEv.emMissing')}{' '}
@@ -346,7 +346,7 @@ export function HitEvidencePanel({
                         </span>
                         <span className="ml-auto inline-flex items-center gap-1.5 tabular-nums font-semibold text-primary">
                           {p.crit && (
-                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[0.625rem] font-semibold text-amber-700 dark:text-amber-300">
                               {t('analysis.crit')}
                             </span>
                           )}
@@ -366,7 +366,7 @@ export function HitEvidencePanel({
         </div>
       ) : (
         <div className="space-y-2 border-t border-border/60 pt-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem]">
             <span className="font-medium text-foreground">
               {t('hitEv.activeBuffs')}
               {pills.length > 0 && (
@@ -387,7 +387,7 @@ export function HitEvidencePanel({
           {pills.length > 0 ? (
             <BuffPills pills={pills} names={names} ownerIndex={hit.index} hideOwner />
           ) : (
-            <p className="text-[11px] text-muted-foreground">{t('hitEv.noBuffs')}</p>
+            <p className="text-[0.6875rem] text-muted-foreground">{t('hitEv.noBuffs')}</p>
           )}
         </div>
       )}
@@ -395,10 +395,10 @@ export function HitEvidencePanel({
       {/* Band 3: Key Snapshot Strip + Collapsible Raw Params */}
       <div className="space-y-2 border-t border-border/60 pt-2.5">
         {!c ? (
-          <p className="text-[11px] text-muted-foreground">{t('hitCard.missingCalc')}</p>
+          <p className="text-[0.6875rem] text-muted-foreground">{t('hitCard.missingCalc')}</p>
         ) : (
           snapshotItems.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg bg-muted/45 px-2.5 py-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg bg-muted/45 px-2.5 py-1.5 text-[0.6875rem]">
               {snapshotItems.map((item) => (
                 <span key={item.label} className="inline-flex items-baseline gap-1.5">
                   <span className="text-muted-foreground">{item.label}</span>
@@ -415,16 +415,16 @@ export function HitEvidencePanel({
               type="button"
               onClick={() => setShowRaw((v) => !v)}
               aria-expanded={showRaw}
-              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-primary"
+              className="inline-flex cursor-pointer items-center gap-1 text-[0.6875rem] font-medium text-muted-foreground transition-colors hover:text-primary"
             >
               <ChevronDown className={cn('size-3.5 transition-transform duration-150', showRaw && 'rotate-180')} />
               {t('hitEv.rawParams', { count: mathRows.length })}
             </button>
             {showRaw && (
-              <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-lg border border-border/60 bg-muted/25 px-2.5 py-2 text-[11px] sm:grid-cols-4 md:grid-cols-6">
+              <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-lg border border-border/60 bg-muted/25 px-2.5 py-2 text-[0.6875rem] sm:grid-cols-4 md:grid-cols-6">
                 {mathRows.map(([k, v]) => (
                   <div key={k} className="min-w-0">
-                    <dt className="truncate text-[10.5px] text-muted-foreground">{k}</dt>
+                    <dt className="truncate text-[0.65625rem] text-muted-foreground">{k}</dt>
                     <dd className="truncate font-semibold tabular-nums text-foreground">{v}</dd>
                   </div>
                 ))}

@@ -137,8 +137,8 @@ export function HitDetailRow({
         }}
         onBlur={() => setHovered(false)}
         className={cn(
-          'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[13px] transition-colors',
-          'grid-cols-[64px_minmax(0,1fr)_36px_auto_18px] md:grid-cols-[72px_84px_minmax(0,1fr)_36px_72px_110px_18px]',
+          'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[0.8125rem] transition-colors',
+          'grid-cols-[4rem_minmax(0,1fr)_2.25rem_auto_1.125rem] md:grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.25rem_4.5rem_6.875rem_1.125rem]',
           'hover:bg-[#f1f9f8]',
           open && 'bg-[#f1f9f8]',
         )}
@@ -152,8 +152,10 @@ export function HitDetailRow({
         <span className="text-xs text-muted-foreground">{element}</span>
         <span className="hidden md:inline text-xs text-primary">{reactionName(hit.reaction)}</span>
         <strong className="text-right font-semibold text-foreground">
-          {hit.shared && <span className="mr-1.5 text-[11px] font-medium text-primary">{t('hit.sharedBadge')}</span>}
-          {hit.crit && <span className="mr-1.5 text-[11px] font-medium text-[#ac5818]">{t('analysis.crit')}</span>}
+          {hit.shared && (
+            <span className="mr-1.5 text-[0.6875rem] font-medium text-primary">{t('hit.sharedBadge')}</span>
+          )}
+          {hit.crit && <span className="mr-1.5 text-[0.6875rem] font-medium text-[#ac5818]">{t('analysis.crit')}</span>}
           {Math.round(hit.damage).toLocaleString('zh-CN')}
         </strong>
         <ChevronDown
@@ -168,7 +170,7 @@ export function HitDetailRow({
         <div
           role="tooltip"
           className={cn(
-            'pointer-events-none absolute right-4 z-40 max-h-60 w-[min(430px,92vw)] overflow-hidden rounded-xl border border-border bg-card p-3 shadow-xl animate-in fade-in-0 zoom-in-95 duration-150',
+            'pointer-events-none absolute right-4 z-40 max-h-60 w-[min(26.875rem,92vw)] overflow-hidden rounded-xl border border-border bg-card p-3 shadow-xl animate-in fade-in-0 zoom-in-95 duration-150',
             flipUp ? 'bottom-full mb-1' : 'top-full mt-1',
           )}
         >
@@ -481,7 +483,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
       </div>
 
       <div className="rounded-xl border border-border bg-white overflow-visible">
-        <div className="hidden md:grid grid-cols-[72px_84px_minmax(0,1fr)_36px_72px_110px_18px] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
+        <div className="hidden md:grid grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.25rem_4.5rem_6.875rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
           <span>{t('hit.col.time')}</span>
           <span>{t('hit.col.char')}</span>
           <span>{t('hit.col.source')}</span>
