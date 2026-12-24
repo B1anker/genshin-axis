@@ -179,9 +179,9 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
   const hint = onlyChanged ? t('aura.hint.changed') : t('aura.hint.default')
 
   return (
-    <div className="space-y-3 text-[13px]">
+    <div className="space-y-3 text-[0.8125rem]">
       <div className="flex flex-wrap items-end gap-2.5">
-        <div className="min-w-[115px] max-w-[184px] flex-1 space-y-1">
+        <div className="min-w-[7.1875rem] max-w-[11.5rem] flex-1 space-y-1">
           <Label>{t('aura.filter.target')}</Label>
           <Select
             value={target}
@@ -204,7 +204,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
           </Select>
         </div>
 
-        <div className="min-w-[115px] max-w-[184px] flex-1 space-y-1">
+        <div className="min-w-[7.1875rem] max-w-[11.5rem] flex-1 space-y-1">
           <Label>{t('aura.filter.actor')}</Label>
           <Select
             value={actor}
@@ -227,7 +227,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
           </Select>
         </div>
 
-        <div className="min-w-[115px] max-w-[184px] flex-1 space-y-1">
+        <div className="min-w-[7.1875rem] max-w-[11.5rem] flex-1 space-y-1">
           <Label>{t('aura.filter.reaction')}</Label>
           <Select
             value={reaction}
@@ -288,7 +288,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
       {sunfellHits.length > 0 && (
         <div className="rounded-xl bg-muted px-3.5 py-2.5 space-y-1">
-          <strong className="block text-[13px]">
+          <strong className="block text-[0.8125rem]">
             {t('aura.sunfell.title', {
               melted: sunfellHits.filter((h) => h.reaction === 'melt').length,
               total: sunfellHits.length,
@@ -307,7 +307,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 type="button"
                 title={t('aura.sunfell.jumpTitle', { frame: h.frame })}
                 onClick={() => onJump(h.frame, h)}
-                className="group grid w-full cursor-pointer grid-cols-[120px_1fr_auto] items-baseline gap-2 rounded-md px-1.5 py-1 text-left text-xs transition-colors hover:bg-white"
+                className="group grid w-full cursor-pointer grid-cols-[7.5rem_1fr_auto] items-baseline gap-2 rounded-md px-1.5 py-1 text-left text-xs transition-colors hover:bg-white"
               >
                 <span className="text-primary group-hover:underline">
                   {(h.frame / 60).toFixed(2)}s · {t('analysis.target', { id: h.target })}
@@ -326,7 +326,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
       {meltSummary.length > 0 && (
         <div className="rounded-xl bg-[#f0f8f7] px-3.5 py-2.5 space-y-1 text-xs">
-          <strong className="block text-[13px]">{t('aura.melt.title')}</strong>
+          <strong className="block text-[0.8125rem]">{t('aura.melt.title')}</strong>
           {meltSummary.map((g, i) => {
             const factors = []
             if (g.base > 0) factors.push(t('aura.melt.base', { val: factor(g.base) }))
@@ -358,7 +358,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
       {bikeSummary.length > 0 && (
         <div className="rounded-xl bg-muted px-3.5 py-2.5 space-y-1 text-xs">
-          <strong className="block text-[13px]">{t('aura.bike.title')}</strong>
+          <strong className="block text-[0.8125rem]">{t('aura.bike.title')}</strong>
           {bikeSummary.map((b) => (
             <div key={b.id} className="flex flex-wrap gap-x-3 gap-y-0.5 py-0.5">
               <b>{t('analysis.target', { id: b.id })}</b>
@@ -391,7 +391,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
       {filtered.length > 0 && (
         <div className="rounded-xl border border-border bg-white overflow-hidden">
-          <div className="hidden md:grid grid-cols-[64px_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_82px] gap-2.5 bg-muted px-3 py-2 text-xs font-medium text-[#536c7b]">
+          <div className="hidden md:grid grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] gap-2.5 bg-muted px-3 py-2 text-xs font-medium text-[#536c7b]">
             <span>{t('aura.col.time')}</span>
             <span>{t('aura.col.actor')}</span>
             <span>{t('aura.col.aura')}</span>
@@ -418,11 +418,11 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 type="button"
                 title={t('aura.jumpTitle', { frame: h.frame, ability })}
                 onClick={() => onJump(h.frame, h)}
-                className="grid w-full cursor-pointer grid-cols-[55px_minmax(0,1fr)_minmax(70px,30%)] md:grid-cols-[64px_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_82px] items-center gap-2.5 border-b border-[#e6edef] px-3 py-2.5 text-left text-[13px] transition-colors hover:bg-[#f4faf9]"
+                className="grid w-full cursor-pointer grid-cols-[3.4375rem_minmax(0,1fr)_minmax(4.375rem,30%)] md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] items-center gap-2.5 border-b border-[#e6edef] px-3 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-[#f4faf9]"
               >
                 <span className="font-medium text-primary">
                   {(h.frame / 60).toFixed(2)}s
-                  <small className="block text-[11px] font-normal text-[#536c7b]">
+                  <small className="block text-[0.6875rem] font-normal text-[#536c7b]">
                     {t('analysis.frame', { frame: h.frame })}
                   </small>
                 </span>
@@ -461,7 +461,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 <strong className="text-right font-semibold">
                   {fmt(h.damage)}
                   {h.crit && (
-                    <small className="block text-[11px] font-normal text-[#9b501d]">{t('analysis.crit')}</small>
+                    <small className="block text-[0.6875rem] font-normal text-[#9b501d]">{t('analysis.crit')}</small>
                   )}
                 </strong>
               </button>

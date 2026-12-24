@@ -88,7 +88,7 @@ function InlineExpr({ term, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
       onMouseLeave={onLeaveRef}
       className={cn(
         'rounded px-0.5 transition-colors',
-        linked && 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-2px_#d48d33]',
+        linked && 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-0.125rem_#d48d33]',
       )}
     >
       {term.text}
@@ -100,10 +100,10 @@ function TokenNodes({ term, stageIndex, activeRef, onSelectRef, onHoverRef, onLe
   if (term.parts) {
     return (
       <>
-        {term.op === '+' && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">(</i>}
+        {term.op === '+' && <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">(</i>}
         {term.parts.map((p, idx) => (
           <React.Fragment key={idx}>
-            {idx > 0 && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">{term.op}</i>}
+            {idx > 0 && <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">{term.op}</i>}
             <TokenNodes
               term={p}
               stageIndex={stageIndex}
@@ -114,12 +114,12 @@ function TokenNodes({ term, stageIndex, activeRef, onSelectRef, onHoverRef, onLe
             />
           </React.Fragment>
         ))}
-        {term.op === '+' && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">)</i>}
+        {term.op === '+' && <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">)</i>}
       </>
     )
   }
   if (term.label === '1') {
-    return <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">1</i>
+    return <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">1</i>
   }
   const value = term.percentage
     ? shortFmt.format(100 * term.value) + '%'
@@ -137,15 +137,15 @@ function TokenNodes({ term, stageIndex, activeRef, onSelectRef, onHoverRef, onLe
       onBlur={onLeaveRef}
       className={cn(
         'cursor-pointer rounded-md px-1.5 py-0.5 text-left leading-snug transition-colors',
-        'hover:bg-[#ffedba] hover:text-[#763b00] hover:shadow-[inset_0_-2px_#d48d33]',
+        'hover:bg-[#ffedba] hover:text-[#763b00] hover:shadow-[inset_0_-0.125rem_#d48d33]',
         'focus-visible:outline-none focus-visible:bg-[#ffedba] focus-visible:text-[#763b00]',
-        linked ? 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-2px_#d48d33]' : 'text-[#1b3e54]',
+        linked ? 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-0.125rem_#d48d33]' : 'text-[#1b3e54]',
       )}
     >
-      <span className={cn('block text-[11px] font-medium', linked ? 'text-inherit' : 'text-[#507082]')}>
+      <span className={cn('block text-[0.6875rem] font-medium', linked ? 'text-inherit' : 'text-[#507082]')}>
         {term.label}
       </span>
-      <b className="text-[13px] font-semibold">{term.value < 0 ? `(${value})` : value}</b>
+      <b className="text-[0.8125rem] font-semibold">{term.value < 0 ? `(${value})` : value}</b>
     </button>
   )
 }
@@ -156,7 +156,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
   const [open, setOpen] = useState(false)
 
   const header = (
-    <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
+    <div className="flex flex-wrap items-baseline justify-between gap-2 text-[0.8125rem]">
       <b className="font-semibold text-foreground">{step.label}</b>
       <b className={cn('font-semibold text-primary', linked && 'rounded bg-[#ffedba] px-1 text-[#7e4105]')}>
         {step.result}
@@ -173,10 +173,10 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
               key={idx}
               className="group flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 border-t border-dashed border-[#dce6eb] first:border-t-0 py-1 text-[#385367]"
             >
-              <span className="flex-1 min-w-[160px]">
+              <span className="flex-1 min-w-[10rem]">
                 {item.who}
                 {item.formula && (
-                  <small className="mt-0.5 block text-[11px] text-[#526d7e]">{sourceMath(item.formula)}</small>
+                  <small className="mt-0.5 block text-[0.6875rem] text-[#526d7e]">{sourceMath(item.formula)}</small>
                 )}
               </span>
               <b className="ml-auto rounded px-1 transition-colors group-hover:bg-[#ffedba] group-hover:text-[#763b00]">
@@ -205,7 +205,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
         onMouseLeave={onLeaveRef}
         className={cn(
           'border-t border-[#e3ebee] px-3 py-2 text-xs transition-colors',
-          linked && 'bg-[#fffaec] shadow-[inset_3px_0_#de982d]',
+          linked && 'bg-[#fffaec] shadow-[inset_0.1875rem_0_#de982d]',
         )}
       >
         <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-1.5 text-left">
@@ -240,7 +240,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
       onBlur={onLeaveRef}
       className={cn(
         'border-t border-[#e3ebee] px-3 py-2 text-xs transition-colors focus-visible:outline-none',
-        linked && 'bg-[#fffaec] shadow-[inset_3px_0_#de982d]',
+        linked && 'bg-[#fffaec] shadow-[inset_0.1875rem_0_#de982d]',
       )}
     >
       {header}
@@ -302,12 +302,12 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
   return (
     <section
       className={cn(
-        'rounded-xl border border-border/80 bg-white p-4 text-[13px] leading-relaxed text-[#213a4e]',
+        'rounded-xl border border-border/80 bg-white p-4 text-[0.8125rem] leading-relaxed text-[#213a4e]',
         issue && 'border-[#f0cfb5]',
       )}
     >
       <div className="flex flex-wrap items-center gap-2.5">
-        <b className="text-[15px] font-semibold">{t('formula.title', { title: r.title })}</b>
+        <b className="text-[0.9375rem] font-semibold">{t('formula.title', { title: r.title })}</b>
         <Badge variant={issue ? 'warning' : 'default'}>{t(`formula.state.${r.status}`)}</Badge>
         {r.raw && (
           <Button variant="outline" size="xs" onClick={handleCopy} className="ml-auto text-primary">
@@ -363,9 +363,9 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                   )}
                 >
                   {i === 0 && added > 0 && (
-                    <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">(</i>
+                    <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">(</i>
                   )}
-                  {op && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">{op}</i>}
+                  {op && <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">{op}</i>}
                   <TokenNodes
                     term={operand}
                     stageIndex={i}
@@ -374,13 +374,15 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                     onHoverRef={handleHoverRef}
                     onLeaveRef={handleLeaveRef}
                   />
-                  {i === added && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">)</i>}
+                  {i === added && (
+                    <i className="mt-3 mx-0.5 not-italic text-[0.9375rem] font-medium text-[#546d7d]">)</i>
+                  )}
                 </div>
               )
             })}
           </div>
 
-          <div className="my-3.5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(250px,37%)_minmax(0,1fr)] items-start">
+          <div className="my-3.5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(15.625rem,37%)_minmax(0,1fr)] items-start">
             <div className="space-y-1">
               <div className="flex justify-between px-2.5 pb-1 text-xs text-[#536d7b]">
                 <span>{t('formula.col.step')}</span>
@@ -406,7 +408,7 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                   >
                     <span className="font-medium">{label}</span>
                     <span className="font-medium text-[#4f697a]">{op ? factorText({ op, operand }) : ''}</span>
-                    <b title={number(after)} className="text-[13px] font-semibold">
+                    <b title={number(after)} className="text-[0.8125rem] font-semibold">
                       {amount(after)}
                     </b>
                     <span

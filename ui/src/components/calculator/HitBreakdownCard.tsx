@@ -85,7 +85,7 @@ export function FrameHitPicker({
       aria-label={t('hitCard.pickerAria')}
       className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar"
     >
-      <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">
+      <span className="shrink-0 px-1.5 text-[0.65625rem] text-muted-foreground">
         {t('hitCard.pickerCount', { count: hits.length })}
       </span>
       {hits.map((h, hi) => {
@@ -100,7 +100,7 @@ export function FrameHitPicker({
             aria-label={`${actor} · ${title} · ${t('analysis.target', { id: h.target })} · ${fmt(h.damage)}`}
             onClick={() => onSelectHit(h)}
             className={cn(
-              'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
+              'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[0.6875rem] font-medium transition-colors',
               active
                 ? 'bg-primary text-primary-foreground shadow-xs'
                 : 'text-muted-foreground hover:bg-card hover:text-foreground',
@@ -188,7 +188,7 @@ export function HitBreakdownCard({
           type="button"
           onClick={isPrevious && onSelectHit ? () => onSelectHit(hit) : onDetail}
           title={isPrevious && onSelectHit ? t('hitCard.prevJumpTitle') : t('hitCard.formulaTitle')}
-          className="shrink-0 cursor-pointer rounded-md bg-accent px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-accent-foreground transition-colors hover:brightness-95"
+          className="shrink-0 cursor-pointer rounded-md bg-accent px-2 py-0.5 text-[0.71875rem] font-semibold tabular-nums text-accent-foreground transition-colors hover:brightness-95"
         >
           {isPrevious && (onSelectHit ? t('hitCard.reviewPrev') : t('hitCard.prevPrefix'))}
           {clock(frame)} · {t('analysis.frame', { frame })}
@@ -204,21 +204,21 @@ export function HitBreakdownCard({
           ) : hitElement ? (
             <ElementIcon element={hitElement} className="size-3.5 shrink-0" />
           ) : null}
-          <span className="truncate text-[13.5px] font-semibold text-foreground">
+          <span className="truncate text-[0.84375rem] font-semibold text-foreground">
             {actorName} · {sourceTitle}
           </span>
         </div>
 
-        <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+        <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
           {t('analysis.target', { id: hit.target })}
         </span>
         {hit.crit && (
-          <span className="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/12 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+          <span className="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/12 px-1.5 py-0.5 text-[0.6875rem] font-semibold text-amber-700 dark:text-amber-300">
             {t('analysis.crit')}
           </span>
         )}
         {kind !== 'ordinary' && (
-          <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
+          <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground">
             {t('hitCard.noDmgBonus')}
           </span>
         )}
@@ -277,18 +277,18 @@ export function HitBreakdownCard({
                   )}
                   <div
                     title={stageTooltip(stage, idx, hit)}
-                    className="min-w-[64px] shrink-0 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors group-hover:border-border"
+                    className="min-w-[4rem] shrink-0 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(15,23,42,0.03)] transition-colors group-hover:border-border"
                   >
-                    <div className="text-[10.5px] leading-tight text-muted-foreground">{stage.label}</div>
-                    <div className="mt-0.5 text-[13px] font-semibold leading-tight tabular-nums text-foreground">
+                    <div className="text-[0.65625rem] leading-tight text-muted-foreground">{stage.label}</div>
+                    <div className="mt-0.5 text-[0.8125rem] font-semibold leading-tight tabular-nums text-foreground">
                       {formatStageValue(stage.operand?.value, idx === 0, stage.op)}
                     </div>
                   </div>
                 </React.Fragment>
               ))}
               <span className="shrink-0 select-none px-0.5 text-sm font-semibold text-muted-foreground">=</span>
-              <div className="min-w-[84px] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_1px_2px_rgba(8,126,121,0.06)]">
-                <div className="text-[10px] font-medium leading-tight text-accent-foreground/80">
+              <div className="min-w-[5.25rem] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(8,126,121,0.06)]">
+                <div className="text-[0.625rem] font-medium leading-tight text-accent-foreground/80">
                   {t('hitCard.finalDamage')}
                 </div>
                 <div className="mt-0.5 text-sm font-bold leading-tight tabular-nums text-accent-foreground">
@@ -298,7 +298,7 @@ export function HitBreakdownCard({
             </div>
           </div>
         ) : (
-          <div className="flex min-h-[54px] items-center justify-center rounded-xl border border-border/60 bg-muted/45 px-3 text-xs text-muted-foreground">
+          <div className="flex min-h-[3.375rem] items-center justify-center rounded-xl border border-border/60 bg-muted/45 px-3 text-xs text-muted-foreground">
             {formula.limits?.length ? formula.limits.join(' ') : t('hitCard.missingCalc')}
           </div>
         )}

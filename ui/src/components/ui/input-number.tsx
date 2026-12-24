@@ -68,7 +68,7 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
       <div
         data-slot="input-number"
         className={cn(
-          'inline-flex h-8 w-full min-w-[96px] items-center overflow-hidden rounded-lg border border-input bg-card shadow-2xs transition-colors',
+          'inline-flex h-8 w-full min-w-[6rem] items-center overflow-hidden rounded-lg border border-input bg-card shadow-2xs transition-colors',
           'hover:border-primary/40',
           'focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1',
           disabled && 'cursor-not-allowed bg-muted opacity-55',
