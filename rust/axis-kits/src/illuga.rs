@@ -38,6 +38,7 @@ const C1_ENERGY_KEY: &str = "illuga-c1-energy";
 const C1_ICD_KEY: &str = "illuga-c1-icd";
 const C2_QUILL_THRESHOLD: i32 = 7;
 const C2_HITMARK: i32 = 50;
+const BURST_ABIL: &str = "Shadowless Reflection";
 const C6_CR: f64 = 0.1;
 const C6_CD: f64 = 0.3;
 const C6_EM: f64 = 80.0;
@@ -182,6 +183,10 @@ impl CharacterKit for IllugaKit {
         // Burst song buff on enemy hit
         sim.subscribe_enemy_hit("illuga-burst-song", move |sim, _e, atk| {
             if atk.info.element != Element::Geo || atk.info.actor_index != sim.active {
+                return;
+            }
+            // The cast grants the song but neither uses nor consumes it.
+            if atk.info.actor_index == idx && atk.info.abil == BURST_ABIL {
                 return;
             }
             if !sim.mod_active(idx, BURST_KEY) {
@@ -385,7 +390,7 @@ impl CharacterKit for IllugaKit {
                 let ap = sim.pat_circle_on_player(None, 6.5);
                 sim.add_task(
                     Box::new(move |sim: &mut Sim| {
-                        let mut ai = AttackInfo::new(idx, "Shadowless Reflection", tag::ELEMENTAL_BURST, Element::Geo);
+                        let mut ai = AttackInfo::new(idx, BURST_ABIL, tag::ELEMENTAL_BURST, Element::Geo);
                         ai.strike_type = StrikeType::Blunt;
                         ai.poise_dmg = 150.0;
                         ai.durability = 25.0;

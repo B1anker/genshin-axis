@@ -34,6 +34,10 @@ const BURST_HITMARKS: [i32; 2] = [95, 95];
 
 const PARTICLE_ICD_KEY: &str = "zibai-particle-icd";
 const SKILL_KEY: &str = "zibai-skill";
+// The last stride leaves the mode at cast, but its hits still get the C2 bonus. In recordings
+// the bonus is still there about 1.5 s after that cast and gone by 2.2 s.
+const C2_LINGER_KEY: &str = "zibai-c2-linger";
+const C2_LINGER: i32 = 120;
 const RADIANCE_NA_ICD_KEY: &str = "zibai-radiance-na-icd";
 const RADIANCE_LCR_ICD_KEY: &str = "zibai-radiance-lcr-icd";
 const MAX_RADIANCE: f64 = 100.0;
@@ -161,7 +165,8 @@ fn a1_stride_bonus_dmg(sim: &Sim, idx: usize) -> f64 {
     if sim.chars[idx].ascension < 1 || !sim.mod_active(idx, A1_KEY) {
         return 0.0;
     }
-    let mult = if sim.chars[idx].cons >= 2 && sim.get_moonsign_level() >= 2 { 5.5 } else { 0.6 };
+    // C2 adds 550% on top of the original 60%.
+    let mult = if sim.chars[idx].cons >= 2 && sim.get_moonsign_level() >= 2 { 0.6 + 5.5 } else { 0.6 };
     mult * total_def(sim, idx)
 }
 
@@ -177,6 +182,7 @@ impl CharacterKit for ZibaiKit {
                 return;
             }
             sim.delete_mod(idx, SKILL_KEY);
+            sim.delete_mod(idx, C2_LINGER_KEY);
             if sim.chars[idx].cons >= 4 {
                 sim.delete_mod(idx, C4_KEY);
                 sim.chars[idx].normal_counter = 0;
@@ -269,7 +275,7 @@ impl CharacterKit for ZibaiKit {
                     -1,
                     false,
                     Box::new(move |sim, _, ai| {
-                        if !sim.mod_active(idx, SKILL_KEY) {
+                        if !sim.mod_active(idx, SKILL_KEY) && !sim.mod_active(idx, C2_LINGER_KEY) {
                             return 0.0;
                         }
                         if matches!(ai.attack_tag, tag::REACTION_LUNAR_CRYSTALLIZE | tag::DIRECT_LUNAR_CRYSTALLIZE) {
@@ -333,7 +339,7 @@ impl CharacterKit for ZibaiKit {
             Action::Attack => {
                 let in_skill = sim.mod_active(idx, SKILL_KEY);
                 let nc = sim.chars[idx].normal_counter as usize;
-                let talent = char_talent(sim, idx, 0);
+                let talent = char_talent(sim, idx, if in_skill { 1 } else { 0 });
                 let table = if in_skill { T::SKILLATTACK[nc] } else { T::ATTACK[nc] };
                 for (i, row) in table.iter().enumerate() {
                     let mult = row[talent];
@@ -477,6 +483,9 @@ impl CharacterKit for ZibaiKit {
                     let max_skills = if sim.chars[idx].cons >= 1 { 5 } else { 4 };
                     if used >= max_skills {
                         sim.delete_mod(idx, SKILL_KEY);
+                        if sim.chars[idx].cons >= 2 {
+                            sim.add_status(idx, C2_LINGER_KEY, C2_LINGER, true);
+                        }
                     }
                     return Ok(ActionInfo::abil(
                         SKILL_SKILL_FRAMES,

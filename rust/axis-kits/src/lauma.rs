@@ -47,6 +47,12 @@ const C1_KEY: &str = "lauma-c1";
 const C1_ICD_KEY: &str = "lauma-c1-icd";
 const C1_HITMARK: i32 = 5;
 const C4_ICD_KEY: &str = "lauma-c4-icd";
+const SKILL_SHRED_ABILS: [&str; 4] = [
+    "Hymn of Hunting (Press)",
+    "Hymn of Eternal Rest (Hold)",
+    "Hymn of Eternal Rest (Hold) (Lunar-Bloom)",
+    "Frostgrove Sanctuary",
+];
 const C6_SKILL_HIT_NAME: &str = "Frostgrove Sanctuary C6";
 
 static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
@@ -181,17 +187,10 @@ fn end_deer_state(sim: &mut Sim, idx: usize) {
     );
 }
 
-fn apply_skill_shred_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy {
-            return;
-        }
-        let e = (cb.target_key - 1).max(0) as usize;
-        let talent = char_talent(sim, idx, 1);
-        let shred = T::SKILLRESSHRED[talent];
-        sim.add_enemy_resist_mod(e, "lauma-skill-shred-dendro", Element::Dendro, -shred, 600, true);
-        sim.add_enemy_resist_mod(e, "lauma-skill-shred-hydro", Element::Hydro, -shred, 600, true);
-    }))
+fn apply_skill_shred(sim: &mut Sim, idx: usize, e: usize) {
+    let shred = T::SKILLRESSHRED[char_talent(sim, idx, 1)];
+    sim.add_enemy_resist_mod(e, "lauma-skill-shred-dendro", Element::Dendro, -shred, 600, true);
+    sim.add_enemy_resist_mod(e, "lauma-skill-shred-hydro", Element::Hydro, -shred, 600, true);
 }
 
 fn particle_cb(idx: usize) -> AttackCallback {
@@ -232,7 +231,7 @@ fn frostgrove_tick(sim: &mut Sim, idx: usize, src: i32) {
         pat,
         0,
         0,
-        vec![particle_cb(idx), apply_skill_shred_cb(idx), c4_refund_cb(idx)],
+        vec![particle_cb(idx), c4_refund_cb(idx)],
     );
     // C6
     if sim.chars[idx].cons >= 6 && sim.ivar(idx, "c6_count") < 8 {
@@ -280,6 +279,13 @@ impl CharacterKit for LaumaKit {
         sim.set_var(idx, "deer_ready", 1.0);
         sim.set_var(idx, "moonsong_src", -1.0);
 
+        // Skill hits already benefit from the shred they apply.
+        sim.subscribe_enemy_hit("lauma-skill-pre-shred", move |sim, enemy, atk| {
+            if atk.info.actor_index == idx && SKILL_SHRED_ABILS.contains(&atk.info.abil.as_str()) {
+                apply_skill_shred(sim, idx, enemy);
+            }
+        });
+
         // Lunar-Bloom enable & base dmg
         sim.custom_flags.insert(LUNAR_BLOOM_ENABLE_KEY.to_string(), 1.0);
         sim.subscribe_enemy_hit(LUNARBLOOM_BONUS_KEY, move |sim, _e, atk| {
@@ -303,8 +309,8 @@ impl CharacterKit for LaumaKit {
                         "lauma-a1-ascendant",
                         -1,
                         false,
-                        Box::new(move |_, _, ai, _, _| {
-                            if ai.attack_tag == tag::DIRECT_LUNAR_BLOOM { Some(b) } else { None }
+                        Box::new(move |sim, _, ai, _, _| {
+                            if ai.attack_tag == tag::DIRECT_LUNAR_BLOOM && sim.mod_active(idx, A1_KEY) { Some(b) } else { None }
                         }),
                     );
                 }
@@ -557,7 +563,7 @@ impl CharacterKit for LaumaKit {
                     ai.durability = 25.0;
                     ai.mult = T::SKILLPRESS[talent];
                     let pat = sim.pat_circle_on_player(None, 6.0);
-                    sim.queue_attack(ai, pat, SKILL_PRESS_HITMARK, SKILL_PRESS_HITMARK, vec![apply_skill_shred_cb(idx)]);
+                    sim.queue_attack(ai, pat, SKILL_PRESS_HITMARK, SKILL_PRESS_HITMARK, Vec::new());
                     sim.set_cd_with_delay(idx, Action::Skill, 720, 13);
                     return Ok(ActionInfo::abil(
                         SKILL_PRESS_FRAMES,
@@ -572,7 +578,7 @@ impl CharacterKit for LaumaKit {
                 ai.durability = 25.0;
                 ai.mult = T::SKILLHOLD1[talent];
                 let pat = sim.pat_circle_on_player(None, 6.0);
-                sim.queue_attack(ai, pat, SKILL_HOLD_HITMARK, SKILL_HOLD_HITMARK, vec![apply_skill_shred_cb(idx)]);
+                sim.queue_attack(ai, pat, SKILL_HOLD_HITMARK, SKILL_HOLD_HITMARK, Vec::new());
                 sim.queue_char_task(
                     idx,
                     Box::new(move |sim: &mut Sim| {
@@ -590,7 +596,7 @@ impl CharacterKit for LaumaKit {
                         add_moonsong(sim, idx, dew_cnt);
                         let p = sim.pat_circle_on_player(None, 6.0);
                         let d = SKILL_HOLD_HITMARK - SKILL_CONSUME_DEW;
-                        sim.queue_attack(lb, p, d, d, vec![apply_skill_shred_cb(idx)]);
+                        sim.queue_attack(lb, p, d, d, Vec::new());
                     }),
                     SKILL_CONSUME_DEW,
                 );

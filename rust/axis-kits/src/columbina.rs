@@ -213,7 +213,8 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
             }
             2 => {
                 let hp = 0.12 * sim.char_max_hp(idx);
-                sim.add_shield(idx, shield_type::COLUMBINA_C1, "Rainsea Shield", idx as i32, hp, 480, Element::Hydro);
+                // Covers whoever is on field, not only Columbina.
+                sim.add_shield(idx, shield_type::COLUMBINA_C1, "Rainsea Shield", -1, hp, 480, Element::Hydro);
             }
             _ => {}
         }
