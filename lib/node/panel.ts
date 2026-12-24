@@ -1,7 +1,7 @@
-import { prepare } from './config.ts'
+import { prepare } from '../config.ts'
 import { nativeRunner } from './engine.ts'
 import { verifyRuntime, type RuntimeOptions } from './axis.ts'
-import { initialPanelWith } from './simulation.ts'
+import { initialPanelWith } from '../simulation/panel.ts'
 
 export async function initialPanel(input: any, signal?: AbortSignal, runtimeOpts?: RuntimeOptions) {
   const runtime = verifyRuntime(runtimeOpts)

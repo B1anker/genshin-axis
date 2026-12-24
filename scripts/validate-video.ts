@@ -7,7 +7,7 @@ import { parseSample } from '../lib/sample.ts'
 import { abilityName } from '../shared/combat/ability-names.ts'
 import { talentLevels } from '../shared/team/talents.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { verifyRuntime } from '../lib/axis.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 import { outputDir } from './validation/output.ts'
 import { replayTrace, type Observer } from './validation/probe.ts'
 import archived from '../examples/validation/results.json' with { type: 'json' }

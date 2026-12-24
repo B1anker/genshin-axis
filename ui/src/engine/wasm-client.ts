@@ -1,4 +1,4 @@
-import type { WasmRuntime } from '../../../lib/wasm.ts'
+import type { WasmRuntime } from '@lib/simulation/runtime.ts'
 import { teamParts } from './wasm-parts.ts'
 import { getLocale, translate } from '../lib/i18n'
 import '../lib/locales/audit'

@@ -2,7 +2,7 @@
 // seeds, even when a rotation does not exercise the disputed action.
 import { readFileSync } from 'node:fs'
 import { parseSample } from '../../lib/sample.ts'
-import { axisExecutable } from '../../lib/axis.ts'
+import { axisExecutable } from '../../lib/node/axis.ts'
 import { measureTrials, offline, replayTrace, type Probe } from './probe.ts'
 
 const cases: [string, (keyof Probe)[]][] = [

@@ -6,7 +6,7 @@ import { initial } from '../shared/team/settings.ts'
 import { build } from '../shared/team/builds.ts'
 import { prepare } from '../lib/config.ts'
 import { matchesReplay } from '../lib/replay.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { plans } from '../lib/planner.ts'
 import { adaptiveVariants } from '../lib/optimizer.ts'
 import { recoveryLog } from '../lib/adaptive.ts'
@@ -14,7 +14,7 @@ import { parseSample } from '../lib/sample.ts'
 import { damageFormula } from '../shared/combat/hit-formula.ts'
 import { energyReport } from '../lib/energy.ts'
 import { annotateHits } from '../lib/aura.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 const dynamic = process.argv.includes('--adaptive')

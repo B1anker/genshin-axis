@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { copyFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { verifyRuntime } from '../lib/axis.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 import {
   compareAll,
   findFirstDivergence,

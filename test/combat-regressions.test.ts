@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import { replay } from '../scripts/rust-replay.ts'
 import { combatRegressions } from './combat-regressions.ts'
 

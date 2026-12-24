@@ -4,9 +4,8 @@ import { join } from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { verifyRuntime, type EngineRuntime, type RuntimeOptions } from './axis.ts'
-import { searchWith, simulateWith, type SimulationRunner } from './simulation.ts'
-
-export { summary } from './simulation.ts'
+import { searchWith } from '../simulation/search.ts'
+import { simulateWith, type SimulationRunner } from '../simulation/runtime.ts'
 
 const run = promisify(execFile)
 

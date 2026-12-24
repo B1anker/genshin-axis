@@ -1,10 +1,10 @@
 import { lstatSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { brotliCompressSync, constants } from 'node:zlib'
-import base from '../public/catalog.json' with { type: 'json' }
-import { gearSearchText, maxRefine, weaponInfo } from '../shared/team/gear.ts'
+import base from '../../public/catalog.json' with { type: 'json' }
+import { gearSearchText, maxRefine, weaponInfo } from '../../shared/team/gear.ts'
 
-const data = new URL('../data/', import.meta.url)
+const data = new URL('../../data/', import.meta.url)
 const json = (file) => JSON.parse(readFileSync(new URL(file, data), 'utf8'))
 const index = (file: string) =>
   new Map<string, any>(

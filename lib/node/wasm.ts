@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import type { WasmRuntime } from '../simulation/runtime.ts'
 import { engineDir, fingerprint, sourceHash, type RuntimeOptions } from './axis.ts'
 
 // Only inspect the small stamp at startup. Verify the actual bytes on demand,
@@ -29,18 +30,6 @@ export function wasmRuntime(opts: RuntimeOptions) {
     buildId: stamp.binary as string,
     glueId: stamp.glue as string,
   } as const
-}
-
-export type WasmRuntime = {
-  readonly engine: string
-  readonly engineId: 'axis'
-  readonly mode: 'wasm'
-  readonly abi?: 'go' | 'rust'
-  readonly version: string
-  readonly sourceVersion: string
-  readonly buildId: string
-  readonly glueId: string
-  split?: boolean
 }
 
 function readRustStamp(opts: RuntimeOptions) {

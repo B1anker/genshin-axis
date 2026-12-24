@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual, parseArgs, promisify } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { annotateHits } from '../lib/aura.ts'
-import { hashFile, verifyRuntime } from '../lib/axis.ts'
-import { summary } from '../lib/engine.ts'
+import { hashFile, verifyRuntime } from '../lib/node/axis.ts'
+import { summary } from '../lib/simulation/summary.ts'
 import { parseSample } from '../lib/sample.ts'
 
 const exec = promisify(execFile)

@@ -8,7 +8,7 @@ import { mechanicBreakdown } from '../shared/combat/timeline.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { adaptiveVariants } from '../lib/optimizer.ts'
-import { search, simulate } from '../lib/engine.ts'
+import { search, simulate } from '../lib/node/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 
 function ice(cons = 0) {

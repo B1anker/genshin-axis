@@ -5,7 +5,7 @@ import { rustSourceHash } from './rust-build.ts'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
-import { engineDir, hashFile } from '../lib/axis.ts'
+import { engineDir, hashFile } from '../lib/node/axis.ts'
 
 const root = join(import.meta.dir, '..')
 const rustDir = join(root, 'rust')

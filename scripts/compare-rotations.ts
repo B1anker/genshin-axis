@@ -1,10 +1,10 @@
 // Compare against the regular rotations inside one run of the same search.
 // Keep the actual winning scripts so the comparison can be inspected offline.
 import { writeFile } from 'node:fs/promises'
-import { verifyRuntime } from '../lib/axis.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 import { initial } from '../shared/team/settings.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { search } from '../lib/engine.ts'
+import { search } from '../lib/node/engine.ts'
 import { plans } from '../lib/planner.ts'
 import { prepare } from '../lib/config.ts'
 

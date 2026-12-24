@@ -4,13 +4,13 @@ import { damageFormula } from '../shared/combat/hit-formula.ts'
 import { createElement } from 'react'
 import { renderExpanded } from './helpers/render.ts'
 import { FormulaPanel, sourceMath } from '../ui/src/components/common/FormulaPanel.tsx'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { parseSample } from '../lib/sample.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { traceVideo } from '../scripts/validate-video.ts'
 
 function meltExample() {

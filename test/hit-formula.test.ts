@@ -10,7 +10,7 @@ import { FormulaPanel, FormulaPreviewLine } from '../ui/src/components/common/Fo
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { parseSample } from '../lib/sample.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { traceVideo } from '../scripts/validate-video.ts'
 
 function replay(preset: string, { ids, title, count = 1 }: { ids?: string[]; title?: string; count?: number } = {}) {

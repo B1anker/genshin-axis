@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { energyEvents } from '../lib/energy-events.ts'
 import { productionGroups, energyTracks } from '../shared/combat/energy-tracks.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 async function run(preset: string, script: string, change?: (input: any) => void) {

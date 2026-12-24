@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { loadEquipment } from '../lib/equipment.ts'
+import { loadEquipment } from '../lib/node/equipment.ts'
 import { matchingGear, maxRefine, orderedGear, weaponInfo } from '../shared/team/gear.ts'
 import { build, recommendedSets } from '../shared/team/builds.ts'
 import { initial } from '../shared/team/settings.ts'

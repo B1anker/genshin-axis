@@ -16,7 +16,7 @@
  *   bun scripts/audit-rust-invariants.ts [--stress 500] [--seed 20261223] [--jobs 8] [--compare-go]
  */
 import { join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { compareCombat, replay } from './rust-replay.ts'
 

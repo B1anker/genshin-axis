@@ -1,5 +1,5 @@
-import type { WasmRuntime } from '../../../lib/wasm.ts'
-import type formulaData from '../../../lib/formula-data.ts'
+import type { WasmRuntime } from '@lib/simulation/runtime.ts'
+import type formulaData from '@lib/formula-data.ts'
 import { getLocale, translate } from '../lib/i18n'
 import '../lib/locales/audit'
 

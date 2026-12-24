@@ -1,7 +1,8 @@
-import { initialPanelWith, searchWith, type SimulationRunner } from '../../../lib/simulation.ts'
-import type { WasmRuntime } from '../../../lib/wasm.ts'
+import { initialPanelWith } from '@lib/simulation/panel.ts'
+import { searchWith } from '@lib/simulation/search.ts'
+import type { SimulationRunner, WasmRuntime } from '@lib/simulation/runtime.ts'
 import { compileTeam } from './wasm-parts.ts'
-import formulas from '../../../lib/active-formulas.ts'
+import formulas from '@lib/active-formulas.ts'
 import capabilities from '../../../engine/cmd/axis/capabilities.json' with { type: 'json' }
 import { getLocale, translate } from '../lib/i18n'
 import '../lib/locales/audit'
@@ -55,10 +56,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     if (!module) {
       const response = await fetch('/axis-rust-' + runtime.buildId + '.wasm')
       if (!response.ok) throw Error(translate(getLocale(), 'engine.worker.rebuildRustWasm'))
-      const [m, snapshot] = await Promise.all([
-        WebAssembly.compileStreaming(response),
-        import('../../../lib/formula-data.ts'),
-      ])
+      const [m, snapshot] = await Promise.all([WebAssembly.compileStreaming(response), import('@lib/formula-data.ts')])
       Object.assign(formulas, snapshot.default)
       module = m
     }
@@ -78,7 +76,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     if (!response.ok) throw Error(translate(getLocale(), 'engine.worker.rebuildWasm'))
     const [module, snapshot] = await Promise.all([
       WebAssembly.compileStreaming(response),
-      import('../../../lib/formula-data.ts'),
+      import('@lib/formula-data.ts'),
     ])
     Object.assign(formulas, snapshot.default)
     return module

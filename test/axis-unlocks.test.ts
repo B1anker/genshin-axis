@@ -26,7 +26,7 @@ test('revelation toggles survive a save round-trip and are sent to the character
 test('Beidou talent data regenerates exactly and explicit hold reaches the CLI', async () => {
   const { readFileSync } = await import('node:fs')
   const { beidouTalents } = await import('../scripts/talents.ts')
-  const { simulate } = await import('../lib/engine.ts')
+  const { simulate } = await import('../lib/node/engine.ts')
   assert.equal(
     readFileSync(new URL('../engine/internal/characters/beidou/talents_gen.go', import.meta.url), 'utf8'),
     beidouTalents(),

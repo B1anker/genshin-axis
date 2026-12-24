@@ -4,9 +4,10 @@ import catalog from '../public/catalog.json' with { type: 'json' }
 import { build } from '../shared/team/builds.ts'
 import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate, summary } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
+import { summary } from '../lib/simulation/summary.ts'
 import { supportCombo } from '../lib/support-actions.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 

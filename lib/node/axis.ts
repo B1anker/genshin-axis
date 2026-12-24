@@ -4,10 +4,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
-import capabilities from '../engine/cmd/axis/capabilities.json' with { type: 'json' }
+import capabilities from '../../engine/cmd/axis/capabilities.json' with { type: 'json' }
 
-export const moduleDir = fileURLToPath(new URL('../engine', import.meta.url))
-const defaultDir = fileURLToPath(new URL('../.engine', import.meta.url))
+export const moduleDir = fileURLToPath(new URL('../../engine', import.meta.url))
+const defaultDir = fileURLToPath(new URL('../../.engine', import.meta.url))
 export const engineDir = (root?: string) => resolve(root ?? process.env.TEYVAT_ENGINE_DIR ?? defaultDir)
 export const axisExecutable = (root?: string) =>
   join(engineDir(root), process.platform === 'win32' ? 'axis.exe' : 'axis')

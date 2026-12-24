@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { tmpdir } from 'node:os'
-import { axisExecutable, engineDir, getPublicRuntimeInfo, verifyRuntime } from '../lib/axis.ts'
+import { axisExecutable, engineDir, getPublicRuntimeInfo, verifyRuntime } from '../lib/node/axis.ts'
 
 test('native executable and build stamp must agree even for a relative custom root', () => {
   const dir = mkdtempSync(join(tmpdir(), 'axis-build-'))

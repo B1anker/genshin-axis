@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { traceVideo } from '../scripts/validate-video.ts'
 import { critExpectation, windows, clipWindows, units, freezeLabels, reactions } from '../scripts/validate-cross.ts'
 import cross from '../public/recording-cross.json' with { type: 'json' }

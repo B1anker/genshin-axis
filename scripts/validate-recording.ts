@@ -7,7 +7,7 @@ import catalog from '../public/catalog.json' with { type: 'json' }
 import input from '../public/recording-team.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
 import { parseSample } from '../lib/sample.ts'
-import { axisExecutable, verifyRuntime } from '../lib/axis.ts'
+import { axisExecutable, verifyRuntime } from '../lib/node/axis.ts'
 import { outputDir } from './validation/output.ts'
 import { offline, ablation, type Probe, type Observer } from './validation/probe.ts'
 import { traceVideo } from './validate-video.ts'

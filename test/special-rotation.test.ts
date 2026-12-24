@@ -1,9 +1,9 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { plans } from '../lib/planner.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { prepare } from '../lib/config.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 import { build } from '../shared/team/builds.ts'
 import { initial } from '../shared/team/settings.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }

@@ -1,11 +1,11 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { initialPanel } from '../lib/panel.ts'
+import { initialPanel } from '../lib/node/panel.ts'
 import { initial, presets } from '../shared/team/settings.ts'
 import { build } from '../shared/team/builds.ts'
 import { Invalid } from '../lib/config.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 const near = (a, b, tolerance = 1e-6) => assert.ok(Math.abs(a - b) < tolerance, a + ' vs ' + b)

@@ -8,7 +8,7 @@ import { prepare } from '../lib/config.ts'
 import { initial } from '../shared/team/settings.ts'
 import { build } from '../shared/team/builds.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { cases } from '../scripts/validation/ice.ts'
 import { energyLedger } from '../scripts/validation/energy-ledger.ts'
 import { textOf } from './helpers/render.ts'

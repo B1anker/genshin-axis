@@ -2,12 +2,19 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { getPublicRuntimeInfo, verifyRuntime, type RuntimeOptions } from './lib/axis.ts'
-import { acceptsBrotli, rustWasmAsset, rustWasmRuntime, wasmAsset, wasmRuntime, type WasmParts } from './lib/wasm.ts'
-import { search } from './lib/engine.ts'
-import { createPanelCache } from './lib/panel.ts'
+import { getPublicRuntimeInfo, verifyRuntime, type RuntimeOptions } from './lib/node/axis.ts'
+import {
+  acceptsBrotli,
+  rustWasmAsset,
+  rustWasmRuntime,
+  wasmAsset,
+  wasmRuntime,
+  type WasmParts,
+} from './lib/node/wasm.ts'
+import { search } from './lib/node/engine.ts'
+import { createPanelCache } from './lib/node/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
-import { loadEquipment, splitEquipment } from './lib/equipment.ts'
+import { loadEquipment, splitEquipment } from './lib/node/equipment.ts'
 
 const { catalog, images } = loadEquipment()
 const catalogBody = Buffer.from(JSON.stringify(catalog))

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import input from '../public/recording-team.json' with { type: 'json' }
 import data from '../public/recording.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { configs, batch, observations, tier, pairs } from '../scripts/validate-recording.ts'
 import { offline } from '../scripts/validation/probe.ts'
 import { textOf } from './helpers/render.ts'

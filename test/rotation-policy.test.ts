@@ -7,7 +7,7 @@ import catalog from '../public/catalog.json' with { type: 'json' }
 import { build } from '../shared/team/builds.ts'
 import { initial, startFlags } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
-import { search, simulate } from '../lib/engine.ts'
+import { search, simulate } from '../lib/node/engine.ts'
 import { plans } from '../lib/planner.ts'
 import { policyRound } from '../lib/rotation-policy.ts'
 import { parseSample } from '../lib/sample.ts'

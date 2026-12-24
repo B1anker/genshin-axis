@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { annotateHits } from '../lib/aura.ts'
 import { energyReport } from '../lib/energy.ts'
 import { rotationFeedback } from '../lib/rotation-feedback.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 
