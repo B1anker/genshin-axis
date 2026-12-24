@@ -1,6 +1,17 @@
 # 在 genshin-axis 上工作
 
-原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责配装、排轴与回放分析，`engine/` 是 Go 引擎（默认），`rust/` 是 Rust 移植版。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [docs/engine/README.md](docs/engine/README.md) 与 [rust/README.md](rust/README.md)。
+原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责排轴与回放分析，`shared/` 是界面和模拟共用的队伍、配装与战斗规则，`engine/` 是 Go 引擎（默认），`rust/` 是 Rust 移植版。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [docs/engine/README.md](docs/engine/README.md) 与 [rust/README.md](rust/README.md)。
+
+## 代码放在哪里
+
+- `shared/`：队伍、配装、命中说明等纯函数，不引用 `lib/`、`ui/` 或 Node。
+- `lib/`：排轴搜索与结果分析，服务端和浏览器 Worker 都会运行，不引用 Node。读文件、启动引擎进程等放在 `lib/node/`。
+- `server/`：一个 `routes/` 文件对应一组接口，`server.ts` 只负责启动。
+- `ui/src/entries/` 只负责挂载页面。组件按页面分在 `components/` 的 `calculator/`、`timeline/`、`recording/`、`video/`，状态逻辑放 `hooks/`，请求与 Worker 放 `engine/`。
+- `public/` 只放直接对外提供的文件和构建产物，不放源码。
+- Rust 新角色：写好角色模块后，在 `rust/axis-kits/src/roster.rs` 加一行。
+
+`test/architecture.test.ts` 会检查这些 TypeScript 依赖方向。
 
 ## 提交前检查
 
@@ -22,7 +33,7 @@
 - 改了界面要在运行中的应用里实际走一遍正常交互，不能只看单元测试。
 - UI 改动必须在 PR 中附前后对比截图或视频，两边使用相同的输入、视口和主题。
 - 用 `gh pr create --attach './before.png#Before: ...' --attach './after.png#After: ...'` 把图贴到 PR 上（已有 PR 用 `gh pr comment --attach`），不要提交进仓库；只有文档明确引用的图片才放进仓库。需要 `gh` 2.99.0 或更新版本（用 `gh --version` 检查，过低先升级）。
-- 界面文字通过 `ui/src/lib/i18n.tsx` 的 `t(...)` 使用，并同步更新 `ui/src/lib/locales/` 下的 `zh-CN.ts`、`en.ts`、`ko.ts`、`ja.ts`；`test/i18n.test.ts` 会检查各语言的键和占位符一致。
+- 界面文字通过 `ui/src/lib/i18n/` 的 `t(...)` 使用，并同步更新 `ui/src/lib/locales/` 下的 `zh-CN.ts`、`en.ts`、`ko.ts`、`ja.ts`；`test/i18n.test.ts` 会检查各语言的键和占位符一致。
 - 界面显示数据或交互有变化时，同步更新 `README.md` 中对应的使用说明。
 
 ## 文档同步
