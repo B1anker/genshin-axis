@@ -13,10 +13,13 @@ import { ElementIcon } from './PartyArt'
 import { TimelineView } from '@/components/timeline/TimelineView'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
+import { CompareView } from './CompareView'
 import { abilityName } from '@shared/combat/ability-names.ts'
 import { dec, fmt } from '@shared/format.ts'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
+import '@/lib/locales/compare'
+import { buildCompareSnapshot } from '@lib/compare.ts'
 
 const warningNames = {
   swap_cd: '切人冷却',
@@ -640,11 +643,50 @@ function RankingTab({ data, chars }) {
   )
 }
 
-export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTab }) {
+export function ReportView({
+  data,
+  chars,
+  baseline,
+  currentSnapshot = null,
+  onToggleBaseline,
+  onPinBaseline = null,
+  onClearBaseline = null,
+  onSwapAB = null,
+  onLoadBaseline = null,
+  onReverify = null,
+  reverifying = false,
+  onOpenUpgrade = null,
+  tab,
+  setTab,
+}: {
+  data: any
+  chars: any[]
+  baseline: any
+  currentSnapshot?: any
+  onToggleBaseline: () => void
+  onPinBaseline?: (() => void) | null
+  onClearBaseline?: (() => void) | null
+  onSwapAB?: (() => void) | null
+  onLoadBaseline?: (() => void) | null
+  onReverify?: (() => void) | null
+  reverifying?: boolean
+  onOpenUpgrade?: (() => void) | null
+  tab: string
+  setTab: (tab: string) => void
+}) {
   const [jumpReq, setJumpReq] = useState(null)
   const b = data.best
   const totalFrames = b.duration * 60
   const traceAvailable = !data.sample?.trace?.warning && data.sample?.trace?.frames === totalFrames
+
+  const resolvedCurrentSnapshot = useMemo(
+    () =>
+      currentSnapshot ??
+      buildCompareSnapshot(data, chars, chars.map((c) => c.name).join(' / '), '', (id) =>
+        chars.find((c) => c.id === id),
+      ),
+    [currentSnapshot, data, chars],
+  )
 
   const ranked = useMemo(
     () => b.characters.map((c, i) => ({ ...c, meta: chars[i] })).sort((x, y) => y.dps - x.dps),
@@ -682,6 +724,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
     })
 
   const tabLabels = {
+    compare: t('report.tabCompare'),
     overview: t('report.tabOverview'),
     timeline: t('report.tabTimeline'),
     energy: t('report.tabEnergy'),
@@ -692,7 +735,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
   }
 
   const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'overview' : tab
-  const primaryTabs = ['overview', 'timeline', ...(traceAvailable ? ['energy'] : []), 'hits']
+  const primaryTabs = ['compare', 'overview', 'timeline', ...(traceAvailable ? ['energy'] : []), 'hits']
   const otherTabs = ['ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
   const showTimeline = activeTab === 'timeline'
   // Keep the timeline's state and scroll position after its first visit. A fresh
@@ -785,6 +828,29 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
           </div>
         </div>
         <div className="lab-tab-body" key={replay.key}>
+          <TabsContent value="compare" className="space-y-4">
+            <CompareView
+              data={data}
+              chars={chars}
+              baseline={baseline}
+              currentSnapshot={resolvedCurrentSnapshot}
+              onPinBaseline={onPinBaseline ?? onToggleBaseline}
+              onClearBaseline={onClearBaseline ?? onToggleBaseline}
+              onSwapAB={onSwapAB}
+              onLoadBaseline={onLoadBaseline}
+              onReverify={onReverify}
+              reverifying={reverifying}
+              onOpenUpgrade={onOpenUpgrade ?? undefined}
+              chart={
+                <DpsAreaChart
+                  best={b}
+                  baseline={baseline}
+                  element={primaryElement}
+                  onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', 'compare')}
+                />
+              }
+            />
+          </TabsContent>
           <TabsContent value="overview" className="space-y-3">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
               <Card className="lab-overview-card flex flex-col px-5 py-4">

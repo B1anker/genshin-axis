@@ -33,11 +33,21 @@ export function wasmRuntime(opts: RuntimeOptions) {
 }
 
 function readRustStamp(opts: RuntimeOptions) {
-  const stamp = JSON.parse(readFileSync(join(engineDir(opts.engineRoot), 'rust-wasm.json'), 'utf8'))
-  if (![stamp.binary, stamp.compressed, stamp.source].every((id) => /^[a-f0-9]{64}$/.test(id)) || !stamp.version) {
+  let stamp: { binary?: string; compressed?: string; source?: string; version?: string }
+  try {
+    stamp = JSON.parse(readFileSync(join(engineDir(opts.engineRoot), 'rust-wasm.json'), 'utf8'))
+  } catch {
+    throw Error('未找到 Rust WASM 产物，请先安装 wasm32-unknown-unknown 目标并运行 bun run build:rust')
+  }
+  if (
+    ![stamp.binary, stamp.compressed, stamp.source].every(
+      (id) => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id),
+    ) ||
+    !stamp.version
+  ) {
     throw Error('请重新运行 bun run build:rust')
   }
-  return stamp
+  return stamp as { binary: string; compressed: string; source: string; version: string }
 }
 
 export function rustWasmRuntime(opts: RuntimeOptions): WasmRuntime {

@@ -23,6 +23,7 @@ import {
 import { dialogsBundle } from '../ui/src/lib/locales/dialogs.ts'
 import { analysisBundle } from '../ui/src/lib/locales/analysis.ts'
 import { auditBundle } from '../ui/src/lib/locales/audit.ts'
+import { compareBundle } from '../ui/src/lib/locales/compare.ts'
 
 afterEach(() => {
   setLocale('zh-CN', false)
@@ -36,6 +37,7 @@ test('all locale bundles share identical keys, non-empty values, and matching pl
     ['dialogs', dialogsBundle],
     ['analysis', analysisBundle],
     ['audit', auditBundle],
+    ['compare', compareBundle],
   ] as const
   for (const [name, bundle] of bundles) {
     const baseKeys = Object.keys(bundle['zh-CN']).sort()

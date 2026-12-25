@@ -1,6 +1,7 @@
 import type { IncomingMessage } from 'node:http'
 import { Invalid, prepare } from '../lib/config.ts'
-import { search } from '../lib/node/engine.ts'
+import type { ScriptRequest } from '../lib/simulation/fixed-script.ts'
+import { evaluateScript, search } from '../lib/node/engine.ts'
 import { createPanelCache } from '../lib/node/panel.ts'
 import { securityHeaders, type Exchange } from './http.ts'
 import type { ServerOptions } from './options.ts'
@@ -12,12 +13,12 @@ interface Job {
   active: number
   /** Report progress as server-sent events when the client asks for them. */
   streams?: boolean
+  /** Characters accepted in the body. */
+  maxBody?: number
 }
 
-const maxBody = 48000
-
 /** The body, or undefined once it exceeds the limit. */
-async function readBody(req: IncomingMessage) {
+async function readBody(req: IncomingMessage, maxBody = 48000) {
   let body = ''
   req.setEncoding('utf8')
   for await (const chunk of req) {
@@ -58,6 +59,18 @@ export function createJobs(options: ServerOptions) {
         streams: true,
       },
     ],
+    [
+      '/evaluate',
+      {
+        run(payload: ScriptRequest | null, signal) {
+          const { input, script, ...info } = payload ?? { input: null, script: '' }
+          return evaluateScript(input, script, info, signal, options)
+        },
+        max: 4,
+        active: 0,
+        maxBody: 80000,
+      },
+    ],
     ['/panel', { run: createPanelCache(options), max: 4, active: 0 }],
   ])
 
@@ -70,7 +83,7 @@ export function createJobs(options: ServerOptions) {
     job.active++
     const signal = clientSignal()
     try {
-      const body = await readBody(req)
+      const body = await readBody(req, job.maxBody)
       if (body === undefined) return respond(413, { error: '提交配置过大' })
       const input = JSON.parse(body)
       if (job.streams && (req.headers.accept || '').includes('text/event-stream')) {

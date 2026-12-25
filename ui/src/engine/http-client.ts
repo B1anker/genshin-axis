@@ -1,8 +1,8 @@
 import { getLocale, translate } from '../lib/i18n/core'
 import type { EngineClient } from './client'
 
-async function panel(input: unknown, signal: AbortSignal) {
-  const response = await fetch('/panel', {
+async function post(path: string, input: unknown, signal: AbortSignal) {
+  const response = await fetch(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
@@ -70,4 +70,8 @@ async function simulate(input: unknown, signal: AbortSignal, onProgress?: (progr
 }
 
 /** Runs simulations on the local server's native engine. */
-export const httpClient: EngineClient = { panel, simulate }
+export const httpClient: EngineClient = {
+  panel: (input, signal) => post('/panel', input, signal),
+  evaluate: (request, signal) => post('/evaluate', request, signal),
+  simulate,
+}

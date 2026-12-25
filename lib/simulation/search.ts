@@ -8,16 +8,10 @@ import { policyRound } from '../rotation-policy.ts'
 import { partyShield } from '../shields.ts'
 import { createEvaluator, type SearchProgress } from './evaluator.ts'
 import { simulateWith, type SimulationRunner, type SimulationRuntime } from './runtime.ts'
+import { randomSeed, seedAfter } from './seed.ts'
 import { readTimeline, readWinningTimeline } from './timeline.ts'
 
 type Diagnostic = { driver: string; seed: string; traced: boolean; failed: boolean }
-
-function randomSeed() {
-  const words = new Uint32Array(1)
-  let seed = 0
-  while (!seed) seed = crypto.getRandomValues(words)[0] & 0x7fffffff
-  return seed
-}
 
 // Purge consumes the same resource as Protect and cancels the C2 shield.
 // Keep the sole shield provider in support unless the user chose a driver.
@@ -55,8 +49,7 @@ export async function searchWith(
   const firstSeed = input.firstSeed ?? randomSeed()
   // Axis increments a uint64 per trial. Reserve the next four seeds for
   // diagnostics in driver rank order and a fifth for the winner's timeline.
-  const extraSeed = (offset: number) =>
-    BigInt.asUintN(64, BigInt(firstSeed) + BigInt(input.iterations + offset)).toString()
+  const extraSeed = (offset: number) => seedAfter(firstSeed, input.iterations + offset)
   const deep = input.deep === true
   const empty = startFlags(input)
   const reserveGuard = reservesGuard(input, team, empty)

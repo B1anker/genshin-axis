@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Clock, Play, Repeat, Settings, Square, Target, Wand2 } from 'lucide-react'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
+import '@/lib/locales/compare'
 import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
 import { enablesStellarConduct } from '@shared/team/mechanics.ts'
@@ -27,19 +28,22 @@ function DpsDiff({ diff }: { diff: number }) {
 export function CommandBar({
   state,
   simulation,
+  hasBaseline,
   baselineDps,
   findChar,
   onSettings,
-  onOverview,
+  onReport,
   onRun,
   onCancel,
 }: {
   state: TeamState
   simulation: Simulation
-  baselineDps: number
+  hasBaseline: boolean
+  /** DPS of the pinned baseline. */
+  baselineDps?: number
   findChar: (id: string) => any
   onSettings: () => void
-  onOverview: () => void
+  onReport: () => void
   onRun: () => void
   onCancel: () => void
 }) {
@@ -84,7 +88,7 @@ export function CommandBar({
                 : t('cmd.autoMode')}
           </span>
         </button>
-        <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onOverview}>
+        <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onReport}>
           <span>{isStale ? t('cmd.lastDps') : t('cmd.avgDps')}</span>
           <strong>{result ? fmt(result.best.dps) : '—'}</strong>
           {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
@@ -98,7 +102,7 @@ export function CommandBar({
         ) : (
           <button type="button" className="lab-start" onClick={onRun}>
             <Play />
-            {isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
+            {hasBaseline ? t('compare.reoptCompare') : isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
           </button>
         )}
       </div>

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { verifyRuntime, type EngineRuntime, type RuntimeOptions } from './axis.ts'
+import { evaluateScriptWith, type ScriptInfo } from '../simulation/fixed-script.ts'
 import { searchWith } from '../simulation/search.ts'
 import { simulateWith, type SimulationRunner } from '../simulation/runtime.ts'
 
@@ -50,4 +51,15 @@ export async function search(
 ) {
   const runtime = verifyRuntime(runtimeOpts)
   return searchWith(runtime, nativeRunner(runtime, signal), input, signal, onProgress)
+}
+
+export async function evaluateScript(
+  input: any,
+  script: string,
+  info?: ScriptInfo,
+  signal?: AbortSignal,
+  runtimeOpts?: RuntimeOptions,
+) {
+  const runtime = verifyRuntime(runtimeOpts)
+  return evaluateScriptWith(runtime, nativeRunner(runtime, signal), input, script, info, signal)
 }

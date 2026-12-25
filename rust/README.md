@@ -48,6 +48,7 @@ mirror the Go frame states, and `math/rand`'s rngSource is ported bit-for-bit.
 
 ```sh
 bun run build:rust     # cargo release CLI -> .engine/axis-rust (+ wasm if target installed)
+bun run build:rust:wasm # installs wasm32-unknown-unknown via rustup if missing, then requires WASM
 bun run compare:rust   # differential gate vs Go .engine/axis on team 01
 bun run compare:sumeru # all rust/fixtures/sumeru-*.txt fixtures (seed 1, replay logs)
 bun run bench:rust     # native/WASM size and speed vs Go (writes .engine/rust-bench.json)
@@ -55,6 +56,7 @@ bun test test/rust-prototype.test.ts
 (cd rust && cargo test -p axis-data -p axis-gcsl -p axis-core -p axis-kits)
 ```
 
+`bun run start:wasm:rust` uses `build:rust:wasm` before serving the browser build with the Rust WASM engine.
 `compare:rust` compares `version`, `panel`, replay traces and damage logs for
 seeds `1,2,3,42,160`, the UI replay pipeline (`parseSample` actions/hits, hit
 formula deltas, energy and cooldown log streams), and the 160-iteration batch

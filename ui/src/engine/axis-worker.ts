@@ -1,3 +1,4 @@
+import { evaluateScriptWith } from '@lib/simulation/fixed-script.ts'
 import { initialPanelWith } from '@lib/simulation/panel.ts'
 import { searchWith } from '@lib/simulation/search.ts'
 import type { SimulationRunner, WasmRuntime } from '@lib/simulation/runtime.ts'
@@ -159,6 +160,14 @@ async function search(runtime: WasmRuntime, module: WebAssembly.Module, input: a
   }
 }
 
+type RunJob = (runtime: WasmRuntime, input: any, module: WebAssembly.Module, id: number) => Promise<any>
+const jobs: Record<string, RunJob> = {
+  batch: (_runtime, { config, seed }) => run('batch', config, seed),
+  panel: (runtime, input) => initialPanelWith(runtime, run, input),
+  evaluate: (runtime, { input, script, ...info }) => evaluateScriptWith(runtime, run, input, script, info),
+  simulate: (runtime, input, module, id) => search(runtime, module, input, id),
+}
+
 let ready: Promise<WebAssembly.Module>
 self.onmessage = async ({ data: { id, runtime, job, input, module } }) => {
   let compiled: WebAssembly.Module
@@ -169,13 +178,7 @@ self.onmessage = async ({ data: { id, runtime, job, input, module } }) => {
     return
   }
   try {
-    const result =
-      job === 'batch'
-        ? await run('batch', input.config, input.seed)
-        : job === 'panel'
-          ? await initialPanelWith(runtime, run, input)
-          : await search(runtime, compiled, input, id)
-    postMessage({ id, result })
+    postMessage({ id, result: await jobs[job](runtime, input, compiled, id) })
   } catch (err) {
     postMessage({ id, error: err.message })
   }

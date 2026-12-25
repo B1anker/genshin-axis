@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, Loader2, Pencil } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, Loader2, Pencil, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
 import { cn } from '@/lib/utils'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
+import '@/lib/locales/compare'
 
 function MemberPortraitImg({ char }) {
   const [hidden, setHidden] = useState(false)
@@ -32,6 +33,20 @@ export function TeamCards({
   onMove,
   onPanel,
   onRetry,
+  onUpgrade = undefined,
+}: {
+  db: any
+  state: any
+  members: any[]
+  starts: boolean[]
+  panelsState: any
+  panelsExpanded?: boolean
+  onEdit: (slot: number) => void
+  onSwap: (slot: number) => void
+  onMove: (from: number, to: number) => void
+  onPanel: (slot: number) => void
+  onRetry: () => void
+  onUpgrade?: (slot: number) => void
 }) {
   const [dragIdx, setDragIdx] = useState<number | null>(null)
   const [locale] = useLocale()
@@ -227,6 +242,22 @@ export function TeamCards({
                 <ArrowLeftRight className="size-3" />
                 {t('card.swap')}
               </Button>
+              {onUpgrade && (
+                <>
+                  <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    title={t('compare.cardUpgradeAria', { name: c.name })}
+                    aria-label={t('compare.cardUpgradeAria', { name: c.name })}
+                    onClick={() => onUpgrade(i)}
+                    className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-primary"
+                  >
+                    <Sparkles className="size-3" />
+                    {t('compare.cardUpgrade')}
+                  </Button>
+                </>
+              )}
               <Button
                 variant="ghost"
                 size="icon-xs"

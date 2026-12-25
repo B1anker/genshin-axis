@@ -37,7 +37,10 @@ export function useLibrary() {
     },
     updateBaseline(next: any) {
       setBaseline(next)
-      persist('baseline', next)
+      if (persist('baseline', next) || !next) return
+      // Short of space, keep at least the numbers. Loading or retesting the team then needs a new baseline.
+      const { state: _state, ...lean } = next
+      persist('baseline', lean)
     },
     saveBuilds(entries: { id: string; build: any; source?: string }[]) {
       const next = { ...roster }
