@@ -1,6 +1,7 @@
 // Read a dummy-stage recording: hits.tsv from the damage log, field.tsv and
 // casts.tsv from the party list and skill icons.
-//   bun run read:log <video> [--total N] [--actor-total 名字=N] [--out dir]
+// With --team, also attacks.tsv and skills.tsv from an engine replay.
+//   bun run read:log <video> [--total N] [--actor-total 名字=N] [--team file] [--out dir]
 // Setup and limits: docs/recording-log.md
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, extname, join, resolve } from 'node:path'
@@ -8,8 +9,10 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { engineDir } from '../lib/node/axis.ts'
-import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame } from './recording/log.ts'
+import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame, type Run } from './recording/log.ts'
 import { castsTsv, fieldTsv, readHud, type Cast, type HudFrame } from './recording/hud.ts'
+import { attacksTsv, explain, fit, gearCheck, skillsTsv } from './recording/fit.ts'
+import { engine } from './recording/replay.ts'
 
 export function knownNames(aliases: string[] = []) {
   const names = new Map<string, string>([[reactionName, 'reaction']])
@@ -97,6 +100,37 @@ function printField({ party, stretches, casts }: ReturnType<typeof readHud>, sta
     )
 }
 
+async function printFit(run: Run, field: ReturnType<typeof readHud>, replay: ReturnType<typeof engine>, dir: string) {
+  const stray = field.stretches.find((s) => !replay.ids.includes(s.id))
+  if (stray) throw Error(`队伍文件里没有 ${stray.name ?? `第 ${stray.slot} 位`}，请核对 --team`)
+  const log = run.hits.flatMap((h) =>
+    h.time !== null && h.damage !== null && h.id
+      ? { time: h.time, id: h.id, element: h.element, damage: h.damage }
+      : [],
+  )
+  console.log('\n正在用引擎回放，找出普攻和每击的来源…')
+  const result = await fit(log, field.stretches, field.casts, run.start, log.at(-1).time, replay.simulate)
+  const { hits, attacks } = explain(log, result)
+  writeFileSync(join(dir, 'attacks.tsv'), attacksTsv(log, attacks))
+  writeFileSync(join(dir, 'skills.tsv'), skillsTsv(log, hits))
+  const name = (id: string) => run.hits.find((h) => h.id === id)?.name ?? id
+  const count = (status: string) => hits.filter((h) => h.status === status).length
+  console.log(
+    `普攻 ${attacks.length} 次，${log.length} 击中有 ${log.length - count('unmatched')} 击找到来源，其中 ${count('damage')} 击伤害偏差超过两成`,
+  )
+  hits.forEach((h, i) => {
+    if (h.status === 'unmatched')
+      console.log(`没找到来源 ${log[i].time.toFixed(2)}秒 ${name(log[i].id)} ${log[i].damage}`)
+  })
+  for (const s of result.dropped)
+    console.log(`回放中没放出 ${(s.frame / 60).toFixed(2)}秒 ${name(s.id)} ${s.kind}，附近的来源不可靠`)
+  for (const g of gearCheck(log, hits))
+    if (Math.abs(g.ratio - 1) > 0.05)
+      console.log(
+        `配装可能不符 ${name(g.id)}：录像伤害是回放的 ${(g.ratio * 100).toFixed(0)}%（${g.count} 击的中位数）`,
+      )
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -105,6 +139,7 @@ async function main() {
       fps: { type: 'string', default: '10' },
       rows: { type: 'string', default: '10' },
       roi: { type: 'string' },
+      team: { type: 'string' },
       'no-hud': { type: 'boolean', default: false },
       run: { type: 'string' },
       name: { type: 'string', multiple: true },
@@ -115,6 +150,9 @@ async function main() {
   const input = positionals[0]
   if (positionals.length !== 1) throw Error('用法：bun run read:log <录像或 ocr.jsonl> [--total 总伤]')
   if (!existsSync(input)) throw Error('找不到文件 ' + input)
+  if (values.team && values['no-hud']) throw Error('--team 需要站场与施放，不能和 --no-hud 一起用')
+  // Read the gear first: recognition takes minutes, and a bad path should not.
+  const replay = values.team ? engine(values.team) : null
   const known = knownNames(values.name)
   const total = values.total && amount(values.total, '--total')
   const actorTotals = (values['actor-total'] ?? []).map((t) => {
@@ -179,6 +217,10 @@ async function main() {
   if (!checks.length) console.log('未核对总伤。可用 --total 填入木桩显示的总伤')
   if (field?.stretches.length) printField(field, run.start)
   else if (field) console.log('\n没有认出队伍栏，未输出站场与施放。支持的界面见 docs/recording-log.md')
+  if (replay) {
+    if (field?.stretches.length) await printFit(run, field, replay, dir)
+    else console.log('\n没有站场与施放，无法回放。未输出普攻和来源')
+  }
   console.log('\n已写入 ' + dir)
   if (checks.some((c) => !c.ok) || missing) process.exitCode = 2
 }

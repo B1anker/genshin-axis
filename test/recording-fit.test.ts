@@ -1,0 +1,234 @@
+import { describe, test } from 'bun:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
+import {
+  align,
+  attacksTsv,
+  damageGap,
+  explain,
+  fit,
+  gearCheck,
+  script,
+  skillsTsv,
+  type LogHit,
+  type SimHit,
+  type Simulate,
+} from '../scripts/recording/fit.ts'
+import { engine, loadTeam } from '../scripts/recording/replay.ts'
+import { readHud, type Cast, type Stretch } from '../scripts/recording/hud.ts'
+import { knownNames, parseFrames } from '../scripts/read-log.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
+import { nativeRunner } from '../lib/node/engine.ts'
+import { parseSample } from '../lib/sample.ts'
+import { simulateWith } from '../lib/simulation/runtime.ts'
+import { observations } from '../scripts/validation/observations.ts'
+import { cases } from '../scripts/validation/ice.ts'
+
+const stretch = (id: string, pts: number, end: number): Stretch => ({ slot: 1, name: id, id, frame: 0, pts, end })
+const cast = (action: 'E' | 'Q', id: string, pts: number, icon: number | null = null) =>
+  ({
+    action,
+    slot: 1,
+    name: id,
+    id,
+    frame: 0,
+    pts,
+    icon,
+    cooldown: null,
+    status: 'observed',
+    reason: 'cooldown',
+  }) as Cast
+const simHit = (frame: number, damage: number, more: Partial<SimHit> = {}): SimHit => ({
+  frame,
+  sourceFrame: frame,
+  id: 'odette',
+  element: 'cryo',
+  damage,
+  ability: 'Normal 0',
+  tag: 1,
+  crit: false,
+  calc: { cr: 0.5, cd: 1 },
+  ...more,
+})
+const logHit = (time: number, damage: number, id = 'odette'): LogHit => ({ time, id, element: 'cryo', damage })
+
+describe('录像回放的零件', () => {
+  test('脚本按时间排列，没就绪的施放只等半秒', () => {
+    const text = script(
+      [
+        { kind: 'attack', frame: 90, id: 'odette', hit: 0, cut: 1 },
+        { kind: 'E', frame: 60, id: 'odette', icon: 1, hold: true },
+        { kind: 'swap', frame: 60, id: 'odette' },
+      ],
+      'danica',
+    )
+    assert.deepEqual(text.trimEnd().split('\n'), [
+      'active danica;',
+      'wait(60 - f()); odette swap;',
+      'wait(60 - f()); while !.odette.skill.ready && f() < 90 { wait(1); } if .odette.skill.ready { odette skill[hold=1]; }',
+      'wait(90 - f()); odette attack[cut=1];',
+    ])
+  })
+  test('按录像伤害判断暴击，和回放自己的暴击无关', () => {
+    assert.equal(damageGap(200, simHit(0, 100)).crit, true)
+    assert.equal(damageGap(100, simHit(0, 200, { crit: true })).crit, false)
+    // Both tiers are close, or neither is: do not guess.
+    assert.equal(damageGap(105, simHit(0, 100, { calc: { cr: 0.5, cd: 0.1 } })).crit, null)
+    assert.equal(damageGap(140, simHit(0, 100)).crit, null)
+    assert.equal(damageGap(200, simHit(0, 100, { calc: { cr: 0, cd: 1 } })).crit, null)
+    assert.equal(damageGap(100, simHit(0, 100, { id: 'reaction' })), null)
+  })
+  test('对齐时保留多出和缺少的命中，不跨角色配对', () => {
+    const { pairs, costs } = align([logHit(1, 100), logHit(2, 100), logHit(3, 100, 'danica')], [simHit(121, 100)])
+    assert.deepEqual(
+      pairs.map((p) => [p.log, p.sim]).sort((a, b) => a[0] - b[0]),
+      [
+        [0, null],
+        [1, 0],
+        [2, null],
+      ],
+    )
+    assert.ok(costs.get('odette') < 0.4 && costs.get('danica') === 0.35)
+  })
+  test('队伍文件去掉自带手法，并让录像里放出的爆发不受能量限制', () => {
+    const chars = ['danica', 'odette', 'anastasya', 'vodyanitsa'].map((id) => id + ' char lvl=90/90;').join('\n')
+    const { ids, base } = loadTeam(
+      `options swap_delay=6 duration=74;\n${chars}\nactive danica;\nwhile 1 { danica attack; }`,
+      false,
+    )
+    assert.deepEqual(ids, ['danica', 'odette', 'anastasya', 'vodyanitsa'])
+    assert.match(base, /^options ignore_burst_energy=true swap_delay=6 duration=74;/)
+    assert.doesNotMatch(base, /active|attack/)
+    assert.throws(() => loadTeam('hello', false), /axis-team\.txt/)
+  })
+})
+
+// A one-hit attack 10 frames after the press, and a skill 20 after.
+const toy: Simulate = async (text) => {
+  const hits: SimHit[] = []
+  const actions = []
+  for (const line of text.split('\n')) {
+    const frame = +(/wait\((\d+)/.exec(line)?.[1] ?? 0)
+    if (/ attack/.test(line)) {
+      actions.push({ frame, id: 'odette', action: 'attack' })
+      hits.push(simHit(frame + 10, 100, { sourceFrame: frame }))
+    } else if (/hold=1/.test(line)) throw Error('no hold')
+    else if (/ skill;/.test(line)) {
+      actions.push({ frame, id: 'odette', action: 'skill' })
+      hits.push(simHit(frame + 20, 1000, { ability: 'Skill', tag: 4, sourceFrame: frame }))
+    }
+  }
+  return { hits: hits.sort((a, b) => a.frame - b.frame), actions }
+}
+
+test('只给解释不了的命中补普攻，其余如实留空', async () => {
+  const log = [logHit(1.33, 1000), logHit(2, 200), logHit(2.5, 100, 'danica'), logHit(3, 150)]
+  const result = await fit(log, [stretch('odette', 0, 4)], [cast('E', 'odette', 1, 1)], 0, 4, toy)
+  const { hits, attacks } = explain(log, result)
+  assert.deepEqual(
+    attacks.map((a) => [a.frame, a.name, a.hits]),
+    [
+      [110, '普攻 第 1 段', [1]],
+      [170, '普攻 第 1 段', [3]],
+    ],
+  )
+  assert.deepEqual(
+    hits.map((h) => [h.status, h.crit]),
+    [
+      ['matched', false],
+      ['matched', true],
+      ['unmatched', null], // danica is never on the field
+      ['damage', null], // right moment, but the number fits neither tier
+    ],
+  )
+  assert.equal(attacksTsv(log, attacks).split('\n')[1], '1.83\todette\t普攻 第 1 段\t2.00\t200')
+  assert.match(skillsTsv(log, hits).split('\n')[3], /^2\.50\tdanica\tcryo\t100\t\t\tunmatched\t$/)
+})
+
+test('配装不符时伤害的中位偏差会显出来', () => {
+  const log = [1, 2, 3].map((t) => logHit(t, 130))
+  const hits = log.map(() => ({ skill: 'x', crit: false, status: 'damage' as const, ratio: 1.3 }))
+  assert.deepEqual(gearCheck(log, hits), [{ id: 'odette', count: 3, ratio: 1.3 }])
+})
+
+const dir = new URL('../examples/validation/recording/', import.meta.url)
+const read = (name: string) => gunzipSync(readFileSync(new URL(name, dir))).toString()
+
+// The first rotation of the recording, from what stages 1 and 2 read, against
+// the hand-made annotation.
+test('六命冰神原片第一轮：普攻和每击来源与标注一致', async () => {
+  const start = 6.556267
+  const until = 25
+  const rows = JSON.parse(readFileSync(new URL('../../../public/recording.json', dir), 'utf8')).rows
+  const reference = rows.filter((r) => r.ordinal && r.t <= until).sort((a, b) => a.ordinal - b.ordinal)
+  const log: LogHit[] = readFileSync(new URL('hits.tsv', dir), 'utf8')
+    .split('\n')
+    .slice(1, reference.length + 1)
+    .map((l) => l.split('\t'))
+    .map((r) => ({ time: +r[0], id: r[1], element: r[2], damage: +r[3] }))
+  const field = readHud(parseFrames(read('hud.jsonl.gz')).hud, knownNames(), start, start + until)
+  const { ids, simulate } = engine(fileURLToPath(new URL('../../../public/recording-team.json', dir)))
+  assert.deepEqual(ids, ['danica', 'odette', 'anastasya', 'vodyanitsa'])
+  const result = await fit(log, field.stretches, field.casts, start, log.at(-1).time, simulate)
+  const { hits, attacks } = explain(log, result)
+  assert.deepEqual(result.dropped, [])
+
+  const pressed = readFileSync(new URL('actions.tsv', dir), 'utf8')
+    .split('\n')
+    .map((l) => l.split('\t'))
+    .filter((r) => r[5]?.startsWith('普攻') && +r[3] < until)
+  assert.equal(attacks.length, pressed.length)
+  attacks.forEach((a, i) => {
+    assert.ok(Math.abs(a.frame / 60 - +pressed[i][3]) <= 0.12, `${a.frame / 60} ${pressed[i][3]}`)
+    assert.equal(a.name.replace(/\D/g, ''), pressed[i][5].match(/\d/)[0])
+  })
+  hits.forEach((h, i) => {
+    if (!h.skill || !reference[i].skill) return
+    assert.equal(h.skill, reference[i].skill, `${reference[i].t}`)
+    if (h.crit !== null && reference[i].crit !== null) assert.equal(h.crit, reference[i].crit, `${reference[i].t}`)
+  })
+  assert.ok(hits.filter((h) => h.status === 'unmatched').length <= 2)
+}, 60000)
+
+// Another team, video and gear. Nothing in fit.ts was set on this one. Switches
+// and casts come from its hand-written rotation, there is no HUD reading of it.
+test('零命冰神录像前 26 秒：逐击来源与人工标注一致', async () => {
+  const ids = ['anastasya', 'danica', 'odette', 'alyosha']
+  const runtime = verifyRuntime()
+  const config = cases[0].config.replace('options ', 'options ignore_burst_energy=true ')
+  const base = config.slice(0, config.indexOf('wait(')).replace(/active \w+;\n/, '')
+  const replay = async (text: string) => {
+    const sample = parseSample(await simulateWith(runtime, nativeRunner(runtime), 'sample', text, 1))
+    return {
+      hits: sample.hits.map((h) => ({ ...h, element: '', id: h.tag >= 17 && h.tag <= 29 ? 'reaction' : ids[h.index] })),
+      actions: sample.actions.map((a) => ({ ...a, id: ids[a.index] })),
+    }
+  }
+  const until = 26
+  const stretches = [stretch('danica', 0, 0)]
+  const casts: Cast[] = []
+  for (const a of (await replay(config)).actions) {
+    const t = a.frame / 60
+    if (t > until) break
+    if (a.action === 'swap') {
+      stretches.at(-1).end = t - 0.1
+      stretches.push(stretch(a.id, t - 0.1, until))
+    } else if (a.action === 'burst') casts.push(cast('Q', a.id, t))
+    else if (/skill|hold|unseal/.test(a.action) && a.variant !== 'danica_entry')
+      casts.push(cast('E', a.id, t, a.action.startsWith('unseal') ? 2 : 1))
+  }
+  const seen = observations.filter((h) => h.t <= until)
+  const log = seen.map((h) => ({ time: h.t, id: h.id, element: '', damage: h.damage }))
+  const result = await fit(log, stretches, casts, 0, log.at(-1).time, (text, seconds) =>
+    replay(base.replace(/duration=\d+/, 'duration=' + seconds) + text),
+  )
+  let same = 0
+  for (const p of result.pairs) {
+    if (p.log === null || p.sim === null) continue
+    assert.equal(result.replay.hits[p.sim].ability, seen[p.log].ability, `${seen[p.log].t}`)
+    same++
+  }
+  assert.ok(same >= seen.length - 3, `${same} / ${seen.length}`)
+}, 60000)

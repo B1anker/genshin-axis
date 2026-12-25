@@ -100,7 +100,7 @@ bun start
 
 运行 `bun run build:rust` 后用 `bun run validate:field` 检查 Rust 与实机逐击记录。CI 拦截输入漂移和新增退步，`--strict` 还会在已知差异未解决时失败。见[验收范围、首个偏差与达妮卡的独立实验](examples/validation/field/README.md)。
 
-有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4 --total 总伤` 读出每一击的时间、角色和伤害，并与木桩总伤核对，同时列出每名角色的站场时间和战技、爆发的施放时间。需要另装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
+有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4 --total 总伤` 读出每一击的时间、角色和伤害，并与木桩总伤核对，同时列出每名角色的站场时间和战技、爆发的施放时间。加上 `--team axis-team.txt`（计算器导出的配装）还能推算每次普攻，以及每一击来自哪个技能。需要另装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
 
 页面展示仓库中已发布的历史结果。以下离线验证命令默认写入 `.engine/validation/`，使用 `--out <目录>` 可单独保存。命令不会覆盖用户配装、原片或已发布页面。参见[验证入口及已知差异](docs/engine/offline-validation.md)和[原生引擎验收](docs/engine/report.md)。
 
