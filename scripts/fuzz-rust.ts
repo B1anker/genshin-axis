@@ -32,7 +32,8 @@ if (
 }
 
 const goBin = axisExecutable()
-const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
+const rustExe = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
+const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), rustExe)
 if (!existsSync(rustBin)) throw new Error(`missing ${rustBin}; run bun run build:rust`)
 
 // Deterministic mulberry32 PRNG per trial

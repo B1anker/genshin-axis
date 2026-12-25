@@ -1,6 +1,6 @@
 # 在 genshin-axis 上工作
 
-原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责排轴与回放分析，`shared/` 是界面和模拟共用的队伍、配装与战斗规则，`engine/` 是 Go 引擎（默认），`rust/` 是 Rust 移植版。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [docs/engine/README.md](docs/engine/README.md) 与 [rust/README.md](rust/README.md)。
+原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责排轴与回放分析，`shared/` 是界面和模拟共用的队伍、配装与战斗规则，`rust/` 是 Rust 引擎（默认），`engine/` 是 Go 引擎，用来核对 Rust 的结果。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [docs/engine/README.md](docs/engine/README.md) 与 [rust/README.md](rust/README.md)。
 
 ## 代码放在哪里
 

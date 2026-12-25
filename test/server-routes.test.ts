@@ -2,6 +2,8 @@ import { afterAll, test } from 'bun:test'
 import assert from 'node:assert/strict'
 import type { AddressInfo } from 'node:net'
 import { createAppServer } from '../server.ts'
+import { isWasmOnly, optionsFromFlags, servesRustWasm } from '../server/options.ts'
+import type { WasmParts } from '../lib/node/wasm.ts'
 
 const server = createAppServer({ wasmOnly: true })
 await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
@@ -39,4 +41,18 @@ test('unknown paths, inherited object keys and traversal all end in the same 404
   // A WASM-only server never starts a native simulation.
   const json = { 'Content-Type': 'application/json' }
   assert.equal((await get('/simulate', { method: 'POST', headers: json, body: '{}' })).status, 404)
+})
+
+test('each start command picks the engine for the server and for the page', () => {
+  const choose = (line: string, split?: WasmParts) => {
+    const options = optionsFromFlags((name) => line.split(' ').includes('--' + name), split)
+    return [isWasmOnly(options) ? 'browser' : options.engine, servesRustWasm(options) ? 'rust' : 'go']
+  }
+  // [who runs simulations, which WASM the page gets]
+  assert.deepEqual(choose(''), ['rust', 'rust'])
+  assert.deepEqual(choose('--go'), ['go', 'go'])
+  assert.deepEqual(choose('--wasm'), ['browser', 'rust'])
+  assert.deepEqual(choose('--wasm-rust'), ['browser', 'rust'])
+  assert.deepEqual(choose('--wasm --go'), ['browser', 'go'])
+  assert.deepEqual(choose('--wasm-split', {} as WasmParts), ['browser', 'go'])
 })

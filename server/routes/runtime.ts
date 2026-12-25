@@ -2,15 +2,16 @@ import { getPublicRuntimeInfo } from '../../lib/node/axis.ts'
 import { rustWasmAsset, rustWasmRuntime, wasmAsset, wasmRuntime } from '../../lib/node/wasm.ts'
 import type { WasmRuntime } from '../../lib/simulation/runtime.ts'
 import { immutable, type Route } from '../http.ts'
-import { isWasmOnly, type ServerOptions } from '../options.ts'
+import { isWasmOnly, servesRustWasm, type ServerOptions } from '../options.ts'
 
 /** Which engine the page should use, and the engine files themselves. */
 export function runtimeRoutes(options: ServerOptions): Route[] {
-  const { split, wasmRust } = options
+  const { split } = options
+  const rustWasm = servesRustWasm(options)
 
   function readWasmRuntime(): WasmRuntime | undefined {
     try {
-      return wasmRust ? rustWasmRuntime(options) : wasmRuntime(options)
+      return rustWasm ? rustWasmRuntime(options) : wasmRuntime(options)
     } catch {
       /* Optional with a native server. */
     }
@@ -22,7 +23,7 @@ export function runtimeRoutes(options: ServerOptions): Route[] {
     if (isWasmOnly(options)) {
       if (!wasm || (split && split.version !== wasm.version))
         return respond(503, {
-          error: wasmRust ? '请运行 bun run build:rust 并重启服务。' : '请运行 bun run build:wasm 并重启服务。',
+          error: rustWasm ? '请运行 bun run build:rust 并重启服务。' : '请运行 bun run build:wasm 并重启服务。',
         })
       if (split) wasm = { ...wasm, split: true, buildId: split.buildId }
       return respond(200, {
@@ -37,7 +38,12 @@ export function runtimeRoutes(options: ServerOptions): Route[] {
     try {
       info = getPublicRuntimeInfo(options)
     } catch {
-      return respond(503, { error: 'Axis 引擎校验失败，请运行 bun run build:engine 并重启服务。' })
+      return respond(503, {
+        error:
+          options.engine === 'rust'
+            ? 'Rust 引擎校验失败，请运行 bun run build:rust 并重启服务。'
+            : 'Axis 引擎校验失败，请运行 bun run build:engine 并重启服务。',
+      })
     }
     respond(200, { ...info, wasm })
   }

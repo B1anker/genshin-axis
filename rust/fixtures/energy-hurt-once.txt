@@ -1,0 +1,19 @@
+options iteration=1 duration=12 workers=1 swap_delay=12;
+target lvl=90 resist=0.1 pos=0,0 radius=1;
+energy once interval=120 amount=3;
+hurt once interval=180 amount=250,250 element=pyro;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9;
+bennett add weapon="dullblade" refine=1 lvl=70/70;
+bennett add stats hp=4780 atk=311 atk%=0.466 pyro%=0.466 cr=0.5 cd=1.0 er=0.5;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9;
+xingqiu add weapon="dullblade" refine=1 lvl=70/70;
+xingqiu add stats hp=4780 atk=311 atk%=0.466 hydro%=0.466 cr=0.5 cd=1.0 er=0.5;
+
+active bennett;
+bennett skill, attack:3;
+wait(120);
+xingqiu skill, attack:3;
+wait(120);
+bennett burst, attack:2;
