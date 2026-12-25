@@ -1,4 +1,5 @@
-// Read the damage log of a dummy-stage recording into hits.tsv.
+// Read a dummy-stage recording: hits.tsv from the damage log, field.tsv and
+// casts.tsv from the party list and skill icons.
 //   bun run read:log <video> [--total N] [--actor-total 名字=N] [--out dir]
 // Setup and limits: docs/recording-log.md
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
@@ -8,6 +9,7 @@ import { parseArgs } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { engineDir } from '../lib/axis.ts'
 import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame } from './recording/log.ts'
+import { castsTsv, fieldTsv, readHud, type Cast, type HudFrame } from './recording/hud.ts'
 
 export function knownNames(aliases: string[] = []) {
   const names = new Map<string, string>([[reactionName, 'reaction']])
@@ -37,7 +39,12 @@ export function parseFrames(jsonl: string) {
     .split('\n')
     .filter(Boolean)
     .map((l) => JSON.parse(l))
-  return { meta: lines.find((l) => l.type === 'meta'), frames: lines.filter((l) => l.type === 'frame') as RawFrame[] }
+  const frames = lines.filter((l) => l.type === 'frame')
+  return {
+    meta: lines.find((l) => l.type === 'meta'),
+    frames: frames.filter((f) => f.rows) as RawFrame[],
+    hud: frames.filter((f) => f.hud) as HudFrame[],
+  }
 }
 
 async function recognize(video: string, raw: string, args: string[]) {
@@ -45,7 +52,10 @@ async function recognize(video: string, raw: string, args: string[]) {
   const python = process.env.PYTHON || (existsSync(local) ? local : 'python3')
   const script = fileURLToPath(new URL('./recording/ocr.py', import.meta.url))
   const out = openSync(raw, 'w')
-  const child = Bun.spawn([python, script, video, ...args], { stdout: out, stderr: 'inherit' })
+  const child = Bun.spawn([python, script, video, ...args], {
+    stdout: out,
+    stderr: 'inherit',
+  })
   const code = await child.exited
   closeSync(out)
   if (code) throw Error('画面识别失败。依赖安装方法见 docs/recording-log.md')
@@ -60,7 +70,32 @@ const reasons = {
   'unknown-name': '不认识的名字，可用 --name 名字=角色标识 指定',
   'after-gap': '之前可能有整屏命中漏读',
 }
+const unsure: Partial<Record<Cast['reason'], string>> = {
+  'icon-locked': '战技图标变暗，但没进冷却也没换图标，可能只是暂时不能用',
+  'icon-swapped': '战技图标换了一个，但没看到施放时的红圈',
+  'hud-hidden': '界面消失过，但之后没读到爆发冷却',
+  'no-cutscene': '爆发进入冷却，但没有特写，时间为首次读到冷却的时刻',
+}
 const describe = (h: Hit) => `${h.time?.toFixed(2) ?? '?'}秒 ${h.name ?? '?'} ${h.damage ?? '?'}`
+
+function printField({ party, stretches, casts }: ReturnType<typeof readHud>, start: number) {
+  const doubtful = casts.filter((c) => c.status === 'unsure')
+  const more = doubtful.length ? `，另有 ${doubtful.length} 次待核对` : ''
+  console.log(`\n站场 ${stretches.length} 段，施放 ${casts.length - doubtful.length} 次${more}`)
+  party.forEach((name, i) => {
+    const own = stretches.filter((s) => s.slot === i + 1)
+    const seconds = own.reduce((n, s) => n + s.end - s.pts, 0)
+    const count = (action: string) =>
+      casts.filter((c) => c.slot === i + 1 && c.action === action && c.status === 'observed').length
+    console.log(
+      `${i + 1} ${name ?? '没认出名字'}：站场 ${seconds.toFixed(2)} 秒，${own.length} 次，E ${count('E')}，Q ${count('Q')}`,
+    )
+  })
+  for (const c of doubtful)
+    console.log(
+      `待核对 ${(c.pts - start).toFixed(2)}秒 ${c.name ?? c.slot} ${c.action}，录像帧 ${c.frame}：${unsure[c.reason]}`,
+    )
+}
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -70,6 +105,7 @@ async function main() {
       fps: { type: 'string', default: '10' },
       rows: { type: 'string', default: '10' },
       roi: { type: 'string' },
+      'no-hud': { type: 'boolean', default: false },
       run: { type: 'string' },
       name: { type: 'string', multiple: true },
       total: { type: 'string' },
@@ -97,9 +133,10 @@ async function main() {
       '--rows',
       values.rows,
       ...(values.roi ? ['--roi', values.roi] : []),
+      ...(values['no-hud'] ? ['--no-hud'] : []),
     ])
 
-  const { meta, frames } = parseFrames(readFileSync(raw, 'utf8'))
+  const { meta, frames, hud } = parseFrames(readFileSync(raw, 'utf8'))
   const runs = readLog(frames, known)
   if (!runs.length) throw Error('没有读到任何命中。检查战报区域，或用 --roi 指定')
   runs.forEach((r, i) => {
@@ -119,7 +156,17 @@ async function main() {
     }),
   ]
   writeFileSync(join(dir, 'hits.tsv'), hitsTsv(run))
-  writeFileSync(join(dir, 'log.json'), JSON.stringify({ meta, run: pick + 1, checks, ...run }, null, 1) + '\n')
+  // Up to the last hit, so idling after the fight does not count as field time.
+  const lastHit = run.hits.findLast((h) => h.time !== null)?.time
+  const field =
+    hud.length && !values['no-hud'] && run.start !== null && lastHit !== undefined
+      ? readHud(hud, known, run.start, run.start + lastHit)
+      : null
+  if (field?.stretches.length) {
+    writeFileSync(join(dir, 'field.tsv'), fieldTsv(field.stretches, run.start))
+    writeFileSync(join(dir, 'casts.tsv'), castsTsv(field.casts, run.start))
+  }
+  writeFileSync(join(dir, 'log.json'), JSON.stringify({ meta, run: pick + 1, checks, ...run, field }, null, 1) + '\n')
 
   const flagged = run.hits.filter((h) => h.flags.length)
   const missing = run.hits.filter((h) => h.time === null || h.damage === null).length
@@ -130,7 +177,9 @@ async function main() {
   for (const c of checks)
     console.log(`${c.name}合计 ${c.sum}，界面 ${c.total}，差 ${c.diff}：${c.ok ? '相符' : '不符，有漏读或错读'}`)
   if (!checks.length) console.log('未核对总伤。可用 --total 填入木桩显示的总伤')
-  console.log('已写入 ' + dir)
+  if (field?.stretches.length) printField(field, run.start)
+  else if (field) console.log('\n没有认出队伍栏，未输出站场与施放。支持的界面见 docs/recording-log.md')
+  console.log('\n已写入 ' + dir)
   if (checks.some((c) => !c.ok) || missing) process.exitCode = 2
 }
 

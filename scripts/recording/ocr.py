@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Decode a recording and OCR the dummy stage's 近期出伤顺序 panel.
+"""Decode a recording and measure the dummy stage's log panel and the party HUD.
 
-Prints JSON lines: one "meta" object, then one "frame" object per sampled frame
-with the raw text of every row, newest first. Interpreting the text, voting and
-error checks all happen in log.ts. Frames and pts follow the decoded stream, so
-variable frame rate recordings keep their real timestamps.
+Prints JSON lines: one "meta" object, then one "frame" object per decoded frame.
+"rows" holds the raw text of the 近期出伤顺序 rows, newest first, on sampled frames.
+"hud" holds measurements of the party list and skill icons on every frame.
+Interpretation, voting and error checks happen in log.ts and hud.ts. Frames and
+pts follow the decoded stream, so variable frame rate recordings keep their real
+timestamps.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ import sys
 
 import av
 import cv2
+import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 
 ROW = re.compile(r"^\d{1,3}[.:]?\d\d秒")
@@ -100,12 +103,89 @@ def crop_rows(image, x, y, w, pitch, rows):
     return out
 
 
+class Hud:
+    """Measure the PC keyboard HUD. Positions are for 2560 x 1440 and scale with height."""
+
+    # hud.ts counts in frames of about 1/30 s. A 60 fps recording uses every other frame.
+    STEP = 0.025
+    KEYS = [(2497, 368), (2497, 489), (2497, 611), (2497, 733)]
+    SKILL = (2265, 1323)
+    BURST = (2425, 1295)
+
+    def __init__(self, engine: RapidOCR, width: int, height: int):
+        self.engine = engine
+        self.count = 0
+        self.last = None
+        self.scale = height / 1440
+        self.shift = width - 2560 * self.scale
+        yy, xx = np.mgrid[-60:60, -60:60]
+        radius = np.hypot(yy, xx)
+        self.disc = radius <= 38
+
+    def cut(self, image, x0, y0, x1, y1):
+        s = self.scale
+        return image[round(y0 * s) : round(y1 * s), round(self.shift + x0 * s) : round(self.shift + x1 * s)]
+
+    def text(self, crops):
+        found, _ = self.engine.text_recognizer(crops)
+        return [t for t, _ in found]
+
+    def names(self, image):
+        """Text of the four party rows. The active member's name sits further left."""
+        return self.text([self.cut(image, 2150, y - 28, 2356, y + 18) for _, y in self.KEYS])
+
+    def wants(self, pts: float) -> bool:
+        return self.last is None or pts - self.last >= self.STEP
+
+    def measure(self, image, pts: float):
+        index, self.count, self.last = self.count, self.count + 1, pts
+
+        def white(crop, level):
+            return round(float((crop.min(axis=2) > level).mean()), 3)
+
+        # Members in reserve have a white key box. The active member's box is gray.
+        keys = [white(self.cut(image, x - 19, y - 15, x + 19, y + 15), 225) for x, y in self.KEYS]
+        names = [white(self.cut(image, 2160, y - 22, 2352, y + 14), 235) for _, y in self.KEYS]
+        x, y = self.SKILL
+        icon = cv2.resize(self.cut(image, x - 60, y - 60, x + 60, y + 60), (120, 120), interpolation=cv2.INTER_AREA)
+        floor = icon.min(axis=2)
+        dark, bright = np.percentile(floor[self.disc], [45, 93])
+        # Strongest point along each angle, so a ring a pixel off or thinner still counts.
+        polar = cv2.warpPolar(icon, (60, 72), (59.5, 59.5), 60, cv2.WARP_POLAR_LINEAR)[:, 40:53].astype(int)
+        pink = np.median((polar[..., 2] - polar[..., 1]).max(axis=1))
+        # The symbol without its backdrop, so a dimmed copy still matches the bright one.
+        flat = floor.astype(np.float32)
+        flat = cv2.GaussianBlur(flat, (0, 0), 2) - cv2.GaussianBlur(flat, (0, 0), 14)
+        flat[~self.disc] = 0
+        small = cv2.resize(flat[20:100, 20:100], (12, 12), interpolation=cv2.INTER_AREA)
+        small = np.clip(np.round(small / (small.std() + 1e-3) * 2.5 + 8), 0, 15).astype(int)
+        crops = [self.cut(image, x - 46, y - 24, x + 46, y + 24)]
+        x, y = self.BURST
+        if index % 5 == 0:
+            crops.append(self.cut(image, x - 58, y - 30, x + 58, y + 30))
+        skill, *burst = self.text(crops)
+        out = {
+            "keys": keys,
+            "names": names,
+            "contrast": int(bright - dark),
+            "pink": int(pink),
+            "skill": skill,
+            "art": "".join("%x" % v for v in small.ravel()),
+        }
+        if burst:
+            out["burst"] = burst[0]
+        if index % 30 == 0:
+            out["party"] = self.names(image)
+        return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video")
     parser.add_argument("--fps", type=float, default=10, help="sampled frames per second, 0 reads every frame")
     parser.add_argument("--rows", type=int, default=10)
     parser.add_argument("--roi", help="x,y,w,h of the rows in pixels, title excluded")
+    parser.add_argument("--no-hud", action="store_true", help="read the log panel only")
     args = parser.parse_args()
 
     engine = RapidOCR()
@@ -129,20 +209,27 @@ def main() -> None:
             "fps": args.fps,
         }
         print(json.dumps(meta), flush=True)
+        hud = None if args.no_hud else Hud(engine, stream.codec_context.width, stream.codec_context.height)
         due = None
         for index, frame in enumerate(box.decode(stream)):
             pts = frame.time
             if pts is None:
                 raise SystemExit(f"第 {index} 帧没有时间戳")
-            if args.fps > 0:
-                if due is not None and pts < due - 1e-6:
-                    continue
-                due = (pts if due is None or pts - due > 1 / args.fps else due) + 1 / args.fps
-            crops = crop_rows(frame.to_ndarray(format="bgr24"), *panel, args.rows)
-            texts, _ = engine.text_recognizer(crops)
-            rows = [[text, round(float(score), 3)] for text, score in texts]
-            print(json.dumps({"type": "frame", "i": index, "pts": round(pts, 6), "rows": rows}, ensure_ascii=False))
-            if index % 300 < 3:
+            sampled = args.fps <= 0 or due is None or pts >= due - 1e-6
+            measured = hud is not None and hud.wants(pts)
+            if not sampled and not measured:
+                continue
+            image = frame.to_ndarray(format="bgr24")
+            out = {"type": "frame", "i": index, "pts": round(pts, 6)}
+            if sampled:
+                if args.fps > 0:
+                    due = (pts if due is None or pts - due > 1 / args.fps else due) + 1 / args.fps
+                texts, _ = engine.text_recognizer(crop_rows(image, *panel, args.rows))
+                out["rows"] = [[text, round(float(score), 3)] for text, score in texts]
+            if measured:
+                out["hud"] = hud.measure(image, pts)
+            print(json.dumps(out, ensure_ascii=False))
+            if index % 300 == 0:
                 say("已识别到 %.1f 秒" % pts)
 
 
