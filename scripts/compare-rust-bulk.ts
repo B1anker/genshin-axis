@@ -29,7 +29,8 @@ const files = args.flatMap((p) =>
 )
 const goBin = axisExecutable()
 if (!files.length || !Number.isSafeInteger(jobs) || jobs <= 0) throw Error('Expected fixtures and positive --jobs')
-const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
+const rustExe = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
+const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), rustExe)
 if (!existsSync(rustBin)) throw new Error(`missing ${rustBin}; run bun run build:rust`)
 
 const near = (a: number, b: number) =>
