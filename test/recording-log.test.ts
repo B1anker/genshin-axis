@@ -1,6 +1,7 @@
 import { describe, test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { isDeepStrictEqual } from 'node:util'
 import {
   checkTotal,
@@ -143,6 +144,28 @@ describe('real frames of the 73.29 s recording', () => {
     assert.equal(hit(30757).time, null)
     assert.ok(hit(30757).flags.includes('no-time'))
   })
+})
+
+test('the whole 73.29 s recording matches the transcription, except for its one typo', () => {
+  const file = new URL('../examples/validation/recording/log-ocr-full.jsonl.gz', import.meta.url)
+  const { meta, frames } = parseFrames(gunzipSync(readFileSync(file)).toString())
+  assert.deepEqual([meta.width, meta.height, frames.length], [2560, 1440, 803])
+  const [previous, run, ...rest] = readLog(frames, known)
+  // The clip opens on the last ten rows of the attempt before.
+  assert.deepEqual([previous.hits.length, previous.hits.at(-1).time, rest.length], [10, 76.29, 0])
+  const wrong = plain(run.hits).flatMap((h, i) => (isDeepStrictEqual(h, plain(c6)[i]) ? [] : [[h, c6[i].damage]]))
+  // Every frame of the recording shows 484413. The transcription has 484418.
+  assert.deepEqual(wrong, [[[65.61, 'anastasya', 484413, 'cryo'], 484418]])
+  assert.equal(run.hits.length, 253)
+  assert.ok(run.hits.every((h) => !h.flags.length))
+  assert.ok(run.tornFrames > 0)
+  assert.equal(checkTotal(run.hits, 32651700).ok, true)
+  // The transcription lists units for the ice and electro hits only.
+  const aura = (h: { element: string }) => h.element === 'cryo' || h.element === 'electro'
+  assert.deepEqual(
+    run.hits.filter(aura).map((h) => h.units),
+    c6.filter(aura).map((h) => h.units),
+  )
 })
 
 describe('simulated panel', () => {

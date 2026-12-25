@@ -6,12 +6,14 @@
 
 ## 安装
 
-需要 Python 3.10 或更新版本，目前只在 3.13 上跑过。依赖装在 `.engine/ocr`，命令会自动使用这里的 Python，也可以用环境变量 `PYTHON` 另行指定。
+需要 Python 3.9 或更新版本，已在 macOS 的 3.9 和 Linux 的 3.13 上跑过。依赖装在 `.engine/ocr`，命令会自动使用这里的 Python，也可以用环境变量 `PYTHON` 另行指定。
 
 ```sh
 python3 -m venv .engine/ocr
 .engine/ocr/bin/pip install -r scripts/recording/requirements.txt
 ```
+
+macOS 上可能出现 `Class AVFFrameReceiver is implemented in both …` 警告。两个依赖各带一份 FFmpeg 的屏幕采集组件，这里只读文件，用不到它，可以忽略。
 
 Windows 下 Python 位于 `.engine\ocr\Scripts\python.exe`，需要用 `PYTHON` 指定。
 
@@ -50,10 +52,12 @@ bun run read:log 录像.mp4 --total 32651700 --actor-total 达妮卡=283622
 
 ## 已验证与未验证
 
+- [73.29 秒六命冰神原片](../examples/validation/recording/README.md)（2560 × 1440）完整读取，253 击中 252 击与人工抄录一致，没有待核对项。剩下的 65.61 秒一击，录像每一帧都显示 484413，抄录误写为 484418。[全片识别原文](../examples/validation/recording/log-ocr-full.jsonl.gz)保留用于回归测试。
 - 8 张原片截图共 80 行，79 行的角色和伤害与人工抄录一致。唯一读错的一行被白光盖住，2883 读成 2888。[识别原文](../examples/validation/recording/log-ocr.jsonl)保留用于回归测试。
 - 用 253 击和 493 击两份抄录生成带列错位、错字和闪光遮挡的模拟战报，各取 20 个随机种子，每组至少 19 个与抄录完全一致。其余结果都带有待核对标记。每秒只取样 3 到 5 帧时错误明显增多。
 - 按 253 击抄录渲染了一段 79 秒、1280 × 720、带特效线条和白闪的测试视频，从视频到 `hits.tsv` 完整跑一遍，253 击的时间、角色、元素和伤害全部一致，总伤差 164。视频用的是普通中文字体和模糊背景，只能说明流程走通，不能代表实机画面的识别率。
-- **还没有用完整的实机录像验收。** 仓库不含原片。首次使用时请填写总伤，并抽查几击。
+- **实机只验收过这一段录像。** 换用其他分辨率、画质或界面布局时，请填写总伤，并抽查几击。
+- 总伤相符不能保证没有错字。上面那处抄录错误只差 5，核对总伤时同样显示相符。
 
 运行 `bun test test/recording-log.test.ts` 复核，不需要 Python 和录像。
 
