@@ -1,4 +1,4 @@
-import { prepare } from './config.ts'
+import { prepare, validateActionScript } from './config.ts'
 import { plans, refinements } from './planner.ts'
 import { partyShield } from './shields.ts'
 import { startFlags } from '../public/settings.ts'
@@ -284,20 +284,8 @@ export async function searchWith(
   emit('sample', '生成入选手法逐帧时间轴', 0, 1)
   const config = base + best.script + '\n'
   const rawSample = await simulateWith(runtime, run, 'replay', config, extraSeed(4))
-  const sample = readTimeline(rawSample, team, true)
+  const sample = buildReplaySample(rawSample, team, input.duration * 60)
   emit('sample', '生成入选手法逐帧时间轴', 1, 1)
-  const { logs, statMods, decisions: _decisions, ...trace } = rawSample.replay
-  sample.trace = trace
-  const archon = team.findIndex((c) => c.id === 'anastasya')
-  if (archon >= 0) trace.seal = sealMeter(logs ?? rawSample.logs, archon)
-  sample.effects.push(
-    ...effectWindows(
-      { ...rawSample, active: trace.active, logs: logs ?? rawSample.logs, statMods },
-      team,
-      input.duration * 60,
-    ),
-  )
-  sample.effects.sort((a, b) => a.start - b.start)
   const close = !!second && best.dps - second.dps < (2 * Math.hypot(best.sd, second.sd)) / Math.sqrt(input.iterations)
   const ranking = successful.map(({ driver, title, order, dps, sd, kind }) => ({ driver, title, order, dps, sd, kind }))
   const optimization = {
@@ -332,6 +320,99 @@ export async function searchWith(
     close,
     firstPass,
     refined,
+    optimization,
+  }
+}
+
+function buildReplaySample(rawSample: any, team: any[], totalFrames: number) {
+  const sample = readTimeline(rawSample, team, true)
+  const { logs, statMods, decisions: _decisions, ...trace } = rawSample.replay
+  sample.trace = trace
+  const archon = team.findIndex((c) => c.id === 'anastasya')
+  if (archon >= 0) trace.seal = sealMeter(logs ?? rawSample.logs, archon)
+  sample.effects.push(
+    ...effectWindows({ ...rawSample, active: trace.active, logs: logs ?? rawSample.logs, statMods }, team, totalFrames),
+  )
+  sample.effects.sort((a, b) => a.start - b.start)
+  return sample
+}
+
+export async function evaluateScriptWith(
+  runtime: SimulationRuntime,
+  run: SimulationRunner,
+  input: any,
+  script: string,
+  meta: { driver?: string; title?: string; order?: string[]; reason?: string; verified?: boolean } = {},
+  signal?: AbortSignal,
+) {
+  const { team, base } = prepare(input)
+  const safeScript = validateActionScript(
+    script,
+    team.map((c) => c.id),
+  )
+  signal?.throwIfAborted()
+  const firstSeed = input.firstSeed ?? randomSeed()
+  const sampleSeed = BigInt.asUintN(64, BigInt(firstSeed) + BigInt(input.iterations)).toString()
+  const config = base + safeScript + '\n'
+  const data = summary(await simulateWith(runtime, run, 'batch', config, firstSeed))
+  if (data.duration !== input.duration || data.iterations !== input.iterations || !Number.isFinite(data.dps)) {
+    throw Error('未执行完整时长或次数')
+  }
+  if (data.characters.some((c, i) => c.id !== team[i].id)) throw Error('角色顺序不一致')
+  signal?.throwIfAborted()
+  const rawSample = await simulateWith(runtime, run, 'replay', config, sampleSeed)
+  const sample = buildReplaySample(rawSample, team, input.duration * 60)
+
+  const driver =
+    meta.driver && team.some((c) => c.id === meta.driver)
+      ? meta.driver
+      : (data.characters.slice().sort((a, b) => b.field - a.field)[0]?.id ?? team[0].id)
+  const order = Array.isArray(meta.order) && meta.order.length ? meta.order : team.map((c) => c.id)
+  const title = meta.title || '固定手法'
+  const best = {
+    driver,
+    title,
+    order,
+    reason: meta.reason || '沿用固定手法执行控制变量对比。',
+    script: safeScript,
+    kind: 'fixed',
+    ...data,
+  }
+  const ranking = [{ driver, title, order, dps: best.dps, sd: best.sd, kind: 'fixed' }]
+  const optimization = {
+    initialCount: 1,
+    firstSeed,
+    diagnostics: [],
+    reserveGuard: false,
+    adaptive: 0,
+    policy: 0,
+    timed: 0,
+    traced: 1,
+    leaders: 1,
+    initial: {
+      driver,
+      title,
+      sd: best.sd,
+      characters: best.characters.map(({ id, actions, reactions }) => ({ id, actions, reactions })),
+    },
+  }
+  return {
+    version: runtime.version,
+    engine: runtime.engine,
+    engineId: runtime.engineId,
+    engineMode: runtime.mode,
+    buildId: runtime.buildId,
+    sourceVersion: runtime.sourceVersion,
+    best,
+    ranking,
+    failed: [],
+    config,
+    sample,
+    close: false,
+    firstPass: best.dps,
+    refined: 0,
+    fixedScript: true,
+    verified: Boolean(meta.verified),
     optimization,
   }
 }

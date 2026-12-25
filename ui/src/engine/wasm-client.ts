@@ -3,7 +3,7 @@ import { teamParts } from './wasm-parts.ts'
 import { getLocale, translate } from '../lib/i18n'
 import '../lib/locales/audit'
 
-type Job = 'panel' | 'simulate'
+type Job = 'panel' | 'simulate' | 'evaluate'
 type Pending = {
   request: { id: number; job: Job; input: unknown; runtime: WasmRuntime }
   progress?: (data: any) => void
@@ -34,7 +34,8 @@ export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
   }
 
   function select(input: unknown) {
-    const key = runtime.split ? JSON.stringify(teamParts(input)) : ''
+    const teamInput = (input as any)?.input ?? input
+    const key = runtime.split ? JSON.stringify(teamParts(teamInput)) : ''
     if (current?.key !== key) {
       const previous = current
       current = sessions.get(key) ?? { key, pending: new Map() }
@@ -80,7 +81,7 @@ export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
         finish(signal.reason)
         // A synchronous Go call can't receive a cancel message mid-batch.
         // Preserve any independent panel requests across a worker restart.
-        if (job === 'simulate') {
+        if (job === 'simulate' || job === 'evaluate') {
           stop(session)
           try {
             for (const task of session.pending.values()) (session.worker ??= start(session)).postMessage(task.request)
@@ -100,5 +101,6 @@ export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
     panel: (input: unknown, signal: AbortSignal) => request('panel', input, signal),
     simulate: (input: unknown, signal: AbortSignal, progress: Pending['progress']) =>
       request('simulate', input, signal, progress),
+    evaluate: (payload: unknown, signal: AbortSignal) => request('evaluate', payload, signal),
   }
 }

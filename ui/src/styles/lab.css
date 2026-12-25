@@ -198,6 +198,20 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-command-bar {
   border-block: 1px solid var(--lab-rule);
 }
+.lab-compare-wrap {
+  border-bottom: 1px solid var(--lab-rule);
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+}
+.lab-compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: var(--lab-max);
+  margin-inline: auto;
+  padding: 0.45rem var(--lab-gutter);
+}
 .lab-command {
   display: flex;
   align-items: center;

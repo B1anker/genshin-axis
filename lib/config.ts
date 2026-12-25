@@ -199,3 +199,24 @@ export function prepare(input: any) {
   if (travel !== 100) for (const { id } of team) lines.push('set_particle_delay("' + id + '",' + travel + ');')
   return { team, base: lines.join('\n') + '\n\n' }
 }
+
+const forbiddenScriptPattern =
+  /['#]|\/\/|\/\*|\bimport\b|(?:^|[;{}])\s*(?:options|target|hurt|energy|reset|set_particle_delay|set_target_pos|set_player_pos|kill_target)\b|\bchar\s+lvl=|\badd\s+(?:weapon|set|stats)\b/i
+const quotedStringPattern = /"([^"\r\n]*)"/g
+const safePrintLiteral = /^[a-z0-9_ .-]{1,80}$/i
+
+export function validateActionScript(script: unknown, teamIds: string[]) {
+  check(typeof script === 'string', '缺少手法脚本')
+  const trimmed = (script as string).trim()
+  check(trimmed.length > 0 && trimmed.length <= 24000, '手法脚本长度无效')
+  check(!forbiddenScriptPattern.test(trimmed), '手法脚本包含不允许的配置指令')
+  // Allow only simple diagnostic literals emitted by adaptive recovery print(...) statements.
+  const stripped = trimmed.replace(quotedStringPattern, (_, inner) => {
+    check(safePrintLiteral.test(inner), '手法脚本包含不允许的字符串')
+    return '_'
+  })
+  check(!stripped.includes('"'), '手法脚本包含未闭合的字符串')
+  const firstActive = /^active\s+([a-z0-9_]+)\s*;/i.exec(stripped)
+  check(firstActive && teamIds.includes(firstActive[1]), '固定手法的初始站场角色不在当前队伍中')
+  return trimmed
+}

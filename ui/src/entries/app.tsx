@@ -12,16 +12,20 @@ import {
   Film,
   HelpCircle,
   Loader2,
+  Pin,
+  PinOff,
   Play,
   Repeat,
   RotateCcw,
   Save,
+  Scale,
   SlidersHorizontal,
   Sparkles,
   Square,
   Target,
   Upload,
   Wand2,
+  Zap,
 } from 'lucide-react'
 import { createWasmClient } from '@/engine/wasm-client'
 import { cn } from '@/lib/utils'
@@ -53,6 +57,8 @@ import { CharacterEditDialog } from '@/components/calculator/CharacterEditDialog
 import { PanelDetailDialog } from '@/components/calculator/PanelDetailDialog'
 import { ImportDialog } from '@/components/calculator/ImportDialog'
 import { ActionToast, type ToastMessage } from '@/components/common/ActionToast'
+import { UpgradeCompareDialog } from '@/components/calculator/UpgradeCompareDialog'
+import { formatConfigChange } from '@/components/calculator/CompareView'
 import { useTheme } from '@/lib/theme'
 import {
   LanguageSwitcher,
@@ -67,6 +73,13 @@ import {
   useT,
 } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
+import '@/lib/locales/compare'
+import {
+  buildCompareSnapshot,
+  buildSummariesFromState,
+  diffBuilds,
+  type CompareSnapshot,
+} from '../../../lib/compare.ts'
 import { coverage, enablesStellarConduct } from '@public/mechanics.ts'
 import { initial, presets, startFlags, techniques } from '@public/settings.ts'
 import { dec, elementNames, fmt } from '@public/ui.ts'
@@ -97,33 +110,25 @@ function readSession(key, fallback) {
   }
 }
 
-export function makeBaselineSnapshot(result, members, partyLabel, conditionsKey, findChar) {
+export function makeBaselineSnapshot(
+  result,
+  members,
+  partyLabel,
+  conditionsKey,
+  findChar,
+  extra: { team?: any[]; db?: any; state?: any; label?: string; verified?: boolean; fixedScript?: boolean } = {},
+) {
   const b = result.best
-  return {
-    names: translate(getLocale(), 'baseline.name', {
+  const label =
+    extra.label ??
+    translate(getLocale(), 'baseline.name', {
       driver: findChar(b.driver)?.name ?? b.driver,
       party: partyLabel,
-    }),
-    dps: b.dps,
-    total: b.total,
-    q1: b.q1,
-    q3: b.q3,
-    duration: b.duration,
-    bucketFrames: b.bucketFrames,
-    damage: b.damage,
-    characters: b.characters.map((c, idx) => ({
-      id: c.id,
-      name: members[idx]?.name ?? c.id,
-      dps: c.dps,
-      field: c.field,
-      burst: c.actions?.burst ?? 0,
-      reactions: c.reactions,
-    })),
-    conditions: conditionsKey,
-    engine: result.engine,
-    engineId: result.engineId,
-    buildId: result.buildId,
-  }
+    })
+  return buildCompareSnapshot(result, members, partyLabel, conditionsKey, findChar, {
+    ...extra,
+    label,
+  })
 }
 
 export function isLastSimCompatible(cached: any, expectedStateKey: string, expectedBuildId = '') {
@@ -154,6 +159,18 @@ async function fetchPanel(input, signal) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
+    signal,
+  })
+  const data = await response.json()
+  if (!response.ok) throw Error(data.error)
+  return data
+}
+
+async function fetchEvaluate(payload, signal) {
+  const response = await fetch('/evaluate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
     signal,
   })
   const data = await response.json()
@@ -222,7 +239,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   const t = useT()
   useDocumentTitle('page.title.app')
   const [client] = useState(() =>
-    wasm ? createWasmClient(runtime.wasm) : { panel: fetchPanel, simulate: fetchSimulationStream },
+    wasm
+      ? createWasmClient(runtime.wasm)
+      : { panel: fetchPanel, simulate: fetchSimulationStream, evaluate: fetchEvaluate },
   )
   const switchUrl = new URL(location.href)
   if (wasm) switchUrl.searchParams.delete('engine')
@@ -260,7 +279,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
   // Dialogs state
   const [dark, toggleTheme] = useTheme()
-  const [reportTab, setReportTab] = useState('overview')
+  const [reportTab, setReportTab] = useState('compare')
   const [saveOpen, setSaveOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -270,6 +289,8 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   const [swapSlot, setSwapSlot] = useState(null)
   const [editSlot, setEditSlot] = useState(null)
   const [panelSlot, setPanelSlot] = useState(null)
+  const [upgradeSlot, setUpgradeSlot] = useState<number | null>(null)
+  const [reverifying, setReverifying] = useState(false)
 
   const simCtrlRef = useRef(null)
   const findChar = useCallback((id) => db.characters.find((c) => c.id === id), [db.characters])
@@ -324,6 +345,14 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const timer = setTimeout(() => setToast(null), ms)
     return () => clearTimeout(timer)
   }, [toast, toastPaused])
+
+  function persistBaseline(next: CompareSnapshot | null) {
+    if (!next) return persist('baseline', null)
+    if (persist('baseline', next)) return true
+    // Fallback without full state snapshot if browser storage is tight
+    const { state: _state, ...lean } = next
+    return persist('baseline', lean)
+  }
 
   function persist(key, data) {
     try {
@@ -396,6 +425,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         setSimPack({ result: data, members: targetMembers, stateKey: key })
         setSimStatus('idle')
         setSimProgress(null)
+        if (baseline) setReportTab('compare')
         try {
           sessionStorage.setItem(
             store + 'lastSim',
@@ -420,8 +450,126 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         if (simCtrlRef.current === ctrl) simCtrlRef.current = null
       }
     },
-    [client, wasm, findChar, activeBuildId, activeEngineId],
+    [client, wasm, findChar, activeBuildId, activeEngineId, baseline],
   )
+
+  const runFixedCompare = useCallback(
+    async (targetState, baseSnap: CompareSnapshot) => {
+      if (!baseSnap?.script) return runSimulation(targetState)
+      simCtrlRef.current?.abort()
+      const ctrl = (simCtrlRef.current = new AbortController())
+      setSimStatus('running')
+      setSimError('')
+      setSimProgress({
+        stage: 'evaluate',
+        label: t('compare.fixedCompare'),
+        done: 0,
+        total: 1,
+        bestDps: null,
+        elapsedMs: 0,
+      })
+      const targetMembers = targetState.team.map((c) => findChar(c.id))
+      const key = JSON.stringify(targetState)
+      const evalIterations = Math.min(160, Math.max(targetState.iterations ?? 48, baseSnap.iterations ?? 0))
+      const evalInput = {
+        ...targetState,
+        iterations: evalIterations,
+        ...(baseSnap.firstSeed != null ? { firstSeed: baseSnap.firstSeed } : {}),
+      }
+      try {
+        const data = await client.evaluate(
+          {
+            input: evalInput,
+            script: baseSnap.script,
+            driver: baseSnap.driver,
+            title: baseSnap.rotationTitle,
+            verified: true,
+          },
+          ctrl.signal,
+        )
+        if (ctrl.signal.aborted) return
+        setSimPack({ result: data, members: targetMembers, stateKey: key })
+        setSimStatus('idle')
+        setSimProgress(null)
+        setReportTab('compare')
+        if (wasm) setPanelsRequested(true)
+      } catch (e) {
+        if (!ctrl.signal.aborted) {
+          setSimStatus('error')
+          setSimError(e.message)
+          setSimProgress(null)
+        }
+      } finally {
+        if (simCtrlRef.current === ctrl) simCtrlRef.current = null
+      }
+    },
+    [client, wasm, findChar, runSimulation, t],
+  )
+
+  const handleReverifyComparison = useCallback(async () => {
+    if (!baseline?.script || !baseline?.state || !simPack?.result?.best?.script) return
+    simCtrlRef.current?.abort()
+    const ctrl = (simCtrlRef.current = new AbortController())
+    setReverifying(true)
+    setSimError('')
+    try {
+      const stateA = { ...baseline.state, iterations: 160 }
+      delete stateA.firstSeed
+      const stateB = { ...stateRef.current, iterations: 160 }
+      delete stateB.firstSeed
+
+      const [resA, resB] = await Promise.all([
+        client.evaluate(
+          {
+            input: stateA,
+            script: baseline.script,
+            driver: baseline.driver,
+            title: baseline.rotationTitle,
+            verified: true,
+          },
+          ctrl.signal,
+        ),
+        client.evaluate(
+          {
+            input: stateB,
+            script: simPack.result.best.script,
+            driver: simPack.result.best.driver,
+            title: simPack.result.best.title,
+            order: simPack.result.best.order,
+            verified: true,
+          },
+          ctrl.signal,
+        ),
+      ])
+      if (ctrl.signal.aborted) return
+      const membersA = stateA.team.map((c: any) => findChar(c.id))
+      const partyA = membersA.map((m: any) => m?.name ?? '').join(' / ')
+      const nextBaseline = makeBaselineSnapshot(resA, membersA, partyA, baseline.conditions, findChar, {
+        team: stateA.team,
+        db,
+        state: baseline.state,
+        label: baseline.names,
+        verified: true,
+        fixedScript: baseline.fixedScript,
+      })
+      setBaseline(nextBaseline)
+      persistBaseline(nextBaseline)
+      setSimPack({
+        result: { ...resB, verified: true, fixedScript: simPack.result.fixedScript },
+        members: stateB.team.map((c: any) => findChar(c.id)),
+        stateKey: JSON.stringify(stateRef.current),
+      })
+      setSimStatus('idle')
+      showToast(t('compare.toastReverified'))
+    } catch (e: any) {
+      if (!ctrl.signal.aborted) {
+        setSimError(e.message || t('app.simFailed'))
+      }
+    } finally {
+      if (simCtrlRef.current === ctrl) simCtrlRef.current = null
+      setReverifying(false)
+    }
+  }, [baseline, simPack, client, findChar, db, t])
 
   function cancelSimulation() {
     if (!simCtrlRef.current) return
@@ -548,6 +696,31 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     [result, resultMembers],
   )
   const isStale = Boolean(result) && (simStatus === 'dirty' || simPack?.stateKey !== stateKey)
+
+  const currentSnapshot = useMemo(() => {
+    if (!result) return null
+    const labelParty = resultMembers.map((c) => c.name).join(' / ')
+    return makeBaselineSnapshot(result, resultMembers, labelParty, conditionsKey, findChar, {
+      team: !isStale ? state.team : undefined,
+      db,
+      state: !isStale ? state : undefined,
+      verified: Boolean(result.verified),
+      fixedScript: Boolean(result.fixedScript),
+    })
+  }, [result, resultMembers, conditionsKey, findChar, isStale, state, db])
+
+  const canFixedCompare = useMemo(() => {
+    if (!baseline?.script || !Array.isArray(baseline.characters) || baseline.characters.length !== 4) return false
+    const aIds = new Set(baseline.characters.map((c: any) => c.id))
+    return state.team.every((m: any) => aIds.has(m.id))
+  }, [baseline, state.team])
+
+  const pendingChangesSummary = useMemo(() => {
+    if (!baseline?.builds) return []
+    const curBuilds = buildSummariesFromState(state.team, members, db)
+    if (!curBuilds) return []
+    return diffBuilds(baseline.builds, curBuilds)
+  }, [baseline, state.team, members, db])
 
   // Team mechanics tags
   const mechanicsInfo = useMemo(() => {
@@ -837,6 +1010,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 setPanelsRequested(true)
                 setPanelRefreshNonce((n) => n + 1)
               }}
+              onUpgrade={(slot) => {
+                setPanelsRequested(true)
+                setUpgradeSlot(slot)
+              }}
             />
 
             {/* Team Mechanics */}
@@ -970,7 +1147,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 className="lab-dps"
                 disabled={!result}
                 title={t('cmd.viewContrib')}
-                onClick={() => setReportTab('overview')}
+                onClick={() => setReportTab('compare')}
               >
                 <span>{isStale ? t('cmd.lastDps') : t('cmd.avgDps')}</span>
                 <strong>{result ? fmt(result.best.dps) : '—'}</strong>
@@ -1004,8 +1181,130 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               ) : (
                 <button type="button" className="lab-start" onClick={() => runSimulation(state)}>
                   <Play />
-                  {isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
+                  {baseline ? t('compare.reoptCompare') : isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
                 </button>
+              )}
+            </div>
+          </div>
+
+          {/* Compare-first A / B Strip */}
+          <div className="lab-compare-wrap">
+            <div className="lab-compare-bar">
+              {baseline ? (
+                <>
+                  <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                    <Badge variant="secondary" className="shrink-0 gap-1 font-semibold text-primary">
+                      <Scale className="size-3" />
+                      {t('compare.baselineLabel')}
+                    </Badge>
+                    <strong className="tabular-nums text-sm text-foreground">{fmt(baseline.dps)} DPS</strong>
+                    <span className="truncate text-muted-foreground max-w-[20rem]" title={baseline.names}>
+                      {baseline.names}
+                    </span>
+                    {pendingChangesSummary.length > 0 ? (
+                      <div className="flex flex-wrap items-center gap-1">
+                        {pendingChangesSummary.slice(0, 3).map((item) =>
+                          item.changes.slice(0, 2).map((chg, idx) => (
+                            <span
+                              key={`${item.charId}-${idx}`}
+                              className="inline-flex items-center gap-1 rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-1.5 py-0.5 text-[0.6875rem] text-primary"
+                            >
+                              <b>{item.charName}</b>
+                              <span>{formatConfigChange(chg, t)}</span>
+                            </span>
+                          )),
+                        )}
+                      </div>
+                    ) : (
+                      isStale && (
+                        <span className="text-[0.6875rem] text-muted-foreground">{t('compare.pendingDiff')}</span>
+                      )
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    {canFixedCompare && (
+                      <Button
+                        size="xs"
+                        variant={isStale ? 'default' : 'outline'}
+                        disabled={simStatus === 'running' || reverifying}
+                        title={t('compare.fixedCompareTitle')}
+                        onClick={() => runFixedCompare(state, baseline)}
+                      >
+                        <Zap className="size-3" />
+                        {t('compare.fixedCompare')}
+                      </Button>
+                    )}
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      disabled={simStatus === 'running' || reverifying}
+                      onClick={() => setUpgradeSlot(0)}
+                    >
+                      <Sparkles className="size-3" />
+                      {t('compare.upgradeBtn')}
+                    </Button>
+                    {baseline.state && (
+                      <Button
+                        size="xs"
+                        variant="ghost"
+                        disabled={simStatus === 'running' || reverifying}
+                        onClick={() => {
+                          commitChange(structuredClone(baseline.state), false, t('compare.toastLoadedA'))
+                        }}
+                      >
+                        <RotateCcw className="size-3" />
+                        {t('compare.loadA')}
+                      </Button>
+                    )}
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      disabled={reverifying}
+                      onClick={() => {
+                        setBaseline(null)
+                        persistBaseline(null)
+                      }}
+                      className="text-muted-foreground hover:text-destructive"
+                    >
+                      <PinOff className="size-3" />
+                      {t('compare.unpinA')}
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex min-w-0 flex-1 items-center gap-2 text-xs text-muted-foreground">
+                    <Scale className="size-3.5 shrink-0 text-primary" />
+                    <span className="truncate">{t('compare.emptyTitle')}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    {result && !isStale && currentSnapshot && (
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        disabled={simStatus === 'running'}
+                        onClick={() => {
+                          setBaseline(currentSnapshot)
+                          persistBaseline(currentSnapshot)
+                          setReportTab('compare')
+                          showToast(t('compare.toastPinnedA'))
+                        }}
+                      >
+                        <Pin className="size-3" />
+                        {t('compare.pinAsA')}
+                      </Button>
+                    )}
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      disabled={simStatus === 'running'}
+                      onClick={() => setUpgradeSlot(0)}
+                    >
+                      <Sparkles className="size-3" />
+                      {t('compare.upgradeBtn')}
+                    </Button>
+                  </div>
+                </>
               )}
             </div>
           </div>
@@ -1073,19 +1372,52 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 data={result}
                 chars={resultMembers}
                 baseline={baseline}
+                currentSnapshot={currentSnapshot}
                 onToggleBaseline={() => {
                   if (baseline) {
                     setBaseline(null)
-                    persist('baseline', null)
+                    persistBaseline(null)
                     showToast(t('toast.unpinnedBaseline'))
-                  } else {
-                    const resultLabel = resultMembers.map((c) => c.name).join(' / ')
-                    const next = makeBaselineSnapshot(result, resultMembers, resultLabel, conditionsKey, findChar)
-                    setBaseline(next)
-                    persist('baseline', next)
-                    showToast(t('toast.pinnedBaseline', { name: next.names }))
+                  } else if (currentSnapshot) {
+                    setBaseline(currentSnapshot)
+                    persistBaseline(currentSnapshot)
+                    showToast(t('toast.pinnedBaseline', { name: currentSnapshot.names }))
                   }
                 }}
+                onPinBaseline={() => {
+                  if (!currentSnapshot) return
+                  setBaseline(currentSnapshot)
+                  persistBaseline(currentSnapshot)
+                  showToast(t('compare.toastPinnedA'))
+                }}
+                onClearBaseline={() => {
+                  setBaseline(null)
+                  persistBaseline(null)
+                  showToast(t('toast.unpinnedBaseline'))
+                }}
+                onLoadBaseline={
+                  baseline?.state
+                    ? () => commitChange(structuredClone(baseline.state), false, t('compare.toastLoadedA'))
+                    : null
+                }
+                onSwapAB={
+                  baseline?.state && currentSnapshot?.state
+                    ? () => {
+                        const prevA = baseline
+                        const nextA = currentSnapshot
+                        setBaseline(nextA)
+                        persistBaseline(nextA)
+                        commitChange(structuredClone(prevA.state), true, t('compare.toastSwapped'))
+                      }
+                    : null
+                }
+                onReverify={
+                  baseline?.script && baseline?.state && result?.best?.script && !isStale
+                    ? handleReverifyComparison
+                    : null
+                }
+                reverifying={reverifying}
+                onOpenUpgrade={() => setUpgradeSlot(0)}
               />
             </div>
           )}
@@ -1123,7 +1455,13 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           onSave={(name, mode) => {
             const snap =
               !isStale && result
-                ? makeBaselineSnapshot(result, resultMembers, partyLabel, conditionsKey, findChar)
+                ? makeBaselineSnapshot(result, resultMembers, partyLabel, conditionsKey, findChar, {
+                    team: state.team,
+                    db,
+                    state,
+                    verified: Boolean(result.verified),
+                    fixedScript: Boolean(result.fixedScript),
+                  })
                 : null
             const entry = {
               name,
@@ -1170,7 +1508,8 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           onPinBaseline={(item) => {
             const next = item.summary ?? { names: item.name, dps: item.dps }
             setBaseline(next)
-            persist('baseline', next)
+            persistBaseline(next)
+            setReportTab('compare')
             showToast(t('toast.pinnedBaseline', { name: item.name }))
           }}
           onImportArchives={(entries) => {
@@ -1279,6 +1618,34 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           onRedo={handleRedo}
           onDismiss={() => setToast(null)}
           onPauseChange={setToastPaused}
+        />
+
+        <UpgradeCompareDialog
+          open={upgradeSlot !== null}
+          onOpenChange={(isOpen) => !isOpen && setUpgradeSlot(null)}
+          initialSlot={upgradeSlot ?? 0}
+          state={state}
+          db={db}
+          currentResult={!isStale ? result : null}
+          conditionsKey={conditionsKey}
+          runEvaluate={client.evaluate}
+          runSimulate={client.simulate}
+          onApplyVariant={(nextTeam, label) => {
+            commitChange({ ...state, team: nextTeam }, true, t('upgrade.toastApplied', { label }))
+          }}
+          onInspectDiff={(baseSnap, variantResult, variantState, variantMembers) => {
+            setBaseline(baseSnap)
+            persistBaseline(baseSnap)
+            const key = JSON.stringify(variantState)
+            setUndoStack((prev) => [...prev.slice(-19), state])
+            setRedoStack([])
+            setState(variantState)
+            persist('current', variantState)
+            setSimPack({ result: variantResult, members: variantMembers, stateKey: key })
+            setSimStatus('idle')
+            setSimError('')
+            setReportTab('compare')
+          }}
         />
       </div>
     </TooltipProvider>

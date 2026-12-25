@@ -65,7 +65,7 @@ export function buildMetrics(pieces) {
 
 export function extractSubstatRolls(pieces) {
   const { subTotals } = buildMetrics(pieces)
-  const out = {}
+  const out: Record<string, number> = {}
   for (const k of subOptions) {
     out[k] = subTotals[k] ? Math.round(subTotals[k] / rollValues[k]) : 0
   }
@@ -153,7 +153,7 @@ export function suggestedRollsForChar(charMeta, mains, targetRolls = 24, db) {
   const sample = defaultBuild(charMeta, db)
   const baseRolls = extractSubstatRolls(sample.pieces)
   const effective = ['cr', 'cd', 'er', 'em', 'atk%', 'hp%', 'def%']
-  const weighted = effective.map((k) => [k, baseRolls[k] || 0]).filter(([, n]) => n > 0)
+  const weighted = effective.map((k): [string, number] => [k, baseRolls[k] || 0]).filter(([, n]) => n > 0)
   const sum = weighted.reduce((acc, [, n]) => acc + n, 0) || 1
   const out = Object.fromEntries(subOptions.map((k) => [k, 0]))
   let assigned = 0

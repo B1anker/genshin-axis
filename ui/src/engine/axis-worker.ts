@@ -1,4 +1,4 @@
-import { initialPanelWith, searchWith, type SimulationRunner } from '../../../lib/simulation.ts'
+import { evaluateScriptWith, initialPanelWith, searchWith, type SimulationRunner } from '../../../lib/simulation.ts'
 import type { WasmRuntime } from '../../../lib/wasm.ts'
 import { compileTeam } from './wasm-parts.ts'
 import formulas from '../../../lib/active-formulas.ts'
@@ -176,7 +176,15 @@ self.onmessage = async ({ data: { id, runtime, job, input, module } }) => {
         ? await run('batch', input.config, input.seed)
         : job === 'panel'
           ? await initialPanelWith(runtime, run, input)
-          : await search(runtime, compiled, input, id)
+          : job === 'evaluate'
+            ? await evaluateScriptWith(runtime, run, input.input, input.script, {
+                driver: input.driver,
+                title: input.title,
+                order: input.order,
+                reason: input.reason,
+                verified: input.verified,
+              })
+            : await search(runtime, compiled, input, id)
     postMessage({ id, result })
   } catch (err) {
     postMessage({ id, error: err.message })
