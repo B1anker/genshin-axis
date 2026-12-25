@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getPublicRuntimeInfo, verifyRuntime, type RuntimeOptions } from './lib/axis.ts'
 import { acceptsBrotli, rustWasmAsset, rustWasmRuntime, wasmAsset, wasmRuntime, type WasmParts } from './lib/wasm.ts'
-import { search } from './lib/engine.ts'
+import { evaluateScript, search } from './lib/engine.ts'
 import { createPanelCache } from './lib/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
 import { loadEquipment, splitEquipment } from './lib/equipment.ts'
@@ -75,6 +75,27 @@ export function createAppServer(
     { run: (input: any, signal?: AbortSignal) => Promise<any>; active: number; max: number }
   >([
     ['/simulate', { run: (input, signal) => search(input, signal, undefined, runtimeOpts), active: 0, max: 2 }],
+    [
+      '/evaluate',
+      {
+        run: (payload, signal) =>
+          evaluateScript(
+            payload?.input,
+            payload?.script,
+            {
+              driver: payload?.driver,
+              title: payload?.title,
+              order: payload?.order,
+              reason: payload?.reason,
+              verified: payload?.verified,
+            },
+            signal,
+            runtimeOpts,
+          ),
+        active: 0,
+        max: 4,
+      },
+    ],
     ['/panel', { run: cachedPanel, active: 0, max: 4 }],
   ])
 
@@ -289,9 +310,10 @@ export function createAppServer(
     try {
       let body = ''
       req.setEncoding('utf8')
+      const maxBody = path === '/evaluate' ? 80000 : 48000
       for await (const chunk of req) {
         body += chunk
-        if (body.length > 48000) return respond(413, { error: '提交配置过大' })
+        if (body.length > maxBody) return respond(413, { error: '提交配置过大' })
       }
       const parsed = JSON.parse(body)
       if (path === '/simulate' && (req.headers.accept || '').includes('text/event-stream')) {
