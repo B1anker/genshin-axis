@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import labels from '../engine/tools/catalog/zh.json' with { type: 'json' }
-import { extraCharacters } from '../public/roster.ts'
+import { extraCharacters } from '../shared/team/roster.ts'
 
 // Ordered Chinese names pin the public ID list, including legacy save order.
 const tables = JSON.parse(

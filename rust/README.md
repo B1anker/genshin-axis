@@ -34,7 +34,7 @@ source DPS and empty source maps for inactive teammates.
 | `axis-gcsl` | Config lexer/parser and the synchronous gcsl interpreter (host trait) |
 | `axis-data` | `build.rs` static tables from `pkg/catalog` + kit multipliers (`gen_talents.py`) |
 | `axis-core` | Frame loop, tasks/events/modifiers, damage, reactions, hitlag/ICD, energy, stats, UI log streams and trace output |
-| `axis-kits` | Prototype characters, weapons and artifact sets, plus shared `run_mode` API |
+| `axis-kits` | Characters, weapons and artifact sets, plus shared `run_mode` API. `roster.rs` has one row per character: burst energy, attack hits, the talents C3 and C5 raise, and the kit |
 | `axis-cli` | `axis-rust` binary: `version`, `panel`, `batch`, `sample`, `replay` |
 | `axis-wasm` | Dependency-free wasm ABI (`axis_alloc`, `axis_run`, result buffer accessors) |
 

@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { recoveryOptions, retryAttack, leaveTurn, awaitPickup, lastChance } from '../lib/adaptive.ts'
 
 // Use the planner's generated guards verbatim. A guaranteed or excluded

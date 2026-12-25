@@ -1,7 +1,15 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { axisExecutable, engineDir, fingerprint, hashFile, moduleDir, sourceHash, verifyRuntime } from '../lib/axis.ts'
+import {
+  axisExecutable,
+  engineDir,
+  fingerprint,
+  hashFile,
+  moduleDir,
+  sourceHash,
+  verifyRuntime,
+} from '../lib/node/axis.ts'
 
 const env = { ...process.env, GOWORK: 'off', GOFLAGS: '' }
 const goVersion = execFileSync('go', ['version'], { cwd: moduleDir, env, encoding: 'utf8' }).trim()

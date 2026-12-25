@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseSample } from '../lib/sample.ts'
-import { damageFormula } from '../public/hit-formula.ts'
+import { damageFormula } from '../shared/combat/hit-formula.ts'
 
 // Both test-only harnesses seed the status normally granted by Xianyun's burst.
 // Neither changes production input parsing or bypasses the airborne check.

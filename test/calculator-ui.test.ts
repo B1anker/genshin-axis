@@ -5,15 +5,11 @@ import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { build } from '../public/builds.ts'
-import { coverage } from '../public/mechanics.ts'
-import { initial, presets, startFlags } from '../public/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { coverage } from '../shared/team/mechanics.ts'
+import { initial, presets, startFlags } from '../shared/team/settings.ts'
 import { isValidCharacterLevel, prepare } from '../lib/config.ts'
-import {
-  makeSlotDraft,
-  toMemberBuild,
-  validateSlotDraft,
-} from '../ui/src/components/calculator/CharacterEditDialog.tsx'
+import { makeSlotDraft, toMemberBuild, validateSlotDraft } from '../ui/src/components/calculator/member-draft.ts'
 import { validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
 import { InputNumber } from '../ui/src/components/ui/input-number.tsx'
 import {
@@ -28,24 +24,22 @@ import {
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
+import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
+import { frostLayout } from '../ui/src/components/timeline/frost.ts'
+import { hitsMatchingEffect, matchHitEffects } from '../ui/src/components/timeline/hit-effects.ts'
 import {
-  TimelineView,
   computeRowCoverage,
   describeRowScope,
   filterUnpinnedRows,
-  hitsMatchingEffect,
-  matchHitEffects,
   pickSpanJumpFrame,
   summarizeRowDetail,
-} from '../ui/src/components/calculator/TimelineView.tsx'
+} from '../ui/src/components/timeline/rows.ts'
 import {
   MIN_SPAN_FRAMES,
   classifyWheelGesture,
-  computeDamageStack,
-  frostLayout,
   panViewport,
   zoomViewport,
-} from '../ui/src/components/calculator/PixiTimeline.tsx'
+} from '../ui/src/components/timeline/viewport.ts'
 
 const character = (id: string) => catalog.characters.find((c) => c.id === id)
 const party = presets['冰神双冰双雷'].map(character)
@@ -543,14 +537,6 @@ test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within s
   const maxOut = zoomViewport(600, 2400, total, 5000, 0.5)
   assert.equal(maxOut.span, total)
   assert.equal(maxOut.start, 0)
-
-  // Damage track height stays fixed across zoom levels even as vertical stacking depth grows
-  const denseHits = Array.from({ length: 20 }, (_, i) => ({ frame: 600 + i * 2, data: [{}] }))
-  const zoomedInStack = computeDamageStack(denseHits, 120, 800, 64)
-  const zoomedOutStack = computeDamageStack(denseHits, 3600, 800, 64)
-  assert.ok(zoomedOutStack.depth > zoomedInStack.depth)
-  assert.equal(zoomedInStack.height, 64)
-  assert.equal(zoomedOutStack.height, 64)
 })
 
 test('classifyWheelGesture keeps vertical scroll on canvas while supporting ruler/pinch zoom and horizontal pan', () => {

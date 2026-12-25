@@ -7,7 +7,7 @@ import { cases as danica } from '../scripts/validation/danica.ts'
 import { cases as swirl } from '../scripts/validation/swirl.ts'
 import { historicalObserver } from './historical-observer.ts'
 import { fixtureBuilds, observeVideo, traceVideo } from '../scripts/validate-video.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 
 const close = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) < tol, a + ' vs ' + b)
 const replay = (c) => observeVideo({ seed: data.seed + 2, warmupFrames: 0, ...c }, historicalObserver())

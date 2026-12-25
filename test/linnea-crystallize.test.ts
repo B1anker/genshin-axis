@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { replayTrace } from '../scripts/validation/probe.ts'
 import { parseSample } from '../lib/sample.ts'
 

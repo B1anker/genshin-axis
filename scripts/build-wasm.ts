@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
-import { engineDir, fingerprint, hashFile, moduleDir, sourceHash } from '../lib/axis.ts'
+import { engineDir, fingerprint, hashFile, moduleDir, sourceHash } from '../lib/node/axis.ts'
 
 const env = { ...process.env, GOWORK: 'off', GOFLAGS: '', GOOS: 'js', GOARCH: 'wasm', CGO_ENABLED: '0' }
 const go = (...args: string[]) => execFileSync('go', args, { cwd: moduleDir, env, encoding: 'utf8' }).trim()

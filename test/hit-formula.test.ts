@@ -1,14 +1,16 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
-import { damageFormula } from '../public/hit-formula.ts'
-import { formulaHtml, formulaPreview } from '../public/formula-view.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { damageFormula } from '../shared/combat/hit-formula.ts'
+import { createElement } from 'react'
+import { renderExpanded, textOf } from './helpers/render.ts'
+import { FormulaPanel, FormulaPreviewLine } from '../ui/src/components/common/FormulaPanel.tsx'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { parseSample } from '../lib/sample.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { traceVideo } from '../scripts/validate-video.ts'
 
 function replay(preset: string, { ids, title, count = 1 }: { ids?: string[]; title?: string; count?: number } = {}) {
@@ -32,7 +34,7 @@ function replay(preset: string, { ids, title, count = 1 }: { ids?: string[]; tit
     assert.equal(f.status, 'match', JSON.stringify([h.frame, h.ability, f.limits, f.differences]))
     assert.ok(Math.abs(f.delta) < 1e-7)
     assert.match(f.raw, /^=[\d.()eE +*/-]+$/)
-    assert.doesNotMatch(formulaHtml(f), /NaN|undefined|Infinity/)
+    assert.doesNotMatch(textOf(FormulaPanel, { hit: h, names }), /NaN|undefined|Infinity/)
   }
   return { names, hits }
 }
@@ -59,7 +61,7 @@ test('Odette uses the actual capped talents, field, EM and hit crit, separately 
     ),
   )
   assert.match(f.raw, /0.558050235/)
-  assert.match(formulaPreview(star, names, true), /查看公式/)
+  assert.match(textOf(FormulaPreviewLine, { hit: star, names, onDetail() {} }), /查看公式/)
   assert.doesNotMatch(damageFormula(ice, names).symbolic, /辉域倍率|星反应/)
   const otherCrit = damageFormula({ ...star, crit: !star.crit }, names)
   assert.equal(otherCrit.status, 'mismatch')
@@ -75,7 +77,7 @@ test('Odette uses the actual capped talents, field, EM and hit crit, separately 
   const unavailable = damageFormula(missing, names)
   assert.equal(unavailable.status, 'missing')
   assert.equal(unavailable.raw, undefined)
-  assert.doesNotMatch(formulaHtml(unavailable), /NaN|undefined|复制算式/)
+  assert.doesNotMatch(textOf(FormulaPanel, { hit: missing, names }), /NaN|undefined|复制算式/)
 })
 
 test('the shared reaction recomputes each critical hit before weighting and applies enemy resistance just once', () => {
@@ -91,9 +93,9 @@ test('the shared reaction recomputes each critical hit before weighting and appl
     assert.equal(f.steps.filter((s) => s.details).length, hit.contributors.length)
     assert.equal(f.steps.filter((s) => s.label === '抗性系数').length, 1)
     assert.doesNotMatch(f.symbolic, /暴击系数/)
-    const missing = damageFormula({ ...hit, contributors: undefined }, names)
-    assert.equal(missing.status, 'partial')
-    assert.match(formulaHtml(missing), /从引擎的加权伤害开始复算/)
+    const missing = { ...hit, contributors: undefined }
+    assert.equal(damageFormula(missing, names).status, 'partial')
+    assert.match(textOf(FormulaPanel, { hit: missing, names }), /从引擎的加权伤害开始复算/)
   }
 })
 
@@ -134,7 +136,10 @@ test('piecewise resistance, zero damage, missing records, escaping and a changed
     assert.equal(f.value, changed.value)
     assert.equal(damageFormula({ ...hit, damage: 0, calc: { ...hit.calc, damage_grp_mult: 0 } }).value, 0)
   }
-  const missing = damageFormula({ tag: 4, element: '<script>', damage: 10 })
-  assert.equal(missing.status, 'missing')
-  assert.doesNotMatch(formulaHtml(missing), /<script>|NaN|undefined/)
+  const missing = { tag: 4, element: '<script>', damage: 10 }
+  assert.equal(damageFormula(missing).status, 'missing')
+  assert.doesNotMatch(
+    renderExpanded(createElement(FormulaPanel, { hit: missing, names: [] })),
+    /<script>|NaN|undefined/,
+  )
 })

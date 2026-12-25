@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { dec, fmt } from '@public/ui.ts'
+import { dec, fmt } from '@shared/format.ts'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 
 export const compactName = (name) => (name ?? '').replace(' (', '（').replace('元素)', '）')

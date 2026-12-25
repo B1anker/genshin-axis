@@ -2,7 +2,7 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { assertBaseline, baselineRows, history, scenarios, validateArchive } from '../scripts/impact/scenarios.ts'
 import { seed, measureConfig } from '../scripts/impact/run.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { offline, replayTrace } from '../scripts/validation/probe.ts'
 
 test('frozen comparisons cover all ordered seeds, builds and fixed inputs', () => {

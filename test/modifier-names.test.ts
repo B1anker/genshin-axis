@@ -1,11 +1,11 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial, presets } from '../public/settings.ts'
+import { initial, presets } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { modifierName } from '../lib/modifier-names.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 const party = (name) => prepare(initial(catalog, name)).team
 

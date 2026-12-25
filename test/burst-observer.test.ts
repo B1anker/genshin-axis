@@ -1,12 +1,12 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { verifyRuntime as verify } from '../lib/axis.ts'
-import { simulate } from '../lib/engine.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { prepare } from '../lib/config.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { build } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
-import { atFrame } from '../public/timeline.ts'
+import { build } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { atFrame } from '../shared/combat/timeline.ts'
 
 const checkQ = (id) => 'if .' + id + '.burst.ready { ' + id + ' burst; }'
 async function observe(id, script, { empty = false, particles = false, c2 = false } = {}) {

@@ -1,13 +1,15 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { traceVideo } from '../scripts/validate-video.ts'
 import { critExpectation, windows, clipWindows, units, freezeLabels, reactions } from '../scripts/validate-cross.ts'
 import cross from '../public/recording-cross.json' with { type: 'json' }
 import data from '../public/recording.json' with { type: 'json' }
-import { crossReport, damageBudget } from '../public/recording-events.ts'
-import { cohortCsv } from '../public/recording.ts'
+import { textOf } from './helpers/render.ts'
+import { CrossReport } from '../ui/src/components/recording/RecordingReports.tsx'
+import { damageBudget } from '../shared/validation/recording-metrics.ts'
+import { cohortCsv } from '../shared/validation/recording.ts'
 
 test('Axis resets elemental application exactly at the 150th frame on independent characters', () => {
   const binary = axisExecutable()
@@ -138,7 +140,7 @@ test('current fixed inputs and the archived 38 runs stay distinct and reconcile 
     [-36947, 41521, -11497, -10317, 1529],
   )
   assert.ok(Math.abs(budget.reduce((s, r) => s + r.delta, 0) - (data.mean - data.reported)) < 1e-6)
-  const html = crossReport(data, cross)
+  const html = textOf(CrossReport, { data, cross })
   assert.match(html, /491 \/ 491/)
   assert.match(html, /249 \/ 250/)
   assert.doesNotMatch(html, /NaN|undefined/)

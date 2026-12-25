@@ -1,7 +1,7 @@
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { aggregate, mainOptions, subOptions } from '../public/builds.ts'
-import { allowedSwitches, switches, enablesStellarConduct } from '../public/mechanics.ts'
-import { startFlags, techniques } from '../public/settings.ts'
+import { aggregate, mainOptions, subOptions } from '../shared/team/builds.ts'
+import { allowedSwitches, switches, enablesStellarConduct } from '../shared/team/mechanics.ts'
+import { startFlags, techniques } from '../shared/team/settings.ts'
 
 const elements = ['pyro', 'hydro', 'electro', 'cryo', 'dendro', 'anemo', 'geo', 'physical']
 const flat = new Set(['hp', 'atk', 'def', 'em'])

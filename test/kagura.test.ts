@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { loadCases, runBatchEngine, runObserverSeed } from '../scripts/compare-engines.ts'
 import { parseSample } from '../lib/sample.ts'
 

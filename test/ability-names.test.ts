@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { literal } from '../public/ability-data.ts'
-import { abilityName } from '../public/ability-names.ts'
+import { literal } from '../shared/combat/ability-data.ts'
+import { abilityName } from '../shared/combat/ability-names.ts'
 
 test('Mavuika and Citlali retain the names of each individual damage source', () => {
   assert.equal(abilityName('mavuika', 'Rings of Searing Radiance', 4), '焚曜之环')

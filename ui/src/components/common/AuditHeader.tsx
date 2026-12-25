@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ThemeToggleButton } from '@/lib/theme'
-import { LanguageSwitcher, useT } from '@/lib/i18n'
+import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
+import { useT } from '@/lib/i18n'
 
 export function AuditHeader({ children }: { children: ReactNode }) {
   const t = useT()

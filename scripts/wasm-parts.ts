@@ -6,8 +6,8 @@ import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { brotliCompressSync, brotliDecompressSync, constants } from 'node:zlib'
-import { engineDir, moduleDir, fingerprint } from '../lib/axis.ts'
-import { wasmRuntime, type WasmParts } from '../lib/wasm.ts'
+import { engineDir, moduleDir, fingerprint } from '../lib/node/axis.ts'
+import { wasmRuntime, type WasmParts } from '../lib/node/wasm.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import formulaData from '../lib/formula-data.ts'
 import { assemble, transformFunctionTable, writeSectionSize } from '../ui/src/engine/wasm-parts.ts'

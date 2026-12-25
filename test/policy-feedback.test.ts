@@ -1,10 +1,10 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { annotateHits } from '../lib/aura.ts'
 import { appliedEffects } from '../lib/hit-effects.ts'

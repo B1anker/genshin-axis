@@ -1,15 +1,15 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { coverage, switches } from '../public/mechanics.ts'
-import { build } from '../public/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { coverage, switches } from '../shared/team/mechanics.ts'
+import { build } from '../shared/team/builds.ts'
 import { prepare, Invalid } from '../lib/config.ts'
-import { simulate } from '../lib/engine.ts'
-import { verifyRuntime } from '../lib/axis.ts'
+import { simulate } from '../lib/node/engine.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 import { runObserverSeed } from '../scripts/compare-engines.ts'
 import { parseSample } from '../lib/sample.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 const party = (...ids) => ids.map((id) => catalog.characters.find((c) => c.id === id))

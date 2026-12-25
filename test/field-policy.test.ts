@@ -1,10 +1,10 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { canPrecastSkill, fieldStop, hasFieldRule } from '../lib/field-policy.ts'
 import { plans } from '../lib/planner.ts'

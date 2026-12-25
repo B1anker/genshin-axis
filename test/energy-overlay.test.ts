@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 
 // Exercise the same energy rules with two different fourth slots.
 function team(extra, seconds, { energy = 0, targets = 1 } = {}) {

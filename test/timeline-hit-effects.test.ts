@@ -7,7 +7,7 @@ import {
   hitsMatchingEffect,
   matchHitEffects,
   resolveHitEffects,
-} from '../ui/src/components/calculator/hitEffects.ts'
+} from '../ui/src/components/timeline/hit-effects.ts'
 import { HitBreakdownCard } from '../ui/src/components/calculator/HitBreakdownCard.tsx'
 
 const chars = [

@@ -10,16 +10,16 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitListView } from '@/components/common/HitListView'
 import { ElementIcon } from './PartyArt'
-import { TimelineView } from './TimelineView'
+import { TimelineView } from '@/components/timeline/TimelineView'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { CompareView } from './CompareView'
-import { abilityName } from '@public/ability-names.ts'
-import { dec, fmt } from '@public/ui.ts'
+import { abilityName } from '@shared/combat/ability-names.ts'
+import { dec, fmt } from '@shared/format.ts'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
 import '@/lib/locales/compare'
-import { buildCompareSnapshot } from '../../../../lib/compare.ts'
+import { buildCompareSnapshot } from '@lib/compare.ts'
 
 const warningNames = {
   swap_cd: '切人冷却',

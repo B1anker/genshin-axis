@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/input'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import { damageFormula, number } from '@public/hit-formula.ts'
+import { damageFormula, number } from '@shared/combat/hit-formula.ts'
 import { getLocale, translate, useT } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 
@@ -17,7 +17,7 @@ const pct = (n) => number(n * 100) + '%'
 const signed = (n, isPercent) => (n > 0 ? '+' : '') + (isPercent ? pct(n) : number(n))
 const factorText = ({ op, operand }) => op + (op === '×' ? coeffFmt : shortFmt).format(operand.value)
 
-function sourceMath(f) {
+export function sourceMath(f) {
   if (!f) return ''
   const locale = getLocale()
   const count =

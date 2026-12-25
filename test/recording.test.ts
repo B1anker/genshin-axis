@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs'
 import input from '../public/recording-team.json' with { type: 'json' }
 import data from '../public/recording.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { configs, batch, observations, tier, pairs } from '../scripts/validate-recording.ts'
 import { offline } from '../scripts/validation/probe.ts'
-import { evidence } from '../public/recording-events.ts'
-import { filterRows, rowsCsv, comparison } from '../public/recording.ts'
+import { textOf } from './helpers/render.ts'
+import { RecordingEvidence } from '../ui/src/components/recording/RecordingReports.tsx'
+import { filterRows, rowsCsv } from '../shared/validation/recording.ts'
 
 const read = (file) =>
   readFileSync(new URL('../examples/validation/recording/' + file, import.meta.url), 'utf8').trimEnd()
@@ -175,7 +176,6 @@ test('paired errors use the same rows, extra hits and natural DPS remain in the 
       Math.abs(rows.reduce((s, r) => s + (r.before?.compared ?? 0), 0) / data.duration - data.before.matchedDps) <
         0.001,
     )
-    assert.match(comparison({ ...sample, before: data.before }), /445,519/)
   }
 })
 
@@ -224,7 +224,9 @@ test('recorded crit counts and mechanism evidence cover all three comparisons', 
       assert.ok(Math.abs(p.critMean - p.critical) < 0.01)
       assert.ok(Math.abs((p.critMean * p.crits + p.normal * (p.avgCount - p.crits)) / p.avgCount - p.avg) < 0.01)
     }
-    const detail = evidence({ ...sample, before: data.before, calibration: data.calibration })
+    const detail = textOf(RecordingEvidence, {
+      data: { ...sample, before: data.before, calibration: data.calibration },
+    })
     assert.match(detail, /三击全暴/)
     assert.match(detail, /14 次图标变化/)
     assert.match(detail, sample === data.revised ? /水命中后仅留水底/ : /水命中触发冻结/)

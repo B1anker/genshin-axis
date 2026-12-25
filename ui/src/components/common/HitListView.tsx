@@ -7,12 +7,12 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { abilityName } from '@public/ability-names.ts'
-import { auraText } from '@public/aura-log.ts'
-import { bonusHtml } from '@public/bonuses.ts'
-import { elementNames, reactions } from '@public/ui.ts'
+import { abilityName } from '@shared/combat/ability-names.ts'
+import { auraText } from '@shared/combat/aura.ts'
+import { elementNames, reactions } from '@shared/labels.ts'
 import { getLocale, localizeElement, localizeReaction, translate, useT } from '@/lib/i18n'
 import '@/lib/locales/analysis'
+import { HitBonusSummary } from '@/components/common/HitBonusSummary'
 import { FormulaPanel, FormulaPreviewLine } from './FormulaPanel'
 import { HitEvidencePanel, countHitBuffs } from './HitEvidencePanel'
 
@@ -53,7 +53,6 @@ export function HitDetailRow({
     : abilityName(charId, hit.ability, hit.tag)
   const ability = type && !title.startsWith(type) && title !== t('hit.elemPrefix') + type ? `${type} · ${title}` : title
 
-  const previewMarkup = useMemo(() => (hovered && !open ? bonusHtml(hit, names) : ''), [hovered, open, hit, names])
   const buffCount = useMemo(() => countHitBuffs(hit), [hit])
 
   const c = hit.calc
@@ -177,7 +176,7 @@ export function HitDetailRow({
           )}
         >
           <FormulaPreviewLine hit={hit} names={names} />
-          <div dangerouslySetInnerHTML={{ __html: previewMarkup }} />
+          <HitBonusSummary hit={hit} names={names} />
         </div>
       )}
 

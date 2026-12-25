@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { engineDir, hashFile } from '../lib/axis.ts'
+import { engineDir, hashFile } from '../lib/node/axis.ts'
 
 export function rustSourceHash() {
   const root = join(import.meta.dir, '..')

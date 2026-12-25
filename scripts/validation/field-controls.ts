@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { abilityName } from '../../public/ability-names.ts'
+import { abilityName } from '../../shared/combat/ability-names.ts'
 import { observeVideo, traceVideo } from '../validate-video.ts'
 import { align } from './hit-replay.ts'
 import { cases as ice } from './ice.ts'

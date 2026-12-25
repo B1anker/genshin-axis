@@ -1,4 +1,4 @@
-import { registerLocaleBundle, type Locale } from '../i18n'
+import { registerLocaleBundle, type Locale } from '../i18n/core'
 
 const zhCN: Record<string, string> = {
   // Common audit strings

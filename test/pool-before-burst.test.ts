@@ -2,7 +2,7 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { plans } from '../lib/planner.ts'
 import { timingVariants } from '../lib/optimizer.ts'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 
 // Use the same build, starting balance and particle travel for both runs.
 // Only the optimizer's bounded-wait variant may change the action script.

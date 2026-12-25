@@ -1,11 +1,11 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { effectWindows } from '../lib/effects.ts'
 import { parseSample } from '../lib/sample.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { traceVideo } from '../scripts/validate-video.ts'
 
 function play(sequence, cons = 6) {

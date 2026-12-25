@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { engineDir } from '../lib/axis.ts'
+import { engineDir } from '../lib/node/axis.ts'
 import { verifiedRust } from './rust-build.ts'
 import { clockCheck, stressClock } from './validation/danica-clock.ts'
 import { bounds, recordings, score, seed, sweep, tolerance } from './validation/danica-triggers.ts'

@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { GearImage, RarityStars, SlotIcon } from '@/components/common/GenshinMedia'
-import { matchingGear, maxRefine, orderedGear, weaponInfo } from '@public/gear.ts'
+import { matchingGear, maxRefine, orderedGear, weaponInfo } from '@shared/team/gear.ts'
 
 const noRecommendations: string[] = []
 

@@ -20,7 +20,7 @@ import {
   align,
   runSample,
 } from './validate-recording.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 
 const load = (path) =>
   readFileSync(new URL(path, import.meta.url), 'utf8')

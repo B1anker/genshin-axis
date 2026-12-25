@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { cpus } from 'node:os'
 import { basename, join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import { parseSeeds, replay, replayField } from './rust-replay.ts'
 
 const args = process.argv.slice(2)

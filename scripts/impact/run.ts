@@ -1,4 +1,4 @@
-import { axisExecutable } from '../../lib/axis.ts'
+import { axisExecutable } from '../../lib/node/axis.ts'
 import { measureTrials, offline, videoProfile, type Probe } from '../validation/probe.ts'
 
 const variants: Record<string, Probe> = {

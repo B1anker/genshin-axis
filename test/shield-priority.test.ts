@@ -1,14 +1,14 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { applyTeamTier } from '../public/quick-build.ts'
-import { build } from '../public/builds.ts'
-import { mechanicBreakdown } from '../public/timeline.ts'
+import { initial } from '../shared/team/settings.ts'
+import { applyTeamTier } from '../shared/team/quick-build.ts'
+import { build } from '../shared/team/builds.ts'
+import { mechanicBreakdown } from '../shared/combat/timeline.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { adaptiveVariants } from '../lib/optimizer.ts'
-import { search, simulate } from '../lib/engine.ts'
+import { search, simulate } from '../lib/node/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 
 function ice(cons = 0) {

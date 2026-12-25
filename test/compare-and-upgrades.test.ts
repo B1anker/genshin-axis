@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { loadEquipment } from '../lib/equipment.ts'
-import { initial, presets } from '../public/settings.ts'
+import { loadEquipment } from '../lib/node/equipment.ts'
+import { initial, presets } from '../shared/team/settings.ts'
 import { prepare, validateActionScript } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { adaptiveVariants } from '../lib/optimizer.ts'
@@ -15,17 +15,17 @@ import {
   extractCompareProfile,
   type CompareSnapshot,
 } from '../lib/compare.ts'
-import { evaluateScript } from '../lib/engine.ts'
+import { evaluateScript } from '../lib/node/engine.ts'
 import {
   buildUpgradeVariants,
   fourStarBenchmarks,
   rebalanceArtifactsForWeapon,
   signatureWeapons,
-} from '../public/upgrades.ts'
-import { extractSubstatRolls } from '../public/quick-build.ts'
+} from '../shared/team/upgrades.ts'
+import { extractSubstatRolls } from '../shared/team/quick-build.ts'
 import { CompareView } from '../ui/src/components/calculator/CompareView.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
-import { setLocale } from '../ui/src/lib/i18n.tsx'
+import { setLocale } from '../ui/src/lib/i18n/index.ts'
 
 afterEach(() => {
   setLocale('zh-CN', false)

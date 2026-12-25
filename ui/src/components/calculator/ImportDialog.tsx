@@ -12,8 +12,8 @@ import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
-import { parseImport } from '@public/importer.ts'
-import { buildMetrics } from '@public/quick-build.ts'
+import { parseImport } from '@shared/team/importer.ts'
+import { buildMetrics } from '@shared/team/quick-build.ts'
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024
 const travelerGroup = (id) => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
