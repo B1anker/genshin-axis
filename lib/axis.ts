@@ -11,6 +11,8 @@ const defaultDir = fileURLToPath(new URL('../.engine', import.meta.url))
 export const engineDir = (root?: string) => resolve(root ?? process.env.TEYVAT_ENGINE_DIR ?? defaultDir)
 export const axisExecutable = (root?: string) =>
   join(engineDir(root), process.platform === 'win32' ? 'axis.exe' : 'axis')
+export const rustAxisExecutable = (root?: string) =>
+  join(engineDir(root), process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust')
 export const hashFile = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex')
 
 // A process serves a single source revision. Check the executable and stamp
@@ -39,9 +41,50 @@ export function fingerprint(goVersion: string, platform: string = process.platfo
 
 export interface RuntimeOptions {
   engineRoot?: string
+  engine?: 'go' | 'rust'
 }
 const verified = new Map<string, { key: string; hash: string }>()
-export function verifyRuntime({ engineRoot }: RuntimeOptions = {}) {
+export function verifyRustRuntime({ engineRoot }: RuntimeOptions = {}) {
+  const runner = rustAxisExecutable(engineRoot)
+  const stampPath = join(engineDir(engineRoot), 'rust-build.json')
+  try {
+    const stamp = JSON.parse(readFileSync(stampPath, 'utf8'))
+    const { version, platform, arch, binary, source } = stamp
+    if (
+      platform !== process.platform ||
+      arch !== process.arch ||
+      !version ||
+      !/^[a-f0-9]{64}$/.test(binary) ||
+      !/^[a-f0-9]{64}$/.test(source)
+    )
+      throw Error('Rust 源码、工具链或平台不匹配')
+    const st = statSync(runner, { bigint: true })
+    const key = [version, st.ino, st.size, st.ctimeNs, st.mtimeNs].join('/')
+    const cached = verified.get(runner)
+    if (!cached || cached.key !== key || cached.hash !== binary) {
+      if (hashFile(runner) !== binary) throw Error('Rust 程序摘要不匹配')
+      const info = JSON.parse(execFileSync(runner, ['version'], { encoding: 'utf8', timeout: 5000 }))
+      if (!info.version || !isDeepStrictEqual(info.capabilities, capabilities))
+        throw Error('Rust 内嵌版本或能力表不匹配')
+      verified.set(runner, { key, hash: binary })
+    }
+    return {
+      engineId: 'axis' as const,
+      mode: 'native' as const,
+      version: version as string,
+      sourceVersion: source as string,
+      engine: 'Genshin Axis · Rust',
+      buildId: binary as string,
+      runner,
+      capabilities,
+    }
+  } catch (err) {
+    throw Error('Rust 引擎校验失败，请运行 bun run build:rust 并重启服务。' + (err.code ?? err.message))
+  }
+}
+export function verifyRuntime(opts: RuntimeOptions = {}) {
+  if (opts.engine === 'rust') return verifyRustRuntime(opts)
+  const { engineRoot } = opts
   const runner = axisExecutable(engineRoot)
   const stampPath = join(engineDir(engineRoot), 'build.json')
   try {

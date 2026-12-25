@@ -609,6 +609,21 @@ test.skipIf(!existsSync(rust))(
 )
 
 test.skipIf(!existsSync(rust))(
+  'Rust monster curves, resists, hp_drops and energy/hurt modes match Go',
+  () => {
+    for (const fixture of [
+      'rust/fixtures/monster-types.txt',
+      'rust/fixtures/energy-hurt-once.txt',
+      'rust/fixtures/hurt-nonphysical-every.txt',
+    ]) {
+      const out = compare(['--input', fixture, '--seeds', '1,2', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(`${fixture}:\n${out}`)
+    }
+  },
+  120_000,
+)
+
+test.skipIf(!existsSync(rust))(
   'Rust gear fixtures cover every weapon and artifact set and match Go',
   () => {
     const out = execFileSync('bun', ['scripts/compare-rust-bulk.ts', 'rust/fixtures/gear'], {
