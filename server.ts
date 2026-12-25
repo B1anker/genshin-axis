@@ -45,8 +45,8 @@ export function createAppServer(
 ) {
   const { split } = runtimeOpts
   const equipment = split ? splitEquipment(catalog) : null
-  const wasmRust = !!runtimeOpts.wasmRust
-  const wasmOnly = !!split || runtimeOpts.wasmOnly || wasmRust
+  const wasmRust = runtimeOpts.wasmRust ?? (runtimeOpts.engine !== 'go' && !split && !runtimeOpts.wasmOnly)
+  const wasmOnly = !!split || !!runtimeOpts.wasmOnly || runtimeOpts.wasmRust === true
   const cachedPanel = createPanelCache(runtimeOpts)
   const enkaCache = new Map<string, { data: any; expires: number }>()
 
@@ -99,7 +99,10 @@ export function createAppServer(
       if (path === '/runtime.json') {
         let wasm
         try {
-          wasm = wasmRust ? rustWasmRuntime(runtimeOpts) : wasmRuntime(runtimeOpts)
+          wasm =
+            wasmRust || (runtimeOpts.engine === 'rust' && !wasmOnly && !split)
+              ? rustWasmRuntime(runtimeOpts)
+              : wasmRuntime(runtimeOpts)
         } catch {
           /* Optional with a native server. */
         }
@@ -120,7 +123,12 @@ export function createAppServer(
         try {
           return respond(200, { ...getPublicRuntimeInfo(runtimeOpts), wasm })
         } catch {
-          return respond(503, { error: 'Axis 引擎校验失败，请运行 bun run build:engine 并重启服务。' })
+          return respond(503, {
+            error:
+              runtimeOpts.engine === 'rust'
+                ? 'Rust 引擎校验失败，请运行 bun run build:rust 并重启服务。'
+                : 'Axis 引擎校验失败，请运行 bun run build:engine 并重启服务。',
+          })
         }
       }
       if (
@@ -324,12 +332,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const split = process.argv.includes('--wasm-split')
     ? (await import('./scripts/wasm-parts.ts')).buildWasmParts({ compact: process.argv.includes('--compact') })
     : undefined
-  const wasmRust = process.argv.includes('--wasm-rust')
+  const useGo = process.argv.includes('--go')
+  const wasmRust = process.argv.includes('--wasm-rust') || (!useGo && !split && process.argv.includes('--wasm'))
   const wasmOnly = !!split || process.argv.includes('--wasm') || wasmRust
+  const engine = useGo ? 'go' : 'rust'
   if (split) console.log('Axis WASM core Brotli', split.parts.get('core').br.length, 'bytes')
   if (wasmRust) rustWasmRuntime({})
   else if (wasmOnly) wasmRuntime({})
-  else verifyRuntime()
-  const server = createAppServer({ wasmOnly, wasmRust, split })
+  else verifyRuntime({ engine })
+  const server = createAppServer({ engine, wasmOnly, wasmRust, split })
   server.listen(defaultPort, defaultHost, () => console.log('原轴 http://' + defaultHost + ':' + defaultPort))
 }
