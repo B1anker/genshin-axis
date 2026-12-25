@@ -55,6 +55,15 @@ test('WASM-only server needs no native program, serves verified assets lazily an
   }
 })
 
+test('Rust WASM runtime reports a missing build stamp with the build command', () => {
+  const root = mkdtempSync(join(tmpdir(), 'axis-rust-missing-'))
+  try {
+    assert.throws(() => rustWasmRuntime({ engineRoot: root }), /bun run build:rust/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 function fakeClient(split = false) {
   const workers = []
   const client = createWasmClient({ ...wasmRuntime({}), split }, () => {
