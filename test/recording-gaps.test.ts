@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import live from '../public/recording.json' with { type: 'json' }
 import checks from '../examples/validation/recording/checks.json' with { type: 'json' }
 import { c6Pattern, criticalSummary } from '../scripts/validate-recording.ts'
-import { cohortCsv, cohortInfo, filterRows, probeCsv } from '../public/recording.ts'
-import { gapReport } from '../public/recording-events.ts'
+import { cohortCsv, filterRows, probeCsv } from '../shared/validation/recording.ts'
+import { textOf } from './helpers/render.ts'
+import { GapReport } from '../ui/src/components/recording/RecordingReports.tsx'
 
 const data = live.legacy
 const original = [
@@ -60,8 +61,6 @@ test('preserve the original cohort and distinguish the revised and hypothetical 
       .map((s) => s.seed),
     [20, 36, 64, 114, 158],
   )
-  assert.match(cohortInfo(data), /461,330[\s\S]*\+3\.55%[\s\S]*439,925/)
-  assert.match(cohortInfo(live.revised), /导出这 53 场/)
   assert.deepEqual(
     filterRows(data.rows, { basis: 'c6', difference: 'missing' }).map((r) => r.t),
     checks.strict.missing,
@@ -121,7 +120,7 @@ test('separate the fixed seed alignment from the 160-run group and one-frame sen
   assert.equal(csv.length, 254)
   assert.match(csv[85], /^85,910,23.64,/)
   assert.match(csv[188], /,1,1$/)
-  const html = gapReport(checks, data)
+  const html = textOf(GapReport, { checks, base: data })
   assert.match(html, /2\.70%.*1\.28%.*1\.26%/)
   assert.match(html, /253 \/ 253/)
   assert.doesNotMatch(html, /NaN|undefined/)

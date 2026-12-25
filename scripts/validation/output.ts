@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { engineDir } from '../../lib/axis.ts'
+import { engineDir } from '../../lib/node/axis.ts'
 
 // Published samples are historical evidence. A re-run must not silently
 // overwrite them, including when an old hypothesis no longer reproduces.

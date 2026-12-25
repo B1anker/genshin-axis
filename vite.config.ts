@@ -35,7 +35,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': resolve(root, 'ui/src'),
-      '@public': resolve(root, 'public'),
+      '@lib': resolve(root, 'lib'),
+      '@shared': resolve(root, 'shared'),
     },
   },
   build: {
@@ -62,7 +63,7 @@ export default defineConfig({
           if (id.includes('node_modules/pixi.js')) return 'ui-pixi'
           if (id.includes('node_modules')) return 'ui-vendor'
           if (id.includes('/ui/src/components/ui/') || id.includes('/ui/src/lib/')) return 'ui-kit'
-          if (id.includes('/ui/src/components/common/') || id.includes('/public/')) return 'ui-shared'
+          if (id.includes('/ui/src/components/common/') || id.includes('/shared/')) return 'ui-shared'
         },
         assetFileNames(assetInfo) {
           const names = assetInfo.names ?? (assetInfo.name ? [assetInfo.name] : [])

@@ -11,20 +11,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Avatar } from '@/components/common/GenshinMedia'
 import { useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
-import {
-  buildCompareSnapshot,
-  compareSnapshots,
-  type CompareSnapshot,
-  type ComparisonReport,
-} from '../../../../lib/compare.ts'
+import { buildCompareSnapshot, compareSnapshots, type CompareSnapshot, type ComparisonReport } from '@lib/compare.ts'
 import {
   buildUpgradeVariants,
   getFourStarBenchmarkWeapon,
   getSignatureWeapon,
   type UpgradeVariant,
-} from '@public/upgrades.ts'
-import { maxRefine } from '@public/gear.ts'
-import { fmt } from '@public/ui.ts'
+} from '@shared/team/upgrades.ts'
+import { maxRefine } from '@shared/team/gear.ts'
+import { fmt } from '@shared/format.ts'
 import { significanceBadgeStyle } from './CompareView'
 
 interface EvaluatedRow {

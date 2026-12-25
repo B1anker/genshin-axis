@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { auraText } from '@public/aura-log.ts'
-import { hitKind } from '@public/bonuses.ts'
-import { reactions } from '@public/ui.ts'
+import { auraText } from '@shared/combat/aura.ts'
+import { hitKind } from '@shared/combat/hit-labels.ts'
+import { reactions } from '@shared/labels.ts'
 import { getLocale, localizeReaction, translate, useT } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 

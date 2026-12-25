@@ -1,11 +1,11 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { build } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
+import { build } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate } from '../lib/engine.ts'
-import { verifyRuntime } from '../lib/axis.ts'
+import { simulate } from '../lib/node/engine.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 
 // Carriers covering all 5 weapon classes with distinct characters so 4 weapons
 // can be tested in parallel per simulation run.

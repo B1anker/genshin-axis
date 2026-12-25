@@ -1,11 +1,12 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { shortlist, timingVariants } from '../lib/optimizer.ts'
-import { simulate, summary, search } from '../lib/engine.ts'
+import { simulate, search } from '../lib/node/engine.ts'
+import { summary } from '../lib/simulation/summary.ts'
 import { parseSample } from '../lib/sample.ts'
 import { auditCasts } from '../lib/energy.ts'
 

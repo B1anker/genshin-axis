@@ -27,8 +27,8 @@ import {
   type CompareSnapshot,
   type ConfigDiffItem,
   type SignificanceStatus,
-} from '../../../../lib/compare.ts'
-import { dec, fmt } from '@public/ui.ts'
+} from '@lib/compare.ts'
+import { dec, fmt } from '@shared/format.ts'
 
 const signedPct = (v: number) => `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`
 const signedDps = (v: number) => `${v > 0 ? '+' : ''}${fmt(Math.round(v))}`

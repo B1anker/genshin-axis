@@ -40,17 +40,18 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar, GearImage, RarityStars, SlotIcon, StatGrid, compactName } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
-import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@public/builds.ts'
-import { allowedSwitches, switches } from '@public/mechanics.ts'
-import { maxLevel, maxRefine, weaponInfo } from '@public/gear.ts'
-import { isValidCharacterLevel } from '../../../../lib/config.ts'
+import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@shared/team/builds.ts'
+import { switches } from '@shared/team/mechanics.ts'
+import { maxLevel, maxRefine, weaponInfo } from '@shared/team/gear.ts'
 import { useCatalogPart } from '@/lib/catalog'
-import { getLocale, translate, useT } from '@/lib/i18n'
+import { useT } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
-import { effectStage } from '@public/sets.ts'
-import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.ts'
-import { talentBonuses } from '@public/talents.ts'
-import { attr, dec } from '@public/ui.ts'
+import { chooseSet, selectedSets, switchSetMode, type SetMode } from '@shared/team/set-selection.ts'
+import { effectStage } from '@shared/team/sets.ts'
+import { bonusText, combatSkills, effectiveInput } from '@shared/team/talents.ts'
+import { talentBonuses } from '@shared/team/talents.ts'
+import { attr } from '@shared/labels.ts'
+import { dec } from '@shared/format.ts'
 import {
   artifactRollTiers,
   buildMetrics,
@@ -61,7 +62,8 @@ import {
   rollValues,
   subCap,
   suggestedRollsForChar,
-} from '@public/quick-build.ts'
+} from '@shared/team/quick-build.ts'
+import { makeSlotDraft, toMemberBuild, validateSlotDraft } from './member-draft'
 
 const gearRow = 'grid items-start gap-3 sm:grid-cols-[minmax(15.9375rem,32%)_minmax(0,1fr)] sm:gap-5'
 const talentRow =
@@ -69,213 +71,6 @@ const talentRow =
 const modeTab = 'px-3 py-1 text-xs hover:bg-card data-[state=active]:bg-card max-[360px]:px-2'
 
 const setModeKeys = ['four', 'mixed', 'two', 'none'] as const
-const slotLabel = (i: number, locale = getLocale()) => translate(locale, `slot.${i}`)
-
-function setsToState(sets: string[]): { mode: string; drafts: Record<string, string[]> } {
-  const [first, second] = (sets ?? []).filter(Boolean)
-  const mode = !first ? 'none' : !second ? 'two' : first === second ? 'four' : 'mixed'
-  return {
-    mode,
-    drafts: { [mode]: [...new Set((sets ?? []).filter(Boolean))] },
-  }
-}
-
-function readSets(setState) {
-  const [a = '', b = ''] = setState.drafts[setState.mode] ?? []
-  return setState.mode === 'four' ? [a, a] : [a, b]
-}
-
-export function makeSlotDraft(memberBuild, charId) {
-  const legal = Object.keys(allowedSwitches(charId))
-  return {
-    draft: {
-      level: String(memberBuild.level),
-      hp: String(memberBuild.hp ?? 100),
-      cons: String(memberBuild.cons),
-      talents: memberBuild.talents.map(String),
-      unlocks: Object.fromEntries(legal.map((k) => [k, memberBuild.unlocks?.[k] !== false])),
-      weapon: memberBuild.weapon,
-      weaponLevel: String(memberBuild.weaponLevel),
-      refine: String(memberBuild.refine),
-      pieces: structuredClone(memberBuild.pieces),
-    },
-    setState: setsToState(memberBuild.sets),
-  }
-}
-
-export function toMemberBuild(slotEntry, baseMember, db) {
-  const { draft, setState } = slotEntry
-  const char = db.characters.find((c) => c.id === baseMember.id)
-  const charWeapons = db.weapons.filter((w) => w.weaponType === char.weaponType)
-  const equipped = charWeapons.find((w) => w.id === draft.weapon) ?? charWeapons[0]
-  return {
-    id: char.id,
-    level: Number(draft.level),
-    cons: Number(draft.cons),
-    talents: draft.talents.map(Number),
-    hp: Number(draft.hp),
-    unlocks: draft.unlocks,
-    weapon: equipped.id,
-    weaponLevel: Number(draft.weaponLevel),
-    refine: Number(draft.refine),
-    sets: readSets(setState),
-    pieces: draft.pieces.map((p) => ({
-      main: p.main,
-      value: Number(p.value) || 0,
-      subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
-    })),
-    ...(baseMember.technique ? { technique: baseMember.technique } : {}),
-  }
-}
-
-function parseStrictInt(raw: string | number): number | null {
-  const s = String(raw ?? '').trim()
-  if (s === '') return null
-  const n = Number(s)
-  return Number.isInteger(n) ? n : null
-}
-
-function parseStrictFinite(raw: string | number): number | null {
-  const s = String(raw ?? '').trim()
-  if (s === '') return null
-  const n = Number(s)
-  return Number.isFinite(n) ? n : null
-}
-
-function validatePieces(pieces) {
-  const locale = getLocale()
-  const mainErrors = new Map<number, string>()
-  const errors = new Map<string, string>() // key: `${pieceIdx}-${subIdx}` -> msg
-  const pieceErrors: string[] = []
-  for (const [i, p] of pieces.entries()) {
-    const slot = slotLabel(i, locale)
-    const mainMax = mainOptions[i][p.main]
-    const mainVal = parseStrictFinite(p.value)
-    if (mainVal === null || mainVal < 0 || mainVal > mainMax) {
-      const msg = translate(locale, 'edit.err.mainRange', { slot, max: mainMax })
-      mainErrors.set(i, msg)
-      pieceErrors.push(msg)
-    }
-    const used = new Set([p.main])
-    for (const [j, [k, raw]] of p.subs.entries()) {
-      const v = parseStrictFinite(raw)
-      if (v === null) {
-        const msg = translate(locale, 'edit.err.subInvalid', { slot, attr: attr[k] })
-        errors.set(`${i}-${j}`, msg)
-        pieceErrors.push(msg)
-        continue
-      }
-      if (v < 0) {
-        const msg = translate(locale, 'edit.err.subNeg', { slot, attr: attr[k] })
-        errors.set(`${i}-${j}`, msg)
-        pieceErrors.push(msg)
-        continue
-      }
-      if (!v) continue
-      const cap = subCap(k)
-      if (k === p.main) {
-        const msg = translate(locale, 'edit.err.subConflict', { slot, attr: attr[k] })
-        errors.set(`${i}-${j}`, msg)
-        pieceErrors.push(msg)
-      } else if (used.has(k)) {
-        const msg = translate(locale, 'edit.err.subDup', { slot, attr: attr[k] })
-        errors.set(`${i}-${j}`, msg)
-        pieceErrors.push(msg)
-      } else if (v > cap) {
-        const msg = translate(locale, 'edit.err.subCap', { slot, attr: attr[k], cap })
-        errors.set(`${i}-${j}`, msg)
-        pieceErrors.push(msg)
-      } else {
-        used.add(k)
-      }
-    }
-  }
-  return { mainErrors, errors, firstError: pieceErrors[0] ?? '' }
-}
-
-export function validateSlotDraft(slotEntry, char, equipped) {
-  const locale = getLocale()
-  const { draft, setState } = slotEntry
-  const fields: {
-    level?: string
-    hp?: string
-    cons?: string
-    talents: (string | undefined)[]
-    weaponLevel?: string
-    refine?: string
-    setIdx: number
-  } = {
-    talents: [undefined, undefined, undefined],
-    setIdx: -1,
-  }
-  const allErrors: string[] = []
-
-  const lvl = parseStrictInt(draft.level)
-  if (lvl === null || !isValidCharacterLevel(lvl)) {
-    fields.level = translate(locale, 'edit.err.levelRange')
-    allErrors.push(translate(locale, 'edit.err.levelFull', { msg: fields.level }))
-  }
-
-  const hp = parseStrictInt(draft.hp)
-  if (hp === null || hp < 1 || hp > 100) {
-    fields.hp = translate(locale, 'edit.err.int1to100')
-    allErrors.push(translate(locale, 'edit.err.hpFull', { msg: fields.hp }))
-  }
-
-  const consLimit = char.id === 'aloy' ? 0 : 6
-  const cons = parseStrictInt(draft.cons)
-  if (cons === null || cons < 0 || cons > consLimit) {
-    fields.cons = consLimit === 0 ? translate(locale, 'edit.err.noCons') : translate(locale, 'edit.err.int0to6')
-    allErrors.push(translate(locale, 'edit.err.consFull', { msg: fields.cons }))
-  }
-
-  const skillLabels = [
-    translate(locale, 'panel.talentNormal'),
-    translate(locale, 'panel.talentSkill'),
-    translate(locale, 'panel.talentBurst'),
-  ]
-  for (let i = 0; i < 3; i++) {
-    const t = parseStrictInt(draft.talents[i])
-    if (t === null || t < 1 || t > 10) {
-      fields.talents[i] = translate(locale, 'edit.err.talentRange')
-      allErrors.push(translate(locale, 'edit.err.talentFull', { skill: skillLabels[i], msg: fields.talents[i] }))
-    }
-  }
-
-  const wMax = maxLevel(equipped)
-  const wl = parseStrictInt(draft.weaponLevel)
-  if (wl === null || wl < 1 || wl > wMax) {
-    fields.weaponLevel = translate(locale, 'edit.err.int1toMax', { max: wMax })
-    allErrors.push(translate(locale, 'edit.err.weaponLevelFull', { msg: fields.weaponLevel }))
-  }
-
-  const hasRefineMeta = equipped?.maxRefine != null || (equipped?.effects?.length ?? 0) > 0
-  const rLimit = hasRefineMeta ? maxRefine(equipped) : (equipped?.rarity ?? 5) >= 3 ? 5 : 1
-  if (rLimit > 1) {
-    const ref = parseStrictInt(draft.refine)
-    if (ref === null || ref < 1 || ref > rLimit) {
-      fields.refine = translate(locale, 'edit.err.int1toMax', { max: rLimit })
-      allErrors.push(translate(locale, 'edit.err.refineFull', { msg: fields.refine }))
-    }
-  }
-
-  const selSets = setState.drafts[setState.mode] ?? []
-  const missingSet = selSets.indexOf('')
-  if (missingSet >= 0) {
-    fields.setIdx = missingSet
-    allErrors.push(translate(locale, 'edit.err.missingSet'))
-  }
-
-  const piecesCheck = validatePieces(draft.pieces)
-  if (piecesCheck.firstError) allErrors.push(piecesCheck.firstError)
-
-  return {
-    fields,
-    pieceMainErrors: piecesCheck.mainErrors,
-    pieceSubErrors: piecesCheck.errors,
-    firstError: allErrors[0] ?? '',
-  }
-}
 
 function GearButton({ item, caption, label, invalid = false, onClick }) {
   const t = useT()
@@ -355,7 +150,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
     [charWeapons, activeSlot?.draft?.weapon],
   )
   const active = open && activeSlot
-  const currentSelectedSets = activeSlot ? (activeSlot.setState.drafts[activeSlot.setState.mode] ?? []) : []
+  const currentSelectedSets = activeSlot ? selectedSets(activeSlot.setState) : []
   const charDetail = useCatalogPart(db.partsPath, active && char ? 'char-' + char.id : '')
   const weaponDetail = useCatalogPart(db.partsPath, active && weapon ? 'weapon-' + weapon.id : '')
   const setDetails = [
@@ -488,16 +283,6 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
   const activeConsInfo = validCons > 0 ? consList?.find((r) => r.level === validCons) : null
   const quickRolls = extractSubstatRolls(numericPieces)
 
-  function switchSetMode(next) {
-    updateSetState((prev) => {
-      const { mode, drafts } = prev
-      const primary = drafts[mode]?.[0] || drafts.four?.[0] || drafts.mixed?.[0] || drafts.two?.[0] || ''
-      const nextDrafts = { ...drafts }
-      nextDrafts[next] ??= next === 'none' ? [] : next === 'mixed' ? [primary, ''] : [primary]
-      return { mode: next, drafts: nextDrafts }
-    })
-  }
-
   function handleChooseWeapon(item, rank) {
     const nextLimit = maxRefine(item)
     updateDraft((d) => ({
@@ -508,13 +293,8 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
     }))
   }
 
-  function handleChooseSet(sIdx, item) {
-    updateSetState((prev) => {
-      const arr = [...(prev.drafts[prev.mode] ?? [])]
-      if (item.id && arr[1 - sIdx] === item.id) return prev
-      arr[sIdx] = item.id
-      return { ...prev, drafts: { ...prev.drafts, [prev.mode]: arr } }
-    })
+  function handleChooseSet(slot, item) {
+    updateSetState((prev) => chooseSet(prev, slot, item.id))
   }
 
   function handleMainChange(pieceIdx, key) {
@@ -1070,7 +850,10 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
               <section aria-label={t('edit.setSection')} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                   <SectionTitle icon={Flower2}>{t('edit.setSection')}</SectionTitle>
-                  <Tabs value={setState.mode} onValueChange={switchSetMode}>
+                  <Tabs
+                    value={setState.mode}
+                    onValueChange={(next) => updateSetState((prev) => switchSetMode(prev, next as SetMode))}
+                  >
                     <TabsList aria-label={t('edit.setBonus')}>
                       {setModeKeys.map((id) => (
                         <TabsTrigger key={id} value={id} className={modeTab}>

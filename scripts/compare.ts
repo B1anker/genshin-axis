@@ -1,8 +1,8 @@
 import { writeFile } from 'node:fs/promises'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { search } from '../lib/engine.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { initial } from '../shared/team/settings.ts'
+import { search } from '../lib/node/engine.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 verify()
 const deep = process.argv.includes('--deep')

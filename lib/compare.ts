@@ -1,5 +1,5 @@
-import { hitKind } from '../public/bonuses.ts'
-import { aggregate } from '../public/builds.ts'
+import { hitKind } from '../shared/combat/hit-labels.ts'
+import { aggregate } from '../shared/team/builds.ts'
 
 export type SourceZone = 'dmg' | 'cr' | 'cd' | 'res' | 'def' | 'flat' | 'elevation'
 export type AttributionKey =

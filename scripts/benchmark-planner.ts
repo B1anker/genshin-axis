@@ -6,12 +6,13 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { verifyRuntime } from '../lib/axis.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 import { prepare } from '../lib/config.ts'
-import { nativeRunner, simulate, summary } from '../lib/engine.ts'
-import { searchWith } from '../lib/simulation.ts'
+import { nativeRunner, simulate } from '../lib/node/engine.ts'
+import { summary } from '../lib/simulation/summary.ts'
+import { searchWith } from '../lib/simulation/search.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial, presets } from '../public/settings.ts'
+import { initial, presets } from '../shared/team/settings.ts'
 
 const baseline = '98785c5020930093052f0ed588c3d6fa2096f0cf'
 const { values, positionals } = parseArgs({

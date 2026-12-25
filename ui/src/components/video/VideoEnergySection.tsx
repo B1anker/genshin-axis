@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Avatar } from '@/components/common/GenshinMedia'
-import { abilityName } from '@public/ability-names.ts'
-import { fmt } from '@public/ui.ts'
+import { abilityName } from '@shared/combat/ability-names.ts'
+import { fmt } from '@shared/format.ts'
 import { localizeElement, useT } from '@/lib/i18n'
 import '@/lib/locales/audit'
 
@@ -120,9 +120,21 @@ function VideoEnergyReceipt({ e, r, who }) {
   )
 }
 
-export function VideoEnergySection({ data, people, initialAdaptive = false }) {
+type EnergyView = { cycle: number; run: string; person: string }
+
+export function VideoEnergySection({
+  data,
+  people,
+  initialAdaptive = false,
+  initialView,
+}: {
+  data: any
+  people: Map<string, any>
+  initialAdaptive?: boolean
+  initialView?: Partial<EnergyView>
+}) {
   const t = useT()
-  const [state, setState] = useState({ cycle: 5, run: 'baseline', person: archon })
+  const [state, setState] = useState<EnergyView>({ cycle: 5, run: 'baseline', person: archon, ...initialView })
   const unconfirmed = t('audit.common.unconfirmed')
   const fmtStamp = (time, frame) => stamp(time, frame, unconfirmed)
 
