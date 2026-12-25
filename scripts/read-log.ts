@@ -7,7 +7,7 @@ import { basename, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { engineDir } from '../lib/axis.ts'
+import { engineDir } from '../lib/node/axis.ts'
 import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame } from './recording/log.ts'
 import { castsTsv, fieldTsv, readHud, type Cast, type HudFrame } from './recording/hud.ts'
 
