@@ -129,4 +129,29 @@ mod tests {
         assert_eq!(talents::clorinde::SKILLNA.len(), 15);
         assert_eq!(talents::lynette::ATTACK.len(), 4);
     }
+
+    #[test]
+    fn all_monsters_and_curves_are_valid() {
+        assert_eq!(super::monsters_data::ALL.len(), 468);
+        for m in super::monsters_data::ALL {
+            assert!(!m.key.is_empty());
+            assert!(m.base_hp.is_finite() && m.base_hp >= 0.0);
+            assert!(m.hp_curve.len() >= 100, "curve too short for {}", m.key);
+            assert!(m.freeze_resist.is_finite());
+            for r in m.resist {
+                assert!(r.is_finite(), "non-finite resist for {}", m.key);
+            }
+            for d in m.hp_drops {
+                assert!(d.hp_percent >= 0.0 && d.hp_percent <= 1.0, "bad hp_percent for {}", m.key);
+            }
+            let found = super::monster(m.key).expect("monster lookup by key");
+            assert_eq!(found.id, m.id);
+        }
+        let drake = super::monster("aeonblightdrake").unwrap();
+        assert_eq!(drake.resist[7], 0.7);
+        assert_eq!(drake.hp_drops.len(), 3);
+        let sama = super::monster("anemosamachurl").unwrap();
+        assert_eq!(sama.resist[5], 0.5);
+        assert_eq!(sama.hp_drops.len(), 2);
+    }
 }

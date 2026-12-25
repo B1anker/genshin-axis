@@ -188,7 +188,12 @@ fn main() {
             let _ = writeln!(out, "    {name:?} => Some(&M{idx}),");
         }
     }
-    out.push_str("    _ => None,\n  }\n}\n}\n");
+    out.push_str("    _ => None,\n  }\n}\n");
+    out.push_str("pub static ALL: &[&MonsterData] = &[");
+    for i in 0..monsters.len() {
+        let _ = write!(out, "&M{i},");
+    }
+    out.push_str("];\n}\n");
 
     // talents
     out.push_str("pub mod talents {\n");

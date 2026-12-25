@@ -1,0 +1,19 @@
+options iteration=1 duration=15 workers=1 swap_delay=12;
+target lvl=90 type=aeonblightdrake[hp_mult=0.2,particles=1] pos=0,0 radius=1;
+target lvl=90 type=anemosamachurl[hp_mult=0.5,particles=1] pos=1,0 radius=1;
+target lvl=90 type=hilichurl[hp_mult=0.5,particles=0] pos=-1,0 radius=1;
+target lvl=90 resist=0.1 hp=50000 particle_threshold=15000 particle_drop_count=2 pos=0,1 radius=1;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9;
+bennett add weapon="favoniussword" refine=1 lvl=90/90;
+bennett add stats hp=4780 atk=311 atk%=0.466 pyro%=0.466 cr=0.5 cd=1.0 er=0.5;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9;
+xingqiu add weapon="dullblade" refine=1 lvl=70/70;
+xingqiu add stats hp=4780 atk=311 atk%=0.466 hydro%=0.466 cr=0.5 cd=1.0 er=0.5;
+
+active bennett;
+bennett skill, burst, attack:3;
+xingqiu skill, burst, attack:3;
+bennett skill, attack:4;
+xingqiu attack:3;

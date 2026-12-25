@@ -13,9 +13,69 @@ pub fn new_stats() -> Stats {
     [0.0; STAT_COUNT]
 }
 
+/// Exact IEEE-754 fused multiply-add for finite normal operands, avoiding
+/// platform `fma` / `mul_add` discrepancies (on `x86_64-pc-windows-gnu`,
+/// native `axis-rust.exe` rounded `MaxHP` differently from Go's `math.FMA`
+/// and `wasm32-unknown-unknown`, causing threshold drift in team 10).
+#[inline]
+pub fn fma_f64(a: f64, b: f64, c: f64) -> f64 {
+    if !a.is_finite() || !b.is_finite() || !c.is_finite() {
+        return a.mul_add(b, c);
+    }
+    if a == 0.0 || b == 0.0 {
+        return (a * b) + c;
+    }
+    let aa = a.abs();
+    let ab = b.abs();
+    if aa > 1e100 || ab > 1e100 || aa < 1e-100 || ab < 1e-100 || c.abs() > 1e200 {
+        return a.mul_add(b, c);
+    }
+    #[inline]
+    fn two_sum(x: f64, y: f64) -> (f64, f64) {
+        let s = x + y;
+        let v = s - x;
+        let e = (x - (s - v)) + (y - v);
+        (s, e)
+    }
+    #[inline]
+    fn split(x: f64) -> (f64, f64) {
+        const C: f64 = ((1u64 << 27) + 1) as f64;
+        let t = C * x;
+        let hi = t - (t - x);
+        let lo = x - hi;
+        (hi, lo)
+    }
+    let p = a * b;
+    let (ah, al) = split(a);
+    let (bh, bl) = split(b);
+    let ep = ((ah * bh - p) + ah * bl + al * bh) + al * bl;
+    let (s, es) = two_sum(p, c);
+    let (t, et) = two_sum(es, ep);
+    let mut t_adj = t;
+    let bits = t_adj.to_bits();
+    if et != 0.0 && (bits & 1) == 0 {
+        let dir = if (et > 0.0) == (t_adj > 0.0) { 1u64 } else { u64::MAX };
+        t_adj = f64::from_bits(bits.wrapping_add(dir));
+    }
+    s + t_adj
+}
+
 pub fn stats_max_hp(s: &Stats) -> f64 {
     // Go keeps MaxHP fused explicitly with math.FMA so native and wasm agree.
-    s[axis_gcsl::attr::BASE_HP].mul_add(1.0 + s[axis_gcsl::attr::HPP], s[axis_gcsl::attr::HP])
+    fma_f64(s[axis_gcsl::attr::BASE_HP], 1.0 + s[axis_gcsl::attr::HPP], s[axis_gcsl::attr::HP])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::fma_f64;
+
+    #[test]
+    fn fma_f64_matches_ieee754_for_neuvillette_max_hp() {
+        let base_hp = 14695.093175999998_f64;
+        let hpp = 0.763_f64 + 0.16_f64 + 0.25_f64;
+        let hp = 4780.0_f64;
+        assert_eq!(fma_f64(base_hp, 1.0 + hpp, hp), 36712.437471448_f64);
+    }
 }
 
 pub fn stats_total_atk(s: &Stats) -> f64 {

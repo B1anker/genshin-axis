@@ -1765,7 +1765,7 @@ impl Sim {
                 }
             }
         }
-        base_hp.mul_add(1.0 + hpp, hp)
+        crate::combat::fma_f64(base_hp, 1.0 + hpp, hp)
     }
 
     // ---- modifier helpers ----
@@ -3444,7 +3444,7 @@ impl Sim {
         if heal_amt != 0.0 {
             self.modify_hp_debt(target, -heal_amt);
         }
-        let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, heal);
+        let new_hp = crate::combat::fma_f64(self.chars[target].hp_ratio, max_hp, heal);
         let overheal = (self.current_hp(target) + heal - max_hp).max(0.0);
         let ratio = (new_hp / max_hp).clamp(0.0, 1.0);
         let prev_ratio = self.chars[target].hp_ratio;
@@ -3478,7 +3478,7 @@ impl Sim {
         let amount = drain.amount;
         let max_hp = self.char_max_hp(target);
         let prev_ratio = self.chars[target].hp_ratio;
-        let new_hp = prev_ratio.mul_add(max_hp, -amount);
+        let new_hp = crate::combat::fma_f64(prev_ratio, max_hp, -amount);
         let ratio = (new_hp / max_hp).clamp(0.0, 1.0);
         self.chars[target].hp_ratio = ratio;
         if self.debug {
