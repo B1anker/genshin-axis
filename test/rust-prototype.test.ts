@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { loadCases } from '../scripts/compare-engines.ts'
 import { replay } from '../scripts/rust-replay.ts'
 import { cases as danica } from '../scripts/validation/danica.ts'
@@ -604,6 +604,21 @@ test.skipIf(!existsSync(rust))(
   () => {
     const out = compare(['--input', 'rust/fixtures/script-and-options.txt', '--seeds', '1', '--skip-batch'])
     if (!out.includes('sample/formula/energy OK')) throw Error(out)
+  },
+  120_000,
+)
+
+test.skipIf(!existsSync(rust))(
+  'Rust monster curves, resists, hp_drops and energy/hurt modes match Go',
+  () => {
+    for (const fixture of [
+      'rust/fixtures/monster-types.txt',
+      'rust/fixtures/energy-hurt-once.txt',
+      'rust/fixtures/hurt-nonphysical-every.txt',
+    ]) {
+      const out = compare(['--input', fixture, '--seeds', '1,2', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(`${fixture}:\n${out}`)
+    }
   },
   120_000,
 )

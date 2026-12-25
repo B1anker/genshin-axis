@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { simulate } from '../lib/engine.ts'
+import { simulate } from '../lib/node/engine.ts'
 
 // Guarantee or exclude Favonius in a controlled fixture. Only the idle
 // non-Hydro teammate changes to exercise the public router for both engines.

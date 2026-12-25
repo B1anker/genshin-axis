@@ -2,11 +2,12 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { plans } from '../lib/planner.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { build } from '../public/builds.ts'
+import { initial } from '../shared/team/settings.ts'
+import { build } from '../shared/team/builds.ts'
 import { prepare } from '../lib/config.ts'
-import { simulate, summary } from '../lib/engine.ts'
-import { verifyRuntime as verify } from '../lib/axis.ts'
+import { simulate } from '../lib/node/engine.ts'
+import { summary } from '../lib/simulation/summary.ts'
+import { verifyRuntime as verify } from '../lib/node/axis.ts'
 
 const team = (ids) => ids.split(' ').map((id) => ({ id }))
 const national = team('raidenshogun xingqiu bennett xiangling')

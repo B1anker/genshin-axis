@@ -2,10 +2,10 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import original from '../public/catalog.json' with { type: 'json' }
-import { loadEquipment, splitEquipment } from '../lib/equipment.ts'
-import { matchingGear, maxRefine, weaponInfo } from '../public/gear.ts'
-import { parseImport } from '../public/importer.ts'
-import { initial, presets } from '../public/settings.ts'
+import { loadEquipment, splitEquipment } from '../lib/node/equipment.ts'
+import { matchingGear, maxRefine, weaponInfo } from '../shared/team/gear.ts'
+import { parseImport } from '../shared/team/importer.ts'
+import { initial, presets } from '../shared/team/settings.ts'
 
 const { catalog, images } = loadEquipment()
 

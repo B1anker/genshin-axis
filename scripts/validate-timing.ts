@@ -13,7 +13,7 @@ import {
   align,
   batch,
 } from './validate-recording.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { traceVideo } from './validate-video.ts'
 import { critExpectation } from './validate-cross.ts'
 

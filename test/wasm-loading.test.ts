@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { engineDir } from '../lib/axis.ts'
-import { rustWasmRuntime, wasmRuntime } from '../lib/wasm.ts'
+import { engineDir } from '../lib/node/axis.ts'
+import { rustWasmRuntime, wasmRuntime } from '../lib/node/wasm.ts'
 import { createAppServer } from '../server.ts'
 import { createWasmClient } from '../ui/src/engine/wasm-client.ts'
 import { combatRegressions } from './combat-regressions.ts'
@@ -51,6 +51,15 @@ test('WASM-only server needs no native program, serves verified assets lazily an
     assert.equal((await get('br')).status, 404)
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()))
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('Rust WASM runtime reports a missing build stamp with the build command', () => {
+  const root = mkdtempSync(join(tmpdir(), 'axis-rust-missing-'))
+  try {
+    assert.throws(() => rustWasmRuntime({ engineRoot: root }), /bun run build:rust/)
+  } finally {
     rmSync(root, { recursive: true, force: true })
   }
 })

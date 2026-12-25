@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { cpus } from 'node:os'
 import { join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { compareCombat, replay } from './rust-replay.ts'
 
@@ -32,7 +32,8 @@ if (
 }
 
 const goBin = axisExecutable()
-const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
+const rustExe = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
+const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), rustExe)
 if (!existsSync(rustBin)) throw new Error(`missing ${rustBin}; run bun run build:rust`)
 
 // Deterministic mulberry32 PRNG per trial

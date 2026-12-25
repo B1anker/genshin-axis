@@ -8,7 +8,7 @@ import { cases as danica } from '../scripts/validation/danica.ts'
 import { controls } from '../scripts/validate-hits.ts'
 import { align, replay, ids } from '../scripts/validation/hit-replay.ts'
 import { fixtureBuilds, observeVideo, traceVideo } from '../scripts/validate-video.ts'
-import { axisExecutable } from '../lib/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { parseSample } from '../lib/sample.ts'
 
 const sum = (xs, get) => xs.reduce((v, x) => v + get(x), 0)

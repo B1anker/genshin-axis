@@ -3,22 +3,22 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
-import { engineDir, verifyRuntime } from '../lib/axis.ts'
+import { engineDir, verifyRuntime } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import recordingTeam from '../public/recording-team.json' with { type: 'json' }
-import { initial } from '../public/settings.ts'
-import { abilityName } from '../public/ability-names.ts'
+import { initial } from '../shared/team/settings.ts'
+import { abilityName } from '../shared/combat/ability-names.ts'
 import { createAppServer } from '../server.ts'
 import { matchesReplay } from '../lib/replay.ts'
-import { createPanelCache, initialPanel } from '../lib/panel.ts'
-import { simulate } from '../lib/engine.ts'
+import { createPanelCache, initialPanel } from '../lib/node/panel.ts'
+import { simulate } from '../lib/node/engine.ts'
 import { prepare } from '../lib/config.ts'
 import {
   hasBaselineEngineMismatch,
   isLastSimCompatible,
   makeBaselineSnapshot,
   simulationVersion,
-} from '../ui/src/entries/app.tsx'
+} from '../ui/src/lib/results.ts'
 
 async function withServer(opts: Parameters<typeof createAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
   const server = createAppServer(opts)

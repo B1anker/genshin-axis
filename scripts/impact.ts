@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { scenarios, history, validateArchive, baselineRows, assertBaseline } from './impact/scenarios.ts'
 import { measureConfig, seed } from './impact/run.ts'
-import { verifyRuntime } from '../lib/axis.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
 import { outputDir } from './validation/output.ts'
 
 const n = 160

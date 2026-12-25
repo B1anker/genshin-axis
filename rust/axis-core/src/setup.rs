@@ -333,8 +333,11 @@ impl Sim {
                             (atk * 0.009 / 100.0).min(0.36)
                         }
                         Element::Hydro => {
-                            let hp = sim.non_extra_stat(ci, BASE_HP)
-                                .mul_add(1.0 + sim.non_extra_stat(ci, HPP), sim.non_extra_stat(ci, HP));
+                            let hp = crate::combat::fma_f64(
+                                sim.non_extra_stat(ci, BASE_HP),
+                                1.0 + sim.non_extra_stat(ci, HPP),
+                                sim.non_extra_stat(ci, HP),
+                            );
                             (hp * 0.006 / 1000.0).min(0.36)
                         }
                         Element::Dendro | Element::Anemo => (sim.non_extra_stat(ci, EM) * 0.0225 / 100.0).min(0.36),
@@ -469,7 +472,7 @@ impl Sim {
             if start_hp > 0 && start_ratio > 0 {
                 self.chars[i].hp_ratio = (start_ratio as f64 / 100.0).clamp(0.0, 1.0);
                 let max_hp = self.char_max_hp(i);
-                let new_hp = self.chars[i].hp_ratio.mul_add(max_hp, start_hp as f64);
+                let new_hp = crate::combat::fma_f64(self.chars[i].hp_ratio, max_hp, start_hp as f64);
                 self.chars[i].hp_ratio = (new_hp / max_hp).clamp(0.0, 1.0);
             } else if start_hp > 0 {
                 let max_hp = self.char_max_hp(i);

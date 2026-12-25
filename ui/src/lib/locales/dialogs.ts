@@ -1,4 +1,4 @@
-import { registerLocaleBundle } from '@/lib/i18n'
+import { registerLocaleBundle } from '../i18n/core'
 
 const zhCN = {
   // ui/input-number.tsx

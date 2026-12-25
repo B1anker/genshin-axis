@@ -3,12 +3,15 @@ import assert from 'node:assert/strict'
 import results from '../examples/validation/results.json' with { type: 'json' }
 import energy from '../examples/validation/energy.json' with { type: 'json' }
 import policy from '../examples/validation/policy.json' with { type: 'json' }
-import { iceComparison } from '../public/video-comparison.ts'
-import { energyView, withAdaptiveRun } from '../public/video-energy.ts'
+import { textOf } from './helpers/render.ts'
+import { IceComparisonSection } from '../ui/src/components/video/IceComparisonSection.tsx'
+import { VideoEnergySection } from '../ui/src/components/video/VideoEnergySection.tsx'
+import { withAdaptiveRun } from '../shared/validation/paired-trials.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 
 const ice = results.cases.find((c) => c.id === 'ice')
-const render = (policy: any, source: any = energy) => iceComparison(ice, results, source, policy)
+const render = (policy: any, source: any = energy) =>
+  textOf(IceComparisonSection, { team: ice, batch: results, energy: source, policy })
 test('the comparison opens the same natural seed for actual moves, cooldowns and receipts', () => {
   const people = new Map(catalog.characters.map((c) => [c.id, c]))
   const data = withAdaptiveRun(energy, policy)
@@ -16,11 +19,12 @@ test('the comparison opens the same natural seed for actual moves, cooldowns and
   assert.equal(policy.example.seed, trial.seed)
   assert.ok(Math.abs(policy.example.dps - trial.newDps) < 1e-5)
   assert.equal(withAdaptiveRun(energy, { ...policy, configSha256: 'stale' }), energy)
-  const view = (run) => energyView(data, { run, cycle: 6, person: 'anastasya' }, people)
+  const view = (run) =>
+    textOf(VideoEnergySection, { data, people, initialView: { run, cycle: 6, person: 'anastasya' } })
   const dynamic = view('adaptive')
   assert.match(dynamic, /F6789/)
-  assert.match(dynamic, /F6252.*阿罗夏 · 西风可触发，补 A/)
-  assert.match(dynamic, /F6540.*达妮卡 · 开 Q 前等球/)
+  assert.match(dynamic, /F6252.*阿罗夏.*西风可触发，补 A/)
+  assert.match(dynamic, /F6540.*达妮卡.*开 Q 前等球/)
   assert.match(dynamic, /F6303/)
   assert.match(view('fixed'), /差 0\.52/)
   assert.doesNotMatch(view('fixed'), /第 6 轮的动态调整/)
@@ -78,8 +82,8 @@ test('reports the paired gain, lost and recovered sixth bursts, and independent 
   assert.match(html, /\+1,234 DPS.*89 场中有 24 场补到 6 次.*71 场中有 13 场没再开满/)
   assert.match(html, /95% 置信区间为 \+734 至 \+1,734/)
   assert.match(html, /128 组.*130,000 DPS.*128,766 DPS.*-1,234/)
-  assert.match(html, /A &lt; 2/)
-  assert.match(html, /download href="\/video-ice-adaptive.txt".*下载动态轴/)
+  assert.match(html, /A < 2/)
+  assert.match(html, /下载动态轴/)
   assert.doesNotMatch(html, /区间含 0|undefined|NaN/)
 })
 
@@ -93,7 +97,7 @@ test('a higher six-burst rate can still reduce sample DPS', () => {
 test('other teams and data from a different build or seed batch do not inherit ice comparisons', () => {
   const p = example(3000)
   for (const team of results.cases.filter((c) => c.id !== 'ice'))
-    assert.equal(iceComparison(team, results, energy, p), '')
+    assert.equal(textOf(IceComparisonSection, { team, batch: results, energy, policy: p }), '')
   for (const bad of [
     { configSha256: 'other' },
     { count: 1 },

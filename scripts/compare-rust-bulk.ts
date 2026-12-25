@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { cpus } from 'node:os'
 import { basename, join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/axis.ts'
+import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import { parseSeeds, replay, replayField } from './rust-replay.ts'
 
 const args = process.argv.slice(2)
@@ -29,7 +29,8 @@ const files = args.flatMap((p) =>
 )
 const goBin = axisExecutable()
 if (!files.length || !Number.isSafeInteger(jobs) || jobs <= 0) throw Error('Expected fixtures and positive --jobs')
-const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
+const rustExe = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
+const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), rustExe)
 if (!existsSync(rustBin)) throw new Error(`missing ${rustBin}; run bun run build:rust`)
 
 const near = (a: number, b: number) =>

@@ -1,10 +1,11 @@
 import { afterEach, test } from 'bun:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { initial, presets, startFlags } from '../public/settings.ts'
-import { teamTierPresets } from '../public/quick-build.ts'
+import { initial, presets, startFlags } from '../shared/team/settings.ts'
+import { teamTierPresets } from '../shared/team/quick-build.ts'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { StatGrid } from '../ui/src/components/common/GenshinMedia.tsx'
 import {
@@ -18,10 +19,11 @@ import {
   localizeTier,
   setLocale,
   translate,
-} from '../ui/src/lib/i18n.tsx'
+} from '../ui/src/lib/i18n/index.ts'
 import { dialogsBundle } from '../ui/src/lib/locales/dialogs.ts'
 import { analysisBundle } from '../ui/src/lib/locales/analysis.ts'
 import { auditBundle } from '../ui/src/lib/locales/audit.ts'
+import { compareBundle } from '../ui/src/lib/locales/compare.ts'
 
 afterEach(() => {
   setLocale('zh-CN', false)
@@ -35,6 +37,7 @@ test('all locale bundles share identical keys, non-empty values, and matching pl
     ['dialogs', dialogsBundle],
     ['analysis', analysisBundle],
     ['audit', auditBundle],
+    ['compare', compareBundle],
   ] as const
   for (const [name, bundle] of bundles) {
     const baseKeys = Object.keys(bundle['zh-CN']).sort()
@@ -52,6 +55,25 @@ test('all locale bundles share identical keys, non-empty values, and matching pl
       }
     }
   }
+})
+
+test('every key written in the interface exists', () => {
+  const known = new Set(
+    [dictionaries, dialogsBundle, analysisBundle, auditBundle].flatMap((b) => Object.keys(b['zh-CN'])),
+  )
+  const root = new URL('../ui/src/', import.meta.url)
+  let used = 0
+  for (const file of new Bun.Glob('**/*.{ts,tsx}').scanSync(root.pathname)) {
+    const source = readFileSync(new URL(file, root), 'utf8')
+    const calls = source.matchAll(
+      /(?<![\w.])(?:t|useDocumentTitle|translate)\(\s*(?:getLocale\(\),\s*|locale,\s*)?'([^']+)'\s*[,)]/g,
+    )
+    for (const [, key] of calls) {
+      used++
+      assert.ok(known.has(key), `${file}: ${key}`)
+    }
+  }
+  assert.ok(used > 500, `only ${used} keys found`)
 })
 
 test('i18next instance interpolates variables and switches languages synchronously', () => {

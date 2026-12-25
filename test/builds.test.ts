@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { aggregate, build, mainOptions, subOptions } from '../public/builds.ts'
-import { initial } from '../public/settings.ts'
+import { aggregate, build, mainOptions, subOptions } from '../shared/team/builds.ts'
+import { initial } from '../shared/team/settings.ts'
 import { prepare } from '../lib/config.ts'
 
 function preset(id) {
