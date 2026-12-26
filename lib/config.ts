@@ -85,6 +85,14 @@ function member(c) {
 }
 // Only catalog identifiers, controlled loops and validated numeric literals reach gcsim.
 // In particular, the engine's "import" directive is never accepted from the client.
+export function validateSeed(seed: unknown, label = '首种子') {
+  check(
+    (typeof seed === 'number' && Number.isSafeInteger(seed) && seed >= 0) ||
+      (typeof seed === 'string' && /^(0|[1-9]\d{0,19})$/.test(seed) && BigInt(seed) < 2n ** 64n),
+    label + '须为 0 至 18446744073709551615 的十进制整数，大整数请用字符串',
+  )
+}
+
 export function prepare(input: any) {
   check(Array.isArray(input?.team) && input.team.length === 4, '队伍需要四位角色')
   const team: ReturnType<typeof member>[] = input.team.map(member)
@@ -104,12 +112,31 @@ export function prepare(input: any) {
   range(duration, 20, 120, '战斗秒数')
   range(iterations, 8, 160, '模拟次数')
   const seed = input.firstSeed
-  if (seed !== undefined) {
-    check(
-      (typeof seed === 'number' && Number.isSafeInteger(seed) && seed >= 0) ||
-        (typeof seed === 'string' && /^(0|[1-9]\d{0,19})$/.test(seed) && BigInt(seed) < 2n ** 64n),
-      '首种子须为 0 至 18446744073709551615 的十进制整数，大整数请用字符串',
-    )
+  if (seed !== undefined) validateSeed(seed, '首种子')
+  if (input.baselineRotation !== undefined && input.baselineRotation !== null) {
+    const br = input.baselineRotation
+    check(typeof br === 'object' && !Array.isArray(br), '对照组手法设置无效')
+    const teamIds = team.map((c) => c.id)
+    validateActionScript(br.script, teamIds)
+    if (br.evalSeed !== undefined && br.evalSeed !== null) validateSeed(br.evalSeed, '复测种子')
+    if (br.retestIterations !== undefined && br.retestIterations !== null) {
+      range(br.retestIterations, 8, 160, '复测次数')
+    }
+    if (br.driver !== undefined && br.driver !== null) {
+      check(
+        typeof br.driver === 'string' && (!br.driver || teamIds.includes(br.driver)),
+        '对照组站场角色不在当前队伍中',
+      )
+    }
+    if (br.title !== undefined && br.title !== null) {
+      check(typeof br.title === 'string' && br.title.length <= 200, '对照组手法标题无效')
+    }
+    if (br.order !== undefined && br.order !== null) {
+      check(
+        Array.isArray(br.order) && br.order.every((id) => typeof id === 'string' && teamIds.includes(id)),
+        '对照组出手顺序无效',
+      )
+    }
   }
   range(delay, 1, 60, '切人帧数')
   const travel = range(input.particleDelay ?? 100, 1, 180, '微粒飞行帧数')
@@ -204,6 +231,8 @@ const forbiddenScriptPattern =
   /['#]|\/\/|\/\*|\bimport\b|(?:^|[;{}])\s*(?:options|target|hurt|energy|reset|set_particle_delay|set_target_pos|set_player_pos|kill_target)\b|\bchar\s+lvl=|\badd\s+(?:weapon|set|stats)\b/i
 const quotedStringPattern = /"([^"\r\n]*)"/g
 const safePrintLiteral = /^[a-z0-9_ .-]{1,80}$/i
+const actionActorPattern =
+  /(?:^|[;{}])\s*([a-z0-9_]+)\s+(?:attack|charge|skill|burst|dash|jump|swap|aim|high_plunge|low_plunge)\b/g
 
 export function validateActionScript(script: unknown, teamIds: string[]) {
   check(typeof script === 'string', '缺少手法脚本')
@@ -218,5 +247,8 @@ export function validateActionScript(script: unknown, teamIds: string[]) {
   check(!stripped.includes('"'), '手法脚本包含未闭合的字符串')
   const firstActive = /^active\s+([a-z0-9_]+)\s*;/i.exec(stripped)
   check(firstActive && teamIds.includes(firstActive[1]), '固定手法的初始站场角色不在当前队伍中')
+  for (const match of stripped.matchAll(actionActorPattern)) {
+    check(teamIds.includes(match[1]), '手法脚本包含当前队伍之外的角色动作')
+  }
   return trimmed
 }

@@ -13,6 +13,7 @@ import { elementNames, reactions } from '@shared/labels.ts'
 import { getLocale, localizeElement, localizeReaction, translate, useT } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 import { HitBonusSummary } from '@/components/common/HitBonusSummary'
+import { ElementIcon } from '@/components/calculator/PartyArt'
 import { FormulaPanel, FormulaPreviewLine } from './FormulaPanel'
 import { HitEvidencePanel, countHitBuffs } from './HitEvidencePanel'
 
@@ -137,7 +138,7 @@ export function HitDetailRow({
         onBlur={() => setHovered(false)}
         className={cn(
           'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[0.8125rem] transition-colors',
-          'grid-cols-[4rem_minmax(0,1fr)_2.25rem_auto_1.125rem] md:grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.25rem_4.5rem_6.875rem_1.125rem]',
+          'grid-cols-[4rem_minmax(0,1fr)_2.75rem_auto_1.125rem] md:grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.75rem_4.5rem_6.875rem_1.125rem]',
           'hover:bg-accent/40',
           open && 'bg-accent/45',
         )}
@@ -148,8 +149,18 @@ export function HitDetailRow({
           <span className="mr-1.5 font-medium text-foreground md:hidden">{names[hit.index]} ·</span>
           {ability}
         </span>
-        <span className="text-xs text-muted-foreground">{element}</span>
-        <span className="hidden md:inline text-xs text-primary">{reactionName(hit.reaction)}</span>
+        <span
+          className={cn(
+            hit.element,
+            'inline-flex items-center gap-1 whitespace-nowrap text-xs text-[var(--tone,var(--muted-foreground))]',
+          )}
+        >
+          <ElementIcon element={hit.element} className="size-3" />
+          {element}
+        </span>
+        <span className={cn('hidden md:inline text-xs', hit.reaction ? 'text-primary' : 'text-muted-foreground/60')}>
+          {reactionName(hit.reaction)}
+        </span>
         <strong className="text-right font-semibold text-foreground">
           {hit.shared && (
             <span className="mr-1.5 text-[0.6875rem] font-medium text-primary">{t('hit.sharedBadge')}</span>
@@ -466,7 +477,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
           {t('hit.filter.includeZero')}
         </label>
 
-        <Button variant="outline" size="sm" onClick={handleReset} className="h-9 text-primary">
+        <Button variant="ghost" size="sm" onClick={handleReset} className="h-9 justify-self-start text-primary">
           <RotateCcw className="size-3.5" />
           {t('analysis.reset')}
         </Button>
@@ -484,7 +495,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
       </div>
 
       <div className="rounded-xl border border-border bg-card overflow-visible">
-        <div className="hidden md:grid grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.25rem_4.5rem_6.875rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
+        <div className="hidden md:grid grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.75rem_4.5rem_6.875rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
           <span>{t('hit.col.time')}</span>
           <span>{t('hit.col.char')}</span>
           <span>{t('hit.col.source')}</span>

@@ -154,14 +154,15 @@ test('the production search retains all original plans, respects a custom driver
   const r = await search(input, undefined, (e) => stages.add(e.stage))
   assert.deepEqual(input, original)
   assert.deepEqual(r.failed, [])
-  assert.ok(stages.has('policy') && stages.has('combine'))
+  assert.ok(stages.has('policy') && stages.has('combine') && stages.has('retest'))
   const children = r.ranking.filter((p) => p.kind === 'policy')
   assert.equal(children.length, r.optimization.policy)
   assert.ok(children.length > 0 && children.length <= 12)
   assert.ok(r.ranking.every((p) => p.driver === input.driver))
-  assert.equal(r.best.dps, Math.max(...r.ranking.map((p) => p.dps)))
-  assert.ok(r.ranking.some((p) => p.dps === r.firstPass))
-  assert.equal(r.config, prepare(input).base + r.best.script + '\n')
+  assert.equal(r.ranking[0].dps, r.best.dps)
+  assert.equal(r.best.dps, Math.max(...r.ranking.filter((p) => p.retested).map((p) => p.dps)))
+  assert.ok(r.ranking.some((p) => p.retested && p.dps === r.firstPass))
+  assert.equal(r.config, prepare({ ...input, iterations: r.optimization.retestIterations }).base + r.best.script + '\n')
   const html = renderToStaticMarkup(
     createElement(ReportView, {
       data: r,

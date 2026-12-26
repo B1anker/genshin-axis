@@ -2,7 +2,7 @@ import { buildCompareSnapshot } from '@lib/compare.ts'
 import { getLocale, translate } from './i18n/core'
 
 // Planner changes can invalidate a cached winner even with the same Axis build.
-export const simulationVersion = 4
+export const simulationVersion = 5
 
 /** Whether a result kept for this browser tab still answers the current team. */
 export function isLastSimCompatible(cached: any, expectedStateKey: string, expectedBuildId = '') {
@@ -25,9 +25,18 @@ export function makeBaselineSnapshot(
   partyLabel,
   conditionsKey,
   findChar,
-  extra: { team?: any[]; db?: any; state?: any; label?: string; verified?: boolean; fixedScript?: boolean } = {},
+  extra: {
+    team?: any[]
+    db?: any
+    state?: any
+    label?: string
+    verified?: boolean
+    fixedScript?: boolean
+    source?: 'best' | 'fixed'
+  } = {},
 ) {
-  const { driver } = result.best
+  const source = extra.source === 'fixed' && result.fixed ? result.fixed : result.best
+  const { driver } = source
   const label =
     extra.label ??
     translate(getLocale(), 'baseline.name', { driver: findChar(driver)?.name ?? driver, party: partyLabel })

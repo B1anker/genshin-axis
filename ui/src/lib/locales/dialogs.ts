@@ -306,6 +306,7 @@ const zhCN = {
   'edit.discardPrompt': '当前有未保存的配装修改，确定放弃并关闭吗？',
   'edit.continueEdit': '继续编辑',
   'edit.discardChanges': '放弃修改',
+  'bs.discardPrompt': '当前有未保存的战斗设置，确定放弃并关闭吗？',
   'edit.resetDefault': '恢复示例',
 
   // ReportView.tsx - RankingTab
@@ -337,7 +338,12 @@ const zhCN = {
   'rank.copyConfig': '复制配置',
   'rank.exportConfig': '导出配置',
   'rank.version': '版本',
-  'rank.firstSeed': '批量首种子',
+  'rank.firstSeed': '搜索首种子',
+  'rank.evalSeed': '复测首种子',
+  'rank.retestSummary': '前 {count} 名候选以独立新种子复测 {iters} 次定榜，消除多选一偏差。',
+  'rank.retestedBadge': '已复测',
+  'rank.searchDpsHint': '搜索 {dps}',
+  'rank.retestNote': '已独立复测的候选排在前面，其余候选仅显示搜索阶段均值。',
   'rank.sampleSeed': '单场种子',
   'rank.diagSummary': '排轴诊断种子与单场结果',
   'rank.diagFailed': '（诊断失败）',
@@ -671,6 +677,7 @@ const en: Record<keyof typeof zhCN, string> = {
   'edit.discardPrompt': 'You have unsaved build changes. Discard and close?',
   'edit.continueEdit': 'Keep Editing',
   'edit.discardChanges': 'Discard',
+  'bs.discardPrompt': 'You have unsaved battle settings. Discard and close?',
   'edit.resetDefault': 'Reset Sample',
 
   // ReportView.tsx - RankingTab
@@ -703,7 +710,13 @@ const en: Record<keyof typeof zhCN, string> = {
   'rank.copyConfig': 'Copy Config',
   'rank.exportConfig': 'Export Config',
   'rank.version': 'Version',
-  'rank.firstSeed': 'Batch Seed',
+  'rank.firstSeed': 'Search Seed',
+  'rank.evalSeed': 'Retest Seed',
+  'rank.retestSummary':
+    'Top {count} candidates independently retested over {iters} fresh trials to remove selection bias.',
+  'rank.retestedBadge': 'Retested',
+  'rank.searchDpsHint': 'Search {dps}',
+  'rank.retestNote': 'Independently retested candidates appear first; remaining rows show search-stage means.',
   'rank.sampleSeed': 'Sample Seed',
   'rank.diagSummary': 'Diagnostic seeds & sample results',
   'rank.diagFailed': ' (failed)',
@@ -1033,6 +1046,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'edit.discardPrompt': '저장하지 않은 변경사항이 있습니다. 버리고 닫을까요?',
   'edit.continueEdit': '계속 편집',
   'edit.discardChanges': '변경 버리기',
+  'bs.discardPrompt': '저장하지 않은 전투 설정이 있습니다. 버리고 닫을까요?',
   'edit.resetDefault': '예시 복원',
 
   // ReportView.tsx - RankingTab
@@ -1064,7 +1078,12 @@ const ko: Record<keyof typeof zhCN, string> = {
   'rank.copyConfig': '설정 복사',
   'rank.exportConfig': '설정 내보내기',
   'rank.version': '버전',
-  'rank.firstSeed': '배치 시드',
+  'rank.firstSeed': '탐색 시드',
+  'rank.evalSeed': '재검증 시드',
+  'rank.retestSummary': '상위 {count}개 후보를 독립 시드로 {iters}회 재검증해 선택 편향을 제거했습니다.',
+  'rank.retestedBadge': '재검증',
+  'rank.searchDpsHint': '탐색 {dps}',
+  'rank.retestNote': '독립 재검증 후보가 상단에 배치되며, 나머지는 탐색 단계 평균입니다.',
   'rank.sampleSeed': '샘플 시드',
   'rank.diagSummary': '진단 시드 및 단일 결과',
   'rank.diagFailed': ' (진단 실패)',
@@ -1395,6 +1414,7 @@ const ja: Record<keyof typeof zhCN, string> = {
   'edit.discardPrompt': '未保存の変更があります。破棄して閉じますか？',
   'edit.continueEdit': '編集を続ける',
   'edit.discardChanges': '破棄',
+  'bs.discardPrompt': '未保存の戦闘設定があります。破棄して閉じますか？',
   'edit.resetDefault': '例に戻す',
 
   // ReportView.tsx - RankingTab
@@ -1426,7 +1446,12 @@ const ja: Record<keyof typeof zhCN, string> = {
   'rank.copyConfig': '設定をコピー',
   'rank.exportConfig': '設定を出力',
   'rank.version': 'バージョン',
-  'rank.firstSeed': 'バッチシード',
+  'rank.firstSeed': '探索シード',
+  'rank.evalSeed': '再検証シード',
+  'rank.retestSummary': '上位 {count} 案を独立シードで {iters} 回再検証し、選択バイアスを除外しました。',
+  'rank.retestedBadge': '再検証',
+  'rank.searchDpsHint': '探索 {dps}',
+  'rank.retestNote': '独立再検証済みの候補が上位に並び、残りは探索段階の平均値です。',
   'rank.sampleSeed': 'サンプルシード',
   'rank.diagSummary': '診断シードと単発結果',
   'rank.diagFailed': '（診断失敗）',

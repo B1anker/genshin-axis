@@ -611,13 +611,13 @@
 }
 
 /* Dark mode semantic element tokens & legacy light-surface adaptations */
-.dark .electro { --tone: #b89af0; --pastel: #2c2142; --bar: #9f7be0; }
-.dark .hydro   { --tone: #6db9ee; --pastel: #173046; --bar: #54a4df; }
-.dark .pyro    { --tone: #f29679; --pastel: #3f211c; --bar: #eb7f5f; }
-.dark .cryo    { --tone: #6ed2e2; --pastel: #16333c; --bar: #59bfd0; }
-.dark .dendro  { --tone: #9cd459; --pastel: #243619; --bar: #8bc448; }
-.dark .geo     { --tone: #e7bc6a; --pastel: #392c17; --bar: #dca94c; }
-.dark .anemo   { --tone: #5ed4b3; --pastel: #15352e; --bar: #49be9d; }
+.dark .electro { --tone: #b89af0; --pastel: #3f3170; --bar: #9f7be0; }
+.dark .hydro   { --tone: #6db9ee; --pastel: #1d437a; --bar: #54a4df; }
+.dark .pyro    { --tone: #f29679; --pastel: #5a2f36; --bar: #eb7f5f; }
+.dark .cryo    { --tone: #6ed2e2; --pastel: #1f4d6b; --bar: #59bfd0; }
+.dark .dendro  { --tone: #9cd459; --pastel: #33502f; --bar: #8bc448; }
+.dark .geo     { --tone: #e7bc6a; --pastel: #54452f; --bar: #dca94c; }
+.dark .anemo   { --tone: #5ed4b3; --pastel: #1d5350; --bar: #49be9d; }
 
 
 .dark .bg-white { background-color: var(--card) !important; }

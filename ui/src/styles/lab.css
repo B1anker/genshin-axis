@@ -92,6 +92,11 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-team .portrait-banner { border-bottom: 1px solid color-mix(in srgb, var(--lab-gold) 55%, var(--border)); }
 .lab-rarity { font-size: 0.6875rem; line-height: 1; }
 .lab-team .portrait-banner strong { font-size: clamp(1rem, 1.2vw, 1.25rem); }
+/* Some portraits are cropped straight down the left; fade that edge into the banner. */
+.lab-team .portrait-banner .face {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+  mask-image: linear-gradient(90deg, transparent, #000 14%);
+}
 .lab-profile { width: max(60%, calc(100% - 9rem)); }
 @container (max-width: 270px) {
   .lab-team .portrait-banner .face { width: 46%; }
@@ -112,6 +117,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
     width: min(30%, 3rem);
     aspect-ratio: 1;
     border-radius: 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
     background: var(--pastel);
     box-shadow: 0 0 0 1px var(--card), 0 0 0 2px var(--lab-gold);
   }
@@ -124,10 +131,15 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   .lab-team-actions { padding: 0.1875rem; }
   .lab-team-actions button { font-size: 0.6875rem; }
 }
+/* Labels longer than the Chinese ones run out of room for their icons earlier. */
+@container (max-width: 270px) {
+  .lab-team-actions:not(:lang(zh)) .flex-1 svg { display: none; }
+}
 @container (max-width: 180px) {
   .lab-level .vision { display: none; }
 }
 @container (max-width: 165px) {
+  .lab-team-actions:not(:lang(zh)) button { padding-inline: 1px; }
   .lab-stats { padding-inline: 0.3125rem; }
   .lab-stats-grid { column-gap: 0.3125rem; }
   .lab-team .portrait-banner strong { font-size: 0.875rem; }

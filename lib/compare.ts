@@ -93,6 +93,7 @@ export interface CompareSnapshot {
   partyLabel?: string
   driver?: string
   driverName?: string
+  order?: string[]
   rotationTitle?: string
   script?: string
   dps: number
@@ -110,9 +111,13 @@ export interface CompareSnapshot {
   engineId?: string
   buildId?: string
   firstSeed?: string | number
+  evalSeed?: string | number
+  retestIterations?: number
+  retested?: boolean
   sampleSeed?: string
   verified?: boolean
   fixedScript?: boolean
+  sanitized?: { removedFavonius: string[] }
   builds?: CompareBuildSummary[]
   profile?: CompareProfile | null
   state?: any
@@ -1213,6 +1218,135 @@ export function compareSnapshots(a: CompareSnapshot, b: CompareSnapshot): Compar
   }
 }
 
+export interface DualComparisonReport {
+  bestReport: ComparisonReport
+  fixedReport: ComparisonReport | null
+  sameAsFixed: boolean
+  rotationDeltaDps: number
+  rotationDeltaPct: number
+  rotationPctPoints: number
+  sanitized?: { removedFavonius: string[] }
+}
+
+const compareElements = ['pyro', 'hydro', 'electro', 'cryo', 'dendro', 'anemo', 'geo', 'physical'] as const
+
+/**
+ * Whether `baseline`'s rotation script and `evalSeed` can be safely reused for
+ * a paired dual-metric (same-rotation vs re-optimized) comparison on `state`.
+ */
+export function canReuseBaselineRotation(
+  baseline: CompareSnapshot | null | undefined,
+  state: any,
+  buildId?: string,
+  conditionsKey?: string,
+): boolean {
+  if (!baseline || typeof baseline.script !== 'string' || !baseline.script.trim()) return false
+  if (!Array.isArray(state?.team) || state.team.length !== 4) return false
+  if (!Array.isArray(baseline.characters) || baseline.characters.length !== 4) return false
+
+  const baseIds = new Set(baseline.characters.map((c) => c.id))
+  if (baseIds.size !== 4 || !state.team.every((c: any) => baseIds.has(c.id))) return false
+
+  if (baseline.engineId && baseline.engineId !== 'axis') return false
+  if (baseline.buildId && buildId && baseline.buildId !== buildId) return false
+  if (state.driver && baseline.driver && state.driver !== baseline.driver) return false
+
+  const baseState = baseline.state
+  if (baseState && Array.isArray(baseState.team) && baseState.team.length === 4) {
+    if (Number(state.duration) !== Number(baseState.duration)) return false
+    if (Number(state.delay) !== Number(baseState.delay)) return false
+    if (Number(state.particleDelay ?? 100) !== Number(baseState.particleDelay ?? 100)) return false
+    if (Number(state.polestarMs ?? 4000) !== Number(baseState.polestarMs ?? 4000)) return false
+    const eA = baseState.enemy ?? {}
+    const eB = state.enemy ?? {}
+    if (Number(eA.level) !== Number(eB.level)) return false
+    if (Number(eA.count) !== Number(eB.count)) return false
+    if (Number(eA.count) > 1 && Number(eA.spacing ?? 1.5) !== Number(eB.spacing ?? 1.5)) return false
+    if (Number(eA.particles ?? 0) !== Number(eB.particles ?? 0)) return false
+    if (Boolean(eA.immune) !== Boolean(eB.immune)) return false
+    for (const el of compareElements) {
+      if (Number(eA.res?.[el] ?? 0) !== Number(eB.res?.[el] ?? 0)) return false
+    }
+    const baseById = new Map<string, any>(baseState.team.map((c: any) => [c.id, c]))
+    for (const c of state.team) {
+      const emptyA = Boolean(baseState.emptyById?.[c.id] ?? baseState.empty ?? false)
+      const emptyB = Boolean(state.emptyById?.[c.id] ?? state.empty ?? false)
+      if (emptyA !== emptyB) return false
+      const techA = baseById.get(c.id)?.technique ?? 'standard'
+      const techB = c.technique ?? 'standard'
+      if (techA !== techB) return false
+    }
+    return true
+  }
+
+  return !baseline.conditions || !conditionsKey || baseline.conditions === conditionsKey
+}
+
+/** Builds the optional `baselineRotation` payload for `/simulate` when compatible. */
+export function buildBaselineRotationRequest(
+  baseline: CompareSnapshot | null | undefined,
+  state: any,
+  buildId?: string,
+  conditionsKey?: string,
+) {
+  if (!canReuseBaselineRotation(baseline, state, buildId, conditionsKey) || !baseline?.script) return undefined
+  const evalSeed =
+    baseline.evalSeed != null
+      ? baseline.evalSeed
+      : baseline.verified && baseline.firstSeed != null
+        ? baseline.firstSeed
+        : undefined
+  const retestIterations =
+    baseline.verified &&
+    Number.isInteger(baseline.iterations) &&
+    baseline.iterations! >= 8 &&
+    baseline.iterations! <= 160
+      ? baseline.iterations
+      : undefined
+  return {
+    script: baseline.script,
+    ...(baseline.driver ? { driver: baseline.driver } : {}),
+    ...(baseline.rotationTitle ? { title: baseline.rotationTitle } : {}),
+    ...(baseline.order?.length ? { order: baseline.order } : {}),
+    ...(evalSeed != null ? { evalSeed } : {}),
+    ...(retestIterations != null ? { retestIterations } : {}),
+  }
+}
+
+export function buildDualComparison(
+  baseline: CompareSnapshot,
+  bestSnapshot: CompareSnapshot,
+  fixedSnapshot?: CompareSnapshot | null,
+): DualComparisonReport {
+  const bestReport = compareSnapshots(baseline, bestSnapshot)
+  if (!fixedSnapshot) {
+    return {
+      bestReport,
+      fixedReport: null,
+      sameAsFixed: false,
+      rotationDeltaDps: 0,
+      rotationDeltaPct: 0,
+      rotationPctPoints: 0,
+    }
+  }
+  const fixedReport = compareSnapshots(baseline, fixedSnapshot)
+  const sameAsFixed = Boolean(
+    bestSnapshot.script && fixedSnapshot.script && bestSnapshot.script.trim() === fixedSnapshot.script.trim(),
+  )
+  const rotationDeltaDps = sameAsFixed ? 0 : bestSnapshot.dps - fixedSnapshot.dps
+  const rotationDeltaPct = sameAsFixed || fixedSnapshot.dps <= 0 ? 0 : rotationDeltaDps / fixedSnapshot.dps
+  const rotationPctPoints = sameAsFixed ? 0 : bestReport.significance.diffPct - fixedReport.significance.diffPct
+  return {
+    bestReport,
+    fixedReport,
+    sameAsFixed,
+    rotationDeltaDps,
+    rotationDeltaPct,
+    rotationPctPoints,
+    sanitized: fixedSnapshot.sanitized,
+  }
+}
+
 export function buildCompareSnapshot(
   result: any,
   members: any[],
@@ -1226,16 +1360,29 @@ export function buildCompareSnapshot(
     label?: string
     verified?: boolean
     fixedScript?: boolean
+    source?: 'best' | 'fixed'
   } = {},
 ): CompareSnapshot {
-  const b = result.best
+  const isFixedSource = opts.source === 'fixed' && Boolean(result.fixed)
+  const b = isFixedSource ? result.fixed : result.best
+  const sample = isFixedSource ? (result.fixed.sample ?? result.sample) : result.sample
   const driverMeta = findChar(b.driver)
   const driverName = driverMeta?.name ?? b.driver
+  const verified =
+    opts.verified !== undefined
+      ? Boolean(opts.verified)
+      : isFixedSource || Boolean(result.verified || result.optimization?.retested)
+  const fixedScript =
+    opts.fixedScript !== undefined ? Boolean(opts.fixedScript) : isFixedSource || Boolean(result.fixedScript)
+  const evalSeed = isFixedSource
+    ? (b.evalSeed ?? result.optimization?.evalSeed ?? result.optimization?.firstSeed)
+    : (result.optimization?.evalSeed ?? result.optimization?.firstSeed)
   return {
     names: opts.label ?? `${driverName}站场 · ${partyLabel}`,
     partyLabel,
     driver: b.driver,
     driverName,
+    order: Array.isArray(b.order) ? [...b.order] : undefined,
     rotationTitle: b.title,
     script: b.script,
     dps: b.dps,
@@ -1263,11 +1410,15 @@ export function buildCompareSnapshot(
     engineId: result.engineId,
     buildId: result.buildId,
     firstSeed: result.optimization?.firstSeed,
-    sampleSeed: result.sample?.seed != null ? String(result.sample.seed) : undefined,
-    verified: Boolean(opts.verified),
-    fixedScript: Boolean(opts.fixedScript),
+    evalSeed,
+    retestIterations: isFixedSource ? b.iterations : (result.optimization?.retestIterations ?? b.iterations),
+    retested: isFixedSource ? true : Boolean(result.optimization?.retested),
+    sampleSeed: sample?.seed != null ? String(sample.seed) : undefined,
+    verified,
+    fixedScript,
+    sanitized: isFixedSource ? b.sanitized : result.sanitized,
     builds: buildSummariesFromState(opts.team ?? opts.state?.team, members, opts.db),
-    profile: extractCompareProfile(result.sample, members),
+    profile: extractCompareProfile(sample, members),
     state: opts.state ? structuredClone(opts.state) : undefined,
   }
 }

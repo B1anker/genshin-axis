@@ -115,9 +115,20 @@ impl NicoleKit {
             });
         }
         if asc >= 4 {
+            let proc_seq = var(0);
             s.subscribe_enemy_hit("nicole-a4", move |s, _, ae| {
-                if ae.info.actor_index == s.active && SEVEN.contains(&ae.info.element) {
-                    upgrade(s, i, i, (cons < 6).then_some(480));
+                if ae.info.actor_index != s.active || !SEVEN.contains(&ae.info.element) {
+                    return;
+                }
+                if proc_seq.get() != 0 && ae.attack_sequence == proc_seq.get() {
+                    ae.snapshot.stats[ATK] += 300.0;
+                    return;
+                }
+                let had_a1 = on(s, i, A1);
+                upgrade(s, i, i, (cons < 6).then_some(480));
+                if !had_a1 && on(s, i, A1) {
+                    proc_seq.set(ae.attack_sequence);
+                    ae.snapshot.stats[ATK] += 300.0;
                 }
             });
         }
@@ -189,17 +200,18 @@ impl NicoleKit {
         }
         later(s, i, 8, move |s| {
             let lvl = char_talent(s, i, 1);
-            let hp = t::SKILLSHIELDATK[lvl] * total_atk(s, i) + t::SKILLSHIELDFLAT[lvl];
-            s.add_shield(i, shield_type::NICOLE_SKILL, "Shield of Blazing Light (Shield)", -1, hp, SKILL_DUR, Element::Pyro);
             let buff = (total_atk_non_extra(s, i) * t::SKILLBUFFRATIO[lvl]).min(t::SKILLBUFFMAX[lvl]);
             for c in all(s) {
                 s.add_stat_mod(c, BUFF, SKILL_DUR, false, ATK, true, Box::new(move |_, _| Some(sv(&[(ATK, buff)]))), None);
                 if s.chars[i].cons >= 2 {
-                    for c in all(s) {
-                        s.add_stat_mod(c, C2, SKILL_DUR, false, ATK, false, Box::new(|_, _| Some(sv(&[(ATK, 300.0)]))), None);
-                    }
+                    s.add_stat_mod(c, C2, SKILL_DUR, false, ATK, false, Box::new(|_, _| Some(sv(&[(ATK, 300.0)]))), None);
                 }
             }
+        });
+        later(s, i, 19, move |s| {
+            let lvl = char_talent(s, i, 1);
+            let hp = t::SKILLSHIELDATK[lvl] * total_atk(s, i) + t::SKILLSHIELDFLAT[lvl];
+            s.add_shield(i, shield_type::NICOLE_SKILL, "Shield of Blazing Light (Shield)", -1, hp, SKILL_DUR, Element::Pyro);
         });
         s.set_cd(i, Action::Skill, 960);
         let frames = abil_frames(42, [(ATTACK, 40), (CHARGE, 40), (SKILL, 33), (BURST, 32), (DASH, 34), (JUMP, 32), (SWAP, 31)]);
