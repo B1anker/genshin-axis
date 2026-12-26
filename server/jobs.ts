@@ -45,6 +45,7 @@ export function createJobs(options: ServerOptions) {
         max: 2,
         active: 0,
         streams: true,
+        maxBody: 80000,
       },
     ],
     [

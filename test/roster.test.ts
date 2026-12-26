@@ -136,7 +136,11 @@ test('extended optimizer preserves gear, same-seed panels, skill and equipment e
   assert.match(r.engine, /Genshin Axis/)
   assert.equal(r.sample.trace.players.length, 4)
   assert.deepEqual(r.failed, [])
-  assert.ok(r.best.dps > 0 && r.ranking.length >= 4 && r.config.startsWith(prepare(copy).base))
+  assert.ok(
+    r.best.dps > 0 &&
+      r.ranking.length >= 4 &&
+      r.config.startsWith(prepare({ ...copy, iterations: r.optimization.retestIterations }).base),
+  )
   for (const label of ['银昼', '春潮', '侦测炉心', '肇史之遗 · 4件套'])
     assert.ok(
       r.sample.effects.some((x) => x.label === label),

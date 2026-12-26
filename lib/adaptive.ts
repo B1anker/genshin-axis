@@ -5,7 +5,39 @@ import { guardReady } from './shields.ts'
 // the previous seed never decide whether to attack or who picks up a batch.
 const special = new Set(['mavuika', 'skirk', 'flins', 'varesa'])
 export const ordinaryBurst = (id) => !special.has(id)
-const favonius = new Set(['favoniuscodex', 'favoniusgreatsword', 'favoniuslance', 'favoniussword', 'favoniuswarbow'])
+export const favoniusWeapons = new Set([
+  'favoniuscodex',
+  'favoniusgreatsword',
+  'favoniuslance',
+  'favoniussword',
+  'favoniuswarbow',
+])
+const favonius = favoniusWeapons
+const favoniusRetryLine =
+  /^\s*if\s+\.([a-z0-9_]+)\.onfield\s*&&\s*\.\1\.status\.favonius-cd\s*==\s*0\b[^{\n]*\{\s*(?:print\([^)]*\);\s*)?\1\s+attack;\s*\}\s*$/
+
+/**
+ * Strips Favonius normal-attack retry lines for characters who no longer hold
+ * a Favonius weapon. Without a Favonius weapon `.holder.status.favonius-cd`
+ * remains 0 forever and would otherwise trigger pointless normal attacks.
+ */
+export function stripInactiveFavonius(script: string, team: { id: string; weapon: string }[]) {
+  const holders = new Set(team.filter((c) => favoniusWeapons.has(c.weapon)).map((c) => c.id))
+  const removed = new Set<string>()
+  const kept: string[] = []
+  for (const line of script.split('\n')) {
+    const match = favoniusRetryLine.exec(line)
+    if (match && !holders.has(match[1])) {
+      removed.add(match[1])
+      continue
+    }
+    kept.push(line)
+  }
+  return {
+    script: kept.join('\n').trim(),
+    removedFavonius: [...removed],
+  }
+}
 const unlocked = (id) => '.' + id + '.status.anastasya-sealed == 0 && '
 const available = (id, holder) => `.${id}.energy + .${id}.${id === holder ? 'incoming' : 'incomingoff'}`
 // Capture the decision frame, before animation / switch delays. Both

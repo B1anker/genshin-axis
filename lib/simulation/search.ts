@@ -1,5 +1,6 @@
 import { startFlags } from '../../shared/team/settings.ts'
-import { prepare } from '../config.ts'
+import { stripInactiveFavonius } from '../adaptive.ts'
+import { prepare, validateActionScript } from '../config.ts'
 import { adaptiveVariants, shortlist, shortlistAdaptive, timingVariants } from '../optimizer.ts'
 import { plans, refinements } from '../planner.ts'
 import { policyFeedback } from '../policy-feedback.ts'
@@ -8,8 +9,18 @@ import { policyRound } from '../rotation-policy.ts'
 import { partyShield } from '../shields.ts'
 import { createEvaluator, type SearchProgress } from './evaluator.ts'
 import { simulateWith, type SimulationRunner, type SimulationRuntime } from './runtime.ts'
-import { randomSeed, seedAfter } from './seed.ts'
-import { readTimeline, readWinningTimeline } from './timeline.ts'
+import { deriveSearchSeed, RETEST_TOP_K, retestIterationsFor, seedAfter, seedRangesOverlap } from './seed.ts'
+import { summary } from './summary.ts'
+import { readWinningTimeline, readTimeline } from './timeline.ts'
+
+export interface BaselineRotationInput {
+  script: string
+  driver?: string
+  title?: string
+  order?: string[]
+  evalSeed?: number | string
+  retestIterations?: number
+}
 
 type Diagnostic = { driver: string; seed: string; traced: boolean; failed: boolean }
 
@@ -36,6 +47,13 @@ function timingBudgets(parent: any, team: any[], delay: number, deep: boolean, r
 const leadersByDriver = (ranked: any[]) =>
   [...Map.groupBy(ranked, (p) => p.driver).values()].map((group: any[]) => group[0])
 
+const stripCandidateInternals = (candidate: any) => {
+  const { adjust: _adjust, edits: _edits, group: _group, policy: _policy, ...clean } = candidate
+  return clean
+}
+
+const kindPriority = (p: any) => (p.kind === 'policy' ? 2 : p.kind === 'adaptive' ? 1 : 0)
+
 export async function searchWith(
   runtime: SimulationRuntime,
   run: SimulationRunner,
@@ -46,9 +64,10 @@ export async function searchWith(
 ) {
   const { team, base } = prepare(input)
   signal?.throwIfAborted()
-  const firstSeed = input.firstSeed ?? randomSeed()
+  const firstSeed = input.firstSeed ?? deriveSearchSeed(input)
   // Axis increments a uint64 per trial. Reserve the next four seeds for
-  // diagnostics in driver rank order and a fifth for the winner's timeline.
+  // diagnostics in driver rank order, a fifth for the winner's timeline, and
+  // everything from offset +5 onward for independent Top-K retesting.
   const extraSeed = (offset: number) => seedAfter(firstSeed, input.iterations + offset)
   const deep = input.deep === true
   const empty = startFlags(input)
@@ -139,13 +158,169 @@ export async function searchWith(
     await evaluate(round ? 'combine' : 'policy', round ? '组合入选策略' : '优化起手、增益与站场时间')
   }
 
-  const [{ adjust: _adjust, edits: _edits, group: _group, ...best }, second] = ranked
+  // Prepare optional baseline rotation for paired same-rotation vs best comparison.
+  const br: BaselineRotationInput | undefined = input.baselineRotation ?? undefined
+  let validatedBaselineScript: string | undefined
+  let baselineScript: string | undefined
+  let baselineSanitized: { removedFavonius: string[] } | undefined
+  let baselineCandidate: any
+  if (br) {
+    validatedBaselineScript = validateActionScript(
+      br.script,
+      team.map((c) => c.id),
+    )
+    const cleaned = stripInactiveFavonius(validatedBaselineScript, team)
+    baselineScript = cleaned.script
+    if (cleaned.removedFavonius.length) baselineSanitized = { removedFavonius: cleaned.removedFavonius }
+    const existing = ranked.find((p) => p.script === baselineScript)
+    if (existing) {
+      baselineCandidate = existing
+    } else {
+      const driver = br.driver && team.some((c) => c.id === br.driver) ? br.driver : team[0].id
+      const order =
+        Array.isArray(br.order) && br.order.length ? br.order : team.filter((c) => c.id !== driver).map((c) => c.id)
+      baselineCandidate = {
+        driver,
+        title: br.title || '对照组手法',
+        order,
+        reason: '沿用对照组手法，与新排轴在同一组复测种子下并列对比。',
+        script: baselineScript,
+        kind: 'baseline',
+      }
+    }
+  }
+
+  // Independent Top-K retest on fresh seeds to remove Winner's Curse selection bias.
+  const defaultRetestIterations = retestIterationsFor(input.iterations)
+  const retestIterations =
+    br?.retestIterations != null
+      ? Math.min(160, Math.max(defaultRetestIterations, br.retestIterations))
+      : defaultRetestIterations
+  const defaultEvalSeed = extraSeed(5)
+  const canReuseBaselineEvalSeed =
+    br?.evalSeed != null && !seedRangesOverlap(firstSeed, input.iterations + 5, br.evalSeed, retestIterations)
+  const evalSeed = canReuseBaselineEvalSeed ? String(br.evalSeed) : defaultEvalSeed
+  const retestBase = base.replace(/^options iteration=\d+/, 'options iteration=' + retestIterations)
+
+  const retestPool: any[] = []
+  const retestSeen = new Set<string>()
+  const queueRetest = (candidate: any) => {
+    if (!candidate || retestSeen.has(candidate.script)) return
+    retestSeen.add(candidate.script)
+    retestPool.push(candidate)
+  }
+  for (const candidate of ranked.slice(0, RETEST_TOP_K)) queueRetest(candidate)
+  queueRetest(initial)
+  if (baselineCandidate) queueRetest(baselineCandidate)
+
+  const retestQueue = [...retestPool]
+  const retestedByScript = new Map<string, any>()
+  let retestDone = 0
+  emit('retest', '独立新种子复测候选手法', 0, retestPool.length)
+  async function retestWorker(runner: SimulationRunner) {
+    while (retestQueue.length) {
+      signal?.throwIfAborted()
+      const candidate = retestQueue.shift()
+      try {
+        const data = summary(
+          await simulateWith(runtime, runner, 'batch', retestBase + candidate.script + '\n', evalSeed),
+        )
+        if (data.duration !== input.duration || data.iterations !== retestIterations || !Number.isFinite(data.dps))
+          throw Error('未执行完整时长或次数')
+        if (data.characters.some((c, i) => c.id !== team[i].id)) throw Error('角色顺序不一致')
+        const driver =
+          candidate.kind === 'baseline' && (!br?.driver || !team.some((c) => c.id === br.driver))
+            ? (data.characters.slice().sort((a, b) => b.field - a.field)[0]?.id ?? candidate.driver)
+            : candidate.driver
+        retestedByScript.set(candidate.script, { ...candidate, driver, ...data })
+      } catch (e) {
+        if (signal?.aborted) throw signal.reason
+        failed.push({ driver: candidate.driver, title: candidate.title, error: e.message })
+      } finally {
+        retestDone++
+        emit('retest', '独立新种子复测候选手法', retestDone, retestPool.length)
+      }
+    }
+  }
+  await Promise.all(batchRunners.map(retestWorker))
+
+  const finalRanked: any[] = ranked.map((c) => {
+    const retested = retestedByScript.get(c.script)
+    if (retested) {
+      return {
+        ...retested,
+        retested: true,
+        searchDps: c.dps,
+        searchSd: c.sd,
+        retestDps: retested.dps,
+        retestSd: retested.sd,
+      }
+    }
+    return {
+      ...c,
+      retested: false,
+      searchDps: c.dps,
+      searchSd: c.sd,
+    }
+  })
+  if (baselineCandidate && baselineCandidate.kind === 'baseline' && retestedByScript.has(baselineCandidate.script)) {
+    const retested = retestedByScript.get(baselineCandidate.script)
+    finalRanked.push({
+      ...retested,
+      retested: true,
+      retestDps: retested.dps,
+      retestSd: retested.sd,
+    })
+  }
+  finalRanked.sort(
+    (a, b) =>
+      Number(b.retested) - Number(a.retested) ||
+      b.dps - a.dps ||
+      kindPriority(a) - kindPriority(b) ||
+      a.script.localeCompare(b.script),
+  )
+
+  const [bestRaw, second] = finalRanked
+  const best = stripCandidateInternals(bestRaw)
+  const initialFinal = retestedByScript.get(initial.script) ?? initial
+  const fixedMeasured = baselineScript ? retestedByScript.get(baselineScript) : undefined
+  const needsFixedReplay = Boolean(fixedMeasured && fixedMeasured.script !== best.script)
+  const sampleTotal = needsFixedReplay ? 2 : 1
+
   // This is a separate realization, not an average action timeline.
-  emit('sample', '生成入选手法逐帧时间轴', 0, 1)
-  const config = base + best.script + '\n'
+  const winningBase = best.retested ? retestBase : base
+  emit('sample', '生成入选手法逐帧时间轴', 0, sampleTotal)
+  const config = winningBase + best.script + '\n'
   const replay = await simulateWith(runtime, run, 'replay', config, extraSeed(4))
   const sample = readWinningTimeline(replay, team, input.duration)
-  emit('sample', '生成入选手法逐帧时间轴', 1, 1)
+  emit('sample', '生成入选手法逐帧时间轴', 1, sampleTotal)
+
+  let fixed: any
+  if (fixedMeasured && validatedBaselineScript) {
+    const fixedClean = stripCandidateInternals({
+      ...fixedMeasured,
+      retested: true,
+      retestDps: fixedMeasured.dps,
+      retestSd: fixedMeasured.sd,
+    })
+    const fixedConfig = retestBase + fixedClean.script + '\n'
+    let fixedSample = sample
+    if (needsFixedReplay) {
+      const fixedReplay = await simulateWith(runtime, run, 'replay', fixedConfig, extraSeed(4))
+      fixedSample = readWinningTimeline(fixedReplay, team, input.duration)
+      emit('sample', '生成入选手法逐帧时间轴', 2, sampleTotal)
+    }
+    fixed = {
+      ...fixedClean,
+      config: fixedConfig,
+      sample: fixedSample,
+      baselineScript: validatedBaselineScript,
+      sameAsBest: fixedClean.script === best.script,
+      ...(baselineSanitized ? { sanitized: baselineSanitized } : {}),
+      evalSeed,
+      reusedEvalSeed: canReuseBaselineEvalSeed,
+    }
+  }
 
   return {
     version: runtime.version,
@@ -155,16 +330,38 @@ export async function searchWith(
     buildId: runtime.buildId,
     sourceVersion: runtime.sourceVersion,
     best,
-    ranking: ranked.map(({ driver, title, order, dps, sd, kind }) => ({ driver, title, order, dps, sd, kind })),
+    ...(fixed ? { fixed } : {}),
+    ranking: finalRanked.map(
+      ({ driver, title, order, dps, sd, kind, retested, searchDps, searchSd, retestDps, retestSd }) => ({
+        driver,
+        title,
+        order,
+        dps,
+        sd,
+        kind,
+        retested: Boolean(retested),
+        ...(searchDps !== undefined ? { searchDps, searchSd } : {}),
+        ...(retested ? { retestDps, retestSd } : {}),
+      }),
+    ),
     failed,
     config,
     sample,
-    close: !!second && best.dps - second.dps < (2 * Math.hypot(best.sd, second.sd)) / Math.sqrt(input.iterations),
-    firstPass: initial.dps,
+    close:
+      !!second &&
+      second.retested === best.retested &&
+      best.dps - second.dps < (2 * Math.hypot(best.sd, second.sd)) / Math.sqrt(best.iterations),
+    firstPass: initialFinal.dps,
     refined: ranked.length - initialCount,
+    verified: retestedByScript.size > 0,
     optimization: {
       initialCount,
       firstSeed,
+      evalSeed,
+      retested: retestedByScript.size > 0,
+      retestIterations,
+      retestCount: retestedByScript.size,
+      searchIterations: input.iterations,
       diagnostics,
       reserveGuard,
       adaptive: beforePolicy - beforeAdaptive,
@@ -175,8 +372,8 @@ export async function searchWith(
       initial: {
         driver: initial.driver,
         title: initial.title,
-        sd: initial.sd,
-        characters: initial.characters.map(({ id, actions, reactions }) => ({ id, actions, reactions })),
+        sd: initialFinal.sd,
+        characters: initialFinal.characters.map(({ id, actions, reactions }) => ({ id, actions, reactions })),
       },
     },
   }

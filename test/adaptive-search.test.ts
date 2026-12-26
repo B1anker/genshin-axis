@@ -39,17 +39,19 @@ for (const [preset, driver] of [
     }
     const r = await search(input)
     assert.deepEqual(input, saved)
-    assert.ok(r.config.startsWith(base))
+    const retestBase = prepare({ ...input, iterations: r.optimization.retestIterations }).base
+    assert.ok(r.config.startsWith(retestBase))
     assert.deepEqual(r.failed, [])
     assert.equal(r.sample.trace.warning, undefined)
     assert.ok(r.optimization.adaptive > 0)
     assert.equal(r.optimization.adaptive, r.ranking.filter((row) => row.kind === 'adaptive').length)
     assert.ok(r.ranking.some((row) => row.kind !== 'adaptive'))
-    assert.equal(r.best.dps, Math.max(...r.ranking.map((row) => row.dps)))
+    assert.equal(r.ranking[0].dps, r.best.dps)
+    assert.equal(r.best.dps, Math.max(...r.ranking.filter((row) => row.retested).map((row) => row.dps)))
     assert.ok(Number.isSafeInteger(r.optimization.firstSeed))
-    const repeat = summary(await simulate(r.config, false, undefined, false, r.optimization.firstSeed))
+    const repeat = summary(await simulate(r.config, false, undefined, false, r.optimization.evalSeed))
     assert.ok(Math.abs(repeat.dps - r.best.dps) < 1e-6)
-    assert.equal(repeat.iterations, input.iterations)
+    assert.equal(repeat.iterations, r.optimization.retestIterations)
   })
 }
 

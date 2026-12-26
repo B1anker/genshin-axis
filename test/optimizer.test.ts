@@ -91,17 +91,17 @@ test('the final script keeps the custom build and mixed start intact, even with 
   input.team[0].cons = 1
   for (const c of input.team) for (const p of c.pieces) for (const sub of p.subs) if (sub[0] === 'er') sub[1] = 0
   const before = structuredClone(input)
-  const { base, team } = prepare(input)
+  const { team } = prepare(input)
   const r = await search(input)
   assert.deepEqual(input, before)
-  assert.equal(r.config, base + r.best.script + '\n')
+  assert.equal(r.config, prepare({ ...input, iterations: r.optimization.retestIterations }).base + r.best.script + '\n')
   assert.doesNotMatch(r.best.script, /ignore_burst_energy|start_energy|add stats|add set|add weapon|^options/m)
   assert.equal(r.optimization.leaders, 1)
   assert.ok(r.ranking.every((p) => p.driver === 'hutao'))
   assert.ok(r.ranking.some((p) => p.kind === 'cycle'))
   assert.equal(r.optimization.initialCount, 4)
   assert.ok(r.best.dps >= r.firstPass)
-  assert.equal(r.best.iterations, input.iterations)
+  assert.equal(r.best.iterations, r.optimization.retestIterations)
   assert.deepEqual(r.failed, [])
   assert.deepEqual(r.sample.energy.warnings, [])
   assert.deepEqual(

@@ -98,7 +98,10 @@ test('national search runs four drivers and reconciles per-character and total d
   assert.equal(r.optimization.traced, 4)
   assert.ok(r.best.dps >= r.firstPass)
   assert.equal(new Set(r.ranking.map((x) => x.driver)).size, 4)
-  assert.equal(r.best.dps, Math.max(...r.ranking.map((x) => x.dps)))
+  assert.equal(r.ranking[0].dps, r.best.dps)
+  assert.equal(r.best.dps, Math.max(...r.ranking.filter((x) => x.retested).map((x) => x.dps)))
+  assert.equal(r.optimization.retested, true)
+  assert.equal(r.best.iterations, r.optimization.retestIterations)
   approx(r.best.dps * cfg.duration, r.best.total)
   approx(
     r.best.dps,
@@ -165,7 +168,7 @@ test('deep search keeps all first-pass results and refines the selected driver',
   assert.ok(r.ranking.some((x) => x.title.endsWith('缩短连段')))
   assert.ok(r.ranking.some((x) => x.title.endsWith('延长连段')))
   assert.ok(r.best.dps >= r.firstPass)
-  assert.ok(r.ranking.some((x) => x.dps === r.firstPass))
+  assert.ok(r.ranking.some((x) => x.retested && x.dps === r.firstPass))
   assert.equal(r.ranking[0].dps, r.best.dps)
   assert.equal(typeof r.best.adjust, 'undefined')
 })
