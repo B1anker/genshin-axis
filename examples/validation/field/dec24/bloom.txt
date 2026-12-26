@@ -1,0 +1,117 @@
+options iteration=160 duration=92.13 workers=2 swap_delay=6;
+target lvl=110 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+columbina char lvl=90/90 cons=2 talent=9,10,10 +params=[start_hp%=100,start_energy=0];
+columbina add weapon="nocturnescurtaincall" refine=1 lvl=90/90;
+columbina add set="aubadeofmorningstarandmoon" count=4;
+columbina add stats hp=4989 hp%=1.189 er=0.272 cd=1.08 cr=0.622 atk=327 def%=0.116 def=61;
+
+lauma char lvl=90/90 cons=2 talent=1,9,9 +params=[start_hp%=100,start_energy=0];
+lauma add weapon="nightweaverslookingglass" refine=1 lvl=90/90;
+lauma add set="silkenmoonsserenade" count=4;
+lauma add stats hp=5886 cd=1.08 cr=0.256 atk%=0.269 er=0.104 atk=311 em=605 def=39 def%=0.102;
+
+nilou char lvl=90/90 cons=2 talent=1,6,6 +params=[start_hp%=100,start_energy=0];
+nilou add weapon="keyofkhajnisut" refine=1 lvl=90/90;
+nilou add set="vourukashasglow" count=2;
+nilou add set="tenacityofthemillelith" count=2;
+nilou add stats hp=6304 atk%=0.362 cr=0.089 def=99 hp%=1.602 atk=389 cd=0.202 er=0.045 em=95 def%=0.139;
+
+nahida char lvl=90/90 cons=0 talent=1,10,9 +params=[start_hp%=100,start_energy=0];
+nahida add weapon="athousandfloatingdreams" refine=1 lvl=90/90;
+nahida add set="deepwoodmemories" count=3;
+nahida add stats hp=4780 cd=0.389 cr=0.471 er=0.486 atk=342 em=624 def=72 def%=0.19 atk%=0.105;
+
+active nahida;
+wait(14 - f()); nahida skill;
+wait(54 - f()); nilou swap;
+wait(74 - f()); nilou skill;
+wait(93 - f()); nilou skill;
+wait(121 - f()); nilou skill;
+wait(152 - f()); nilou skill;
+wait(218 - f()); columbina swap;
+wait(242 - f()); columbina skill;
+wait(324 - f()); lauma swap;
+wait(351 - f()); if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }
+wait(424 - f()); lauma attack;
+wait(452 - f()); lauma attack;
+wait(479 - f()); columbina swap;
+wait(486 - f()); columbina charge;
+wait(626 - f()); columbina charge;
+wait(718 - f()); columbina charge;
+wait(833 - f()); columbina charge;
+wait(898 - f()); columbina charge;
+wait(986 - f()); columbina charge;
+wait(1057 - f()); lauma swap;
+wait(1111 - f()); lauma skill;
+wait(1162 - f()); nilou swap;
+wait(1195 - f()); nilou skill;
+wait(1214 - f()); nilou skill;
+wait(1242 - f()); nilou skill;
+wait(1273 - f()); nilou skill;
+wait(1341 - f()); nahida swap;
+wait(1366 - f()); nahida skill;
+wait(1392 - f()); if .nahida.burst.ready { nahida burst; }
+wait(1540 - f()); columbina swap;
+wait(1565 - f()); columbina skill;
+wait(1596 - f()); if .columbina.burst.ready { columbina burst; }
+wait(1719 - f()); lauma swap;
+wait(1849 - f()); if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }
+wait(1908 - f()); if .lauma.burst.ready { lauma burst; }
+wait(2027 - f()); lauma attack;
+wait(2057 - f()); lauma attack;
+wait(2082 - f()); nilou swap;
+wait(2252 - f()); nilou attack;
+wait(2275 - f()); nilou attack;
+wait(2300 - f()); nilou skill;
+wait(2320 - f()); nilou skill;
+wait(2347 - f()); nilou skill;
+wait(2378 - f()); nilou skill;
+wait(2450 - f()); nahida swap;
+wait(2478 - f()); nahida skill;
+wait(2518 - f()); columbina swap;
+wait(2614 - f()); columbina skill;
+wait(2656 - f()); columbina charge;
+wait(2748 - f()); columbina charge;
+wait(2858 - f()); if .columbina.burst.ready { columbina burst; }
+wait(3029 - f()); columbina charge;
+wait(3119 - f()); columbina charge;
+wait(3204 - f()); nahida swap;
+wait(3217 - f()); if .nahida.burst.ready { nahida burst; }
+wait(3340 - f()); nahida skill;
+wait(3377 - f()); nilou swap;
+wait(3406 - f()); nilou skill;
+wait(3425 - f()); nilou skill;
+wait(3452 - f()); nilou skill;
+wait(3484 - f()); nilou skill;
+wait(3575 - f()); lauma swap;
+wait(3587 - f()); if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }
+wait(3670 - f()); columbina swap;
+wait(3694 - f()); columbina skill;
+wait(3734 - f()); columbina attack;
+wait(3764 - f()); columbina charge;
+wait(3844 - f()); columbina charge;
+wait(3940 - f()); columbina charge;
+wait(4049 - f()); columbina charge;
+wait(4183 - f()); columbina charge;
+wait(4271 - f()); columbina charge;
+wait(4343 - f()); if .columbina.burst.ready { columbina burst; }
+wait(4472 - f()); lauma swap;
+wait(4487 - f()); if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }
+wait(4594 - f()); nahida swap;
+wait(4615 - f()); nahida skill;
+wait(4661 - f()); nilou swap;
+wait(4680 - f()); nilou skill;
+wait(4699 - f()); nilou skill;
+wait(4727 - f()); nilou skill;
+wait(4758 - f()); nilou skill;
+wait(4842 - f()); columbina swap;
+wait(4868 - f()); columbina skill;
+wait(4912 - f()); columbina attack;
+wait(4952 - f()); columbina charge;
+wait(5034 - f()); columbina charge;
+wait(5124 - f()); columbina charge;
+wait(5219 - f()); columbina charge;
+wait(5345 - f()); columbina charge;
+wait(5426 - f()); columbina charge;
+wait(6000);

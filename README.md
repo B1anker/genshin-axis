@@ -4,21 +4,22 @@
 
 ## 运行
 
-使用 Bun 1.2 或更新版本、Go 1.27.0 或更新版本。
+使用 Bun 1.2 或更新版本、Go 1.27.0 或更新版本，以及安装了 `wasm32-unknown-unknown` 目标的 Rust stable。
 
 ```sh
 bun install --frozen-lockfile
 bun run setup
+bun run build:rust
 bun start
 ```
 
 打开 [本机计算器](http://127.0.0.1:4371/)。服务只监听本机，可用环境变量 PORT 指定其他端口。按 Ctrl+C 停止。setup 编译仓库内的 Go 模块和前端。首次安装需要获取锁定的依赖。角色、技能、命座、武器和套装图标从[仓库素材](data/README.md)加载。服务端按计算目录的标识匹配本地素材，更新数据后需重启服务。当前配置和存档保留在该地址的浏览器本地存储里。
 
-引擎更新后运行 `bun run setup` 并重启服务。仅更新原生程序可用 `bun run build:engine`，生成 `.engine/axis` 和 `.engine/build.json`。可用 TEYVAT_ENGINE_DIR 更改构建目录。升级或回滚时请整体切换对应版本的服务、前端与引擎。详见[迁移记录和复核方法](docs/engine/README.md)。
+更新 Rust 后运行 `bun run build:rust` 并重启服务。更新 Go 对照程序和前端可用 `bun run setup`。可用 TEYVAT_ENGINE_DIR 更改构建目录。升级或回滚时请整体切换对应版本的服务、前端与引擎。详见[迁移记录和复核方法](docs/engine/README.md)。
 
 ### 在浏览器中按需运行 WASM
 
-默认使用原生引擎。在右上角「原轴设置」选择「切换到浏览器 WASM」，或直接打开 [WASM 计算器](http://127.0.0.1:4371/?engine=wasm)。`bun run setup` 会同时构建两个版本。已有原生环境可单独运行 `bun run build:wasm`，再用 `bun start` 启动。
+默认使用原生引擎。在右上角「原轴设置」选择「切换到浏览器 WASM」，或直接打开 [WASM 计算器](http://127.0.0.1:4371/?engine=wasm)。`bun run build:rust` 构建默认使用的原生程序和 Rust WASM。
 
 只需要浏览器计算时，安装依赖后运行 `bun run start:wasm`。它构建 WASM 和前端，在本机提供页面与资源，无需原生 Axis 可执行文件。这个模式不提供 `/panel` 和 `/simulate` 接口。
 
@@ -79,9 +80,9 @@ bun start
 
 [默认配装核查](examples/default-builds.md)记录了奥黛塔攻击杯、冰神双冰双雷的套装分工和其他模板的同轴对照。新模板只影响新建角色和重新载入的示例队伍，已保存配装与原片复现配置保持原样。
 
-### Rust 引擎原型（阶段 0-1）
+### Rust 引擎与 Go 对照
 
-`rust/` 按迁移方案完成了阶段 0-1 原型：核心帧循环、gcsl 子集、雷神国家队（雷电将军、行秋、班尼特、香菱及对应武器与绝缘之旗印/昔日宗室之仪）、传统反应核心与 UI 回放日志已移植到 Rust，并加入凯亚、砂糖、凝光、柯莱做 Go 端到端差分；须弥批次补齐其余 13 名须弥角色（提纳里、莱依拉、珐露珊、多莉、坎蒂丝、卡维、赛索斯、迪希雅、艾尔海森、赛诺、纳西妲、妮露、流浪者），同时合入 18 名璃月角色、全部 17 名稻妻角色、Natlan/Nod-Krai 批次及 9 名至冬角色，`KNOWN_CHARS` 注册 83 名角色；`axis-data` 按需生成已注册角色、武器和成长曲线表（83 角色 / 19 武器 / 15 条曲线）。Go 引擎仍是默认引擎和差分基准。运行 `bun run build:rust` 构建 `.engine/axis-rust` 和 WASM，`bun run compare:rust` 对固定种子/批量统计做差分校验，`bun run compare:sumeru` 跑全部 27 个须弥 fixture（反应 fixtures 用 `--input rust/fixtures/reactions-<name>.txt --seeds 1 --skip-batch`），`bun run bench:rust` 复测体积与速度。当前实测 WASM 原始 1,518,249 字节、Brotli 6 497,587 字节、Brotli 11 440,669 字节（Go 整包约 63 MB / Brotli 11 6.01 MB），须弥及后续缺口见 [rust/README.md](rust/README.md)。
+默认使用 Rust。运行 `bun server.ts --go` 可切换至 Go 做对照。CI 用实机记录、机制测试、伤害复算和 Rust 原生版与 WASM 的一致性检查判断回归。Go 的逐击差异保留在日志里，运行 `bun run compare:rust` 可单独检查严格相等。详见 [Rust 验证方法](rust/README.md)。
 
 ## 新角色与引擎
 
@@ -100,7 +101,7 @@ bun start
 
 ### 实机核验
 
-运行 `bun run build:rust` 后用 `bun run validate:field` 检查 Rust 与实机逐击记录。CI 拦截输入漂移和新增退步，`--strict` 还会在已知差异未解决时失败。见[验收范围、首个偏差与达妮卡的独立实验](examples/validation/field/README.md)。
+运行 `bun run build:rust` 后用 `bun run validate:field` 检查 Rust 与实机逐击记录。[12 月 24 日三段原轴](examples/validation/field/dec24/README.md)共 1,087 笔记录。CI 拦截输入漂移和新增退步，`--strict` 还会在已知差异未解决时失败。见[验收范围、首个偏差与达妮卡的独立实验](examples/validation/field/README.md)。
 
 有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4` 读出每一击的时间、角色和伤害，并与画面上每名角色的累计伤害核对，同时列出每名角色的站场时间和战技、爆发的施放时间。加上 `--team 配装文件`（计算器导出的 `axis-team.txt`，或全角色的面板文本）还能推算每次普攻和重击，以及每一击来自哪个技能。需要另装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
 

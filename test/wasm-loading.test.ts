@@ -1,13 +1,16 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { engineDir } from '../lib/node/axis.ts'
 import { rustWasmRuntime, wasmRuntime } from '../lib/node/wasm.ts'
 import { createAppServer } from '../server.ts'
 import { createWasmClient } from '../ui/src/engine/wasm-client.ts'
+import { bindRust } from '../scripts/rust-validation.ts'
+import { replay } from '../scripts/rust-replay.ts'
+import { verifiedRust } from '../scripts/rust-build.ts'
 import { combatRegressions } from './combat-regressions.ts'
 
 test('WASM-only server needs no native program, serves verified assets lazily and rejects stale URLs', async () => {
@@ -140,71 +143,62 @@ test('split WASM reuses matching parts and retires superseded workers only after
   await assert.rejects(newSet, /missing part/)
 })
 
-test.skipIf(!existsSync(join(engineDir(), 'rust-wasm.json')))(
-  'Rust WASM serves verified assets and runs panel, combat regressions and batch statistics',
-  async () => {
-    const root = mkdtempSync(join(tmpdir(), 'axis-rust-browser-'))
-    const server = createAppServer({ engineRoot: root, wasmRust: true })
-    try {
-      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-      const base = 'http://127.0.0.1:' + (server.address() as any).port
-      const copy = (file: string) => copyFileSync(join(engineDir(), file), join(root, file))
-      assert.equal((await fetch(base + '/runtime.json')).status, 503)
-      copy('rust-wasm.json')
-      const info = (await (await fetch(base + '/runtime.json')).json()) as any
-      assert.equal(info.mode, 'wasm')
-      assert.equal(info.wasm.abi, 'rust')
-      assert.equal(info.buildId, rustWasmRuntime({}).buildId)
-      const binary = base + '/axis-rust-' + info.buildId + '.wasm'
-      const get = (encoding: string) => fetch(binary, { headers: { 'Accept-Encoding': encoding } })
-      assert.equal((await get('br')).status, 404)
-      copy('axis-rust.wasm.br')
-      const compressed = await get('gzip, br')
-      assert.equal(compressed.headers.get('content-type'), 'application/wasm')
-      assert.equal(compressed.headers.get('content-encoding'), 'br')
-      const rawBytes = await compressed.bytes()
-      assert.equal(createHash('sha256').update(rawBytes).digest('hex'), info.buildId)
-      assert.equal((await fetch(binary.replace(info.buildId, '0'.repeat(64)))).status, 404)
-      writeFileSync(join(root, 'axis-rust.wasm.br'), 'corrupt')
-      assert.equal((await get('br')).status, 404)
+test('Rust WASM serves verified assets and runs panel, combat regressions and batch statistics', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'axis-rust-browser-'))
+  const server = createAppServer({ engineRoot: root, wasmRust: true })
+  try {
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const base = 'http://127.0.0.1:' + (server.address() as any).port
+    const copy = (file: string) => copyFileSync(join(engineDir(), file), join(root, file))
+    assert.equal((await fetch(base + '/runtime.json')).status, 503)
+    copy('rust-wasm.json')
+    const info = (await (await fetch(base + '/runtime.json')).json()) as any
+    assert.equal(info.mode, 'wasm')
+    assert.equal(info.wasm.abi, 'rust')
+    assert.equal(info.buildId, rustWasmRuntime({}).buildId)
+    const binary = base + '/axis-rust-' + info.buildId + '.wasm'
+    const get = (encoding: string) => fetch(binary, { headers: { 'Accept-Encoding': encoding } })
+    assert.equal((await get('br')).status, 404)
+    copy('axis-rust.wasm.br')
+    const compressed = await get('gzip, br')
+    assert.equal(compressed.headers.get('content-type'), 'application/wasm')
+    assert.equal(compressed.headers.get('content-encoding'), 'br')
+    const rawBytes = await compressed.bytes()
+    assert.equal(createHash('sha256').update(rawBytes).digest('hex'), info.buildId)
+    assert.equal((await fetch(binary.replace(info.buildId, '0'.repeat(64)))).status, 404)
+    writeFileSync(join(root, 'axis-rust.wasm.br'), 'corrupt')
+    assert.equal((await get('br')).status, 404)
 
-      // Use the actual module served by the app for all calls.
-      const { instance } = await WebAssembly.instantiate(rawBytes, {})
-      const ex = instance.exports as any
-      const enc = new TextEncoder()
-      const dec = new TextDecoder()
-      const call = (mode: string, cfg = '', seed = 1n) => {
-        const mb = enc.encode(mode)
-        const cb = enc.encode(cfg)
-        const mp = ex.axis_alloc(mb.length)
-        const cp = ex.axis_alloc(cb.length)
-        new Uint8Array(ex.memory.buffer, mp, mb.length).set(mb)
-        new Uint8Array(ex.memory.buffer, cp, cb.length).set(cb)
-        const code = ex.axis_run(mp, mb.length, cp, cb.length, seed)
-        const out = dec.decode(new Uint8Array(ex.memory.buffer, ex.axis_result_ptr(), ex.axis_result_len()))
-        ex.axis_free(mp, mb.length)
-        ex.axis_free(cp, cb.length)
-        ex.axis_result_free()
-        assert.equal(code, 0, out)
-        return JSON.parse(out)
-      }
-      const ver = call('version')
-      assert.equal(ver.version, info.wasm.version)
-      const cfg = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/01.txt'), 'utf8')
-      const panel = call('panel', cfg)
-      assert.equal(panel.character_details.length, 4)
-      for (const scenario of combatRegressions) {
-        scenario.check(call('replay', scenario.config, BigInt(scenario.seed)))
-      }
-      const bloom = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/03.txt'), 'utf8')
-      const stats = call('batch', bloom).statistics
-      assert.equal(stats.iterations, 160)
-      // Reactions count on trigger, even if the last projectiles land after the simulation.
-      assert.ok(Math.abs(stats.source_reactions[2].sources.hyperbloom.mean * stats.iterations - 7075) < 1e-8)
-    } finally {
-      await new Promise<void>((resolve) => server.close(() => resolve()))
-      rmSync(root, { recursive: true, force: true })
+    // Use the actual module served by the app for all calls.
+    const { instance } = await WebAssembly.instantiate(rawBytes, {})
+    const call = bindRust(instance)
+    const ver = call('version')
+    assert.equal(ver.version, info.wasm.version)
+    const cfg = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/01.txt'), 'utf8')
+    const panel = call('panel', cfg)
+    assert.equal(panel.character_details.length, 4)
+    for (const scenario of combatRegressions) {
+      scenario.check(call('replay', scenario.config, BigInt(scenario.seed)))
     }
-  },
-  60_000,
-)
+    const bloom = readFileSync(join(import.meta.dir, '..', 'docs/engine/inputs/03.txt'), 'utf8')
+    const stats = call('batch', bloom).statistics
+    assert.equal(stats.iterations, 160)
+    // Reactions count on trigger, even if the last projectiles land after the simulation.
+    const native = verifiedRust()
+    let triggers = 0
+    for (let seed = 1; seed <= stats.iterations; seed++) {
+      const result = await replay(native.path, bloom, seed)
+      if (result.kind !== 'ok') throw Error(result.reason)
+      triggers += result.trace.logs.filter(
+        (e) => e.event === 'element' && e.char_index === 2 && e.msg === 'hyperbloom triggered',
+      ).length
+    }
+    // Fixed rotation regression with six-second ordinary cores, also covered
+    // at the reaction boundary by axis-kits/tests/dendro_core.rs.
+    assert.equal(triggers, 8101)
+    assert.ok(Math.abs(stats.source_reactions[2].sources.hyperbloom.mean * stats.iterations - triggers) < 1e-8)
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()))
+    rmSync(root, { recursive: true, force: true })
+  }
+}, 120_000)
