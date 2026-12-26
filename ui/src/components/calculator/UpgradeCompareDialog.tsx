@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Loader2, Play, Sparkles, Square, Scale } from 'lucide-react'
+import { Check, CircleArrowUp, Loader2, Play, Square, Scale } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -242,7 +242,7 @@ export function UpgradeCompareDialog({
       <DialogContent className="w-[min(96vw,64rem)]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="size-4.5 text-primary" />
+            <CircleArrowUp className="size-4.5 text-primary" />
             {t('upgrade.title')}
           </DialogTitle>
         </DialogHeader>

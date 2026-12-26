@@ -114,6 +114,10 @@ export const ja: Messages = {
   'card.swap': '入替',
 
   // Command bar & simulation
+  'cmd.consoleAria': 'シミュレーションと戦闘設定',
+  'cmd.headline': 'この編成で最もダメージが出るローテを探す',
+  'cmd.lead':
+    'キャラを押して装備変更や入れ替えをしてから計算を始めます。ローテごとに {count} 回戦って平均を取り、最も高いものを残します。',
   'cmd.battleSettings': '戦闘設定',
   'cmd.battleSettingsTitle': '戦闘設定 · Lv.{level} · 敵 {count} 体',
   'cmd.target1': '単体',
@@ -179,6 +183,14 @@ export const ja: Messages = {
   'report.searchKept': '初回最良のローテを維持',
   'report.searchCount': 'ビルド固定 · {count} 案',
   'report.reserveGuard': 'ダニカはシールド優先',
+  'report.note.compare': '一か所変えると何が変わるか',
+  'report.note.overview': '誰がどれだけ出したか',
+  'report.note.timeline': '一撃ごとのフレーム',
+  'report.note.energy': '元素爆発が撃てるタイミング',
+  'report.note.hits': '一撃ごとの計算式',
+  'report.note.ranking': '試した他のローテ',
+  'report.note.stats': '反応回数とステータス',
+  'report.note.aura': '敵に付着した元素',
   'report.tabOverview': '概要',
   'report.tabTimeline': 'タイムライン',
   'report.tabHits': 'ダメージ明細',

@@ -6,13 +6,13 @@ import {
   ChevronRight,
   CircleHelp,
   Flower2,
+  ListChecks,
   Loader2,
   Minus,
   Play,
   Plus,
   RotateCcw,
   SlidersHorizontal,
-  Sparkles,
   Swords,
   UserRound,
   X,
@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar, GearImage, RarityStars, SlotIcon, StatGrid, compactName } from '@/components/common/GenshinMedia'
+import { ElementIcon } from './PartyArt'
 import { DiscardPrompt } from './DiscardPrompt'
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@shared/team/builds.ts'
@@ -408,7 +409,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
             'w-full max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none max-sm:border-0 sm:w-[min(96vw,62.5rem)]',
           )}
         >
-          <DialogHeader className="h-16 gap-2 overflow-hidden bg-linear-to-r from-[var(--pastel)] via-card to-card p-0 pr-2 sm:h-19 sm:gap-4 sm:pr-4">
+          <DialogHeader className="h-16 gap-2 overflow-hidden edit-header p-0 pr-2 sm:h-19 sm:gap-4 sm:pr-4">
             <Avatar
               key={char.id}
               char={char}
@@ -422,11 +423,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                 <span className="truncate text-base sm:text-2xl" title={char.name}>
                   {compactName(char.name)}
                 </span>
-                <img
-                  alt=""
-                  className="hidden size-6 drop-shadow-[0_0.0625rem_0.0625rem_var(--tone)] sm:block"
-                  src={`/lab-${char.element}.png`}
-                />
+                <ElementIcon element={char.element} className="hidden size-6 sm:block" />
               </span>
             </DialogTitle>
             <div
@@ -956,7 +953,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                         {t('edit.modePieces')}
                       </TabsTrigger>
                       <TabsTrigger value="quick" className={modeTab}>
-                        <Sparkles className="size-3.5" />
+                        <ListChecks className="size-3.5" />
                         {t('edit.modeQuick')}
                       </TabsTrigger>
                     </TabsList>

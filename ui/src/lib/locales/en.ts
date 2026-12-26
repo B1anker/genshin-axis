@@ -114,6 +114,10 @@ export const en: Messages = {
   'card.swap': 'Swap',
 
   // Command bar & simulation
+  'cmd.consoleAria': 'Simulation and battle settings',
+  'cmd.headline': "Find this team's best rotation",
+  'cmd.lead':
+    'Click a character to edit or swap them, then run the simulation. Each rotation is averaged over {count} fights and the best one is kept.',
   'cmd.battleSettings': 'Battle Settings',
   'cmd.battleSettingsTitle': 'Battle Settings · Lv.{level} · {count} target(s)',
   'cmd.target1': 'Single',
@@ -180,6 +184,14 @@ export const en: Messages = {
   'report.searchKept': 'Kept initial best rotation',
   'report.searchCount': 'Fixed builds · {count} rotations',
   'report.reserveGuard': 'Danica prioritizes shield',
+  'report.note.compare': 'What one change is worth',
+  'report.note.overview': 'Who dealt how much',
+  'report.note.timeline': 'Every hit, frame by frame',
+  'report.note.energy': 'When bursts are ready',
+  'report.note.hits': 'How each hit adds up',
+  'report.note.ranking': 'Other rotations tried',
+  'report.note.stats': 'Reactions and stats',
+  'report.note.aura': 'Elements on the target',
   'report.tabOverview': 'Overview',
   'report.tabTimeline': 'Timeline',
   'report.tabHits': 'Hits',
