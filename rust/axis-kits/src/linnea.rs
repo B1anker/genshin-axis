@@ -364,13 +364,18 @@ impl CharacterKit for LinneaKit {
                 max_s *= c6_stacks;
                 scale *= c6_scale;
                 let stacks = cur.min(max_s);
+                let left = cur - stacks;
                 match atk.info.attack_tag {
                     tag::REACTION_LUNAR_CRYSTALLIZE => {
-                        sim.set_var(idx, "c1_stacks", (cur - stacks) as f64);
+                        sim.set_var(idx, "c1_stacks", left as f64);
+                        let l = sim.log_new("pre_damage_mods", idx as i32, "Linnea C1 Field Catalog");
+                        sim.log_w(l, "Field Catalog stacks left", left);
                     }
                     tag::DIRECT_LUNAR_CRYSTALLIZE => {
-                        sim.set_var(idx, "c1_stacks", (cur - stacks) as f64);
+                        sim.set_var(idx, "c1_stacks", left as f64);
                         atk.info.flat_dmg += total_def(sim, idx) * scale * stacks as f64;
+                        let l = sim.log_new("pre_damage_mods", idx as i32, "Linnea C1 Field Catalog");
+                        sim.log_w(l, "Field Catalog stacks left", left);
                     }
                     _ => {}
                 }

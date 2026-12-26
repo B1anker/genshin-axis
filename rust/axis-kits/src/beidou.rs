@@ -145,6 +145,11 @@ impl CharacterKit for BeidouKit {
                 info
             }
             Action::Skill => {
+                for k in p.keys() {
+                    if !matches!(k.as_str(), "hold" | "counter") {
+                        return Err(format!("invalid action param {k}"));
+                    }
+                }
                 let hold = arg(p, "hold", 0).max(0);
                 let mut counter = arg(p, "counter", 0).clamp(0, 2);
                 let revelation = self.revelation;

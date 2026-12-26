@@ -10,9 +10,6 @@ export interface SimulationRuntime {
 /** What a WASM build advertises about itself, shared by the server and the browser. */
 export interface WasmRuntime extends SimulationRuntime {
   readonly mode: 'wasm'
-  readonly abi?: 'go' | 'rust'
-  readonly glueId: string
-  split?: boolean
 }
 
 export type SimulationMode = 'batch' | 'panel' | 'sample' | 'replay'

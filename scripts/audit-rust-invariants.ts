@@ -1,8 +1,7 @@
 /**
- * Standalone Rust engine invariant & property audit (independent of Go).
+ * Standalone Rust engine invariant & property audit.
  *
- * Designed to catch bugs that differential testing against Go CANNOT catch
- * (i.e. shared Go+Rust bugs inherited during migration, plus Rust-only panics):
+ * Checks:
  *   1. Ascension gating: at lvl=1/20 (A0), no *-a1* or *-a4* mods/effects may activate.
  *   2. Constellation gating: at cons=0, no *-c1*..*-c6* mods/effects may activate.
  *   3. Low-ascension & C6 stability: run each character at A0/C0, A6/C0 and A6/C6.
@@ -14,30 +13,14 @@
  *
  * With --check-rust, Rust native/WASM, invariants and formula checks gate valid traces.
  * Usage:
- *   bun scripts/audit-rust-invariants.ts [--stress 500] [--seed 20261223] [--jobs 8] [--compare-go]
+ *   bun scripts/audit-rust-invariants.ts [--stress 500] [--seed 20261223] [--jobs 8] [--check-rust]
  */
-import { join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/node/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { compareCombat, replay } from './rust-replay.ts'
-
+import { replay } from './rust-replay.ts'
 import { checkRust, rustWasm } from './rust-validation.ts'
 
-const RUST_BIN = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
-
-const args = process.argv.slice(2)
-const compareGo = args.includes('--compare-go')
-const wasm = args.includes('--check-rust') ? rustWasm() : null
-const opt = (flag: string, def: string) => {
-  const i = args.indexOf(flag)
-  return i >= 0 && args[i + 1] ? args[i + 1] : def
-}
-const STRESS_COUNT = Number(opt('--stress', '500'))
-const BASE_SEED = Number(opt('--seed', '20261223'))
-const JOBS = Number(opt('--jobs', '8'))
-if (![STRESS_COUNT, BASE_SEED, JOBS].every((n) => Number.isSafeInteger(n) && n >= 0) || !JOBS) {
-  throw new Error('Expected non-negative integer arguments and positive --jobs')
-}
+const RUST_BIN = process.env.AXIS_RUST_BIN ?? axisExecutable()
 
 function mulberry32(seed: number) {
   let a = seed >>> 0
@@ -64,7 +47,7 @@ const SETS = (catalog.sets as { id: string }[]).map((a) => a.id)
 // is visible as an ICD (Mona, Lauma, Kaveh), EM stacks, or a burst extension.
 const setupMarkers = new Set(['mona-c2-hexerei-post-burst-ca', 'lauma-c1', 'kaveh-a4', 'collei-a4-modcheck'])
 
-function checkInvariants(
+export function checkInvariants(
   trace: any,
   opts: {
     label: string
@@ -185,7 +168,7 @@ function checkInvariants(
       if (deadChars.has(e.char_index) && l.action && String(e.msg).startsWith('executed ')) {
         // Hurt is logged before on-drain callbacks. C6 revivals set HP directly,
         // so an additional heal event is not required for a legitimate action.
-        const hp = trace.players?.[e.char_index]?.findLast((p) => p.frame <= e.frame)?.data.hp
+        const hp = trace.players?.[e.char_index]?.findLast((p: any) => p.frame <= e.frame)?.data.hp
         if (hp > 0) deadChars.delete(e.char_index)
         else violations.push(`f=${e.frame} dead char ${e.char_index} ${e.msg}`)
       }
@@ -288,10 +271,10 @@ function makeStressConfig(seed: number): string {
   return lines.join('\n')
 }
 
-async function runPool<T>(items: T[], fn: (item: T, idx: number) => Promise<void>) {
+async function runPool<T>(jobs: number, items: T[], fn: (item: T, idx: number) => Promise<void>) {
   let next = 0
   await Promise.all(
-    Array.from({ length: JOBS }, async () => {
+    Array.from({ length: jobs }, async () => {
       while (true) {
         const i = next++
         if (i >= items.length) return
@@ -302,12 +285,25 @@ async function runPool<T>(items: T[], fn: (item: T, idx: number) => Promise<void
 }
 
 async function main() {
+  const args = process.argv.slice(2)
+  const wasm = args.includes('--check-rust') ? rustWasm() : null
+  const opt = (flag: string, def: string) => {
+    const i = args.indexOf(flag)
+    return i >= 0 && args[i + 1] ? args[i + 1] : def
+  }
+  const STRESS_COUNT = Number(opt('--stress', '500'))
+  const BASE_SEED = Number(opt('--seed', '20261223'))
+  const JOBS = Number(opt('--jobs', '8'))
+  if (![STRESS_COUNT, BASE_SEED, JOBS].every((n) => Number.isSafeInteger(n) && n >= 0) || !JOBS) {
+    throw new Error('Expected non-negative integer arguments and positive --jobs')
+  }
+
   const t0 = Date.now()
   console.log(`=== Phase 1: All ${CHARS.length} characters A0/C0, A6/C0 & A6/C6 invariant audit ===`)
   const phase1Issues: string[] = []
   let phase1Ok = 0
 
-  await runPool(CHARS, async (c, idx) => {
+  await runPool(JOBS, CHARS, async (c, idx) => {
     const a0Cfg = makeSoloConfig(c, '1/20', 0, '1,1,1')
     const c0Cfg = makeSoloConfig(c, '90/90', 0, '8,8,8')
     const c6Cfg = makeSoloConfig(c, '90/90', 6, '8,8,8')
@@ -354,28 +350,25 @@ async function main() {
   let rejected = 0
   let errors = 0
   let crashes = 0
-  let goMatches = 0
   let violations = 0
 
   await runPool(
+    JOBS,
     Array.from({ length: STRESS_COUNT }, (_, i) => i + 1),
     async (i) => {
       const cfg = makeStressConfig(BASE_SEED + i)
-      const [res, go] = await Promise.all([
-        replay(RUST_BIN, cfg, i),
-        compareGo ? replay(axisExecutable(), cfg, i) : null,
-      ])
+      const res = await replay(RUST_BIN, cfg, i)
       const label = `stress #${i} input=${BASE_SEED + i} replay=${i}`
       if (wasm) {
         try {
           checkRust(wasm, cfg, i, res)
-        } catch (e) {
+        } catch (e: any) {
           errors++
           phase2Issues.push(`[${label}] ${e.message}`)
           return
         }
       }
-      if (res.kind === 'rejected' && (!go || (go.kind === 'rejected' && go.reason === res.reason))) {
+      if (res.kind === 'rejected') {
         rejected++
         return
       }
@@ -386,14 +379,8 @@ async function main() {
         return
       }
       const v = checkInvariants(res.trace, { label, checkDeadActions: true })
-      if (v.length) violations++
-      if (go) {
-        const issue = go.kind === 'ok' ? compareCombat(go.trace, res.trace) : `${go.kind}: ${go.reason}`
-        if (!issue) goMatches++
-        else if (wasm && go.kind === 'ok') console.log(`GO DIFF [${label}] ${issue}`)
-        else v.push(`Go comparison: ${issue}`)
-      }
       if (v.length > 0) {
+        violations++
         phase2Issues.push(`[${label}] ${v.join('; ')}`)
       } else {
         phase2Ok++
@@ -405,9 +392,10 @@ async function main() {
   console.log(
     `Phase 2 done: ${phase2Ok}/${STRESS_COUNT} clean, ${rejected} rejected, ${errors} errors, ${crashes} crashes, ${violations} invariant violations in ${elapsed}s`,
   )
-  if (compareGo) console.log(`Go comparison: ${goMatches} matched, ${STRESS_COUNT - rejected - goMatches} different`)
   for (const s of phase2Issues.slice(0, 30)) console.log(`  ISSUE: ${s}`)
   process.exit(phase1Issues.length || phase2Issues.length || (STRESS_COUNT > 0 && !phase2Ok) ? 1 : 0)
 }
 
-await main()
+if (import.meta.main) {
+  await main()
+}

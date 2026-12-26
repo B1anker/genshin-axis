@@ -341,7 +341,12 @@ impl Sim {
                 return;
             }
             sim.add_status(*actor, SSC_STACK_ICD_KEY, SSC_STACK_ICD_DUR, true);
-            sim.set_custom(SSC_RECORD_KEY, (sim.custom(SSC_RECORD_KEY) + 1.0).min(SSC_MAX_STACKS as f64));
+            let old_stored = sim.custom(SSC_RECORD_KEY) as i32;
+            let new_stored = (old_stored + 1).min(SSC_MAX_STACKS);
+            sim.set_custom(SSC_RECORD_KEY, new_stored as f64);
+            let i = sim.log_new("element", -1, "Adding polestar field stored stacks");
+            sim.log_w(i, "old_stored_stacks", old_stored);
+            sim.log_w(i, "new_stored_stacks", new_stored);
         });
         let gi = self.add_gadget_indexed(g);
         slot.set(gi as i32);

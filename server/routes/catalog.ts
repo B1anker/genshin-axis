@@ -24,9 +24,9 @@ function splitCatalogRoute(): Route {
 }
 
 /** Characters, weapons, sets and their icons. */
-export function catalogRoutes({ split }: { split?: unknown }): Route[] {
+export function catalogRoutes({ splitCatalog }: { splitCatalog?: boolean } = {}): Route[] {
   return [
-    ...(split ? [splitCatalogRoute()] : []),
+    ...(splitCatalog ? [splitCatalogRoute()] : []),
     ({ path, respond }) => {
       if (path === '/catalog.json') return respond(200, catalogBody)
       if (path === '/sets.json') return respond(200, sets)

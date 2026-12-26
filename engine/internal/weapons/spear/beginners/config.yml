@@ -1,7 +1,0 @@
-use: pipeline
-kind: weapon
-name: beginnersprotector
-
-shortcuts:
-  - beginner
-  - beginners

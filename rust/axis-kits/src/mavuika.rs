@@ -264,6 +264,7 @@ fn calc_valid_coll_frames(
 fn bike_ca_attack_info(sim: &Sim, idx: usize) -> AttackInfo {
     let ts = char_talent(sim, idx, 1);
     let mut ai = AttackInfo::new(idx, "Flamestrider Charged Attack (Cyclic)", tag::EXTRA, Element::Pyro).with_nightsoul();
+    ai.trace_spin_start = sim.ivar(idx, "mav_ca_start");
     ai.icd_tag = icd_tag::MAVUIKA_FLAMESTRIDER;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Blunt;
@@ -307,10 +308,18 @@ fn c2_bike_q(sim: &Sim, idx: usize, ai: &mut AttackInfo) -> f64 {
     ai.trace_scale(sim.tracing, "mavuika-c2-q", "skill", idx, "atk", sim.char_total_atk(idx), 1.2, None)
 }
 
-fn gain_fighting_spirit(sim: &mut Sim, idx: usize, val: f64) {
+fn gain_fighting_spirit(sim: &mut Sim, idx: usize, val: f64, actor: usize, source: &'static str) {
     let eff = if sim.chars[idx].cons >= 1 { 1.25 } else { 1.0 };
-    let next = (sim.var(idx, "mav_fs") + val * eff).min(MAX_FIGHTING_SPIRIT);
+    let pre = sim.var(idx, "mav_fs");
+    let added = val * eff;
+    let next = (pre + added).min(MAX_FIGHTING_SPIRIT);
     sim.set_var(idx, "mav_fs", next);
+    let l = sim.log_new("character", idx as i32, "fighting spirit gained");
+    sim.log_w(l, "actor", actor);
+    sim.log_w(l, "source", source);
+    sim.log_w(l, "pre", pre);
+    sim.log_w(l, "added", added);
+    sim.log_w(l, "post", next);
     if sim.chars[idx].cons >= 1 {
         let amt: StatFn = Box::new(|_, _| {
             let mut st = new_stats();
@@ -661,6 +670,7 @@ fn bike_ca_final(sim: &mut Sim, idx: usize, mut ca_frames: i32, skip: i32) -> Ac
             }
             let ts = char_talent(s, idx, 1);
             let mut ai = AttackInfo::new(idx, "Flamestrider Charged Attack (Final)", tag::EXTRA, Element::Pyro).with_nightsoul();
+            ai.trace_spin_start = s.ivar(idx, "mav_ca_start");
             ai.icd_tag = icd_tag::MAVUIKA_FLAMESTRIDER;
             ai.icd_group = icd_group::DEFAULT;
             ai.strike_type = StrikeType::Blunt;
@@ -738,18 +748,18 @@ impl CharacterKit for MavuikaKit {
         });
 
         sim.subscribe(EV_NIGHTSOUL_CONSUME, "mavuika-fighting-spirit-ns", move |s, ev| {
-            if let Event::NightsoulConsume { amount, .. } = ev {
+            if let Event::NightsoulConsume { char_idx, amount } = ev {
                 if *amount >= 0.0000001 {
-                    gain_fighting_spirit(s, idx, *amount);
+                    gain_fighting_spirit(s, idx, *amount, *char_idx, "nightsoul");
                 }
             }
         });
 
         sim.subscribe(EV_ENEMY_DAMAGE, "mavuika-fighting-spirit-na", move |s, ev| {
-            if let Event::EnemyDamage { attack_tag, .. } = ev {
+            if let Event::EnemyDamage { actor, attack_tag, .. } = ev {
                 if *attack_tag == tag::NORMAL && !s.mod_active(idx, ENERGY_NA_ICD_KEY) {
                     s.add_status(idx, ENERGY_NA_ICD_KEY, 6, true);
-                    gain_fighting_spirit(s, idx, 1.5);
+                    gain_fighting_spirit(s, idx, 1.5, *actor, "normal");
                 }
             }
         });
@@ -1145,6 +1155,8 @@ impl CharacterKit for MavuikaKit {
                 let fs = sim.var(idx, "mav_fs");
                 sim.set_var(idx, "mav_burst_stacks", fs);
                 sim.set_var(idx, "mav_fs", 0.0);
+                let l = sim.log_new("character", idx as i32, "fighting spirit consumed");
+                sim.log_w(l, "amount", fs);
                 enter_bike(sim, idx);
                 sim.queue_char_task(idx, Box::new(move |s| enter_ns_or_regen(s, idx, 10.0)), 87);
                 sim.queue_char_task(idx, Box::new(move |s| s.add_status(idx, BURST_KEY, BURST_DURATION, true)), BURST_HITMARK - 1);

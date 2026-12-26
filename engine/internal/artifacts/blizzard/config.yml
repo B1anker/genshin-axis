@@ -1,7 +1,0 @@
-use: pipeline
-kind: artifact
-name: blizzardstrayer
-
-shortcuts:
-  - blizzard
-  - bs

@@ -316,7 +316,7 @@ test('六命冰神原片第一轮：普攻和每击来源与标注一致', async
 // and casts come from its hand-written rotation, there is no HUD reading of it.
 test('零命冰神录像前 26 秒：逐击来源与人工标注一致', async () => {
   const ids = ['anastasya', 'danica', 'odette', 'alyosha']
-  const runtime = verifyRuntime({ engine: 'rust' })
+  const runtime = verifyRuntime()
   const config = cases[0].config.replace('options ', 'options ignore_burst_energy=true ')
   const base = config.slice(0, config.indexOf('wait(')).replace(/active \w+;\n/, '')
   const replay = async (text: string) => {

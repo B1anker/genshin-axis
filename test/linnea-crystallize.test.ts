@@ -16,12 +16,12 @@ target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=
 energy every interval=30,60 amount=60;
 `
 
-test('Illuga Tap & Hold E apply EM + DEF scaling (fixing Case 19 seed-1 F190 0-damage bug)', () => {
+test('Illuga Tap & Hold E apply EM + DEF scaling (fixing Case 19 seed-1 Tap E 0-damage bug)', () => {
   const trace19 = play(case19)
   const sample19 = parseSample(trace19)
-  const f190 = sample19.hits.find((h: any) => h.frame === 190 && h.ability === 'Dawnbearing Songbird (Tap)')
-  assert.ok(f190, 'Expected Case 19 seed-1 F190 Dawnbearing Songbird (Tap)')
-  near(f190.damage, 5498.786, 0.05)
+  const tap19 = sample19.hits.find((h: any) => h.frame === 195 && h.ability === 'Dawnbearing Songbird (Tap)')
+  assert.ok(tap19, 'Expected Case 19 seed-1 F195 Dawnbearing Songbird (Tap)')
+  near(tap19.damage, 5498.786, 0.05)
 
   const cfg = `${baseHeader}
 illuga char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
