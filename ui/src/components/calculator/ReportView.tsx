@@ -93,6 +93,9 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
   return arr
 }
 
+/** Every report tab, for checking one that was stored. */
+export const reportTabs = ['compare', 'overview', 'timeline', 'energy', 'hits', 'ranking', 'stats', 'aura']
+
 export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond = null, compact = false }) {
   const [locale] = useLocale()
   const t = useT()

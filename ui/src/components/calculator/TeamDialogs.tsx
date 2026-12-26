@@ -12,11 +12,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Avatar } from '@/components/common/GenshinMedia'
 import { elementNames } from '@shared/labels.ts'
 import { fmt } from '@shared/format.ts'
-import { aliases, recentCharacters } from '@shared/team/roster.ts'
+import { recentCharacters } from '@shared/team/roster.ts'
 import { enablesStellarConduct, enablesStellarSwirl, switches } from '@shared/team/mechanics.ts'
 import { startFlags, startSettings } from '@shared/team/settings.ts'
 import { build } from '@shared/team/builds.ts'
 import { DiscardPrompt } from './DiscardPrompt'
+import { gridStep, matchRank } from './picker-search'
 
 export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existingNames = [], onSave }) {
   const t = useT()
@@ -106,6 +107,14 @@ export function ArchiveDialog({
   const [editName, setEditName] = useState('')
   const [importMsg, setImportMsg] = useState('')
   const importFileRef = useRef(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+
+  /** Back to the list, with the focus where the rename started. */
+  function stopRename() {
+    const idx = editingIdx
+    setEditingIdx(null)
+    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(`[data-rename="${idx}"]`)?.focus())
+  }
 
   useEffect(() => {
     if (!open) {
@@ -152,7 +161,15 @@ export function ArchiveDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,40rem)]">
+      <DialogContent
+        ref={dialogRef}
+        onEscapeKeyDown={(e) => {
+          if (editingIdx === null) return
+          e.preventDefault()
+          if (!e.isComposing) stopRename()
+        }}
+        className="w-[min(94vw,40rem)]"
+      >
         <DialogHeader>
           <DialogTitle>
             {t('dlg.archive.title')} ({list.length})
@@ -183,7 +200,7 @@ export function ArchiveDialog({
                           e.preventDefault()
                           const nextName = editName.trim()
                           if (nextName) onRename?.(idx, nextName)
-                          setEditingIdx(null)
+                          stopRename()
                         }}
                         className="flex items-center gap-1.5"
                       >
@@ -228,6 +245,7 @@ export function ArchiveDialog({
                       <Button
                         variant="ghost"
                         size="icon-sm"
+                        data-rename={idx}
                         title={t('common.rename')}
                         aria-label={t('archive.renameAria', { name: item.name })}
                         onClick={() => {
@@ -438,17 +456,39 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
       if (mechFilter === 'moonsign' && !moonsignIds.has(c.id)) return false
       if (mechFilter === 'hexerei' && !switches(c.id).hexerei) return false
       if (mechFilter === 'stellar' && !enablesStellarConduct([c]) && !enablesStellarSwirl([c])) return false
-      return c.name.replaceAll(' ', '').includes(q) || c.id.includes(q) || aliases[c.id]?.includes(q)
+      return matchRank(c, q) >= 0
     })
     if (filter === 'recent') {
       items.sort((a, b) => recentCharacters.indexOf(a.id) - recentCharacters.indexOf(b.id))
     }
-    return items
+    // Enter picks the first one, so names that start with the query go first.
+    return q ? items.sort((a, b) => matchRank(a, q) - matchRank(b, q)) : items
   }, [db.characters, filter, weaponFilter, rarityFilter, mechFilter, query, roster])
 
   useEffect(() => {
     if (gridRef.current) gridRef.current.scrollTop = 0
   }, [filter, weaponFilter, rarityFilter, mechFilter, query])
+
+  const available = list.filter((c) => !used.includes(groupOf(c.id)))
+  /** What Enter picks from the search box. Without a query that would be a random character. */
+  const enterPick = query.trim() || available.length === 1 ? available[0] : undefined
+
+  function handleGridKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('button')]
+    const from = buttons.indexOf(document.activeElement as HTMLButtonElement)
+    if (from < 0) return
+    const columns = buttons.filter((b) => b.offsetTop === buttons[0].offsetTop).length
+    const to = gridStep(
+      e.key,
+      from,
+      columns,
+      buttons.map((b) => !b.disabled),
+    )
+    if (to === null) return
+    e.preventDefault()
+    if (to < 0) inputRef.current?.focus()
+    else buttons[to].focus()
+  }
 
   function chooseChar(c) {
     if (used.includes(groupOf(c.id))) return
@@ -476,8 +516,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
               onKeyDown={(e) => {
                 if (e.nativeEvent.isComposing) return
                 if (e.key === 'Enter') {
-                  const avail = list.filter((c) => !used.includes(groupOf(c.id)))
-                  if (avail.length === 1) chooseChar(avail[0])
+                  if (enterPick) chooseChar(enterPick)
                 }
                 if (e.key === 'ArrowDown') {
                   e.preventDefault()
@@ -560,6 +599,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
           </div>
           <div
             ref={gridRef}
+            onKeyDown={handleGridKey}
             className="grid h-[min(26.25rem,48dvh)] grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-6 thin-scrollbar"
           >
             {list.length ? (
@@ -580,6 +620,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                         ? 'cursor-not-allowed opacity-40'
                         : 'cursor-pointer hover:border-primary/30 hover:bg-accent/50 active:scale-[0.97]',
                       isCurrent && 'border-primary/40 bg-accent font-medium text-primary',
+                      query.trim() && c === enterPick && 'border-primary/60',
                     )}
                   >
                     {hasSaved && (

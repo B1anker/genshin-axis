@@ -15,7 +15,7 @@ import '@/lib/locales/compare'
 import '@/lib/locales/dialogs'
 import { makeBaselineSnapshot } from '@/lib/results'
 import { historyShortcut } from '@/lib/shortcuts'
-import { readLocal } from '@/lib/storage'
+import { readLocal, readSession, writeSession } from '@/lib/storage'
 import { cn } from '@/lib/utils'
 import { applyTeamTier, teamTierPresets } from '@shared/team/quick-build.ts'
 import { initial, presets, startFlags, type TeamState } from '@shared/team/settings.ts'
@@ -26,7 +26,7 @@ import { CommandBar } from './CommandBar'
 import { CompareBar } from './CompareBar'
 import { ImportDialog } from './ImportDialog'
 import { PanelDetailDialog } from './PanelDetailDialog'
-import { ReportView } from './ReportView'
+import { ReportView, reportTabs } from './ReportView'
 import { SimulationStatus } from './SimulationStatus'
 import { TeamCards } from './TeamCards'
 import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog, SaveTeamDialog } from './TeamDialogs'
@@ -86,7 +86,11 @@ export function CalculatorApp(props: CalculatorProps) {
   const starts = startFlags(state)
 
   const [panelsExpanded, setPanelsExpanded] = useState(false)
-  const [reportTab, setReportTab] = useState('compare')
+  const [reportTab, setReportTab] = useState(() => {
+    const last = readSession('reportTab', '')
+    return reportTabs.includes(last) ? last : 'compare'
+  })
+  useEffect(() => void writeSession('reportTab', reportTab), [reportTab])
   const [saveOpen, setSaveOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
