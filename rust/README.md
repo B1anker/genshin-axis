@@ -120,6 +120,23 @@ Add `--strict` to fail on the remaining discrepancies as well.
   Enhanced normals already underway keep their C2 ATK bonus
   across a natural stance exit while Skirk remains on field and attacking.
 
+## Rust corrections from the December 26 combat recordings
+
+- Fractured Halo grants its Lunar-Charged reaction bonus to all four party
+  slots rather than only slots up to the weapon holder's index, taking the
+  highest active refinement if multiple holders trigger the effect.
+- Ineffa's elemental skill summons Birgitta at the initial skill hitmark
+  (frame 26) rather than adding a second 42-frame summon delay on top of
+  Birgitta's 42-frame initial discharge delay, and Birgitta discharges every
+  117 frames (1.95 s) for ten discharges within its 20-second duration.
+- Citlali's elemental skill deploys Dawnfrost Darkstar at frame 18 alongside
+  her Nightsoul entry, before Obsidian Tzitzimitl lands at frame 20, so
+  on-shield passives such as Starcaller's Watch apply to the initial skill hit.
+- Nicole's A4 upgrade applies its +300 flat ATK to the triggering on-field
+  elemental hit itself across all hit targets without double-counting when A1
+  is already active, while her elemental skill deploys Shield of Blazing Light
+  at frame 19 (after the frame-9 initial skill hit and frame-8 ATK buff).
+
 Frame counts use a 60 Hz simulation clock. Fixed durations round to the
 nearest frame, with a minimum of one tick for a positive duration. The last
 tick executes before the simulation ends. A zero duration still selects the
@@ -223,7 +240,7 @@ tables stay in sync with `data/`.
   `weapon` events consumed by `parseSample`, `effectWindows`, `energyReport`
   and `damageFormula`.
 - **Known Approximations**:
-  - Kirara, Thoma and Citlali track their shields as statuses rather than
+  - Kirara and Thoma track their shields as statuses rather than
     damage-absorbing shield instances.
   - Mizuki's snacks use timed automatic triggers rather than spatial pickup.
   - Sucrose A1/A4 check enemy auras via public events/stats; Collei burst ICD
