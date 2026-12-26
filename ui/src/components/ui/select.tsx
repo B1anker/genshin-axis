@@ -51,7 +51,7 @@ const SelectTrigger = React.forwardRef<
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
       'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input disabled:hover:bg-card',
       'data-[placeholder]:text-muted-foreground',
-      '[&>span]:min-w-0 [&>span]:truncate',
+      '[&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate',
       '*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2',
       size === 'sm' ? 'h-8 px-2.5 text-xs' : 'h-9 px-3 text-sm',
       className,
