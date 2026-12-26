@@ -1,7 +1,0 @@
-use: pipeline
-kind: weapon
-name: freedomsworn
-
-shortcuts:
-  - freedom
-  - fs

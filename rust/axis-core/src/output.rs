@@ -152,6 +152,7 @@ fn damage_logs(_sim: &Sim, stats: &IterStats) -> Value {
 }
 
 pub fn panel_json(sim: &Sim) -> Value {
+    let logs = Value::Array(sim.logs.iter().map(|l| l.to_value()).collect());
     json!({
         "version": version_string(),
         "config": sim.source,
@@ -159,7 +160,7 @@ pub fn panel_json(sim: &Sim) -> Value {
         "initial_character": sim.chars[sim.active].key,
         "character_details": character_details_json(sim),
         "target_details": target_details_json(sim),
-        "logs": [],
+        "logs": logs,
         "total_damage": 0.0,
         "dps": 0.0,
     })
@@ -285,7 +286,7 @@ pub fn sample_json(sim: &Sim, seed: u64, tracing: bool, stats: Option<&IterStats
             all.insert(k, v);
         }
     }
-    let logs = if tracing && !sim.logs.is_empty() {
+    let logs = if !sim.logs.is_empty() {
         Value::Array(sim.logs.iter().map(|l| l.to_value()).collect())
     } else if tracing {
         match stats {

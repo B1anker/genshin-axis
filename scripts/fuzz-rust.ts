@@ -1,15 +1,15 @@
-// Randomized differential fuzzer: generates random 4-character teams (C0-C6,
+// Randomized Rust fuzzer: generates random 4-character teams (C0-C6,
 // random ascensions, weapons, artifact sets, single/multi targets, damage_mode,
-// and random action scripts) and replays them on Go Axis and Rust side by side.
-// --seed controls generated inputs. Combat uses trial + 1, or --legacy-inputs --replay-seed 1 for historical sweeps.
-// --check-rust validates native Rust against WASM and reports Go differences separately.
-// Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--legacy-inputs] [--replay-seed 1] [--jobs 8] [--out dir]
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+// and random action scripts) and replays them on Rust Native and Rust WASM,
+// checking invariants, Native-vs-WASM parity, and (with --check-rust) damage formulas.
+// Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--legacy-inputs] [--replay-seed 1] [--jobs 8] [--check-rust] [--out dir]
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cpus } from 'node:os'
 import { join } from 'node:path'
 import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
-import { compareCombat, replay } from './rust-replay.ts'
+import { checkInvariants } from './audit-rust-invariants.ts'
+import { compareCombat, replay, type Replay } from './rust-replay.ts'
 
 import { checkRust, rustWasm } from './rust-validation.ts'
 const args = process.argv.slice(2)
@@ -21,9 +21,8 @@ const count = Number(take('--count') ?? 1000)
 const baseSeed = Number(take('--seed') ?? 20261222)
 const jobs = Number(take('--jobs') ?? cpus().length)
 const fixedSeed = take('--replay-seed')
-// With --check-rust, compare every valid trace to WASM and audit its
-// formula. Keep the Go diff visible, including the reproducer on disk.
-const wasm = args.includes('--check-rust') ? rustWasm() : null
+// With --check-rust, compare every valid trace to WASM and audit its formula.
+const checkFormula = args.includes('--check-rust')
 const legacyInputs = args.includes('--legacy-inputs')
 const outDir = take('--out') ?? join(engineDir(), 'fuzz')
 const maxSave = Number(take('--max-save') ?? 50)
@@ -36,10 +35,37 @@ if (
   throw new Error('Expected non-negative integer arguments and positive --count and --jobs')
 }
 
-const goBin = axisExecutable()
-const rustExe = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
-const rustBin = process.env.AXIS_RUST_BIN ?? join(engineDir(), rustExe)
+const rustBin = process.env.AXIS_RUST_BIN ?? axisExecutable()
 if (!existsSync(rustBin)) throw new Error(`missing ${rustBin}; run bun run build:rust`)
+
+const wasmPath = join(engineDir(), 'axis-rust.wasm')
+const wasmModule = existsSync(wasmPath) ? new WebAssembly.Module(readFileSync(wasmPath)) : null
+
+function makeWasmReplay(mod: WebAssembly.Module) {
+  const instance = new WebAssembly.Instance(mod, {})
+  const ex = instance.exports as any
+  const enc = new TextEncoder()
+  const dec = new TextDecoder()
+  return (config: string, seed: number): Replay => {
+    try {
+      const mb = enc.encode('replay')
+      const cb = enc.encode(config)
+      const mp = ex.axis_alloc(mb.length)
+      const cp = ex.axis_alloc(cb.length)
+      new Uint8Array(ex.memory.buffer, mp, mb.length).set(mb)
+      new Uint8Array(ex.memory.buffer, cp, cb.length).set(cb)
+      const code = ex.axis_run(mp, mb.length, cp, cb.length, BigInt(seed))
+      const out = dec.decode(new Uint8Array(ex.memory.buffer, ex.axis_result_ptr(), ex.axis_result_len()))
+      ex.axis_free(mp, mb.length)
+      ex.axis_free(cp, cb.length)
+      ex.axis_result_free()
+      if (code !== 0) return { kind: 'rejected', reason: out.trim() }
+      return { kind: 'ok', trace: JSON.parse(out) }
+    } catch (e: any) {
+      return { kind: 'crash', reason: String(e?.message ?? e) }
+    }
+  }
+}
 
 // Deterministic mulberry32 PRNG per trial
 function mulberry32(seed: number) {
@@ -208,7 +234,7 @@ function genConfig(trial: number): string {
 
 let next = 0
 let done = 0
-let matched = 0
+let clean = 0
 let rejected = 0
 let mismatches = 0
 let validationErrors = 0
@@ -219,29 +245,46 @@ const t0 = performance.now()
 
 await Promise.all(
   Array.from({ length: jobs }, async () => {
+    const wasmReplay = wasmModule ? makeWasmReplay(wasmModule) : null
+    const wasmCheck = checkFormula ? rustWasm() : null
     while (next < count) {
       const trial = next++
       const config = genConfig(trial)
       const seed = fixedSeed === undefined ? trial + 1 : Number(fixedSeed)
-      const [go, ru] = await Promise.all([replay(goBin, config, seed), replay(rustBin, config, seed)])
+      const ru = await replay(rustBin, config, seed)
+      const wa = wasmReplay ? wasmReplay(config, seed) : null
       done++
       let d: string | undefined
-      if (go.kind === 'ok' && ru.kind === 'ok') {
-        d = compareCombat(go.trace, ru.trace)
-        if (d) mismatches++
-        else matched++
-      } else if (go.kind === 'rejected' && ru.kind === 'rejected' && go.reason === ru.reason) {
+      if (ru.kind === 'ok') {
+        const violations = checkInvariants(ru.trace, { label: `fuzz #${trial}`, checkDeadActions: true })
+        if (violations.length) {
+          errors++
+          d = violations.join('; ')
+        } else if (wa) {
+          if (wa.kind !== 'ok') {
+            if (wa.kind === 'crash') crashes++
+            else mismatches++
+            d = `Native ok | WASM ${wa.kind}: ${wa.reason}`
+          } else {
+            d = compareCombat(wa.trace, ru.trace)
+            if (d) mismatches++
+            else clean++
+          }
+        } else {
+          clean++
+        }
+      } else if (ru.kind === 'rejected' && (!wa || (wa.kind === 'rejected' && wa.reason === ru.reason))) {
         rejected++
       } else {
-        if (go.kind === 'crash' || ru.kind === 'crash') crashes++
+        if (ru.kind === 'crash' || wa?.kind === 'crash') crashes++
         else errors++
-        d = `Go ${go.kind}: ${go.kind === 'ok' ? '' : go.reason} | Rust ${ru.kind}: ${ru.kind === 'ok' ? '' : ru.reason}`
+        d = `Native ${ru.kind}: ${ru.reason}${wa ? ` | WASM ${wa.kind}: ${wa.kind === 'ok' ? '' : wa.reason}` : ''}`
       }
       let rustFailure = ''
-      if (wasm) {
+      if (wasmCheck) {
         try {
-          checkRust(wasm, config, seed, ru)
-        } catch (error) {
+          checkRust(wasmCheck, config, seed, ru)
+        } catch (error: any) {
           validationErrors++
           rustFailure = error.message
         }
@@ -260,21 +303,16 @@ await Promise.all(
             writeFileSync(path, config, { flag: 'wx' })
             saved++
             fileNote = ` -> ${path}`
-          } catch (e) {
+          } catch (e: any) {
             if (e.code !== 'EEXIST') throw e
             fileNote = ` (preserved existing ${path})`
           }
         }
-        const note = wasm && !rustFailure && go.kind === 'ok' && ru.kind === 'ok' ? 'GO DIFF' : 'FAIL'
         const detail = [rustFailure, d].filter(Boolean).join(' | ')
-        console.log(
-          `${note} #${trial} input=${baseSeed} replay=${seed} [${teamLine}]: ${detail.slice(0, 400)}${fileNote}`,
-        )
+        console.log(`FAIL #${trial} input=${baseSeed} replay=${seed} [${teamLine}]: ${detail.slice(0, 400)}${fileNote}`)
       } else if (done % 100 === 0) {
         const s = ((performance.now() - t0) / 1000).toFixed(1)
-        console.log(
-          `... ${done}/${count} (${mismatches} Go differences, ${errors + crashes + validationErrors} errors, ${s}s)`,
-        )
+        console.log(`... ${done}/${count} (${mismatches + errors + crashes + validationErrors} failed, ${s}s)`)
       }
     }
   }),
@@ -282,8 +320,8 @@ await Promise.all(
 
 const elapsed = ((performance.now() - t0) / 1000).toFixed(1)
 console.log(
-  `\nFUZZ SUMMARY: ${matched}/${count} matched, ${rejected} rejected, ${mismatches} mismatches, ${errors} errors, ${crashes} crashes. ` +
+  `\nFUZZ SUMMARY: ${clean}/${count} clean${wasmModule ? ' (Native + WASM parity)' : ''}, ${rejected} rejected, ${mismatches} mismatches, ${errors} errors, ${crashes} crashes. ` +
     `Input seed ${baseSeed}, replay ${fixedSeed ?? 'trial + 1'}, ${saved} saved to ${outDir} in ${elapsed}s`,
 )
-if (wasm) console.log(`Rust native/WASM and formula audit: ${validationErrors} failures`)
-process.exit(matched + mismatches === 0 || errors + crashes + validationErrors > 0 || (!wasm && mismatches > 0) ? 1 : 0)
+if (checkFormula) console.log(`Rust native/WASM and formula audit: ${validationErrors} failures`)
+process.exit(clean === 0 || mismatches + errors + crashes + validationErrors > 0 ? 1 : 0)

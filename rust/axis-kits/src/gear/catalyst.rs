@@ -484,9 +484,14 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
                     }
                 });
                 for c in 0..s.chars.len() {
-                    atk_fn(s, c, "starcallerswatch-buff", -1, move |s, _, _| {
-                        (s.active == c).then(|| sv(&[(DMG_P, 0.21 + 0.07 * r)]))
-                    });
+                    s.add_attack_mod_owned(
+                        c,
+                        i,
+                        "starcallerswatch-buff",
+                        -1,
+                        false,
+                        Box::new(move |s, _, _, _, _| (s.active == c).then(|| sv(&[(DMG_P, 0.21 + 0.07 * r)]))),
+                    );
                 }
             });
         }

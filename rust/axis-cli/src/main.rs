@@ -30,7 +30,7 @@ fn run() -> Result<(), String> {
         if args.len() != 1 {
             return Err("version takes no arguments".into());
         }
-        let capabilities: Value = serde_json::from_str(include_str!("../../../engine/cmd/axis/capabilities.json"))
+        let capabilities: Value = serde_json::from_str(include_str!("../../../shared/team/capabilities.json"))
             .map_err(|e| e.to_string())?;
         let v = json!({"version": version_string(), "capabilities": capabilities});
         println!("{}", serde_json::to_string(&v).map_err(|e| e.to_string())?);

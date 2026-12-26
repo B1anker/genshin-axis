@@ -1,8 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
-import { axisExecutable, engineDir } from '../lib/node/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { observeVideo } from '../scripts/validate-video.ts'
 import { p12, p12Scoreboard } from '../scripts/validation/swirl-p12.ts'
 import { cases } from '../scripts/validation/swirl.ts'
@@ -36,21 +34,11 @@ test('P12 scoreboard increments recover each final counter in video order', () =
   )
 })
 
-const rust = join(engineDir(), process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust')
-for (const [name, bin] of [
-  ['Go', axisExecutable()],
-  ['Rust', rust],
-]) {
-  test.skipIf(name === 'Rust' && !existsSync(bin))(
-    name + ' P12 replay lands all 58 labelled contacts including the closing charged attack',
-    () => {
-      const replay = observeVideo({ ...p12, seed: 730003 }, bin)
-      assert.equal(replay.hits.length, 58)
-      for (const hit of replay.hits) {
-        assert.equal(hit.status, 'matched', hit.ability + ' ' + hit.ordinal)
-        assert.ok(Math.abs(hit.offset) < 0.4, hit.ability + ' ' + hit.ordinal + ' ' + hit.offset)
-      }
-    },
-    120000,
-  )
-}
+test('P12 replay lands all 58 labelled contacts including the closing charged attack', () => {
+  const replay = observeVideo({ ...p12, seed: 730003 }, axisExecutable())
+  assert.equal(replay.hits.length, 58)
+  for (const hit of replay.hits) {
+    assert.equal(hit.status, 'matched', hit.ability + ' ' + hit.ordinal)
+    assert.ok(Math.abs(hit.offset) < 0.4, hit.ability + ' ' + hit.ordinal + ' ' + hit.offset)
+  }
+}, 120000)

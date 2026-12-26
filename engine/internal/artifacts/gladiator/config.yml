@@ -1,7 +1,0 @@
-use: pipeline
-kind: artifact
-name: gladiatorsfinale
-
-shortcuts:
-  - glad
-  - gladiators

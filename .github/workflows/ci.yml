@@ -24,37 +24,26 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: engine/go.mod
-          cache-dependency-path: engine/go.sum
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
       - name: Install dependencies
         run: bun install --frozen-lockfile
-      - name: Build engine, WASM and frontend
-        run: bun run setup
-      - name: Build Rust and plunge differential harnesses
+      - name: Build Rust engine, WASM and frontend
         run: |
-          bun run build:rust
+          bun run setup
           test -s .engine/axis-rust
           test -s .engine/rust-wasm.json
           cargo build --manifest-path rust/Cargo.toml -p axis-kits --example plunge_oracle
-          (cd engine && go test -c -o "$RUNNER_TEMP/axis-plunge-oracle" ./cmd/axis)
       - name: Check Rust against recorded gameplay
         run: bun run validate:field
       - name: Engine unit tests
+        run: cargo test --locked --manifest-path rust/Cargo.toml --workspace
+      - name: Check Rust invariants, WASM parity and damage formulas
         run: |
-          cargo test --locked --manifest-path rust/Cargo.toml --workspace
-          (cd engine && go test ./pkg/agg ./pkg/core/player/character ./pkg/gcs/eval ./pkg/simulation ./cmd/axis)
-      - name: Check Rust invariants, WASM and damage formulas (report Go differences)
-        run: |
-          bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2 --compare-go --check-rust
-      - name: Fuzz Rust native and WASM (report Go differences)
-        run: bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --check-rust --out "$RUNNER_TEMP/axis-fuzz"
+          bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2 --check-rust
+          bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --check-rust --out "$RUNNER_TEMP/axis-fuzz"
       - name: Typecheck
         run: bun run typecheck
       - name: Lint
@@ -65,5 +54,4 @@ jobs:
         run: bun test
         env:
           AXIS_FULL_PARITY: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
-          AXIS_PLUNGE_GO_ORACLE: ${{ runner.temp }}/axis-plunge-oracle
           AXIS_PLUNGE_RUST_ORACLE: ${{ github.workspace }}/rust/target/debug/examples/plunge_oracle

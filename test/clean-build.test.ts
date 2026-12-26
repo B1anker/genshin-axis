@@ -19,14 +19,14 @@ process.on('exit', () => {
 test('isolated build creates one native program and serves saved builds', async () => {
   const isolatedEngineDir = mkdtempSync(join(tmpdir(), 'axis-clean-'))
   tempDirs.push(isolatedEngineDir)
-  execFileSync(process.execPath, ['scripts/build-engine.ts'], {
+  execFileSync(process.execPath, ['scripts/build-rust.ts', '--native-only'], {
     cwd: repoRoot,
-    env: { ...process.env, TEYVAT_ENGINE_DIR: isolatedEngineDir, GOPROXY: 'off' },
+    env: { ...process.env, TEYVAT_ENGINE_DIR: isolatedEngineDir },
     stdio: 'pipe',
   })
   const files = readdirSync(isolatedEngineDir).sort()
-  assert.deepEqual(files, [process.platform === 'win32' ? 'axis.exe' : 'axis', 'build.json'])
-  const stamp = JSON.parse(readFileSync(join(isolatedEngineDir, 'build.json'), 'utf8'))
+  assert.deepEqual(files, [process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust', 'rust-build.json'])
+  const stamp = JSON.parse(readFileSync(join(isolatedEngineDir, 'rust-build.json'), 'utf8'))
   const verified = verifyRuntime({ engineRoot: isolatedEngineDir })
   assert.equal(verified.buildId, stamp.binary)
   assert.equal(verified.version, stamp.version)
@@ -36,7 +36,6 @@ test('isolated build creates one native program and serves saved builds', async 
   const port = (server.address() as any).port
   const baseUrl = `http://127.0.0.1:${port}`
   try {
-    // Include one of the 8 ported gcsim v2.52.1 weapons (whitelakefrostfeather) + legacy set + historical unlock archive
     const savedState = {
       ...initial(catalog, '丝柯克冻结'),
       duration: 25,

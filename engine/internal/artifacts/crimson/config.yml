@@ -1,9 +1,0 @@
-use: pipeline
-kind: artifact
-name: crimsonwitchofflames
-
-shortcuts:
-  - crimson
-  - cw
-  - cwof
-  - witch

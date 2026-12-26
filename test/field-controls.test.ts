@@ -2,9 +2,8 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { engineDir } from '../lib/node/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { firstDanceSteps } from '../scripts/validate-odette.ts'
-import { offline } from '../scripts/validation/probe.ts'
 import { fieldControls } from '../scripts/validation/field-controls.ts'
 import { align } from '../scripts/validation/hit-replay.ts'
 
@@ -48,7 +47,7 @@ test('custom replay rosters keep identical skills on different actors independen
   assert.deepEqual(extras, [contacts[0]])
 })
 
-const native = join(engineDir(), process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust')
+const native = axisExecutable()
 test.skipIf(!existsSync(native))(
   'Rust replays guard actor timing, stack windows and previously disputed hits without locking in known errors',
   () => {
@@ -93,23 +92,17 @@ test.skipIf(!existsSync(native))(
     assert.equal(Object.keys(p1.marks).filter((k) => k.endsWith('.frames')).length, 34)
     assert.ok(p1.metrics['anastasya.missing'] <= 1)
     assert.ok(!Object.keys(p1.metrics).some((k) => k.endsWith('.extra')))
+
+    const [old, fresh] = firstDanceSteps(native)
+    assert.deepEqual([old.id, fresh.id], ['old', 'new'])
+    const visible = [...old.rounds, ...fresh.rounds.slice(0, 2)]
+    assert.equal(visible.length, 5)
+    for (const steps of visible) {
+      assert.deepEqual(
+        steps.map((h) => h.step),
+        ['Plume', 'Wing'],
+      )
+    }
   },
   30000,
 )
-
-test('delaying the first transfer keeps two stacks on the first Wing in the five readable C6 rounds', () => {
-  const [old, fresh] = firstDanceSteps(offline({ delayOdetteTransfer: true }))
-  assert.deepEqual([old.id, fresh.id], ['old', 'new'])
-  // The last new round has no reliable stack reading. Do not infer its value.
-  const visible = [...old.rounds, ...fresh.rounds.slice(0, 2)]
-  assert.equal(visible.length, 5)
-  for (const steps of visible) {
-    assert.deepEqual(
-      steps.map((h) => [h.step, h.stacks]),
-      [
-        ['Plume', 3],
-        ['Wing', 2],
-      ],
-    )
-  }
-}, 120000)

@@ -1960,14 +1960,16 @@ impl Sim {
             self.log_w(event, "overwrite", previous.is_some());
             self.log_w(event, "key", key);
             self.log_w(event, "expiry", expiry);
-            self.log_w(event, "target", self.enemies[e].key);
-            match &kind {
-                EnemyModKind::Resist { ele, value } => {
-                    self.log_w(event, "ele", ele.name());
-                    self.log_w(event, "value", *value);
+            if self.tracing {
+                self.log_w(event, "target", self.enemies[e].key);
+                match &kind {
+                    EnemyModKind::Resist { ele, value } => {
+                        self.log_w(event, "ele", ele.name());
+                        self.log_w(event, "value", *value);
+                    }
+                    EnemyModKind::Def { value } => self.log_w(event, "value", *value),
+                    EnemyModKind::Status => {}
                 }
-                EnemyModKind::Def { value } => self.log_w(event, "value", *value),
-                EnemyModKind::Status => {}
             }
             event_idx = previous.unwrap_or(event);
             self.log_set_ended(event_idx, expiry);
