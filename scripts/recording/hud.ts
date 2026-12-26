@@ -426,7 +426,13 @@ function usingRing(frames: HudFrame[], s: Span) {
 }
 
 const at = (pts: number, start: number) => (pts - start).toFixed(2)
-export function fieldTsv(stretches: Stretch[], start: number) {
+type Landed = { time: number; damage: number }
+const landed = (hits: Landed[]) => [
+  hits.map((h) => h.time.toFixed(2)).join(','),
+  hits.length ? hits.reduce((n, h) => n + h.damage, 0) : '',
+]
+// hits lists what the member on the field landed during the stretch.
+export function fieldTsv(stretches: Stretch[], start: number, log: (Landed & { id: string })[] = []) {
   const lines = stretches.map((s) =>
     [
       at(Math.max(s.pts, start), start),
@@ -434,25 +440,45 @@ export function fieldTsv(stretches: Stretch[], start: number) {
       (s.end - Math.max(s.pts, start)).toFixed(2),
       s.id ?? s.name ?? '',
       s.slot,
+      ...landed(
+        log.filter(
+          (h) => h.id === s.id && h.time >= s.pts - start && (h.time < s.end - start || s === stretches.at(-1)),
+        ),
+      ),
       s.frame,
       s.pts,
     ].join('\t'),
   )
-  return ['seconds\tend\tduration\tid\tslot\tframe\tpts', ...lines].join('\n') + '\n'
+  return ['seconds\tend\tduration\tid\tslot\thits\tdamage\tframe\tpts', ...lines].join('\n') + '\n'
 }
-export function castsTsv(casts: Cast[], start: number) {
-  const lines = casts.map((c) =>
-    [
-      at(c.pts, start),
-      c.id ?? c.name ?? '',
-      c.action,
-      c.icon ?? '',
-      c.cooldown ?? '',
-      c.status,
-      c.reason,
-      c.frame,
-      c.pts,
-    ].join('\t'),
-  )
-  return ['seconds\tid\taction\ticon\tcooldown\tstatus\treason\tframe\tpts', ...lines].join('\n') + '\n'
+// hits needs the replay and stays empty without it. So do the skills that fire on
+// switching in, which no key press shows.
+export function castsTsv(
+  casts: Cast[],
+  start: number,
+  hits: Landed[][] = [],
+  entries: { seconds: number; id: string; hits: Landed[] }[] = [],
+) {
+  const rows = [
+    ...casts.map((c, i) => ({
+      seconds: c.pts - start,
+      cells: [
+        c.id ?? c.name ?? '',
+        c.action,
+        ...landed(hits[i] ?? []),
+        c.icon ?? '',
+        c.cooldown ?? '',
+        c.status,
+        c.reason,
+        c.frame,
+        c.pts,
+      ],
+    })),
+    ...entries.map((e) => ({
+      seconds: e.seconds,
+      cells: [e.id, '入场', ...landed(e.hits), '', '', 'inferred', 'entry', '', ''],
+    })),
+  ].sort((a, b) => a.seconds - b.seconds)
+  const lines = rows.map((r) => [at(r.seconds, 0), ...r.cells].join('\t'))
+  return ['seconds\tid\taction\thits\tdamage\ticon\tcooldown\tstatus\treason\tframe\tpts', ...lines].join('\n') + '\n'
 }

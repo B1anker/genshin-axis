@@ -31,6 +31,7 @@ export interface SimAction {
   frame: number
   id: string
   action: string
+  variant?: string
 }
 export interface Replay {
   hits: SimHit[]
@@ -40,8 +41,8 @@ export type Simulate = (script: string, seconds: number) => Promise<Replay>
 
 export type Step =
   | { kind: 'swap'; frame: number; id: string }
-  | { kind: 'E'; frame: number; id: string; icon: number | null; hold: boolean }
-  | { kind: 'Q'; frame: number; id: string }
+  | { kind: 'E'; frame: number; id: string; icon: number | null; hold: boolean; cast?: number } // index in the observed casts
+  | { kind: 'Q'; frame: number; id: string; cast?: number }
   | { kind: 'attack'; frame: number; id: string; hit: number; cut?: number } // placed for this log hit, stopped after `cut` contacts
 
 const order = { swap: 0, E: 1, Q: 1, attack: 2 }
@@ -139,10 +140,16 @@ export function align(log: LogHit[], sim: SimHit[]): { pairs: Pair[]; costs: Map
   return { pairs: out, costs }
 }
 
+export interface Source {
+  kind: 'E' | 'Q' | '入场'
+  frame: number
+  cast?: number
+}
 export interface Fit {
   steps: Step[]
   replay: Replay
   pairs: Pair[]
+  sources: (Source | null)[] // what caused each replayed hit, attacks aside
   dropped: Step[] // observed casts the engine never ran
   runs: number
 }
@@ -162,12 +169,13 @@ export async function fit(
   const observed: Step[] = [
     ...stretches.slice(1).map((s): Step => ({ kind: 'swap', frame: at60(s.pts - start), id: s.id })),
     ...casts
+      .map((c, cast) => ({ ...c, cast }))
       .filter((c) => c.status === 'observed')
       .map((c): Step => {
         const frame = at60(c.pts - start)
         return c.action === 'Q'
-          ? { kind: 'Q', frame, id: c.id }
-          : { kind: 'E', frame, id: c.id, icon: c.icon, hold: false }
+          ? { kind: 'Q', frame, id: c.id, cast: c.cast }
+          : { kind: 'E', frame, id: c.id, icon: c.icon, hold: false, cast: c.cast }
       }),
   ]
   let steps = observed
@@ -279,7 +287,57 @@ export async function fit(
       (a) => a.id === s.id && names.test(a.action) && a.frame >= s.frame - 1 && a.frame <= s.frame + patience + 30,
     )
   })
-  return { steps, replay: { ...replay, hits }, pairs, dropped, runs }
+  const without = async (left: Set<Step>) =>
+    (
+      await run(
+        steps.filter((s) => !left.has(s)),
+        duration,
+      )
+    ).hits
+  const sources = await trace(steps, replay.actions, hits, without)
+  return { steps, replay: { ...replay, hits }, pairs, sources, dropped, runs }
+}
+
+// Summons keep hitting for many seconds, also past the next press, so the last
+// press is not always the cause. Replay with some of a member's casts left out:
+// a hit needs the first cast that makes it appear when they are added one by one,
+// and a later cast takes over if it brings the same hit without the earlier ones.
+async function trace(
+  steps: Step[],
+  actions: SimAction[],
+  hits: SimHit[],
+  without: (left: Set<Step>) => Promise<SimHit[]>,
+) {
+  const sources: (Source | null)[] = hits.map(() => null)
+  const isCast = (s: Step) => s.kind === 'E' || s.kind === 'Q'
+  for (const id of new Set(steps.filter(isCast).map((s) => s.id))) {
+    const casts = steps.filter((s) => isCast(s) && s.id === id).sort((a, b) => a.frame - b.frame)
+    // A replay that fails explains nothing.
+    const replays = (cut: (k: number) => Step[]) =>
+      Promise.all(casts.map((_, k) => without(new Set(cut(k))).catch((): SimHit[] => [])))
+    const [firstOnly, lastOnly] = await Promise.all([
+      replays((k) => casts.slice(k)), // before cast k
+      replays((k) => casts.slice(0, k)), // from cast k on
+    ])
+    const entries = actions.filter((a) => a.id === id && a.variant?.endsWith('_entry'))
+    hits.forEach((h, i) => {
+      if (h.id !== id) return
+      // Leaving casts out moves hit pauses by a few frames.
+      const same = (o: SimHit) => o.id === id && o.ability === h.ability && Math.abs(o.frame - h.frame) <= 5
+      const before = firstOnly.findIndex((list) => list.some(same))
+      const needed = before < 0 ? casts.findLastIndex((s) => s.frame <= h.frame) : before - 1
+      const renewed = lastOnly.findLastIndex((list, k) => casts[k].frame <= h.frame && list.some(same))
+      // There without any press: a passive, or the skill that fires on switching in.
+      const step = needed < 0 ? undefined : casts[Math.max(needed, renewed)]
+      const entry = entries.findLast((a) => a.frame <= h.frame)
+      const skill = step ? step.kind === 'E' : h.tag === 4 || h.tag === 5 || h.tag === 36
+      // That skill sets up everything E does anew, so it takes over from E.
+      if (entry && skill && entry.frame > (step?.frame ?? -1)) sources[i] = { kind: '入场', frame: entry.frame }
+      else if (step?.kind === 'E' || step?.kind === 'Q')
+        sources[i] = { kind: step.kind, frame: step.frame, cast: step.cast }
+    })
+  }
+  return sources
 }
 
 export interface Attack {
@@ -291,6 +349,7 @@ export interface Attack {
 }
 export interface Explained {
   skill: string | null
+  source: { kind: Source['kind'] | '普攻'; frame: number; cast?: number } | null
   crit: boolean | null
   // matched: right time, owner and element, and the damage fits.
   // damage: the same, but the damage is off, so check the gear or the skill.
@@ -299,8 +358,8 @@ export interface Explained {
   ratio: number | null // logged damage over the nearest tier
 }
 
-export function explain(log: LogHit[], { replay, pairs }: Fit) {
-  const hits: Explained[] = log.map(() => ({ skill: null, crit: null, status: 'unmatched', ratio: null }))
+export function explain(log: LogHit[], { replay, pairs, sources }: Fit) {
+  const hits: Explained[] = log.map(() => ({ skill: null, source: null, crit: null, status: 'unmatched', ratio: null }))
   const own = (h: SimHit) => {
     const action = replay.actions.findLast((a) => a.id === h.id && a.frame <= (h.sourceFrame ?? h.frame))
     return action?.action === 'attack' && (h.tag === 1 || h.sourceFrame === action.frame) ? action : null
@@ -323,6 +382,7 @@ export function explain(log: LogHit[], { replay, pairs }: Fit) {
     const fits = p.gap === null || p.gap <= close
     hits[p.log] = {
       skill: abilityName(h.id, h.ability, h.tag),
+      source: attack ? { kind: '普攻', frame: attack.frame } : sources[p.sim],
       crit: p.crit,
       status: fits ? 'matched' : 'damage',
       ratio: damageGap(log[p.log].damage, h)?.ratio ?? null,
@@ -332,7 +392,16 @@ export function explain(log: LogHit[], { replay, pairs }: Fit) {
   const placed = [...attacks.values()]
     .filter((a) => a.hits.length)
     .map((a) => ({ ...a, hits: a.hits.sort((x, y) => x - y) }))
-  return { hits, attacks: placed.sort((a, b) => a.frame - b.frame) }
+  const entries = replay.actions
+    .filter((a) => a.variant?.endsWith('_entry'))
+    .map((a) => ({
+      frame: a.frame,
+      id: a.id,
+      hits: hits.flatMap((h, i) =>
+        h.source?.kind === '入场' && h.source.frame === a.frame && log[i].id === a.id ? i : [],
+      ),
+    }))
+  return { hits, attacks: placed.sort((a, b) => a.frame - b.frame), entries }
 }
 
 // Median of logged over simulated damage. Buffs move single hits, wrong gear
@@ -350,21 +419,20 @@ export function gearCheck(log: LogHit[], hits: Explained[]) {
   })
 }
 
-// Leads with the time of the first hit, the one the game's log shows. The press
-// is only known from the replay, so it stands apart.
+// seconds is when the attack was pressed, as in casts.tsv. hits is what the
+// game's log shows.
 export function attacksTsv(log: LogHit[], attacks: Attack[]) {
   const lines = attacks.map((a) => {
     const hits = a.hits.map((i) => log[i])
     return [
-      hits[0].time.toFixed(2),
+      (a.frame / 60).toFixed(2),
       a.id,
       a.name,
       hits.map((h) => h.time.toFixed(2)).join(','),
       hits.reduce((n, h) => n + h.damage, 0),
-      (a.frame / 60).toFixed(2),
     ].join('\t')
   })
-  return ['seconds\tid\tname\thits\tdamage\tpressed', ...lines].join('\n') + '\n'
+  return ['seconds\tid\tname\thits\tdamage', ...lines].join('\n') + '\n'
 }
 
 export function skillsTsv(log: LogHit[], hits: Explained[]) {
@@ -375,10 +443,12 @@ export function skillsTsv(log: LogHit[], hits: Explained[]) {
       log[i].element,
       log[i].damage,
       h.skill ?? '',
+      h.source?.kind ?? '',
+      h.source ? (h.source.frame / 60).toFixed(2) : '',
       h.crit === null ? '' : h.crit ? 'crit' : 'normal',
       h.status,
       h.ratio?.toFixed(3) ?? '',
     ].join('\t'),
   )
-  return ['seconds\tid\telement\tdamage\tskill\ttier\tstatus\tratio', ...lines].join('\n') + '\n'
+  return ['seconds\tid\telement\tdamage\tskill\taction\tpressed\ttier\tstatus\tratio', ...lines].join('\n') + '\n'
 }

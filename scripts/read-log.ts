@@ -100,6 +100,13 @@ function printField({ party, stretches, casts }: ReturnType<typeof readHud>, sta
     )
 }
 
+const complete = (run: Run) =>
+  run.hits.flatMap((h) =>
+    h.time !== null && h.damage !== null && h.id
+      ? { time: h.time, id: h.id, element: h.element, damage: h.damage }
+      : [],
+  )
+
 async function printFit(
   run: Run,
   field: ReturnType<typeof readHud>,
@@ -113,14 +120,13 @@ async function printFit(
   })
   const { simulate, notes } = replay(party)
   for (const note of notes) console.log('配装 ' + note)
-  const log = run.hits.flatMap((h) =>
-    h.time !== null && h.damage !== null && h.id
-      ? { time: h.time, id: h.id, element: h.element, damage: h.damage }
-      : [],
-  )
+  const log = complete(run)
   console.log('\n正在用引擎回放，找出普攻和每击的来源…')
   const result = await fit(log, field.stretches, field.casts, run.start, log.at(-1).time, simulate)
-  const { hits, attacks } = explain(log, result)
+  const { hits, attacks, entries } = explain(log, result)
+  const landed = field.casts.map((_, i) => log.filter((_, j) => hits[j].source?.cast === i))
+  const entered = entries.map((e) => ({ seconds: e.frame / 60, id: e.id, hits: e.hits.map((i) => log[i]) }))
+  writeFileSync(join(dir, 'casts.tsv'), castsTsv(field.casts, run.start, landed, entered))
   writeFileSync(join(dir, 'attacks.tsv'), attacksTsv(log, attacks))
   writeFileSync(join(dir, 'skills.tsv'), skillsTsv(log, hits))
   const name = (id: string) => run.hits.find((h) => h.id === id)?.name ?? id
@@ -213,7 +219,7 @@ async function main() {
       ? readHud(hud, known, run.start, run.start + lastHit)
       : null
   if (field?.stretches.length) {
-    writeFileSync(join(dir, 'field.tsv'), fieldTsv(field.stretches, run.start))
+    writeFileSync(join(dir, 'field.tsv'), fieldTsv(field.stretches, run.start, complete(run)))
     writeFileSync(join(dir, 'casts.tsv'), castsTsv(field.casts, run.start))
   }
   writeFileSync(join(dir, 'log.json'), JSON.stringify({ meta, run: pick + 1, checks, ...run, field }, null, 1) + '\n')

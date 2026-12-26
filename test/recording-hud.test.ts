@@ -203,20 +203,33 @@ test('no party list, no output', () => {
 })
 test('tables use dummy time', () => {
   const { stretches, casts } = clip([40, {}], [10, { contrast: 20 }], [40, counting(17.9)])
-  assert.deepEqual(fieldTsv(stretches, 1).split('\n')[1].split('\t').slice(0, 5), [
+  const log = [
+    { time: 0.5, id: 'danica', damage: 100 },
+    { time: 0.7, id: 'odette', damage: 7 }, // off the field
+    { time: 0.9, id: 'danica', damage: 20 },
+  ]
+  assert.deepEqual(fieldTsv(stretches, 1, log).split('\n')[1].split('\t').slice(0, 7), [
     '0.00',
     '1.97',
     '1.97',
     'danica',
     '1',
+    '0.50,0.90',
+    '120',
   ])
-  assert.deepEqual(castsTsv(casts, 1).split('\n')[1].split('\t').slice(0, 7), [
+  assert.deepEqual(castsTsv(casts, 1).split('\n')[1].split('\t').slice(0, 9), [
     '0.33',
     'danica',
     'E',
+    '',
+    '',
     '1',
     '17.9',
     'observed',
     'cooldown',
   ])
+  const entry = { seconds: 0.1, id: 'danica', hits: [log[2]] }
+  const lines = castsTsv(casts, 1, [[log[0], log[2]]], [entry]).split('\n')
+  assert.match(lines[1], /^0\.10\tdanica\t入场\t0\.90\t20\t\t\tinferred\tentry\t/)
+  assert.match(lines[2], /^0\.33\tdanica\tE\t0\.50,0\.90\t120\t1\t/)
 })

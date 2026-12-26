@@ -164,13 +164,44 @@ test('只给解释不了的命中补普攻，其余如实留空', async () => {
       ['damage', null], // right moment, but the number fits neither tier
     ],
   )
-  assert.equal(attacksTsv(log, attacks).split('\n')[1], '2.00\todette\t普攻 第 1 段\t2.00\t200\t1.83')
-  assert.match(skillsTsv(log, hits).split('\n')[3], /^2\.50\tdanica\tcryo\t100\t\t\tunmatched\t$/)
+  assert.equal(attacksTsv(log, attacks).split('\n')[1], '1.83\todette\t普攻 第 1 段\t2.00\t200')
+  assert.match(skillsTsv(log, hits).split('\n')[3], /^2\.50\tdanica\tcryo\t100\t\t\t\t\tunmatched\t$/)
+})
+
+// Each press hits after 20 frames, then its summon every 60 until frame 400. A
+// second press only adds to the first one's summon, or replaces it.
+const summon =
+  (renews: boolean): Simulate =>
+  async (text) => {
+    const hits: SimHit[] = []
+    const presses = [...text.matchAll(/wait\((\d+)[^\n]* skill;/g)].map((m) => +m[1])
+    const add = (frame: number, ability: string) => hits.push(simHit(frame, 100, { ability, tag: 4 }))
+    presses.forEach((p) => add(p + 20, 'Skill'))
+    const alive = renews ? presses : presses.slice(0, 1)
+    alive.forEach((p, k) => {
+      for (let f = p + 60; f < Math.min(alive[k + 1] ?? 400, 400); f += 60) add(f, 'Summon')
+    })
+    const actions = presses.map((frame) => ({ frame, id: 'odette', action: 'skill' }))
+    return { hits: hits.sort((a, b) => a.frame - b.frame), actions }
+  }
+test('召唤物的命中归给放出它的那次施放，重新召唤后归给新的一次', async () => {
+  for (const [renews, first] of [
+    [false, 7],
+    [true, 4],
+  ] as const) {
+    const casts = [cast('E', 'odette', 0.5, 1), cast('E', 'odette', 4, 1)] // frames 30 and 240, out of step
+    const { hits } = await summon(renews)('wait(30 - f()); odette skill;\nwait(240 - f()); odette skill;', 7)
+    const log = hits.map((h) => logHit(h.frame / 60, 100))
+    const result = await fit(log, [stretch('odette', 0, 7)], casts, 0, 7, summon(renews))
+    const sources = explain(log, result).hits.map((h) => h.source?.cast)
+    assert.equal(sources.filter((c) => c === 0).length, first)
+    assert.equal(sources.filter((c) => c === 1).length, log.length - first)
+  }
 })
 
 test('配装不符时伤害的中位偏差会显出来', () => {
   const log = [1, 2, 3].map((t) => logHit(t, 130))
-  const hits = log.map(() => ({ skill: 'x', crit: false, status: 'damage' as const, ratio: 1.3 }))
+  const hits = log.map(() => ({ skill: 'x', source: null, crit: false, status: 'damage' as const, ratio: 1.3 }))
   assert.deepEqual(gearCheck(log, hits), [{ id: 'odette', count: 3, ratio: 1.3 }])
 })
 
@@ -193,13 +224,14 @@ test('六命冰神原片第一轮：普攻和每击来源与标注一致', async
   const team = engine(fileURLToPath(new URL('../../../public/recording-team.json', dir)))
   const { simulate } = team(field.party.map((name) => ({ id: knownNames().get(name), name })))
   const result = await fit(log, field.stretches, field.casts, start, log.at(-1).time, simulate)
-  const { hits, attacks } = explain(log, result)
+  const { hits, attacks, entries } = explain(log, result)
   assert.deepEqual(result.dropped, [])
 
-  const pressed = readFileSync(new URL('actions.tsv', dir), 'utf8')
+  const marked = readFileSync(new URL('actions.tsv', dir), 'utf8')
     .split('\n')
     .map((l) => l.split('\t'))
-    .filter((r) => r[5]?.startsWith('普攻') && +r[3] < until)
+    .filter((r) => +r[3] < until)
+  const pressed = marked.filter((r) => r[5].startsWith('普攻'))
   assert.equal(attacks.length, pressed.length)
   attacks.forEach((a, i) => {
     assert.ok(Math.abs(a.frame / 60 - +pressed[i][3]) <= 0.12, `${a.frame / 60} ${pressed[i][3]}`)
@@ -211,6 +243,30 @@ test('六命冰神原片第一轮：普攻和每击来源与标注一致', async
     if (h.crit !== null && reference[i].crit !== null) assert.equal(h.crit, reference[i].crit, `${reference[i].t}`)
   })
   assert.ok(hits.filter((h) => h.status === 'unmatched').length <= 2)
+
+  // The annotation lists what each press hit directly. Summons are ours alone.
+  let direct = 0
+  for (const [, , , at, name, action, , times] of marked) {
+    if (!/战技|爆发/.test(action)) continue
+    const id = knownNames().get(name)
+    const entry = action.includes('入场')
+    const near = (frame: number) => Math.abs(frame / 60 - +at) < 0.3
+    const found = entry
+      ? entries.find((e) => e.id === id && near(e.frame)).hits
+      : hits.flatMap((h, i) => {
+          const c = field.casts[h.source?.cast]
+          return c?.id === id && near((c.pts - start) * 60) ? i : []
+        })
+    for (const t of times.match(/\d+\.\d+/g) ?? []) {
+      if (+t > log.at(-1).time) continue
+      assert.ok(
+        found.some((i) => log[i].time === +t),
+        `${name} ${action} ${t}`,
+      )
+      direct++
+    }
+  }
+  assert.ok(direct >= 10, `${direct}`)
 }, 60000)
 
 // Another team, video and gear. Nothing in fit.ts was set on this one. Switches
