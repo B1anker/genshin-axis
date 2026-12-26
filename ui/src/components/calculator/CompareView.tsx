@@ -17,6 +17,7 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Alert } from '@/components/ui/alert'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { ElementIcon } from './PartyArt'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
@@ -314,30 +315,34 @@ export function CompareView({
 
         {/* Still show current DPS + breakdown below so Compare tab is immediately informative */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
-          <Card className="px-5 py-4.5">
+          <Card className="lab-overview-card px-5 py-4">
             <div className="flex items-center gap-2">
-              <h3 className="text-[1.0625rem] font-semibold">{t('cmd.avgDps')}</h3>
+              <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+                {t('cmd.avgDps')}
+              </h3>
               <span className="ml-auto text-xs text-muted-foreground">
                 {t('compare.metaStats', { iters: b.iterations, sd: fmt(Math.round(b.sd ?? 0)) })}
               </span>
             </div>
-            <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-              <strong className="text-[2.125rem] sm:text-[2.5rem] font-bold leading-tight tracking-tight text-primary">
+            <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+              <strong className="lab-overview-dps text-[2.25rem] sm:text-[2.625rem] leading-none tracking-tight text-foreground">
                 {fmt(b.dps)}
               </strong>
               <div className="ml-auto text-xs text-muted-foreground">
                 {t('report.totalDamage')} <b className="ml-1 text-[0.9375rem] text-foreground">{fmt(b.total)}</b>
               </div>
             </div>
-            <div className="text-xs text-muted-foreground">
+            <div className="mt-1.5 text-xs text-muted-foreground">
               {t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
             </div>
             {chart}
           </Card>
 
-          <Card className="px-5 py-4.5">
-            <h3 className="text-[1.0625rem] font-semibold">{t('report.contribution')}</h3>
-            <div className="mt-2.5 space-y-1">
+          <Card className="lab-overview-card px-5 py-4">
+            <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+              {t('report.contribution')}
+            </h3>
+            <div className="mt-2 divide-y divide-border/50">
               {ranked.map((c: any) => {
                 const share = b.dps ? `${((100 * c.dps) / b.dps).toFixed(1)}%` : '0%'
                 return (
@@ -345,19 +350,22 @@ export function CompareView({
                     key={c.id}
                     className={cn(
                       c.meta.element,
-                      'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-10 py-1 text-[0.8125rem]',
+                      'grid grid-cols-[minmax(0,1.6fr)_2.25rem_minmax(0,1.2fr)_3.5rem] items-center gap-2.5 min-h-[2.875rem] py-1.5 text-[0.8125rem] sm:grid-cols-[1.35fr_.75fr_1.4fr_.85fr]',
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-2">
-                      <Avatar char={c.meta} />
-                      <strong className="truncate">{c.meta.name}</strong>
+                      <Avatar char={c.meta} className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs" />
+                      <ElementIcon element={c.meta.element} className="hidden size-3.5 sm:block" />
+                      <strong className="truncate font-semibold">{c.meta.name}</strong>
                     </div>
                     <span className="text-right text-xs text-muted-foreground">{c.field.toFixed(1)}s</span>
                     <div className="flex items-center gap-2">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                        <i className="block h-full rounded-full bg-[var(--bar)]" style={{ width: share }} />
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/90">
+                        <i className="lab-share-fill block h-full rounded-full" style={{ width: share }} />
                       </div>
-                      <b className="min-w-10 text-right text-xs font-medium">{share}</b>
+                      <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
+                        {share}
+                      </b>
                     </div>
                     <strong className="text-right font-semibold">{fmt(c.dps)}</strong>
                   </div>
@@ -586,7 +594,9 @@ export function CompareView({
       {/* Attribution Waterfall Card */}
       <Card className="px-5 py-4.5 space-y-3">
         <div className="space-y-1">
-          <h3 className="text-[1.0625rem] font-semibold">{t('compare.attrTitle')}</h3>
+          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+            {t('compare.attrTitle')}
+          </h3>
           <p className="text-xs text-muted-foreground">{t('compare.attrSubtitle')}</p>
         </div>
 
@@ -620,7 +630,9 @@ export function CompareView({
       {/* Character, Skill & Reaction Table + Overlaid Curve */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[58fr_42fr]">
         <Card className="px-5 py-4.5 space-y-3">
-          <h3 className="text-[1.0625rem] font-semibold">{t('compare.charTableTitle')}</h3>
+          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+            {t('compare.charTableTitle')}
+          </h3>
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -736,7 +748,9 @@ export function CompareView({
         </Card>
 
         <Card className="px-5 py-4.5 space-y-2">
-          <h3 className="text-[1.0625rem] font-semibold">{t('compare.curveTitle')}</h3>
+          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+            {t('compare.curveTitle')}
+          </h3>
           {chart}
         </Card>
       </div>

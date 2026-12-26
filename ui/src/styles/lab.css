@@ -61,6 +61,18 @@ body:has(.lab-page) {
   --info-soft: rgba(140, 205, 240, 0.13);
   --info-border: rgba(140, 205, 240, 0.32);
 }
+/* Element banners sit on the navy palette above; the shared pastels are mixed for the audit pages' neutral dark. */
+.dark body:has(.lab-page) {
+  .cryo { --pastel: #1f4d6b; }
+  .electro { --pastel: #3f3170; }
+  .hydro { --pastel: #1d437a; }
+  .pyro { --pastel: #5a2f36; }
+  .dendro { --pastel: #33502f; }
+  .geo { --pastel: #54452f; }
+  .anemo { --pastel: #1d5350; }
+  .portrait-banner { background: linear-gradient(108deg, color-mix(in srgb, var(--pastel), var(--card) 62%), var(--pastel)); }
+  .portrait-banner:hover { background: linear-gradient(108deg, color-mix(in srgb, var(--pastel), var(--card) 42%), var(--pastel)); }
+}
 body:has(.lab-page) [data-slot=dialog-title] { font-family: var(--lab-font); font-size: 1.25rem; }
 body:has(.lab-page) [data-slot=dialog-header] { background-color: var(--muted); }
 body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; height: 1.0625rem; }
@@ -162,6 +174,11 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-details h2 { font-size: clamp(1.125rem, 1.3vw, 1.375rem); letter-spacing: .05em; }
 .lab-team > [data-slot=card] { container-type: inline-size; }
 .lab-team .portrait-banner strong { font-size: clamp(1rem, 1.2vw, 1.25rem); }
+/* Some portraits are cropped straight down the left; fade that edge into the banner. */
+.lab-team .portrait-banner .face {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+  mask-image: linear-gradient(90deg, transparent, #000 14%);
+}
 .lab-profile { width: max(60%, calc(100% - 9rem)); }
 @container (max-width: 270px) {
   .lab-team .portrait-banner .face { width: 46%; }
@@ -176,6 +193,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
     width: min(30%, 3rem);
     aspect-ratio: 1;
     border-radius: 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
     background: var(--pastel);
     box-shadow: 0 0 0 1px var(--card), 0 0 0 2px var(--lab-gold);
   }
@@ -187,9 +206,9 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   .lab-stats-grid > span { gap: 2px; font-size: 0.6875rem; }
   .lab-team-actions { gap: 0; padding: 0.1875rem; }
   .lab-team-actions button { padding-inline: 2px; gap: 0.25rem; }
+  .lab-team-actions .flex-1 svg { display: none; }
 }
 @container (max-width: 165px) {
-  .lab-team-actions .flex-1 svg { display: none; }
   .lab-stats { padding-inline: 0.3125rem; }
   .lab-stats-grid { column-gap: 0.3125rem; }
   .lab-team .portrait-banner strong { font-size: 0.875rem; }

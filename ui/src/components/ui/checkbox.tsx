@@ -12,7 +12,7 @@ const Checkbox = React.forwardRef<
     checked={checked}
     data-slot="checkbox"
     className={cn(
-      'peer inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[0.25rem] border border-input bg-white shadow-2xs transition-all duration-150',
+      'peer inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[0.25rem] border border-input bg-card shadow-2xs transition-all duration-150',
       'hover:border-primary/70 hover:bg-accent/40',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
       'disabled:cursor-not-allowed disabled:opacity-50',
