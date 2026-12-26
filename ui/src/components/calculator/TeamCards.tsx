@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, Loader2, Pencil, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
+import { compactName, GearImage, RarityStars, StatGrid } from '@/components/common/GenshinMedia'
+import { StarChart, Vision } from '@/components/common/Ornaments'
 import { cn } from '@/lib/utils'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
@@ -13,7 +14,7 @@ function MemberPortraitImg({ char }) {
   const src = char.image || `/icons/characters/${char.icon}.png`
   return (
     <img
-      className="face pointer-events-none absolute -right-2 -bottom-2.5 w-[54%] max-w-[9.4375rem] transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0.25rem_0.3125rem_rgba(43,51,65,0.12)]"
+      className="face pointer-events-none absolute -right-2 -bottom-2.5 w-[56%] max-w-[10.5rem] transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0.25rem_0.3125rem_rgba(43,51,65,0.12)]"
       alt=""
       src={src}
       onError={() => setHidden(true)}
@@ -98,19 +99,18 @@ export function TeamCards({
               type="button"
               aria-label={t('card.configAria', { name: c.name })}
               onClick={() => onEdit(i)}
-              className="portrait-banner group relative block h-[6.625rem] sm:h-[7.625rem] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="portrait-banner group relative block h-[8rem] sm:h-[8.75rem] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
-              <span className="portrait-marks" aria-hidden="true">
-                ✦
-              </span>
+              <StarChart element={c.element} />
               <MemberPortraitImg char={c} />
               <span className="lab-profile relative z-10 flex h-full flex-col items-start justify-center gap-0.5 pl-3 sm:pl-3.5">
-                <span className="lab-level flex flex-wrap items-center gap-1 text-[0.6875rem] font-semibold text-[var(--tone)]">
+                <span className="lab-level flex flex-wrap items-center gap-1.5 text-[0.6875rem] font-semibold text-[var(--tone)]">
+                  <Vision element={c.element} />
                   <span>
                     {localizeElement(c.element, locale)} Lv.{b.level} · {t('card.consShort', { cons: b.cons })}
                   </span>
                   {isDriver && (
-                    <span className="rounded bg-[var(--tone)] px-1 text-[0.5625rem] text-white">
+                    <span className="rounded bg-[var(--tone)] px-1 text-[0.5625rem] text-white dark:text-[#1d2338]">
                       {t('card.driverBadge')}
                     </span>
                   )}
@@ -123,6 +123,7 @@ export function TeamCards({
                 <strong className="max-w-full truncate leading-snug tracking-wide text-foreground" title={c.name}>
                   {compactName(c.name)}
                 </strong>
+                <RarityStars item={c} className="lab-rarity" />
                 <span
                   title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })}
                   className="flex max-w-full items-center gap-1 text-[0.6875rem] text-muted-foreground"

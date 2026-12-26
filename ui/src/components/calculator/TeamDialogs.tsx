@@ -9,7 +9,8 @@ import { getLocale, localizeElement, translate, useLocale, useT } from '@/lib/i1
 import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Avatar } from '@/components/common/GenshinMedia'
+import { Avatar, compactName } from '@/components/common/GenshinMedia'
+import { Vision } from '@/components/common/Ornaments'
 import { elementNames } from '@shared/labels.ts'
 import { fmt } from '@shared/format.ts'
 import { aliases, recentCharacters } from '@shared/team/roster.ts'
@@ -505,7 +506,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                     k,
                     'cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150',
                     active
-                      ? 'bg-[var(--tone,var(--primary))] text-white shadow-xs'
+                      ? 'bg-[var(--tone,var(--primary))] text-white dark:text-[#1d2338] shadow-xs'
                       : 'bg-muted text-[var(--tone,var(--foreground))] hover:bg-accent',
                   )}
                 >
@@ -559,7 +560,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
           </div>
           <div
             ref={gridRef}
-            className="grid h-[min(26.25rem,48dvh)] grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-6 thin-scrollbar"
+            className="grid h-[min(26.25rem,48dvh)] auto-rows-max grid-cols-4 content-start gap-2.5 overflow-y-auto p-1 sm:grid-cols-6 thin-scrollbar"
           >
             {list.length ? (
               list.map((c) => {
@@ -574,23 +575,25 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
                     aria-label={c.name}
                     onClick={() => chooseChar(c)}
                     className={cn(
-                      'relative flex flex-col items-center gap-1 rounded-xl border border-transparent py-2 px-1 text-xs transition-all duration-150',
-                      disabled
-                        ? 'cursor-not-allowed opacity-40'
-                        : 'cursor-pointer hover:border-primary/30 hover:bg-accent/50 active:scale-[0.97]',
-                      isCurrent && 'border-primary/40 bg-accent font-medium text-primary',
+                      'char-tile',
+                      `rarity-${c.rarity ?? 5}`,
+                      disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer active:scale-[0.97]',
+                      isCurrent && 'char-tile-current',
                     )}
                   >
                     {hasSaved && (
                       <span
                         title={t('picker.savedTitle')}
-                        className="absolute top-1 right-1 rounded bg-primary/90 px-1 text-[0.5625rem] font-medium text-primary-foreground"
+                        className="absolute top-1 right-1 z-10 rounded bg-primary/90 px-1 text-[0.5625rem] font-medium text-primary-foreground"
                       >
                         {t('picker.savedBadge')}
                       </span>
                     )}
-                    <Avatar char={c} lazy className="size-14 text-base" />
-                    <span className="max-w-full truncate px-0.5">{c.name}</span>
+                    <Vision element={c.element} />
+                    <Avatar char={c} lazy className="char-tile-art" />
+                    <span className="char-tile-name" title={c.name}>
+                      {compactName(c.name)}
+                    </span>
                   </button>
                 )
               })

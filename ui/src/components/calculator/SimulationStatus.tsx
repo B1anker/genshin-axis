@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react'
+import { ElementProgress } from '@/components/common/Ornaments'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -83,12 +84,7 @@ export function SimulationStatus({
               <span className="text-xs text-muted-foreground">{(progress.elapsedMs / 1000).toFixed(1)}s</span>
             )}
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full rounded-full bg-primary transition-all duration-200"
-              style={{ width: `${Math.max(5, percent)}%` }}
-            />
-          </div>
+          <ElementProgress percent={percent} label={progress?.label || t('cmd.computing')} />
           <div className="text-xs text-muted-foreground">
             {t('cmd.progressHint', { iterations: iterations, duration: duration })}
           </div>

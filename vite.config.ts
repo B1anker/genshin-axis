@@ -46,7 +46,7 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       // Bun serves these art files directly from public, outside Vite's asset graph.
-      external: [/^\/lab-[a-z-]+\.webp$/],
+      external: [/^\/teyvat-[a-z]+\.svg$/],
       input: {
         'app-ui': resolve(root, 'ui/src/entries/app.tsx'),
         'video-ui': resolve(root, 'ui/src/entries/video.tsx'),

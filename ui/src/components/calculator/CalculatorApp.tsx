@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { buildSummariesFromState, diffBuilds } from '@lib/compare.ts'
 import { ActionToast } from '@/components/common/ActionToast'
+import { StarMark } from '@/components/common/Ornaments'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import type { EngineClient } from '@/engine/client'
 import { httpClient } from '@/engine/http-client'
@@ -382,6 +383,9 @@ export function CalculatorApp(props: CalculatorProps) {
           )}
         </main>
         <footer className="py-5 text-center text-xs text-muted-foreground">
+          <div className="star-divider mb-3" aria-hidden="true">
+            <StarMark />
+          </div>
           {t('footer.prefix')}
           <a
             href="https://github.com/genshinsim/gcsim/releases/tag/v2.52.1"

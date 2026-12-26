@@ -35,7 +35,9 @@ export function TeamToolbar({
   const partlyEmpty = emptyCount > 0 && emptyCount < starts.length
   return (
     <div className="lab-team-tools flex flex-wrap items-center gap-3 mb-3">
-      <h2 id="party-title">{t('party.title')}</h2>
+      <h2 id="party-title" className="star-heading">
+        {t('party.title')}
+      </h2>
       {engineLabel && (
         <Badge variant="muted">
           <Cpu />
