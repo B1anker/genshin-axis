@@ -776,6 +776,18 @@ export const combatRegressions = [
       near(row(trace, 'damage', 489, 'Stellar Swirl Detonation').damage, 68583.81406391)
     },
   },
+  {
+    name: 'Illuga gains five song stacks when a teammate creates a Geo construct',
+    config: fixture('illuga-construct'),
+    seed: 1,
+    check(trace) {
+      const hits = trace.logs.filter((e) => e.event === 'calc')
+      const buffed = hits.filter((e) => e.logs.flat_sources?.some((s) => s.key === 'illuga-burst-song'))
+      // More hits than stacks, so running out is what ends the bonus.
+      assert.ok(hits.length > 21 + 5)
+      assert.equal(buffed.length, 21 + 5)
+    },
+  },
   ...['13', '14'].map((id) => ({
     name: `${id} Nahida A4 samples the new EM buff on its world-frame tick`,
     config: frozen(id),
