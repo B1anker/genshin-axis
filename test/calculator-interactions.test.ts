@@ -6,7 +6,7 @@ import { moveMember } from '../shared/team/state.ts'
 import { battleSettingsForm, validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
 import { isResultOf } from '../ui/src/hooks/useSimulation.ts'
 import { commit, startHistory, undo } from '../ui/src/lib/history.ts'
-import { historyShortcut } from '../ui/src/lib/shortcuts.ts'
+import { pageShortcut } from '../ui/src/lib/shortcuts.ts'
 
 const state = initial(catalog, '冰神双冰双雷')
 
@@ -20,17 +20,32 @@ test('a result is out of date after an edit and valid again once the edit is und
   assert.equal(isResultOf(null, state), false)
 })
 
+test('the run shortcut works while typing but not over a dialog or an open menu', () => {
+  const page = (open = '') =>
+    ({
+      activeElement: { tagName: 'INPUT' },
+      querySelector: (q: string) => (open && q.includes(open) ? {} : null),
+    }) as any
+  const key = { metaKey: false, ctrlKey: true, shiftKey: false, key: 'Enter' }
+  assert.equal(pageShortcut(key, page()), 'run')
+  assert.equal(pageShortcut({ ...key, ctrlKey: false, metaKey: true }, page()), 'run')
+  assert.equal(pageShortcut({ ...key, ctrlKey: false }, page()), null)
+  assert.equal(pageShortcut(key, page('dialog-content')), null)
+  assert.equal(pageShortcut(key, page('menu')), null)
+  assert.equal(pageShortcut(key, page('listbox')), null)
+})
+
 test('undo and redo shortcuts stay off while typing or while a dialog is open', () => {
   const page = (tagName = 'BODY', dialog = false) =>
     ({ activeElement: { tagName }, querySelector: () => (dialog ? {} : null) }) as any
   const key = { metaKey: false, ctrlKey: true, shiftKey: false, key: 'z' }
-  assert.equal(historyShortcut(key, page()), 'undo')
-  assert.equal(historyShortcut({ ...key, ctrlKey: false, metaKey: true }, page()), 'undo')
-  assert.equal(historyShortcut({ ...key, shiftKey: true, key: 'Z' }, page()), 'redo')
-  assert.equal(historyShortcut({ ...key, ctrlKey: false }, page()), null)
-  assert.equal(historyShortcut({ ...key, key: 'y' }, page()), null)
-  assert.equal(historyShortcut(key, page('INPUT')), null)
-  assert.equal(historyShortcut(key, page('BUTTON', true)), null)
+  assert.equal(pageShortcut(key, page()), 'undo')
+  assert.equal(pageShortcut({ ...key, ctrlKey: false, metaKey: true }, page()), 'undo')
+  assert.equal(pageShortcut({ ...key, shiftKey: true, key: 'Z' }, page()), 'redo')
+  assert.equal(pageShortcut({ ...key, ctrlKey: false }, page()), null)
+  assert.equal(pageShortcut({ ...key, key: 'y' }, page()), null)
+  assert.equal(pageShortcut(key, page('INPUT')), null)
+  assert.equal(pageShortcut(key, page('BUTTON', true)), null)
 })
 
 test('the battle settings form only differs from its team after an edit', () => {

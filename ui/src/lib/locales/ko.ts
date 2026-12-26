@@ -132,6 +132,7 @@ export const ko: Messages = {
   'cmd.cancelSim': '취소',
   'cmd.rerunSim': '다시 시뮬레이션',
   'cmd.startSim': '시뮬레이션 시작',
+  'cmd.runShortcut': '현재 파티 시뮬레이션 (Ctrl/Cmd+Enter)',
   'cmd.recordingNote': '이 페이지는 정수 초 단위로 로테이션을 자동 최적화합니다.',
   'cmd.recordingLink': '원본 영상 73.29초 고정 조작법 및 타격별 오차 보기',
   'cmd.computing': '로테이션 계산 중…',

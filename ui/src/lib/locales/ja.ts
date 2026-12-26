@@ -132,6 +132,7 @@ export const ja: Messages = {
   'cmd.cancelSim': '中止',
   'cmd.rerunSim': '再計算',
   'cmd.startSim': '計算開始',
+  'cmd.runShortcut': '現在の編成を計算 (Ctrl/Cmd+Enter)',
   'cmd.recordingNote': 'このページは整数秒でローテーションを自動最適化します。',
   'cmd.recordingLink': '元動画 73.29秒の固定回しと各ヒット誤差を見る',
   'cmd.computing': 'ローテーションを計算中…',

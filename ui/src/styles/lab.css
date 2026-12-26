@@ -221,8 +221,22 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   .lab-level { max-width: 72%; }
 }
 .lab-command-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   border-block: 1px solid var(--lab-rule);
+  background: var(--background);
 }
+/* Jumps within the page stop below the pinned command bar. */
+html:has(.lab-page) { scroll-padding-top: 4.75rem; }
+.lab-progress { position: absolute; inset: auto 0 -1px; height: 0.1875rem; background: var(--muted); }
+.lab-progress > div { height: 100%; background: var(--primary); transition: width 0.2s; }
+/* The progress only takes what the conditions leave, so those keep to one line. */
+.lab-dps:has(.lab-run) { flex: 9999 1 0; min-width: 11em; max-width: 19em; }
+.lab-run { display: grid; gap: .35em; width: 21em; max-width: 100%; min-width: 0; font-size: .85em; line-height: 1.2; text-align: left; }
+.lab-run > span:first-child { display: flex; align-items: center; gap: .4em; min-width: 0; color: var(--primary); }
+.lab-run svg { flex: none; width: 1em; height: 1em; }
+.lab-run small { flex: none; margin-left: auto; font-size: .92em; color: var(--muted-foreground); }
 .lab-compare-wrap {
   border-bottom: 1px solid var(--lab-rule);
   background: color-mix(in srgb, var(--muted) 55%, var(--card));
@@ -479,7 +493,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 }
 
 @media (max-width: 1100px) {
-  .lab-command { gap: 1rem; }
+  /* The conditions may take two lines here. Room for both keeps the page from moving when they do. */
+  .lab-command { gap: 1rem; min-height: 4.0625rem; }
   .lab-dps { padding-left: .8em; }
   .lab-spark { width: 6.5rem; }
   .lab-conditions { gap: .35em .75em; }
@@ -508,7 +523,9 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
     gap: 0.375rem;
     padding: 0.5rem 3vw;
   }
-  .lab-dps { margin-left: 0; padding: 0; border: none; justify-content: start; }
+  /* Only the row with the DPS and the run button stays pinned. */
+  .lab-command-bar { top: -2.375rem; }
+  .lab-dps { min-width: 0; margin-left: 0; padding: 0; border: none; justify-content: start; }
   .lab-spark { display: block; width: 16vw; }
   .lab-start { width: 100%; min-width: 0; height: clamp(2.25rem,7vw,3rem); aspect-ratio: auto; }
   .lab-reports-bar { font-size: 0.9375rem; gap: .2em; }

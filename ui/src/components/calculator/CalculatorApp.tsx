@@ -14,7 +14,7 @@ import { localizePreset, localizeTier, useDocumentTitle, useLocale, useT } from 
 import '@/lib/locales/compare'
 import '@/lib/locales/dialogs'
 import { makeBaselineSnapshot } from '@/lib/results'
-import { historyShortcut } from '@/lib/shortcuts'
+import { pageShortcut } from '@/lib/shortcuts'
 import { readLocal, readSession, writeSession } from '@/lib/storage'
 import { cn } from '@/lib/utils'
 import { applyTeamTier, teamTierPresets } from '@shared/team/quick-build.ts'
@@ -145,20 +145,23 @@ export function CalculatorApp(props: CalculatorProps) {
     show(redo(teams), false, t('app.redone'), 'undo')
   }
 
-  // Global Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z keyboard shortcuts
   const onKey = (e: KeyboardEvent) => {
-    const step = historyShortcut(e, document)
-    if (!step) return
+    const action = pageShortcut(e, document)
+    if (!action) return
     e.preventDefault()
-    if (step === 'redo') handleRedo()
+    if (action === 'run') {
+      // Or the focused button or select would react to Enter as well.
+      e.stopPropagation()
+      if (!e.repeat && simulation.status !== 'running') simulation.run(state)
+    } else if (action === 'redo') handleRedo()
     else handleUndo()
   }
   const latestOnKey = useRef(onKey)
   latestOnKey.current = onKey
   useEffect(() => {
     const listener = (e: KeyboardEvent) => latestOnKey.current(e)
-    window.addEventListener('keydown', listener)
-    return () => window.removeEventListener('keydown', listener)
+    window.addEventListener('keydown', listener, true)
+    return () => window.removeEventListener('keydown', listener, true)
   }, [])
 
   function loadPreset(name: string) {
@@ -304,7 +307,7 @@ export function CalculatorApp(props: CalculatorProps) {
               team={state.team}
               members={members}
               enemyCount={state.enemy.count}
-              best={simulation.status === 'idle' ? freshResult?.best : null}
+              best={freshResult?.best}
             />
             <TechniquePicker
               team={state.team}

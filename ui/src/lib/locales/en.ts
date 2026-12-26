@@ -132,6 +132,7 @@ export const en: Messages = {
   'cmd.cancelSim': 'Cancel',
   'cmd.rerunSim': 'Re-simulate',
   'cmd.startSim': 'Simulate',
+  'cmd.runShortcut': 'Simulate this team (Ctrl/Cmd+Enter)',
   'cmd.recordingNote': 'This page auto-optimizes rotations on whole seconds.',
   'cmd.recordingLink': 'View 73.29s fixed recording & per-hit error',
   'cmd.computing': 'Computing rotations…',

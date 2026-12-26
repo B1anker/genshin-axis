@@ -40,7 +40,13 @@ function useResultNotices(result: any, baseline: any, conditionsKey: string, fin
   return msgs
 }
 
-/** Live progress, errors and notes about the result below. */
+export const progressPercent = (progress: any) =>
+  progress?.total ? Math.min(100, Math.round((100 * progress.done) / progress.total)) : 0
+
+/**
+ * Errors, notes about the result below, and the progress of a first run. Later
+ * runs show theirs in the command bar, so the report stays where it is.
+ */
 export function SimulationStatus({
   simulation,
   storageNotice,
@@ -60,13 +66,13 @@ export function SimulationStatus({
 }) {
   const t = useT()
   const { status, progress, error, result, isStale } = simulation
-  const settled = status === 'idle' && !isStale ? result : null
+  const settled = isStale ? null : result
   const notices = useResultNotices(settled, baseline, conditionsKey, findChar)
-  const percent = progress?.total ? Math.min(100, Math.round((100 * progress.done) / progress.total)) : 0
+  const percent = progressPercent(progress)
   return (
     <div role="status" aria-live="polite" className="lab-notices space-y-3">
       {storageNotice && <Alert variant="destructive">{storageNotice}</Alert>}
-      {status === 'running' && (
+      {status === 'running' && !result && (
         <Card className="mb-4 px-5 py-4 space-y-2.5 border-primary/35">
           <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-primary">
             <Loader2 className="size-4 animate-spin shrink-0" />

@@ -130,6 +130,7 @@ export const zhCN = {
   'cmd.cancelSim': '取消模拟',
   'cmd.rerunSim': '重新模拟',
   'cmd.startSim': '开始模拟',
+  'cmd.runShortcut': '模拟当前队伍 (Ctrl/Cmd+Enter)',
   'cmd.recordingNote': '本页按整秒自动排轴。',
   'cmd.recordingLink': '查看原片 73.29 秒固定手法与逐击误差',
   'cmd.computing': '正在计算手法…',
