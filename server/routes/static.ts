@@ -10,6 +10,7 @@ const mime = {
   svg: 'image/svg+xml',
   png: 'image/png',
   webp: 'image/webp',
+  woff2: 'font/woff2',
 }
 
 const fileName = (path: string) => (path === '/' ? 'index.html' : path.slice(1))
@@ -34,7 +35,7 @@ const engineWorker: Route = async ({ path, res, respond }) => {
 
 const publicFile: Route = async ({ path, respond }) => {
   const file = fileName(path)
-  if (!/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp)$/.test(file)) return false
+  if (!/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp|woff2)$/.test(file)) return false
   let data: Buffer
   try {
     data = await readFile(new URL(file, directory))

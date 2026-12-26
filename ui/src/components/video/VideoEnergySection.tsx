@@ -54,9 +54,12 @@ function VideoEnergyReceipt({ e, r, who }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn('border-t border-[#edf1f2]', e.favonius && 'bg-[#f2faf8] shadow-[inset_3px_0_#59afa3]')}
+      className={cn(
+        'border-t border-border',
+        e.favonius && 'bg-[var(--info-soft)] shadow-[inset_3px_0_var(--primary)]',
+      )}
     >
-      <CollapsibleTrigger className="grid w-full cursor-pointer grid-cols-[1fr_1.3fr_.7fr_12px] md:grid-cols-[.8fr_1.8fr_.8fr_1.2fr_1.2fr_.8fr_14px] items-center gap-2 px-3 py-2.5 text-right text-xs transition-colors hover:bg-[#097a740a]">
+      <CollapsibleTrigger className="grid w-full cursor-pointer grid-cols-[1fr_1.3fr_.7fr_12px] md:grid-cols-[.8fr_1.8fr_.8fr_1.2fr_1.2fr_.8fr_14px] items-center gap-2 px-3 py-2.5 text-right text-xs transition-colors hover:bg-primary/5">
         <span className="text-left">
           {seconds(e.t)}
           <small className="block text-[11px] text-muted-foreground">F{e.frame}</small>
@@ -87,7 +90,7 @@ function VideoEnergyReceipt({ e, r, who }) {
           {fixed(r.pre)} → {fixed(r.post)}
         </span>
         <span>
-          <b className={r.delta < 0 ? 'text-[#b14917]' : 'text-primary'}>{energyFmt(r.delta)}</b>
+          <b className={r.delta < 0 ? 'text-[var(--warning)]' : 'text-primary'}>{energyFmt(r.delta)}</b>
           {r.overflow > 0 && (
             <small className="block text-[11px] text-muted-foreground">
               {t('audit.energy.overflow', { amount: fixed(r.overflow) })}
@@ -230,7 +233,7 @@ export function VideoEnergySection({
                 size="sm"
                 aria-pressed={pressed}
                 onClick={() => setState((s) => ({ ...s, cycle: x.cycle }))}
-                className={cn(pressed && 'border-primary bg-[#edf9f7] text-[#08665e]')}
+                className={cn(pressed && 'border-primary bg-[var(--info-soft)] text-primary')}
               >
                 {t('audit.energy.cycleN', { n: x.cycle })}
               </Button>
@@ -255,7 +258,7 @@ export function VideoEnergySection({
               size="sm"
               aria-pressed={pressed}
               onClick={() => setState((s) => ({ ...s, run: g[1] }))}
-              className={cn(pressed && 'border-primary bg-[#edf9f7] text-[#08665e]')}
+              className={cn(pressed && 'border-primary bg-[var(--info-soft)] text-primary')}
             >
               {g[0]}
             </Button>
@@ -294,7 +297,7 @@ export function VideoEnergySection({
               className={cn(
                 'cursor-pointer rounded-xl border p-3.5 text-left transition-all duration-150 active:scale-[0.99]',
                 pressed
-                  ? 'border-primary bg-[#edf9f7] text-[#08665e] shadow-2xs'
+                  ? 'border-primary bg-[var(--info-soft)] text-primary shadow-2xs'
                   : 'border-border bg-white hover:border-primary/40 hover:bg-muted/40',
               )}
             >
@@ -307,11 +310,11 @@ export function VideoEnergySection({
               <div className="mt-1 flex items-baseline gap-1.5">
                 <b className="text-[22px] leading-tight">{fixed(w?.value)}</b>
                 <span className="text-muted-foreground">/ {need ?? '—'}</span>
-                <strong className={cn('ml-auto', w?.cast ? 'text-primary' : 'text-[#b14917]')}>{note}</strong>
+                <strong className={cn('ml-auto', w?.cast ? 'text-primary' : 'text-[var(--warning)]')}>{note}</strong>
               </div>
-              <span className="my-2 block h-1.5 overflow-hidden rounded-full bg-[#dee9e8]">
+              <span className="my-2 block h-1.5 overflow-hidden rounded-full bg-muted">
                 <i
-                  className={cn('block h-full rounded-full', w?.cast ? 'bg-primary' : 'bg-[#c17235]')}
+                  className={cn('block h-full rounded-full', w?.cast ? 'bg-primary' : 'bg-[var(--warning)]')}
                   style={{ width: `${need && w ? Math.min((w.value / need) * 100, 100) : 0}%` }}
                 />
               </span>
@@ -335,7 +338,7 @@ export function VideoEnergySection({
       </p>
 
       {ledger.warnings.map((w, i) => (
-        <p key={i} className="text-xs font-semibold text-[#b14917]">
+        <p key={i} className="text-xs font-semibold text-[var(--warning)]">
           {w}
         </p>
       ))}
@@ -529,7 +532,7 @@ export function VideoEnergySection({
                   size="xs"
                   aria-pressed={pressed}
                   onClick={() => setState((s) => ({ ...s, person: m.id }))}
-                  className={cn(pressed && 'border-primary bg-[#edf9f7] text-[#08665e]')}
+                  className={cn(pressed && 'border-primary bg-[var(--info-soft)] text-primary')}
                 >
                   <Avatar char={people.get(m.id)} className="!size-6" />
                   {who(m.id)}

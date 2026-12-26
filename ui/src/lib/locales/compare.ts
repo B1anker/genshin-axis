@@ -3,7 +3,6 @@ import { registerLocaleBundle, type Locale } from '../i18n/core'
 const zhCN = {
   // Primary compare navigation & strip
   'report.tabCompare': 'A / B 对比',
-  'compare.pinAsA': '设为基准 A',
   'compare.pinnedA': '已锁定基准 A',
   'compare.unpinA': '清除基准 A',
   'compare.baselineLabel': '基准 A',
@@ -175,7 +174,6 @@ const zhCN = {
 
 const en: Record<keyof typeof zhCN, string> = {
   'report.tabCompare': 'A vs B',
-  'compare.pinAsA': 'Pin as A',
   'compare.pinnedA': 'Baseline A Pinned',
   'compare.unpinA': 'Clear A',
   'compare.baselineLabel': 'Baseline A',
@@ -348,7 +346,6 @@ const en: Record<keyof typeof zhCN, string> = {
 
 const ko: Record<keyof typeof zhCN, string> = {
   'report.tabCompare': 'A / B 비교',
-  'compare.pinAsA': '기준 A로 고정',
   'compare.pinnedA': '기준 A 고정됨',
   'compare.unpinA': '기준 A 해제',
   'compare.baselineLabel': '기준 A',
@@ -515,7 +512,6 @@ const ko: Record<keyof typeof zhCN, string> = {
 
 const ja: Record<keyof typeof zhCN, string> = {
   'report.tabCompare': 'A / B 比較',
-  'compare.pinAsA': '基準 A に固定',
   'compare.pinnedA': '基準 A 固定中',
   'compare.unpinA': '基準 A を解除',
   'compare.baselineLabel': '基準 A',

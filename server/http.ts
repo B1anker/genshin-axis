@@ -10,12 +10,12 @@ export const securityHeaders = {
 /** For URLs that carry a content hash. */
 export const immutable = 'private, max-age=31536000, immutable'
 
-/** Send JSON, or a buffer of the given type. Only images may be cached. */
+/** Send JSON, or a buffer of the given type. Only images and fonts may be cached. */
 export function respond(res: ServerResponse, status: number, body: any, type = 'application/json') {
-  const image = type.startsWith('image/')
+  const asset = /^(image|font)\//.test(type)
   res.writeHead(status, {
-    'Content-Type': image ? type : type + '; charset=utf-8',
-    'Cache-Control': image ? 'private, max-age=86400' : 'no-store',
+    'Content-Type': asset ? type : type + '; charset=utf-8',
+    'Cache-Control': asset ? 'private, max-age=86400' : 'no-store',
     ...securityHeaders,
   })
   res.end(Buffer.isBuffer(body) ? body : JSON.stringify(body))

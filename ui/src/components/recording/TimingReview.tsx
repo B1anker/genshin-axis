@@ -133,7 +133,7 @@ export function TimingReview({ base, data }) {
                       <td
                         className={cn(
                           'px-2',
-                          Math.abs(delta) > h.observed * 0.01 ? 'font-semibold text-[#b4441f]' : 'text-primary',
+                          Math.abs(delta) > h.observed * 0.01 ? 'font-semibold text-[var(--warning)]' : 'text-primary',
                         )}
                       >
                         {signed(delta)}
@@ -146,7 +146,7 @@ export function TimingReview({ base, data }) {
           </table>
         </div>
         <p>
-          <b className="text-[#b4441f]">{t('audit.rec.timing4992Lead')}</b>
+          <b className="text-[var(--warning)]">{t('audit.rec.timing4992Lead')}</b>
           {t('audit.rec.timing4992Body', { val: number(early.read.find((h) => h.t === 49.92).critical) })}
         </p>
         <p className="text-muted-foreground">

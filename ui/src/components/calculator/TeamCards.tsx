@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, Loader2, Pencil, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, CircleArrowUp, Loader2, Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
+import { ElementIcon } from './PartyArt'
+import { StudioArt } from './StudioArt'
 import { cn } from '@/lib/utils'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
@@ -11,14 +12,7 @@ function MemberPortraitImg({ char }) {
   const [hidden, setHidden] = useState(false)
   if (hidden) return null
   const src = char.image || `/icons/characters/${char.icon}.png`
-  return (
-    <img
-      className="face pointer-events-none absolute -right-2 -bottom-2.5 w-[54%] max-w-[9.4375rem] transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0.25rem_0.3125rem_rgba(43,51,65,0.12)]"
-      alt=""
-      src={src}
-      onError={() => setHidden(true)}
-    />
-  )
+  return <img className="face" alt="" src={src} onError={() => setHidden(true)} />
 }
 
 export function TeamCards({
@@ -28,6 +22,8 @@ export function TeamCards({
   starts,
   panelsState,
   panelsExpanded = false,
+  running = false,
+  result = undefined,
   onEdit,
   onSwap,
   onMove,
@@ -41,6 +37,10 @@ export function TeamCards({
   starts: boolean[]
   panelsState: any
   panelsExpanded?: boolean
+  /** A simulation is under way: the art speeds up. */
+  running?: boolean
+  /** Each new result plays a burst across the lineup. */
+  result?: unknown
   onEdit: (slot: number) => void
   onSwap: (slot: number) => void
   onMove: (from: number, to: number) => void
@@ -66,10 +66,7 @@ export function TeamCards({
   }
 
   return (
-    <section
-      aria-label={t('card.sectionAria')}
-      className="lab-team grid grid-cols-2 gap-3 min-[880px]:grid-cols-4 lg:gap-4"
-    >
+    <section aria-label={t('card.sectionAria')} className="lab-team">
       {state.team.map((b, i) => {
         const c = members[i]
         const w = db.weapons.find((x) => x.id === b.weapon)
@@ -78,7 +75,7 @@ export function TeamCards({
         const isDriver = state.driver === b.id
         const isZero = starts[i]
         return (
-          <Card
+          <div
             key={`${b.id}-${i}`}
             draggable
             onDragStart={() => setDragIdx(i)}
@@ -88,59 +85,43 @@ export function TeamCards({
               setDragIdx(null)
             }}
             onDragEnd={() => setDragIdx(null)}
-            className={cn(
-              c.element,
-              'overflow-hidden transition-opacity',
-              dragIdx === i && 'opacity-60 ring-2 ring-primary/40',
-            )}
+            className={cn(c.element, 'lab-member group', dragIdx === i && 'opacity-60')}
           >
+            <span className="lab-band" aria-hidden="true">
+              <StudioArt element={c.element} running={running} burst={result} burstDelay={i * 0.14}>
+                <MemberPortraitImg key={c.id} char={c} />
+                <span className="lab-sheet" />
+              </StudioArt>
+            </span>
             <button
               type="button"
               aria-label={t('card.configAria', { name: c.name })}
               onClick={() => onEdit(i)}
-              className="portrait-banner group relative block h-[6.625rem] sm:h-[7.625rem] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="lab-profile"
             >
-              <span className="portrait-marks" aria-hidden="true">
-                ✦
+              <span className="lab-badges">
+                {isDriver && <span>{t('card.driverBadge')}</span>}
+                {isZero && <span className="is-zero">{t('card.zeroBadge')}</span>}
               </span>
-              <MemberPortraitImg char={c} />
-              <span className="lab-profile relative z-10 flex h-full flex-col items-start justify-center gap-0.5 pl-3 sm:pl-3.5">
-                <span className="lab-level flex flex-wrap items-center gap-1 text-[0.6875rem] font-semibold text-[var(--tone)]">
-                  <span>
-                    {localizeElement(c.element, locale)} Lv.{b.level} · {t('card.consShort', { cons: b.cons })}
-                  </span>
-                  {isDriver && (
-                    <span className="rounded bg-[var(--tone)] px-1 text-[0.5625rem] text-white">
-                      {t('card.driverBadge')}
-                    </span>
-                  )}
-                  {isZero && (
-                    <span className="rounded bg-[var(--danger)] px-1 text-[0.5625rem] text-white">
-                      {t('card.zeroBadge')}
-                    </span>
-                  )}
-                </span>
-                <strong className="max-w-full truncate leading-snug tracking-wide text-foreground" title={c.name}>
-                  {compactName(c.name)}
-                </strong>
-                <span
-                  title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })}
-                  className="flex max-w-full items-center gap-1 text-[0.6875rem] text-muted-foreground"
-                >
-                  <GearImage item={w} className="!w-[1.25rem] rounded-md" />
-                  <span className="truncate">{w?.name}</span>
-                  <span className="shrink-0 font-semibold text-foreground/80">
-                    {t('card.refineShort', { refine: b.refine })}
-                  </span>
-                </span>
-                <span
-                  title={t('card.setTitle', { set: setInfo.text, talents: b.talents.join('/') })}
-                  className="flex max-w-full items-center gap-1 text-[0.65625rem] text-muted-foreground"
-                >
-                  {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} className="!w-[1rem] rounded-sm" />}
-                  <span className="truncate">{setInfo.text}</span>
-                  <span className="shrink-0 opacity-80">· {b.talents.join('/')}</span>
-                </span>
+              <span className="lab-vision">
+                <ElementIcon element={c.element} />
+              </span>
+              <strong title={c.name}>{compactName(c.name)}</strong>
+              <span className="lab-level">
+                {localizeElement(c.element, locale)} Lv.{b.level} · {t('card.consShort', { cons: b.cons })}
+              </span>
+              <span title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })} className="lab-gear">
+                <GearImage item={w} />
+                <span className="truncate">{w?.name}</span>
+                <b>{t('card.refineShort', { refine: b.refine })}</b>
+              </span>
+              <span
+                title={t('card.setTitle', { set: setInfo.text, talents: b.talents.join('/') })}
+                className="lab-gear"
+              >
+                {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} />}
+                <span className="truncate">{setInfo.text}</span>
+                <b>{b.talents.join('/')}</b>
               </span>
             </button>
 
@@ -157,50 +138,44 @@ export function TeamCards({
               }}
               className={cn(
                 panelsExpanded && panelsState.status !== 'idle' && 'min-h-[7.75rem]',
-                'lab-stats block w-full px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
-                panelsState.status === 'loading' && !panel
-                  ? 'cursor-wait'
-                  : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--pastel),transparent_78%)]',
+                'lab-stats',
+                panelsState.status === 'loading' && !panel ? 'cursor-wait' : 'cursor-pointer',
               )}
             >
               {!panelsExpanded ? (
                 panelsState.status === 'loading' && !panel ? (
-                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
                     <Loader2 className="size-3 animate-spin shrink-0" />
                     <span className="truncate">{t('card.loadingPanel')}</span>
                   </span>
                 ) : panelsState.status === 'error' && !panel ? (
-                  <span className="block truncate font-medium text-destructive">{t('card.panelError')}</span>
+                  <span className="block truncate font-medium lab-error">{t('card.panelError')}</span>
                 ) : (
-                  <span className="flex items-center justify-between font-medium text-[var(--tone)]">
+                  <span className="flex items-center justify-between font-medium">
                     <span className="flex items-center gap-1.5">
                       {t('card.viewPanel')}
-                      {panelsState.status === 'loading' && (
-                        <Loader2 className="size-3 animate-spin text-muted-foreground" />
-                      )}
+                      {panelsState.status === 'loading' && <Loader2 className="size-3 animate-spin" />}
                     </span>
                     <ChevronRight className="size-3.5 shrink-0" />
                   </span>
                 )
               ) : panelsState.status === 'idle' ? (
-                <span className="flex items-center justify-between font-medium text-[var(--tone)]">
+                <span className="flex items-center justify-between font-medium">
                   {t('card.viewPanel')} <ChevronRight className="size-3.5" />
                 </span>
               ) : panelsState.status === 'loading' && !panel ? (
-                <span className="text-muted-foreground">{t('card.loadingPanel')}</span>
+                <span>{t('card.loadingPanel')}</span>
               ) : panelsState.status === 'error' && !panel ? (
                 <>
-                  <span className="block font-medium text-destructive">{t('card.panelError')}</span>
-                  <span className="mt-1 block text-muted-foreground">{panelsState.error}</span>
+                  <span className="block font-medium lab-error">{t('card.panelError')}</span>
+                  <span className="mt-1 block opacity-80">{panelsState.error}</span>
                 </>
               ) : panel ? (
                 <>
-                  <span className="mb-1.5 flex items-center text-xs font-semibold text-foreground">
+                  <span className="mb-1.5 flex items-center text-xs font-semibold">
                     {t('card.initialPanel')}
-                    {panelsState.status === 'loading' && (
-                      <Loader2 className="ml-1.5 size-3 animate-spin text-muted-foreground" />
-                    )}
-                    <span className="ml-auto flex items-center gap-0.5 text-[0.6875rem] font-medium text-[var(--tone)]">
+                    {panelsState.status === 'loading' && <Loader2 className="ml-1.5 size-3 animate-spin" />}
+                    <span className="ml-auto flex items-center gap-0.5 text-[0.6875rem] font-medium">
                       {t('common.details')} <ChevronRight className="size-3.5" />
                     </span>
                   </span>
@@ -209,7 +184,7 @@ export function TeamCards({
               ) : null}
             </button>
 
-            <div className="lab-team-actions flex items-center gap-1 border-t border-border px-1.5 py-1.5">
+            <div className="lab-team-actions">
               <Button
                 variant="ghost"
                 size="icon-xs"
@@ -217,7 +192,7 @@ export function TeamCards({
                 title={t('card.moveLeftTitle')}
                 aria-label={t('card.moveLeftAria', { name: c.name })}
                 onClick={() => onMove(i, i - 1)}
-                className="size-6 text-muted-foreground"
+                className="lab-move"
               >
                 <ArrowLeft className="size-3" />
               </Button>
@@ -226,37 +201,33 @@ export function TeamCards({
                 size="xs"
                 aria-label={t('card.editBuildAria', { name: c.name })}
                 onClick={() => onEdit(i)}
-                className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-[var(--tone)]"
+                className="lab-act"
               >
                 <Pencil className="size-3" />
                 {t('card.build')}
               </Button>
-              <span className="h-3.5 w-px bg-border" aria-hidden="true" />
               <Button
                 variant="ghost"
                 size="xs"
                 aria-label={t('card.swapAria', { name: c.name })}
                 onClick={() => onSwap(i)}
-                className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-[var(--tone)]"
+                className="lab-act"
               >
                 <ArrowLeftRight className="size-3" />
                 {t('card.swap')}
               </Button>
               {onUpgrade && (
-                <>
-                  <span className="h-3.5 w-px bg-border" aria-hidden="true" />
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    title={t('compare.cardUpgradeAria', { name: c.name })}
-                    aria-label={t('compare.cardUpgradeAria', { name: c.name })}
-                    onClick={() => onUpgrade(i)}
-                    className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-primary"
-                  >
-                    <Sparkles className="size-3" />
-                    {t('compare.cardUpgrade')}
-                  </Button>
-                </>
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  title={t('compare.cardUpgradeAria', { name: c.name })}
+                  aria-label={t('compare.cardUpgradeAria', { name: c.name })}
+                  onClick={() => onUpgrade(i)}
+                  className="lab-act"
+                >
+                  <CircleArrowUp className="size-3" />
+                  {t('compare.cardUpgrade')}
+                </Button>
               )}
               <Button
                 variant="ghost"
@@ -265,12 +236,12 @@ export function TeamCards({
                 title={t('card.moveRightTitle')}
                 aria-label={t('card.moveRightAria', { name: c.name })}
                 onClick={() => onMove(i, i + 1)}
-                className="size-6 text-muted-foreground"
+                className="lab-move"
               >
                 <ArrowRight className="size-3" />
               </Button>
             </div>
-          </Card>
+          </div>
         )
       })}
     </section>
