@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, CircleArrowUp, Loader2, Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ElementArt } from '@/components/common/ElementArt'
 import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
 import { ElementIcon } from './PartyArt'
+import { StudioArt } from './StudioArt'
 import { cn } from '@/lib/utils'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
@@ -22,6 +22,8 @@ export function TeamCards({
   starts,
   panelsState,
   panelsExpanded = false,
+  running = false,
+  result = undefined,
   onEdit,
   onSwap,
   onMove,
@@ -35,6 +37,10 @@ export function TeamCards({
   starts: boolean[]
   panelsState: any
   panelsExpanded?: boolean
+  /** A simulation is under way: the art speeds up. */
+  running?: boolean
+  /** Each new result plays a burst across the lineup. */
+  result?: unknown
   onEdit: (slot: number) => void
   onSwap: (slot: number) => void
   onMove: (from: number, to: number) => void
@@ -82,8 +88,10 @@ export function TeamCards({
             className={cn(c.element, 'lab-member group', dragIdx === i && 'opacity-60')}
           >
             <span className="lab-band" aria-hidden="true">
-              <ElementArt element={c.element} />
-              <MemberPortraitImg key={c.id} char={c} />
+              <StudioArt element={c.element} running={running} burst={result} burstDelay={i * 0.14}>
+                <MemberPortraitImg key={c.id} char={c} />
+                <span className="lab-sheet" />
+              </StudioArt>
             </span>
             <button
               type="button"

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Play, Settings, Square } from 'lucide-react'
+import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
@@ -7,8 +8,8 @@ import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
 import { enablesStellarConduct } from '@shared/team/mechanics.ts'
 import type { TeamState } from '@shared/team/settings.ts'
-import { ElementIcon } from './PartyArt'
 import { DpsAreaChart, dominantDamageElement } from './ReportView'
+import { StudioArt } from './StudioArt'
 
 function DpsDiff({ diff }: { diff: number }) {
   const same = Math.abs(diff) < 0.0005
@@ -63,9 +64,13 @@ export function CommandBar({
         : t('cmd.autoMode'),
   ]
   const element = useMemo(() => (result ? dominantDamageElement(result.best, members) : ''), [result, members])
+  const dps = useCountUp(result?.best.dps ?? 0)
   return (
-    <section className={cn('lab-console', leadElement)} aria-label={t('cmd.consoleAria')}>
-      <ElementIcon element={leadElement} className="lab-console-emblem" />
+    <section
+      className={cn('lab-console', leadElement, status === 'running' && 'is-running')}
+      aria-label={t('cmd.consoleAria')}
+    >
+      <StudioArt element={leadElement} quiet running={status === 'running'} />
       <div className="lab-console-intro">
         <p className="lab-headline">{t('cmd.headline')}</p>
         <p className="lab-lead">{t('cmd.lead', { count: state.iterations })}</p>
@@ -75,7 +80,7 @@ export function CommandBar({
           {isStale ? t('cmd.lastDps') : t('cmd.avgDps')}
           {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
         </span>
-        <strong className={cn(!result && 'is-empty')}>{result ? fmt(result.best.dps) : '—'}</strong>
+        <strong className={cn(!result && 'is-empty')}>{result ? fmt(dps) : '—'}</strong>
         {result && <DpsAreaChart best={result.best} element={element} compact />}
       </button>
       <div className="lab-run">

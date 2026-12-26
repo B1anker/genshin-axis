@@ -1,7 +1,7 @@
 /* The calculator page. Shared tokens live in shadcn.css. */
 body:has(.lab-page) [data-slot=dialog-title] { font-size: 1.25rem; font-weight: 700; }
 body:has(.lab-page) [data-slot=dialog-header] { background-color: var(--muted); }
-body:has(.lab-page) [data-slot=dialog-header].edit-header { background: color-mix(in srgb, var(--art) 34%, var(--card)); }
+body:has(.lab-page) [data-slot=dialog-header].edit-header { background: color-mix(in srgb, var(--art) 22%, var(--card)); }
 body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; height: 1.0625rem; }
 @media (min-width: 1920px) {
   html:has(.lab-page) {
@@ -9,14 +9,14 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   }
 }
 
-/* Element art palette, light to dark. --art is the field the scenes in ElementArt are drawn on. */
-.cryo    { --art-deep: #17404f; --art-dark: #63b3c9; --art: #86cddd; --art-light: #b3e4ee; --art-pale: #e9fafd; }
-.electro { --art-deep: #3a2560; --art-dark: #8258b8; --art: #a27ed3; --art-light: #c3a7e8; --art-pale: #eee3fc; }
-.hydro   { --art-deep: #143a68; --art-dark: #2f80c4; --art: #4aa3e2; --art-light: #86c8f4; --art-pale: #e0f3ff; }
-.pyro    { --art-deep: #5c1d14; --art-dark: #c94424; --art: #e8693c; --art-light: #f79a58; --art-pale: #ffdf9e; }
-.anemo   { --art-deep: #0f4a3f; --art-dark: #48a68d; --art: #6cc3a9; --art-light: #a0dfca; --art-pale: #e6faf2; }
-.geo     { --art-deep: #573b0c; --art-dark: #cc8f1f; --art: #e7b13d; --art-light: #f6d27a; --art-pale: #fff2c9; }
-.dendro  { --art-deep: #2b4614; --art-dark: #71a02c; --art: #94c245; --art-light: #bfe07e; --art-pale: #f0fad0; }
+/* Stage palette: --art is the colour field, --art-dark its shadow and --art-light its highlight. */
+.cryo    { --art-dark: #17779c; --art: #3bafd6; --art-light: #9be3f4; }
+.electro { --art-dark: #5a2db0; --art: #8c54e0; --art-light: #cfaaff; }
+.hydro   { --art-dark: #0d4fae; --art: #1f83ec; --art-light: #7fcbff; }
+.pyro    { --art-dark: #b5291a; --art: #f0572a; --art-light: #ffb15a; }
+.anemo   { --art-dark: #0c7d63; --art: #24b490; --art-light: #97e6cd; }
+.geo     { --art-dark: #a96a06; --art: #eaa722; --art-light: #ffdc7c; }
+.dendro  { --art-dark: #477a14; --art: #7ab52c; --art-light: #c8ea78; }
 
 .lab-page {
   --lab-max: 120rem;
@@ -63,10 +63,29 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 
 /* Stage: the control panel, then one banner per member, edge to edge */
 .lab-stage {
+  --stage-paper: #fff;
+  --stage-tint: #eef2f8;
+  --stage-ink: #1b2333;
+  --stage-ink-soft: #566076;
+  --stage-line: #1b23331f;
+  --stage-gap: #d9e0ea;
   display: grid;
   grid-template-columns: clamp(20rem, 26vw, 28rem) minmax(0, 1fr);
   overflow: hidden;
+  color: var(--stage-ink);
+  background: var(--stage-paper);
 }
+.dark .lab-stage {
+  --stage-paper: #171b26;
+  --stage-tint: #212736;
+  --stage-ink: #f3f6fc;
+  --stage-ink-soft: #a9b3c7;
+  --stage-line: #ffffff24;
+  --stage-gap: #0c0f16;
+}
+.studio-art { position: absolute; inset: 0 0 auto; width: 100%; height: var(--art-height); background: var(--stage-paper); }
+.studio-art.is-front { background: none; }
+
 .lab-console {
   position: relative;
   isolation: isolate;
@@ -75,23 +94,12 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   flex-direction: column;
   gap: 1.25rem;
   padding: 2.25rem 2.25rem 2rem var(--lab-gutter);
-  color: #fff;
-  background: var(--art-deep);
 }
-.lab-console-emblem {
-  position: absolute;
-  z-index: -1;
-  right: -5rem;
-  top: 3rem;
-  width: 23rem;
-  height: 23rem;
-  fill: var(--art);
-  opacity: 0.13;
-}
+.lab-console > .studio-art { z-index: -1; height: 100%; }
 .lab-headline { font-size: clamp(1.5rem, 1.9vw, 2.125rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
-.lab-lead { margin-top: 0.625rem; max-width: 34em; font-size: 0.8125rem; line-height: 1.65; color: #ffffffc7; text-wrap: pretty; }
+.lab-lead { margin-top: 0.625rem; max-width: 34em; font-size: 0.8125rem; line-height: 1.65; color: var(--stage-ink-soft); text-wrap: pretty; }
 .lab-dps { display: block; width: 100%; margin-top: auto; text-align: left; }
-.lab-dps-label { display: flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: #ffffffd1; }
+.lab-dps-label { display: flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--stage-ink-soft); }
 .lab-dps strong {
   display: block;
   font-family: var(--font-figure);
@@ -99,29 +107,30 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   font-size: clamp(3.75rem, 5.6vw, 6rem);
   font-weight: 800;
   line-height: 0.95;
-  color: var(--art-pale);
+  transition: color 140ms;
 }
-.lab-dps strong.is-empty { font-family: inherit; font-weight: 300; opacity: 0.45; }
-.lab-dps:enabled:hover strong { color: #fff; }
-.lab-dps-diff { padding: 0 0.4em; border-radius: 0.1875rem; font-style: normal; font-weight: 700; color: var(--art-deep); background: #ffffffd9; }
+.lab-dps strong.is-empty { font-family: inherit; font-weight: 300; opacity: 0.4; }
+.lab-dps:enabled:hover strong { color: var(--chart-ink); }
+.lab-dps-diff { padding: 0 0.4em; border-radius: 0.1875rem; font-style: normal; font-weight: 700; color: var(--stage-ink); background: var(--stage-tint); }
 .lab-dps-diff.is-up { color: #0f5a40; background: #b9efd2; }
 .lab-dps-diff.is-down { color: #862415; background: #ffd0c5; }
-.lab-spark { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; --chart-line: var(--art-light) !important; --chart-fill: var(--art) !important; }
+.lab-spark { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; }
 .lab-run { display: grid; gap: 0.75rem; }
-/* Modelled on the game's own confirm button: a pale capsule with a dark ring at its head. */
+/* A capsule with a ringed icon at its head, after the game's own confirm button. */
 .lab-start {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
   height: 3.25rem;
   padding-inline: 3.25rem;
   border-radius: 99rem;
   font-size: 1.125rem;
   font-weight: 700;
-  color: #3b4354;
-  background: #f0eadd;
-  transition: box-shadow 140ms, background-color 140ms;
+  color: var(--stage-paper);
+  background: var(--stage-ink);
+  transition: box-shadow 180ms, scale 180ms;
 }
 .lab-start i {
   position: absolute;
@@ -131,13 +140,33 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   width: 2.375rem;
   height: 2.375rem;
   border-radius: 50%;
-  color: #ffcc33;
-  background: #3b4354;
+  color: var(--stage-ink);
+  background: var(--stage-paper);
 }
-.lab-start svg { width: 1rem; height: 1rem; fill: currentColor; }
-.lab-start:hover { background: #fff; box-shadow: 0 0 0 3px #ffffff52; }
-.lab-start:active { background: #dcd4c2; }
-.lab-console button:focus-visible { outline-color: #fff; outline-offset: 2px; }
+.lab-start i::after {
+  content: '';
+  position: absolute;
+  inset: 0.1875rem;
+  border: 2px solid transparent;
+  border-top-color: var(--art);
+  border-right-color: var(--art-light);
+  border-radius: 50%;
+  animation: lab-spin 2.6s linear infinite;
+}
+.lab-start::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, #fff0 40%, #ffffff47 50%, #fff0 60%);
+  translate: -100%;
+  animation: lab-sheen 5s ease-in-out infinite;
+}
+.dark .lab-start::after { background: linear-gradient(105deg, #fff0 40%, #ffffffd9 50%, #fff0 60%); }
+.lab-start svg { width: 0.9375rem; height: 0.9375rem; fill: currentColor; }
+.lab-start:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--art) 45%, transparent); }
+.lab-start:active { scale: 0.98; }
+.is-running .lab-start i::after { animation-duration: 0.7s; }
+.lab-console button:focus-visible { outline-offset: 2px; }
 .lab-conditions {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto;
@@ -148,14 +177,21 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   text-align: left;
-  background: #ffffff17;
+  background: color-mix(in srgb, var(--stage-tint) 88%, transparent);
+  transition: background-color 140ms;
 }
-.lab-conditions:hover { background: #ffffff2b; }
+.lab-conditions:hover { background: color-mix(in srgb, var(--art) 24%, var(--stage-paper)); }
 .lab-conditions svg { width: 1rem; height: 1rem; }
-.lab-conditions span { text-align: right; color: #ffffffd1; }
+.lab-conditions span { text-align: right; color: var(--stage-ink-soft); }
 
 /* Party banners. The colour layer leans; the controls above it stay upright. */
-.lab-team { --lean: 2rem; --art-height: clamp(16rem, 20vw, 23rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lab-team {
+  --lean: 2rem;
+  --art-height: clamp(16rem, 20vw, 23rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--stage-gap);
+}
 .lab-member {
   container-type: inline-size;
   position: relative;
@@ -163,81 +199,118 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   flex-direction: column;
   min-width: 0;
   padding: 0 1.125rem 0.875rem 1.25rem;
-  color: #fff;
   transition: opacity 140ms;
 }
 .lab-band {
   position: absolute;
   inset: 0 calc(var(--lean) / -2);
   overflow: hidden;
-  background: var(--art-deep);
+  background: var(--stage-paper);
   clip-path: polygon(calc(var(--lean) + 2px) 0, 100% 0, calc(100% - var(--lean)) 100%, 2px 100%);
 }
 .lab-member:last-child .lab-band { right: calc(var(--lean) * -1); }
 .lab-member:first-child .lab-band { clip-path: polygon(0 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); left: -1px; }
-.element-art { position: absolute; inset: 0 0 auto; width: 100%; height: var(--art-height); background: var(--art); }
-/* Portraits are square crops of a bust, so the cut edges are feathered into the art. */
+/* The portraits are square busts cut at the top, so that cut sits on the banner's own top edge. */
 .lab-band .face {
   position: absolute;
   top: 0;
   left: 50%;
-  height: var(--art-height);
-  --crop: 11%;
-  width: calc(var(--art-height) * 0.89);
+  width: max(calc(var(--art-height) * 1.1), 100%);
   max-width: none;
-  object-fit: contain;
-  object-position: bottom;
-  translate: -50% 0;
-  transition: scale 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
-  transform-origin: 50% 100%;
-  mask: linear-gradient(90deg, #0000, #000 9% 91%, #0000), linear-gradient(#0000 var(--crop), #000 calc(var(--crop) + 13%));
-  mask-composite: intersect;
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--px, 0) * 0.375rem) 0;
+  transform-origin: 50% 0;
+  transition: scale 320ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  filter: drop-shadow(0.375rem 0.25rem 0 color-mix(in srgb, var(--art-dark) 38%, transparent));
+  animation: lab-arrive 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.lab-member:has(.lab-profile:hover) .face { scale: 1.04; }
+.lab-member:nth-child(2) :is(.face, .lab-sheet) { animation-delay: 80ms; }
+.lab-member:nth-child(3) :is(.face, .lab-sheet) { animation-delay: 160ms; }
+.lab-member:nth-child(4) :is(.face, .lab-sheet) { animation-delay: 240ms; }
+.lab-member:has(.lab-profile:hover) .face { scale: 1.045; }
+/* The sheet the text is set on, cut at an angle across the bust. */
+.lab-sheet {
+  --cut: 1.875rem;
+  position: absolute;
+  inset: calc(var(--art-height) - var(--cut)) 0 0;
+  background: linear-gradient(var(--art-dark), var(--art-dark)) 0 0 / 100% var(--cut) no-repeat, var(--stage-paper);
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+  animation: lab-sheet 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.lab-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--stage-paper);
+  clip-path: polygon(0 calc(var(--cut) + 0.3125rem), 100% 0.1875rem, 100% 100%, 0 100%);
+}
 .lab-profile {
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: 0.625rem;
-  padding-top: calc(var(--art-height) - 1.375rem);
+  padding-top: calc(var(--art-height) - 1.75rem);
   padding-bottom: 0.625rem;
   text-align: left;
 }
 .lab-badges { position: absolute; top: 0.875rem; left: 0.75rem; display: flex; gap: 0.25rem; }
-.lab-badges span { padding: 0.0625rem 0.4375rem; border-radius: 0.1875rem; font-size: 0.6875rem; font-weight: 700; color: #fff; background: var(--art-deep); }
-.lab-badges .is-zero { background: #b03a28; }
+.lab-badges span { padding: 0.0625rem 0.4375rem; border-radius: 0.1875rem; font-size: 0.6875rem; font-weight: 700; color: var(--stage-paper); background: var(--stage-ink); }
+.lab-badges .is-zero { color: #fff; background: #b03a28; }
 /* The Vision sits on the seam between art and text. */
 .lab-vision {
   grid-row: 1;
   grid-column: 1 / -1;
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   margin-bottom: 0.375rem;
   border-radius: 50%;
-  background: var(--art-deep);
-  box-shadow: inset 0 0 0 0.1875rem var(--art-deep), inset 0 0 0 0.3125rem var(--art-light);
+  background: var(--art);
+  box-shadow: 0 0 0 0.1875rem var(--stage-paper);
 }
-.lab-vision svg { width: 1.375rem; height: 1.375rem; fill: var(--art-pale); }
+.lab-vision::after {
+  content: '';
+  position: absolute;
+  inset: 0.25rem;
+  border: 1px solid #ffffffb3;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: lab-spin 9s linear infinite;
+}
+.lab-member:hover .lab-vision::after { animation-duration: 2s; }
+.lab-vision svg { width: 1.375rem; height: 1.375rem; fill: #fff; }
 .lab-profile strong { grid-column: 1 / -1; overflow: hidden; font-size: clamp(1.25rem, 1.65vw, 1.875rem); font-weight: 700; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-.lab-level { grid-column: 1 / -1; margin-bottom: 0.5rem; font-size: 0.8125rem; color: var(--art-light); }
-.lab-gear { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.4375rem; min-width: 0; min-height: 1.625rem; font-size: 0.8125rem; color: #ffffffe0; }
-.lab-gear b { margin-left: auto; flex: none; font-weight: 600; font-size: 0.75rem; color: #ffffffbd; }
+.lab-level { grid-column: 1 / -1; margin-bottom: 0.5rem; font-size: 0.8125rem; font-weight: 500; color: var(--chart-ink); }
+.lab-gear { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.4375rem; min-width: 0; min-height: 1.625rem; font-size: 0.8125rem; }
+.lab-gear b { margin-left: auto; flex: none; font-weight: 600; font-size: 0.75rem; color: var(--stage-ink-soft); }
 .lab-gear .gear-image, .lab-gear .gear-empty { width: 1.375rem; border-radius: 0.25rem; }
-.lab-stats { position: relative; display: block; width: 100%; padding-block: 0.5rem; border-top: 1px solid #ffffff2e; font-size: 0.75rem; text-align: left; color: var(--art-pale); }
-.lab-stats:enabled:hover { color: #fff; border-color: #ffffff80; }
+.lab-stats { position: relative; display: block; width: 100%; padding-block: 0.5rem; border-top: 1px solid var(--stage-line); font-size: 0.75rem; text-align: left; color: var(--stage-ink-soft); }
+.lab-stats:enabled:hover { color: var(--stage-ink); border-color: var(--art); }
 .lab-stats-grid :is(span, b) { color: inherit; }
-.lab-error { color: #ffb8a8; }
+.lab-error { color: #b03a28; }
+.dark .lab-error { color: #ffb8a8; }
 .lab-team-actions { position: relative; display: flex; gap: 0.25rem; margin-top: auto; padding-top: 0.25rem; }
-.lab-team-actions button { height: 2rem; border-radius: 0.25rem; color: #fff; background: #ffffff1c; }
-.lab-team-actions button:hover:enabled { color: var(--art-deep); background: var(--art-pale); }
+.lab-team-actions button { height: 2rem; border-radius: 0.25rem; color: var(--stage-ink); background: var(--stage-tint); transition: background-color 140ms, color 140ms; }
+.lab-team-actions button:hover:enabled { color: var(--stage-ink); background: color-mix(in srgb, var(--art) 34%, var(--stage-paper)); }
 .lab-team-actions .lab-act { flex: 1 1 0; min-width: 0; padding-inline: 0.25rem; gap: 0.3125rem; }
 .lab-team-actions .lab-move { width: 1.375rem; background: none; }
-.lab-member button:focus-visible { outline-color: #fff; }
-.dark .element-art { filter: brightness(0.78) saturate(1.35); }
-.dark .lab-band .face { filter: brightness(0.94); }
+
+@keyframes lab-spin { to { rotate: 360deg; } }
+@keyframes lab-sheen { 0%, 55% { translate: -100%; } 85%, 100% { translate: 100%; } }
+@keyframes lab-arrive { from { opacity: 0; transform: translate(3rem, 0); } }
+@keyframes lab-sheet { from { translate: 0 2.5rem; } }
+@keyframes lab-rise { from { opacity: 0; translate: 0 0.625rem; } }
+@keyframes lab-fill { from { scale: 0 1; } }
+/* Report panels settle in when a tab opens, and their bars grow from the left. */
+.lab-tab-body > [data-slot=tabs-content]:not(.lab-timeline) { animation: lab-rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+.lab-share-fill { transform-origin: 0 50%; animation: lab-fill 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .lab-page *, .lab-page *::before, .lab-page *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+  .lab-start::after { display: none; }
+}
 
 @container (max-width: 250px) {
   .lab-team-actions .lab-act svg { display: none; }
@@ -430,7 +503,6 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   .lab-header nav button span { display: none; }
   .lab-header .lab-preset { font-size: 0.875rem; padding-inline: 0.625rem; }
   .lab-console { grid-template-columns: minmax(0, 1fr); gap: 0.875rem; padding-block: 1.25rem; }
-  .lab-console-emblem { right: -4rem; top: 1.5rem; width: 16rem; height: 16rem; }
   .lab-dps strong { font-size: 3.5rem; }
   .lab-team { --lean: 1.25rem; --art-height: 11rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-member { padding: 0 0.625rem 0.625rem 0.75rem; }
