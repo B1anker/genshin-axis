@@ -27,7 +27,7 @@ const HITS: [&[NormalHit]; 5] = [
 // The skill can interrupt the physical N3 after the first slash.
 const N3_SKILL_CANCEL: i32 = HITS[2][0].0 - WINDUP;
 static FRAMES: [[i32; FRAMES_LEN]; 5] = [
-    normal_frames(13, 27, [(CHARGE, 20), (ATTACK, 19)]),
+    normal_frames(13, 27, [(CHARGE, 20), (ATTACK, 22)]),
     normal_frames(7, 25, [(ATTACK, 18), (CHARGE, 21)]),
     normal_frames(22, 43, [(ATTACK, 37), (CHARGE, 30), (SKILL, N3_SKILL_CANCEL)]),
     normal_frames(11, 23, [(ATTACK, 19), (CHARGE, 20)]),

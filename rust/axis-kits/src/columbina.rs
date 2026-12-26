@@ -98,7 +98,7 @@ static CHARGE_FRAMES: [i32; FRAMES_LEN] = {
 };
 
 static CHARGE_LB_FRAMES: [i32; FRAMES_LEN] = {
-    let mut a = init_abil_slice(124);
+    let mut a = init_abil_slice(136);
     a[Action::Attack as usize] = 82;
     a[Action::Charge as usize] = 80;
     a[Action::Skill as usize] = VERDANT_DEW_FRAME;

@@ -205,6 +205,18 @@ fn a_skill_between_skirk_physical_n3_slashes_cancels_the_trailing_hit() {
 }
 
 #[test]
+fn physical_skirk_first_three_normals_follow_recorded_hit_intervals() {
+    let logs = replay("90/90", 0, "skirk attack:3;");
+    let n1 = frame(hits(&logs, "Normal 0").next().unwrap());
+    let n2 = frame(hits(&logs, "Normal 1").next().unwrap());
+    let n3: Vec<_> = hits(&logs, "Normal 2").map(frame).collect();
+    assert_eq!(n3.len(), 2);
+    assert_eq!(n2 - n1, 18);
+    assert_eq!(n3[0] - n2, 21);
+    assert_eq!(n3[1] - n3[0], 16);
+}
+
+#[test]
 fn skirk_n3_cancellation_cannot_remove_an_already_resolved_slash() {
     let baseline = replay("90/90", 2, "skirk attack:3;");
     let normal = |logs: &[Value]| hits(logs, "Normal 2").map(frame).collect::<Vec<_>>();

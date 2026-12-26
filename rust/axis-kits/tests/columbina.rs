@@ -323,6 +323,35 @@ fn normal_to_moondew_transition_outlasts_the_short_normal_animation() {
 }
 
 #[test]
+fn moondew_retains_chained_charge_windup_until_the_full_recovery_ends() {
+    use axis_gcsl::attr::Action;
+    for (gap, expected) in [(80, 53), (126, 53), (134, 53), (140, 62)] {
+        let mut sim = setup(0);
+        sim.set_verdant_dew(2);
+        sim.exec_action(Action::Charge, "columbina", &Default::default())
+            .unwrap();
+        for _ in 0..gap {
+            sim.f += 1;
+            sim.core_tick();
+        }
+        let cast = sim.f;
+        sim.exec_action(Action::Charge, "columbina", &Default::default())
+            .unwrap();
+        for _ in 0..100 {
+            sim.f += 1;
+            sim.core_tick();
+        }
+        let second = sim
+            .logs
+            .iter()
+            .filter(|e| e.event == "calc" && e.msg == "Moondew Cleanse")
+            .nth(3)
+            .unwrap();
+        assert_eq!(second.frame - cast, expected, "gap {gap}");
+    }
+}
+
+#[test]
 fn second_normal_can_land_after_a_swap_without_the_on_field_geo_bonus() {
     let config = r#"options iteration=1 duration=4 swap_delay=6;
 target lvl=110 resist=0.1 pos=0,0 radius=0.75;

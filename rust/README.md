@@ -72,7 +72,8 @@ Add `--strict` to fail on the remaining discrepancies as well.
   The burst can buff attacks before its own hit and emits no new pulse at
   expiry. One recorded cast has a later buff onset than the fixed model.
   N2 can land after a swap. The normal-to-Moondew transition also applies
-  just after the normal animation ends.
+  just after the normal animation ends, and Moondew Cleanse retains its
+  chained-charge windup through frame 136 of recovery.
 - Ordinary Dendro Cores expire six seconds after spawning. Nilou's Bountiful
   Cores use a 21-frame fuse, giving 52 frames from reaction to damage
   including spawn and expiry. Individual observations ranged from 41 to 59
@@ -112,7 +113,9 @@ Add `--strict` to fail on the remaining discrepancies as well.
   Extinction counts rifts present on cast. A rift formed during its
   animation remains available for the next charged attack. The held
   skill continues to collect rifts while moving.
-  Casting the skill can interrupt the physical third normal between hits.
+  The physical first normal chains into the second at 22 frames before
+  hitlag, and casting the skill can interrupt the physical third normal
+  between hits.
   With contact hitlag, the first charged hit can follow the fifth normal
   after 36 frames in either stance, or the second slash of the enhanced
   third normal after 28 frames. Other follow-up actions retain their own
