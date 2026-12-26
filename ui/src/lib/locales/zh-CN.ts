@@ -1,6 +1,7 @@
 export const zhCN = {
   // Brand & pages
   'brand.name': '原轴',
+  'brand.tagline': '为四人队伍自动排轴，算出 DPS',
   'page.title.app': '原轴 · 原神配队 DPS 计算器',
   'page.title.video': '实机核验 · 原轴',
   'page.title.recording': '木桩原片核验 · 原轴',
@@ -31,7 +32,6 @@ export const zhCN = {
   'common.import': '导入',
   'common.copy': '复制',
   'common.copied': '已复制',
-  'common.details': '详情',
   'common.none': '无',
   'common.all': '全部',
   'common.loading': '加载中…',
@@ -59,7 +59,10 @@ export const zhCN = {
   'nav.help': '计算说明',
 
   // Party controls
-  'party.title': '队伍配置',
+  'sheet.member': '角色与配装',
+  'sheet.panel': '面板',
+  'sheet.laneAria': '查看{name}在时间轴上的动作',
+  'sheet.empty': '模拟后，这里会排出四人的出手顺序和伤害。',
   'party.wasmSplit': 'WASM 分片试验',
   'party.wasm': '浏览器 WASM',
   'party.tierAria': '一键统一全队练度',
@@ -101,11 +104,10 @@ export const zhCN = {
   'card.viewPanel': '查看初始面板',
   'card.loadingPanel': '正在读取初始面板…',
   'card.panelError': '初始面板读取失败 · 重试',
-  'card.initialPanel': '初始面板',
-  'card.moveLeftTitle': '向左移动站位',
-  'card.moveLeftAria': '将{name}左移',
-  'card.moveRightTitle': '向右移动站位',
-  'card.moveRightAria': '将{name}右移',
+  'card.moveLeftTitle': '上移一位',
+  'card.moveLeftAria': '将{name}上移',
+  'card.moveRightTitle': '下移一位',
+  'card.moveRightAria': '将{name}下移',
   'card.editBuildAria': '编辑{name}配装',
   'card.build': '配装',
   'card.swapAria': '替换{name}',
@@ -133,7 +135,7 @@ export const zhCN = {
   'cmd.recordingNote': '本页按整秒自动排轴。',
   'cmd.recordingLink': '查看原片 73.29 秒固定手法与逐击误差',
   'cmd.computing': '正在计算手法…',
-  'cmd.bestSoFar': '当前最高 {dps} DPS',
+  'cmd.bestSoFar': '当前最高',
   'cmd.progressHint': '每套模拟 {iterations} 次 · 时长 {duration} 秒 · 随时可点「取消模拟」中断。',
   'cmd.simError': '模拟未完成。{error}',
 

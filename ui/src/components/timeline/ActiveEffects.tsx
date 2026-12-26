@@ -202,7 +202,7 @@ export function ActiveEffects({
       <div className="flex flex-1 flex-col space-y-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <strong className="text-[0.875rem] font-semibold text-foreground">{t('timeline.live.activeEffects')}</strong>
-          <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold tabular-nums text-muted-foreground">
+          <span className="rounded-sm bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold tabular-nums text-muted-foreground">
             {totalVisibleEffects}
             {focusedChar != null && totalVisibleEffects !== total ? ` / ${total}` : ''}
           </span>
@@ -212,7 +212,7 @@ export function ActiveEffects({
               onClick={() => onFocusChar(null)}
               className={cn(
                 chars[focusedChar]?.element,
-                'inline-flex items-center gap-1 rounded-full bg-[var(--pastel)] px-2 py-0.5 text-[0.6875rem] font-semibold text-[var(--tone)] transition-opacity hover:opacity-85',
+                'inline-flex items-center gap-1 rounded-sm bg-[var(--pastel)] px-2 py-0.5 text-[0.6875rem] font-semibold text-[var(--tone)] transition-opacity hover:opacity-85',
               )}
             >
               {compactName(chars[focusedChar]?.name)}
@@ -342,7 +342,7 @@ export function ActiveEffects({
                           onMouseLeave={() => onHoverRow(null)}
                           onClick={() => onFocusRow(rowKey)}
                           className={cn(
-                            'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[0.71875rem] transition-colors',
+                            'inline-flex cursor-pointer items-center gap-1 rounded-sm border px-2 py-0.5 text-[0.71875rem] transition-colors',
                             fxElementTint[tintKey],
                             isActive
                               ? 'border-primary font-semibold ring-1 ring-primary/40'
