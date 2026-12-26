@@ -298,7 +298,7 @@ export function CompareView({
   if (!baseline || !report) {
     return (
       <div className="space-y-4">
-        <Card className="border-[var(--info-border)]/80 bg-[var(--info-soft)]/55 px-5 py-5">
+        <Card className="border-[var(--lab-gold)]/45 bg-accent/45 px-5 py-5">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="space-y-1 max-w-3xl">
               <div className="flex items-center gap-2 text-primary font-semibold text-base">
@@ -326,9 +326,7 @@ export function CompareView({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
           <Card className="lab-overview-card px-5 py-4">
             <div className="flex items-center gap-2">
-              <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-                {t('cmd.avgDps')}
-              </h3>
+              <h3 className="star-heading text-[1.0625rem] font-semibold">{t('cmd.avgDps')}</h3>
               <span className="ml-auto text-xs text-muted-foreground">
                 {t('compare.metaStats', { iters: b.iterations, sd: fmt(Math.round(b.sd ?? 0)) })}
               </span>
@@ -348,9 +346,7 @@ export function CompareView({
           </Card>
 
           <Card className="lab-overview-card px-5 py-4">
-            <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-              {t('report.contribution')}
-            </h3>
+            <h3 className="star-heading text-[1.0625rem] font-semibold">{t('report.contribution')}</h3>
             <div className="mt-2 divide-y divide-border/50">
               {ranked.map((c: any) => {
                 const share = b.dps ? `${((100 * c.dps) / b.dps).toFixed(1)}%` : '0%'
@@ -722,9 +718,7 @@ export function CompareView({
       {/* Attribution Waterfall Card */}
       <Card className="px-5 py-4.5 space-y-3">
         <div className="space-y-1">
-          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-            {t('compare.attrTitle')}
-          </h3>
+          <h3 className="star-heading text-[1.0625rem] font-semibold">{t('compare.attrTitle')}</h3>
           <p className="text-xs text-muted-foreground">{t('compare.attrSubtitle')}</p>
         </div>
 
@@ -758,9 +752,7 @@ export function CompareView({
       {/* Character, Skill & Reaction Table + Overlaid Curve */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[58fr_42fr]">
         <Card className="px-5 py-4.5 space-y-3">
-          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-            {t('compare.charTableTitle')}
-          </h3>
+          <h3 className="star-heading text-[1.0625rem] font-semibold">{t('compare.charTableTitle')}</h3>
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -876,9 +868,7 @@ export function CompareView({
         </Card>
 
         <Card className="px-5 py-4.5 space-y-2">
-          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-            {t('compare.curveTitle')}
-          </h3>
+          <h3 className="star-heading text-[1.0625rem] font-semibold">{t('compare.curveTitle')}</h3>
           {activeChart}
         </Card>
       </div>

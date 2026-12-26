@@ -19,7 +19,7 @@ const TooltipContent = React.forwardRef<
       sideOffset={sideOffset}
       data-slot="tooltip-content"
       className={cn(
-        'pointer-events-none z-[100] max-w-xs rounded-lg border border-slate-700/30 bg-[#1b2e40] px-2.5 py-1.5 text-xs leading-relaxed text-white shadow-lg',
+        'pointer-events-none z-[100] max-w-xs rounded-lg border border-[#c9a562]/45 bg-[#2f3850] px-2.5 py-1.5 text-xs leading-relaxed text-white shadow-lg',
         'animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
         'data-[side=bottom]:slide-in-from-top-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1',
         'duration-150',

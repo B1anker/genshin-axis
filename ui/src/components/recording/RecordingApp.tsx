@@ -279,8 +279,8 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                     className={cn(
                       'grid cursor-pointer gap-1 rounded-xl border px-4 py-3 text-left transition-all duration-150 active:scale-[0.99]',
                       pressed
-                        ? 'border-primary bg-[#e7f5f3] text-[#086e68] ring-1 ring-primary shadow-2xs'
-                        : 'border-border bg-white hover:border-primary/50 hover:bg-muted/30',
+                        ? 'border-primary bg-[var(--info-soft)] text-primary ring-1 ring-primary shadow-2xs'
+                        : 'border-border bg-card hover:border-primary/50 hover:bg-muted/30',
                     )}
                   >
                     <span className="flex flex-wrap items-baseline gap-1.5 text-[15px] font-semibold">
@@ -308,7 +308,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
 
         {/* Critical cohort highlight */}
         {Boolean(data.critical?.count) && (
-          <Card className="border-[#bedbd6]">
+          <Card className="border-[var(--info-border)]">
             <CardContent className="space-y-2.5 pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-semibold">{t('audit.rec.c6Title')}</h2>
@@ -327,26 +327,26 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                   {t('audit.rec.exportNRuns', { n: data.critical.count })}
                 </Button>
               </div>
-              <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#eef8f6] px-4 py-3 text-[13px] text-[#456963] md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 rounded-xl bg-[var(--info-soft)] px-4 py-3 text-[13px] text-muted-foreground md:grid-cols-4">
                 <div>
                   {t('audit.rec.c6MeanDps')}
-                  <strong className="block text-lg leading-snug text-[#056e68]">{number(data.critical.mean)}</strong>
+                  <strong className="block text-lg leading-snug text-primary">{number(data.critical.mean)}</strong>
                 </div>
                 <div>
                   {t('audit.rec.c6VsLive', { val: number(reported) })}
-                  <strong className="block text-lg leading-snug text-[#056e68]">
+                  <strong className="block text-lg leading-snug text-primary">
                     {percent(relative(data.critical.mean, reported))}
                   </strong>
                 </div>
                 <div>
                   {t('audit.rec.c6P10P90')}
-                  <strong className="block text-lg leading-snug text-[#056e68]">
+                  <strong className="block text-lg leading-snug text-primary">
                     {number(data.critical.p10)} – {number(data.critical.p90)}
                   </strong>
                 </div>
                 <div>
                   {t('audit.rec.c6AtOrAbove')}
-                  <strong className="block text-lg leading-snug text-[#056e68]">
+                  <strong className="block text-lg leading-snug text-primary">
                     {t('audit.common.nRuns', { n: `${data.critical.atOrAbove} / ${data.critical.count}` })}
                   </strong>
                 </div>
@@ -407,7 +407,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                           className={cn(
                             'block h-full rounded-full',
                             item.type === 'natural'
-                              ? 'bg-primary'
+                              ? 'bg-[var(--lab-gold)]'
                               : item.type === 'previous'
                                 ? 'bg-[#9cb1c1]'
                                 : 'bg-[#455f7e]',
@@ -424,7 +424,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#edf7f5] px-3 py-2 text-[13px] text-[#166960]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--info-soft)] px-3 py-2 text-[13px] text-primary">
                 <span>{t('audit.rec.p10p90Label', { label: afterLabel })}</span>
                 <b>
                   {number(p10)} – {number(p90)}
@@ -531,7 +531,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
             </CardContent>
           </Card>
 
-          <aside className="space-y-2 rounded-2xl bg-[#ecf2f5] px-5 py-3.5 text-[13px] text-[#41576a] lg:col-span-2">
+          <aside className="space-y-2 rounded-2xl bg-[var(--info-soft)] px-5 py-3.5 text-[13px] text-muted-foreground lg:col-span-2">
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
               <b className="text-foreground">{t('audit.rec.diagTitle')}</b>
               {before && (
@@ -571,7 +571,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               })}
             </p>
             {data.metrics && (
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-lg bg-white/80 px-3 py-2 text-xs">
+              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-lg bg-card/80 px-3 py-2 text-xs">
                 <b className="text-foreground">{t('audit.rec.wapeTitle')}</b>
                 <span>
                   {t('audit.rec.wapeBothPaired', { n: number(data.metrics.count) })}
@@ -601,7 +601,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
             </p>
             {Boolean(notes?.length) && (
               <CollapsibleBlock title={t('audit.rec.notesToggle')}>
-                <ul className="list-disc space-y-1 pl-5 text-[13px] text-[#41576a]">
+                <ul className="list-disc space-y-1 pl-5 text-[13px] text-muted-foreground">
                   {notes.map((n, idx) => (
                     <li key={idx}>{n}</li>
                   ))}
@@ -828,7 +828,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                       className={cn(
                         'cursor-pointer rounded-md px-3 py-1 text-xs transition-all duration-150',
                         pressed
-                          ? 'bg-white font-semibold text-primary shadow-xs'
+                          ? 'bg-card font-semibold text-primary shadow-xs'
                           : 'text-muted-foreground hover:text-foreground',
                       )}
                     >
@@ -865,7 +865,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-1">
                 <Label htmlFor="filter-person">{t('audit.rec.filterSource')}</Label>
                 <Select value={person} onValueChange={setPerson}>
-                  <SelectTrigger id="filter-person" className="bg-white">
+                  <SelectTrigger id="filter-person" className="bg-card">
                     <SelectValue placeholder={t('audit.rec.allSources')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -882,7 +882,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-1">
                 <Label htmlFor="filter-difference">{t('audit.rec.filterResult')}</Label>
                 <Select value={difference} onValueChange={setDifference}>
-                  <SelectTrigger id="filter-difference" className="bg-white">
+                  <SelectTrigger id="filter-difference" className="bg-card">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -928,7 +928,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-1">
                 <Label htmlFor="filter-sort">{t('audit.rec.filterSort')}</Label>
                 <Select value={sort} onValueChange={setSort}>
-                  <SelectTrigger id="filter-sort" className="bg-white">
+                  <SelectTrigger id="filter-sort" className="bg-card">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

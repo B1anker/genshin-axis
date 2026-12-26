@@ -340,7 +340,7 @@ export function PixiRotationCanvas({
       const badgeText = new PIXI.Text({
         text: '',
         style: {
-          fontFamily: '"Times New Roman", "Songti SC", STSong, serif',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
           fontSize: 13,
           fontWeight: '600',
           fill: 0xffffff,
@@ -488,7 +488,9 @@ export function PixiRotationCanvas({
         t = new PIXI.Text({
           text: str,
           style: {
-            fontFamily: opts.family ?? '"Times New Roman", "Songti SC", STSong, serif',
+            fontFamily:
+              opts.family ??
+              '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
             fontSize: opts.size,
             fontWeight: opts.weight ?? '500',
             fontStyle: opts.italic ? 'italic' : 'normal',
@@ -499,7 +501,8 @@ export function PixiRotationCanvas({
         textPool.push(t)
       } else {
         const s = t.style
-        const fam = opts.family ?? '"Times New Roman", "Songti SC", STSong, serif'
+        const fam =
+          opts.family ?? '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif'
         const wt = opts.weight ?? '500'
         const st = opts.italic ? 'italic' : 'normal'
         if (s.fontFamily !== fam) s.fontFamily = fam

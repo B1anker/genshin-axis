@@ -691,7 +691,7 @@ export function TimelineView({
                     onRelease={() => inspectSeal(activeSeal.end, activeSealKey)}
                   />
                 ) : (
-                  <span className="truncate font-[family-name:var(--lab-font)] text-sm font-bold text-foreground xl:text-base">
+                  <span className="truncate text-sm font-bold text-foreground xl:text-base">
                     {t('timeline.header.title')}
                   </span>
                 )}
