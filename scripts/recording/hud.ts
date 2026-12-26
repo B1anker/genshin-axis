@@ -476,7 +476,7 @@ export function castsTsv(
     })),
     ...entries.map((e) => ({
       seconds: e.seconds,
-      cells: [e.id, '入场', ...landed(e.hits), '', '', 'inferred', 'entry', '', ''],
+      cells: [e.id, 'Switch-in', ...landed(e.hits), '', '', 'inferred', 'entry', '', ''],
     })),
   ].sort((a, b) => a.seconds - b.seconds)
   const lines = rows.map((r) => [at(r.seconds, 0), ...r.cells].join('\t'))

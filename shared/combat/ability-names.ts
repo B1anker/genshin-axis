@@ -250,3 +250,13 @@ export function abilityName(id: any, ability: any, tag?: number) {
   const name = fallback || (Number.isInteger(tag) && tags[tag]) || '未分类伤害'
   return [name, ...suffix].join(' · ')
 }
+
+// The engine's own name, for English tables. It counts most combos from 0,
+// players count from 1. Quotes would confuse spreadsheets.
+export function englishAbilityName(id: string, ability: string) {
+  const name = ability.replaceAll('"', '').trim()
+  const match = /^(.+?) (\d+)(?= \(|$)/.exec(name)
+  if (!match || get(zeroBased, match[1]) === undefined) return name
+  if (id === 'wriothesley' && match[1] === 'Normal' && match[2] !== '0') return name
+  return `${match[1]} ${+match[2] + 1}${name.slice(match[0].length)}`
+}

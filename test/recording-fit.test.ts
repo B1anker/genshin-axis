@@ -23,6 +23,7 @@ import { verifyRuntime } from '../lib/node/axis.ts'
 import { nativeRunner } from '../lib/node/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { simulateWith } from '../lib/simulation/runtime.ts'
+import { abilityName } from '../shared/combat/ability-names.ts'
 import { observations } from '../scripts/validation/observations.ts'
 import { cases } from '../scripts/validation/ice.ts'
 
@@ -151,8 +152,8 @@ test('只给解释不了的命中补普攻，其余如实留空', async () => {
   assert.deepEqual(
     attacks.map((a) => [a.frame, a.name, a.hits]),
     [
-      [110, '普攻 第 1 段', [1]],
-      [170, '普攻 第 1 段', [3]],
+      [110, 'Normal 1', [1]],
+      [170, 'Normal 1', [3]],
     ],
   )
   assert.deepEqual(
@@ -164,7 +165,7 @@ test('只给解释不了的命中补普攻，其余如实留空', async () => {
       ['damage', null], // right moment, but the number fits neither tier
     ],
   )
-  assert.equal(attacksTsv(log, attacks).split('\n')[1], '1.83\todette\t普攻 第 1 段\t2.00\t200')
+  assert.equal(attacksTsv(log, attacks).split('\n')[1], '1.83\todette\tNormal 1\t2.00\t200')
   assert.match(skillsTsv(log, hits).split('\n')[3], /^2\.50\tdanica\tcryo\t100\t\t\t\t\tunmatched\t$/)
 })
 
@@ -237,9 +238,12 @@ test('六命冰神原片第一轮：普攻和每击来源与标注一致', async
     assert.ok(Math.abs(a.frame / 60 - +pressed[i][3]) <= 0.12, `${a.frame / 60} ${pressed[i][3]}`)
     assert.equal(a.name.replace(/\D/g, ''), pressed[i][5].match(/\d/)[0])
   })
+  const ability = new Map(result.pairs.map((p) => [p.log, result.replay.hits[p.sim]]))
   hits.forEach((h, i) => {
     if (!h.skill || !reference[i].skill) return
-    assert.equal(h.skill, reference[i].skill, `${reference[i].t}`)
+    const raw = ability.get(i)
+    assert.equal(abilityName(raw.id, raw.ability, raw.tag), reference[i].skill, `${reference[i].t}`)
+    assert.doesNotMatch(h.skill, /\p{Script=Han}/u)
     if (h.crit !== null && reference[i].crit !== null) assert.equal(h.crit, reference[i].crit, `${reference[i].t}`)
   })
   assert.ok(hits.filter((h) => h.status === 'unmatched').length <= 2)

@@ -230,6 +230,6 @@ test('tables use dummy time', () => {
   ])
   const entry = { seconds: 0.1, id: 'danica', hits: [log[2]] }
   const lines = castsTsv(casts, 1, [[log[0], log[2]]], [entry]).split('\n')
-  assert.match(lines[1], /^0\.10\tdanica\t入场\t0\.90\t20\t\t\tinferred\tentry\t/)
+  assert.match(lines[1], /^0\.10\tdanica\tSwitch-in\t0\.90\t20\t\t\tinferred\tentry\t/)
   assert.match(lines[2], /^0\.33\tdanica\tE\t0\.50,0\.90\t120\t1\t/)
 })

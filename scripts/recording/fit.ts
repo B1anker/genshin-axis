@@ -6,7 +6,7 @@
 // show. Put one attack where its first contact meets that hit, replay, and go on
 // with the next unexplained hit. The engine keeps the combo and the stance, so a
 // wrong guess shows up as contacts the log does not have.
-import { abilityName } from '../../shared/combat/ability-names.ts'
+import { englishAbilityName } from '../../shared/combat/ability-names.ts'
 import type { Cast, Stretch } from './hud.ts'
 
 export interface LogHit {
@@ -141,7 +141,7 @@ export function align(log: LogHit[], sim: SimHit[]): { pairs: Pair[]; costs: Map
 }
 
 export interface Source {
-  kind: 'E' | 'Q' | '入场'
+  kind: 'E' | 'Q' | 'Switch-in'
   frame: number
   cast?: number
 }
@@ -332,7 +332,7 @@ async function trace(
       const entry = entries.findLast((a) => a.frame <= h.frame)
       const skill = step ? step.kind === 'E' : h.tag === 4 || h.tag === 5 || h.tag === 36
       // That skill sets up everything E does anew, so it takes over from E.
-      if (entry && skill && entry.frame > (step?.frame ?? -1)) sources[i] = { kind: '入场', frame: entry.frame }
+      if (entry && skill && entry.frame > (step?.frame ?? -1)) sources[i] = { kind: 'Switch-in', frame: entry.frame }
       else if (step?.kind === 'E' || step?.kind === 'Q')
         sources[i] = { kind: step.kind, frame: step.frame, cast: step.cast }
     })
@@ -349,7 +349,7 @@ export interface Attack {
 }
 export interface Explained {
   skill: string | null
-  source: { kind: Source['kind'] | '普攻'; frame: number; cast?: number } | null
+  source: { kind: Source['kind'] | 'Normal'; frame: number; cast?: number } | null
   crit: boolean | null
   // matched: right time, owner and element, and the damage fits.
   // damage: the same, but the damage is off, so check the gear or the skill.
@@ -366,23 +366,22 @@ export function explain(log: LogHit[], { replay, pairs, sources }: Fit) {
   }
   const attacks = new Map<SimAction, Attack>()
   for (const a of replay.actions)
-    if (a.action === 'attack') attacks.set(a, { frame: a.frame, id: a.id, name: '普攻', hits: [], extra: 0 })
+    if (a.action === 'attack') attacks.set(a, { frame: a.frame, id: a.id, name: '', hits: [], extra: 0 })
   for (const p of pairs) {
     if (p.sim === null) continue
     const h = replay.hits[p.sim]
     const attack = attacks.get(own(h))
     if (attack) {
       // "Normal 1 (Stellar-Conduct)" is the same swing as "Normal 1".
-      if (attack.name === '普攻')
-        attack.name = '普攻 ' + abilityName(h.id, h.ability.replace(/ \([^()]*\)$/, ''), h.tag)
+      attack.name ||= englishAbilityName(h.id, h.ability.replace(/ \([^()]*\)$/, ''))
       if (p.log === null) attack.extra++
       else attack.hits.push(p.log)
     }
     if (p.log === null) continue
     const fits = p.gap === null || p.gap <= close
     hits[p.log] = {
-      skill: abilityName(h.id, h.ability, h.tag),
-      source: attack ? { kind: '普攻', frame: attack.frame } : sources[p.sim],
+      skill: englishAbilityName(h.id, h.ability),
+      source: attack ? { kind: 'Normal', frame: attack.frame } : sources[p.sim],
       crit: p.crit,
       status: fits ? 'matched' : 'damage',
       ratio: damageGap(log[p.log].damage, h)?.ratio ?? null,
@@ -398,7 +397,7 @@ export function explain(log: LogHit[], { replay, pairs, sources }: Fit) {
       frame: a.frame,
       id: a.id,
       hits: hits.flatMap((h, i) =>
-        h.source?.kind === '入场' && h.source.frame === a.frame && log[i].id === a.id ? i : [],
+        h.source?.kind === 'Switch-in' && h.source.frame === a.frame && log[i].id === a.id ? i : [],
       ),
     }))
   return { hits, attacks: placed.sort((a, b) => a.frame - b.frame), entries }

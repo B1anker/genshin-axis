@@ -11,7 +11,7 @@
 - `attacks.tsv`：每次普攻的角色、时间、第几段和打出的伤害。
 - `skills.tsv`：每一击来自哪个技能、哪次按键，是否暴击。
 
-前三张表是从画面上读到的。后两张，以及 `casts.tsv` 的 `hits`、`damage` 和「入场」行，都是推算的，配装填错时会跟着出错。
+前三张表是从画面上读到的。后两张，以及 `casts.tsv` 的 `hits`、`damage` 和 `Switch-in` 行，都是推算的，配装填错时会跟着出错。
 
 各表的 `seconds` 都是木桩时间。`field.tsv`、`casts.tsv` 和 `attacks.tsv` 里是切人或按键的时刻，比画面战报早一点。**要对照画面，看 `hits` 列，** 那里是战报上显示的命中时间，多次命中用逗号隔开，`damage` 是它们的合计。
 
@@ -54,9 +54,9 @@ bun run read:log 录像.mp4 --total 32651700 --team ~/Downloads/axis-team.txt
 | --- | --- |
 | `hits.tsv` | 与[已有抄录](../examples/validation/recording/hits.tsv)相同的列。`frame`、`pts` 是首次读对这一击的取样帧，`referenceFrame` 是最后一次 |
 | `field.tsv` | `seconds`、`end`、`duration` 为木桩时间，`slot` 为队伍位置，`hits` 是站场角色自己在这段时间打出的命中，不含后台角色。`frame`、`pts` 为切入时的录像帧。只统计到最后一击 |
-| `casts.tsv` | `action` 为 `E`、`Q`，或切入时自动触发的 `入场`。`hits` 是这次施放打出的全部命中，包括离场后召唤物的命中，填了 `--team` 才有。`icon` 是该角色用过的第几种战技图标，用来区分二段战技和强化战技。`cooldown` 是施放后首次显示的冷却。`status`、`reason` 见[站场与施放的判断方法](#站场与施放的判断方法) |
-| `attacks.tsv` | `seconds` 是回放推算的出手时间，在已验收的录像里比第一下命中早 0.06 到 0.54 秒。`name` 是第几段，`hits` 是这次普攻打出的命中 |
-| `skills.tsv` | `seconds` 是命中时间。`skill` 是技能名，`action`、`pressed` 是打出它的动作和按下的时间。`tier` 为 `crit` 或 `normal`，判断不了时留空。`status`、`ratio` 见[普攻与来源的推算方法](#普攻与来源的推算方法) |
+| `casts.tsv` | `action` 为 `E`、`Q`，或切入时自动触发的 `Switch-in`（入场战技）。`hits` 是这次施放打出的全部命中，包括离场后召唤物的命中，填了 `--team` 才有。`icon` 是该角色用过的第几种战技图标，用来区分二段战技和强化战技。`cooldown` 是施放后首次显示的冷却。`status`、`reason` 见[站场与施放的判断方法](#站场与施放的判断方法) |
+| `attacks.tsv` | `seconds` 是回放推算的出手时间，在已验收的录像里比第一下命中早 0.06 到 0.54 秒。`name` 是第几段，如 `Normal 1`，`hits` 是这次普攻打出的命中 |
+| `skills.tsv` | `seconds` 是命中时间。`skill` 是技能名，沿用引擎的英文名，普攻从 1 数起。`action` 是打出它的动作（`E`、`Q`、`Normal` 或 `Switch-in`），`pressed` 是按下的时间。`tier` 为 `crit` 或 `normal`，判断不了时留空。`status`、`ratio` 见[普攻与来源的推算方法](#普攻与来源的推算方法) |
 | `log.json` | 每击的读数次数、得票占比、附着单位、待核对原因，总伤核对结果，以及站场与施放 |
 | `ocr.jsonl` | 每帧的原始识别文字和界面读数。把它当作输入再次运行，可以跳过识别直接重算 |
 
@@ -102,7 +102,7 @@ bun run read:log 录像.mp4 --total 32651700 --team ~/Downloads/axis-team.txt
 
 有施放动作的战技会先亮红圈，隔一会儿才进冷却，时间以红圈亮起为准。
 
-切入时自动触发的入场战技不经过战技键，画面上看不出来。填了 `--team` 时由回放补进 `casts.tsv`，`action` 为 `入场`，`status` 为 `inferred`。点按和长按也没有区分。
+切入时自动触发的入场战技不经过战技键，画面上看不出来。填了 `--team` 时由回放补进 `casts.tsv`，`action` 为 `Switch-in`，`status` 为 `inferred`。点按和长按也没有区分。
 
 ## 普攻与来源的推算方法
 
