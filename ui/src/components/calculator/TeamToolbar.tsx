@@ -1,4 +1,4 @@
-import { Cpu, RotateCcw, Save, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { Cpu, RotateCcw, Save, SlidersHorizontal, UsersRound } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -51,7 +51,7 @@ export function TeamToolbar({
           }}
         >
           <SelectTrigger size="sm" aria-label={t('party.tierAria')} className="text-xs">
-            <Sparkles className="size-3.5 text-primary shrink-0" />
+            <UsersRound className="size-3.5 text-primary shrink-0" />
             <SelectValue>{t('party.tierPlaceholder')}</SelectValue>
           </SelectTrigger>
           <SelectContent>

@@ -36,7 +36,7 @@
 }
 
 .lab-page .rotation-tracks {
-  font-family: var(--lab-font);
+  font-family: var(--font-figure);
   color: var(--foreground);
   font-variant-numeric: lining-nums tabular-nums;
   user-select: none;

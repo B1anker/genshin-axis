@@ -71,7 +71,8 @@ export function CalculatorHeader({
     <div className="lab-mast">
       <header className="lab-header">
         <h1>
-          <img src="/yuanzhou-dark.svg" alt={t('brand.name')} width="1178" height="632" />
+          <img src="/yuanzhou-light.svg" className="dark:hidden" alt={t('brand.name')} width="1178" height="632" />
+          <img src="/yuanzhou-dark.svg" className="hidden dark:block" alt={t('brand.name')} width="1178" height="632" />
         </h1>
         <Select
           value={presetName || custom}

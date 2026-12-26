@@ -289,20 +289,20 @@ export function CalculatorApp(props: CalculatorProps) {
           onHelp={() => setHelpOpen(true)}
         />
         <main>
-          <section className="lab-details" aria-labelledby="party-title">
-            <TeamToolbar
-              engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
-              starts={starts}
-              panelsExpanded={panelsExpanded}
-              canUndo={teams.past.length > 0}
-              onTier={applyTier}
-              onEmpty={(empty) => change({ ...state, empty, emptyById: {} }, true)}
-              onTogglePanels={() => {
-                setPanelsExpanded(!panelsExpanded)
-                if (!panelsExpanded) panels.request()
+          <div className="lab-stage">
+            <CommandBar
+              state={state}
+              simulation={simulation}
+              leadElement={members[0].element}
+              hasBaseline={!!baseline}
+              baselineDps={baseline?.dps}
+              findChar={findChar}
+              onSettings={() => setSettingsOpen(true)}
+              onReport={() => setReportTab('compare')}
+              onRun={() => simulation.run(state)}
+              onCancel={() => {
+                if (simulation.cancel()) toast.show(t('app.cancelled'))
               }}
-              onUndo={handleUndo}
-              onSave={() => setSaveOpen(true)}
             />
             <TeamCards
               db={db}
@@ -327,6 +327,22 @@ export function CalculatorApp(props: CalculatorProps) {
                 setUpgradeSlot(slot)
               }}
             />
+          </div>
+          <section className="lab-details" aria-labelledby="party-title">
+            <TeamToolbar
+              engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
+              starts={starts}
+              panelsExpanded={panelsExpanded}
+              canUndo={teams.past.length > 0}
+              onTier={applyTier}
+              onEmpty={(empty) => change({ ...state, empty, emptyById: {} }, true)}
+              onTogglePanels={() => {
+                setPanelsExpanded(!panelsExpanded)
+                if (!panelsExpanded) panels.request()
+              }}
+              onUndo={handleUndo}
+              onSave={() => setSaveOpen(true)}
+            />
             <TeamMechanics
               team={state.team}
               members={members}
@@ -343,19 +359,6 @@ export function CalculatorApp(props: CalculatorProps) {
               }}
             />
           </section>
-          <CommandBar
-            state={state}
-            simulation={simulation}
-            hasBaseline={!!baseline}
-            baselineDps={baseline?.dps}
-            findChar={findChar}
-            onSettings={() => setSettingsOpen(true)}
-            onReport={() => setReportTab('compare')}
-            onRun={() => simulation.run(state)}
-            onCancel={() => {
-              if (simulation.cancel()) toast.show(t('app.cancelled'))
-            }}
-          />
           <CompareBar
             baseline={baseline}
             changes={changesSinceBaseline}
@@ -363,13 +366,6 @@ export function CalculatorApp(props: CalculatorProps) {
             running={simulation.status === 'running'}
             retesting={simulation.retesting}
             isStale={isStale}
-            onPin={
-              freshResult &&
-              (() => {
-                pinBaseline()
-                setReportTab('compare')
-              })
-            }
             onUnpin={() => updateBaseline(null)}
             onLoad={baseline?.state && loadBaseline}
             onFixedCompare={baseline?.script && sameCharacters ? compareWithSameScript : null}

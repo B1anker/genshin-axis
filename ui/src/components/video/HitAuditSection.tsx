@@ -39,7 +39,7 @@ const SOURCE_KEYS = ['mark', 'tier', 'unknown']
 const STATE_KEYS = ['common', 'outliers', 'timing', 'missing', 'extra']
 const uncertain = (r) => r.status !== 'matched' || Math.abs(difference(r)) >= 5
 const isCommon = (r) => r.common ?? (r.status === 'matched' && Number.isFinite(r.before) && Number.isFinite(r.compared))
-const warnCls = (n) => (Math.abs(n) >= 5 ? 'text-[#b14917] font-semibold' : '')
+const warnCls = (n) => (Math.abs(n) >= 5 ? 'text-[var(--warning)] font-semibold' : '')
 
 function AuditStageCollapsible({ title, children }) {
   const [open, setOpen] = useState(false)
@@ -109,19 +109,22 @@ function AuditShotRow({ row: r, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn('border-t border-[#edf1f2]', uncertain(r) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
+      className={cn(
+        'border-t border-border',
+        uncertain(r) && 'bg-[var(--warning-soft)] shadow-[inset_3px_0_var(--warning)]',
+      )}
     >
       <CollapsibleTrigger
         className={cn(
-          'grid w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-right text-[13px] transition-colors hover:bg-[#097a740a]',
+          'grid w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-right text-[13px] transition-colors hover:bg-primary/5',
           'grid-cols-[58px_minmax(150px,2.2fr)_repeat(6,minmax(0,1fr))_14px]',
-          open && 'bg-[#097a740a]',
+          open && 'bg-primary/5',
         )}
       >
         <span className="text-left text-muted-foreground">
           {seconds(when)}
           {r.status !== 'matched' && (
-            <small className="block text-[11px] text-[#b14917]">{t('audit.hits.status.' + r.status)}</small>
+            <small className="block text-[11px] text-[var(--warning)]">{t('audit.hits.status.' + r.status)}</small>
           )}
         </span>
         <span className="flex min-w-0 items-center gap-2 text-left font-semibold">
@@ -151,7 +154,7 @@ function AuditShotRow({ row: r, people }) {
         <ChevronRight className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')} />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="bg-[#f6f9fa] px-5 py-3 text-xs leading-relaxed">
+      <CollapsibleContent className="bg-muted/60 px-5 py-3 text-xs leading-relaxed">
         <div>
           <b className="text-primary">{r.category ?? t('audit.hits.status.' + r.status)}</b>　{r.detail ?? ''}
           {!isCommon(r) && t('audit.hits.notCountedInTotal')}
@@ -298,7 +301,7 @@ export function HitAuditSection({ data, people, extraStages }) {
             ].map(([label, value, kind]) => (
               <div key={label} className="grid grid-cols-[46px_1fr_84px_64px] items-center gap-2.5 text-right">
                 <span className="text-left">{label}</span>
-                <div className="h-2.5 overflow-hidden rounded-full bg-[#f0f3f5]">
+                <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                   <i
                     className={cn(
                       'block h-full rounded-full',
@@ -334,7 +337,7 @@ export function HitAuditSection({ data, people, extraStages }) {
               <span>{t('audit.common.live')}</span>
               <span>{t('audit.hits.colReplay')}</span>
             </div>
-            <div className="divide-y divide-[#edf1f2]">
+            <div className="divide-y divide-border">
               {entries.map(([id, p]) => {
                 const m = people.get(id)
                 return (
@@ -360,7 +363,7 @@ export function HitAuditSection({ data, people, extraStages }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-xl bg-[#eef7f5] px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-xl bg-[var(--info-soft)] px-3.5 py-2.5 text-xs">
           <span>
             {t('audit.hits.pillRecorded')}{' '}
             <b className="ml-1 text-primary">
@@ -461,7 +464,7 @@ export function HitAuditSection({ data, people, extraStages }) {
                   <span>{s.statFrame ?? '—'}</span>
                   <span>{s.frame ?? '—'}</span>
                   <b>{s.observed}</b>
-                  <b className={s.observed === s.simulated ? '' : 'text-[#b14917]'}>{s.simulated ?? '—'}</b>
+                  <b className={s.observed === s.simulated ? '' : 'text-[var(--warning)]'}>{s.simulated ?? '—'}</b>
                 </div>
               ))}
             </div>

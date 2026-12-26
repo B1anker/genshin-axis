@@ -2,13 +2,13 @@ import React, { useMemo, useState } from 'react'
 import {
   ArrowLeftRight,
   ChevronDown,
+  CircleArrowUp,
   Loader2,
   Pin,
   PinOff,
   RefreshCw,
   RotateCcw,
   Scale,
-  Sparkles,
   AlertTriangle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -298,10 +298,10 @@ export function CompareView({
   if (!baseline || !report) {
     return (
       <div className="space-y-4">
-        <Card className="border-[var(--info-border)]/80 bg-[var(--info-soft)]/55 px-5 py-5">
+        <Card className="lab-compare-empty px-5 py-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="space-y-1 max-w-3xl">
-              <div className="flex items-center gap-2 text-primary font-semibold text-base">
+              <div className="flex items-center gap-2 font-semibold text-base">
                 <Scale className="size-4.5 shrink-0" />
                 <h2>{t('compare.emptyTitle')}</h2>
               </div>
@@ -314,7 +314,7 @@ export function CompareView({
               </Button>
               {onOpenUpgrade && (
                 <Button size="sm" variant="outline" onClick={onOpenUpgrade}>
-                  <Sparkles className="size-3.5" />
+                  <CircleArrowUp className="size-3.5" />
                   {t('compare.emptyUpgradeAction')}
                 </Button>
               )}
@@ -326,17 +326,13 @@ export function CompareView({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
           <Card className="lab-overview-card px-5 py-4">
             <div className="flex items-center gap-2">
-              <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-                {t('cmd.avgDps')}
-              </h3>
+              <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('cmd.avgDps')}</h3>
               <span className="ml-auto text-xs text-muted-foreground">
                 {t('compare.metaStats', { iters: b.iterations, sd: fmt(Math.round(b.sd ?? 0)) })}
               </span>
             </div>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-              <strong className="lab-overview-dps text-[2.25rem] sm:text-[2.625rem] leading-none tracking-tight text-foreground">
-                {fmt(b.dps)}
-              </strong>
+              <strong className="lab-overview-dps text-foreground">{fmt(b.dps)}</strong>
               <div className="ml-auto text-xs text-muted-foreground">
                 {t('report.totalDamage')} <b className="ml-1 text-[0.9375rem] text-foreground">{fmt(b.total)}</b>
               </div>
@@ -348,9 +344,7 @@ export function CompareView({
           </Card>
 
           <Card className="lab-overview-card px-5 py-4">
-            <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-              {t('report.contribution')}
-            </h3>
+            <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h3>
             <div className="mt-2 divide-y divide-border/50">
               {ranked.map((c: any) => {
                 const share = b.dps ? `${((100 * c.dps) / b.dps).toFixed(1)}%` : '0%'
@@ -369,8 +363,8 @@ export function CompareView({
                     </div>
                     <span className="text-right text-xs text-muted-foreground">{c.field.toFixed(1)}s</span>
                     <div className="flex items-center gap-2">
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/90">
-                        <i className="lab-share-fill block h-full rounded-full" style={{ width: share }} />
+                      <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
+                        <i className="lab-share-fill block h-full" style={{ width: share }} />
                       </div>
                       <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
                         {share}
@@ -699,7 +693,7 @@ export function CompareView({
           )}
           {onOpenUpgrade && (
             <Button size="sm" variant="outline" disabled={reverifying} onClick={onOpenUpgrade}>
-              <Sparkles className="size-3.5" />
+              <CircleArrowUp className="size-3.5" />
               {t('compare.upgradeBtn')}
             </Button>
           )}
@@ -722,9 +716,7 @@ export function CompareView({
       {/* Attribution Waterfall Card */}
       <Card className="px-5 py-4.5 space-y-3">
         <div className="space-y-1">
-          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-            {t('compare.attrTitle')}
-          </h3>
+          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.attrTitle')}</h3>
           <p className="text-xs text-muted-foreground">{t('compare.attrSubtitle')}</p>
         </div>
 
@@ -758,9 +750,7 @@ export function CompareView({
       {/* Character, Skill & Reaction Table + Overlaid Curve */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[58fr_42fr]">
         <Card className="px-5 py-4.5 space-y-3">
-          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-            {t('compare.charTableTitle')}
-          </h3>
+          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.charTableTitle')}</h3>
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -876,9 +866,7 @@ export function CompareView({
         </Card>
 
         <Card className="px-5 py-4.5 space-y-2">
-          <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-            {t('compare.curveTitle')}
-          </h3>
+          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.curveTitle')}</h3>
           {activeChart}
         </Card>
       </div>

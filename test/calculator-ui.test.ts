@@ -22,7 +22,10 @@ import {
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
+import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
+import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
+import { ElementArt } from '../ui/src/components/common/ElementArt.tsx'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
 import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
 import { frostLayout } from '../ui/src/components/timeline/frost.ts'
@@ -93,7 +96,10 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
     attributes(html, 'button[aria-label^="替换"]', 'aria-label'),
     party.map((c) => '替换' + c.name),
   )
-  assert.ok(!html.includes('/lab-party.webp'))
+  // Each banner carries the art of its member's element, and nothing else from the old art set
+  assert.equal(html.match(/class="element-art cryo/g)?.length, 2)
+  assert.equal(html.match(/class="element-art electro/g)?.length, 2)
+  assert.ok(!html.includes('/lab-'))
   // Compact by default even when panel data is ready, so results stay above the fold
   assert.ok(html.includes('查看初始面板'))
   assert.ok(!html.includes('lab-stats-grid'))
@@ -102,6 +108,34 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
   const expanded = teamCards(initial(catalog, '冰神双冰双雷'), true)
   assert.ok(expanded.includes('lab-stats-grid'))
   assert.ok(expanded.includes('min-h-[7.75rem]'))
+})
+
+test('every element has its own emblem and banner art', () => {
+  const elements = ['anemo', 'cryo', 'dendro', 'electro', 'geo', 'hydro', 'pyro']
+  for (const Component of [ElementArt, ElementIcon]) {
+    const drawn = elements.map((element) => renderToStaticMarkup(createElement(Component, { element })))
+    assert.equal(new Set(drawn).size, elements.length)
+    // A bad coordinate would silently blank part of the drawing
+    for (const svg of drawn) assert.doesNotMatch(svg, /NaN|undefined|Infinity/)
+    assert.equal(renderToStaticMarkup(createElement(Component, { element: 'physical' })), '')
+  }
+})
+
+test('the baseline bar stays out of the way until a baseline is pinned', () => {
+  const html = renderToStaticMarkup(
+    createElement(CompareBar, {
+      baseline: null,
+      changes: [],
+      running: false,
+      retesting: false,
+      isStale: false,
+      onUnpin() {},
+      onLoad: null,
+      onFixedCompare: null,
+      onUpgrade() {},
+    }),
+  )
+  assert.equal(html, '')
 })
 
 test('ReportView promotes Overview to the primary tabs and exposes baseline toggle in the report bar', () => {
@@ -163,10 +197,10 @@ test('ReportView promotes Overview to the primary tabs and exposes baseline togg
       setTab() {},
     }),
   )
-  assert.match(overviewHtml, /role="tab"[^>]*>.*总览<\/button>/)
-  assert.match(overviewHtml, /role="tab"[^>]*>.*时间轴<\/button>/)
-  assert.match(overviewHtml, /role="tab"[^>]*>.*充能<\/button>/)
-  assert.match(overviewHtml, /role="tab"[^>]*>.*伤害明细<\/button>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>总览<\/span>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>时间轴<\/span>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>充能<\/span>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>伤害明细<\/span>/)
   assert.match(overviewHtml, /lab-report-actions[^>]*>.*设为对照组/)
   assert.match(overviewHtml, /lab-overview-card/)
   assert.match(overviewHtml, /lab-chart-frame/)

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin, Sparkles } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -94,6 +94,18 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
   return arr
 }
 
+/** What each tab answers. */
+const tabNotes = {
+  compare: 'report.note.compare',
+  overview: 'report.note.overview',
+  timeline: 'report.note.timeline',
+  energy: 'report.note.energy',
+  hits: 'report.note.hits',
+  ranking: 'report.note.ranking',
+  stats: 'report.note.stats',
+  aura: 'report.note.aura',
+}
+
 export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond = null, compact = false }) {
   const [locale] = useLocale()
   const t = useT()
@@ -119,7 +131,6 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
         .join(' L')
     : ''
 
-  const gradientId = React.useId()
   const chart = (
     <svg
       viewBox="0 0 600 108"
@@ -128,13 +139,6 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
       aria-label={t('report.chartAria', { max: fmt(max) })}
       className={cn(element, compact ? 'lab-spark' : 'block h-[5.375rem] w-full overflow-visible')}
     >
-      <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="var(--chart-fill, var(--primary))" stopOpacity={compact ? '.32' : '.38'} />
-          <stop offset="72%" stopColor="var(--chart-fill, var(--primary))" stopOpacity={compact ? '.09' : '.11'} />
-          <stop offset="100%" stopColor="var(--chart-fill, var(--primary))" stopOpacity="0" />
-        </linearGradient>
-      </defs>
       {!compact &&
         [8, 55, 102].map((y, idx) => (
           <path
@@ -146,7 +150,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
             vectorEffect="non-scaling-stroke"
           />
         ))}
-      <path d={`${path}L600 102H0Z`} fill={`url(#${gradientId})`} />
+      <path d={`${path}L600 102H0Z`} fill="var(--chart-fill, var(--primary))" fillOpacity={compact ? 0.24 : 0.2} />
       {basePath && (
         <path
           d={basePath}
@@ -173,9 +177,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
   const peakPoint = points[peakIdx]
   const activePoint = hoverIdx != null ? points[hoverIdx] : null
   return (
-    <div
-      className={cn(element, 'lab-chart-frame mt-3 rounded-xl border border-border/75 bg-muted/40 px-3 pt-2.5 pb-2')}
-    >
+    <div className={cn(element, 'lab-chart-frame mt-3 pt-1')}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
           {element && <ElementIcon element={element} className="size-3" />}
@@ -282,14 +284,11 @@ function SearchNoteBanner({ data, className = '' }) {
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-xl border border-[var(--lab-gold)]/35 bg-accent/45 px-3.5 py-2 text-[0.8125rem] text-foreground',
+        'flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-lg bg-muted px-3.5 py-2 text-[0.8125rem] text-foreground',
         className,
       )}
     >
-      <span className="inline-flex items-center gap-1.5 font-semibold text-accent-foreground">
-        <Sparkles className="size-3.5 shrink-0 text-[var(--lab-gold)]" aria-hidden="true" />
-        {t('report.searchCount', { count: data.ranking.length })}
-      </span>
+      <span className="font-semibold">{t('report.searchCount', { count: data.ranking.length })}</span>
       {o.reserveGuard && (
         <span className="rounded-md bg-card/80 px-1.5 py-0.5 text-xs font-medium text-primary border border-border/70">
           {t('report.reserveGuard')}
@@ -449,7 +448,7 @@ function CharacterSourceBreakdown({ char, charStats }) {
                     : abilityName(charStats.id, k, undefined)}
                 </span>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <div className="lab-share-fill h-full rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
+                  <div className="lab-share-fill h-full" style={{ width: `${Math.min(100, pct)}%` }} />
                 </div>
                 <span className="text-right text-xs text-muted-foreground">{pct.toFixed(1)}%</span>
                 <strong className="text-right">{fmt(v)}</strong>
@@ -796,14 +795,14 @@ export function ReportView({
             <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
               {primaryTabs.map((key) => (
                 <TabsTrigger key={key} value={key}>
-                  {activeTab === key && <img src="/lab-star.webp" alt="" />}
-                  {tabLabels[key]}
+                  <span>{tabLabels[key]}</span>
+                  <small>{t(tabNotes[key])}</small>
                 </TabsTrigger>
               ))}
               {otherTabs.includes(activeTab) && (
                 <TabsTrigger value={activeTab}>
-                  <img src="/lab-star.webp" alt="" />
-                  {tabLabels[activeTab]}
+                  <span>{tabLabels[activeTab]}</span>
+                  <small>{t(tabNotes[activeTab])}</small>
                 </TabsTrigger>
               )}
             </TabsList>
@@ -904,22 +903,18 @@ export function ReportView({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
               <Card className="lab-overview-card flex flex-col px-5 py-4">
                 <div className="flex items-center gap-2">
-                  <h2 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-                    {t('cmd.avgDps')}
-                  </h2>
-                  <div className="ml-auto inline-flex items-baseline gap-1.5 rounded-lg border border-border/80 bg-muted/65 px-2.5 py-0.5 text-xs text-muted-foreground">
+                  <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('cmd.avgDps')}</h2>
+                  <div className="ml-auto inline-flex items-baseline gap-1.5 text-xs text-muted-foreground">
                     <span>{t('report.totalDamage')}</span>
                     <b className="font-semibold text-foreground">{fmt(b.total)}</b>
                   </div>
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <strong className="lab-overview-dps text-[2.25rem] sm:text-[2.625rem] font-bold leading-none tracking-tight text-foreground">
-                    {fmt(b.dps)}
-                  </strong>
+                  <strong className="lab-overview-dps text-foreground">{fmt(b.dps)}</strong>
                   {diff !== null && (
                     <span
                       className={cn(
-                        'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold leading-none',
+                        'inline-flex items-center rounded border px-2 py-0.5 text-xs font-semibold leading-none',
                         Math.abs(diff) < 0.0005
                           ? 'border-border bg-muted text-muted-foreground'
                           : diff < 0
@@ -935,9 +930,9 @@ export function ReportView({
                 {baseline ? (
                   <div
                     title={t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
-                    className="mt-2 flex items-center gap-2 rounded-lg border border-[var(--lab-gold)]/35 bg-accent/45 px-2.5 py-1 text-xs text-accent-foreground"
+                    className="mt-2 flex items-center gap-2 rounded bg-muted px-2.5 py-1 text-xs text-foreground"
                   >
-                    <Pin className="size-3 shrink-0 text-[var(--lab-gold)]" aria-hidden="true" />
+                    <Pin className="size-3 shrink-0 text-primary" aria-hidden="true" />
                     <span className="min-w-0 truncate">
                       {t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
                     </span>
@@ -957,22 +952,17 @@ export function ReportView({
 
               <Card className="lab-overview-card flex flex-col px-5 py-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
-                    {t('report.contribution')}
-                  </h2>
+                  <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h2>
                   <span
                     title={`${t('cmd.driverMode', { name: driver.meta.name })} · ${b.title}`}
-                    className="ml-auto max-w-[min(100%,24rem)] truncate rounded-full border border-[var(--lab-gold)]/35 bg-accent/55 px-2.5 py-0.5 text-xs font-medium text-accent-foreground"
+                    className="ml-auto max-w-[min(100%,24rem)] truncate text-xs text-muted-foreground"
                   >
                     {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </span>
                 </div>
 
                 {/* Team elemental share bar */}
-                <div
-                  aria-hidden="true"
-                  className="mt-3 flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-muted/90 p-[1px]"
-                >
+                <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-xs">
                   {ranked.map((c) => {
                     const pct = b.dps > 0 ? (100 * c.dps) / b.dps : 0
                     if (pct <= 0) return null
@@ -980,10 +970,7 @@ export function ReportView({
                       <span
                         key={c.id}
                         title={`${c.meta.name} · ${pct.toFixed(1)}%`}
-                        className={cn(
-                          c.meta.element,
-                          'lab-share-fill block h-full first:rounded-l-full last:rounded-r-full',
-                        )}
+                        className={cn(c.meta.element, 'lab-share-fill block h-full')}
                         style={{ width: `${pct}%` }}
                       />
                     )
@@ -1039,8 +1026,8 @@ export function ReportView({
                               )}
                             </span>
                             <div className="flex items-center gap-2.5">
-                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/90">
-                                <i className="lab-share-fill block h-full rounded-full" style={{ width: share }} />
+                              <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
+                                <i className="lab-share-fill block h-full" style={{ width: share }} />
                               </div>
                               <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
                                 {share}

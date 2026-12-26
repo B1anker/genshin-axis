@@ -49,7 +49,7 @@ export function ActionToast({
               onPauseChange?.(false)
             }
           }}
-          className="pointer-events-auto flex w-auto max-w-[min(92vw,28rem)] items-center gap-2.5 rounded-xl border border-border border-l-[3px] border-l-[var(--lab-gold,var(--primary))] bg-popover px-3.5 py-2.5 text-[0.8125rem] text-popover-foreground ring-1 ring-foreground/8 shadow-[0_10px_28px_-6px_rgba(29,45,80,0.2),0_2px_8px_-2px_rgba(29,45,80,0.1)] dark:shadow-[0_12px_32px_-6px_rgba(0,0,0,0.55)] animate-in fade-in slide-in-from-bottom-2 duration-150"
+          className="pointer-events-auto flex w-auto max-w-[min(92vw,28rem)] items-center gap-2.5 rounded-xl border border-border bg-popover px-3.5 py-2.5 text-[0.8125rem] text-popover-foreground ring-1 ring-foreground/8 shadow-[0_10px_28px_-6px_rgba(29,45,80,0.2),0_2px_8px_-2px_rgba(29,45,80,0.1)] dark:shadow-[0_12px_32px_-6px_rgba(0,0,0,0.55)] animate-in fade-in slide-in-from-bottom-2 duration-150"
         >
           <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="min-w-0 flex-1 font-medium leading-snug">{toast.text}</span>

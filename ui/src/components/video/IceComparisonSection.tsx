@@ -18,7 +18,7 @@ const range = (s) => fmt(s.p10) + ' – ' + fmt(s.p90)
 
 function DeviationSpan({ dps, actual }) {
   const d = diff(dps, actual)
-  return <span className={Math.abs(d) >= 5 ? 'font-semibold text-[#b14917]' : ''}>{pct(d)}</span>
+  return <span className={Math.abs(d) >= 5 ? 'font-semibold text-[var(--warning)]' : ''}>{pct(d)}</span>
 }
 
 export function IceComparisonSection({ team, batch, energy, policy }) {
@@ -56,7 +56,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
   const renderCompareRow = (label, dps, nText, kind) => (
     <div className="grid min-h-8 grid-cols-[64px_1fr_65px_67px_76px] items-center gap-2.5 text-right text-[13px]">
       <span className={cn('text-left', kind === 'now' && 'font-semibold text-primary')}>{label}</span>
-      <div className="h-2 overflow-hidden rounded-full bg-[#f0f3f5]">
+      <div className="h-2 overflow-hidden rounded-full bg-muted">
         <i
           className={cn(
             'block h-full rounded-full',
@@ -182,7 +182,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
           {n > 0 && renderSplitRow(t('audit.ice.groupUnder6', { n }), missedDps)}
           {sixQ && renderSplitRow(t('audit.ice.group6', { n: sixQ.count }), sixQ.meanDps)}
           {film ? (
-            <div className="rounded-xl bg-[#edf7f5] px-3 py-2">
+            <div className="rounded-xl bg-[var(--info-soft)] px-3 py-2">
               {renderSplitRow(t('audit.ice.groupFilm'), film.dps)}
               <p className="mt-1 text-xs text-muted-foreground">
                 {t('audit.ice.filmNote', { n: film.condition.filter((m) => m.matched).length })}
