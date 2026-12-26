@@ -117,7 +117,7 @@ fn birgitta_discharge(sim: &mut Sim, idx: usize, src: i32) {
             38,
         );
     }
-    sim.add_task(Box::new(move |sim| birgitta_discharge(sim, idx, src)), 119);
+    sim.add_task(Box::new(move |sim| birgitta_discharge(sim, idx, src)), 117);
 }
 
 fn base_particle_cb(idx: usize) -> AttackCallback {
@@ -335,7 +335,7 @@ impl CharacterKit for IneffaKit {
                 let pat = sim.pat_circle_on_player(None, 3.5);
                 sim.queue_attack(ai, pat, SKILL_HITMARK, SKILL_HITMARK, Vec::new());
                 sim.queue_char_task(idx, Box::new(move |sim| add_shield(sim, idx)), 4);
-                sim.queue_char_task(idx, Box::new(move |sim| summon_birgitta(sim, idx)), SKILL_HITMARK + 42);
+                sim.queue_char_task(idx, Box::new(move |sim| summon_birgitta(sim, idx)), SKILL_HITMARK);
                 sim.set_cd_with_delay(idx, Action::Skill, 960, 1);
                 Ok(ActionInfo::abil(SKILL_FRAMES, SKILL_FRAMES[Action::Swap as usize], AnimState::Skill))
             }

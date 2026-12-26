@@ -357,21 +357,15 @@ impl CharacterKit for CitlaliKit {
                     idx,
                     Box::new(move |s| {
                         s.set_cd(idx, Action::Skill, 16 * 60);
+                        let t = char_talent(s, idx, 1);
+                        let hp = T::SHIELDEM[t] * s.stat(idx, EM) + T::SHIELDFLAT[t];
+                        s.add_shield(idx, shield_type::CITLALI_SKILL, "Dawnfrost Darkstar (Shield)", -1, hp, 20 * 60, Element::Cryo);
                         let pts = s.ns_points(idx) + 24.0;
                         s.ns_enter_timed(idx, pts, 20 * 60, Some(Box::new(move |s2| exit_nightsoul(s2, idx))));
                         try_enter_opal_fire(s, idx);
                         s.apply_self_infusion(Element::Cryo, 25.0, 6);
                     }),
                     18,
-                );
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |s| {
-                        let t = char_talent(s, idx, 1);
-                        let hp = T::SHIELDEM[t] * s.stat(idx, EM) + T::SHIELDFLAT[t];
-                        s.add_shield(idx, shield_type::CITLALI_SKILL, "Dawnfrost Darkstar (Shield)", -1, hp, 20 * 60, Element::Cryo);
-                    }),
-                    37,
                 );
 
                 if sim.chars[idx].cons >= 1 {
