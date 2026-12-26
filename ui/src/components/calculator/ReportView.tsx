@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -510,9 +511,18 @@ function RankingTab({ data, chars }) {
           strategy,
           timed: o.timed - (o.policy ?? 0),
           missing,
-          iters: b.iterations,
+          iters: o.searchIterations ?? b.iterations,
           duration: b.duration,
         })}
+        {o.retested && (
+          <>
+            {' '}
+            {t('rank.retestSummary', {
+              count: o.retestCount ?? rows.filter((r) => r.retested).length,
+              iters: o.retestIterations ?? b.iterations,
+            })}
+          </>
+        )}
       </p>
       {recovery && (
         <p className="text-sm">
@@ -571,6 +581,7 @@ function RankingTab({ data, chars }) {
         <h3 className="text-[0.9375rem] font-semibold">{t('rank.rankingHeading')}</h3>
         <p className="text-xs text-muted-foreground">
           {data.close ? t('rank.closeWarning') : ''}
+          {o.retested ? t('rank.retestNote') + ' ' : ''}
           {t('rank.rankingNote')}
           {chars.some((c) => c.id === 'danica') && t('rank.danicaNote')}
         </p>
@@ -589,12 +600,26 @@ function RankingTab({ data, chars }) {
             {rows.map((r, i) => (
               <TableRow key={i}>
                 <TableCell>{nameOf(r.driver)}</TableCell>
-                <TableCell>{r.title}</TableCell>
+                <TableCell>
+                  <span>{r.title}</span>
+                  {r.retested && (
+                    <Badge variant="secondary" className="ml-1.5 text-[0.625rem]">
+                      {t('rank.retestedBadge')}
+                    </Badge>
+                  )}
+                </TableCell>
                 <TableCell>{r.order.map(nameOf).join(' → ')}</TableCell>
                 <TableCell>
                   <b>{fmt(r.dps)}</b>
+                  {r.retested && r.searchDps != null && Math.abs(r.searchDps - r.dps) >= 0.5 && (
+                    <small className="block text-[0.6875rem] text-muted-foreground">
+                      {t('rank.searchDpsHint', { dps: fmt(r.searchDps) })}
+                    </small>
+                  )}
                 </TableCell>
-                <TableCell>{percentage(b.dps - r.dps, b.dps)}</TableCell>
+                <TableCell>
+                  {r.dps <= b.dps ? percentage(b.dps - r.dps, b.dps) : '+' + percentage(r.dps - b.dps, b.dps)}
+                </TableCell>
                 <TableCell>{fmt(r.sd)}</TableCell>
               </TableRow>
             ))}
@@ -619,7 +644,15 @@ function RankingTab({ data, chars }) {
         <p className="text-xs text-muted-foreground">
           {data.engine} · {t('rank.version')} <code title={data.version}>{data.version?.slice(0, 12)}</code>
           {' · '}
-          {t('rank.firstSeed')} {data.optimization?.firstSeed} · {t('rank.sampleSeed')} {data.sample?.seed}
+          {t('rank.firstSeed')} {data.optimization?.firstSeed}
+          {data.optimization?.evalSeed != null && (
+            <>
+              {' · '}
+              {t('rank.evalSeed')} {data.optimization.evalSeed}
+            </>
+          )}
+          {' · '}
+          {t('rank.sampleSeed')} {data.sample?.seed}
         </p>
         {data.optimization?.diagnostics?.length > 0 && (
           <details className="text-xs text-muted-foreground">
@@ -648,6 +681,7 @@ export function ReportView({
   chars,
   baseline,
   currentSnapshot = null,
+  fixedSnapshot = null,
   onToggleBaseline,
   onPinBaseline = null,
   onClearBaseline = null,
@@ -663,6 +697,7 @@ export function ReportView({
   chars: any[]
   baseline: any
   currentSnapshot?: any
+  fixedSnapshot?: any
   onToggleBaseline: () => void
   onPinBaseline?: (() => void) | null
   onClearBaseline?: (() => void) | null
@@ -837,6 +872,7 @@ export function ReportView({
               chars={chars}
               baseline={baseline}
               currentSnapshot={resolvedCurrentSnapshot}
+              fixedSnapshot={fixedSnapshot}
               onPinBaseline={onPinBaseline ?? onToggleBaseline}
               onClearBaseline={onClearBaseline ?? onToggleBaseline}
               onSwapAB={onSwapAB}
@@ -851,6 +887,16 @@ export function ReportView({
                   element={primaryElement}
                   onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', 'compare')}
                 />
+              }
+              fixedChart={
+                data.fixed ? (
+                  <DpsAreaChart
+                    best={data.fixed}
+                    baseline={baseline}
+                    element={primaryElement}
+                    onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', 'compare')}
+                  />
+                ) : undefined
               }
             />
           </TabsContent>

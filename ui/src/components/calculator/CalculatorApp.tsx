@@ -102,6 +102,7 @@ export function CalculatorApp(props: CalculatorProps) {
   const simulation = useSimulation({
     client,
     state,
+    baseline,
     membersOf,
     buildId: wasm ? runtime.wasm.buildId : runtime.buildId,
     startLabel: wasm ? t('app.prepWasm') : t('app.prepSim'),
@@ -114,11 +115,17 @@ export function CalculatorApp(props: CalculatorProps) {
   const freshResult = isStale ? null : result
 
   /** Every change of team goes through here, so all of them are stored. */
-  function show(next: typeof teams, andRun: boolean, message: string, action: 'undo' | 'redo') {
+  function show(
+    next: typeof teams,
+    andRun: boolean,
+    message: string,
+    action: 'undo' | 'redo',
+    baselineOverride?: typeof baseline,
+  ) {
     setTeams(next)
     if (library.persist('current', next.present)) forgetSharedExample()
     let cancelled = false
-    if (andRun) simulation.run(next.present)
+    if (andRun) simulation.run(next.present, baselineOverride)
     else cancelled = simulation.invalidate(next.present)
     const text = [message, cancelled && t('app.cancelled')].filter(Boolean).join(' · ')
     if (text) toast.show(text, action)
@@ -179,10 +186,33 @@ export function CalculatorApp(props: CalculatorProps) {
     return makeBaselineSnapshot(result, simulation.members, party, conditionsKey, findChar, {
       ...(isStale ? {} : { team: state.team, state }),
       db,
-      verified: Boolean(result.verified),
+      verified: Boolean(result.verified || result.optimization?.retested),
       fixedScript: Boolean(result.fixedScript),
     })
   }, [result, simulation.members, conditionsKey, findChar, isStale, state, db])
+
+  /** Same-rotation snapshot paired against the active baseline when `result.fixed` matches it. */
+  const fixedSnapshot = useMemo(() => {
+    if (!result?.fixed || !baseline?.script) return null
+    if (result.fixed.baselineScript !== baseline.script.trim()) return null
+    const party = simulation.members.map((c) => c.name).join(' / ')
+    return makeBaselineSnapshot(result, simulation.members, party, conditionsKey, findChar, {
+      ...(isStale ? {} : { team: state.team, state }),
+      db,
+      source: 'fixed',
+      verified: true,
+      fixedScript: true,
+    })
+  }, [result, baseline, simulation.members, conditionsKey, findChar, isStale, state, db])
+
+  const dualDiff = useMemo(() => {
+    if (!baseline || !freshResult || !currentSnapshot || !fixedSnapshot || !(baseline.dps > 0)) return null
+    return {
+      fixedPct: fixedSnapshot.dps / baseline.dps - 1,
+      bestPct: currentSnapshot.dps / baseline.dps - 1,
+      sameAsFixed: Boolean(freshResult.fixed?.sameAsBest),
+    }
+  }, [baseline, freshResult, currentSnapshot, fixedSnapshot])
 
   const changesSinceBaseline = useMemo(() => {
     const builds = baseline?.builds && buildSummariesFromState(state.team, members, db)
@@ -203,8 +233,9 @@ export function CalculatorApp(props: CalculatorProps) {
     change(structuredClone(baseline.state), false, t('compare.toastLoadedA'))
   }
   function swapWithBaseline() {
-    updateBaseline(currentSnapshot)
-    change(structuredClone(baseline.state), true, t('compare.toastSwapped'))
+    const nextBase = currentSnapshot
+    updateBaseline(nextBase)
+    show(commit(teams, structuredClone(baseline.state)), true, t('compare.toastSwapped'), 'undo', nextBase)
   }
   async function compareWithSameScript() {
     if (!(await simulation.runScriptOf(baseline, state, t('compare.fixedCompare')))) return
@@ -328,6 +359,7 @@ export function CalculatorApp(props: CalculatorProps) {
           <CompareBar
             baseline={baseline}
             changes={changesSinceBaseline}
+            dualDiff={dualDiff}
             running={simulation.status === 'running'}
             retesting={simulation.retesting}
             isStale={isStale}
@@ -371,6 +403,7 @@ export function CalculatorApp(props: CalculatorProps) {
                 chars={simulation.members}
                 baseline={baseline}
                 currentSnapshot={currentSnapshot}
+                fixedSnapshot={fixedSnapshot}
                 onToggleBaseline={() => {
                   if (baseline) unpinBaseline()
                   else pinBaseline(t('toast.pinnedBaseline', { name: currentSnapshot.names }))

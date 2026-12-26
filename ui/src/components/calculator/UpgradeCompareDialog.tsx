@@ -172,7 +172,7 @@ export function UpgradeCompareDialog({
     setRows([])
 
     const fixedScript = effectiveMode === 'fixed' ? currentResult?.best?.script : null
-    const sharedSeed = currentResult?.optimization?.firstSeed
+    const sharedSeed = currentResult?.optimization?.evalSeed ?? currentResult?.optimization?.firstSeed
     const collected: EvaluatedRow[] = []
     let baseSnap: CompareSnapshot | null = null
 

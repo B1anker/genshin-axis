@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CompareSnapshot } from '@lib/compare.ts'
+import { buildBaselineRotationRequest, type CompareSnapshot } from '@lib/compare.ts'
+import { freshSeedAvoiding } from '@lib/simulation/seed.ts'
 import type { EngineClient } from '@/engine/client'
 import { isLastSimCompatible, simulationVersion } from '@/lib/results'
 import { readSession, writeSession } from '@/lib/storage'
@@ -9,6 +10,7 @@ type Status = 'idle' | 'running' | 'dirty' | 'error'
 interface Options {
   client: EngineClient
   state: any
+  baseline?: CompareSnapshot | null
   /** Characters behind a team, kept with its result so a stale report stays readable. */
   membersOf: (state: any) => any[]
   buildId: string
@@ -26,8 +28,68 @@ const retestIterations = 160
 export const isResultOf = (pack: { stateKey: string } | null, state: any) =>
   !!pack && pack.stateKey === JSON.stringify(state)
 
+/** Reserved seed intervals to avoid when drawing a fresh paired 160-trial verification seed. */
+function reservedSeedRanges(baseline: CompareSnapshot, currentResult: any) {
+  const ranges: { start: number | string; count: number }[] = []
+  const add = (start: number | string | undefined, count: number | undefined) => {
+    if (start != null && Number.isFinite(count) && (count ?? 0) > 0) ranges.push({ start, count: count! })
+  }
+  add(baseline.firstSeed, (baseline.iterations ?? 48) + 5)
+  add(baseline.evalSeed, baseline.retestIterations ?? baseline.iterations ?? 160)
+  const opt = currentResult?.optimization
+  add(opt?.firstSeed, (opt?.searchIterations ?? currentResult?.best?.iterations ?? 48) + 5)
+  add(opt?.evalSeed, opt?.retestIterations ?? currentResult?.best?.iterations ?? 160)
+  return ranges
+}
+
+/** Builds paired 160-trial retest requests sharing one fresh seed outside all prior search/retest ranges. */
+export function buildPairedRetestRequests(baseline: CompareSnapshot, currentState: any, currentResult: any) {
+  const { script, driver, title, order } = currentResult.best
+  const verifySeed = freshSeedAvoiding(retestIterations, reservedSeedRanges(baseline, currentResult))
+  const input = (team: any) => {
+    const { firstSeed: _firstSeed, baselineRotation: _baselineRotation, ...rest } = team
+    return { ...rest, iterations: retestIterations, firstSeed: verifySeed }
+  }
+  const existingFixed =
+    currentResult.fixed && baseline.script && currentResult.fixed.baselineScript === baseline.script.trim()
+      ? currentResult.fixed
+      : null
+  const needsSeparateFixed = Boolean(existingFixed && !existingFixed.sameAsBest && existingFixed.script)
+  return {
+    verifySeed,
+    existingFixed,
+    needsSeparateFixed,
+    beforeRequest: {
+      input: input(baseline.state),
+      script: baseline.script,
+      driver: baseline.driver,
+      order: baseline.order,
+      title: baseline.rotationTitle,
+      verified: true,
+    },
+    afterRequest: {
+      input: input(currentState),
+      script,
+      driver,
+      title,
+      order,
+      verified: true,
+    },
+    fixedRequest: needsSeparateFixed
+      ? {
+          input: input(currentState),
+          script: existingFixed.script,
+          driver: existingFixed.driver,
+          order: existingFixed.order,
+          title: existingFixed.title,
+          verified: true,
+        }
+      : null,
+  }
+}
+
 export function useSimulation(options: Options) {
-  const { client, state, membersOf, buildId, startLabel, onLoad, onSearched } = options
+  const { client, state, baseline = null, membersOf, buildId, startLabel, onLoad, onSearched } = options
   const [pack, setPack] = useState<{ result: any; members: any[]; stateKey: string } | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
@@ -73,10 +135,13 @@ export function useSimulation(options: Options) {
     setProgress({ stage, label, done: 0, total: 1, bestDps: null, elapsedMs: 0 })
   }
 
-  async function run(target: any) {
+  async function run(target: any, baselineOverride?: CompareSnapshot | null) {
     begin('start', startLabel)
+    const activeBaseline = baselineOverride !== undefined ? baselineOverride : baseline
+    const baselineRotation = buildBaselineRotationRequest(activeBaseline, target, buildId)
+    const payload = baselineRotation ? { ...target, baselineRotation } : target
     const result = await only((signal) =>
-      client.simulate(target, signal, (ev) => {
+      client.simulate(payload, signal, (ev) => {
         if (!signal.aborted) setProgress(ev)
       }),
     )
@@ -96,44 +161,68 @@ export function useSimulation(options: Options) {
   /** Runs `target` with the baseline's own script and seed, so only the builds differ. Returns whether it finished. */
   async function runScriptOf(baseline: CompareSnapshot, target: any, label: string) {
     begin('evaluate', label)
-    const { script, driver, rotationTitle: title, firstSeed } = baseline
+    const { script, driver, order, rotationTitle: title } = baseline
+    const sharedSeed = baseline.evalSeed ?? baseline.firstSeed
     const iterations = Math.min(160, Math.max(target.iterations ?? 48, baseline.iterations ?? 0))
-    const input = { ...target, iterations, ...(firstSeed != null ? { firstSeed } : {}) }
-    const result = await only((signal) => client.evaluate({ input, script, driver, title, verified: true }, signal))
+    const input = { ...target, iterations, ...(sharedSeed != null ? { firstSeed: sharedSeed } : {}) }
+    const result = await only((signal) =>
+      client.evaluate({ input, script, driver, order, title, verified: true }, signal),
+    )
     if (result) show(result, target)
     return !!result
   }
 
   /**
-   * Repeats both final scripts with fresh seeds. A search reports the best of
-   * many candidates, which flatters it. Returns the baseline's new result.
+   * Repeats both final scripts with one shared fresh seed (CRN paired 160-trial
+   * verification). If a dual-metric `fixed` rotation is also present and differs
+   * from `best`, re-evaluates it on the same seed so both metrics stay aligned.
    */
   async function retest(baseline: CompareSnapshot) {
-    const { script, driver, title, order } = pack.result.best
-    const input = (team: any) => {
-      const { firstSeed: _firstSeed, ...rest } = team
-      return { ...rest, iterations: retestIterations }
-    }
+    const { verifySeed, existingFixed, needsSeparateFixed, beforeRequest, afterRequest, fixedRequest } =
+      buildPairedRetestRequests(baseline, state, pack.result)
     setRetesting(true)
-    const results = await only((signal) =>
-      Promise.all([
-        client.evaluate(
-          {
-            input: input(baseline.state),
-            script: baseline.script,
-            driver: baseline.driver,
-            title: baseline.rotationTitle,
-            verified: true,
-          },
-          signal,
-        ),
-        client.evaluate({ input: input(state), script, driver, title, order, verified: true }, signal),
-      ]),
-    )
+    const results = await only((signal) => {
+      const tasks: Promise<any>[] = [client.evaluate(beforeRequest, signal), client.evaluate(afterRequest, signal)]
+      if (fixedRequest) tasks.push(client.evaluate(fixedRequest, signal))
+      return Promise.all(tasks)
+    })
     setRetesting(false)
     if (!results) return
-    const [before, after] = results
-    show({ ...after, fixedScript: pack.result.fixedScript }, state)
+    const [before, after, fixedAfter] = results
+    let updatedFixed: any
+    if (existingFixed) {
+      if (needsSeparateFixed && fixedAfter) {
+        updatedFixed = {
+          ...fixedAfter.best,
+          config: fixedAfter.config,
+          sample: fixedAfter.sample,
+          baselineScript: existingFixed.baselineScript,
+          sameAsBest: false,
+          ...(existingFixed.sanitized ? { sanitized: existingFixed.sanitized } : {}),
+          evalSeed: String(verifySeed),
+          reusedEvalSeed: true,
+        }
+      } else {
+        updatedFixed = {
+          ...after.best,
+          config: after.config,
+          sample: after.sample,
+          baselineScript: existingFixed.baselineScript,
+          sameAsBest: true,
+          ...(existingFixed.sanitized ? { sanitized: existingFixed.sanitized } : {}),
+          evalSeed: String(verifySeed),
+          reusedEvalSeed: true,
+        }
+      }
+    }
+    show(
+      {
+        ...after,
+        fixedScript: pack.result.fixedScript,
+        ...(updatedFixed ? { fixed: updatedFixed } : {}),
+      },
+      state,
+    )
     return before
   }
 
