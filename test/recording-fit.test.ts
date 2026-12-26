@@ -93,16 +93,36 @@ describe('录像回放的零件', () => {
     assert.ok(costs.get('odette') < 0.4 && costs.get('danica') === 0.35)
   })
   test('队伍文件去掉自带手法，并让录像里放出的爆发不受能量限制', () => {
-    const chars = ['danica', 'odette', 'anastasya', 'vodyanitsa'].map((id) => id + ' char lvl=90/90;').join('\n')
-    const { ids, base } = loadTeam(
-      `options swap_delay=6 duration=74;\n${chars}\nactive danica;\nwhile 1 { danica attack; }`,
-      false,
-    )
-    assert.deepEqual(ids, ['danica', 'odette', 'anastasya', 'vodyanitsa'])
+    const all = ['danica', 'odette', 'anastasya', 'vodyanitsa']
+    const chars = all.map((id) => id + ' char lvl=90/90;').join('\n')
+    const pick = loadTeam(`options swap_delay=6 duration=74;\n${chars}\nactive danica;\nwhile 1 { danica attack; }`)
+    const { ids, base } = pick([{ id: 'odette', name: '奥黛塔' }])
+    assert.deepEqual(ids, all)
     assert.match(base, /^options ignore_burst_energy=true swap_delay=6 duration=74;/)
     assert.doesNotMatch(base, /active|attack/)
-    assert.throws(() => loadTeam('hello', false), /axis-team\.txt/)
+    assert.throws(() => pick([{ id: 'amber', name: '安柏' }]), /没有 安柏/)
     assert.throws(() => engine('没有这个文件.txt'), /找不到队伍文件 没有这个文件\.txt/)
+  })
+  test('全角色配装按录像里的队伍栏选人和排序', () => {
+    const block = (name: string) =>
+      [`${name} [Lv. 90, ☆5, C0] [Lv. 1, Lv. 9, Lv. 9]`, '====='].map((l) => '// ' + l).join('\n')
+    const party = [
+      { id: 'vodyanitsa', name: '沃雅妮莎' },
+      { id: 'danica', name: '达妮卡' },
+      { id: 'odette', name: '奥黛塔' },
+      { id: 'anastasya', name: '安娜丝塔夏' },
+    ]
+    const pick = loadTeam(['达妮卡', '安柏', '奥黛塔', '安娜丝塔夏', '沃雅妮莎'].map(block).join('\n'), 105)
+    const { ids, base, notes } = pick(party)
+    assert.deepEqual(ids, ['vodyanitsa', 'danica', 'odette', 'anastasya'])
+    assert.deepEqual(
+      [...base.matchAll(/^(\w+) char /gm)].map((m) => m[1]),
+      ids,
+    )
+    assert.match(base, /^options ignore_burst_energy=true .*\btarget lvl=105 /ms)
+    assert.ok(notes.some((n) => n.startsWith('达妮卡：')))
+    assert.throws(() => pick([...party.slice(1), { id: 'xiao', name: '魈' }]), /没有 魈/)
+    assert.throws(() => pick(party.slice(1)), /只认出 3 名角色/)
   })
 })
 
@@ -170,8 +190,8 @@ test('六命冰神原片第一轮：普攻和每击来源与标注一致', async
     .map((l) => l.split('\t'))
     .map((r) => ({ time: +r[0], id: r[1], element: r[2], damage: +r[3] }))
   const field = readHud(parseFrames(read('hud.jsonl.gz')).hud, knownNames(), start, start + until)
-  const { ids, simulate } = engine(fileURLToPath(new URL('../../../public/recording-team.json', dir)))
-  assert.deepEqual(ids, ['danica', 'odette', 'anastasya', 'vodyanitsa'])
+  const team = engine(fileURLToPath(new URL('../../../public/recording-team.json', dir)))
+  const { simulate } = team(field.party.map((name) => ({ id: knownNames().get(name), name })))
   const result = await fit(log, field.stretches, field.casts, start, log.at(-1).time, simulate)
   const { hits, attacks } = explain(log, result)
   assert.deepEqual(result.dropped, [])

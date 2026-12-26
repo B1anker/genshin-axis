@@ -100,16 +100,26 @@ function printField({ party, stretches, casts }: ReturnType<typeof readHud>, sta
     )
 }
 
-async function printFit(run: Run, field: ReturnType<typeof readHud>, replay: ReturnType<typeof engine>, dir: string) {
-  const stray = field.stretches.find((s) => !replay.ids.includes(s.id))
-  if (stray) throw Error(`队伍文件里没有 ${stray.name ?? `第 ${stray.slot} 位`}，请核对 --team`)
+async function printFit(
+  run: Run,
+  field: ReturnType<typeof readHud>,
+  known: Map<string, string>,
+  replay: ReturnType<typeof engine>,
+  dir: string,
+) {
+  const party = field.party.flatMap((name, i) => {
+    const id = known.get(name) ?? field.stretches.find((s) => s.slot === i + 1)?.id
+    return id ? [{ id, name: name ?? id }] : []
+  })
+  const { simulate, notes } = replay(party)
+  for (const note of notes) console.log('配装 ' + note)
   const log = run.hits.flatMap((h) =>
     h.time !== null && h.damage !== null && h.id
       ? { time: h.time, id: h.id, element: h.element, damage: h.damage }
       : [],
   )
   console.log('\n正在用引擎回放，找出普攻和每击的来源…')
-  const result = await fit(log, field.stretches, field.casts, run.start, log.at(-1).time, replay.simulate)
+  const result = await fit(log, field.stretches, field.casts, run.start, log.at(-1).time, simulate)
   const { hits, attacks } = explain(log, result)
   writeFileSync(join(dir, 'attacks.tsv'), attacksTsv(log, attacks))
   writeFileSync(join(dir, 'skills.tsv'), skillsTsv(log, hits))
@@ -140,6 +150,7 @@ async function main() {
       rows: { type: 'string', default: '10' },
       roi: { type: 'string' },
       team: { type: 'string' },
+      'enemy-level': { type: 'string' },
       'no-hud': { type: 'boolean', default: false },
       run: { type: 'string' },
       name: { type: 'string', multiple: true },
@@ -152,7 +163,8 @@ async function main() {
   if (!existsSync(input)) throw Error('找不到文件 ' + input)
   if (values.team && values['no-hud']) throw Error('--team 需要站场与施放，不能和 --no-hud 一起用')
   // Read the gear first: recognition takes minutes, and a bad path should not.
-  const replay = values.team ? engine(values.team) : null
+  const enemyLevel = values['enemy-level'] && amount(values['enemy-level'], '--enemy-level')
+  const replay = values.team ? engine(values.team, enemyLevel || undefined) : null
   const known = knownNames(values.name)
   const total = values.total && amount(values.total, '--total')
   const actorTotals = (values['actor-total'] ?? []).map((t) => {
@@ -218,7 +230,7 @@ async function main() {
   if (field?.stretches.length) printField(field, run.start)
   else if (field) console.log('\n没有认出队伍栏，未输出站场与施放。支持的界面见 docs/recording-log.md')
   if (replay) {
-    if (field?.stretches.length) await printFit(run, field, replay, dir)
+    if (field?.stretches.length) await printFit(run, field, known, replay, dir)
     else console.log('\n没有站场与施放，无法回放。未输出普攻和来源')
   }
   console.log('\n已写入 ' + dir)
