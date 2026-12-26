@@ -16,9 +16,14 @@ use crate::common::*;
 pub struct ColumbinaKit;
 
 const ATTACK_HITMARKS: [i32; 3] = [23, 20, 41];
+// N2 has left the caster before its impact. Swapping after launch
+// keeps the hit but evaluates on-field bonuses at contact.
+const N2_SWAP: i32 = 10;
 const ATTACK_RADIUS: [f64; 3] = [1.0, 1.0, 2.5];
 const CHARGE_HITMARK: i32 = 57;
 const VERDANT_DEW_FRAME: i32 = 43;
+// The short N1 animation ends at 36f, but a charge at 40f still chains.
+const NORMAL_CHARGE_WINDOW: i32 = 40;
 const CHARGE_HITMARK_BLOOM: [i32; 3] = [50, 58, 80];
 
 const SKILL_HITMARK: i32 = 21;
@@ -26,14 +31,25 @@ const PARTICLE_ICD_KEY: &str = "columbina-particle-icd";
 const SKILL_KEY: &str = "columbina-skill";
 const GRAVITY_KEY: &str = "columbina-gravity";
 const GRAVITY_MAX: f64 = 60.0;
-const SKILL_LB_TRAVEL: i32 = 20;
-const SKILL_HITMARKS_LB: [i32; 5] = [51, 56, 62, 71, 82];
+// The observed C2 cadence is ~4.39 s across sustained Lunar-Bloom and
+// Lunar-Crystallize. Use the same 117-frame period as the skill's pulses.
+const GRAVITY_WINDOW: i32 = 117;
+const GRAVITY_TICKS: i32 = 40;
+const GRAVITY_PER_WINDOW: f64 = 20.0;
+// Estimate the effective overlap from gaps between lunar hits. A single
+// trigger still gives exactly 20 base Gravity, including on multi-target hits.
+const GRAVITY_REFRESH: i32 = 126;
+// Contact offsets measured from a natural discharge and a C1 skill hit.
+// These include projectile flight. Stats are read on contact.
+const SKILL_HITMARKS_LB: [i32; 5] = [63, 68, 74, 77, 94];
+const C1_HITMARKS_LB: [i32; 5] = [72, 77, 83, 87, 103];
 
 const BURST_KEY: &str = "columbina-q";
 const BURST_BUFF_KEY: &str = "columbina-q-buff";
 const WITHIN_TIMER: i32 = 72;
 const BURST_DUR: i32 = 1200;
-const BURST_HITMARK: i32 = 110;
+const BURST_HITMARK: i32 = 114;
+// The domain can already buff an Interference during the cast animation.
 const BURST_FIELD: i32 = 86;
 
 const LUNAR_BONUS_KEY: &str = "columbina-lunar-bonus";
@@ -60,6 +76,7 @@ static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     a[0][Action::Attack as usize] = 24;
     a[0][Action::Charge as usize] = 24;
     a[1] = init_normal_cancel_slice(20, 37);
+    a[1][Action::Swap as usize] = N2_SWAP;
     a[1][Action::Attack as usize] = 20;
     a[1][Action::Charge as usize] = 33;
     a[2] = init_normal_cancel_slice(41, 76);
@@ -123,14 +140,31 @@ fn clear_gravity(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "grav_2", 0.0);
 }
 
-fn gravity_accum(sim: &mut Sim, idx: usize) {
-    if !sim.mod_active(idx, GRAVITY_KEY) || !sim.mod_active(idx, SKILL_KEY) {
-        sim.set_var(idx, "grav_task", 0.0);
+fn refresh_gravity(sim: &mut Sim, idx: usize, reaction: i32) {
+    if !sim.mod_active(idx, SKILL_KEY) {
         return;
     }
-    sim.set_var(idx, "grav_task", 1.0);
+    // A new accumulation window credits its first tick immediately.
+    sim.set_var(idx, "grav_last", reaction as f64);
+    if !sim.mod_active(idx, GRAVITY_KEY) {
+        // The last task of a previous window may still be queued.
+        sim.set_var(idx, "grav_start", sim.f as f64);
+        sim.add_status(idx, GRAVITY_KEY, GRAVITY_WINDOW, false);
+        gravity_accum(sim, idx, sim.f, 0);
+    } else if sim.ivar(idx, "grav_start") != sim.f {
+        sim.add_status(idx, GRAVITY_KEY, GRAVITY_REFRESH, false);
+    }
+}
+
+fn gravity_accum(sim: &mut Sim, idx: usize, start: i32, tick: i32) {
+    if sim.ivar(idx, "grav_start") != start {
+        return;
+    }
+    if !sim.mod_active(idx, GRAVITY_KEY) || !sim.mod_active(idx, SKILL_KEY) {
+        return;
+    }
     let rate = if sim.chars[idx].cons >= 2 { 0.34 } else { 0.0 };
-    let amt = 0.5 * (1.0 + rate);
+    let amt = GRAVITY_PER_WINDOW / GRAVITY_TICKS as f64 * (1.0 + rate);
     match sim.ivar(idx, "grav_last") {
         1 => sim.add_var(idx, "grav_0", amt),
         2 => sim.add_var(idx, "grav_1", amt),
@@ -140,7 +174,11 @@ fn gravity_accum(sim: &mut Sim, idx: usize) {
     if total_gravity(sim, idx) >= GRAVITY_MAX {
         gravity_tick(sim, idx, true);
     }
-    sim.queue_char_task(idx, Box::new(move |sim| gravity_accum(sim, idx)), 3);
+    // Round each offset from the start of the window; refresh only its expiry.
+    let offset = |n| (n * GRAVITY_WINDOW + GRAVITY_TICKS - 1) / GRAVITY_TICKS;
+    let delay = offset(tick + 1) - offset(tick);
+    let next = (tick + 1) % GRAVITY_TICKS;
+    sim.queue_char_task(idx, Box::new(move |sim| gravity_accum(sim, idx, start, next)), delay);
 }
 
 fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
@@ -174,10 +212,10 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
         clear_gravity(sim, idx);
     }
     let talent = char_talent(sim, idx, 1);
-    let (mult, atk_tag, elem, abil, radius, travel, delays): (f64, i32, Element, &str, f64, i32, &[i32]) = match max_r {
-        0 => (T::SKILLLC[talent], tag::DIRECT_LUNAR_CHARGED, Element::Electro, "Gravity Interference (Lunar-Charged)", 6.0, 0, &[43]),
-        1 => (T::SKILLLB[talent], tag::DIRECT_LUNAR_BLOOM, Element::Dendro, "Gravity Interference (Lunar-Bloom)", 0.5, SKILL_LB_TRAVEL, &SKILL_HITMARKS_LB),
-        _ => (T::SKILLLCR[talent], tag::DIRECT_LUNAR_CRYSTALLIZE, Element::Geo, "Gravity Interference (Lunar-Crystallize)", 6.0, 0, &[43]),
+    let (mult, atk_tag, elem, abil, radius, delays): (f64, i32, Element, &str, f64, &[i32]) = match max_r {
+        0 => (T::SKILLLC[talent], tag::DIRECT_LUNAR_CHARGED, Element::Electro, "Gravity Interference (Lunar-Charged)", 6.0, &[43]),
+        1 => (T::SKILLLB[talent], tag::DIRECT_LUNAR_BLOOM, Element::Dendro, "Gravity Interference (Lunar-Bloom)", 0.5, if do_clear { &SKILL_HITMARKS_LB } else { &C1_HITMARKS_LB }),
+        _ => (T::SKILLLCR[talent], tag::DIRECT_LUNAR_CRYSTALLIZE, Element::Geo, "Gravity Interference (Lunar-Crystallize)", 6.0, &[43]),
     };
 
     // A1
@@ -204,8 +242,8 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
         );
     }
 
-    // C1 on gravity tick
-    if sim.chars[idx].cons >= 1 {
+    // Ascendant Gleam gates the extra effects, not the free Interference on cast.
+    if sim.chars[idx].cons >= 1 && sim.get_moonsign_level() >= 2 {
         match max_r {
             0 => {
                 let active = sim.active;
@@ -213,7 +251,11 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
             }
             2 => {
                 let hp = 0.12 * sim.char_max_hp(idx);
-                sim.add_shield(idx, shield_type::COLUMBINA_C1, "Rainsea Shield", idx as i32, hp, 480, Element::Hydro);
+                // Resolve already queued damage before granting the active character
+                // a shield. The skill that created it cannot retroactively shred RES.
+                sim.add_task(Box::new(move |sim| {
+                    sim.add_shield(idx, shield_type::COLUMBINA_C1, "Rainsea Shield", -1, hp, 480, Element::Hydro);
+                }), 0);
             }
             _ => {}
         }
@@ -301,21 +343,30 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
     ai.use_hp = true;
     ai.ignore_def_percent = 1.0;
     ai.mult = mult;
+    // C4 refunds once per Interference. Its bonus covers every sigil of
+    // the same volley and has a separate cooldown from the refund.
+    if sim.chars[idx].cons >= 4 {
+        sim.add_energy(idx, C4_KEY, 4.0);
+        if !sim.mod_active(idx, C4_ICD_KEY) {
+            sim.add_status(idx, C4_ICD_KEY, 900, true);
+            let factor = if max_r == 1 { 0.025 } else { 0.125 };
+            ai.flat_dmg = factor * sim.char_max_hp(idx);
+        }
+    }
     for &delay in delays {
         let mut a = ai.clone();
         let p = ap.clone();
+        // The cast-triggered Geo strike retains its on-field stats across
+        // a swap between the skill hit and the delayed impact.
+        let cast_snap = (!do_clear && max_r == 2).then(|| snap_for(sim, idx, &mut a));
         sim.queue_char_task(
             idx,
             Box::new(move |sim: &mut Sim| {
-                if sim.chars[idx].cons >= 4 {
-                    sim.add_energy(idx, C4_KEY, 4.0);
-                    if !sim.mod_active(idx, C4_ICD_KEY) {
-                        sim.add_status(idx, C4_ICD_KEY, 900, true);
-                        let factor = if max_r == 1 { 0.025 } else { 0.125 };
-                        a.flat_dmg = factor * sim.char_max_hp(idx);
-                    }
+                if let Some(snap) = cast_snap {
+                    sim.queue_attack_with_snap(a, snap, p, 0, Vec::new());
+                } else {
+                    sim.queue_attack(a, p, 0, 0, Vec::new());
                 }
-                sim.queue_attack(a, p, 0, travel, Vec::new());
             }),
             delay,
         );
@@ -329,7 +380,8 @@ fn particle_cb(idx: usize) -> AttackCallback {
         }
         sim.add_status(idx, PARTICLE_ICD_KEY, 180, false);
         let cnt = if sim.rng.float64() < 0.67 { 1.0 } else { 2.0 };
-        let delay = sim.chars[idx].particle_delay;
+        // Close-range delay from a ripple hit to the energy gauge rising.
+        let delay = sim.chars[idx].skill_particle_delay(64);
         sim.queue_particle("columbina", cnt, Element::Hydro, delay);
     }))
 }
@@ -375,38 +427,17 @@ impl CharacterKit for ColumbinaKit {
             (EV_LUNAR_BLOOM, 2, "columbina-gravity-lb"),
             (EV_LUNAR_CRYSTALLIZE, 3, "columbina-gravity-lcr"),
         ] {
-            sim.subscribe(ev_id, key, move |sim, _ev| {
-                if !sim.mod_active(idx, SKILL_KEY) {
-                    return;
-                }
-                sim.set_var(idx, "grav_last", r_id as f64);
-                sim.add_status(idx, GRAVITY_KEY, 120, false);
-                if sim.ivar(idx, "grav_task") == 0 {
-                    gravity_accum(sim, idx);
-                }
-            });
+            sim.subscribe(ev_id, key, move |sim, _ev| refresh_gravity(sim, idx, r_id));
         }
         sim.subscribe(EV_ENEMY_DAMAGE, "columbina-gravity-on-dmg", move |sim, ev| {
-            let atag = match ev {
-                Event::EnemyDamage { attack_tag, .. } => *attack_tag,
-                _ => return,
-            };
-            if !tag::is_lunar(atag) || !sim.mod_active(idx, SKILL_KEY) {
-                return;
-            }
-            sim.add_status(idx, GRAVITY_KEY, 120, false);
-            if sim.ivar(idx, "grav_task") == 0 {
-                gravity_accum(sim, idx);
-            }
-            let r_id = match atag {
+            let Event::EnemyDamage { attack_tag, .. } = ev else { return };
+            let r_id = match *attack_tag {
                 tag::DIRECT_LUNAR_CHARGED | tag::REACTION_LUNAR_CHARGE => 1,
                 tag::DIRECT_LUNAR_BLOOM => 2,
                 tag::DIRECT_LUNAR_CRYSTALLIZE | tag::REACTION_LUNAR_CRYSTALLIZE => 3,
-                _ => 0,
+                _ => return,
             };
-            if r_id > 0 {
-                sim.set_var(idx, "grav_last", r_id as f64);
-            }
+            refresh_gravity(sim, idx, r_id);
         });
 
         // A4
@@ -528,7 +559,7 @@ impl CharacterKit for ColumbinaKit {
 
     fn condition(&mut self, sim: &Sim, idx: usize, fields: &[String]) -> Option<Result<f64, String>> {
         match fields.first().map(|s| s.as_str()) {
-            Some("gravity") => Some(Ok(total_gravity(sim, idx))),
+            Some("gravity") => Some(Ok(if sim.mod_active(idx, SKILL_KEY) { total_gravity(sim, idx) } else { 0.0 })),
             Some("a1-stacks") => {
                 if !sim.mod_active(idx, A1_KEY) {
                     Some(Ok(0.0))
@@ -579,7 +610,7 @@ impl CharacterKit for ColumbinaKit {
                 let info = ActionInfo {
                     frames: Frames::NormalWindup { table: &ATTACK_FRAMES, row: nc, atk_spd, windup },
                     animation_length: ATTACK_FRAMES[nc][INVALID] + windup,
-                    can_queue_after: d,
+                    can_queue_after: if nc == 1 { N2_SWAP } else { d },
                     state: AnimState::NormalAttack,
                     queued: Vec::new(),
                     paused_char: None,
@@ -592,6 +623,9 @@ impl CharacterKit for ColumbinaKit {
                     let windup = match sim.anim_state {
                         AnimState::ChargeAttack => 3,
                         AnimState::NormalAttack => -5,
+                        AnimState::Idle if sim.last_action.char_idx == idx
+                            && sim.last_action.kind == Action::Attack
+                            && sim.f - sim.last_action.used_at <= NORMAL_CHARGE_WINDOW => -5,
                         _ => 12,
                     };
                     let talent = char_talent(sim, idx, 0);
@@ -623,6 +657,8 @@ impl CharacterKit for ColumbinaKit {
                 let windup = match sim.anim_state {
                     AnimState::ChargeAttack => 3,
                     AnimState::NormalAttack => -2,
+                    _ if sim.last_action.kind == Action::Dash && sim.last_action.char_idx == idx
+                        && sim.f - sim.last_action.used_at <= sim.dash_length(idx) + 2 => 3,
                     _ => 15,
                 };
                 let talent = char_talent(sim, idx, 0);
@@ -658,14 +694,18 @@ impl CharacterKit for ColumbinaKit {
                         ai.use_hp = true;
                         ai.mult = T::SKILL[talent];
                         let pat = sim.pat_circle_on_player(None, 6.0);
-                        sim.queue_attack(ai, pat, 0, 0, Vec::new());
                         if !sim.mod_active(idx, SKILL_KEY) {
                             clear_gravity(sim, idx);
+                            // The old tick task can have stopped before its
+                            // status expired. A new ripple must start its own.
+                            sim.delete_mod(idx, GRAVITY_KEY);
                             let src = sim.f;
                             sim.set_var(idx, "skill_src", src as f64);
                             sim.queue_char_task(idx, Box::new(move |sim| skill_tick_task(sim, idx, src)), 117);
                         }
+                        // The initial hit resolves immediately and can itself trigger a Lunar reaction.
                         sim.add_status(idx, SKILL_KEY, 1500, true);
+                        sim.queue_attack(ai, pat, 0, 0, Vec::new());
                         if sim.chars[idx].cons >= 1 && !sim.mod_active(idx, C1_ICD_KEY) {
                             gravity_tick(sim, idx, false);
                             sim.add_status(idx, C1_ICD_KEY, 900, true);
@@ -691,7 +731,8 @@ impl CharacterKit for ColumbinaKit {
                         sim.set_var(idx, "burst_src", src as f64);
                         sim.status_add(BURST_KEY, BURST_DUR);
                         let mut i = 0;
-                        while i <= BURST_DUR {
+                        // No fresh aura pulse at the instant the field expires.
+                        while i < BURST_DUR {
                             sim.add_task(
                                 Box::new(move |sim: &mut Sim| {
                                     if sim.ivar(idx, "burst_src") != src {

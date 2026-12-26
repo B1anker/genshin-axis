@@ -1,0 +1,433 @@
+video_frame	seconds	actor	ability	damage	tier	harmony_start
+202	0.45	nahida	All Schemes to Know (Press)	1299	normal	-
+231	1.5	nilou	Dance of Haftkarsvar	2487	crit	-
+232	1.53	nahida	Tri-Karma Purification	11284	crit	-
+242	1.89	nilou	Whirling Steps 0	1427	normal	-
+260	2.49	nilou	Whirling Steps 1	2950	crit	-
+283	3.27	nilou	Water Wheel	2215	normal	-
+305	4.05	nilou	bloom	22639	roll	-
+307	4.11	nahida	Tri-Karma Purification	12872	crit	-
+308	4.14	nilou	bloom	29755	roll	-
+314	4.38	columbina	Skill	23550	crit	-
+338	5.22	columbina	bloom	28252	roll	-
+348	5.61	columbina	Gravity Interference (Lunar-Bloom)	6494	normal	-
+351	5.7	columbina	Gravity Interference (Lunar-Bloom)	26385	crit	-
+352	5.76	columbina	Gravity Interference (Lunar-Bloom)	26385	crit	-
+356	5.85	columbina	Gravity Interference (Lunar-Bloom)	26385	crit	-
+364	6.15	columbina	Gravity Interference (Lunar-Bloom)	26385	crit	-
+364	6.15	nilou	bloom	29755	roll	-
+369	6.33	columbina	Skill (DoT)	15657	crit	-
+377	6.6	lauma	Hymn of Eternal Rest (Hold)	7109	crit	-
+378	6.6	lauma	Hymn of Eternal Rest (Hold) (Lunar-Bloom)	191317	crit	-
+378	6.66	nahida	Tri-Karma Purification	9372	normal	-
+386	7.02	lauma	Frostgrove Sanctuary	17161	crit	-
+393	7.29	lauma	Normal 0	675	crit	-
+400	7.53	lauma	bloom	50181	roll	-
+405	7.71	lauma	Normal 1	637	crit	-
+414	8.04	nilou	bloom	24897	roll	-
+416	8.1	nilou	bloom	38801	roll	-
+421	8.28	columbina	Skill (DoT)	17223	crit	-
+441	8.97	lauma	Frostgrove Sanctuary	6206	normal	-
+444	9.09	columbina	bloom	37287	roll	-
+450	9.3	columbina	Charge Attack	3872	crit	-
+451	9.3	nahida	Tri-Karma Purification	18763	crit	-
+465	9.81	columbina	Gravity Interference (Lunar-Bloom)	39525	crit	-
+468	9.9	columbina	Gravity Interference (Lunar-Bloom)	39525	crit	-
+470	9.99	columbina	Gravity Interference (Lunar-Bloom)	39525	crit	-
+471	10.02	columbina	Gravity Interference (Lunar-Bloom)	39525	crit	-
+475	10.14	nilou	bloom	38801	roll	-
+478	10.23	columbina	bloom	37287	roll	-
+479	10.23	columbina	Skill (DoT)	17223	crit	-
+482	10.35	columbina	Gravity Interference (Lunar-Bloom)	39525	crit	-
+499	10.95	lauma	Frostgrove Sanctuary	6206	normal	-
+504	11.13	columbina	bloom	37287	roll	-
+513	11.46	columbina	Moondew Cleanse	34703	crit	-
+517	11.63	columbina	Moondew Cleanse	34703	crit	-
+527	11.94	columbina	Moondew Cleanse	34703	crit	-
+534	12.18	columbina	Skill (DoT)	17223	crit	-
+536	12.24	nahida	Tri-Karma Purification	18763	crit	-
+553	12.84	columbina	Moondew Cleanse	34703	crit	-
+555	12.9	lauma	Frostgrove Sanctuary	6206	normal	-
+556	12.96	columbina	Moondew Cleanse	34703	crit	-
+560	13.11	columbina	bloom	37287	roll	-
+566	13.29	columbina	Moondew Cleanse	34703	crit	-
+592	14.16	columbina	Skill (DoT)	17223	crit	-
+593	14.19	columbina	Gravity Interference (Lunar-Bloom)	34236	crit	-
+594	14.25	columbina	Gravity Interference (Lunar-Bloom)	34236	crit	-
+597	14.4	columbina	Gravity Interference (Lunar-Bloom)	34236	crit	-
+599	14.46	columbina	Gravity Interference (Lunar-Bloom)	34236	crit	-
+606	14.7	columbina	Gravity Interference (Lunar-Bloom)	34236	crit	-
+607	14.76	columbina	Moondew Cleanse	34703	crit	-
+609	14.82	lauma	Frostgrove Sanctuary	16012	crit	-
+612	14.88	columbina	Moondew Cleanse	34703	crit	-
+614	15.0	columbina	bloom	37287	roll	-
+616	15.06	nahida	Tri-Karma Purification	18763	crit	-
+619	15.18	columbina	Moondew Cleanse	34703	crit	-
+642	15.96	columbina	Charge Attack	3872	crit	-
+646	16.08	columbina	Skill (DoT)	17223	crit	-
+666	16.77	columbina	bloom	37287	roll	-
+666	16.77	lauma	Frostgrove Sanctuary	6206	normal	-
+671	16.98	columbina	bloom	37287	roll	-
+685	17.46	columbina	Moondew Cleanse	34703	crit	-
+688	17.58	nilou	bloom	38801	roll	-
+689	17.61	columbina	Moondew Cleanse	34703	crit	-
+691	17.64	nahida	Tri-Karma Purification	18763	crit	-
+698	17.94	columbina	Moondew Cleanse	37386	crit	-
+702	18.03	columbina	Skill (DoT)	17223	crit	-
+718	18.57	columbina	Gravity Interference (Lunar-Bloom)	36882	crit	-
+720	18.66	columbina	Gravity Interference (Lunar-Bloom)	36882	crit	-
+722	18.72	columbina	Gravity Interference (Lunar-Bloom)	36882	crit	-
+724	18.78	lauma	Hymn of Hunting (Press)	5468	crit	-
+725	18.81	columbina	Gravity Interference (Lunar-Bloom)	36882	crit	-
+727	18.9	columbina	bloom	34424	roll	-
+732	19.08	columbina	Gravity Interference (Lunar-Bloom)	36882	crit	-
+739	19.32	lauma	Frostgrove Sanctuary	6651	normal	-
+743	19.47	nilou	bloom	38801	roll	-
+758	19.98	columbina	Skill (DoT)	17223	crit	-
+765	20.19	nilou	Dance of Haftkarsvar	2009	normal	-
+766	20.22	nahida	Tri-Karma Purification	18763	crit	-
+776	20.58	nilou	Whirling Steps 0	3341	crit	-
+781	20.76	columbina	bloom	34424	roll	-
+789	21.06	nilou	bloom	41145	roll	-
+792	21.15	nilou	Whirling Steps 1	2383	normal	-
+794	21.24	lauma	Frostgrove Sanctuary	6206	normal	-
+801	21.48	nilou	bloom	41145	roll	-
+814	21.93	columbina	Skill (DoT)	17223	crit	-
+815	21.96	nilou	Water Wheel	3046	normal	-
+839	22.77	columbina	bloom	34424	roll	-
+840	22.83	nahida	Tri-Karma Purification	20322	crit	-
+841	22.86	nilou	bloom	38801	roll	-
+845	22.95	columbina	Gravity Interference (Lunar-Bloom)	36704	crit	-
+846	22.98	nahida	All Schemes to Know (Press)	1786	normal	-
+847	23.07	columbina	Gravity Interference (Lunar-Bloom)	36704	crit	-
+850	23.16	columbina	Gravity Interference (Lunar-Bloom)	36704	crit	-
+900	23.19	columbina	Gravity Interference (Lunar-Bloom)	36704	crit	-
+900	23.22	lauma	Frostgrove Sanctuary	16012	crit	-
+900	23.46	columbina	Gravity Interference (Lunar-Bloom)	36704	crit	-
+900	23.76	nilou	bloom	38801	roll	-
+900	23.88	columbina	Skill (DoT)	17223	crit	-
+900	24.66	columbina	bloom	34424	roll	-
+908	25.2	lauma	Frostgrove Sanctuary	6206	normal	-
+927	25.83	columbina	Skill (DoT)	17223	crit	-
+928	25.86	nilou	bloom	38801	roll	-
+929	25.89	nahida	Tri-Karma Purification	18763	crit	-
+945	26.43	columbina	Skill	30766	crit	-
+999	27.48	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	27.6	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	27.66	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	27.75	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	27.78	columbina	Skill (DoT)	17223	crit	-
+999	27.81	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	27.84	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	27.84	nilou	bloom	38801	roll	-
+999	27.87	columbina	Gravity Interference (Lunar-Bloom)	42221	crit	-
+999	28.2	columbina	Gravity Interference (Lunar-Bloom)	45747	crit	-
+1005	28.47	columbina	Burst	59324	crit	-
+1006	28.51	nahida	Tri-Karma Purification	18763	crit	-
+1009	28.65	columbina	bloom	40779	roll	-
+1020	29.07	lauma	Frostgrove Sanctuary	7284	normal	-
+1028	29.34	columbina	bloom	34424	roll	-
+1040	29.73	columbina	Skill (DoT)	17223	crit	-
+1041	29.76	nilou	bloom	38801	roll	-
+1066	30.66	columbina	bloom	34424	roll	-
+1078	31.02	lauma	Frostgrove Sanctuary	7284	normal	-
+1094	31.56	lauma	Hymn of Eternal Rest (Hold)	7109	crit	-
+1094	31.56	lauma	Hymn of Eternal Rest (Hold) (Lunar-Bloom)	446342	crit	-
+1097	31.68	columbina	Skill (DoT)	17223	crit	-
+1098	31.71	columbina	Gravity Interference (Lunar-Bloom)	39881	crit	-
+1099	31.71	nahida	Tri-Karma Purification	18763	crit	-
+1099	31.74	nilou	bloom	38801	roll	-
+1148	31.83	columbina	Gravity Interference (Lunar-Bloom)	39881	crit	-
+1148	31.89	columbina	Gravity Interference (Lunar-Bloom)	39881	crit	-
+1148	31.95	columbina	Gravity Interference (Lunar-Bloom)	39881	crit	-
+1148	31.95	lauma	Frostgrove Sanctuary	7284	normal	-
+1148	32.22	columbina	Gravity Interference (Lunar-Bloom)	39881	crit	-
+1148	32.55	columbina	bloom	34424	roll	-
+1154	33.66	columbina	Skill (DoT)	17223	crit	-
+1156	33.75	nilou	bloom	65458	roll	-
+1160	33.9	lauma	Frostgrove Sanctuary	7284	normal	-
+1164	34.02	lauma	Normal 0	675	crit	-
+1177	34.47	lauma	Normal 1	247	normal	-
+1180	34.56	columbina	bloom	61081	roll	-
+1182	34.62	nahida	Tri-Karma Purification	9935	normal	-
+1210	35.58	columbina	Skill (DoT)	17223	crit	-
+1216	35.76	nilou	bloom	65578	roll	-
+1218	35.88	lauma	Frostgrove Sanctuary	6206	normal	-
+1225	36.12	columbina	Gravity Interference (Lunar-Bloom)	119559	crit	-
+1227	36.18	columbina	Gravity Interference (Lunar-Bloom)	119559	crit	-
+1230	36.3	columbina	Gravity Interference (Lunar-Bloom)	119559	crit	-
+1231	36.33	columbina	Gravity Interference (Lunar-Bloom)	119559	crit	-
+1235	36.45	columbina	bloom	55958	roll	-
+1240	36.63	columbina	Gravity Interference (Lunar-Bloom)	119559	crit	-
+1267	37.53	columbina	Skill (DoT)	17223	crit	-
+1268	37.59	nahida	Tri-Karma Purification	9935	normal	-
+1273	37.74	nilou	Normal 0	309	normal	-
+1273	37.74	nilou	bloom	65578	roll	-
+1275	37.77	lauma	Frostgrove Sanctuary	6206	normal	-
+1284	38.13	nilou	Normal 1	279	normal	-
+1289	38.34	columbina	bloom	55958	roll	-
+1297	38.61	nilou	Dance of Haftkarsvar	3420	crit	-
+1308	39.0	nilou	Whirling Steps 0	1963	normal	-
+1321	39.45	nilou	bloom	65578	roll	-
+1322	39.45	columbina	Skill (DoT)	17223	crit	-
+1326	39.63	nilou	Whirling Steps 1	2383	normal	-
+1330	39.75	lauma	Frostgrove Sanctuary	6206	normal	-
+1335	39.96	nilou	bloom	65578	roll	-
+1348	40.35	columbina	bloom	55958	roll	-
+1349	40.38	nahida	Tri-Karma Purification	18763	crit	-
+1350	40.41	nilou	Water Wheel	5185	crit	-
+1351	40.5	columbina	Gravity Interference (Lunar-Bloom)	120086	crit	-
+1353	40.59	columbina	Gravity Interference (Lunar-Bloom)	120086	crit	-
+1357	40.71	columbina	Gravity Interference (Lunar-Bloom)	120086	crit	-
+1358	40.74	columbina	Gravity Interference (Lunar-Bloom)	120086	crit	-
+1365	41.01	columbina	Gravity Interference (Lunar-Bloom)	120086	crit	-
+1372	41.22	nilou	bloom	60335	roll	-
+1377	41.4	columbina	Skill (DoT)	17223	crit	-
+1381	41.52	nahida	All Schemes to Know (Press)	3374	crit	-
+1385	41.7	lauma	Frostgrove Sanctuary	6206	normal	-
+1386	41.73	nilou	bloom	60335	roll	-
+1405	42.33	nahida	bloom	67687	roll	-
+1405	42.33	nilou	bloom	60335	roll	-
+1436	43.38	columbina	Skill (DoT)	17223	crit	-
+1437	43.44	nahida	Tri-Karma Purification	18763	crit	-
+1442	43.65	lauma	Frostgrove Sanctuary	6206	normal	-
+1451	43.92	columbina	Skill	30766	crit	-
+1460	44.22	nilou	bloom	60335	roll	-
+1461	44.22	columbina	bloom	62312	roll	-
+1478	44.85	columbina	bloom	62312	roll	-
+1479	44.88	columbina	Gravity Interference (Lunar-Bloom)	125425	crit	-
+1481	44.97	columbina	Gravity Interference (Lunar-Bloom)	125425	crit	-
+1483	45.06	columbina	Gravity Interference (Lunar-Bloom)	125425	crit	-
+1485	45.12	columbina	Gravity Interference (Lunar-Bloom)	120136	crit	-
+1485	45.15	columbina	Gravity Interference (Lunar-Bloom)	120136	crit	-
+1487	45.21	columbina	Gravity Interference (Lunar-Bloom)	120136	crit	-
+1490	45.3	columbina	Moondew Cleanse	120688	crit	-
+1491	45.33	columbina	Gravity Interference (Lunar-Bloom)	120136	crit	-
+1492	45.33	columbina	Skill (DoT)	17223	crit	-
+1493	45.36	columbina	Gravity Interference (Lunar-Bloom)	120136	crit	-
+1494	45.39	columbina	Gravity Interference (Lunar-Bloom)	120136	crit	-
+1495	45.45	columbina	Moondew Cleanse	41010	crit	-
+1499	45.6	lauma	Frostgrove Sanctuary	16012	crit	-
+1501	45.66	columbina	Gravity Interference (Lunar-Bloom)	40458	crit	-
+1503	45.75	columbina	Moondew Cleanse	41010	crit	-
+1517	46.23	columbina	bloom	40779	roll	-
+1519	46.29	nahida	Tri-Karma Purification	18763	crit	-
+1526	46.53	lauma	bloom	48841	roll	-
+1530	46.68	columbina	Moondew Cleanse	41010	crit	-
+1533	46.8	columbina	Moondew Cleanse	41010	crit	-
+1542	47.1	columbina	Moondew Cleanse	41010	crit	-
+1548	47.28	columbina	Skill (DoT)	17223	crit	-
+1609	48.24	columbina	bloom	37287	roll	-
+1609	49.23	columbina	Skill (DoT)	17223	crit	-
+1609	49.26	nahida	Tri-Karma Purification	9935	normal	-
+1609	49.26	columbina	Gravity Interference (Lunar-Bloom)	33709	crit	-
+1609	49.38	columbina	Gravity Interference (Lunar-Bloom)	33709	crit	-
+1610	49.44	columbina	Gravity Interference (Lunar-Bloom)	33709	crit	-
+1613	49.56	columbina	Gravity Interference (Lunar-Bloom)	37235	crit	-
+1614	49.56	columbina	Burst	59324	crit	-
+1619	49.8	columbina	Gravity Interference (Lunar-Bloom)	37235	crit	-
+1630	50.13	columbina	bloom	32990	roll	-
+1639	50.43	columbina	bloom	32990	roll	-
+1661	51.21	columbina	Skill (DoT)	17223	crit	-
+1671	51.51	columbina	Moondew Cleanse	32566	crit	-
+1675	51.66	columbina	Moondew Cleanse	32566	crit	-
+1679	51.84	nilou	bloom	34504	roll	-
+1680	51.87	nahida	Tri-Karma Purification	18763	crit	-
+1683	51.99	columbina	Moondew Cleanse	32566	crit	-
+1707	52.8	nahida	bloom	41856	roll	-
+1709	52.86	columbina	Moondew Cleanse	32566	crit	-
+1713	53.01	columbina	Moondew Cleanse	32566	crit	-
+1717	53.13	columbina	Skill (DoT)	17223	crit	-
+1722	53.34	columbina	Moondew Cleanse	32566	crit	-
+1779	53.67	columbina	Gravity Interference (Lunar-Bloom)	34649	crit	-
+1779	53.7	columbina	Gravity Interference (Lunar-Bloom)	34649	crit	-
+1779	53.82	columbina	Gravity Interference (Lunar-Bloom)	34982	crit	-
+1779	53.91	columbina	Gravity Interference (Lunar-Bloom)	34982	crit	-
+1779	54.15	columbina	Gravity Interference (Lunar-Bloom)	34982	crit	-
+1779	55.08	columbina	Skill (DoT)	17223	crit	-
+1797	55.89	nahida	All Schemes to Know (Press)	3067	crit	-
+1798	55.95	nahida	Tri-Karma Purification	19522	crit	-
+1816	56.58	nahida	bloom	36982	roll	-
+1830	57.03	columbina	Skill (DoT)	15657	crit	-
+1831	57.03	nilou	Dance of Haftkarsvar	1827	normal	-
+1841	57.42	nilou	Whirling Steps 0	1784	normal	-
+1855	57.87	nilou	bloom	34921	roll	-
+1856	57.87	columbina	bloom	25397	roll	-
+1859	58.05	nilou	Whirling Steps 1	2167	normal	-
+1859	58.05	columbina	Gravity Interference (Lunar-Bloom)	29440	crit	-
+1862	58.14	columbina	Gravity Interference (Lunar-Bloom)	29440	crit	-
+1864	58.23	columbina	Gravity Interference (Lunar-Bloom)	29440	crit	-
+1867	58.29	columbina	Gravity Interference (Lunar-Bloom)	29440	crit	-
+1875	58.59	columbina	Gravity Interference (Lunar-Bloom)	29440	crit	-
+1882	58.8	nilou	Water Wheel	2769	normal	-
+1887	59.01	columbina	Skill (DoT)	15657	crit	-
+1932	60.54	lauma	Hymn of Eternal Rest (Hold)	2755	normal	-
+1933	60.54	lauma	Hymn of Eternal Rest (Hold) (Lunar-Bloom)	132970	normal	-
+1934	60.6	nahida	Tri-Karma Purification	17699	crit	-
+1944	60.93	columbina	Skill (DoT)	17223	crit	-
+1945	60.99	lauma	Frostgrove Sanctuary	7284	normal	-
+1959	61.47	lauma	bloom	48841	roll	-
+1971	61.89	columbina	bloom	40779	roll	-
+1972	61.92	columbina	Skill	30766	crit	-
+1986	62.43	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+1990	62.55	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+1992	62.61	columbina	Normal 0	1560	crit	-
+1992	62.64	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+1994	62.67	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+1993	62.67	nilou	bloom	38801	roll	-
+1996	62.76	columbina	bloom	40779	roll	-
+1998	62.88	columbina	Skill (DoT)	17223	crit	-
+2000	62.94	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+2001	62.94	lauma	Frostgrove Sanctuary	6206	normal	-
+2005	63.12	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+2007	63.18	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+2011	63.33	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+2012	63.36	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+2015	63.48	columbina	Moondew Cleanse	46906	crit	-
+2018	63.6	columbina	Moondew Cleanse	46906	crit	-
+2019	63.63	columbina	Gravity Interference (Lunar-Bloom)	46274	crit	-
+2026	63.87	lauma	bloom	48841	roll	-
+2028	63.9	columbina	Moondew Cleanse	46906	crit	-
+2028	63.9	nahida	Tri-Karma Purification	9935	normal	-
+2051	64.74	nahida	bloom	46153	roll	-
+2055	64.83	columbina	Skill (DoT)	17223	crit	-
+2056	64.89	lauma	Frostgrove Sanctuary	6206	normal	-
+2057	64.95	columbina	Moondew Cleanse	41545	crit	-
+2060	65.07	columbina	Moondew Cleanse	41545	crit	-
+2070	65.4	columbina	Moondew Cleanse	41545	crit	-
+2080	65.76	lauma	bloom	48841	roll	-
+2103	66.54	columbina	Moondew Cleanse	41545	crit	-
+2108	66.69	columbina	Moondew Cleanse	41545	crit	-
+2111	66.78	columbina	Skill (DoT)	17223	crit	-
+2112	66.81	columbina	Gravity Interference (Lunar-Bloom)	40985	crit	-
+2113	66.84	lauma	Frostgrove Sanctuary	6206	normal	-
+2114	66.9	nahida	Tri-Karma Purification	18763	crit	-
+2115	66.93	columbina	Gravity Interference (Lunar-Bloom)	40985	crit	-
+2116	66.99	columbina	Moondew Cleanse	41545	crit	-
+2116	66.99	columbina	Gravity Interference (Lunar-Bloom)	40985	crit	-
+2119	67.08	columbina	Gravity Interference (Lunar-Bloom)	40985	crit	-
+2127	67.35	columbina	Gravity Interference (Lunar-Bloom)	40985	crit	-
+2138	67.77	lauma	bloom	48841	roll	-
+2156	68.37	columbina	Moondew Cleanse	41545	crit	-
+2161	68.52	columbina	Moondew Cleanse	41545	crit	-
+2167	68.73	columbina	Skill (DoT)	17223	crit	-
+2169	68.79	lauma	Frostgrove Sanctuary	16012	crit	-
+2170	68.82	columbina	Moondew Cleanse	41545	crit	-
+2193	69.66	columbina	bloom	40779	roll	-
+2196	69.75	nahida	Tri-Karma Purification	18763	crit	-
+2221	70.59	columbina	Moondew Cleanse	37970	crit	-
+2224	70.68	columbina	Skill (DoT)	17223	crit	-
+2225	70.71	columbina	Moondew Cleanse	37970	crit	-
+2226	70.74	lauma	Frostgrove Sanctuary	6206	normal	-
+2234	71.04	columbina	Moondew Cleanse	37970	crit	-
+2238	71.19	columbina	Gravity Interference (Lunar-Bloom)	37459	crit	-
+2241	71.28	columbina	Gravity Interference (Lunar-Bloom)	37459	crit	-
+2243	71.37	columbina	Gravity Interference (Lunar-Bloom)	37459	crit	-
+2246	71.46	columbina	Gravity Interference (Lunar-Bloom)	37459	crit	-
+2250	71.58	columbina	bloom	40779	roll	-
+2253	71.7	columbina	Gravity Interference (Lunar-Bloom)	37459	crit	-
+2264	72.06	columbina	Moondew Cleanse	37970	crit	-
+2268	72.21	columbina	Moondew Cleanse	37970	crit	-
+2325	72.54	columbina	Moondew Cleanse	37970	crit	-
+2325	72.57	nilou	bloom	38801	roll	-
+2325	72.6	nahida	Tri-Karma Purification	9935	normal	-
+2325	72.63	columbina	Skill (DoT)	17223	crit	-
+2325	72.72	lauma	Frostgrove Sanctuary	6206	normal	-
+2325	73.56	columbina	bloom	40779	roll	-
+2330	74.28	columbina	Burst	59324	crit	-
+2338	74.52	nilou	bloom	38801	roll	-
+2339	74.58	columbina	Skill (DoT)	17223	crit	-
+2341	74.64	lauma	Frostgrove Sanctuary	16012	crit	-
+2354	75.12	columbina	bloom	34424	roll	-
+2356	75.18	nahida	Tri-Karma Purification	18763	crit	-
+2366	75.54	lauma	Hymn of Eternal Rest (Hold)	2755	normal	-
+2366	75.54	lauma	Hymn of Eternal Rest (Hold) (Lunar-Bloom)	162223	normal	-
+2367	75.57	lauma	bloom	51895	roll	-
+2368	75.6	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2370	75.66	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2373	75.78	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2374	75.81	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2379	75.99	lauma	Frostgrove Sanctuary	18794	crit	-
+2381	76.08	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2395	76.53	columbina	Skill (DoT)	17223	crit	-
+2395	76.53	nilou	bloom	38801	roll	-
+2411	77.13	nahida	All Schemes to Know (Press)	3374	crit	-
+2420	77.43	columbina	bloom	34424	roll	-
+2433	77.91	lauma	Frostgrove Sanctuary	6206	normal	-
+2444	78.27	nilou	Dance of Haftkarsvar	2009	normal	-
+2445	78.3	nahida	Tri-Karma Purification	18763	crit	-
+2450	78.48	columbina	Skill (DoT)	17223	crit	-
+2457	78.75	nilou	Whirling Steps 0	1963	normal	-
+2466	79.02	nilou	bloom	41145	roll	-
+2474	79.35	nilou	Whirling Steps 1	2383	normal	-
+2477	79.44	columbina	bloom	34424	roll	-
+2490	79.89	lauma	Frostgrove Sanctuary	6206	normal	-
+2494	80.01	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2495	80.07	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2496	80.1	nilou	Water Wheel	3046	normal	-
+2497	80.16	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2499	80.22	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2505	80.4	columbina	Skill (DoT)	17223	crit	-
+2507	80.49	columbina	Gravity Interference (Lunar-Bloom)	40408	crit	-
+2519	80.94	nilou	bloom	38801	roll	-
+2520	80.97	nahida	Tri-Karma Purification	18763	crit	-
+2522	81.03	nilou	bloom	38801	roll	-
+2535	81.48	columbina	Skill	30766	crit	-
+2546	81.84	lauma	Frostgrove Sanctuary	6206	normal	-
+2548	81.93	nahida	bloom	46153	roll	-
+2558	82.26	columbina	Normal 0	1560	crit	-
+2562	82.38	columbina	Skill (DoT)	17223	crit	-
+2571	82.68	columbina	Gravity Interference (Lunar-Bloom)	43051	crit	-
+2572	82.71	lauma	bloom	48841	roll	-
+2574	82.77	columbina	Gravity Interference (Lunar-Bloom)	43051	crit	-
+2576	82.86	columbina	Gravity Interference (Lunar-Bloom)	43051	crit	-
+2578	82.92	columbina	Gravity Interference (Lunar-Bloom)	43051	crit	-
+2587	83.22	columbina	Gravity Interference (Lunar-Bloom)	43051	crit	-
+2588	83.28	columbina	Moondew Cleanse	43639	crit	-
+2592	83.4	columbina	Moondew Cleanse	43639	crit	-
+2601	83.73	columbina	Moondew Cleanse	43639	crit	-
+2604	83.79	lauma	Frostgrove Sanctuary	6206	normal	-
+2604	83.82	nahida	Tri-Karma Purification	18763	crit	-
+2619	84.33	columbina	Skill (DoT)	17223	crit	-
+2620	84.33	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2623	84.48	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2624	84.51	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2626	84.6	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2628	84.63	lauma	bloom	48841	roll	-
+2631	84.78	columbina	Moondew Cleanse	38277	crit	-
+2634	84.87	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2635	84.93	columbina	Moondew Cleanse	38277	crit	-
+2638	85.02	nilou	bloom	38801	roll	-
+2644	85.23	columbina	bloom	37287	roll	-
+2645	85.26	columbina	Moondew Cleanse	38277	crit	-
+2659	85.74	lauma	Frostgrove Sanctuary	6206	normal	-
+2675	86.28	columbina	Skill (DoT)	17223	crit	-
+2676	86.28	columbina	Moondew Cleanse	38277	crit	-
+2677	86.31	nahida	Tri-Karma Purification	18763	crit	-
+2679	86.43	columbina	Moondew Cleanse	38277	crit	-
+2688	86.73	columbina	Moondew Cleanse	38277	crit	-
+2702	87.21	columbina	bloom	37287	roll	-
+2715	87.66	lauma	Frostgrove Sanctuary	16012	crit	-
+2720	87.87	columbina	Moondew Cleanse	38277	crit	-
+2723	87.99	columbina	Moondew Cleanse	38277	crit	-
+2731	88.23	columbina	Skill (DoT)	17223	crit	-
+2732	88.29	columbina	Moondew Cleanse	38277	crit	-
+2746	88.77	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2748	88.83	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2750	88.92	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2754	89.04	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2758	89.22	columbina	bloom	37287	roll	-
+2760	89.25	columbina	Gravity Interference (Lunar-Bloom)	37762	crit	-
+2761	89.25	nahida	Tri-Karma Purification	18763	crit	-
+2771	89.64	lauma	Frostgrove Sanctuary	6206	normal	-
+2781	89.97	columbina	Moondew Cleanse	38277	crit	-
+2785	90.12	columbina	Moondew Cleanse	38277	crit	-
+2788	90.18	columbina	Skill (DoT)	17223	crit	-
+2794	90.42	columbina	Moondew Cleanse	38277	crit	-
+2814	91.11	columbina	bloom	37287	roll	-
+2820	91.32	columbina	Moondew Cleanse	38277	crit	-
+2824	91.47	columbina	Moondew Cleanse	38277	crit	-
+2834	91.8	columbina	Moondew Cleanse	38277	crit	-
+2837	91.89	nilou	bloom	38801	roll	-
+2839	91.98	nahida	Tri-Karma Purification	18763	crit	-
+2844	92.13	columbina	Skill (DoT)	17223	crit	-

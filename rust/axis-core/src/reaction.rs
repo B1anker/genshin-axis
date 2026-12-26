@@ -14,7 +14,9 @@ const LC_ICD_KEY: &str = "lunarcharged-cloud-icd";
 const LCR_CONTRIBUTION_KEY: &str = "lunarcrystallize-contribution";
 const LCR_COUNT_KEY: &str = "lunarcrystallize-count";
 const LCR_DUR: i32 = 9 * 60;
-const LCR_TRAVEL: i32 = 10;
+// Natural Harmony landed 24.93 frames after the third application on average
+// across 20 observed groups. Keep the launch snapshots at 13/25/37 frames.
+const LCR_TRAVEL: i32 = 12;
 const MOONDRIFT_HARMONY_ICD_KEY: &str = "moondrift-harmony-icd";
 
 pub fn reaction_lvl_base(lvl: i32) -> f64 {
@@ -1191,7 +1193,9 @@ impl Sim {
             let r = radius + 0.5;
             let pos = sim.calc_random_point_from_center(center, r, r);
             let src = sim.f;
-            let duration = 300;
+            // Ordinary cores last six seconds from spawn. Nilou can shorten
+            // this duration when the DendroCore event creates a Bountiful Core.
+            let duration = 6 * 60;
             let g = Gadget {
                 key: 0,
                 owner: actor,
@@ -1227,10 +1231,10 @@ impl Sim {
                 on_player_touch: None,
                 proxy: None,
             };
-            let expiry = sim.f + duration;
             let gi = sim.add_gadget_indexed(g);
             sim.emit(Event::DendroCore { gadget: gi, actor });
             if sim.debug {
+                let expiry = sim.f + sim.gadgets[gi].duration;
                 let eidx = sim.log_new("element", actor as i32, "dendro core spawned");
                 sim.log_w(eidx, "src", src);
                 sim.log_w(eidx, "expiry", expiry);

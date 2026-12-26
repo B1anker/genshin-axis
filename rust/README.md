@@ -1,14 +1,13 @@
-# Axis Rust prototype (Phases 0-1)
+# Axis Rust engine
 
-This directory contains the Rust prototype from `rust-migration-plan.md`: the
-core engine, gcsl subset, data tables, UI replay logs and a small set of kits.
+This directory contains the default native and WASM engine. The original
+migration plan is in `rust-migration-plan.md`.
 Phase 0 ported the Raiden National team (`raidenshogun`, `xingqiu`, `bennett`,
 `xiangling` with their weapons and `emblemofseveredfate` / `noblesseoblige`);
 phase 1 adds the traditional reaction core, the UI log streams and four
 element-trigger characters (`kaeya`, `sucrose`, `ningguang`, `collei`) for
-end-to-end differential coverage against Go. The Go engine remains the default
-production engine and the differential oracle; nothing in `lib/`, `ui/` or
-`server.ts` was switched.
+end-to-end differential coverage against Go.
+The Go engine remains available with `--go` and is used for comparisons.
 
 The current Fontaine roster from the Go catalog is registered with C0-C6
 fixtures: Charlotte, Chevreuse, Clorinde, Emilie, Escoffier, Freminet, Furina,
@@ -26,6 +25,130 @@ real Polestar Field and compare the resulting attacks against Go.
 The 16-iteration `charlotte-team-c6-batch.txt` and
 `freminet-freeze-c6-batch.txt` fixtures check zero variance for constant
 source DPS and empty source maps for inactive teammates.
+
+## Rust corrections from the December 24 combat recordings
+
+The following mechanics intentionally diverge from the Go reference. The
+cross-engine comparisons covering these kits will report differences. The
+Rust regression tests in `axis-kits/tests/` check them directly.
+`bun run validate:field` also replays the [three recorded rotations](../examples/validation/field/dec24/README.md).
+The regular check rejects changed inputs and new per-hit regressions.
+Add `--strict` to fail on the remaining discrepancies as well.
+
+- Zibai uses the skill talent for infused normals and the fourth-hit follow-up.
+  With Ascendant Gleam, C2 adds 550% DEF to the active 60% DEF passive.
+  The last Stride ends the infusion on cast. The 30% party bonus continues
+  until swap or an estimated 120 world frames, without hitlag extension.
+  The observed expiry falls between about 95 and 135 frames.
+  The two burst hits land four frames apart. A normal can start 38 frames
+  after Stride before accounting for hitlag, based on the shortest combos.
+  The third normal can be interrupted between hits by a skill or swap.
+  Continuing to the fourth normal takes the full 45 frames in both
+  stances, before hitlag. The five observed hit-to-hit gaps were 61–63 frames.
+  Only Ascendant Gleam grants 35 Radiance per eligible Lunar-Crystallize.
+  Stride's own reaction checks the existing cooldown. The reset occurs after
+  hit two. The recording establishes the order relative to hit one, but
+  does not distinguish the exact reset frame between the two hits.
+  The fourth normal's direct Lunar-Crystallize follow-up lands about 30
+  frames later. Only the normal applies Geo and advances the normal ICD.
+- Illuga resolves the opening burst damage before granting the new Song
+  stacks. C2 checks every seven stacks consumed by eligible on-field hits,
+  including direct Lunar-Crystallize damage. The eight observed Aedon hits
+  landed 16–38 frames after the threshold. The simulation uses their rounded
+  mean of 25 frames. Two reactions close together can still change order.
+  Tap skill and burst hit at 32 and 54 frames. Moondrift Harmony snapshots
+  at 13, 25 and 37 frames and travels for an estimated 12 more frames.
+  Each projectile carries the contributors' reaction bonuses and EM from
+  its own launch. A buff expiring in flight no longer splits these inputs.
+- Linnea's paired light hammer hits are 21 frames apart, based on 28 observed
+  pairs. After the recast window the first light impact takes about 90 frames,
+  or 120 for a heavy opener near a Moondrift. The heavy, light, light pattern
+  repeats every 320 frames (63, 146, 111). When her burst recalls Super Lumi,
+  it interrupts the pair and starts a new attack sequence. The return delay
+  is estimated from one heavy impact about 242 frames after the cut-in.
+  Lumi stops refreshing Linnea's passive when it leaves the field.
+  Golden Frostbound Oath buffs the triggering hit. Its party effect checks
+  for nearby Moondrifts after resolving the hit.
+- Normal Verdant Dew starts with six frames of progress when an inactive
+  window opens below the cap. With continuous generation that gives the first
+  dew after about 140 frames and the next after 146. Refreshing the window
+  or spending from full during it does not grant another head start.
+- Particle pickup defaults to 64 frames for Columbina and 68 for Nilou,
+  estimated from close-range hits and energy gauge changes. Explicit
+  particle delays still take precedence. Aubade of Morningstar and Moon
+  retains its off-field bonus through frame 180 after switching in.
+- Columbina's skill activates before its initial hit. Both Lunar reactions and
+  Lunar damage select the Gravity type before the first tick. A window grants
+  20 points (26.8 at C2) in 40 ticks over 117 frames on a single trigger.
+  Repeated triggers preserve the tick phase. The effective refresh window
+  is estimated at 126 frames from seven gaps in the Geo rotation. The two
+  C2 recordings show sustained Gravity Interference roughly every 4.39 s.
+  The C1 Interference can trigger at Nascent Gleam. Its extra shield or
+  energy requires Ascendant Gleam. Rainsea Shield follows the active
+  character after pending skill damage. The opening Geo strike retains
+  pre-swap EM. Using the full snapshot here is an estimate.
+  Lunar-Bloom sigils use individual impact times and read stats on contact.
+  C4 refunds once per discharge and its damage bonus covers the volley.
+  The burst can buff attacks before its own hit and emits no new pulse at
+  expiry. One recorded cast has a later buff onset than the fixed model.
+  N2 can land after a swap. The normal-to-Moondew transition also applies
+  just after the normal animation ends.
+- Ordinary Dendro Cores expire six seconds after spawning. Nilou's Bountiful
+  Cores use a 21-frame fuse, giving 52 frames from reaction to damage
+  including spawn and expiry. Individual observations ranged from 41 to 59
+  frames. Six Tranquility Aura pulse intervals take about 179 frames.
+  Nahida's last range check cannot extend her Shrine's EM bonus. A new
+  Tri-Karma cooldown also checks the field before using the cached Electro
+  reduction. A cooldown already running keeps its original deadline.
+- Lauma's Ascendant Gleam passive grants the direct Lunar-Bloom CR and CD
+  bonuses only during the 20 seconds after casting her skill. Her skill applies
+  Hydro and Dendro RES reduction before calculating damage on each enemy hit.
+  Her held cast replaces the previous field when it spends Dew. The first
+  pulse is at frame 48 on press and 71 on hold. A4 uses current EM at 0.04%
+  per point up to 32%. C4 restores four Energy per eligible trigger.
+- Escoffier applies her A4 resistance reduction on contact with the initial
+  skill hit. The device fires up to 20 Frosty Parfaits at 58.5-frame intervals.
+  The estimated first launch is frame 95 after casting. Projectile travel
+  remains configurable and defaults to 5 frames. Surging Blade uses the
+  post-hit snapshot and lands about 70 frames after the initial hit.
+- Furina's Salon Members determine drain eligibility on launch and use her
+  HP on impact. Each member draws its initial delay once per summon and
+  schedules later drains from that first launch, carrying fractional frames
+  across intervals. Chevalmarin's travel time starts at 27 frames and grows
+  by two frames per shot up to 37. This approximates three observed waves
+  without tracking pet positions. Travel does not delay the next launch.
+  Endless Waltz requires active-character overflow. A heal
+  with the entire party already full does not start the 118-frame cycle.
+- Vodyanitsa starts healing about 95 frames after skill contact. Each Horn
+  of Spring's Call projectile snapshots her stats on launch while targeting
+  at impact. On recast,
+  the previous horn stops transferring C2 to a new active character at
+  the next cancelled launch. The previous holder keeps up to 60 more
+  frames, an estimate bounded by hits 30 and 95 frames later in a separate
+  Swirl recording. C6 retains its party coverage. A projectile in flight
+  still lands. Natural expiry keeps the original five-second duration.
+- Skirk's enhanced charged attack absorbs rifts on contact. Each absorbed
+  rift has its own 21-frame C1 delay from the slash that absorbed it.
+  Extinction counts rifts present on cast. A rift formed during its
+  animation remains available for the next charged attack. The held
+  skill continues to collect rifts while moving.
+  Casting the skill can interrupt the physical third normal between hits.
+  With contact hitlag, the first charged hit can follow the fifth normal
+  after 36 frames in either stance, or the second slash of the enhanced
+  third normal after 28 frames. Other follow-up actions retain their own
+  cancel windows.
+  Enhanced normals already underway keep their C2 ATK bonus
+  across a natural stance exit while Skirk remains on field and attacking.
+
+Frame counts use a 60 Hz simulation clock. Fixed durations round to the
+nearest frame, with a minimum of one tick for a positive duration. The last
+tick executes before the simulation ends. A zero duration still selects the
+90-second default. Damage mode keeps its separate time limit.
+
+The recordings do not uniquely
+determine every timing, crit roll or player position. No rotation, initial
+energy or random seed is forced by the engine. Tests include cases outside
+the recordings, such as C4 refunds and Nascent Gleam.
 
 ## Workspace
 
@@ -86,10 +209,17 @@ Run from the repository root after installing dependencies and the
 bun run setup && bun run build:rust
 bun test test/combat-regressions.test.ts test/wasm-loading.test.ts
 AXIS_FULL_PARITY=1 bun test test/rust-prototype.test.ts -t 'Rust frozen team'
-bun scripts/fuzz-rust.ts --count 1000 --seed 20261222 --jobs 2
-bun scripts/audit-rust-invariants.ts --stress 500 --seed 20261223 --jobs 2 --compare-go
+bun scripts/fuzz-rust.ts --count 1000 --seed 20261222 --jobs 2 --check-rust
+bun scripts/audit-rust-invariants.ts --stress 500 --seed 20261223 --jobs 2 --compare-go --check-rust
 ```
 
+- CI uses `--check-rust` in the comparison, bulk, stress and fuzz scripts.
+  It compares the two Rust targets, recalculates individual hits from the
+  combat logs and reconciles applied damage, total damage and DPS. Valid
+  Go replays still produce a `GO DIFF` diagnostic for each divergent case.
+  Execution failures and mismatched rejection reasons still fail the run.
+  Omit `--check-rust` for strict Go parity in the comparison scripts or
+  the fuzzer, or use the audit with `--compare-go` alone.
 - The same combat assertions run against Go, native Rust and the Rust WASM
   module. Add a minimal failing input under `rust/fixtures/regressions/` and
   an expected frame, target list or formula in `test/combat-regressions.ts`.

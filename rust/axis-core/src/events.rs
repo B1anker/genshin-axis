@@ -206,7 +206,7 @@ pub enum Event {
     ActionExec { char_idx: usize, action: Action },
     Burst { char_idx: usize },
     TargetDied { enemy: usize, actor: usize, attack_tag: i32 },
-    Heal { caller: usize, target: usize, requested_target: Option<usize>, message: String, amount: f64, overheal: f64, before_debt: f64 },
+    Heal { caller: usize, target: usize, requested_target: Option<usize>, party_was_full: bool, message: String, amount: f64, overheal: f64, before_debt: f64 },
     Initialize,
     SimEnded,
     NightsoulBurst { enemy: usize },

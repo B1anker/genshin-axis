@@ -12,6 +12,7 @@
  *   6. Randomized stress sweep: N random 4-char teams (weapons/sets/cons/asc/damage_mode/hurt)
  *      checked against all numerical & state invariants.
  *
+ * With --check-rust, Rust native/WASM, invariants and formula checks gate valid traces.
  * Usage:
  *   bun scripts/audit-rust-invariants.ts [--stress 500] [--seed 20261223] [--jobs 8] [--compare-go]
  */
@@ -20,10 +21,13 @@ import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { compareCombat, replay } from './rust-replay.ts'
 
+import { checkRust, rustWasm } from './rust-validation.ts'
+
 const RUST_BIN = process.env.AXIS_RUST_BIN ?? join(engineDir(), 'axis-rust')
 
 const args = process.argv.slice(2)
 const compareGo = args.includes('--compare-go')
+const wasm = args.includes('--check-rust') ? rustWasm() : null
 const opt = (flag: string, def: string) => {
   const i = args.indexOf(flag)
   return i >= 0 && args[i + 1] ? args[i + 1] : def
@@ -315,10 +319,10 @@ async function main() {
     ])
 
     let ok = true
-    for (const [tag, res, extra] of [
-      ['A0/C0', a0, { a0CharIdx: 0, c0CharIdx: 0, a0CharKey: c.key }],
-      ['A6/C0', c0, { c0CharIdx: 0, a0CharKey: c.key }],
-      ['A6/C6', c6, {}],
+    for (const [tag, res, cfg, seed, extra] of [
+      ['A0/C0', a0, a0Cfg, 1000 + idx, { a0CharIdx: 0, c0CharIdx: 0, a0CharKey: c.key }],
+      ['A6/C0', c0, c0Cfg, 2000 + idx, { c0CharIdx: 0, a0CharKey: c.key }],
+      ['A6/C6', c6, c6Cfg, 3000 + idx, {}],
     ] as const) {
       if (res.kind !== 'ok') {
         phase1Issues.push(`[${c.key} ${tag}] ${res.kind}: ${res.reason}`)
@@ -326,6 +330,13 @@ async function main() {
         continue
       }
       const v = checkInvariants(res.trace, { label: `${c.key} ${tag}`, ...extra })
+      if (wasm) {
+        try {
+          checkRust(wasm, cfg, seed, res)
+        } catch (e) {
+          v.push(e.message)
+        }
+      }
       if (v.length > 0) {
         phase1Issues.push(`[${c.key} ${tag}] ${v.join('; ')}`)
         ok = false
@@ -355,6 +366,15 @@ async function main() {
         compareGo ? replay(axisExecutable(), cfg, i) : null,
       ])
       const label = `stress #${i} input=${BASE_SEED + i} replay=${i}`
+      if (wasm) {
+        try {
+          checkRust(wasm, cfg, i, res)
+        } catch (e) {
+          errors++
+          phase2Issues.push(`[${label}] ${e.message}`)
+          return
+        }
+      }
       if (res.kind === 'rejected' && (!go || (go.kind === 'rejected' && go.reason === res.reason))) {
         rejected++
         return
@@ -369,8 +389,9 @@ async function main() {
       if (v.length) violations++
       if (go) {
         const issue = go.kind === 'ok' ? compareCombat(go.trace, res.trace) : `${go.kind}: ${go.reason}`
-        if (issue) v.push(`Go comparison: ${issue}`)
-        else goMatches++
+        if (!issue) goMatches++
+        else if (wasm && go.kind === 'ok') console.log(`GO DIFF [${label}] ${issue}`)
+        else v.push(`Go comparison: ${issue}`)
       }
       if (v.length > 0) {
         phase2Issues.push(`[${label}] ${v.join('; ')}`)
@@ -384,7 +405,7 @@ async function main() {
   console.log(
     `Phase 2 done: ${phase2Ok}/${STRESS_COUNT} clean, ${rejected} rejected, ${errors} errors, ${crashes} crashes, ${violations} invariant violations in ${elapsed}s`,
   )
-  if (compareGo) console.log(`Go comparison: ${goMatches} matched, ${STRESS_COUNT - rejected - goMatches} failed`)
+  if (compareGo) console.log(`Go comparison: ${goMatches} matched, ${STRESS_COUNT - rejected - goMatches} different`)
   for (const s of phase2Issues.slice(0, 30)) console.log(`  ISSUE: ${s}`)
   process.exit(phase1Issues.length || phase2Issues.length || (STRESS_COUNT > 0 && !phase2Ok) ? 1 : 0)
 }

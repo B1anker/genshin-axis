@@ -211,6 +211,7 @@ pub struct Char {
     pub energy: f64,
     pub energy_max: f64,
     pub particle_delay: i32,
+    pub(crate) particle_delay_overridden: bool,
     pub normal_counter: i32,
     pub normal_hit_num: i32,
     pub normal_con: i32,
@@ -238,6 +239,11 @@ pub struct Char {
 }
 
 impl Char {
+    /// A measured skill flight time only applies to that skill. A script
+    /// override applies to all sources, even when it equals the default.
+    pub fn skill_particle_delay(&self, measured: i32) -> i32 {
+        if self.particle_delay_overridden { self.particle_delay } else { measured }
+    }
     pub fn has_mod_active(&self, key: &str, f: i32) -> bool {
         self.mods.iter().any(|m| m.key == key && m.active(f))
     }
@@ -575,6 +581,12 @@ pub struct Shield {
     pub em_bonus: f64,
 }
 
+/// One party heal emits an event per member, all sharing the initial HP check.
+#[derive(Clone, Copy)]
+pub struct PartyHeal {
+    was_full: bool,
+}
+
 pub struct Sim {
     pub cfg: Config,
     pub source: String,
@@ -664,6 +676,7 @@ pub struct Sim {
     pub stam_percent_mods: Vec<StamMod>,
     pub star_resonance: bool,
     pub electro_res_next: i32,
+    pub(crate) end_frame: i32,
     pub ended: bool,
     pub initial_snapshot: Vec<Stats>,
     pub logs: Vec<crate::log::LogEvent>,
@@ -832,6 +845,7 @@ impl Sim {
             stam_percent_mods: Vec::new(),
             star_resonance: false,
             electro_res_next: 0,
+            end_frame: 0,
             ended: false,
             initial_snapshot: Vec::new(),
             logs: Vec::new(),
@@ -1039,24 +1053,29 @@ impl Sim {
         self.chars.iter().filter(|c| c.is_hexerei).count() as i32
     }
     pub fn verdant_dew_tick(&mut self) {
-        const MAX_PARTIAL_DEW: i32 = 146;
         if self.verdant_dew >= 3 || self.verdant_dew_expiry_frame < self.f {
             return;
         }
         if self.verdant_dew_expiry_frame == self.f && self.debug {
             self.log_new("element", -1, "verdant dew generation stopped");
         }
-        self.partial_dew_count += 1;
-        if self.partial_dew_count >= MAX_PARTIAL_DEW {
+        self.advance_verdant_dew(1);
+    }
+    fn advance_verdant_dew(&mut self, frames: i32) {
+        const PERIOD: i32 = 146;
+        self.partial_dew_count += frames;
+        if self.partial_dew_count >= PERIOD {
             self.add_verdant_dew();
-            self.partial_dew_count = 0;
+            self.partial_dew_count = if self.verdant_dew == 3 { 0 } else { self.partial_dew_count - PERIOD };
         }
     }
     pub fn on_lunar_bloom(&mut self) {
-        let end = self.f + 149;
-        self.add_task(Box::new(move |sim: &mut Sim| {
-            sim.verdant_dew_expiry_frame = end;
-        }), 1);
+        // The first dew after an inactive interval takes ~140 frames, then 146.
+        // Refreshing an active window or spending from the cap gives no head start.
+        if self.verdant_dew_expiry_frame < self.f && self.verdant_dew < 3 {
+            self.advance_verdant_dew(6);
+        }
+        self.verdant_dew_expiry_frame = self.f + 149;
     }
     pub fn dew(&self) -> i32 {
         self.verdant_dew + self.moonridge_dew
@@ -1369,10 +1388,13 @@ impl Sim {
     }
 
     // ---- heal ----
+    pub fn begin_party_heal(&self) -> PartyHeal {
+        PartyHeal { was_full: self.chars.iter().all(|c| c.hp_ratio >= 1.0) }
+    }
     pub fn heal_all(&mut self, caller: usize, msg: &str, src: f64, bonus: f64) {
-        let n = self.chars.len();
-        for i in 0..n {
-            self.heal_impl(caller, i, None, msg, src, bonus);
+        let party = self.begin_party_heal();
+        for i in 0..self.chars.len() {
+            self.heal_party_member(party, caller, i, msg, src, bonus);
         }
     }
 
@@ -3034,6 +3056,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         energy: 0.0,
         energy_max: 0.0,
         particle_delay: 100,
+        particle_delay_overridden: false,
         normal_counter: 0,
         normal_hit_num: 5,
         normal_con: -1,
@@ -3415,25 +3438,27 @@ impl Sim {
         self.gadgets.iter().position(|g| g.key == key)
     }
     pub fn heal(&mut self, caller: usize, target: usize, message: &str, src: f64, bonus: f64) {
-        self.heal_impl(caller, target, Some(target), message, src, bonus);
-    }
-    pub fn heal_party_member(&mut self, caller: usize, target: usize, message: &str, src: f64, bonus: f64) {
         self.heal_impl(caller, target, None, message, src, bonus);
     }
-    fn heal_impl(&mut self, caller: usize, target: usize, requested_target: Option<usize>, message: &str, src: f64, bonus: f64) {
+    pub fn heal_party_member(&mut self, party: PartyHeal, caller: usize, target: usize, message: &str, src: f64, bonus: f64) {
+        self.heal_impl(caller, target, Some(party), message, src, bonus);
+    }
+    fn heal_impl(&mut self, caller: usize, target: usize, party: Option<PartyHeal>, message: &str, src: f64, bonus: f64) {
+        let requested_target = party.is_none().then_some(target);
+        let party_was_full = party.unwrap_or_else(|| self.begin_party_heal()).was_full;
         let max_hp = self.char_max_hp(target);
         let heal_bonus = self.heal_bonus(target);
         let b = 1.0 + heal_bonus + bonus;
         let heal_amt = src * b;
         if !self.chars[target].kit.as_ref().map(|k| k.can_receive_heal(target, caller, message)).unwrap_or(true) {
-            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0, before_debt: heal_amt });
+            self.emit(Event::Heal { caller, target, requested_target, party_was_full, message: message.to_string(), amount: 0.0, overheal: 0.0, before_debt: heal_amt });
             return;
         }
         let mut kit = self.chars[target].kit.take();
         let intercepted = kit.as_mut().map(|k| k.intercept_heal(self, target, caller, message, heal_amt)).unwrap_or(false);
         self.chars[target].kit = kit;
         if intercepted {
-            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0, before_debt: heal_amt });
+            self.emit(Event::Heal { caller, target, requested_target, party_was_full, message: message.to_string(), amount: 0.0, overheal: 0.0, before_debt: heal_amt });
             return;
         }
         let debt = self.chars[target].hp_debt;
@@ -3464,7 +3489,7 @@ impl Sim {
             self.log_w(i, "current_hp_debt", self.chars[target].hp_debt);
             self.log_w(i, "max_hp", max_hp);
         }
-        self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: heal, overheal, before_debt: heal_amt });
+        self.emit(Event::Heal { caller, target, requested_target, party_was_full, message: message.to_string(), amount: heal, overheal, before_debt: heal_amt });
     }
     /// HP a character spends or loses to its own kit.
     pub fn drain_hp(&mut self, target: usize, ability: &str, amount: f64) {

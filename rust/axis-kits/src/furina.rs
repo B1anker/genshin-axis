@@ -14,6 +14,17 @@ pub struct FurinaKit;
 const SKILL_KEY: &str = "furina-skill";
 const BURST_KEY: &str = "furina-burst";
 const C6: &str = "center-of-attention";
+// Successive visible 2% heals are about 118f apart. Both ticks fit inside 4s.
+const WALTZ_INTERVAL: i32 = 118;
+
+// (Initial HP drain, attack interval, first projectile travel) in frames.
+// The first wave drains 1.6% + 2.4% together, then 3.6% about 7f later.
+// Members acquire a target independently on summon, then keep their own cadence.
+const SALON_TIMING: [(f64, f64, i32); 3] = [
+    (57.0, 97.5858, 27),
+    (57.5, 202.138, 52),
+    (64.0, 313.859, 53),
+];
 const FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut f = [[0; FRAMES_LEN]; 4];
     f[0] = init_normal_cancel_slice(15, 34);
@@ -73,11 +84,12 @@ fn a1_heal(s: &mut Sim, idx: usize, src: i32) {
         return;
     }
     let bonus = s.stat(idx, HEAL);
+    let party = s.begin_party_heal();
     for target in 0..s.chars.len() {
         let amount = s.char_max_hp(target) * 0.02;
-        s.heal_party_member(idx, target, "Endless Waltz", amount, bonus);
+        s.heal_party_member(party, idx, target, "Endless Waltz", amount, bonus);
     }
-    s.queue_char_task(idx, Box::new(move |s| a1_heal(s, idx, src)), 120);
+    s.add_task(Box::new(move |s| a1_heal(s, idx, src)), WALTZ_INTERVAL);
 }
 fn c4_energy(s: &mut Sim, idx: usize) {
     if s.mod_active(idx, "furina-c4-icd") {
@@ -147,9 +159,9 @@ fn c6_modify(s: &Sim, idx: usize, ai: &mut AttackInfo, extra: bool) -> bool {
     ai.flat_dmg = ratio * s.char_max_hp(idx);
     true
 }
-fn salon_time(s: &mut Sim, n: i32, initial: f64, interval: f64) -> i32 {
+fn first_launch(s: &mut Sim, initial: f64) -> i32 {
     let off = ((s.rng.norm_float64() * 1.0403 + 4.073023273).max(0.0)).powf(1.0 / 0.728) - 7.0;
-    (initial + n as f64 * interval + off.min(7.0)).round() as i32
+    (initial + off.min(7.0)).round() as i32
 }
 fn summon(s: &mut Sim, idx: usize, delay: i32, pneuma: bool) {
     s.add_task(
@@ -159,13 +171,8 @@ fn summon(s: &mut Sim, idx: usize, delay: i32, pneuma: bool) {
             if pneuma {
                 s.add_task(Box::new(move |s| singer(s, idx, src)), 63);
             } else {
-                for which in 0..3 {
-                    let (init, step) = match which {
-                        0 => (72.3333, 97.5858),
-                        1 => (74.5, 202.138),
-                        _ => (71.5926, 313.859),
-                    };
-                    let delay = salon_time(s, 0, init, step);
+                for (which, (init, _, _)) in SALON_TIMING.into_iter().enumerate() {
+                    let delay = first_launch(s, init);
                     s.add_task(Box::new(move |s| salon(s, idx, src, which, 0)), delay);
                 }
             }
@@ -195,38 +202,25 @@ fn singer(s: &mut Sim, idx: usize, src: i32) {
         c4_energy(s, idx);
     }
 }
-fn salon(s: &mut Sim, idx: usize, src: i32, which: i32, tick: i32) {
+fn salon(s: &mut Sim, idx: usize, src: i32, which: usize, tick: i32) {
     if s.ivar(idx, "furina-arkhe") != 0
         || s.ivar(idx, "furina-summon-src") != src
         || !s.mod_active(idx, SKILL_KEY)
     {
         return;
     }
-    let (init, step, travel, radius, drain, ability) = match which {
-        0 => (
-            72.3333,
-            97.5858,
-            20,
-            0.5,
-            0.016,
-            "Salon Member: Surintendante Chevalmarin",
-        ),
-        1 => (
-            74.5,
-            202.138,
-            40,
-            2.5,
-            0.024,
-            "Salon Member: Gentilhomme Usher",
-        ),
-        _ => (
-            71.5926,
-            313.859,
-            41,
-            3.5,
-            0.036,
-            "Salon Member: Mademoiselle Crabaletta",
-        ),
+    let (_, step, first_travel) = SALON_TIMING[which];
+    // Chevalmarin's drain-to-hit delay grows from ~27f to ~37f during
+    // the first five intervals in three observed summons. Approximate
+    // this separately from the launch clock (no pet position tracking).
+    let travel = match which {
+        0 => first_travel + 2 * tick.min(5),
+        _ => first_travel,
+    };
+    let (radius, drain, ability) = match which {
+        0 => (0.5, 0.016, "Salon Member: Surintendante Chevalmarin"),
+        1 => (2.5, 0.024, "Salon Member: Gentilhomme Usher"),
+        _ => (3.5, 0.036, "Salon Member: Mademoiselle Crabaletta"),
     };
     let mut count = 0;
     for target in 0..s.chars.len() {
@@ -248,7 +242,10 @@ fn salon(s: &mut Sim, idx: usize, src: i32, which: i32, tick: i32) {
     };
     let mut ai = AttackInfo::new(idx, ability, tag::ELEMENTAL_ART, Element::Hydro);
     ai.durability = 25.0;
-    ai.flat_dmg = mult * s.char_max_hp(idx) * (1.0 + 0.1 * count as f64);
+    // Lock the eligible party count at launch. Fanfare can change Furina's
+    // Max HP during travel, so scale from the same snapshot as the hit.
+    ai.use_hp = true;
+    ai.mult = mult * (1.0 + 0.1 * count as f64);
     if which != 2 {
         ai.icd_tag = if which == 0 {
             icd_tag::FURINA_CHEVALMARIN
@@ -279,7 +276,10 @@ fn salon(s: &mut Sim, idx: usize, src: i32, which: i32, tick: i32) {
         }),
         travel,
     );
-    let next = salon_time(s, tick + 1, init, step) - (s.f - src);
+    // Round absolute offsets from the first drain, so fractional frames carry
+    // over. Drawing a fresh launch offset each time also jitters the hit ICD.
+    let offset = |n: i32| (n as f64 * step).round() as i32;
+    let next = offset(tick + 1) - offset(tick);
     s.add_task(Box::new(move |s| salon(s, idx, src, which, tick + 1)), next);
 }
 fn arkhe_cb(idx: usize) -> AttackCallback {
@@ -323,25 +323,28 @@ impl CharacterKit for FurinaKit {
             s.subscribe(EV_HEAL, "furina-a1", move |s, e| {
                 let Event::Heal {
                     caller,
-                    requested_target,
+                    target,
                     overheal,
+                    party_was_full,
                     ..
                 } = e
                 else {
                     return;
                 };
-                if *caller == idx
-                    || *overheal <= 0.0
-                    || requested_target.is_some_and(|t| t != s.active)
-                {
+                if *caller == idx || *overheal <= 0.0 || *target != s.active {
                     return;
                 }
                 if !s.mod_active(idx, "furina-a1") {
+                    // A heal cast at full party HP does not pre-charge Waltz.
+                    // Check before any party member has received this heal.
+                    if *party_was_full {
+                        return;
+                    }
                     let src = s.f;
                     s.set_var(idx, "furina-a1-src", src as f64);
-                    s.queue_char_task(idx, Box::new(move |s| a1_heal(s, idx, src)), 120);
+                    s.add_task(Box::new(move |s| a1_heal(s, idx, src)), WALTZ_INTERVAL);
                 }
-                s.add_status(idx, "furina-a1", 240, true);
+                s.add_status(idx, "furina-a1", 240, false);
             });
         }
         if s.chars[idx].ascension >= 4 {

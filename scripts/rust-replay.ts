@@ -46,6 +46,13 @@ const actionRejections = [
   /^charge called when not in melee stance$/,
 ]
 
+export function replayError(raw: string, code: number): Replay {
+  const reason = raw.replace(/^error encountered on \w+ executing /, 'encountered error executing ')
+  const detail = reason.replace(/^encountered error executing \w+: /, '')
+  if (code === 1 && actionRejections.some((pattern) => pattern.test(detail))) return { kind: 'rejected', reason }
+  return { kind: 'error', reason: raw }
+}
+
 export async function replay(bin: string, config: string, seed: number): Promise<Replay> {
   const dir = await mkdtemp(join(tmpdir(), 'axis-replay-'))
   try {
@@ -70,10 +77,7 @@ export async function replay(bin: string, config: string, seed: number): Promise
     if (e.signal || /panic|runtime\/debug\.Stack|fatal error|stack overflow/i.test(raw)) {
       return { kind: 'crash', reason: e.signal ? `${e.signal}: ${raw}` : raw }
     }
-    const reason = raw.replace(/^error encountered on \w+ executing /, 'encountered error executing ')
-    const detail = reason.replace(/^encountered error executing \w+: /, '')
-    if (e.code === 1 && actionRejections.some((pattern) => pattern.test(detail))) return { kind: 'rejected', reason }
-    return { kind: 'error', reason: raw }
+    return replayError(raw, e.code)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
@@ -93,7 +97,7 @@ function diff(a: any, b: any, path: string): string | undefined {
   }
   if (a && b && typeof a === 'object' && typeof b === 'object') {
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-      if (!(k in a) || !(k in b)) return `${path}.${k}: only in ${k in a ? 'Go' : 'Rust'}`
+      if (!(k in a) || !(k in b)) return `${path}.${k}: missing on ${k in a ? 'right' : 'left'}`
       const d = diff(a[k], b[k], `${path}.${k}`)
       if (d) return d
     }
@@ -129,4 +133,11 @@ export function compareCombat(go: any, ru: any): string | undefined {
     const m = diff(go[k], ru[k], k)
     if (m) return m
   }
+}
+
+// Compare every raw damage and calculation field, including source frame,
+// hit identity, pre-crit inputs and applied damage, in emission order.
+export function compareHitLogs(native: any, wasm: any) {
+  const hits = (trace: any) => trace.logs.filter((e) => e.event === 'damage' || e.event === 'calc')
+  return diff(hits(native), hits(wasm), 'hitLogs')
 }

@@ -1,4 +1,5 @@
-// Differential gate for Rust against the Go Axis engine.
+// Default: strict Go comparison. With --check-rust, native/WASM parity and
+// independent formula checks gate the run. Report every differing Go stream.
 // Compares panel, replay traces/damage logs and batch summaries for fixed seeds.
 import { execFile } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -7,16 +8,16 @@ import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import { effectWindows } from '../lib/effects.ts'
-import { parseSample } from '../lib/sample.ts'
-import { damageFormula } from '../shared/combat/hit-formula.ts'
+import { rustWasm, sample, validatedSample } from './rust-validation.ts'
 import { parsePartyFromConfig } from './compare-engines.ts'
-import { parseSeeds, replayField } from './rust-replay.ts'
+import { compareHitLogs, parseSeeds, replayField } from './rust-replay.ts'
 
 const exec = promisify(execFile)
 const root = resolve(import.meta.dir, '..')
 const args = process.argv.slice(2)
 const inputPath = args.includes('--input') ? args[args.indexOf('--input') + 1] : join(root, 'docs/engine/inputs/01.txt')
 const seeds = parseSeeds(args.includes('--seeds') ? args[args.indexOf('--seeds') + 1] : '1,2,3,42,160')
+const wasm = args.includes('--check-rust') ? rustWasm() : null
 const skipBatch = args.includes('--skip-batch')
 const skipReplayMetadata = args.includes('--skip-replay-metadata')
 const allow = args.includes('--max-rel') ? Number(args[args.indexOf('--max-rel') + 1]) : 1e-9
@@ -82,18 +83,22 @@ async function run(
   }
 }
 
-function teamFromDetails(trace: any) {
-  return (trace.character_details ?? []).map((c: any) => ({
-    id: c.name,
-    name: c.name,
-    element: c.element,
-    level: c.level,
-    maxLevel: c.max_level,
-    cons: c.cons ?? 0,
-    weapon: c.weapon?.name ?? c.weapon?.key ?? c.weapon,
-    refine: c.weapon?.refine,
-    weaponLevel: c.weapon?.level,
-    sets: Object.keys(c.sets ?? {}),
+// Run the exact same projections for both references. Only a numerical
+// or structural Go mismatch can be advisory, never a failed execution.
+function references(go: any, mode: string, seed = 1) {
+  const refs = [{ result: go, advisory: !!wasm }]
+  if (wasm) refs.push({ result: wasm(mode, config, BigInt(seed)), advisory: false })
+  return refs.map(({ result, advisory }) => ({
+    result,
+    advisory,
+    check(label: string, a: any, b: any, path: string) {
+      try {
+        compare(label, a, b, path)
+      } catch (error) {
+        if (!advisory || !(error instanceof Mismatch)) throw error
+        console.error(`GO DIFF ${inputPath} ${error.message}`)
+      }
+    },
   }))
 }
 
@@ -151,7 +156,8 @@ for (const [label, fn] of [
     async () => {
       const go = await run(goBin, 'version')
       const ru = await run(rustPath, 'version')
-      compare('version', go.capabilities, ru.capabilities, 'version.capabilities')
+      for (const { result, check } of references(go, 'version'))
+        check('version', result.capabilities, ru.capabilities, 'version.capabilities')
       if (!ru.version) throw new Mismatch('version missing')
     },
   ],
@@ -160,8 +166,10 @@ for (const [label, fn] of [
     async () => {
       const go = await run(goBin, 'panel')
       const ru = await run(rustPath, 'panel')
-      compare('panel', go.character_details, ru.character_details, 'panel.character_details')
-      compare('panel', go.target_details, ru.target_details, 'panel.target_details')
+      for (const { result, check } of references(go, 'panel')) {
+        check('panel', result.character_details, ru.character_details, 'panel.character_details')
+        check('panel', result.target_details, ru.target_details, 'panel.target_details')
+      }
     },
   ],
 ] as const) {
@@ -178,13 +186,10 @@ for (const seed of seeds) {
   try {
     const go = await run(goBin, 'replay', seed)
     const ru = await run(rustPath, 'replay', seed)
-    for (const trace of [go, ru]) {
-      if (String(trace.seed) !== String(seed)) throw new Mismatch(`expected seed ${seed}, got ${trace.seed}`)
-    }
-    const gh = damageRows(go)
+    if (String(ru.seed) !== String(seed)) throw new Mismatch(`expected seed ${seed}, got ${ru.seed}`)
     const rh = damageRows(ru)
-    if (!gh.length) throw new Mismatch('go replay has no damage logs')
-    compare('logs', gh, rh, `replay[${seed}].hits`)
+    if (!rh.length) throw new Mismatch('Rust replay has no damage logs')
+    const rsample = validatedSample(ru)
     const replayKeys = [
       'frames',
       'initial_character',
@@ -197,35 +202,28 @@ for (const seed of seeds) {
     if (!skipReplayMetadata) {
       replayKeys.push('auras', 'enemies', 'decisions', 'statMods', 'players', 'bursts')
     }
-    for (const key of replayKeys) {
-      compare('replay', replayField(go, key), replayField(ru, key), `replay[${seed}].${key}`)
-    }
-    // UI replay pipeline: parseSample + hit sources/effects + damage formula.
-    const gteam = teamFromDetails(go)
-    const rteam = teamFromDetails(ru)
-    const gsample = parseSample(go, gteam)
-    const rsample = parseSample(ru, rteam)
-    compare('sample', gsample.actions, rsample.actions, `replay[${seed}].sample.actions`)
-    compare('sample', gsample.hits, rsample.hits, `replay[${seed}].sample.hits`)
-    if (effectTeam) {
-      const windows = timelineEffects(ru)
-      compare('effects', timelineEffects(go), windows, `replay[${seed}].effectWindows`)
-      console.log(`PASS effects seed ${seed}: ${windows.length} windows`)
-    }
-    const names = gteam.map((c: any) => c.name)
-    for (let i = 0; i < rsample.hits.length; i++) {
-      const formula = damageFormula(rsample.hits[i], names)
-      if (formula.status !== 'match' || !Number.isFinite(formula.delta) || Math.abs(formula.delta) >= 1e-6) {
-        throw new Mismatch(
-          `replay[${seed}].formula[${i}]: ${formula.status}, delta ${formula.delta}, ${formula.limits.join(' ')}`,
-        )
+    const windows = effectTeam ? timelineEffects(ru) : null
+    for (const { result, check, advisory } of references(go, 'replay', seed)) {
+      if (String(result.seed) !== String(seed)) throw new Mismatch(`expected seed ${seed}, got ${result.seed}`)
+      if (wasm && !advisory) {
+        const mismatch = compareHitLogs(ru, result)
+        if (mismatch) throw new Mismatch(mismatch)
       }
+      const hits = damageRows(result)
+      if (!hits.length) throw new Mismatch('reference has no damage logs')
+      check('logs', hits, rh, `replay[${seed}].hits`)
+      for (const key of replayKeys)
+        check('replay', replayField(result, key), replayField(ru, key), `replay[${seed}].${key}`)
+      const observed = wasm && !advisory ? validatedSample(result) : sample(result)
+      check('sample', observed.actions, rsample.actions, `replay[${seed}].sample.actions`)
+      check('sample', observed.hits, rsample.hits, `replay[${seed}].sample.hits`)
+      if (windows) check('effects', timelineEffects(result), windows, `replay[${seed}].effectWindows`)
+      check('logs', energyRows(result), energyRows(ru), `replay[${seed}].energyLogs`)
+      check('logs', cooldownRows(result), cooldownRows(ru), `replay[${seed}].cooldownLogs`)
     }
-    // Energy and cooldown log streams (particle, recovery, drain, CD transitions).
-    compare('logs', energyRows(go), energyRows(ru), `replay[${seed}].energyLogs`)
-    compare('logs', cooldownRows(go), cooldownRows(ru), `replay[${seed}].cooldownLogs`)
+    if (windows) console.log(`PASS effects seed ${seed}: ${windows.length} windows`)
     console.log(
-      `PASS replay seed ${seed}: ${gh.length} hits, total ${ru.total_damage.toFixed(6)}, sample/formula/energy OK`,
+      `PASS replay seed ${seed}: ${rh.length} hits, total ${ru.total_damage.toFixed(6)}, sample/formula/energy OK`,
     )
   } catch (e: any) {
     maxFailures.push(`replay ${seed}: ${e.message}`)
@@ -254,9 +252,11 @@ if (!skipBatch) {
       'warnings',
       'damage_buckets',
     ]
-    for (const key of keys) compare('batch', go.statistics[key], ru.statistics[key], `batch.statistics.${key}`)
-    compare('batch', go.character_details, ru.character_details, 'batch.character_details')
-    compare('batch', go.target_details, ru.target_details, 'batch.target_details')
+    for (const { result, check } of references(go, 'batch')) {
+      for (const key of keys) check('batch', result.statistics[key], ru.statistics[key], `batch.statistics.${key}`)
+      check('batch', result.character_details, ru.character_details, 'batch.character_details')
+      check('batch', result.target_details, ru.target_details, 'batch.target_details')
+    }
     console.log(
       `PASS batch (${ru.statistics.iterations} iterations): mean DPS ${ru.statistics.dps.mean.toFixed(6)} sd ${ru.statistics.dps.sd.toFixed(6)}`,
     )
@@ -271,4 +271,4 @@ if (maxFailures.length) {
   console.error(`${maxFailures.length} comparison(s) failed for ${inputPath}\n${maxFailures.slice(0, 5).join('\n')}`)
   process.exit(1)
 }
-console.log('Rust prototype matches Go Axis for', inputPath)
+console.log(wasm ? 'Rust native/WASM validation passed for' : 'Rust prototype matches Go Axis for', inputPath)

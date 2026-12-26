@@ -21,11 +21,13 @@ const ATTACK_OFFSETS: [&[f64]; 4] = [&[0.5], &[0.0], &[0.3, 0.4], &[0.6]];
 const ATTACK_RADII: [&[f64]; 4] = [&[1.5], &[1.5], &[1.7, 1.5], &[2.0]];
 
 const CHARGE_HITMARK: i32 = 23;
-const SKILL_TAP_HITMARK: i32 = 27;
+// Timed from the tap icon dimming to contact. The A1 and CD start earlier.
+const SKILL_TAP_HITMARK: i32 = 32;
 const SKILL_HOLD_HITMARK: i32 = 36;
 const PARTICLE_ICD_KEY: &str = "illuga-particle-icd";
 const BURST_KEY: &str = "haunted-night-oriole-song";
-const BURST_HITMARK: i32 = 48;
+// The three recorded cooldown starts preceded the opening damage by ~0.9 s.
+const BURST_HITMARK: i32 = 54;
 
 const A1_CRIT_KEY: &str = "illuga-a1-crit";
 const A1_CR: f64 = 0.05;
@@ -37,7 +39,8 @@ const A4_LCR_BUFF: [f64; 4] = [0.0, 0.48, 0.96, 1.6];
 const C1_ENERGY_KEY: &str = "illuga-c1-energy";
 const C1_ICD_KEY: &str = "illuga-c1-icd";
 const C2_QUILL_THRESHOLD: i32 = 7;
-const C2_HITMARK: i32 = 50;
+// Observed time from the seventh Song consumption to impact (mean 25.4f).
+const C2_IMPACT_DELAY: i32 = 25;
 const C6_CR: f64 = 0.1;
 const C6_CD: f64 = 0.3;
 const C6_EM: f64 = 80.0;
@@ -165,6 +168,20 @@ fn c4_ticker(sim: &mut Sim, idx: usize, src: i32) {
     sim.queue_char_task(idx, Box::new(move |sim| c4_ticker(sim, idx, src)), 60);
 }
 
+fn summon_aedon(sim: &mut Sim, idx: usize) {
+    let mut ai = AttackInfo::new(idx, "Aedon C2 Hit", tag::ELEMENTAL_BURST, Element::Geo);
+    ai.strike_type = StrikeType::Blunt;
+    ai.poise_dmg = 75.0;
+    ai.durability = 25.0;
+    // Capture the scaling and the rest of the snapshot together. Serenade can
+    // expire in flight. On-hit effects (including Song) still run on arrival.
+    let snap = snap_for(sim, idx, &mut ai);
+    ai.flat_dmg = ai.trace_scale(sim.tracing, "skill-flat", "skill", idx, "em", snap.stats[EM], 4.0, None)
+        + ai.trace_scale(sim.tracing, "skill-flat", "skill", idx, "def", stats_total_def(&snap.stats), 2.0, None);
+    let target = AttackPattern::single_target(sim.enemies[sim.primary_target()].key);
+    sim.queue_attack_with_snap(ai, snap, target, C2_IMPACT_DELAY, Vec::new());
+}
+
 fn particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy || sim.mod_active(idx, PARTICLE_ICD_KEY) {
@@ -194,31 +211,25 @@ impl CharacterKit for IllugaKit {
             let talent = char_talent(sim, idx, 2);
             let cnt = a4_count(sim, idx);
             let em = sim.stat(idx, EM);
-            let amt = match atk.info.attack_tag {
+            let rate = match atk.info.attack_tag {
                 tag::ELEMENTAL_BURST
                 | tag::ELEMENTAL_ART
                 | tag::ELEMENTAL_ART_HOLD
                 | tag::NORMAL
                 | tag::EXTRA
-                | tag::PLUNGE => (T::BURSTBUFFGEO[talent] + A4_GEO_BUFF[cnt]) * em,
-                tag::DIRECT_LUNAR_CRYSTALLIZE => (T::BURSTBUFFLCR[talent] + A4_LCR_BUFF[cnt]) * em,
+                | tag::PLUNGE => T::BURSTBUFFGEO[talent] + A4_GEO_BUFF[cnt],
+                tag::DIRECT_LUNAR_CRYSTALLIZE => T::BURSTBUFFLCR[talent] + A4_LCR_BUFF[cnt],
                 _ => return,
             };
             let new_song = song - 1;
             sim.set_var(idx, "song", new_song as f64);
-            atk.info.flat_dmg += amt;
+            atk.info.flat_dmg += atk.info.trace_scale(sim.tracing, "illuga-burst-song", "event", idx, "em", em, rate, None);
 
             if sim.chars[idx].cons >= 2 {
                 let q = sim.ivar(idx, "c2_quill") + 1;
                 if q >= C2_QUILL_THRESHOLD {
                     sim.set_var(idx, "c2_quill", (q - C2_QUILL_THRESHOLD) as f64);
-                    let mut ai = AttackInfo::new(idx, "Aedon C2 Hit", tag::ELEMENTAL_BURST, Element::Geo);
-                    ai.strike_type = StrikeType::Blunt;
-                    ai.poise_dmg = 75.0;
-                    ai.durability = 25.0;
-                    ai.flat_dmg = sim.stat(idx, EM) * 4.0 + total_def(sim, idx) * 2.0;
-                    let key = sim.enemies[sim.primary_target()].key;
-                    sim.queue_attack(ai, AttackPattern::single_target(key), C2_HITMARK, C2_HITMARK, Vec::new());
+                    summon_aedon(sim, idx);
                 } else {
                     sim.set_var(idx, "c2_quill", q as f64);
                 }
@@ -393,6 +404,9 @@ impl CharacterKit for IllugaKit {
                         ai.flat_dmg += T::BURSTEM[talent] * snap.stats[EM];
                         ai.flat_dmg += T::BURSTDEF[talent] * stats_total_def(&snap.stats);
 
+                        // Resolve the opening AoE before granting the new Song. Its hits
+                        // cannot consume the new stacks or advance the new C2 counter.
+                        sim.queue_attack_with_snap(ai, snap, ap, 0, Vec::new());
                         sim.add_status(idx, BURST_KEY, 1200, true);
                         sim.set_var(idx, "c2_quill", 0.0);
                         let mut song = 21;
@@ -411,7 +425,6 @@ impl CharacterKit for IllugaKit {
                         }
                         sim.set_var(idx, "song", song as f64);
                         sim.set_var(idx, "song_extra", extra as f64);
-                        sim.queue_attack_with_snap(ai, snap, ap, 0, Vec::new());
 
                         if sim.chars[idx].cons >= 4 {
                             let src = sim.f;

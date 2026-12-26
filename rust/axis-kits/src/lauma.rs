@@ -24,11 +24,15 @@ const DEER_STATUS_KEY: &str = "lauma-spirit-envoy";
 const DEER_DUR: i32 = 600;
 
 const SKILL_TICKS: i32 = 8;
-const SKILL_FIRST_TICK_DELAY: i32 = 62;
+// The field begins at different phases in the two cast animations. The
+// subsequent pulses have the same spacing, including across a swap.
+const FROSTGROVE_FIRST_PRESS: i32 = 48;
+const FROSTGROVE_FIRST_HOLD: i32 = 71;
 const SKILL_PRESS_HITMARK: i32 = 16;
 const FROSTGROVE_INTERVAL: i32 = 117;
 const SKILL_HOLD_HITMARK: i32 = 45;
 const SKILL_CONSUME_DEW: i32 = 29;
+const SKILL_HOLD_LB_NAME: &str = "Hymn of Eternal Rest (Hold) (Lunar-Bloom)";
 const FROSTGROVE_KEY: &str = "lauma-frostgrove-sanctuary";
 const PARTICLE_ICD_KEY: &str = "lauma-frostgrove-sanctuary-particle-icd";
 const MOON_SONG_ICD_KEY: &str = "moonsong-icd";
@@ -181,19 +185,6 @@ fn end_deer_state(sim: &mut Sim, idx: usize) {
     );
 }
 
-fn apply_skill_shred_cb(idx: usize) -> AttackCallback {
-    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
-        if !cb.target_is_enemy {
-            return;
-        }
-        let e = (cb.target_key - 1).max(0) as usize;
-        let talent = char_talent(sim, idx, 1);
-        let shred = T::SKILLRESSHRED[talent];
-        sim.add_enemy_resist_mod(e, "lauma-skill-shred-dendro", Element::Dendro, -shred, 600, true);
-        sim.add_enemy_resist_mod(e, "lauma-skill-shred-hydro", Element::Hydro, -shred, 600, true);
-    }))
-}
-
 fn particle_cb(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
         if !cb.target_is_enemy || sim.mod_active(idx, PARTICLE_ICD_KEY) {
@@ -211,9 +202,34 @@ fn c4_refund_cb(idx: usize) -> AttackCallback {
         if sim.chars[idx].cons < 4 || sim.mod_active(idx, C4_ICD_KEY) {
             return;
         }
-        sim.add_energy(idx, "lauma-c4", 5.0);
+        sim.add_energy(idx, "lauma-c4", 4.0);
         sim.add_status(idx, C4_ICD_KEY, 300, true);
     }))
+}
+
+fn start_sanctuary(sim: &mut Sim, idx: usize, first_tick: i32) {
+    if sim.chars[idx].cons >= 6 {
+        sim.delete_mod(idx, PALE_HYMN_C6_KEY);
+        sim.set_var(idx, "ph_0", 0.0);
+        sim.set_var(idx, "phs_0", 0.0);
+        sim.set_var(idx, "c6_count", 0.0);
+    }
+    sim.add_status(idx, FROSTGROVE_KEY, 900, true);
+    let src = sim.f;
+    sim.set_var(idx, "skill_src", src as f64);
+    for i in 0..SKILL_TICKS {
+        sim.queue_char_task(
+            idx,
+            Box::new(move |sim| frostgrove_tick(sim, idx, src)),
+            first_tick + FROSTGROVE_INTERVAL * i,
+        );
+    }
+    if sim.chars[idx].ascension >= 1 {
+        sim.add_status(idx, A1_KEY, 1200, true);
+    }
+    if sim.chars[idx].cons >= 1 {
+        sim.add_status(idx, C1_KEY, 1200, true);
+    }
 }
 
 fn frostgrove_tick(sim: &mut Sim, idx: usize, src: i32) {
@@ -232,7 +248,7 @@ fn frostgrove_tick(sim: &mut Sim, idx: usize, src: i32) {
         pat,
         0,
         0,
-        vec![particle_cb(idx), apply_skill_shred_cb(idx), c4_refund_cb(idx)],
+        vec![particle_cb(idx), c4_refund_cb(idx)],
     );
     // C6
     if sim.chars[idx].cons >= 6 && sim.ivar(idx, "c6_count") < 8 {
@@ -303,8 +319,8 @@ impl CharacterKit for LaumaKit {
                         "lauma-a1-ascendant",
                         -1,
                         false,
-                        Box::new(move |_, _, ai, _, _| {
-                            if ai.attack_tag == tag::DIRECT_LUNAR_BLOOM { Some(b) } else { None }
+                        Box::new(move |sim, _, ai, _, _| {
+                            (ai.attack_tag == tag::DIRECT_LUNAR_BLOOM && sim.mod_active(idx, A1_KEY)).then_some(b)
                         }),
                     );
                 }
@@ -322,15 +338,15 @@ impl CharacterKit for LaumaKit {
         }
 
         if sim.chars[idx].ascension >= 4 {
-            let mut m = new_stats();
-            m[DMG_P] = (0.004 * sim.stat(idx, EM)).min(0.32);
             sim.add_attack_mod(
                 idx,
                 "lauma-a4",
                 -1,
                 false,
-                Box::new(move |_, _, ai, _, _| {
+                Box::new(move |sim, _, ai, _, _| {
                     if matches!(ai.attack_tag, tag::ELEMENTAL_ART | tag::ELEMENTAL_ART_HOLD) {
+                        let mut m = new_stats();
+                        m[DMG_P] = (0.0004 * sim.stat(idx, EM)).min(0.32);
                         Some(m)
                     } else {
                         None
@@ -434,6 +450,18 @@ impl CharacterKit for LaumaKit {
         Ok(())
     }
 
+    fn on_enemy_hit_event(&mut self, sim: &mut Sim, idx: usize, atk: &mut AttackEvent, enemy: usize) {
+        // Apply on contact so the triggering skill hit also uses the reduced RES.
+        if !matches!(atk.info.attack_tag, tag::ELEMENTAL_ART | tag::ELEMENTAL_ART_HOLD)
+            && atk.info.abil != SKILL_HOLD_LB_NAME
+        {
+            return;
+        }
+        let shred = T::SKILLRESSHRED[char_talent(sim, idx, 1)];
+        sim.add_enemy_resist_mod(enemy, "lauma-skill-shred-dendro", Element::Dendro, -shred, 600, true);
+        sim.add_enemy_resist_mod(enemy, "lauma-skill-shred-hydro", Element::Hydro, -shred, 600, true);
+    }
+
     fn action_stam(&self, sim: &Sim, idx: usize, action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         if action == Action::Charge && sim.ivar(idx, "deer_ready") == 1 {
             return Some(0.0);
@@ -532,32 +560,18 @@ impl CharacterKit for LaumaKit {
                 make_ability(action)
             }
             Action::Skill => {
-                sim.add_status(idx, C1_KEY, 1200, true);
-                sim.add_status(idx, A1_KEY, 1200, true);
-                if sim.chars[idx].cons >= 6 {
-                    sim.delete_mod(idx, PALE_HYMN_C6_KEY);
-                    sim.set_var(idx, "ph_0", 0.0);
-                    sim.set_var(idx, "phs_0", 0.0);
-                    sim.set_var(idx, "c6_count", 0.0);
+                let hold = *params.get("hold").unwrap_or(&0) != 0;
+                if hold && sim.dew() <= 0 {
+                    return Err("lauma: Cannot use Skill Hold without Dew".into());
                 }
-                sim.add_status(idx, FROSTGROVE_KEY, 900, true);
-                let src = sim.f;
-                sim.set_var(idx, "skill_src", src as f64);
-                for i in 0..SKILL_TICKS {
-                    sim.queue_char_task(
-                        idx,
-                        Box::new(move |sim| frostgrove_tick(sim, idx, src)),
-                        SKILL_FIRST_TICK_DELAY + FROSTGROVE_INTERVAL * i,
-                    );
-                }
-                let hold = *params.get("hold").unwrap_or(&0);
                 let talent = char_talent(sim, idx, 1);
-                if hold == 0 {
+                if !hold {
+                    start_sanctuary(sim, idx, FROSTGROVE_FIRST_PRESS);
                     let mut ai = AttackInfo::new(idx, "Hymn of Hunting (Press)", tag::ELEMENTAL_ART, Element::Dendro);
                     ai.durability = 25.0;
                     ai.mult = T::SKILLPRESS[talent];
                     let pat = sim.pat_circle_on_player(None, 6.0);
-                    sim.queue_attack(ai, pat, SKILL_PRESS_HITMARK, SKILL_PRESS_HITMARK, vec![apply_skill_shred_cb(idx)]);
+                    sim.queue_attack(ai, pat, SKILL_PRESS_HITMARK, SKILL_PRESS_HITMARK, Vec::new());
                     sim.set_cd_with_delay(idx, Action::Skill, 720, 13);
                     return Ok(ActionInfo::abil(
                         SKILL_PRESS_FRAMES,
@@ -565,22 +579,22 @@ impl CharacterKit for LaumaKit {
                         AnimState::Skill,
                     ));
                 }
-                if sim.dew() <= 0 {
-                    return Err("lauma: Cannot use Skill Hold without Dew".into());
-                }
                 let mut ai = AttackInfo::new(idx, "Hymn of Eternal Rest (Hold)", tag::ELEMENTAL_ART_HOLD, Element::Dendro);
                 ai.durability = 25.0;
                 ai.mult = T::SKILLHOLD1[talent];
                 let pat = sim.pat_circle_on_player(None, 6.0);
-                sim.queue_attack(ai, pat, SKILL_HOLD_HITMARK, SKILL_HOLD_HITMARK, vec![apply_skill_shred_cb(idx)]);
+                sim.queue_attack(ai, pat, SKILL_HOLD_HITMARK, SKILL_HOLD_HITMARK, Vec::new());
                 sim.queue_char_task(
                     idx,
                     Box::new(move |sim: &mut Sim| {
+                        // The previous field can still pulse while winding up.
+                        // Replace it and enable the passives when Dew is spent.
+                        start_sanctuary(sim, idx, FROSTGROVE_FIRST_HOLD - SKILL_CONSUME_DEW);
                         let dew_cnt = sim.dew().min(3);
                         sim.consume_dew(dew_cnt);
                         let mut lb = AttackInfo::new(
                             idx,
-                            "Hymn of Eternal Rest (Hold) (Lunar-Bloom)",
+                            SKILL_HOLD_LB_NAME,
                             tag::DIRECT_LUNAR_BLOOM,
                             Element::Dendro,
                         );
@@ -590,7 +604,7 @@ impl CharacterKit for LaumaKit {
                         add_moonsong(sim, idx, dew_cnt);
                         let p = sim.pat_circle_on_player(None, 6.0);
                         let d = SKILL_HOLD_HITMARK - SKILL_CONSUME_DEW;
-                        sim.queue_attack(lb, p, d, d, vec![apply_skill_shred_cb(idx)]);
+                        sim.queue_attack(lb, p, d, d, Vec::new());
                     }),
                     SKILL_CONSUME_DEW,
                 );

@@ -133,7 +133,9 @@ fn four(s: &mut Sim, g: G, key: &str) {
                 if prev == i {
                     s.delete_mod(i, FIELD);
                 } else if next == i {
-                    st(s, i, FIELD, 180);
+                    // The swap frame is time zero. The last hit at three
+                    // full seconds still benefits. Status expiry is exclusive.
+                    st(s, i, FIELD, 3 * 60 + 1);
                 }
             });
             react(s, i, "aubade-4pc-dmg", -1, move |s, ai| {

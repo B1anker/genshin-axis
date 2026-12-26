@@ -88,9 +88,9 @@ fn charlotte_heal(
     message: &str,
     amount: f64,
     bonus: f64,
-    party: bool,
+    party: Option<PartyHeal>,
 ) {
-    if party { sim.heal_party_member(idx, target, message, amount, bonus); }
+    if let Some(party) = party { sim.heal_party_member(party, idx, target, message, amount, bonus); }
     else { sim.heal(idx, target, message, amount, bonus); }
     if sim.chars[idx].cons >= 1 && !sim.mod_active(target, "charlotte-c1") {
         sim.add_status(target, "charlotte-c1", 360, true);
@@ -190,7 +190,7 @@ impl CharacterKit for CharlotteKit {
                                 "charlotte-c6-heal",
                                 heal,
                                 sim.stat(idx, HEAL),
-                                false,
+                                None,
                             );
                         }
                     }),
@@ -496,6 +496,7 @@ impl CharacterKit for CharlotteKit {
                 ai.durability = 25.0;
                 sim.add_task(
                     Box::new(move |sim| {
+                        let party = sim.begin_party_heal();
                         for i in 0..sim.chars.len() {
                             charlotte_heal(
                                 sim,
@@ -504,7 +505,7 @@ impl CharacterKit for CharlotteKit {
                                 "Still Photo: Comprehensive Confirmation",
                                 heal,
                                 bonus,
-                                true,
+                                Some(party),
                             )
                         }
                         for hm in [95, 119, 143, 166, 179, 203, 226, 249] {
@@ -521,7 +522,7 @@ impl CharacterKit for CharlotteKit {
                                             "Still Photo: Kamera",
                                             dotheal,
                                             bonus,
-                                            false,
+                                            None,
                                         )
                                     }
                                 }),
