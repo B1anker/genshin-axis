@@ -3,7 +3,6 @@ import type { Messages } from './zh-CN'
 export const ko: Messages = {
   // Brand & pages
   'brand.name': '원축',
-  'brand.tagline': '4인 파티의 사이클을 짜고 DPS를 계산합니다',
   'page.title.app': '원축 · 원신 파티 DPS 계산기',
   'page.title.video': '실전 검증 · 원축',
   'page.title.recording': '원본 영상 검증 · 원축',
@@ -34,6 +33,7 @@ export const ko: Messages = {
   'common.import': '가져오기',
   'common.copy': '복사',
   'common.copied': '복사됨',
+  'common.details': '상세',
   'common.none': '없음',
   'common.all': '전체',
   'common.loading': '불러오는 중…',
@@ -61,10 +61,7 @@ export const ko: Messages = {
   'nav.help': '계산 안내',
 
   // Party controls
-  'sheet.member': '캐릭터와 세팅',
-  'sheet.panel': '스탯',
-  'sheet.laneAria': '타임라인에서 {name} 보기',
-  'sheet.empty': '시뮬레이션하면 네 명의 행동 순서와 피해가 여기에 표시됩니다.',
+  'party.title': '파티 구성',
   'party.wasmSplit': 'WASM 분할 실험',
   'party.wasm': '브라우저 WASM',
   'party.tierAria': '파티 전체 육성 단계 통일',
@@ -106,10 +103,11 @@ export const ko: Messages = {
   'card.viewPanel': '초기 스탯 보기',
   'card.loadingPanel': '초기 스탯 불러오는 중…',
   'card.panelError': '초기 스탯 로드 실패 · 재시도',
-  'card.moveLeftTitle': '위로 이동',
-  'card.moveLeftAria': '{name} 위로 이동',
-  'card.moveRightTitle': '아래로 이동',
-  'card.moveRightAria': '{name} 아래로 이동',
+  'card.initialPanel': '초기 스탯',
+  'card.moveLeftTitle': '슬롯 왼쪽으로 이동',
+  'card.moveLeftAria': '{name} 왼쪽으로 이동',
+  'card.moveRightTitle': '슬롯 오른쪽으로 이동',
+  'card.moveRightAria': '{name} 오른쪽으로 이동',
   'card.editBuildAria': '{name} 세팅 편집',
   'card.build': '세팅',
   'card.swapAria': '{name} 교체',
@@ -137,7 +135,7 @@ export const ko: Messages = {
   'cmd.recordingNote': '이 페이지는 정수 초 단위로 로테이션을 자동 최적화합니다.',
   'cmd.recordingLink': '원본 영상 73.29초 고정 조작법 및 타격별 오차 보기',
   'cmd.computing': '로테이션 계산 중…',
-  'cmd.bestSoFar': '현재 최고',
+  'cmd.bestSoFar': '현재 최고 {dps} DPS',
   'cmd.progressHint': '조합당 {iterations}회 · {duration}초 · 언제든지 "취소"를 눌러 중단할 수 있습니다.',
   'cmd.simError': '시뮬레이션 실패. {error}',
 

@@ -12,6 +12,7 @@ import {
   Plus,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
   Swords,
   UserRound,
   X,
@@ -955,6 +956,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                         {t('edit.modePieces')}
                       </TabsTrigger>
                       <TabsTrigger value="quick" className={modeTab}>
+                        <Sparkles className="size-3.5" />
                         {t('edit.modeQuick')}
                       </TabsTrigger>
                     </TabsList>

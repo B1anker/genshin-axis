@@ -1,58 +1,59 @@
-import type { ReactNode } from 'react'
+import { Cpu, RotateCcw, Save, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { localizeTier, useLocale, useT } from '@/lib/i18n'
 import { teamTierPresets } from '@shared/team/quick-build.ts'
-import { PresetSelect } from './PresetSelect'
 
 export function TeamToolbar({
-  presetName,
   engineLabel,
   starts,
   panelsExpanded,
   canUndo,
-  onPreset,
   onTier,
   onEmpty,
   onTogglePanels,
   onUndo,
   onSave,
-  children,
 }: {
-  /** Empty for a team that matches no preset. */
-  presetName: string
   /** Named only while the browser runs the engine itself. */
   engineLabel?: string
   /** Which members start without energy. */
   starts: boolean[]
   panelsExpanded: boolean
   canUndo: boolean
-  onPreset: (name: string) => void
   onTier: (id: string) => void
   onEmpty: (empty: boolean) => void
   onTogglePanels: () => void
   onUndo: () => void
   onSave: () => void
-  /** Controls that start the simulation. */
-  children?: ReactNode
 }) {
   const [locale] = useLocale()
   const t = useT()
   const emptyCount = starts.filter(Boolean).length
   const partlyEmpty = emptyCount > 0 && emptyCount < starts.length
   return (
-    <div className="lab-toolbar">
-      <PresetSelect presetName={presetName} onPreset={onPreset} />
-      <div className="lab-team-tools">
+    <div className="lab-team-tools flex flex-wrap items-center gap-3 mb-3">
+      <h2 id="party-title" className="star-heading">
+        {t('party.title')}
+      </h2>
+      {engineLabel && (
+        <Badge variant="muted">
+          <Cpu />
+          {engineLabel}
+        </Badge>
+      )}
+      {/* Team-wide standard tier preset */}
+      <div className="w-[9.6875rem] sm:w-[10.9375rem]">
         <Select
           value=""
           onValueChange={(id) => {
             if (id) onTier(id)
           }}
         >
-          <SelectTrigger size="sm" aria-label={t('party.tierAria')} className="lab-tier">
+          <SelectTrigger size="sm" aria-label={t('party.tierAria')} className="text-xs">
+            <Sparkles className="size-3.5 text-primary shrink-0" />
             <SelectValue>{t('party.tierPlaceholder')}</SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -63,33 +64,50 @@ export function TeamToolbar({
             ))}
           </SelectContent>
         </Select>
+      </div>
+
+      <label
+        title={t('party.zeroTitle')}
+        className="flex cursor-pointer items-center gap-2 text-[0.8125rem] text-foreground/85 whitespace-nowrap select-none"
+      >
+        <Switch
+          aria-label={t('party.zeroAria')}
+          checked={emptyCount === starts.length}
+          indeterminate={partlyEmpty}
+          onCheckedChange={onEmpty}
+        />
+        <span>{partlyEmpty ? t('party.zeroPartial', { count: emptyCount }) : t('party.zeroLabel')}</span>
+      </label>
+      <div className="ml-auto flex items-center gap-1.5">
         <Button
-          variant="ghost"
-          size="xs"
+          variant={panelsExpanded ? 'secondary' : 'outline'}
+          size="sm"
           aria-pressed={panelsExpanded}
           title={t('party.togglePanelsTitle')}
+          aria-label={panelsExpanded ? t('party.collapsePanels') : t('party.expandPanels')}
           onClick={onTogglePanels}
         >
-          {panelsExpanded ? t('party.collapsePanels') : t('party.expandPanels')}
+          <SlidersHorizontal className="size-3.5" />
+          <span className="hidden sm:inline">
+            {panelsExpanded ? t('party.collapsePanels') : t('party.expandPanels')}
+          </span>
         </Button>
-        <Button variant="ghost" size="xs" disabled={!canUndo} title={t('party.undoTitle')} onClick={onUndo}>
-          {t('common.undo')}
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!canUndo}
+          title={t('party.undoTitle')}
+          aria-label={t('common.undo')}
+          onClick={onUndo}
+        >
+          <RotateCcw className="size-3.5" />
+          <span className="hidden sm:inline">{t('common.undo')}</span>
         </Button>
-        <Button variant="ghost" size="xs" onClick={onSave}>
+        <Button variant="outline" size="sm" onClick={onSave}>
+          <Save className="size-4" />
           {t('nav.saveTeam')}
         </Button>
-        <label title={t('party.zeroTitle')}>
-          <Switch
-            aria-label={t('party.zeroAria')}
-            checked={emptyCount === starts.length}
-            indeterminate={partlyEmpty}
-            onCheckedChange={onEmpty}
-          />
-          <span>{partlyEmpty ? t('party.zeroPartial', { count: emptyCount }) : t('party.zeroLabel')}</span>
-        </label>
-        {engineLabel && <Badge variant="muted">{engineLabel}</Badge>}
       </div>
-      {children}
     </div>
   )
 }

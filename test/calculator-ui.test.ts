@@ -22,8 +22,6 @@ import {
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
-import { RotationLane } from '../ui/src/components/calculator/RotationLane.tsx'
-import { TeamTotal } from '../ui/src/components/calculator/TeamTotal.tsx'
 import { ElementProgress } from '../ui/src/components/common/Ornaments'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
@@ -97,17 +95,20 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
     party.map((c) => '替换' + c.name),
   )
   assert.ok(!html.includes('/lab-party.webp'))
-  // Compact by default even when panel data is ready, so results stay near the top
+  // Compact by default even when panel data is ready, so results stay above the fold
   assert.ok(html.includes('查看初始面板'))
   assert.ok(!html.includes('lab-stats-grid'))
+  assert.ok(!html.includes('min-h-[7.75rem]'))
 
   const expanded = teamCards(initial(catalog, '冰神双冰双雷'), true)
   assert.ok(expanded.includes('lab-stats-grid'))
+  assert.ok(expanded.includes('min-h-[7.75rem]'))
 })
 
-test('cards show the element emblem and the running simulation lights the seven elements in turn', () => {
+test('cards show rarity and the running simulation lights the seven elements in turn', () => {
   const html = teamCards(initial(catalog, '冰神双冰双雷'))
-  assert.equal(attributes(html, '.lab-member-edit .lab-emblem', 'aria-label').length, 4)
+  assert.equal(attributes(html, '.lab-rarity', 'aria-label').length, 4)
+  assert.equal(attributes(html, '.vision', 'aria-hidden').length, 4)
 
   const progress = renderToStaticMarkup(createElement(ElementProgress, { percent: 50, label: '首轮评估' }))
   assert.deepEqual(attributes(progress, '[role=progressbar]', 'aria-valuenow'), ['50'])
@@ -116,56 +117,6 @@ test('cards show the element emblem and the running simulation lights the seven 
     attributes(progress, 'span[style]', 'style').map((style) => Number(style.match(/inset\(0 ([\d.]+)%/)[1])),
     [0, 0, 0, 50, 100, 100, 100],
   )
-})
-
-test('the last row of the sheet shows the best DPS so far while a search runs', () => {
-  const total = (simulation: any) =>
-    renderToStaticMarkup(
-      createElement(TeamTotal, {
-        simulation,
-        team: party.map((c) => c.id),
-        iterations: 48,
-        duration: 60,
-        onReport() {},
-      }),
-    )
-  const idle = { status: 'idle', result: null, members: party, isStale: false, progress: null }
-  assert.match(total(idle), /模拟后，这里会排出/)
-  // A result left over from an entirely different team is not this team's total
-  const best = { dps: 45744, duration: 60, bucketFrames: 60, damage: Array(60).fill(1), characters: [] }
-  const old = { ...idle, result: { best }, isStale: true }
-  assert.match(total(old), /45,744/)
-  assert.ok(!total({ ...old, members: [character('nahida')] }).includes('45,744'))
-
-  const progress = { label: '首轮评估', done: 7, total: 14, bestDps: 213896 }
-  const running = total({ ...idle, status: 'running', progress })
-  assert.match(running, /首轮评估 7\/14/)
-  assert.match(running, /当前最高<\/small><strong>213,896<\/strong>/)
-  assert.deepEqual(attributes(running, '[role=progressbar]', 'aria-valuenow'), ['50'])
-})
-
-test('each row draws its own turns from the replay, and a replaced member draws none', () => {
-  const lane = (slot: number, sample: any) =>
-    renderToStaticMarkup(createElement(RotationLane, { sample, slot, seconds: 60, name: '安娜丝塔夏' }))
-  const sample = {
-    actions: [
-      { frame: 0, index: 1, action: 'skill' },
-      { frame: 600, index: 0, action: 'swap' },
-      { frame: 600, index: 0, action: 'hold' },
-      { frame: 900, index: 0, action: 'burst' },
-      { frame: 1200, index: 1, action: 'swap' },
-      { frame: 1210, index: 1, action: 'burst' },
-    ],
-    hits: [{ frame: 610, index: 0, damage: 5000 }],
-  }
-  const html = lane(0, sample)
-  assert.equal(attributes(html, '.lab-turn', 'title').length, 1)
-  assert.match(attributes(html, '.lab-turn', 'style')[0], /left:16\.66\d*%;width:16\.66/)
-  assert.match(html, /长E Q/)
-  assert.equal(attributes(html, '.lab-turn svg', 'style').length, 1)
-  assert.equal(attributes(html, 'rect', 'x').length, 1)
-  assert.equal(attributes(lane(1, sample), '.lab-turn', 'title').length, 2)
-  assert.ok(!lane(-1, null).includes('lab-turn'))
 })
 
 test('styles load artwork from files, since the content policy refuses data URLs', () => {
@@ -332,8 +283,8 @@ test('the cards follow team order when reordering or switching lineups', () => {
       state.team.map((c) => `/icons/characters/${character(c.id).icon}.png`),
     )
     assert.deepEqual(attributes(html, 'button[aria-label^="将"][disabled]', 'aria-label'), [
-      '将' + character(state.team[0].id).name + '上移',
-      '将' + character(state.team[3].id).name + '下移',
+      '将' + character(state.team[0].id).name + '左移',
+      '将' + character(state.team[3].id).name + '右移',
     ])
   }
 })

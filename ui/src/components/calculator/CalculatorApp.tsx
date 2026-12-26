@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { buildSummariesFromState, diffBuilds } from '@lib/compare.ts'
 import { ActionToast } from '@/components/common/ActionToast'
+import { StarMark } from '@/components/common/Ornaments'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import type { EngineClient } from '@/engine/client'
 import { httpClient } from '@/engine/http-client'
@@ -22,16 +23,15 @@ import { initial, presets, startFlags, type TeamState } from '@shared/team/setti
 import { conditionsOf, moveMember, presetNameOf, recordingName, replaceMember } from '@shared/team/state.ts'
 import { CalculatorHeader } from './CalculatorHeader'
 import { CharacterEditDialog } from './CharacterEditDialog'
+import { CommandBar } from './CommandBar'
 import { CompareBar } from './CompareBar'
 import { ImportDialog } from './ImportDialog'
 import { PanelDetailDialog } from './PanelDetailDialog'
 import { ReportView } from './ReportView'
-import { RunControls } from './RunControls'
 import { SimulationStatus } from './SimulationStatus'
 import { TeamCards } from './TeamCards'
 import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog, SaveTeamDialog } from './TeamDialogs'
 import { TeamMechanics } from './TeamMechanics'
-import { TeamTotal } from './TeamTotal'
 import { TeamToolbar } from './TeamToolbar'
 import { TechniquePicker } from './TechniquePicker'
 import { UpgradeCompareDialog } from './UpgradeCompareDialog'
@@ -98,12 +98,6 @@ export function CalculatorApp(props: CalculatorProps) {
   const [editSlot, setEditSlot] = useState<number | null>(null)
   const [panelSlot, setPanelSlot] = useState<number | null>(null)
   const [upgradeSlot, setUpgradeSlot] = useState<number | null>(null)
-
-  const resultsRef = useRef<HTMLDivElement>(null)
-  function openReport(tab: string) {
-    setReportTab(tab)
-    resultsRef.current?.scrollIntoView({ block: 'start' })
-  }
 
   const panels = usePanels(client, state, () => setPanelSlot(null))
   const simulation = useSimulation({
@@ -280,9 +274,12 @@ export function CalculatorApp(props: CalculatorProps) {
     <TooltipProvider>
       <div className="lab-page">
         <CalculatorHeader
+          presetName={presetName}
+          element={members[0].element}
           runtime={runtime}
           wasm={wasm}
           canUndo={teams.past.length > 0}
+          onPreset={loadPreset}
           onImport={(tab) => {
             setImportTab(tab)
             setImportOpen(true)
@@ -293,10 +290,8 @@ export function CalculatorApp(props: CalculatorProps) {
           onHelp={() => setHelpOpen(true)}
         />
         <main>
-          <section className={cn('lab-details', members[0].element)}>
+          <section className="lab-details" aria-labelledby="party-title">
             <TeamToolbar
-              presetName={presetName}
-              onPreset={loadPreset}
               engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
               starts={starts}
               panelsExpanded={panelsExpanded}
@@ -309,19 +304,7 @@ export function CalculatorApp(props: CalculatorProps) {
               }}
               onUndo={handleUndo}
               onSave={() => setSaveOpen(true)}
-            >
-              <RunControls
-                state={state}
-                simulation={simulation}
-                hasBaseline={!!baseline}
-                findChar={findChar}
-                onSettings={() => setSettingsOpen(true)}
-                onRun={() => simulation.run(state)}
-                onCancel={() => {
-                  if (simulation.cancel()) toast.show(t('app.cancelled'))
-                }}
-              />
-            </TeamToolbar>
+            />
             <TeamCards
               db={db}
               state={state}
@@ -344,19 +327,7 @@ export function CalculatorApp(props: CalculatorProps) {
                 panels.request()
                 setUpgradeSlot(slot)
               }}
-              result={result}
-              stale={isStale || simulation.status === 'running'}
-              onTimeline={() => openReport('timeline')}
-            >
-              <TeamTotal
-                simulation={simulation}
-                team={state.team.map((c) => c.id)}
-                iterations={state.iterations}
-                duration={state.duration}
-                baselineDps={baseline?.dps}
-                onReport={() => openReport('compare')}
-              />
-            </TeamCards>
+            />
             <TeamMechanics
               team={state.team}
               members={members}
@@ -373,6 +344,19 @@ export function CalculatorApp(props: CalculatorProps) {
               }}
             />
           </section>
+          <CommandBar
+            state={state}
+            simulation={simulation}
+            hasBaseline={!!baseline}
+            baselineDps={baseline?.dps}
+            findChar={findChar}
+            onSettings={() => setSettingsOpen(true)}
+            onReport={() => setReportTab('compare')}
+            onRun={() => simulation.run(state)}
+            onCancel={() => {
+              if (simulation.cancel()) toast.show(t('app.cancelled'))
+            }}
+          />
           <CompareBar
             baseline={baseline}
             changes={changesSinceBaseline}
@@ -405,12 +389,14 @@ export function CalculatorApp(props: CalculatorProps) {
             storageNotice={library.notice}
             baseline={baseline}
             conditionsKey={conditionsKey}
+            iterations={state.iterations}
+            duration={state.duration}
             findChar={findChar}
           />
 
           {/* Simulation Report (preserved while dirty/running so user keeps context) */}
           {result && (
-            <div ref={resultsRef} className={cn('lab-results', isStale && 'opacity-70 transition-opacity')}>
+            <div className={cn(isStale && 'opacity-70 transition-opacity')}>
               <ReportView
                 tab={reportTab}
                 setTab={setReportTab}
@@ -435,6 +421,9 @@ export function CalculatorApp(props: CalculatorProps) {
           )}
         </main>
         <footer className="py-5 text-center text-xs text-muted-foreground">
+          <div className="star-divider mb-3" aria-hidden="true">
+            <StarMark />
+          </div>
           {t('footer.prefix')}
           <a
             href="https://github.com/genshinsim/gcsim/releases/tag/v2.52.1"

@@ -3,7 +3,6 @@ import type { Messages } from './zh-CN'
 export const en: Messages = {
   // Brand & pages
   'brand.name': 'Yuanzhou',
-  'brand.tagline': 'Finds a team’s rotation and works out its DPS',
   'page.title.app': 'Yuanzhou · Genshin Impact Team DPS Calculator',
   'page.title.video': 'Video Audit · Yuanzhou',
   'page.title.recording': 'Recording Audit · Yuanzhou',
@@ -34,6 +33,7 @@ export const en: Messages = {
   'common.import': 'Import',
   'common.copy': 'Copy',
   'common.copied': 'Copied',
+  'common.details': 'Details',
   'common.none': 'None',
   'common.all': 'All',
   'common.loading': 'Loading…',
@@ -61,10 +61,7 @@ export const en: Messages = {
   'nav.help': 'Methodology',
 
   // Party controls
-  'sheet.member': 'Character and build',
-  'sheet.panel': 'Stats',
-  'sheet.laneAria': 'Show {name} on the timeline',
-  'sheet.empty': 'Simulate to see who acts when, and how much damage each one deals.',
+  'party.title': 'Team Setup',
   'party.wasmSplit': 'WASM Split (Exp.)',
   'party.wasm': 'Browser WASM',
   'party.tierAria': 'Apply uniform team investment tier',
@@ -106,10 +103,11 @@ export const en: Messages = {
   'card.viewPanel': 'View Initial Stats',
   'card.loadingPanel': 'Loading initial stats…',
   'card.panelError': 'Failed to load stats · Retry',
-  'card.moveLeftTitle': 'Move up',
-  'card.moveLeftAria': 'Move {name} up',
-  'card.moveRightTitle': 'Move down',
-  'card.moveRightAria': 'Move {name} down',
+  'card.initialPanel': 'Initial Stats',
+  'card.moveLeftTitle': 'Move slot left',
+  'card.moveLeftAria': 'Move {name} left',
+  'card.moveRightTitle': 'Move slot right',
+  'card.moveRightAria': 'Move {name} right',
   'card.editBuildAria': 'Edit {name} build',
   'card.build': 'Build',
   'card.swapAria': 'Swap {name}',
@@ -137,7 +135,7 @@ export const en: Messages = {
   'cmd.recordingNote': 'This page auto-optimizes rotations on whole seconds.',
   'cmd.recordingLink': 'View 73.29s fixed recording & per-hit error',
   'cmd.computing': 'Computing rotations…',
-  'cmd.bestSoFar': 'best so far',
+  'cmd.bestSoFar': 'Best so far: {dps} DPS',
   'cmd.progressHint': '{iterations} runs per rotation · {duration}s duration · Click "Cancel" anytime to stop.',
   'cmd.simError': 'Simulation failed. {error}',
 

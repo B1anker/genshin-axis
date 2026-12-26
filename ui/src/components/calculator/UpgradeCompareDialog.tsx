@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Loader2, Play, Square, Scale } from 'lucide-react'
+import { Check, Loader2, Play, Sparkles, Square, Scale } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -241,7 +241,10 @@ export function UpgradeCompareDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(96vw,64rem)]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">{t('upgrade.title')}</DialogTitle>
+          <DialogTitle className="flex items-center gap-2">
+            <Sparkles className="size-4.5 text-primary" />
+            {t('upgrade.title')}
+          </DialogTitle>
         </DialogHeader>
 
         <DialogBody className="space-y-4 pt-3">
@@ -569,7 +572,7 @@ export function UpgradeCompareDialog({
                           ) : (
                             <span
                               className={cn(
-                                'inline-flex rounded-sm border px-2 py-0.5 text-[0.6875rem] font-medium whitespace-nowrap',
+                                'inline-flex rounded-full border px-2 py-0.5 text-[0.6875rem] font-medium whitespace-nowrap',
                                 significanceBadgeStyle(sig.status),
                               )}
                             >

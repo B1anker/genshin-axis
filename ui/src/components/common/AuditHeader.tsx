@@ -5,7 +5,7 @@ import { BrandLogo } from '@/components/common/Ornaments'
 
 export function AuditHeader({ children }: { children: ReactNode }) {
   return (
-    <header className="border-b border-border">
+    <header className="border-b border-[var(--lab-gold)]/30">
       <div className="mx-auto flex min-h-16 w-[min(72rem,93%)] items-center gap-2 py-2 sm:gap-3">
         <a href="/" className="w-16 shrink-0 sm:w-20">
           <BrandLogo />

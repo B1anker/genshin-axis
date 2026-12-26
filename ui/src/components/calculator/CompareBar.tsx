@@ -1,3 +1,4 @@
+import { Pin, PinOff, RotateCcw, Scale, Sparkles, Zap } from 'lucide-react'
 import type { CompareSnapshot, ConfigDiffItem } from '@lib/compare.ts'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -70,6 +71,7 @@ export function CompareBar({
   const busy = running || retesting
   const upgrade = (
     <Button size="xs" variant="outline" disabled={busy} onClick={onUpgrade}>
+      <Sparkles className="size-3" />
       {t('compare.upgradeBtn')}
     </Button>
   )
@@ -80,6 +82,7 @@ export function CompareBar({
           <>
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
               <Badge variant="secondary" className="shrink-0 gap-1 font-semibold text-primary">
+                <Scale className="size-3" />
                 {t('compare.baselineLabel')}
               </Badge>
               <strong className="tabular-nums text-sm text-foreground">{fmt(baseline.dps)} DPS</strong>
@@ -87,7 +90,7 @@ export function CompareBar({
                 <div className="inline-flex flex-wrap items-center gap-1 tabular-nums">
                   <span
                     className={cn(
-                      'inline-flex items-center rounded-sm border px-2 py-0.5 text-[0.6875rem] font-semibold',
+                      'inline-flex items-center rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
                       deltaTone(dualDiff.fixedPct),
                     )}
                   >
@@ -96,7 +99,7 @@ export function CompareBar({
                   {!dualDiff.sameAsFixed && (
                     <span
                       className={cn(
-                        'inline-flex items-center rounded-sm border px-2 py-0.5 text-[0.6875rem] font-semibold',
+                        'inline-flex items-center rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
                         deltaTone(dualDiff.bestPct),
                       )}
                     >
@@ -123,12 +126,14 @@ export function CompareBar({
                   title={t('compare.fixedCompareTitle')}
                   onClick={onFixedCompare}
                 >
+                  <Zap className="size-3" />
                   {t('compare.fixedCompare')}
                 </Button>
               )}
               {upgrade}
               {onLoad && (
                 <Button size="xs" variant="ghost" disabled={busy} onClick={onLoad}>
+                  <RotateCcw className="size-3" />
                   {t('compare.loadA')}
                 </Button>
               )}
@@ -139,6 +144,7 @@ export function CompareBar({
                 onClick={onUnpin}
                 className="text-muted-foreground hover:text-destructive"
               >
+                <PinOff className="size-3" />
                 {t('compare.unpinA')}
               </Button>
             </div>
@@ -146,11 +152,13 @@ export function CompareBar({
         ) : (
           <>
             <div className="flex min-w-0 flex-1 items-center gap-2 text-xs text-muted-foreground">
+              <Scale className="size-3.5 shrink-0 text-primary" />
               <span className="truncate">{t('compare.emptyTitle')}</span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
               {onPin && (
                 <Button size="xs" variant="outline" disabled={busy} onClick={onPin}>
+                  <Pin className="size-3" />
                   {t('compare.pinAsA')}
                 </Button>
               )}

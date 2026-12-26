@@ -3,7 +3,6 @@ import type { Messages } from './zh-CN'
 export const ja: Messages = {
   // Brand & pages
   'brand.name': '原軸',
-  'brand.tagline': '4人編成のローテを組み、DPSを計算',
   'page.title.app': '原軸 · 原神チーム DPS 計算機',
   'page.title.video': '実機検証 · 原軸',
   'page.title.recording': '元動画検証 · 原軸',
@@ -34,6 +33,7 @@ export const ja: Messages = {
   'common.import': 'インポート',
   'common.copy': 'コピー',
   'common.copied': 'コピー済み',
+  'common.details': '詳細',
   'common.none': 'なし',
   'common.all': 'すべて',
   'common.loading': '読み込み中…',
@@ -61,10 +61,7 @@ export const ja: Messages = {
   'nav.help': '計算説明',
 
   // Party controls
-  'sheet.member': 'キャラと装備',
-  'sheet.panel': 'ステ',
-  'sheet.laneAria': 'タイムラインで{name}を見る',
-  'sheet.empty': '計算すると、4人の行動順とダメージがここに並びます。',
+  'party.title': '編成設定',
   'party.wasmSplit': 'WASM 分割試験',
   'party.wasm': 'ブラウザ WASM',
   'party.tierAria': 'チーム全体の育成度を一括設定',
@@ -106,14 +103,15 @@ export const ja: Messages = {
   'card.viewPanel': '初期ステータス',
   'card.loadingPanel': '初期ステータスを読み込み中…',
   'card.panelError': '読み込み失敗 · 再試行',
-  'card.moveLeftTitle': '上へ移動',
-  'card.moveLeftAria': '{name}を上へ移動',
-  'card.moveRightTitle': '下へ移動',
-  'card.moveRightAria': '{name}を下へ移動',
+  'card.initialPanel': '初期ステータス',
+  'card.moveLeftTitle': '左へ移動',
+  'card.moveLeftAria': '{name}を左へ移動',
+  'card.moveRightTitle': '右へ移動',
+  'card.moveRightAria': '{name}を右へ移動',
   'card.editBuildAria': '{name}のビルドを編集',
   'card.build': 'ビルド',
   'card.swapAria': '{name}を変更',
-  'card.swap': '交代',
+  'card.swap': '入替',
 
   // Command bar & simulation
   'cmd.battleSettings': '戦闘設定',
@@ -137,7 +135,7 @@ export const ja: Messages = {
   'cmd.recordingNote': 'このページは整数秒でローテーションを自動最適化します。',
   'cmd.recordingLink': '元動画 73.29秒の固定回しと各ヒット誤差を見る',
   'cmd.computing': 'ローテーションを計算中…',
-  'cmd.bestSoFar': '暫定トップ',
+  'cmd.bestSoFar': '現在最高 {dps} DPS',
   'cmd.progressHint': '1案あたり {iterations} 回 · {duration}秒 · 「中止」でいつでも中断できます。',
   'cmd.simError': '計算が未完了です。{error}',
 

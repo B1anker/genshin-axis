@@ -231,7 +231,7 @@ export function LiveStats({
           <span
             className={cn(
               activeCharMeta.element,
-              'ml-auto inline-flex items-center gap-1.5 rounded-sm bg-muted/75 px-2.5 py-1 text-[0.71875rem] text-muted-foreground',
+              'ml-auto inline-flex items-center gap-1.5 rounded-full bg-muted/75 px-2.5 py-1 text-[0.71875rem] text-muted-foreground',
             )}
           >
             <i className="size-1.5 rounded-full bg-[var(--bar)]" aria-hidden="true" />
@@ -340,7 +340,7 @@ export function LiveStats({
               <button
                 type="button"
                 onClick={() => onFocusChar(null)}
-                className="ml-auto inline-flex items-center gap-1 rounded-sm border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-primary hover:bg-accent"
+                className="ml-auto inline-flex items-center gap-1 rounded-full border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-primary hover:bg-accent"
               >
                 {compactName(chars[focusedChar]?.name)} · {t('timeline.live.clearCharFilter')}
                 <X className="size-3" />

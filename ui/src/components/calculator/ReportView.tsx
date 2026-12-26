@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/common/GenshinMedia'
+import { StarMark } from '@/components/common/Ornaments'
 import { HitListView } from '@/components/common/HitListView'
 import { ElementIcon } from './PartyArt'
 import { TimelineView } from '@/components/timeline/TimelineView'
@@ -282,11 +283,12 @@ function SearchNoteBanner({ data, className = '' }) {
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-xl border border-border bg-accent/45 px-3.5 py-2 text-[0.8125rem] text-foreground',
+        'flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-xl border border-[var(--lab-gold)]/35 bg-accent/45 px-3.5 py-2 text-[0.8125rem] text-foreground',
         className,
       )}
     >
       <span className="inline-flex items-center gap-1.5 font-semibold text-accent-foreground">
+        <Sparkles className="size-3.5 shrink-0 text-[var(--lab-gold)]" aria-hidden="true" />
         {t('report.searchCount', { count: data.ranking.length })}
       </span>
       {o.reserveGuard && (
@@ -795,10 +797,16 @@ export function ReportView({
             <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
               {primaryTabs.map((key) => (
                 <TabsTrigger key={key} value={key}>
+                  {activeTab === key && <StarMark />}
                   {tabLabels[key]}
                 </TabsTrigger>
               ))}
-              {otherTabs.includes(activeTab) && <TabsTrigger value={activeTab}>{tabLabels[activeTab]}</TabsTrigger>}
+              {otherTabs.includes(activeTab) && (
+                <TabsTrigger value={activeTab}>
+                  <StarMark />
+                  {tabLabels[activeTab]}
+                </TabsTrigger>
+              )}
             </TabsList>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -897,7 +905,7 @@ export function ReportView({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
               <Card className="lab-overview-card flex flex-col px-5 py-4">
                 <div className="flex items-center gap-2">
-                  <h2 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+                  <h2 className="lab-overview-title star-heading text-[1.0625rem] tracking-[0.04em] text-foreground">
                     {t('cmd.avgDps')}
                   </h2>
                   <div className="ml-auto inline-flex items-baseline gap-1.5 rounded-lg border border-border/80 bg-muted/65 px-2.5 py-0.5 text-xs text-muted-foreground">
@@ -912,7 +920,7 @@ export function ReportView({
                   {diff !== null && (
                     <span
                       className={cn(
-                        'inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-semibold leading-none',
+                        'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold leading-none',
                         Math.abs(diff) < 0.0005
                           ? 'border-border bg-muted text-muted-foreground'
                           : diff < 0
@@ -928,7 +936,7 @@ export function ReportView({
                 {baseline ? (
                   <div
                     title={t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
-                    className="mt-2 flex items-center gap-2 rounded-lg border border-border bg-accent/45 px-2.5 py-1 text-xs text-accent-foreground"
+                    className="mt-2 flex items-center gap-2 rounded-lg border border-[var(--lab-gold)]/35 bg-accent/45 px-2.5 py-1 text-xs text-accent-foreground"
                   >
                     <Pin className="size-3 shrink-0 text-[var(--lab-gold)]" aria-hidden="true" />
                     <span className="min-w-0 truncate">
@@ -950,12 +958,12 @@ export function ReportView({
 
               <Card className="lab-overview-card flex flex-col px-5 py-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
+                  <h2 className="lab-overview-title star-heading text-[1.0625rem] tracking-[0.04em] text-foreground">
                     {t('report.contribution')}
                   </h2>
                   <span
                     title={`${t('cmd.driverMode', { name: driver.meta.name })} · ${b.title}`}
-                    className="ml-auto max-w-[min(100%,24rem)] truncate rounded-sm border border-border bg-accent/55 px-2.5 py-0.5 text-xs font-medium text-accent-foreground"
+                    className="ml-auto max-w-[min(100%,24rem)] truncate rounded-full border border-[var(--lab-gold)]/35 bg-accent/55 px-2.5 py-0.5 text-xs font-medium text-accent-foreground"
                   >
                     {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                   </span>
@@ -984,8 +992,8 @@ export function ReportView({
                 </div>
 
                 <div className="mt-2.5 overflow-x-auto">
-                  <div className="sm:min-w-[20.625rem]">
-                    <div className="grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 max-sm:grid-cols-[1.7fr_.7fr_.65fr_.8fr] max-sm:gap-2 border-b border-border/75 px-1.5 pb-1.5 text-[0.6875rem] font-medium text-muted-foreground">
+                  <div className="min-w-[20.625rem]">
+                    <div className="grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 border-b border-border/75 px-1.5 pb-1.5 text-[0.6875rem] font-medium text-muted-foreground">
                       <span>{t('report.colChar')}</span>
                       <span className="text-right">{t('report.fieldTime')}</span>
                       <span>{t('report.share')}</span>
@@ -1002,7 +1010,7 @@ export function ReportView({
                             key={c.id}
                             className={cn(
                               c.meta.element,
-                              'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 max-sm:grid-cols-[1.7fr_.7fr_.65fr_.8fr] max-sm:gap-2 min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
+                              'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
                             )}
                           >
                             <div className="flex min-w-0 items-center gap-2">
@@ -1011,7 +1019,7 @@ export function ReportView({
                                 className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs"
                               />
                               <div className="min-w-0 flex items-center gap-1.5">
-                                <ElementIcon element={c.meta.element} className="size-3.5 max-sm:hidden" />
+                                <ElementIcon element={c.meta.element} className="size-3.5" />
                                 <strong className="truncate font-semibold leading-snug text-foreground">
                                   {c.meta.name}
                                 </strong>
@@ -1032,7 +1040,7 @@ export function ReportView({
                               )}
                             </span>
                             <div className="flex items-center gap-2.5">
-                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/90 max-sm:hidden">
+                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/90">
                                 <i className="lab-share-fill block h-full rounded-full" style={{ width: share }} />
                               </div>
                               <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
