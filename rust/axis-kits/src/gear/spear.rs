@@ -100,9 +100,15 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
                     stat_v(s, i, "fracturedhalo-atkp", 1200, sv(&[(ATKP, 0.18 + r * 0.06)]));
                 });
             }
-            for c in 0..=i {
+            for c in all(s) {
                 react(s, c, "fracturedhalo-lc-dmg", -1, move |s, ai| {
-                    if LC.contains(&ai.attack_tag) && on(s, i, "fracturedhalo-lc-buff") { 0.3 + r * 0.1 } else { 0.0 }
+                    if !LC.contains(&ai.attack_tag) {
+                        return 0.0;
+                    }
+                    all(s)
+                        .filter(|&h| on(s, h, "fracturedhalo-lc-buff"))
+                        .map(|h| 0.3 + s.chars[h].weapon_refine as f64 * 0.1)
+                        .fold(0.0_f64, f64::max)
                 });
             }
             on_shielded(s, &g.key("fracturedhalo-shield"), move |s, owner| {
