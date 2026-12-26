@@ -311,6 +311,8 @@ export function CalculatorApp(props: CalculatorProps) {
               starts={starts}
               panelsState={panels}
               panelsExpanded={panelsExpanded}
+              running={simulation.status === 'running'}
+              result={simulation.result}
               onEdit={setEditSlot}
               onSwap={setSwapSlot}
               onMove={(from, to) => {

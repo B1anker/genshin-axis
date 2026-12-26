@@ -25,7 +25,8 @@ import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
 import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
-import { ElementArt } from '../ui/src/components/common/ElementArt.tsx'
+import { StudioArt } from '../ui/src/components/calculator/StudioArt.tsx'
+import { MOTIFS } from '../ui/src/lib/studio-art.ts'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
 import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
 import { frostLayout } from '../ui/src/components/timeline/frost.ts'
@@ -97,8 +98,8 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
     party.map((c) => '替换' + c.name),
   )
   // Each banner carries the art of its member's element, and nothing else from the old art set
-  assert.equal(html.match(/class="element-art cryo/g)?.length, 2)
-  assert.equal(html.match(/class="element-art electro/g)?.length, 2)
+  assert.equal(html.match(/data-element="cryo"/g)?.length, 2)
+  assert.equal(html.match(/data-element="electro"/g)?.length, 2)
   assert.ok(!html.includes('/lab-'))
   // Compact by default even when panel data is ready, so results stay above the fold
   assert.ok(html.includes('查看初始面板'))
@@ -110,15 +111,18 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
   assert.ok(expanded.includes('min-h-[7.75rem]'))
 })
 
-test('every element has its own emblem and banner art', () => {
+test('every element has its own emblem and floating pieces', () => {
   const elements = ['anemo', 'cryo', 'dendro', 'electro', 'geo', 'hydro', 'pyro']
-  for (const Component of [ElementArt, ElementIcon]) {
-    const drawn = elements.map((element) => renderToStaticMarkup(createElement(Component, { element })))
-    assert.equal(new Set(drawn).size, elements.length)
-    // A bad coordinate would silently blank part of the drawing
-    for (const svg of drawn) assert.doesNotMatch(svg, /NaN|undefined|Infinity/)
-    assert.equal(renderToStaticMarkup(createElement(Component, { element: 'physical' })), '')
-  }
+  const emblems = elements.map((element) => renderToStaticMarkup(createElement(ElementIcon, { element })))
+  assert.equal(new Set(emblems).size, elements.length)
+  assert.deepEqual(Object.keys(MOTIFS).sort(), elements)
+  const pieces = Object.values(MOTIFS).flatMap((m) => [m.lit, m.shade])
+  assert.equal(new Set(pieces).size, elements.length * 2)
+  // A path that does not start with a move draws nothing
+  for (const d of pieces) assert.match(d, /^M[-\d. ]+.*Z$/)
+  // An element without art still shows the portrait it wraps
+  const plain = renderToStaticMarkup(createElement(StudioArt, { element: 'physical' }, createElement('i')))
+  assert.equal(plain, '<i></i>')
 })
 
 test('the baseline bar stays out of the way until a baseline is pinned', () => {
