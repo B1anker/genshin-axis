@@ -14,6 +14,7 @@ import { localizePreset, localizeTier, useDocumentTitle, useLocale, useT } from 
 import '@/lib/locales/compare'
 import '@/lib/locales/dialogs'
 import { makeBaselineSnapshot } from '@/lib/results'
+import { historyShortcut } from '@/lib/shortcuts'
 import { readLocal } from '@/lib/storage'
 import { cn } from '@/lib/utils'
 import { applyTeamTier, teamTierPresets } from '@shared/team/quick-build.ts'
@@ -113,35 +114,39 @@ export function CalculatorApp(props: CalculatorProps) {
   const freshResult = isStale ? null : result
 
   /** Every change of team goes through here, so all of them are stored. */
-  function show(next: typeof teams, andRun = false) {
+  function show(next: typeof teams, andRun: boolean, message: string, action: 'undo' | 'redo') {
     setTeams(next)
     if (library.persist('current', next.present)) forgetSharedExample()
+    let cancelled = false
     if (andRun) simulation.run(next.present)
-    else simulation.invalidate()
+    else cancelled = simulation.invalidate(next.present)
+    const text = [message, cancelled && t('app.cancelled')].filter(Boolean).join(' · ')
+    if (text) toast.show(text, action)
   }
   function change(next: TeamState, andRun = false, message = '') {
-    show(commit(teams, next), andRun)
-    if (message) toast.show(message, 'undo')
+    // Nothing to undo, and the result on screen still holds.
+    if (JSON.stringify(next) === JSON.stringify(state)) {
+      if (andRun) simulation.run(state)
+      else if (message) toast.show(message)
+      return
+    }
+    show(commit(teams, next), andRun, message, 'undo')
   }
   function handleUndo() {
     if (!teams.past.length) return
-    show(undo(teams))
-    toast.show(t('app.undone'), 'redo')
+    show(undo(teams), false, t('app.undone'), 'redo')
   }
   function handleRedo() {
     if (!teams.future.length) return
-    show(redo(teams))
-    toast.show(t('app.redone'), 'undo')
+    show(redo(teams), false, t('app.redone'), 'undo')
   }
 
   // Global Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z keyboard shortcuts
-  const dialogOpen = editSlot !== null || settingsOpen || importOpen || saveOpen || archiveOpen
   const onKey = (e: KeyboardEvent) => {
-    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || dialogOpen) return
-    const focused = document.activeElement as HTMLElement | null
-    if (focused?.tagName === 'INPUT' || focused?.tagName === 'TEXTAREA' || focused?.isContentEditable) return
+    const step = historyShortcut(e, document)
+    if (!step) return
     e.preventDefault()
-    if (e.shiftKey) handleRedo()
+    if (step === 'redo') handleRedo()
     else handleUndo()
   }
   const latestOnKey = useRef(onKey)

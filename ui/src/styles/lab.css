@@ -208,7 +208,13 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   .lab-team-actions button { padding-inline: 2px; gap: 0.25rem; }
   .lab-team-actions .flex-1 svg { display: none; }
 }
+/* Labels longer than the Chinese ones run out of room for their icons earlier. */
+@container (max-width: 270px) {
+  .lab-team-actions:not(:lang(zh)) .flex-1 svg { display: none; }
+}
 @container (max-width: 165px) {
+  .lab-team-actions .flex-1 svg { display: none; }
+  .lab-team-actions:not(:lang(zh)) button { padding-inline: 1px; font-size: 0.6875rem; }
   .lab-stats { padding-inline: 0.3125rem; }
   .lab-stats-grid { column-gap: 0.3125rem; }
   .lab-team .portrait-banner strong { font-size: 0.875rem; }
