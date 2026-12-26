@@ -306,6 +306,7 @@ const zhCN = {
   'edit.discardPrompt': '当前有未保存的配装修改，确定放弃并关闭吗？',
   'edit.continueEdit': '继续编辑',
   'edit.discardChanges': '放弃修改',
+  'bs.discardPrompt': '当前有未保存的战斗设置，确定放弃并关闭吗？',
   'edit.resetDefault': '恢复示例',
 
   // ReportView.tsx - RankingTab
@@ -671,6 +672,7 @@ const en: Record<keyof typeof zhCN, string> = {
   'edit.discardPrompt': 'You have unsaved build changes. Discard and close?',
   'edit.continueEdit': 'Keep Editing',
   'edit.discardChanges': 'Discard',
+  'bs.discardPrompt': 'You have unsaved battle settings. Discard and close?',
   'edit.resetDefault': 'Reset Sample',
 
   // ReportView.tsx - RankingTab
@@ -1033,6 +1035,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'edit.discardPrompt': '저장하지 않은 변경사항이 있습니다. 버리고 닫을까요?',
   'edit.continueEdit': '계속 편집',
   'edit.discardChanges': '변경 버리기',
+  'bs.discardPrompt': '저장하지 않은 전투 설정이 있습니다. 버리고 닫을까요?',
   'edit.resetDefault': '예시 복원',
 
   // ReportView.tsx - RankingTab
@@ -1395,6 +1398,7 @@ const ja: Record<keyof typeof zhCN, string> = {
   'edit.discardPrompt': '未保存の変更があります。破棄して閉じますか？',
   'edit.continueEdit': '編集を続ける',
   'edit.discardChanges': '破棄',
+  'bs.discardPrompt': '未保存の戦闘設定があります。破棄して閉じますか？',
   'edit.resetDefault': '例に戻す',
 
   // ReportView.tsx - RankingTab

@@ -22,6 +22,10 @@ interface Options {
 
 const retestIterations = 160
 
+/** Whether a result was computed for exactly this team and these settings. */
+export const isResultOf = (pack: { stateKey: string } | null, state: any) =>
+  !!pack && pack.stateKey === JSON.stringify(state)
+
 export function useSimulation(options: Options) {
   const { client, state, membersOf, buildId, startLabel, onLoad, onSearched } = options
   const [pack, setPack] = useState<{ result: any; members: any[]; stateKey: string } | null>(null)
@@ -149,7 +153,7 @@ export function useSimulation(options: Options) {
     error,
     progress,
     retesting,
-    isStale: !!pack && (status === 'dirty' || pack.stateKey !== stateKey),
+    isStale: !!pack && pack.stateKey !== stateKey,
     run,
     runScriptOf,
     retest,
@@ -157,11 +161,17 @@ export function useSimulation(options: Options) {
       abort()
       show(result, target)
     },
-    /** The team changed: stop, and mark what is on screen as out of date. */
-    invalidate() {
+    /**
+     * The team changed to `next`: stop, and mark what is on screen as out of
+     * date unless it is the result of that very team. Returns whether a
+     * running task was cancelled.
+     */
+    invalidate(next: any) {
+      const cancelled = !!current.current
       abort()
-      setStatus('dirty')
+      setStatus(isResultOf(pack, next) ? 'idle' : 'dirty')
       setError('')
+      return cancelled
     },
     /** Returns false if nothing was running. */
     cancel() {

@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar, GearImage, RarityStars, SlotIcon, StatGrid, compactName } from '@/components/common/GenshinMedia'
+import { DiscardPrompt } from './DiscardPrompt'
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@shared/team/builds.ts'
 import { switches } from '@shared/team/mechanics.ts'
@@ -361,7 +362,8 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
       })
       return
     }
-    onApplyTeam(parsedTeam, andRun)
+    // An untouched draft may still be normalized, which is no change of the team.
+    if (hasUnsaved || andRun) onApplyTeam(hasUnsaved ? parsedTeam : state.team, andRun)
     setDiscardConfirm(false)
     onOpenChange(false)
   }
@@ -1229,27 +1231,15 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
             </DialogBody>
 
             {discardConfirm && (
-              <div
-                role="alert"
-                className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[var(--warning-soft)] px-5 py-2.5 text-xs text-[var(--warning)]"
+              <DiscardPrompt
+                onKeep={() => setDiscardConfirm(false)}
+                onDiscard={() => {
+                  setDiscardConfirm(false)
+                  onOpenChange(false)
+                }}
               >
-                <span>{t('edit.discardPrompt')}</span>
-                <div className="flex items-center gap-2">
-                  <Button size="xs" variant="outline" onClick={() => setDiscardConfirm(false)}>
-                    {t('edit.continueEdit')}
-                  </Button>
-                  <Button
-                    size="xs"
-                    variant="destructive"
-                    onClick={() => {
-                      setDiscardConfirm(false)
-                      onOpenChange(false)
-                    }}
-                  >
-                    {t('edit.discardChanges')}
-                  </Button>
-                </div>
-              </div>
+                {t('edit.discardPrompt')}
+              </DiscardPrompt>
             )}
 
             <DialogFooter className="justify-between gap-1 px-3 py-3 max-sm:[&_button]:px-2 max-sm:[&_button]:text-xs sm:px-6">

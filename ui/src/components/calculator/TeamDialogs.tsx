@@ -16,6 +16,7 @@ import { aliases, recentCharacters } from '@shared/team/roster.ts'
 import { enablesStellarConduct, enablesStellarSwirl, switches } from '@shared/team/mechanics.ts'
 import { startFlags, startSettings } from '@shared/team/settings.ts'
 import { build } from '@shared/team/builds.ts'
+import { DiscardPrompt } from './DiscardPrompt'
 
 export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existingNames = [], onSave }) {
   const t = useT()
@@ -660,54 +661,71 @@ export function validateBattleSettings(form) {
   return { errors, resErrors, firstError }
 }
 
+/** The dialog's fields for the battle settings a team has now. */
+export function battleSettingsForm(state, enemies) {
+  const keys = Object.keys(elementNames)
+  const e = state.enemy
+  const starts = startFlags(state)
+  const matchedEnemy = enemies.find((m) => m.id === e.preset && keys.every((k) => m.res[k] === e.res[k]))
+  return {
+    driver: state.driver ?? '',
+    iterations: String(state.iterations ?? 48),
+    depth: state.deep ? 'deep' : 'quick',
+    duration: String(state.duration ?? 60),
+    delay: String(state.delay ?? 12),
+    particleDelay: String(state.particleDelay ?? 100),
+    energyMode: starts.every(Boolean) ? 'empty' : starts.some(Boolean) ? 'mixed' : 'full',
+    starts: starts.map((f) => (f ? 'empty' : 'full')),
+    particles: String(e.particles ?? 0),
+    enemyPreset: matchedEnemy?.id ?? (keys.every((k) => e.res[k] === 10) ? 'default' : 'custom'),
+    count: String(e.count ?? 1),
+    enemyLvl: String(e.level ?? 100),
+    freeze: e.immune ? 'n' : 'y',
+    spacing: String(e.spacing ?? 1.5),
+    res: Object.fromEntries(keys.map((k) => [k, String(e.res[k] ?? 10)])),
+  }
+}
+
 export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply }) {
   const [locale] = useLocale()
   const t = useT()
   const keys = Object.keys(elementNames)
   const [form, setForm] = useState(null)
   const [submitError, setSubmitError] = useState('')
+  const [discardConfirm, setDiscardConfirm] = useState(false)
   const formRef = useRef(null)
 
   useEffect(() => {
     if (!open || !state) return
-    const e = state.enemy
-    const starts = startFlags(state)
-    const startMode = starts.every(Boolean) ? 'empty' : starts.some(Boolean) ? 'mixed' : 'full'
-    const matchedEnemy = db.enemies.find((m) => m.id === e.preset && keys.every((k) => m.res[k] === e.res[k]))
-    const enemyPreset = matchedEnemy?.id ?? (keys.every((k) => e.res[k] === 10) ? 'default' : 'custom')
-
-    setForm({
-      driver: state.driver ?? '',
-      iterations: String(state.iterations ?? 48),
-      depth: state.deep ? 'deep' : 'quick',
-      duration: String(state.duration ?? 60),
-      delay: String(state.delay ?? 12),
-      particleDelay: String(state.particleDelay ?? 100),
-      energyMode: startMode,
-      starts: starts.map((f) => (f ? 'empty' : 'full')),
-      particles: String(e.particles ?? 0),
-      enemyPreset,
-      count: String(e.count ?? 1),
-      enemyLvl: String(e.level ?? 100),
-      freeze: e.immune ? 'n' : 'y',
-      spacing: String(e.spacing ?? 1.5),
-      res: Object.fromEntries(keys.map((k) => [k, String(e.res[k] ?? 10)])),
-    })
+    setForm(battleSettingsForm(state, db.enemies))
+    setDiscardConfirm(false)
     setSubmitError('')
   }, [open, state, db.enemies])
 
   if (!form) return null
 
   const validation = validateBattleSettings(form)
+  const hasUnsaved = JSON.stringify(form) !== JSON.stringify(battleSettingsForm(state, db.enemies))
   const teamMembers = state.team.map((b) => db.characters.find((c) => c.id === b.id))
+
+  function updateForm(updater) {
+    setDiscardConfirm(false)
+    setForm(updater)
+  }
+
+  /** Asks once before dropping changes, as the character dialog does. */
+  function requestClose() {
+    if (hasUnsaved && !discardConfirm) setDiscardConfirm(true)
+    else onOpenChange(false)
+  }
 
   function handleEnemyPreset(val) {
     if (val === 'custom') {
-      setForm((f) => ({ ...f, enemyPreset: 'custom' }))
+      updateForm((f) => ({ ...f, enemyPreset: 'custom' }))
       return
     }
     const m = db.enemies.find((x) => x.id === val)
-    setForm((f) => ({
+    updateForm((f) => ({
       ...f,
       enemyPreset: val,
       res: Object.fromEntries(keys.map((k) => [k, String(m?.res[k] ?? 10)])),
@@ -720,6 +738,12 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
       return
     }
     setSubmitError('')
+    // Older teams can hold a settlement period that this dialog resets.
+    if (!hasUnsaved && (state.polestarMs ?? 4000) === 4000) {
+      if (andRun) onApply({}, true)
+      onOpenChange(false)
+      return
+    }
     const flags = form.starts.map((v) => (form.energyMode === 'mixed' ? v : form.energyMode) === 'empty')
     const countNum = Number(form.count)
     onApply(
@@ -753,8 +777,15 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,40rem)]">
+    <Dialog open={open} onOpenChange={(nextOpen) => (nextOpen ? onOpenChange(true) : requestClose())}>
+      <DialogContent
+        onPointerDownOutside={(e) => {
+          if (!hasUnsaved) return
+          e.preventDefault()
+          setDiscardConfirm(true)
+        }}
+        className="w-[min(94vw,40rem)]"
+      >
         <DialogHeader>
           <DialogTitle>{t('dlg.settings.title')}</DialogTitle>
         </DialogHeader>
@@ -763,7 +794,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>{t('bs.driverLabel')}</Label>
-                <Select value={form.driver} onValueChange={(v) => setForm((f) => ({ ...f, driver: v }))}>
+                <Select value={form.driver} onValueChange={(v) => updateForm((f) => ({ ...f, driver: v }))}>
                   <SelectTrigger aria-label={t('bs.driverLabel')}>
                     <SelectValue />
                   </SelectTrigger>
@@ -780,7 +811,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
               <div className="space-y-1.5">
                 <Label>{t('bs.iterationsLabel')}</Label>
-                <Select value={form.iterations} onValueChange={(v) => setForm((f) => ({ ...f, iterations: v }))}>
+                <Select value={form.iterations} onValueChange={(v) => updateForm((f) => ({ ...f, iterations: v }))}>
                   <SelectTrigger aria-label={t('bs.iterationsLabel')}>
                     <SelectValue />
                   </SelectTrigger>
@@ -794,7 +825,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
               <div className="space-y-1.5">
                 <Label>{t('bs.depthLabel')}</Label>
-                <Select value={form.depth} onValueChange={(v) => setForm((f) => ({ ...f, depth: v }))}>
+                <Select value={form.depth} onValueChange={(v) => updateForm((f) => ({ ...f, depth: v }))}>
                   <SelectTrigger aria-label={t('bs.depthLabel')}>
                     <SelectValue />
                   </SelectTrigger>
@@ -821,7 +852,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   value={form.duration}
                   onChange={(e) => {
                     setSubmitError('')
-                    setForm((f) => ({ ...f, duration: e.target.value }))
+                    updateForm((f) => ({ ...f, duration: e.target.value }))
                   }}
                 />
                 {validation.errors.duration && (
@@ -840,7 +871,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   value={form.delay}
                   onChange={(e) => {
                     setSubmitError('')
-                    setForm((f) => ({ ...f, delay: e.target.value }))
+                    updateForm((f) => ({ ...f, delay: e.target.value }))
                   }}
                 />
                 {validation.errors.delay && (
@@ -859,7 +890,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   value={form.particleDelay}
                   onChange={(e) => {
                     setSubmitError('')
-                    setForm((f) => ({ ...f, particleDelay: e.target.value }))
+                    updateForm((f) => ({ ...f, particleDelay: e.target.value }))
                   }}
                 />
                 {validation.errors.particleDelay && (
@@ -869,7 +900,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
               <div className="space-y-1.5">
                 <Label>{t('bs.energyModeLabel')}</Label>
-                <Select value={form.energyMode} onValueChange={(v) => setForm((f) => ({ ...f, energyMode: v }))}>
+                <Select value={form.energyMode} onValueChange={(v) => updateForm((f) => ({ ...f, energyMode: v }))}>
                   <SelectTrigger aria-label={t('bs.energyModeLabel')}>
                     <SelectValue />
                   </SelectTrigger>
@@ -892,7 +923,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   value={form.particles}
                   onChange={(e) => {
                     setSubmitError('')
-                    setForm((f) => ({ ...f, particles: e.target.value }))
+                    updateForm((f) => ({ ...f, particles: e.target.value }))
                   }}
                 />
                 {validation.errors.particles && (
@@ -912,7 +943,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     <Select
                       value={form.starts[i]}
                       onValueChange={(v) =>
-                        setForm((f) => {
+                        updateForm((f) => {
                           const next = [...f.starts]
                           next[i] = v
                           return { ...f, starts: next }
@@ -960,7 +991,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
                 <div className="space-y-1.5">
                   <Label>{t('bs.enemyCountLabel')}</Label>
-                  <Select value={form.count} onValueChange={(v) => setForm((f) => ({ ...f, count: v }))}>
+                  <Select value={form.count} onValueChange={(v) => updateForm((f) => ({ ...f, count: v }))}>
                     <SelectTrigger aria-label={t('bs.enemyCountLabel')}>
                       <SelectValue />
                     </SelectTrigger>
@@ -983,7 +1014,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     value={form.enemyLvl}
                     onChange={(e) => {
                       setSubmitError('')
-                      setForm((f) => ({ ...f, enemyLvl: e.target.value }))
+                      updateForm((f) => ({ ...f, enemyLvl: e.target.value }))
                     }}
                   />
                   {validation.errors.enemyLvl && (
@@ -993,7 +1024,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
                 <div className="space-y-1.5">
                   <Label>{t('bs.freezeLabel')}</Label>
-                  <Select value={form.freeze} onValueChange={(v) => setForm((f) => ({ ...f, freeze: v }))}>
+                  <Select value={form.freeze} onValueChange={(v) => updateForm((f) => ({ ...f, freeze: v }))}>
                     <SelectTrigger aria-label={t('bs.freezeLabel')}>
                       <SelectValue />
                     </SelectTrigger>
@@ -1019,7 +1050,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       value={form.spacing}
                       onChange={(e) => {
                         setSubmitError('')
-                        setForm((f) => ({ ...f, spacing: e.target.value }))
+                        updateForm((f) => ({ ...f, spacing: e.target.value }))
                       }}
                     />
                     {validation.errors.spacing && (
@@ -1044,7 +1075,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       value={form.res[k]}
                       onChange={(e) => {
                         setSubmitError('')
-                        setForm((f) => ({
+                        updateForm((f) => ({
                           ...f,
                           enemyPreset: 'custom',
                           res: { ...f.res, [k]: e.target.value },
@@ -1066,8 +1097,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               )}
             </div>
           </DialogBody>
+          {discardConfirm && (
+            <DiscardPrompt onKeep={() => setDiscardConfirm(false)} onDiscard={() => onOpenChange(false)}>
+              {t('bs.discardPrompt')}
+            </DiscardPrompt>
+          )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => onOpenChange(false)}>
+            <Button variant="outline" onClick={requestClose}>
               {t('common.cancel')}
             </Button>
             <Button variant="secondary" onClick={() => commitSettings(false)}>
