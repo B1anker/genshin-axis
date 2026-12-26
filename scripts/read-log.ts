@@ -122,11 +122,31 @@ async function printFit(
   for (const note of notes) console.log('配装 ' + note)
   const log = complete(run)
   console.log('\n正在用引擎回放，找出普攻和每击的来源…')
-  const result = await fit(log, field.stretches, field.casts, run.start, log.at(-1).time, simulate)
-  const { hits, attacks, entries } = explain(log, result)
+  const result = await fit(
+    log,
+    field.stretches,
+    field.casts,
+    run.start,
+    log.at(-1).time,
+    simulate,
+    undefined,
+    field.taps,
+  )
+  const { hits, attacks, entries, presses } = explain(log, result)
   const landed = field.casts.map((_, i) => log.filter((_, j) => hits[j].source?.cast === i))
-  const entered = entries.map((e) => ({ seconds: e.frame / 60, id: e.id, hits: e.hits.map((i) => log[i]) }))
-  writeFileSync(join(dir, 'casts.tsv'), castsTsv(field.casts, run.start, landed, entered))
+  const row = (action: 'E' | 'Switch-in') => (e: { frame: number; id: string; hits: number[] }) => ({
+    seconds: e.frame / 60,
+    id: e.id,
+    action,
+    hits: e.hits.map((i) => log[i]),
+  })
+  const inferred = [
+    ...entries.map(row('Switch-in')),
+    ...presses.filter((p) => p.cast === undefined && p.hits.length).map(row('E')),
+  ]
+  const settled = new Set(presses.filter((p) => p.hits.length).map((p) => p.cast))
+  const casts = field.casts.map((c, i): Cast => (settled.has(i) ? { ...c, status: 'inferred' } : c))
+  writeFileSync(join(dir, 'casts.tsv'), castsTsv(casts, run.start, landed, inferred))
   writeFileSync(join(dir, 'attacks.tsv'), attacksTsv(log, attacks))
   writeFileSync(join(dir, 'skills.tsv'), skillsTsv(log, hits))
   const name = (id: string) => run.hits.find((h) => h.id === id)?.name ?? id
@@ -134,6 +154,11 @@ async function printFit(
   console.log(
     `普攻 ${attacks.length} 次，${log.length} 击中有 ${log.length - count('unmatched')} 击找到来源，其中 ${count('damage')} 击伤害偏差超过两成`,
   )
+  const lost = count('unmatched') / log.length
+  if (lost > 0.2)
+    console.log(
+      `有 ${(lost * 100).toFixed(0)}% 的命中没找到来源，attacks.tsv 和 skills.tsv 只能参考。引擎对这支队伍的机制可能不全，或施放没认对`,
+    )
   hits.forEach((h, i) => {
     if (h.status === 'unmatched')
       console.log(`没找到来源 ${log[i].time.toFixed(2)}秒 ${name(log[i].id)} ${log[i].damage}`)

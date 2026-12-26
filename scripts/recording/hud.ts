@@ -8,13 +8,20 @@
 //   it returns tells a burst from any other cutscene or menu.
 // - The skill icon dims, starts a cooldown or changes its symbol when E is used.
 //   It also dims while E is merely locked, so a dimmed icon alone proves nothing.
+// - Some modes take the E icon off the screen together with its key box. What is
+//   behind it then must not be read as an icon.
+// - A special skill that recharges sets its icon on fire. Going dark right after
+//   that is a press, since nothing else spends the charge.
+// - Every tap on E lights the ring for a moment, also taps that do nothing.
 import { distance, reactionName } from './log.ts'
 
 export interface Hud {
   keys: number[] // share of white in each party key box, slots 1 to 4
   names: number[] // share of white in each party name
+  shown: [skill: boolean, burst: boolean] // key box below the icon is on screen
   contrast: number // skill symbol against its backdrop
   pink: number // red minus green on the skill ring, up while E is being used
+  flame: number // red minus blue across the skill icon, high while it burns
   skill: string // text on the skill icon, its cooldown if any
   burst?: string // same for the burst icon, on some frames only
   art: string // 12 x 12 skill symbol, one hex digit per cell
@@ -25,7 +32,7 @@ export interface HudFrame {
   pts: number
   hud: Hud
 }
-export type Status = 'observed' | 'unsure'
+export type Status = 'observed' | 'unsure' | 'inferred' // inferred: only the replay shows it
 export interface Stretch {
   slot: number // 1 to 4
   name: string | null
@@ -46,9 +53,13 @@ export interface Cast {
   status: Status
   reason: Reason
 }
+// The ring lit up, so E was tapped. The tap may have done nothing.
+export type Tap = Pick<Cast, 'slot' | 'id' | 'frame' | 'pts'>
 export type Reason =
   | 'cooldown' // a new cooldown started
   | 'icon-changed' // no cooldown, but the symbol switched to another one
+  | 'icon-gone' // the icon left the screen while the burst icon stayed
+  | 'icon-flame' // the icon caught fire as it recharged, then went dark
   | 'cutscene' // HUD hidden, then a burst cooldown
   | 'no-cutscene' // a burst cooldown started while the HUD stayed on screen
   | 'icon-swapped' // the symbol switched to another one with no other sign of a press
@@ -57,6 +68,7 @@ export type Reason =
 
 // Spans below are counted in frames. ocr.py measures at most 30 to 40 per second.
 const white = 0.5
+const burning = 60
 const faded = 0.015
 const bright = 60
 // Shorter flickers come from hit effects drawn behind the translucent icons.
@@ -83,6 +95,18 @@ export function likeness(a: string, b: string) {
     yy += (y[i] - my) ** 2
   }
   return xx && yy ? xy / Math.sqrt(xx * yy) : 0
+}
+// Frames where a measurement jumps up to at least floor, at most one per flash.
+function rises(values: number[], step: number, reach: number, floor = -Infinity) {
+  const out: number[] = []
+  for (let i = 1; i < values.length; i++) {
+    if (values[i] < floor || values[i] - Math.min(...values.slice(Math.max(0, i - reach), i)) < step) continue
+    // Still the same flash until it has mostly faded.
+    const from = out.at(-1)
+    if (from !== undefined && Math.min(...values.slice(from, i)) > values[from] - step / 2) continue
+    out.push(i)
+  }
+  return out
 }
 const median = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)]
 
@@ -121,19 +145,11 @@ function spans<T>(values: T[]) {
   return out
 }
 
-// A bright cutscene background can turn a key area white, so allow one.
-const hidden = (h: Hud) => h.keys.filter((k) => k >= white).length < 2 && h.names.every((n) => n < faded)
+const hidden = (h: Hud) => !h.shown[0] && !h.shown[1]
 
-// Cutscenes as frame ranges. White flashes in between do not end one.
-function cutscenes(frames: HudFrame[]) {
-  const out: Span[] = []
-  for (const s of spans(frames.map((f) => hidden(f.hud)))) {
-    if (!s.value) continue
-    if (out.length && s.from - out.at(-1).to <= 6) out.at(-1).to = s.to
-    else out.push({ from: s.from, to: s.to })
-  }
-  return out.filter((s) => s.to - s.from >= 9)
-}
+// Cutscenes as frame ranges.
+const cutscenes = (frames: HudFrame[]): Span[] =>
+  spans(frames.map((f) => hidden(f.hud))).filter((s) => s.value && s.to - s.from >= 9)
 
 // Slot of the active member per frame, bridging cutscenes. -1 before the first one.
 function activeSlots(frames: HudFrame[]) {
@@ -160,7 +176,24 @@ function activeSlots(frames: HudFrame[]) {
   return first < 0 ? active : active.fill(active[first], 0, first)
 }
 
-type Icon = 'ready' | 'dark' | 'cooling' | 'hidden'
+type Icon = 'ready' | 'dark' | 'cooling' | 'hidden' | 'gone'
+// Switching and pressing Q at once goes straight into the cutscene, so the screen
+// never shows the switch. The burst cooldown right after it tells whose burst it was.
+function claimCutscenes(frames: HudFrame[], active: number[]) {
+  const reads = frames.map(({ hud }) => (hud.burst === undefined || hidden(hud) ? undefined : cooldown(hud.burst)))
+  for (const g of cutscenes(frames)) {
+    const before = active[g.from]
+    const change = active.findIndex((slot, i) => i > g.from && slot !== before)
+    if (change < 0 || change > g.to + 6) continue
+    const next = active[change]
+    const after = reads.slice(change, change + 30).filter((v, k) => v != null && active[change + k] === next)
+    const seen = reads.findLastIndex((v, i) => i < g.from && v !== undefined && active[i] === next)
+    const left = seen < 0 ? 0 : (reads[seen] ?? 0) - (frames[g.from].pts - frames[seen].pts)
+    if (after.length >= 2 && left < 0.5) active.fill(next, g.from, change)
+  }
+  return active
+}
+
 interface IconSpan extends Span {
   value: Icon
 }
@@ -171,10 +204,11 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
     frames.flatMap((f) => (f.hud.party ? [f.hud.party] : [])),
     known,
   )
-  const active = activeSlots(frames)
+  const active = claimCutscenes(frames, activeSlots(frames))
   const stretches: Stretch[] = []
   const casts: Cast[] = []
-  if (!frames.length || active[0] < 0) return { party, stretches, casts }
+  const taps: Tap[] = []
+  if (!frames.length || active[0] < 0) return { party, stretches, casts, taps }
   const who = (slot: number) => ({
     slot: slot + 1,
     name: party[slot],
@@ -185,10 +219,18 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
 
   // Last cooldown shown per member, to tell a new one from one still running.
   const last = new Map<number, { value: number; pts: number }>()
+  const lastBurst = new Map<number, { value: number; pts: number }>()
+  const burstLeft = (slot: number, i: number) => {
+    const l = lastBurst.get(slot)
+    return l ? l.value - (pts(i) - l.pts) : 0
+  }
   const running = (slot: number, i: number) => {
     const l = last.get(slot)
     return l ? l.value - (pts(i) - l.pts) : 0
   }
+  // Symbol pairs that were seen to turn into a cooldown, as slot/from/to.
+  const confirmed = new Set<string>()
+  const swapped = new Map<Cast, string>()
   const symbols = new Map<number, string[]>()
   const symbol = (slot: number, art: string) => {
     const list = symbols.get(slot) ?? []
@@ -219,8 +261,14 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
       const after = burstReads.filter((r) => r.i > g.to && pts(r.i) < pts(g.to) + 1).map((r) => r.value)
       const values = after.filter((v) => v !== null)
       const value = values.length ? median(values) : null
+      // Leaving right after the cutscene shows no cooldown. Nothing else hides the
+      // HUD when a burst was available and the member leaves at once.
+      const left = pts(b) - pts(g.to) < 1 && b + 1 < frames.length
+      const ready = burstReads.filter((r) => r.i < g.from).slice(-2)
+      const free = ready.length > 0 && ready.every((r) => r.value === null) && burstLeft(slot, g.from) < 0.5
+      if (value !== null) lastBurst.set(slot, { value, pts: pts(g.to) })
       add(
-        value === null
+        value === null && !(left && free)
           ? {
               action: 'Q',
               icon: null,
@@ -244,16 +292,12 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
       if (value === null || !steady || burstReads.slice(k - 3, k).some((r) => r.value !== null)) continue
       if (value < 3 || gone.some((g) => i > g.from && pts(i) < pts(g.to) + 1.5)) continue
       if (burstReads.slice(0, k).some((r) => r.value !== null && r.value - (pts(i) - pts(r.i)) > 0.5)) continue
-      add(
-        {
-          action: 'Q',
-          icon: null,
-          cooldown: value,
-          status: 'unsure',
-          reason: 'no-cutscene',
-        },
-        i,
-      )
+      const counts = burstReads
+        .slice(k, k + 4)
+        .filter((r) => r.value !== null && Math.abs(value - (pts(r.i) - pts(i)) - r.value) < 0.25)
+      lastBurst.set(slot, { value, pts: pts(i) })
+      const status = counts.length >= 3 ? 'observed' : 'unsure'
+      add({ action: 'Q', icon: null, cooldown: value, status, reason: 'no-cutscene' }, i)
     }
 
     // Skill icon states without flickers.
@@ -268,6 +312,11 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
         continue
       }
       if (hidden(hud(i))) continue
+      if (!hud(i).shown[0]) {
+        index.push(i)
+        visible.push('gone')
+        continue
+      }
       const left = running(slot, i)
       const value = cooldown(hud(i).skill)
       // Three reads in a row that count down, since a misread digit looks like a new cooldown.
@@ -279,13 +328,35 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
           const next = i + d <= b ? cooldown(hud(i + d).skill) : null
           return next !== null && Math.abs(value - (pts(i + d) - pts(i)) - next) < 0.15
         })
-      if (sure && Math.abs(value - left) > 0.7) {
-        fresh.set(i, value)
-        last.set(slot, { value, pts: pts(i) })
-      }
+      if (sure && Math.abs(value - left) > 0.7) fresh.set(i, value)
+      // Hit pauses hold the cooldown back, so follow what the icon shows.
+      if (sure) last.set(slot, { value, pts: pts(i) })
       index.push(i)
-      visible.push(running(slot, i) > 0.15 ? 'cooling' : hud(i).contrast >= bright ? 'ready' : 'dark')
+      const rest = running(slot, i)
+      const counting = rest > 0.15 || (last.has(slot) && rest > -0.15 && value !== null)
+      visible.push(counting ? 'cooling' : hud(i).contrast >= bright ? 'ready' : 'dark')
     }
+    const lights = index.filter((i) => hud(i).shown[0])
+    const burn = lights.map((i) => hud(i).flame)
+    // Flashes on the screen color the icon as well, but the fire stays, ring and all.
+    const lasting = (k: number) => median(lights.slice(k + 3, k + 13).map((i) => hud(i).pink)) >= 50
+    const flares = rises(burn, burning, 6, burning)
+      .filter(lasting)
+      .map((k) => lights[k])
+      .filter((i) => visible[index.indexOf(i)] !== 'cooling')
+    // The icon lights up around the start of the fire. A press right then leaves
+    // only the glow of its first frame.
+    const flare = (from: number, to: number) => flares.some((i) => i >= from - 8 && i <= to + 4)
+    for (const i of flares) {
+      const near = index.flatMap((x, k) => (x >= i - 4 && x <= i + 8 ? k : []))
+      if (!near.some((k) => visible[k] === 'ready')) visible[index.indexOf(i)] = 'ready'
+    }
+    const tapped = rises(
+      lights.map((i) => hud(i).pink),
+      20,
+      4,
+    ).map((k) => lights[k])
+    taps.push(...tapped.map((i) => ({ slot: slot + 1, id: who(slot).id, frame: frames[i].i, pts: pts(i) })))
     // A lit icon looks the same from frame to frame. A flash behind it does not.
     const still = (list: number[]) =>
       list.length > 1 && list.slice(1).every((i, k) => likeness(hud(list[k]).art, hud(i).art) > 0.95)
@@ -297,9 +368,19 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
         visible.fill(visible[s.from - 1], s.from, s.to + 1)
       })
     }
-    drop('ready', (s) => still(index.slice(s.from, s.to + 1)))
+    drop('ready', (s) => flare(index[s.from], index[s.to]) || still(index.slice(s.from, s.to + 1)))
     drop('dark', () => false)
     for (const s of spans(visible)) icons.push({ value: s.value, from: index[s.from], to: index[s.to] })
+    // Some skills dim the icon at the press and light it once more just before the
+    // cooldown shows. That is one press.
+    const lasts = (s: Span) => pts(s.to) - pts(s.from)
+    for (let k = 1; k + 2 < icons.length; k++) {
+      const [press, blink, next] = icons.slice(k, k + 3)
+      if (press.value !== 'dark' || blink.value !== 'ready') continue
+      if (next.value !== 'cooling' && next.value !== 'gone') continue
+      if (lasts(press) > 0.45 || lasts(blink) > 0.25 || flare(blink.from, blink.to)) continue
+      icons.splice(k, 2, { value: 'dark', from: press.from, to: blink.to })
+    }
 
     const steadyArt = (s: Span) => {
       // The frame closest to all others stands for the span.
@@ -340,9 +421,36 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
 
     for (let k = 0; k < parts.length; k++) {
       const s = parts[k]
+      // Pressed the moment the last cooldown ran out: the icon never lights up.
+      if (s.value === 'dark' && parts[k - 1]?.value === 'cooling') {
+        const value = freshAfter(k)
+        if (value !== undefined)
+          add({ action: 'E', icon: null, cooldown: value, status: 'observed', reason: 'cooldown' }, s.from)
+      }
       if (s.value !== 'ready') continue
       const next = parts[k + 1]
       if (!next || next.value === 'hidden') continue
+      // A skill with follow-up presses changes its symbol first and shows the
+      // cooldown once they are over. The cooldown belongs to the first press.
+      if (next.value === 'ready') {
+        let m = k + 1
+        while (parts[m]?.value === 'ready') m++
+        const value = freshAfter(m)
+        if (value !== undefined && pts(parts[m].from) - pts(next.from) < 1.5) {
+          const from = tapped.find((i) => i >= s.from && i < next.from && pts(parts[m].from) - pts(i) < 2.5)
+          const icon = symbol(slot, steadyArt(s))
+          confirmed.add([slot, icon, symbol(slot, steadyArt(next))].join())
+          add({ action: 'E', icon, cooldown: value, status: 'observed', reason: 'cooldown' }, from ?? next.from)
+          k = m - 1
+          continue
+        }
+      }
+      const leaves = next.value === 'dark' && lasts(next) < 0.5 ? parts[k + 2] : next
+      if (leaves?.value === 'gone') {
+        const icon = symbol(slot, steadyArt(s))
+        add({ action: 'E', icon, cooldown: null, status: 'observed', reason: 'icon-gone' }, next.from)
+        continue
+      }
       // Going dark is the press itself. The ring only matters while the icon stays lit.
       const ring = next.value === 'dark' ? null : usingRing(frames, s)
       const press = ring ?? next.from
@@ -376,15 +484,22 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
             : { action: 'E', icon, cooldown: null, status: 'observed', reason: 'icon-changed' },
           press,
         )
+        if (ring === null) swapped.set(casts.at(-1), [slot, icon, symbol(slot, steadyArt(next))].join())
         continue
       }
-      const dark = []
+      if (flare(s.from, s.to)) {
+        add({ action: 'E', icon, cooldown: null, status: 'observed', reason: 'icon-flame' }, press)
+        continue
+      }
+      const dark: number[] = []
       for (let i = next.from; i <= Math.min(next.to, next.from + 40); i++) dark.push(likeness(before, hud(i).art))
       const back = parts[k + 2]?.value === 'ready' ? likeness(before, steadyArt(parts[k + 2])) : 0
       const same = median(dark) > 0.6 || back > 0.8
+      // Fire on another symbol afterwards: this press opened the special skill.
+      const opened = back < 0.5 && parts[k + 2]?.value === 'ready' && flare(parts[k + 2].from, parts[k + 2].to)
       if (same && gone.some((g) => recent(pts(g.to)))) continue
       add(
-        same
+        same && !opened
           ? {
               action: 'E',
               icon,
@@ -403,8 +518,9 @@ export function readHud(all: HudFrame[], known: Map<string, string>, from = -Inf
       )
     }
   }
+  for (const [cast, pair] of swapped) if (confirmed.has(pair)) cast.status = 'observed'
   casts.sort((x, y) => x.pts - y.pts)
-  return { party, stretches, casts }
+  return { party, stretches, casts, taps }
 }
 
 // Skills with a cast time keep the icon lit and turn its ring pink from the
@@ -451,13 +567,14 @@ export function fieldTsv(stretches: Stretch[], start: number, log: (Landed & { i
   )
   return ['seconds\tend\tduration\tid\tslot\thits\tdamage\tframe\tpts', ...lines].join('\n') + '\n'
 }
-// hits needs the replay and stays empty without it. So do the skills that fire on
-// switching in, which no key press shows.
+// hits needs the replay and stays empty without it. So do the presses only the
+// replay can tell: skills that fire on switching in, and further E presses during
+// a skill, which leave no cooldown.
 export function castsTsv(
   casts: Cast[],
   start: number,
   hits: Landed[][] = [],
-  entries: { seconds: number; id: string; hits: Landed[] }[] = [],
+  inferred: { seconds: number; id: string; action: 'E' | 'Switch-in'; hits: Landed[] }[] = [],
 ) {
   const rows = [
     ...casts.map((c, i) => ({
@@ -474,9 +591,9 @@ export function castsTsv(
         c.pts,
       ],
     })),
-    ...entries.map((e) => ({
+    ...inferred.map((e) => ({
       seconds: e.seconds,
-      cells: [e.id, 'Switch-in', ...landed(e.hits), '', '', 'inferred', 'entry', '', ''],
+      cells: [e.id, e.action, ...landed(e.hits), '', '', 'inferred', e.action === 'E' ? 'replay' : 'entry', '', ''],
     })),
   ].sort((a, b) => a.seconds - b.seconds)
   const lines = rows.map((r) => [at(r.seconds, 0), ...r.cells].join('\t'))

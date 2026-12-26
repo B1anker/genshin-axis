@@ -65,7 +65,8 @@ export const elementIds: Record<string, string> = {
 export const reactionName = '剧变反应'
 
 const layout = /^\D{0,2}?(\d{1,3})(?:([.:])|(?=\d\d秒))(\d\d)(?!\d)秒?(.*)$/
-const detail = /^(\D+?)(\d{1,9})(物理|[冰雷水火草风岩])(?:(\d)单?位?)?$/
+// Gauge units can be 1.5. The point is gone by then, see parseRow.
+const detail = /^(\D+?)(\d{1,9})(物理|[冰雷水火草风岩])(?:(\d)(\d)?单?位?)?$/
 export function parseRow(text: string, confidence = 1): Row {
   const clean = text.normalize('NFKC').replace(/。/g, '.').replace(/\s/g, '')
   const m = layout.exec(clean)
@@ -73,7 +74,7 @@ export function parseRow(text: string, confidence = 1): Row {
   const row: Row = { confidence, time: +(m[1] + '.' + m[3]) }
   // Sparks and stars behind the text come out as stray punctuation.
   const d = detail.exec(m[4].replace(/[^\p{L}\p{N}]/gu, ''))
-  if (d) Object.assign(row, { name: d[1], damage: +d[2], element: d[3], units: d[4] ? +d[4] : 0 })
+  if (d) Object.assign(row, { name: d[1], damage: +d[2], element: d[3], units: d[4] ? +`${d[4]}.${d[5] ?? 0}` : 0 })
   return row
 }
 
@@ -103,7 +104,13 @@ export function nameResolver(names: string[], known: Map<string, string>) {
     return best[1]?.[0] === best[0][0] ? null : best[0][1]
   }
   // Travelers show the player's own nickname. Keep a frequent unknown name as is.
-  for (const [n, c] of sorted) if (!known.has(n) && c >= Math.max(5, names.length * 0.02) && !near(n)) anchors.push(n)
+  // But the recognizer never gets some rare characters right: 菈乌玛 comes out as
+  // 拉乌玛 or 乌玛. One character away from a single known name means that name.
+  for (const [n, c] of sorted) {
+    if (known.has(n) || c < Math.max(5, names.length * 0.02) || near(n)) continue
+    const alike = [...known.keys()].filter((k) => k.length >= 3 && distance(n, k) === 1)
+    anchors.push(alike.length === 1 ? alike[0] : n)
+  }
   return (name: string) => (anchors.includes(name) ? name : near(name))
 }
 

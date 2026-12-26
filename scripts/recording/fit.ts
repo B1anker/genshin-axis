@@ -7,7 +7,7 @@
 // with the next unexplained hit. The engine keeps the combo and the stance, so a
 // wrong guess shows up as contacts the log does not have.
 import { englishAbilityName } from '../../shared/combat/ability-names.ts'
-import type { Cast, Stretch } from './hud.ts'
+import type { Cast, Stretch, Tap } from './hud.ts'
 
 export interface LogHit {
   time: number
@@ -41,9 +41,9 @@ export type Simulate = (script: string, seconds: number) => Promise<Replay>
 
 export type Step =
   | { kind: 'swap'; frame: number; id: string }
-  | { kind: 'E'; frame: number; id: string; icon: number | null; hold: boolean; cast?: number } // index in the observed casts
+  | { kind: 'E'; frame: number; id: string; icon: number | null; hold: boolean; cast?: number; tried?: boolean } // cast: index in the observed casts, tried: a tap only the replay confirms
   | { kind: 'Q'; frame: number; id: string; cast?: number }
-  | { kind: 'attack'; frame: number; id: string; hit: number; cut?: number } // placed for this log hit, stopped after `cut` contacts
+  | { kind: 'attack'; frame: number; id: string; hit: number; cut?: number; charge?: boolean } // placed for this log hit, stopped after `cut` contacts
 
 const order = { swap: 0, E: 1, Q: 1, attack: 2 }
 // A cast the engine thinks is still locked waits this long, then is left out.
@@ -56,7 +56,8 @@ export function script(steps: Step[], first: string) {
     const at = Math.max(0, s.frame)
     const wait = `wait(${at} - f()); `
     if (s.kind === 'swap') lines.push(`${wait}${s.id} swap;`)
-    else if (s.kind === 'attack') lines.push(`${wait}${s.id} attack${s.cut ? `[cut=${s.cut}]` : ''};`)
+    else if (s.kind === 'attack')
+      lines.push(`${wait}${s.id} ${s.charge ? 'charge' : 'attack'}${s.cut ? `[cut=${s.cut}]` : ''};`)
     else {
       const ready = `.${s.id}.${s.kind === 'E' ? 'skill' : 'burst'}.ready`
       const cast = s.kind === 'Q' ? 'burst' : s.hold ? 'skill[hold=1]' : 'skill'
@@ -164,6 +165,7 @@ export async function fit(
   duration: number,
   simulate: Simulate,
   progress: (seconds: number) => void = () => {},
+  taps: Tap[] = [],
 ): Promise<Fit> {
   const first = stretches[0].id
   const observed: Step[] = [
@@ -178,6 +180,20 @@ export async function fit(
           : { kind: 'E', frame, id: c.id, icon: c.icon, hold: false, cast: c.cast }
       }),
   ]
+  // E pressed again during a skill shows no cooldown of its own. These are the
+  // moments at which that may have happened.
+  const maybe: Extract<Step, { kind: 'E' }>[] = [
+    ...casts.flatMap((c, cast) => (c.status === 'unsure' && c.action === 'E' ? { ...c, cast } : [])),
+    ...taps.map((t) => ({ ...t, icon: null, cast: undefined })),
+  ].map((c) => ({
+    kind: 'E',
+    frame: at60(c.pts - start),
+    id: c.id,
+    icon: c.icon,
+    hold: false,
+    cast: c.cast,
+    tried: true,
+  }))
   let steps = observed
   let runs = 0
   const run = async (list: Step[], until: number) => {
@@ -197,22 +213,22 @@ export async function fit(
   const onField = (h: LogHit) =>
     stretches.some((s) => s.id === h.id && s.pts - start <= h.time && h.time <= s.end - start + 0.5)
 
-  const attack = async (hit: number, reach: number) => {
+  const attack = async (base: Step[], hit: number, reach: number, charge: boolean) => {
     const target = log[hit]
     // Only this member's hits count. Companions triggered by the attack shift a
     // little in every replay, and that noise can outweigh a single contact.
     const score = (r: { costs: Map<string, number> }) => r.costs.get(target.id) ?? 0
-    const before = await run(steps, reach)
+    const before = await run(base, reach)
     const known = new Set(before.hits.map((h) => h.frame + h.id + h.ability))
     const field = stretches.findLast((s) => s.id === target.id && s.pts - start <= target.time)
     const floor = Math.max(
       at60(field.pts - start) + 1,
-      ...steps.filter((s) => s.frame < at60(target.time)).map((s) => (s.kind === 'attack' ? s.frame + 1 : 0)),
+      ...base.filter((s) => s.frame < at60(target.time)).map((s) => (s.kind === 'attack' ? s.frame + 1 : 0)),
     )
     let frame = Math.max(floor, at60(target.time) - 12)
     let best: { list: Step[]; cost: number; after: Awaited<ReturnType<typeof run>> } | undefined
     for (let tries = 0; tries < 3; tries++) {
-      const list: Step[] = [...steps, { kind: 'attack', frame, id: target.id, hit }]
+      const list: Step[] = [...base, { kind: 'attack', frame, id: target.id, hit, charge }]
       const after = await attempt(list, reach)
       if (!after) break
       const cost = score(after)
@@ -226,7 +242,7 @@ export async function fit(
       if (next === frame) break
       frame = next
     }
-    if (!best) return false
+    if (!best) return null
     // Contacts the log does not have: the attack was cut short by what came next.
     const placed = best.list.at(-1) as Extract<Step, { kind: 'attack' }>
     const contacts = best.after.pairs.filter((p) => {
@@ -234,15 +250,36 @@ export async function fit(
       return h?.id === target.id && h.frame > placed.frame && !known.has(h.frame + h.id + h.ability)
     })
     const landed = contacts.filter((p) => p.log !== null).length
-    if (landed && landed < contacts.length)
+    if (!charge && landed && landed < contacts.length)
       for (let cut = 1; cut < contacts.length; cut++) {
-        const list = [...steps, { ...placed, cut }]
+        const list = [...base, { ...placed, cut }]
         const after = await attempt(list, reach)
         if (after && score(after) < best.cost - 0.1) best = { list, cost: score(after), after }
       }
-    if (best.cost > score(before) - 0.1) return false
-    steps = best.list
-    return true
+    return best.cost > score(before) - 0.1 ? null : best
+  }
+
+  // The same hit from one more E press at a moment E was tapped.
+  const press = async (hit: number, reach: number) => {
+    const { id, time } = log[hit]
+    const cost = (r: Awaited<ReturnType<typeof attempt>>) => (r ? (r.costs.get(id) ?? 0) : Infinity)
+    const near = maybe.filter(
+      (m) =>
+        m.id === id &&
+        m.frame < at60(time) &&
+        m.frame > at60(time) - 105 &&
+        !steps.some((s) => s.kind === 'E' && s.id === id && Math.abs(s.frame - m.frame) < 6),
+    )
+    if (!near.length) return null
+    const [before, ...after] = await Promise.all(
+      [steps, ...near.map((m) => [...steps, m])].map((l) => attempt(l, reach)),
+    )
+    const costs = after.map(cost)
+    const least = Math.min(...costs)
+    if (least > cost(before) - 0.1) return null
+    // Mashing gives several taps the game answers with the same press.
+    const pick = near[costs.findIndex((c) => c <= least + 0.02)]
+    return { list: [...steps, pick], cost: least }
   }
 
   // Unexplained hits of the member on the field, in time order, up to a time.
@@ -257,7 +294,28 @@ export async function fit(
         .sort((a, b) => a - b)[0]
       if (open === undefined) return
       tried.add(open)
-      await attack(open, Math.min(duration, log[open].time + 2.5))
+      const end = Math.min(duration, log[open].time + 2.5)
+      const [first, charge, skill] = await Promise.all([
+        attack(steps, open, end, false),
+        attack(steps, open, end, true),
+        press(open, end),
+      ])
+      // One charged attack or press can explain several hits at once. To be fair,
+      // let normal attacks go on over the same hits before comparing.
+      const rival = [charge, skill].reduce((a, b) => (b && (!a || b.cost < a.cost - 0.05) ? b : a))
+      let better = first ?? rival
+      if (first && rival && rival.cost < first.cost - 0.05) {
+        const later = log.flatMap((h, i) =>
+          i > open && h.id === log[open].id && h.time <= log[open].time + 1 && onField(h) ? i : [],
+        )
+        let chain = first
+        for (const next of later) {
+          if (chain.cost <= rival.cost + 0.05) break
+          chain = (await attack(chain.list, next, end, false)) ?? chain
+        }
+        better = rival.cost < chain.cost - 0.05 ? rival : first
+      }
+      if (better) steps = better.list
       progress(log[open].time)
     }
   }
@@ -279,14 +337,23 @@ export async function fit(
     steps = withHold(holds.get(key))
   }
   await fill(duration)
-  const { replay, hits, pairs } = await run(steps, duration)
-  const dropped = steps.filter((s) => {
-    if (s.kind !== 'E' && s.kind !== 'Q') return false
-    const names = s.kind === 'Q' ? /^burst/ : /^(skill|hold|unseal)/
-    return !replay.actions.some(
-      (a) => a.id === s.id && names.test(a.action) && a.frame >= s.frame - 1 && a.frame <= s.frame + patience + 30,
-    )
-  })
+  let last = await run(steps, duration)
+  const missing = () =>
+    steps.filter((s) => {
+      if (s.kind !== 'E' && s.kind !== 'Q') return false
+      const names = s.kind === 'Q' ? /^burst/ : /^(skill|hold|unseal)/
+      return !last.replay.actions.some(
+        (a) => a.id === s.id && names.test(a.action) && a.frame >= s.frame - 1 && a.frame <= s.frame + patience + 30,
+      )
+    })
+  // Steps added later can push out a press that was only tried.
+  const idle = missing().filter((s) => s.kind === 'E' && s.tried)
+  if (idle.length) {
+    steps = steps.filter((s) => !idle.includes(s))
+    last = await run(steps, duration)
+  }
+  const dropped = missing()
+  const { replay, hits, pairs } = last
   const without = async (left: Set<Step>) =>
     (
       await run(
@@ -344,12 +411,13 @@ export interface Attack {
   frame: number
   id: string
   name: string // which hit of the combo, as the engine counted it
+  charged: boolean
   hits: number[] // log hits
   extra: number // contacts the log does not have
 }
 export interface Explained {
   skill: string | null
-  source: { kind: Source['kind'] | 'Normal'; frame: number; cast?: number } | null
+  source: { kind: Source['kind'] | 'Normal' | 'Charged'; frame: number; cast?: number } | null
   crit: boolean | null
   // matched: right time, owner and element, and the damage fits.
   // damage: the same, but the damage is off, so check the gear or the skill.
@@ -358,22 +426,26 @@ export interface Explained {
   ratio: number | null // logged damage over the nearest tier
 }
 
-export function explain(log: LogHit[], { replay, pairs, sources }: Fit) {
+const swings = new Set(['attack', 'charge'])
+export function explain(log: LogHit[], { steps, replay, pairs, sources }: Fit) {
   const hits: Explained[] = log.map(() => ({ skill: null, source: null, crit: null, status: 'unmatched', ratio: null }))
   const own = (h: SimHit) => {
     const action = replay.actions.findLast((a) => a.id === h.id && a.frame <= (h.sourceFrame ?? h.frame))
-    return action?.action === 'attack' && (h.tag === 1 || h.sourceFrame === action.frame) ? action : null
+    return swings.has(action?.action) && (h.tag === 1 || h.tag === 2 || h.sourceFrame === action.frame) ? action : null
   }
   const attacks = new Map<SimAction, Attack>()
   for (const a of replay.actions)
-    if (a.action === 'attack') attacks.set(a, { frame: a.frame, id: a.id, name: '', hits: [], extra: 0 })
+    if (swings.has(a.action))
+      attacks.set(a, { frame: a.frame, id: a.id, name: '', charged: a.action === 'charge', hits: [], extra: 0 })
   for (const p of pairs) {
     if (p.sim === null) continue
     const h = replay.hits[p.sim]
     const attack = attacks.get(own(h))
     if (attack) {
       // "Normal 1 (Stellar-Conduct)" is the same swing as "Normal 1".
-      attack.name ||= englishAbilityName(h.id, h.ability.replace(/ \([^()]*\)$/, ''))
+      const name = englishAbilityName(h.id, h.ability.replace(/ \([^()]*\)$/, ''))
+      // Normals are numbered by combo step, charged attacks by hit.
+      attack.name ||= attack.charged ? name.replace(/ \d+$/, '') : name
       if (p.log === null) attack.extra++
       else attack.hits.push(p.log)
     }
@@ -381,7 +453,7 @@ export function explain(log: LogHit[], { replay, pairs, sources }: Fit) {
     const fits = p.gap === null || p.gap <= close
     hits[p.log] = {
       skill: englishAbilityName(h.id, h.ability),
-      source: attack ? { kind: 'Normal', frame: attack.frame } : sources[p.sim],
+      source: attack ? { kind: attack.charged ? 'Charged' : 'Normal', frame: attack.frame } : sources[p.sim],
       crit: p.crit,
       status: fits ? 'matched' : 'damage',
       ratio: damageGap(log[p.log].damage, h)?.ratio ?? null,
@@ -400,7 +472,19 @@ export function explain(log: LogHit[], { replay, pairs, sources }: Fit) {
         h.source?.kind === 'Switch-in' && h.source.frame === a.frame && log[i].id === a.id ? i : [],
       ),
     }))
-  return { hits, attacks: placed.sort((a, b) => a.frame - b.frame), entries }
+  const presses = steps.flatMap((s) =>
+    s.kind === 'E' && s.tried
+      ? {
+          frame: s.frame,
+          id: s.id,
+          cast: s.cast,
+          hits: hits.flatMap((h, i) =>
+            h.source?.kind === 'E' && h.source.frame === s.frame && log[i].id === s.id ? i : [],
+          ),
+        }
+      : [],
+  )
+  return { hits, presses, attacks: placed.sort((a, b) => a.frame - b.frame), entries }
 }
 
 // Median of logged over simulated damage. Buffs move single hits, wrong gear

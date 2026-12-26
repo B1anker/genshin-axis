@@ -127,7 +127,8 @@ describe('录像回放的零件', () => {
   })
 })
 
-// A one-hit attack 10 frames after the press, and a skill 20 after.
+// A one-hit attack 10 frames after the press, a skill 20 after, and a charged
+// attack that hits twice.
 const toy: Simulate = async (text) => {
   const hits: SimHit[] = []
   const actions = []
@@ -136,6 +137,9 @@ const toy: Simulate = async (text) => {
     if (/ attack/.test(line)) {
       actions.push({ frame, id: 'odette', action: 'attack' })
       hits.push(simHit(frame + 10, 100, { sourceFrame: frame }))
+    } else if (/ charge/.test(line)) {
+      actions.push({ frame, id: 'odette', action: 'charge' })
+      for (const f of [27, 34]) hits.push(simHit(frame + f, 300, { ability: 'Charge', tag: 2, sourceFrame: frame }))
     } else if (/hold=1/.test(line)) throw Error('no hold')
     else if (/ skill;/.test(line)) {
       actions.push({ frame, id: 'odette', action: 'skill' })
@@ -167,6 +171,41 @@ test('只给解释不了的命中补普攻，其余如实留空', async () => {
   )
   assert.equal(attacksTsv(log, attacks).split('\n')[1], '1.83\todette\tNormal 1\t2.00\t200')
   assert.match(skillsTsv(log, hits).split('\n')[3], /^2\.50\tdanica\tcryo\t100\t\t\t\t\tunmatched\t$/)
+})
+
+test('重击解释得了整串命中才采用，两次普攻就够时不用', async () => {
+  const run = async (log: LogHit[]) =>
+    explain(log, await fit(log, [stretch('odette', 0, 4)], [], 0, 4, toy)).attacks.map((a) => [
+      a.name,
+      a.charged,
+      a.hits,
+    ])
+  assert.deepEqual(await run([logHit(2, 300), logHit(2.12, 300)]), [['Charge', true, [0, 1]]])
+  assert.deepEqual(await run([logHit(2, 100), logHit(2.12, 100)]), [
+    ['Normal 1', false, [0]],
+    ['Normal 1', false, [1]],
+  ])
+})
+
+test('看不出冷却的战技，由回放判断哪次点按放了出来', async () => {
+  const at = (pts: number) => ({ slot: 1, id: 'odette', frame: 0, pts })
+  const log = [logHit(1.33, 1000), logHit(2.33, 1000)]
+  const unsure: Cast = { ...cast('E', 'odette', 1, 1), status: 'unsure', reason: 'icon-locked' }
+  const taps = [at(1.6), at(2), at(3)]
+  const result = await fit(log, [stretch('odette', 0, 4)], [unsure], 0, 4, toy, undefined, taps)
+  const { presses, hits, attacks } = explain(log, result)
+  assert.deepEqual(
+    presses.map((p) => [p.frame, p.cast, p.hits]),
+    [
+      [60, 0, [0]],
+      [120, undefined, [1]],
+    ],
+  )
+  assert.deepEqual(attacks, [])
+  assert.deepEqual(
+    hits.map((h) => h.status),
+    ['matched', 'matched'],
+  )
 })
 
 // Each press hits after 20 frames, then its summon every 60 until frame 400. A

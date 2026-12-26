@@ -79,8 +79,11 @@ export function engine(file: string, enemyLevel?: number) {
         const config = base.replace(/\bduration=\d+/, 'duration=' + seconds) + '\n' + script
         const sample = parseSample(await simulateWith(runtime, runner, 'sample', config, 1))
         return {
-          // Reactions are logged without an owner. Tags 17-29 are the engine's.
-          hits: sample.hits.map((h) => ({ ...h, id: h.tag >= 17 && h.tag <= 29 ? 'reaction' : ids[h.index] })),
+          // Reactions are logged without an owner, except for blooms. Tags 17-29 are the engine's.
+          hits: sample.hits.map((h) => ({
+            ...h,
+            id: h.tag >= 17 && h.tag <= 29 && h.ability !== 'bloom' ? 'reaction' : ids[h.index],
+          })),
           actions: sample.actions.map((a) => ({ ...a, id: ids[a.index] })),
         }
       },

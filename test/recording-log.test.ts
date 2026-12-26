@@ -102,6 +102,8 @@ test('rows parse with the spacing, punctuation and dropped marks the recognizer 
     assert.deepEqual(parseRow(text), full)
   assert.deepEqual(parseRow('26.46秒奥黛塔3748物理').element, '物理')
   assert.equal(parseRow('103.98秒阿罗夏2964物理').time, 103.98)
+  for (const text of ['9.30秒纳西妲18763草1.5单位', '9.30秒 纳西妲 18763 草 1,5单位'])
+    assert.deepEqual([parseRow(text).damage, parseRow(text).units], [18763, 1.5])
   // Without the element, 2353 followed by "1单位" could be 23531. Keep the clock only.
   assert.deepEqual(parseRow('23.64秒达妮卡23531单位'), { confidence: 1, time: 23.64 })
   for (const text of ['', '近期出伤顺序', '秒', '安娜丝塔夏']) assert.equal(parseRow(text).time, undefined)
@@ -114,6 +116,16 @@ test('names snap to members seen in the clip and unknown nicknames survive', () 
   assert.equal(resolve('达妮'), '达妮卡')
   assert.equal(resolve('派蒙最好'), '派蒙最好')
   assert.equal(resolve('钟离'), null)
+})
+test('names the recognizer always gets wrong by one character are still found', () => {
+  const names = [
+    ...Array(30).fill('拉乌玛'),
+    ...Array(30).fill('乌玛'),
+    ...Array(30).fill('纳西姐'),
+    ...Array(30).fill('妮露'),
+  ]
+  const resolve = nameResolver(names, known)
+  assert.deepEqual(['拉乌玛', '乌玛', '纳西姐', '妮露'].map(resolve), ['菈乌玛', '菈乌玛', '纳西妲', '妮露'])
 })
 
 describe('real frames of the 73.29 s recording', () => {

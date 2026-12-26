@@ -108,9 +108,12 @@ class Hud:
 
     # hud.ts counts in frames of about 1/30 s. A 60 fps recording uses every other frame.
     STEP = 0.025
+    # The party list moves up when a team shows more status icons. See find_party.
     KEYS = [(2497, 368), (2497, 489), (2497, 611), (2497, 733)]
     SKILL = (2265, 1323)
     BURST = (2425, 1295)
+    SKILL_KEY = (2264, 1385)
+    BURST_KEY = (2424, 1385)
 
     def __init__(self, engine: RapidOCR, width: int, height: int):
         self.engine = engine
@@ -121,6 +124,38 @@ class Hud:
         yy, xx = np.mgrid[-60:60, -60:60]
         radius = np.hypot(yy, xx)
         self.disc = radius <= 38
+        self.ys = [y for _, y in self.KEYS]
+
+    def find_party(self, path: str) -> int:
+        """Look for the key boxes of the members in reserve, which sit at a fixed distance from each other."""
+        votes = []
+        with av.open(path) as box:
+            stream = box.streams.video[0]
+            length = float(stream.duration * stream.time_base) if stream.duration else (box.duration or 0) / av.time_base
+            for k in range(LOCATE_TRIES):
+                at = length * ((k * 0.618034 + 0.5) % 1)
+                box.seek(int(at / stream.time_base), stream=stream)
+                frame = next(box.decode(stream), None)
+                if not frame:
+                    continue
+                image = frame.to_ndarray(format="bgr24")
+                hits = [d for d in range(-50, 51) if sum(self.key(image, x, y + d) for x, y in self.KEYS) >= 3]
+                if hits:
+                    votes.append(median(hits))
+                    if len(votes) >= LOCATE_VOTES:
+                        break
+        shift = round(median(votes)) if votes else 0
+        self.ys = [y + shift for _, y in self.KEYS]
+        return shift
+
+    def key(self, image, x, y) -> bool:
+        """A white key box with its dark letter. Effects behind the HUD can be white, but have no letter."""
+        box = self.cut(image, x - 15, y - 13, x + 15, y + 13)
+        if min(box.shape[:2]) < 8:
+            return False
+        box = cv2.resize(box, (30, 26), interpolation=cv2.INTER_AREA).min(axis=2)
+        rim = np.concatenate([box[1:4].ravel(), box[-4:-1].ravel(), box[:, 1:4].ravel(), box[:, -4:-1].ravel()])
+        return bool((rim > 215).mean() > 0.8 and (box[5:-5, 8:-8] < 120).mean() > 0.05)
 
     def cut(self, image, x0, y0, x1, y1):
         s = self.scale
@@ -132,7 +167,7 @@ class Hud:
 
     def names(self, image):
         """Text of the four party rows. The active member's name sits further left."""
-        return self.text([self.cut(image, 2150, y - 28, 2356, y + 18) for _, y in self.KEYS])
+        return self.text([self.cut(image, 2150, y - 28, 2356, y + 18) for y in self.ys])
 
     def wants(self, pts: float) -> bool:
         return self.last is None or pts - self.last >= self.STEP
@@ -144,8 +179,8 @@ class Hud:
             return round(float((crop.min(axis=2) > level).mean()), 3)
 
         # Members in reserve have a white key box. The active member's box is gray.
-        keys = [white(self.cut(image, x - 19, y - 15, x + 19, y + 15), 225) for x, y in self.KEYS]
-        names = [white(self.cut(image, 2160, y - 22, 2352, y + 14), 235) for _, y in self.KEYS]
+        keys = [white(self.cut(image, x - 19, y - 15, x + 19, y + 15), 225) for (x, _), y in zip(self.KEYS, self.ys)]
+        names = [white(self.cut(image, 2160, y - 22, 2352, y + 14), 235) for y in self.ys]
         x, y = self.SKILL
         icon = cv2.resize(self.cut(image, x - 60, y - 60, x + 60, y + 60), (120, 120), interpolation=cv2.INTER_AREA)
         floor = icon.min(axis=2)
@@ -153,6 +188,8 @@ class Hud:
         # Strongest point along each angle, so a ring a pixel off or thinner still counts.
         polar = cv2.warpPolar(icon, (60, 72), (59.5, 59.5), 60, cv2.WARP_POLAR_LINEAR)[:, 40:53].astype(int)
         pink = np.median((polar[..., 2] - polar[..., 1]).max(axis=1))
+        # A recharged special skill sets the whole icon on fire.
+        flame = np.median((icon[..., 2].astype(int) - icon[..., 0])[self.disc])
         # The symbol without its backdrop, so a dimmed copy still matches the bright one.
         flat = floor.astype(np.float32)
         flat = cv2.GaussianBlur(flat, (0, 0), 2) - cv2.GaussianBlur(flat, (0, 0), 14)
@@ -167,8 +204,10 @@ class Hud:
         out = {
             "keys": keys,
             "names": names,
+            "shown": [self.key(image, *self.SKILL_KEY), self.key(image, *self.BURST_KEY)],
             "contrast": int(bright - dark),
             "pink": int(pink),
+            "flame": int(flame),
             "skill": skill,
             "art": "".join("%x" % v for v in small.ravel()),
         }
@@ -196,6 +235,13 @@ def main() -> None:
         panel, votes = locate(engine, args.video, args.rows)
     say("战报区域 x=%.0f y=%.0f w=%.0f 行高=%.1f" % panel)
 
+    hud, shift = None, None
+    if not args.no_hud:
+        with av.open(args.video) as box:
+            context = box.streams.video[0].codec_context
+            hud = Hud(engine, context.width, context.height)
+        shift = hud.find_party(args.video)
+
     with av.open(args.video) as box:
         stream = box.streams.video[0]
         stream.codec_context.thread_type = "AUTO"
@@ -205,11 +251,11 @@ def main() -> None:
             "height": stream.codec_context.height,
             "panel": [round(v, 2) for v in panel],
             "panelVotes": votes,
+            "partyShift": shift,
             "rows": args.rows,
             "fps": args.fps,
         }
         print(json.dumps(meta), flush=True)
-        hud = None if args.no_hud else Hud(engine, stream.codec_context.width, stream.codec_context.height)
         due = None
         for index, frame in enumerate(box.decode(stream)):
             pts = frame.time
