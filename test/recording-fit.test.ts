@@ -102,6 +102,7 @@ describe('录像回放的零件', () => {
     assert.match(base, /^options ignore_burst_energy=true swap_delay=6 duration=74;/)
     assert.doesNotMatch(base, /active|attack/)
     assert.throws(() => loadTeam('hello', false), /axis-team\.txt/)
+    assert.throws(() => engine('没有这个文件.txt'), /找不到队伍文件 没有这个文件\.txt/)
   })
 })
 

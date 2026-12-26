@@ -1,5 +1,5 @@
 // Run the engine for fit.ts with the gear from a calculator export.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { extname } from 'node:path'
 import { prepare } from '../../lib/config.ts'
 import { verifyRuntime } from '../../lib/node/axis.ts'
@@ -24,6 +24,8 @@ export function loadTeam(text: string, json: boolean) {
 }
 
 export function engine(file: string): { ids: string[]; simulate: Simulate } {
+  if (!existsSync(file))
+    throw Error(`找不到队伍文件 ${file}。先在计算器里按录像填好配装，计算后导出 axis-team.txt，再把它的路径填给 --team`)
   const { ids, base } = loadTeam(readFileSync(file, 'utf8'), extname(file) === '.json')
   const runtime = verifyRuntime()
   const runner = nativeRunner(runtime)

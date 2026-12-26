@@ -37,8 +37,10 @@ bun run read:log 录像.mp4 --total 32651700 --actor-total 达妮卡=283622
 要推算普攻和每击来源，先在计算器里按录像填好四人配装，计算后导出 `axis-team.txt`，再加上 `--team`：
 
 ```sh
-bun run read:log 录像.mp4 --total 32651700 --team axis-team.txt
+bun run read:log 录像.mp4 --total 32651700 --team ~/Downloads/axis-team.txt
 ```
+
+`--team` 填文件的实际路径，浏览器通常会存到下载目录。回放用 Go 引擎，提示引擎校验失败时先运行 `bun run build:engine`。
 
 已经读过的录像，可以把 `ocr.jsonl` 当作输入，不必重新识别。回放 73 秒的录像约需 15 秒。
 
