@@ -161,7 +161,8 @@ func (c *char) burstBuffInit() {
 			return
 		}
 
-		construct, ok := args[0].(construct.Construct)
+		// the handler emits a pointer to the interface value
+		spawned, ok := args[0].(*construct.Construct)
 
 		if !ok {
 			return
@@ -169,7 +170,7 @@ func (c *char) burstBuffInit() {
 
 		playerPos := c.Core.Combat.Player().Pos()
 
-		dist := playerPos.Distance(construct.Pos())
+		dist := playerPos.Distance((*spawned).Pos())
 
 		if dist > 30 {
 			return
