@@ -53,7 +53,7 @@ bun run read:log 录像.mp4 --total 32651700 --team ~/Downloads/axis-team.txt
 | `hits.tsv` | 与[已有抄录](../examples/validation/recording/hits.tsv)相同的列。`frame`、`pts` 是首次读对这一击的取样帧，`referenceFrame` 是最后一次 |
 | `field.tsv` | `seconds`、`end`、`duration` 为木桩时间，`slot` 为队伍位置，`frame`、`pts` 为切入时的录像帧。只统计到最后一击 |
 | `casts.tsv` | `action` 为 `E` 或 `Q`。`icon` 是该角色用过的第几种战技图标，用来区分二段战技和强化战技。`cooldown` 是施放后首次显示的冷却。`status`、`reason` 见[站场与施放的判断方法](#站场与施放的判断方法) |
-| `attacks.tsv` | `seconds` 是回放中出手的时间，`name` 是第几段，`hits` 是战报里对应的命中时间，`damage` 是这些命中的合计 |
+| `attacks.tsv` | `seconds` 是第一下命中的时间，可直接与画面上的战报对照。`name` 是第几段，`hits` 是这次普攻在战报里的全部命中时间，`damage` 是它们的合计。`pressed` 是回放推算的出手时间，在已验收的录像里比命中早 0.06 到 0.54 秒 |
 | `skills.tsv` | 每击的 `skill`。`tier` 为 `crit` 或 `normal`，判断不了时留空。`status`、`ratio` 见[普攻与来源的推算方法](#普攻与来源的推算方法) |
 | `log.json` | 每击的读数次数、得票占比、附着单位、待核对原因，总伤核对结果，以及站场与施放 |
 | `ocr.jsonl` | 每帧的原始识别文字和界面读数。把它当作输入再次运行，可以跳过识别直接重算 |

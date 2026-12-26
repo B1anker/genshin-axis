@@ -350,18 +350,21 @@ export function gearCheck(log: LogHit[], hits: Explained[]) {
   })
 }
 
+// Leads with the time of the first hit, the one the game's log shows. The press
+// is only known from the replay, so it stands apart.
 export function attacksTsv(log: LogHit[], attacks: Attack[]) {
   const lines = attacks.map((a) => {
     const hits = a.hits.map((i) => log[i])
     return [
-      (a.frame / 60).toFixed(2),
+      hits[0].time.toFixed(2),
       a.id,
       a.name,
       hits.map((h) => h.time.toFixed(2)).join(','),
       hits.reduce((n, h) => n + h.damage, 0),
+      (a.frame / 60).toFixed(2),
     ].join('\t')
   })
-  return ['seconds\tid\tname\thits\tdamage', ...lines].join('\n') + '\n'
+  return ['seconds\tid\tname\thits\tdamage\tpressed', ...lines].join('\n') + '\n'
 }
 
 export function skillsTsv(log: LogHit[], hits: Explained[]) {

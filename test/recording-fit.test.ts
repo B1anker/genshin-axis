@@ -164,7 +164,7 @@ test('只给解释不了的命中补普攻，其余如实留空', async () => {
       ['damage', null], // right moment, but the number fits neither tier
     ],
   )
-  assert.equal(attacksTsv(log, attacks).split('\n')[1], '1.83\todette\t普攻 第 1 段\t2.00\t200')
+  assert.equal(attacksTsv(log, attacks).split('\n')[1], '2.00\todette\t普攻 第 1 段\t2.00\t200\t1.83')
   assert.match(skillsTsv(log, hits).split('\n')[3], /^2\.50\tdanica\tcryo\t100\t\t\tunmatched\t$/)
 })
 
