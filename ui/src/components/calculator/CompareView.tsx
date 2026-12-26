@@ -22,7 +22,7 @@ import { Avatar } from '@/components/common/GenshinMedia'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
 import {
-  compareSnapshots,
+  buildDualComparison,
   type AttributionDetail,
   type AttributionFactor,
   type CompareSnapshot,
@@ -249,6 +249,7 @@ export function CompareView({
   chars,
   baseline,
   currentSnapshot,
+  fixedSnapshot = null,
   onPinBaseline,
   onClearBaseline,
   onSwapAB,
@@ -257,11 +258,13 @@ export function CompareView({
   reverifying = false,
   onOpenUpgrade,
   chart,
+  fixedChart,
 }: {
   data: any
   chars: any[]
   baseline: CompareSnapshot | null
   currentSnapshot: CompareSnapshot
+  fixedSnapshot?: CompareSnapshot | null
   onPinBaseline: () => void
   onClearBaseline: () => void
   onSwapAB?: (() => void) | null
@@ -270,14 +273,20 @@ export function CompareView({
   reverifying?: boolean
   onOpenUpgrade?: () => void
   chart?: React.ReactNode
+  fixedChart?: React.ReactNode
 }) {
   const [locale] = useLocale()
   const t = useT()
+  const [metricView, setMetricView] = useState<'fixed' | 'best'>('fixed')
 
-  const report = useMemo(
-    () => (baseline ? compareSnapshots(baseline, currentSnapshot) : null),
-    [baseline, currentSnapshot],
+  const dual = useMemo(
+    () => (baseline ? buildDualComparison(baseline, currentSnapshot, fixedSnapshot) : null),
+    [baseline, currentSnapshot, fixedSnapshot],
   )
+  const hasDual = Boolean(dual?.fixedReport)
+  const effectiveView: 'fixed' | 'best' = hasDual ? metricView : 'best'
+  const report = dual ? (effectiveView === 'fixed' && dual.fixedReport ? dual.fixedReport : dual.bestReport) : null
+  const activeChart = effectiveView === 'fixed' && fixedChart ? fixedChart : chart
 
   const charMetaMap = useMemo(() => new Map(chars.map((c) => [c.id, c])), [chars])
   const b = data.best
@@ -379,6 +388,10 @@ export function CompareView({
   }
 
   const sig = report.significance
+  const sanitizedHolders = dual?.sanitized?.removedFavonius ?? report.b.sanitized?.removedFavonius ?? []
+  const sanitizedNames = sanitizedHolders
+    .map((id) => charMetaMap.get(id)?.name ?? id)
+    .join(locale === 'en' ? ', ' : '、')
   const summaryLine =
     sig.status === 'insufficient'
       ? t('compare.summary.insufficient')
@@ -447,30 +460,110 @@ export function CompareView({
           </div>
 
           {/* Center Delta + Significance */}
-          <div className="flex flex-col items-center text-center space-y-1.5 px-2">
-            <span
-              className={cn(
-                'inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold',
-                significanceBadgeStyle(sig.status),
-              )}
-            >
-              {t(`compare.verdict.${sig.status}`)}
-            </span>
-            <div className="flex flex-wrap items-baseline justify-center gap-x-2.5 tabular-nums">
-              <strong
-                className={cn(
-                  'text-3xl sm:text-[2.25rem] font-bold tracking-tight leading-none',
-                  sig.status === 'tie' || sig.status === 'insufficient'
-                    ? 'text-foreground'
-                    : sig.diffDps > 0
-                      ? 'text-[var(--positive)]'
-                      : 'text-[var(--danger)]',
-                )}
-              >
-                {signedPct(sig.diffPct)}
-              </strong>
-              <span className="text-sm font-semibold text-muted-foreground">{signedDps(sig.diffDps)} DPS</span>
-            </div>
+          <div className="flex flex-col items-center text-center space-y-2 px-1">
+            {hasDual && dual?.fixedReport ? (
+              <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setMetricView('fixed')}
+                  className={cn(
+                    'flex flex-col items-center rounded-xl border px-3 py-2 text-center transition-colors',
+                    effectiveView === 'fixed'
+                      ? 'border-primary bg-[var(--info-soft)]/70 shadow-2xs'
+                      : 'border-border bg-muted/30 hover:bg-muted/55',
+                  )}
+                >
+                  <span className="text-[0.6875rem] font-semibold text-muted-foreground">
+                    {t('compare.dualFixedTitle')}
+                  </span>
+                  <strong
+                    className={cn(
+                      'mt-0.5 text-2xl font-bold tracking-tight tabular-nums leading-tight',
+                      dual.fixedReport.significance.status === 'tie' ||
+                        dual.fixedReport.significance.status === 'insufficient'
+                        ? 'text-foreground'
+                        : dual.fixedReport.significance.diffDps > 0
+                          ? 'text-[var(--positive)]'
+                          : 'text-[var(--danger)]',
+                    )}
+                  >
+                    {signedPct(dual.fixedReport.significance.diffPct)}
+                  </strong>
+                  <span className="text-[0.6875rem] font-medium text-muted-foreground tabular-nums">
+                    {signedDps(dual.fixedReport.significance.diffDps)} DPS
+                  </span>
+                  <span
+                    className={cn(
+                      'mt-1 inline-flex items-center rounded-full border px-2 py-0.5 text-[0.625rem] font-semibold',
+                      significanceBadgeStyle(dual.fixedReport.significance.status),
+                    )}
+                  >
+                    {t(`compare.verdict.${dual.fixedReport.significance.status}`)}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMetricView('best')}
+                  className={cn(
+                    'flex flex-col items-center rounded-xl border px-3 py-2 text-center transition-colors',
+                    effectiveView === 'best'
+                      ? 'border-primary bg-[var(--info-soft)]/70 shadow-2xs'
+                      : 'border-border bg-muted/30 hover:bg-muted/55',
+                  )}
+                >
+                  <span className="text-[0.6875rem] font-semibold text-muted-foreground">
+                    {t('compare.dualBestTitle')}
+                  </span>
+                  <strong
+                    className={cn(
+                      'mt-0.5 text-2xl font-bold tracking-tight tabular-nums leading-tight',
+                      dual.bestReport.significance.status === 'tie' ||
+                        dual.bestReport.significance.status === 'insufficient'
+                        ? 'text-foreground'
+                        : dual.bestReport.significance.diffDps > 0
+                          ? 'text-[var(--positive)]'
+                          : 'text-[var(--danger)]',
+                    )}
+                  >
+                    {signedPct(dual.bestReport.significance.diffPct)}
+                  </strong>
+                  <span className="text-[0.6875rem] font-medium text-muted-foreground tabular-nums">
+                    {signedDps(dual.bestReport.significance.diffDps)} DPS
+                  </span>
+                  <span className="mt-1 inline-flex items-center rounded-full border border-border bg-card/80 px-2 py-0.5 text-[0.625rem] font-medium text-muted-foreground tabular-nums">
+                    {dual.sameAsFixed
+                      ? t('compare.dualSameRotation')
+                      : t('compare.dualRotationGain', { pct: signedPct(dual.rotationDeltaPct) })}
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <>
+                <span
+                  className={cn(
+                    'inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold',
+                    significanceBadgeStyle(sig.status),
+                  )}
+                >
+                  {t(`compare.verdict.${sig.status}`)}
+                </span>
+                <div className="flex flex-wrap items-baseline justify-center gap-x-2.5 tabular-nums">
+                  <strong
+                    className={cn(
+                      'text-3xl sm:text-[2.25rem] font-bold tracking-tight leading-none',
+                      sig.status === 'tie' || sig.status === 'insufficient'
+                        ? 'text-foreground'
+                        : sig.diffDps > 0
+                          ? 'text-[var(--positive)]'
+                          : 'text-[var(--danger)]',
+                    )}
+                  >
+                    {signedPct(sig.diffPct)}
+                  </strong>
+                  <span className="text-sm font-semibold text-muted-foreground">{signedDps(sig.diffDps)} DPS</span>
+                </div>
+              </>
+            )}
             <p className="text-xs leading-relaxed text-foreground/85 max-w-md">{summaryLine}</p>
             {sig.status !== 'insufficient' && (
               <p className="text-[0.6875rem] text-muted-foreground tabular-nums">
@@ -518,10 +611,12 @@ export function CompareView({
           </div>
         </div>
 
-        {/* Config Diff Chips */}
-        {(report.configDiffs.length > 0 || report.driverChanged) && (
+        {/* Config Diff Chips & Dual View Toggle */}
+        {(report.configDiffs.length > 0 || report.driverChanged || hasDual || sanitizedHolders.length > 0) && (
           <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-3 text-xs">
-            <span className="font-semibold text-muted-foreground mr-1">{t('compare.configDiffTitle')}</span>
+            {report.configDiffs.length > 0 && (
+              <span className="font-semibold text-muted-foreground mr-1">{t('compare.configDiffTitle')}</span>
+            )}
             {report.configDiffs.map((item) =>
               item.changes.map((chg, idx) => (
                 <span
@@ -540,6 +635,39 @@ export function CompareView({
                   to: report.b.driverName ?? report.b.driver ?? '',
                 })}
               </span>
+            )}
+            {sanitizedHolders.length > 0 && (
+              <span className="inline-flex items-center rounded-md border border-[var(--warning-border)] bg-[var(--warning-soft)] px-2 py-0.5 text-[0.75rem] text-[var(--warning)]">
+                {t('compare.sanitizedFavonius', { names: sanitizedNames })}
+              </span>
+            )}
+            {hasDual && (
+              <div className="ml-auto inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setMetricView('fixed')}
+                  className={cn(
+                    'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                    effectiveView === 'fixed'
+                      ? 'bg-card text-foreground shadow-2xs'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {t('compare.viewFixedDetail')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMetricView('best')}
+                  className={cn(
+                    'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                    effectiveView === 'best'
+                      ? 'bg-card text-foreground shadow-2xs'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {t('compare.viewBestDetail')}
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -751,7 +879,7 @@ export function CompareView({
           <h3 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
             {t('compare.curveTitle')}
           </h3>
-          {chart}
+          {activeChart}
         </Card>
       </div>
     </div>

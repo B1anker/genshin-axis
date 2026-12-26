@@ -4,8 +4,18 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
+import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
 import { formatConfigChange } from './CompareView'
+
+const signedPct = (v: number) => `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`
+
+const deltaTone = (v: number) =>
+  Math.abs(v) < 0.0005
+    ? 'border-border bg-muted text-muted-foreground'
+    : v > 0
+      ? 'border-[var(--positive)]/35 bg-[var(--positive-soft)] text-[var(--positive)]'
+      : 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
 
 function PendingChanges({ changes }: { changes: ConfigDiffItem[] }) {
   const t = useT()
@@ -30,6 +40,7 @@ function PendingChanges({ changes }: { changes: ConfigDiffItem[] }) {
 export function CompareBar({
   baseline,
   changes,
+  dualDiff = null,
   running,
   retesting,
   isStale,
@@ -42,6 +53,8 @@ export function CompareBar({
   baseline: CompareSnapshot | null
   /** Build changes since the baseline. */
   changes: ConfigDiffItem[]
+  /** Dual-metric percentages for a fresh result against `baseline`. */
+  dualDiff?: { fixedPct: number; bestPct: number; sameAsFixed: boolean } | null
   running: boolean
   retesting: boolean
   isStale: boolean
@@ -73,6 +86,28 @@ export function CompareBar({
                 {t('compare.baselineLabel')}
               </Badge>
               <strong className="tabular-nums text-sm text-foreground">{fmt(baseline.dps)} DPS</strong>
+              {!isStale && dualDiff && (
+                <div className="inline-flex flex-wrap items-center gap-1 tabular-nums">
+                  <span
+                    className={cn(
+                      'inline-flex items-center rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
+                      deltaTone(dualDiff.fixedPct),
+                    )}
+                  >
+                    {t('compare.barFixedTag', { pct: signedPct(dualDiff.fixedPct) })}
+                  </span>
+                  {!dualDiff.sameAsFixed && (
+                    <span
+                      className={cn(
+                        'inline-flex items-center rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
+                        deltaTone(dualDiff.bestPct),
+                      )}
+                    >
+                      {t('compare.barBestTag', { pct: signedPct(dualDiff.bestPct) })}
+                    </span>
+                  )}
+                </div>
+              )}
               <span className="truncate text-muted-foreground max-w-[20rem]" title={baseline.names}>
                 {baseline.names}
               </span>

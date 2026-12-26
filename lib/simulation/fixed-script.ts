@@ -1,6 +1,7 @@
+import { stripInactiveFavonius } from '../adaptive.ts'
 import { prepare, validateActionScript } from '../config.ts'
 import { simulateWith, type SimulationRunner, type SimulationRuntime } from './runtime.ts'
-import { randomSeed, seedAfter } from './seed.ts'
+import { deriveSearchSeed, seedAfter } from './seed.ts'
 import { summary } from './summary.ts'
 import { readWinningTimeline } from './timeline.ts'
 
@@ -28,12 +29,14 @@ export async function evaluateScriptWith(
   signal?: AbortSignal,
 ) {
   const { team, base } = prepare(input)
-  const safeScript = validateActionScript(
+  const validated = validateActionScript(
     script,
     team.map((c) => c.id),
   )
+  const { script: safeScript, removedFavonius } = stripInactiveFavonius(validated, team)
+  const sanitized = removedFavonius.length ? { removedFavonius } : undefined
   signal?.throwIfAborted()
-  const firstSeed = input.firstSeed ?? randomSeed()
+  const firstSeed = input.firstSeed ?? deriveSearchSeed(input)
   const config = base + safeScript + '\n'
   const data = summary(await simulateWith(runtime, run, 'batch', config, firstSeed))
   if (data.duration !== input.duration || data.iterations !== input.iterations || !Number.isFinite(data.dps))
@@ -65,7 +68,7 @@ export async function evaluateScriptWith(
     buildId: runtime.buildId,
     sourceVersion: runtime.sourceVersion,
     best,
-    ranking: [{ driver, title, order, dps: best.dps, sd: best.sd, kind: 'fixed' }],
+    ranking: [{ driver, title, order, dps: best.dps, sd: best.sd, kind: 'fixed', retested: false }],
     failed: [],
     config,
     sample,
@@ -74,9 +77,15 @@ export async function evaluateScriptWith(
     refined: 0,
     fixedScript: true,
     verified: Boolean(info.verified),
+    ...(sanitized ? { sanitized } : {}),
     optimization: {
       initialCount: 1,
       firstSeed,
+      evalSeed: String(firstSeed),
+      retested: false,
+      retestIterations: input.iterations,
+      retestCount: 0,
+      searchIterations: input.iterations,
       diagnostics: [],
       reserveGuard: false,
       adaptive: 0,
