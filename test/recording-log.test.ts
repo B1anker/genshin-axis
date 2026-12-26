@@ -259,6 +259,29 @@ describe('simulated panel', () => {
     assert.deepEqual(plain(runs[1].hits), plain(c6))
   })
 
+  test('a hit legible only in part before the panel vanished is not counted twice', () => {
+    const line = (k: number) => `${(k / 2).toFixed(2)}秒奥黛塔${1000 + k * 37}冰1单位`
+    const screen = (i: number, newest: number, spoil = false): RawFrame => ({
+      i,
+      pts: 5 + i / 10,
+      rows: Array.from({ length: 10 }, (_, r) => [
+        spoil && r === 0 ? `${(newest / 2).toFixed(2)}秒奥黛塔` : line(newest - r),
+        0.9,
+      ]),
+    })
+    const frames = [
+      ...[0, 1, 2, 3].map((i) => screen(i, 11)),
+      screen(4, 12, true),
+      ...[20, 21, 22, 23].map((i) => screen(i, 21)),
+    ]
+    const [run] = readLog(frames, known)
+    assert.deepEqual(
+      run.hits.map((h) => h.damage),
+      Array.from({ length: 20 }, (_, k) => 1000 + (k + 2) * 37),
+    )
+    assert.equal(run.gaps, 0)
+  })
+
   test('hits that scroll past unseen are reported', () => {
     const frames = film(c6, 7, { noise: 0, flash: 0 }).filter((f) => f.pts < 35 || f.pts > 48)
     const [run] = readLog(frames, known)

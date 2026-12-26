@@ -3,6 +3,7 @@
 
 Prints JSON lines: one "meta" object, then one "frame" object per decoded frame.
 "rows" holds the raw text of the 近期出伤顺序 rows, newest first, on sampled frames.
+"sums" holds the clock and the running total of each member above them.
 "hud" holds measurements of the party list and skill icons on every frame.
 Interpretation, voting and error checks happen in log.ts and hud.ts. Frames and
 pts follow the decoded stream, so variable frame rate recordings keep their real
@@ -14,7 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from statistics import median
+from statistics import median, mode
 import sys
 
 import av
@@ -23,6 +24,17 @@ import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 
 ROW = re.compile(r"^\d{1,3}[.:]?\d\d秒")
+# The recognizer merges thin repeated digits, 11110 comes out as 1110.
+# Reading the row stretched gets them back, but can also lose some of its own.
+ONES = re.compile(r"秒.*11")
+DAMAGE = re.compile(r"^(.*?秒)\D*(\d+)")
+STRETCH = 1.5
+STRETCH_READS = 3
+# The clock and the four running totals: center above the first row, half height
+# and width, in row heights.
+SUMS = [(-10.8, 0.85, 8.6)] + [(y, 0.62, 19.3) for y in (-9.3, -8.05, -6.79, -5.54)]
+# hud.ts counts in frames of about 1/30 s. A 60 fps recording uses every other frame.
+STEP = 0.025
 LOCATE_TRIES = 60
 LOCATE_VOTES = 5
 
@@ -103,11 +115,36 @@ def crop_rows(image, x, y, w, pitch, rows):
     return out
 
 
+class Panel:
+    """Read the log rows and the totals above them."""
+
+    def __init__(self, engine: RapidOCR):
+        self.engine = engine
+        # Stretched readings by plain reading. A row stays on screen for many
+        # samples, a few stretched readings of it are enough.
+        self.wide: dict[str, list[str]] = {}
+
+    def read(self, rows, sums):
+        texts, _ = self.engine.text_recognizer(rows + sums)
+        texts = [[text, round(float(score), 3)] for text, score in texts]
+        log, totals = texts[: len(rows)], texts[len(rows) :]
+        keys = {k: re.sub(r"[^\w.]", "", text) for k, (text, _) in enumerate(log) if ONES.search(text)}
+        again = [k for k, key in keys.items() if len(self.wide.get(key, [])) < STRETCH_READS]
+        if again:
+            wide = [cv2.resize(rows[k], None, fx=STRETCH, fy=1, interpolation=cv2.INTER_CUBIC) for k in again]
+            for k, (text, _) in zip(again, self.engine.text_recognizer(wide)[0]):
+                self.wide.setdefault(keys[k], []).append(re.sub(r"\s", "", text))
+        for k, key in keys.items():
+            text = mode(self.wide[key])
+            plain, stretched = DAMAGE.match(re.sub(r"\s", "", log[k][0])), DAMAGE.match(text)
+            if plain and stretched and plain[1] == stretched[1] and len(stretched[2]) > len(plain[2]):
+                log[k][0] = text
+        return log, totals
+
+
 class Hud:
     """Measure the PC keyboard HUD. Positions are for 2560 x 1440 and scale with height."""
 
-    # hud.ts counts in frames of about 1/30 s. A 60 fps recording uses every other frame.
-    STEP = 0.025
     # The party list moves up when a team shows more status icons. See find_party.
     KEYS = [(2497, 368), (2497, 489), (2497, 611), (2497, 733)]
     SKILL = (2265, 1323)
@@ -118,7 +155,6 @@ class Hud:
     def __init__(self, engine: RapidOCR, width: int, height: int):
         self.engine = engine
         self.count = 0
-        self.last = None
         self.scale = height / 1440
         self.shift = width - 2560 * self.scale
         yy, xx = np.mgrid[-60:60, -60:60]
@@ -169,11 +205,8 @@ class Hud:
         """Text of the four party rows. The active member's name sits further left."""
         return self.text([self.cut(image, 2150, y - 28, 2356, y + 18) for y in self.ys])
 
-    def wants(self, pts: float) -> bool:
-        return self.last is None or pts - self.last >= self.STEP
-
-    def measure(self, image, pts: float):
-        index, self.count, self.last = self.count, self.count + 1, pts
+    def measure(self, image):
+        index, self.count = self.count, self.count + 1
 
         def white(crop, level):
             return round(float((crop.min(axis=2) > level).mean()), 3)
@@ -256,27 +289,69 @@ def main() -> None:
             "fps": args.fps,
         }
         print(json.dumps(meta), flush=True)
-        due = None
+        x, y, w, pitch = panel
+        due = last = None
+        # Frames since the last sample. They are read too when the panel came or went
+        # in between, because a hit may be on screen for a frame or two only.
+        pending = []
+        shown = False
+        samples = 0
+        reader = Panel(engine)
+
+        def read(item, totals=True):
+            out, rows, sums = item
+            out["rows"], sums = reader.read(rows, sums if totals else [])
+            if sums:
+                out["sums"] = sums
+
+        def flush():
+            for out, _, _ in pending:
+                if "rows" in out or "hud" in out:
+                    print(json.dumps(out, ensure_ascii=False))
+            pending.clear()
+
         for index, frame in enumerate(box.decode(stream)):
             pts = frame.time
             if pts is None:
                 raise SystemExit(f"第 {index} 帧没有时间戳")
             sampled = args.fps <= 0 or due is None or pts >= due - 1e-6
-            measured = hud is not None and hud.wants(pts)
-            if not sampled and not measured:
+            dense = last is None or pts - last >= STEP
+            if not sampled and not dense:
                 continue
             image = frame.to_ndarray(format="bgr24")
             out = {"type": "frame", "i": index, "pts": round(pts, 6)}
+            if dense:
+                last = pts
+                if hud is not None:
+                    out["hud"] = hud.measure(image)
+            # Copies, or every slice would keep its whole frame in memory.
+            rows = [c.copy() for c in crop_rows(image, x, y, w, pitch, args.rows)]
+            sums = [
+                image[
+                    max(0, round(y + (at - half) * pitch)) : max(1, round(y + (at + half) * pitch)),
+                    max(0, round(x)) : round(x + wide * pitch),
+                ].copy()
+                for at, half, wide in SUMS
+            ]
+            pending.append((out, rows, sums))
             if sampled:
                 if args.fps > 0:
                     due = (pts if due is None or pts - due > 1 / args.fps else due) + 1 / args.fps
-                texts, _ = engine.text_recognizer(crop_rows(image, *panel, args.rows))
-                out["rows"] = [[text, round(float(score), 3)] for text, score in texts]
-            if measured:
-                out["hud"] = hud.measure(image, pts)
-            print(json.dumps(out, ensure_ascii=False))
+                # Totals stay on screen until the next hit, so every other sample will do.
+                read(pending[-1], samples % 2 == 0)
+                samples += 1
+                now = sum(bool(ROW.match(text.replace(" ", ""))) for text, _ in out["rows"]) >= 3
+                if now != shown:
+                    for item in pending[:-1]:
+                        read(item)
+                shown = now
+                flush()
             if index % 300 == 0:
                 say("已识别到 %.1f 秒" % pts)
+        # The recording may stop right after the last hit.
+        for item in pending:
+            read(item)
+        flush()
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ export interface RawFrame {
   i: number
   pts: number
   rows: [text: string, confidence: number][] // newest first
+  sums?: [text: string, confidence: number][] // clock and running totals, see totals.ts
 }
 export interface Row {
   time?: number
@@ -35,6 +36,8 @@ export interface Hit {
   units: number // 0: no aura applied according to the log
   reads: number // frames that agree with both the clock and the damage
   share: number // lower of the two vote shares, 0-1
+  timeShare: number
+  others: number[] // damages that lost the vote, most votes first
   first: Evidence | null
   last: Evidence | null
   flags: Flag[]
@@ -287,6 +290,12 @@ function toHit(slot: Slot, known: Map<string, string>): Hit {
     units: +(top(slot.units)?.[0] ?? 0),
     reads: agreeing.length,
     share: Math.min(time?.[1] ?? 0, body?.[1] ?? 0),
+    timeShare: time?.[1] ?? 0,
+    others: [...slot.body]
+      .sort((a, b) => b[1] - a[1])
+      .map(([key]) => key.split('|'))
+      .filter(([n, d]) => n === name && d !== damage)
+      .map(([, d]) => +d),
     first: evidence(agreeing[0]),
     last: evidence(agreeing.at(-1)),
     flags: [],
@@ -332,7 +341,9 @@ export function readLog(raw: RawFrame[], known: Map<string, string>): Run[] {
   let open: Run | undefined
   const start = () => runs.push((open = { hits: [], gaps: 0, tornFrames: 0, start: null }))
   const lastTime = () => open.hits.findLast((h) => h.time !== null)?.time ?? 0
-  const same = (a: Hit, b: Hit) => a.time === b.time && a.damage === b.damage && a.name === b.name
+  // One side may have been legible only in part before the panel vanished.
+  const same = (a: Hit, b: Hit) =>
+    a.time === b.time && (a.damage === null || b.damage === null || (a.damage === b.damage && a.name === b.name))
   for (const segment of segments) {
     let hits = segment.finish().map((slot) => toHit(slot, known))
     const from = hits.find((h) => h.time !== null)?.time
@@ -340,6 +351,9 @@ export function readLog(raw: RawFrame[], known: Map<string, string>): Run[] {
     else {
       // Rows still on screen from before the break are already in the list.
       const seen = hits.findLastIndex((h) => open.hits.slice(-10).some((o) => same(o, h)))
+      const partial = open.hits.at(-1)
+      if (partial?.damage === null && seen >= 0 && same(partial, hits[seen]))
+        open.hits[open.hits.length - 1] = hits[seen]
       if (seen >= 0) hits = hits.slice(seen + 1)
       else {
         hits[0].flags.push('after-gap')

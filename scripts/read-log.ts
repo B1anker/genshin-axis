@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { engineDir } from '../lib/node/axis.ts'
 import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame, type Run } from './recording/log.ts'
+import { readSums, reconcile } from './recording/totals.ts'
 import { castsTsv, fieldTsv, readHud, type Cast, type HudFrame } from './recording/hud.ts'
 import { attacksTsv, explain, fit, gearCheck, skillsTsv } from './recording/fit.ts'
 import { engine } from './recording/replay.ts'
@@ -229,6 +230,16 @@ async function main() {
   const run = runs[pick]
   if (!run) throw Error('--run 应为 1 到 ' + runs.length)
 
+  // The panel starts over with every attempt.
+  const until = runs[pick + 1]?.hits.find((h) => h.first)?.first.pts
+  const totals = reconcile(run, readSums(frames, known), until)
+  const onScreen = totals.shown.length && {
+    total: totals.shown.reduce((n, m) => n + m.total, 0),
+    sum: totals.shown.reduce((n, m) => n + m.sum, 0),
+  }
+  const agree = (c: { total: number; sum: number; hits: number }) =>
+    c.total >= c.sum && c.total - c.sum < Math.max(1, c.hits)
+  const allAgree = totals.shown.every(agree)
   const checks = [
     ...(total ? [{ name: '全队', total, ...checkTotal(run.hits, total) }] : []),
     ...actorTotals.map(([name, n]) => {
@@ -247,17 +258,30 @@ async function main() {
     writeFileSync(join(dir, 'field.tsv'), fieldTsv(field.stretches, run.start, complete(run)))
     writeFileSync(join(dir, 'casts.tsv'), castsTsv(field.casts, run.start))
   }
-  writeFileSync(join(dir, 'log.json'), JSON.stringify({ meta, run: pick + 1, checks, ...run, field }, null, 1) + '\n')
+  writeFileSync(
+    join(dir, 'log.json'),
+    JSON.stringify({ meta, run: pick + 1, checks, totals, ...run, field }, null, 1) + '\n',
+  )
 
   const flagged = run.hits.filter((h) => h.flags.length)
   const missing = run.hits.filter((h) => h.time === null || h.damage === null).length
   console.log(`\n采用第 ${pick + 1} 局。木桩 0 秒约在录像 ${run.start?.toFixed(2) ?? '?'} 秒`)
   for (const h of flagged)
     console.log(`待核对 ${describe(h)}，录像帧 ${h.first?.frame ?? '?'}：${h.flags.map((f) => reasons[f]).join('、')}`)
+  for (const f of totals.fixes) console.log(`按界面累计更正 ${f.time.toFixed(2)}秒 ${f.name} ${f.from} → ${f.to}`)
   if (missing) console.log(`有 ${missing} 击读数不全，没有写入 hits.tsv，见 log.json`)
   for (const c of checks)
     console.log(`${c.name}合计 ${c.sum}，界面 ${c.total}，差 ${c.diff}：${c.ok ? '相符' : '不符，有漏读或错读'}`)
-  if (!checks.length) console.log('未核对总伤。可用 --total 填入木桩显示的总伤')
+  if (onScreen) {
+    const diff = onScreen.total - onScreen.sum
+    console.log(`界面累计 ${onScreen.total}，读到 ${onScreen.sum}，差 ${diff}：${allAgree ? '相符' : '不符'}`)
+    for (const m of totals.shown)
+      if (!agree(m)) console.log(`  ${m.name} 累计 ${m.total}，读到 ${m.sum}，差 ${m.total - m.sum}`)
+    for (const h of totals.hidden)
+      console.log(
+        `  没读到的伤害：${h.name} 在 ${h.from.toFixed(2)} 到 ${h.to.toFixed(2)} 秒之间约 ${h.damage}，战报没有显示或没有读全`,
+      )
+  } else if (!checks.length) console.log('未核对总伤。没有读到界面累计，可用 --total 填入木桩显示的总伤')
   if (field?.stretches.length) printField(field, run.start)
   else if (field) console.log('\n没有认出队伍栏，未输出站场与施放。支持的界面见 docs/recording-log.md')
   if (replay) {
@@ -265,7 +289,7 @@ async function main() {
     else console.log('\n没有站场与施放，无法回放。未输出普攻和来源')
   }
   console.log('\n已写入 ' + dir)
-  if (checks.some((c) => !c.ok) || missing) process.exitCode = 2
+  if (checks.some((c) => !c.ok) || !allAgree || missing) process.exitCode = 2
 }
 
 if (import.meta.main)

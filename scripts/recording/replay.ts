@@ -8,6 +8,7 @@ import { parseSample } from '../../lib/sample.ts'
 import { simulateWith } from '../../lib/simulation/runtime.ts'
 import { parseImport } from '../../shared/team/importer.ts'
 import { initial } from '../../shared/team/settings.ts'
+import { verifiedRust } from '../rust-build.ts'
 import type { Simulate } from './fit.ts'
 
 export interface Team {
@@ -68,7 +69,9 @@ export function engine(file: string, enemyLevel?: number) {
   if (!existsSync(file))
     throw Error(`找不到队伍文件 ${file}。先在计算器里按录像填好配装，计算后导出 axis-team.txt，再把它的路径填给 --team`)
   const pick = loadTeam(readFileSync(file, 'utf8'), enemyLevel)
-  const runtime = verifyRuntime()
+  // Rust is the default engine and gets mechanics first.
+  verifiedRust() // also refuses a build older than the source
+  const runtime = verifyRuntime({ engine: 'rust' })
   const runner = nativeRunner(runtime)
   return (party: Parameters<PickTeam>[0]): Team & { simulate: Simulate } => {
     const team = pick(party)
@@ -77,7 +80,8 @@ export function engine(file: string, enemyLevel?: number) {
       ...team,
       async simulate(script, seconds) {
         const config = base.replace(/\bduration=\d+/, 'duration=' + seconds) + '\n' + script
-        const sample = parseSample(await simulateWith(runtime, runner, 'sample', config, 1))
+        // Rust logs hits in replay mode only.
+        const sample = parseSample(await simulateWith(runtime, runner, 'replay', config, 1))
         return {
           // Reactions are logged without an owner, except for blooms. Tags 17-29 are the engine's.
           hits: sample.hits.map((h) => ({
