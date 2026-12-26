@@ -6,6 +6,7 @@ export const ja: Messages = {
   'page.title.app': '原軸 · 原神チーム DPS 計算機',
   'page.title.video': '実機検証 · 原軸',
   'page.title.recording': '元動画検証 · 原軸',
+  'page.title.review': '録画チェック · 原軸',
 
   // Language switcher & theme
   'lang.label': '言語',
@@ -56,6 +57,7 @@ export const ja: Messages = {
   'nav.switchToWasm': 'ブラウザ WASM へ切替',
   'nav.videoAudit': '実機検証',
   'nav.recordingAudit': '元動画検証',
+  'nav.recordingReview': '録画チェック',
   'nav.help': '計算説明',
 
   // Party controls

@@ -1,9 +1,8 @@
-import type { IncomingMessage } from 'node:http'
 import { Invalid, prepare } from '../lib/config.ts'
 import type { ScriptRequest } from '../lib/simulation/fixed-script.ts'
 import { evaluateScript, search } from '../lib/node/engine.ts'
 import { createPanelCache } from '../lib/node/panel.ts'
-import { securityHeaders, type Exchange } from './http.ts'
+import { readBody, securityHeaders, type Exchange } from './http.ts'
 import type { ServerOptions } from './options.ts'
 
 interface Job {
@@ -15,17 +14,6 @@ interface Job {
   streams?: boolean
   /** Characters accepted in the body. */
   maxBody?: number
-}
-
-/** The body, or undefined once it exceeds the limit. */
-async function readBody(req: IncomingMessage, maxBody = 48000) {
-  let body = ''
-  req.setEncoding('utf8')
-  for await (const chunk of req) {
-    body += chunk
-    if (body.length > maxBody) return
-  }
-  return body
 }
 
 async function stream(job: Job, input: any, { res }: Exchange, signal: AbortSignal) {

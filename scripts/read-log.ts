@@ -2,13 +2,16 @@
 // casts.tsv from the party list and skill icons.
 // With --team, also attacks.tsv and skills.tsv from an engine replay.
 //   bun run read:log <video> [--total N] [--actor-total 名字=N] [--team file] [--out dir]
+// Corrections from the review page (review.json) are applied before the tables are
+// written. To redo the tables: bun run read:log <output folder>
 // Setup and limits: docs/recording-log.md
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, extname, join, resolve } from 'node:path'
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { engineDir } from '../lib/node/axis.ts'
+import { agrees, applyReview, parseReview, recount } from '../lib/recording/review.ts'
 import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame, type Run } from './recording/log.ts'
 import { readSums, reconcile } from './recording/totals.ts'
 import { castsTsv, fieldTsv, readHud, type Cast, type HudFrame } from './recording/hud.ts'
@@ -173,8 +176,32 @@ async function printFit(
       )
 }
 
+// Options worth keeping for the next time the tables are made.
+const kept = ['team', 'enemy-level', 'run', 'name', 'total', 'actor-total']
+function savedOptions(dir: string): Record<string, any> {
+  try {
+    const { options } = JSON.parse(readFileSync(join(dir, 'log.json'), 'utf8'))
+    return Object.fromEntries(kept.flatMap((k) => (options?.[k] ? [[k, options[k]]] : [])))
+  } catch {
+    return {}
+  }
+}
+function readEdits(file: string, run: number) {
+  if (!existsSync(file)) return []
+  let review: ReturnType<typeof parseReview> = null
+  try {
+    review = parseReview(JSON.parse(readFileSync(file, 'utf8')))
+  } catch {
+    /* reported below */
+  }
+  if (!review) throw Error(file + ' 已损坏。删掉它可以不带更正重新生成')
+  if (review.run === run) return review.edits
+  console.log(`review.json 是第 ${review.run} 局的更正，这次读第 ${run} 局，没有应用`)
+  return []
+}
+
 async function main() {
-  const { values, positionals } = parseArgs({
+  const { values: given, positionals } = parseArgs({
     allowPositionals: true,
     options: {
       out: { type: 'string' },
@@ -191,8 +218,12 @@ async function main() {
     },
   })
   const input = positionals[0]
-  if (positionals.length !== 1) throw Error('用法：bun run read:log <录像或 ocr.jsonl> [--total 总伤]')
+  if (positionals.length !== 1) throw Error('用法：bun run read:log <录像、ocr.jsonl 或已有的结果目录> [--total 总伤]')
   if (!existsSync(input)) throw Error('找不到文件 ' + input)
+  const folder = statSync(input).isDirectory()
+  if (folder && !existsSync(join(input, 'ocr.jsonl'))) throw Error(input + ' 里没有 ocr.jsonl，请填录像文件')
+  // Redoing a folder uses the options it was made with, unless given again.
+  const values = { ...(folder && !given['no-hud'] ? savedOptions(input) : {}), ...given }
   if (values.team && values['no-hud']) throw Error('--team 需要站场与施放，不能和 --no-hud 一起用')
   // Read the gear first: recognition takes minutes, and a bad path should not.
   const enemyLevel = values['enemy-level'] && amount(values['enemy-level'], '--enemy-level')
@@ -204,12 +235,15 @@ async function main() {
     return [name, amount(n, '--actor-total')] as const
   })
 
-  const saved = extname(input) === '.jsonl'
-  const dir = resolve(values.out ?? join(engineDir(), 'recordings', basename(input, extname(input))))
+  const saved = folder || extname(input) === '.jsonl'
+  const raw = folder ? join(input, 'ocr.jsonl') : input
+  // The frames of an earlier run belong to the folder they are in.
+  const home =
+    basename(raw) === 'ocr.jsonl' ? dirname(raw) : join(engineDir(), 'recordings', basename(input, extname(input)))
+  const dir = resolve(values.out ?? home)
   mkdirSync(dir, { recursive: true })
-  const raw = saved ? input : join(dir, 'ocr.jsonl')
   if (!saved)
-    await recognize(input, raw, [
+    await recognize(input, join(dir, 'ocr.jsonl'), [
       '--fps',
       values.fps,
       '--rows',
@@ -218,7 +252,7 @@ async function main() {
       ...(values['no-hud'] ? ['--no-hud'] : []),
     ])
 
-  const { meta, frames, hud } = parseFrames(readFileSync(raw, 'utf8'))
+  const { meta, frames, hud } = parseFrames(readFileSync(saved ? raw : join(dir, 'ocr.jsonl'), 'utf8'))
   const runs = readLog(frames, known)
   if (!runs.length) throw Error('没有读到任何命中。检查战报区域，或用 --roi 指定')
   runs.forEach((r, i) => {
@@ -227,45 +261,68 @@ async function main() {
   })
   const longest = runs.reduce((best, r, i) => (r.hits.length > runs[best].hits.length ? i : best), 0)
   const pick = values.run ? +values.run - 1 : longest
-  const run = runs[pick]
-  if (!run) throw Error('--run 应为 1 到 ' + runs.length)
+  const reading = runs[pick]
+  if (!reading) throw Error('--run 应为 1 到 ' + runs.length)
 
   // The panel starts over with every attempt.
   const until = runs[pick + 1]?.hits.find((h) => h.first)?.first.pts
-  const totals = reconcile(run, readSums(frames, known), until)
+  const readTotals = reconcile(reading, readSums(frames, known), until)
+  // Up to the last hit, so idling after the fight does not count as field time.
+  const lastHit = reading.hits.findLast((h) => h.time !== null)?.time
+  const readField =
+    hud.length && !values['no-hud'] && reading.start !== null && lastHit !== undefined
+      ? readHud(hud, known, reading.start, reading.start + lastHit)
+      : null
+  const check = (all: Hit[]) => [
+    ...(total ? [{ name: '全队', total, ...checkTotal(all, total) }] : []),
+    ...actorTotals.map(([name, n]) => {
+      const hits = all.filter((h) => h.name === name || h.id === name)
+      return { name, total: n, ...checkTotal(hits, n) }
+    }),
+  ]
+  // log.json keeps the readings as they were. Everything below uses the corrected ones.
+  const options = Object.fromEntries(
+    kept.flatMap((k) => (values[k] ? [[k, k === 'team' ? resolve(values.team) : values[k]]] : [])),
+  )
+  writeFileSync(
+    join(dir, 'log.json'),
+    JSON.stringify(
+      {
+        meta,
+        options,
+        run: pick + 1,
+        checks: check(reading.hits),
+        totals: readTotals,
+        ...reading,
+        field: readField,
+      },
+      null,
+      1,
+    ) + '\n',
+  )
+  const edits = readEdits(join(dir, 'review.json'), pick + 1)
+  const reviewed = applyReview({ ...reading, field: readField }, edits)
+  const run = { ...reading, hits: reviewed.hits }
+  const field = readField && { ...readField, casts: reviewed.casts }
+  const totals = recount(readTotals, reading.hits, run.hits)
   const onScreen = totals.shown.length && {
     total: totals.shown.reduce((n, m) => n + m.total, 0),
     sum: totals.shown.reduce((n, m) => n + m.sum, 0),
   }
-  const agree = (c: { total: number; sum: number; hits: number }) =>
-    c.total >= c.sum && c.total - c.sum < Math.max(1, c.hits)
-  const allAgree = totals.shown.every(agree)
-  const checks = [
-    ...(total ? [{ name: '全队', total, ...checkTotal(run.hits, total) }] : []),
-    ...actorTotals.map(([name, n]) => {
-      const hits = run.hits.filter((h) => h.name === name || h.id === name)
-      return { name, total: n, ...checkTotal(hits, n) }
-    }),
-  ]
+  const allAgree = totals.shown.every(agrees)
+  const checks = check(run.hits)
   writeFileSync(join(dir, 'hits.tsv'), hitsTsv(run))
-  // Up to the last hit, so idling after the fight does not count as field time.
-  const lastHit = run.hits.findLast((h) => h.time !== null)?.time
-  const field =
-    hud.length && !values['no-hud'] && run.start !== null && lastHit !== undefined
-      ? readHud(hud, known, run.start, run.start + lastHit)
-      : null
   if (field?.stretches.length) {
     writeFileSync(join(dir, 'field.tsv'), fieldTsv(field.stretches, run.start, complete(run)))
     writeFileSync(join(dir, 'casts.tsv'), castsTsv(field.casts, run.start))
   }
-  writeFileSync(
-    join(dir, 'log.json'),
-    JSON.stringify({ meta, run: pick + 1, checks, totals, ...run, field }, null, 1) + '\n',
-  )
 
   const flagged = run.hits.filter((h) => h.flags.length)
   const missing = run.hits.filter((h) => h.time === null || h.damage === null).length
   console.log(`\n采用第 ${pick + 1} 局。木桩 0 秒约在录像 ${run.start?.toFixed(2) ?? '?'} 秒`)
+  if (edits.length) console.log(`已应用复核页的 ${edits.length - reviewed.missed.length} 处更正`)
+  for (const e of reviewed.missed)
+    console.log(`有一处更正对不上现在的读数，没有应用：${JSON.stringify('key' in e ? e.key : e.to)}`)
   for (const h of flagged)
     console.log(`待核对 ${describe(h)}，录像帧 ${h.first?.frame ?? '?'}：${h.flags.map((f) => reasons[f]).join('、')}`)
   for (const f of totals.fixes) console.log(`按界面累计更正 ${f.time.toFixed(2)}秒 ${f.name} ${f.from} → ${f.to}`)
@@ -276,7 +333,7 @@ async function main() {
     const diff = onScreen.total - onScreen.sum
     console.log(`界面累计 ${onScreen.total}，读到 ${onScreen.sum}，差 ${diff}：${allAgree ? '相符' : '不符'}`)
     for (const m of totals.shown)
-      if (!agree(m)) console.log(`  ${m.name} 累计 ${m.total}，读到 ${m.sum}，差 ${m.total - m.sum}`)
+      if (!agrees(m)) console.log(`  ${m.name} 累计 ${m.total}，读到 ${m.sum}，差 ${m.total - m.sum}`)
     for (const h of totals.hidden)
       console.log(
         `  没读到的伤害：${h.name} 在 ${h.from.toFixed(2)} 到 ${h.to.toFixed(2)} 秒之间约 ${h.damage}，战报没有显示或没有读全`,
@@ -289,6 +346,10 @@ async function main() {
     else console.log('\n没有站场与施放，无法回放。未输出普攻和来源')
   }
   console.log('\n已写入 ' + dir)
+  const doubtful =
+    flagged.length + totals.hidden.length + (field?.casts.filter((c) => c.status === 'unsure').length ?? 0)
+  if (doubtful && dirname(dir) === resolve(engineDir(), 'recordings'))
+    console.log(`有 ${doubtful} 处待核对。运行 bun run start 后打开 http://127.0.0.1:4371/review.html 可以对着画面更正`)
   if (checks.some((c) => !c.ok) || !allAgree || missing) process.exitCode = 2
 }
 

@@ -105,6 +105,8 @@ bun start
 
 有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4` 读出每一击的时间、角色和伤害，并与画面上每名角色的累计伤害核对，同时列出每名角色的站场时间和战技、爆发的施放时间。加上 `--team 配装文件`（计算器导出的 `axis-team.txt`，或全角色的面板文本）还能推算每次普攻和重击，以及每一击来自哪个技能。需要另装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
 
+读完后在[录像复核](http://127.0.0.1:4371/review.html)逐条核对没把握的命中和施放。选中录像文件后，画面会跳到对应的一帧并放大战报，更正自动保存，也会马上反映到和界面累计的对比里。改完重新运行页面上给出的命令，几张表会按更正重新生成。录像只在浏览器里播放，不会上传。见[对着画面更正](docs/recording-log.md#对着画面更正)。
+
 页面展示仓库中已发布的历史结果。以下离线验证命令默认写入 `.engine/validation/`，使用 `--out <目录>` 可单独保存。命令不会覆盖用户配装、原片或已发布页面。参见[验证入口及已知差异](docs/engine/offline-validation.md)和[原生引擎验收](docs/engine/report.md)。
 
 [六命冰神 73.29 秒打桩](http://127.0.0.1:4371/recording.html)按两段本地原片还原 20 件圣遗物与 95 个动作。原轴 160 场均值从 422,027 升到 429,808 DPS，较实测 445,519 低 3.53%。253 击配对 250 击，原有 243 击的加权绝对误差由 2.70% 降至 2.48%。三击全暴 52 场均值 460,947。报告分开列出自然暴击、逐击复算、校时、改手法及交叉验证前的 38 场历史样本。用 `bun run validate:recording` 按[核验方法](examples/validation/recording/README.md)复跑，`bun run validate:cross` 重建[四队交叉验证](examples/validation/cross.md)，`bun run validate:gaps` 重建旧版时序实验。[载入录像配装](http://127.0.0.1:4371/?preset=recording)会进入 74 秒自动排轴，和核验页固定手法的计时不同。

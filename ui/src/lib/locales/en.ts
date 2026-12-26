@@ -6,6 +6,7 @@ export const en: Messages = {
   'page.title.app': 'Yuanzhou · Genshin Impact Team DPS Calculator',
   'page.title.video': 'Video Audit · Yuanzhou',
   'page.title.recording': 'Recording Audit · Yuanzhou',
+  'page.title.review': 'Recording Review · Yuanzhou',
 
   // Language switcher & theme
   'lang.label': 'Language',
@@ -56,6 +57,7 @@ export const en: Messages = {
   'nav.switchToWasm': 'Switch to Browser WASM',
   'nav.videoAudit': 'Video Audit',
   'nav.recordingAudit': 'Recording Audit',
+  'nav.recordingReview': 'Recording Review',
   'nav.help': 'Methodology',
 
   // Party controls
