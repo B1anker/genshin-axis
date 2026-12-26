@@ -1,6 +1,0 @@
-use: pipeline
-kind: artifact
-name: epochaladvent
-
-shortcuts:
-  - epochal

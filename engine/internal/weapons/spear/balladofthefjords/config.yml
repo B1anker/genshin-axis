@@ -1,7 +1,0 @@
-use: pipeline
-kind: weapon
-name: balladofthefjords
-
-shortcuts:
-  - ballad
-  - fjords

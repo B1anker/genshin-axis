@@ -1,4 +1,4 @@
-import supported from '../../engine/cmd/axis/capabilities.json' with { type: 'json' }
+import supported from './capabilities.json' with { type: 'json' }
 
 // Keep persistent keys independent of which controls this build exposes.
 const savedHexerei = new Set([

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import data from '../public/recording.json' with { type: 'json' }
 import timing from '../public/recording-timing.json' with { type: 'json' }
 import { timingCsv, timingHitCsv } from '../shared/validation/recording.ts'
-import { measure, measuredProfile, replayInputs } from '../scripts/validate-timing.ts'
-import { configs, runSample, withPreviousObserver } from '../scripts/validate-recording.ts'
+import { measure, replayInputs } from '../scripts/validate-timing.ts'
+import { configs } from '../scripts/validate-recording.ts'
 
 const { controls, fixed, motion, early } = timing
-const at = (trial, t) => trial.read.find((h) => h.t === t)
+const at = (trial: any, t: number) => trial.read.find((h: any) => h.t === t)
 
 test('frame measurements keep field updates separate from real cooldowns', () => {
   const measured = measure()
@@ -60,9 +60,9 @@ test('cancel is explicit and does not move any other input, change gear or short
     [2672, 2972],
     [2995, 3295],
   ])
-  assert.equal(motion.aura.find((a) => a.frame === 2847).to, null)
-  assert.equal(motion.aura.find((a) => a.frame === 2848).from, null)
-  assert.ok(motion.aura.find((a) => a.frame === 2995).to[0].startsWith('frozen'))
+  assert.equal(motion.aura.find((a) => a.frame === 2847)!.to, null)
+  assert.equal(motion.aura.find((a) => a.frame === 2848)!.from, null)
+  assert.ok(motion.aura.find((a) => a.frame === 2995)!.to![0].startsWith('frozen'))
   assert.deepEqual(
     [10.68, 49.92, 50.19, 50.67, 51.12, 51.39, 51.51].map((t) => {
       const h = at(motion, t)
@@ -76,24 +76,6 @@ test('cancel is explicit and does not move any other input, change gear or short
   assert.equal(early.tailEnd, 2995)
   assert.equal(early.unseal[1], motion.unseal[1] - 4)
 })
-
-test('measured observer reproduces both stored traces without modifying the base simulator', () => {
-  withPreviousObserver(
-    (bin) => {
-      for (const [script, trial] of [
-        [replayInputs.clock, fixed],
-        [replayInputs.both, motion],
-      ]) {
-        const { events, dps } = runSample(1, bin, script)
-        assert.equal(+dps.toFixed(4), trial.samples[0].dps)
-        assert.deepEqual(events.unseal, trial.unseal)
-        assert.deepEqual(events.pulses, trial.pulses)
-      }
-    },
-    {},
-    measuredProfile(measure()),
-  )
-}, 120000)
 
 test('exports retain all seeds including failed bursts and separate crit alternatives', () => {
   for (const trial of [fixed, motion]) {

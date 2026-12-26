@@ -1,4 +1,4 @@
-// Keys come from engine/internal/characters. A StatMod (e.g. Paramita) and
+// Keys come from rust/axis-kits. A StatMod (e.g. Paramita) and
 // a finite character status both expose their live duration in frames.
 const stance: Record<string, string> = {
   aratakiitto: 'itto-q',

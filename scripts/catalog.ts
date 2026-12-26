@@ -1,55 +1,64 @@
-import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
-import labels from '../engine/tools/catalog/zh.json' with { type: 'json' }
+import { readFileSync, writeFileSync } from 'node:fs'
+import labels from '../data/catalog-zh.json' with { type: 'json' }
+import monstersFile from '../rust/axis-data/data/monsters.json' with { type: 'json' }
 import { extraCharacters } from '../shared/team/roster.ts'
 
-// Ordered Chinese names pin the public ID list, including legacy save order.
-const tables = JSON.parse(
-  execFileSync('go', ['run', '-mod=readonly', './tools/catalog'], {
-    cwd: new URL('../engine/', import.meta.url),
-    env: { ...process.env, GOWORK: 'off' },
-    encoding: 'utf8',
-  }),
+const dataDir = new URL('../data/', import.meta.url)
+const readJson = (path: string) => JSON.parse(readFileSync(new URL(path, dataDir), 'utf8'))
+
+const charIndex = new Map<string, any>(
+  readJson('characters.json')
+    .filter((x: any) => x.inCatalog)
+    .map((x: any) => [x.catalogId, x]),
 )
-const elements = {
-  Fire: 'pyro',
-  Water: 'hydro',
-  Ice: 'cryo',
-  Electric: 'electro',
-  Grass: 'dendro',
-  Rock: 'geo',
-  Wind: 'anemo',
-  Physical: 'physical',
-}
+const weaponIndex = new Map<string, any>(
+  readJson('weapons.json')
+    .filter((x: any) => x.inCatalog)
+    .map((x: any) => [x.catalogId, x]),
+)
+const setIndex = new Map<string, any>(
+  readJson('artifacts.json')
+    .filter((x: any) => x.inCatalog)
+    .map((x: any) => [x.catalogId, x]),
+)
+const monsters = monstersFile.monsters as Record<string, { resist: Record<string, number> }>
+const resistOrder = ['pyro', 'hydro', 'cryo', 'electro', 'dendro', 'geo', 'anemo', 'physical'] as const
+
+// Ordered Chinese names pin the public ID list, including legacy save order.
 const catalog = Object.fromEntries(
   Object.entries(labels).map(([kind, names]) => {
     const items = Object.entries(names).map(([id, name]) => {
-      const row = tables[kind][id]
-      if (!row || !name || !/^[a-z0-9]+$/.test(id)) throw Error('目录缺失 ' + id)
-      const { weaponType, rarity, icon } = row
+      if (!name || !/^[a-z0-9]+$/.test(id)) throw Error('目录缺失 ' + id)
       switch (kind) {
         case 'characters': {
-          const element = elements[row.element]
+          const entry = charIndex.get(id)
+          if (!entry) throw Error('目录缺失 ' + id)
+          const detail = readJson('characters/' + entry.id + '.json')
+          const { weaponType, rarity, element } = detail
+          const icon = detail.icon?.name
           if (!element) throw Error('角色元素缺失 ' + id)
           return extraCharacters.includes(id)
             ? { id, name, weaponType, rarity, element, icon }
             : { id, name, weaponType, element, icon, rarity }
         }
-        case 'weapons':
-          return { id, name, weaponType, rarity }
-        case 'sets':
+        case 'weapons': {
+          const row = weaponIndex.get(id)
+          if (!row) throw Error('目录缺失 ' + id)
+          return { id, name, weaponType: row.weaponType, rarity: row.rarity }
+        }
+        case 'sets': {
+          if (!setIndex.has(id)) throw Error('目录缺失 ' + id)
           return { id, name }
-        case 'enemies':
+        }
+        case 'enemies': {
+          const row = monsters[id]
+          if (!row) throw Error('目录缺失 ' + id)
           return {
             id,
             name,
-            res: Object.fromEntries(
-              Object.entries(elements).map(([key, ele]) => [
-                ele,
-                Math.round(100 * (row.res[key.toLowerCase() + '_resist'] ?? 0)),
-              ]),
-            ),
+            res: Object.fromEntries(resistOrder.map((ele) => [ele, Math.round(100 * (row.resist[ele] ?? 0))])),
           }
+        }
         default:
           throw Error(kind)
       }

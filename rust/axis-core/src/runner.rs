@@ -659,6 +659,15 @@ impl Sim {
                     let count = self.chars[idx].sets.iter().find(|(k, _)| k == &path[2]).map(|(_, c)| *c).unwrap_or(0);
                     Ok(count as f64)
                 }
+                "infusion" => {
+                    if path.len() < 3 {
+                        return Err("bad character infusion condition".into());
+                    }
+                    let active = self.infusions[idx]
+                        .as_ref()
+                        .is_some_and(|x| x.key == path[2] && (x.expiry >= self.f as f64 || x.expiry <= -1.0));
+                    Ok(if active { 1.0 } else { 0.0 })
+                }
                 _ => {
                     // character-specific condition
                     let mut kit = self.chars[idx].kit.take();
@@ -809,7 +818,9 @@ impl Host for Sim {
     fn randnorm(&mut self) -> f64 {
         self.rng.norm_float64()
     }
-    fn print(&mut self, _s: &str) {}
+    fn print(&mut self, s: &str) {
+        self.log_new("user", -1, s.to_string());
+    }
     fn pick_up_crystallize(&mut self, element: &str) -> Result<bool, String> {
         if !matches!(element, "any" | "none" | "pyro" | "hydro" | "electro" | "cryo" | "dendro" | "anemo" | "geo" | "physical") {
             return Err(format!("invalid crystallize element {element}"));

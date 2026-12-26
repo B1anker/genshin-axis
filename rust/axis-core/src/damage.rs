@@ -614,6 +614,13 @@ impl Sim {
                                     src.extra = if self.chars[mav].cons >= 4 { 0.1 } else { 0.0 };
                                     src.factor = self.ivar(mav, "mav_a4_stacks") as f64 / 20.0;
                                 }
+                            } else if key == "starcallerswatch-buff" && column == DMG_P {
+                                if let Some(holder) = owner {
+                                    src.stacks = self.chars[holder].weapon_refine as f64;
+                                    src.rate = 0.07;
+                                    src.extra = 0.21;
+                                    src.factor = 1.0;
+                                }
                             }
                             list.push(src);
                         }
@@ -758,6 +765,9 @@ impl Sim {
                 }
             }
             if self.tracing {
+                if ae.info.trace_spin_start > 0 {
+                    self.log_w(evt, "combo", ae.info.trace_spin_start);
+                }
                 self.log_w(evt, "snapshot_frame", ae.snapshot.source_frame);
                 self.log_w(evt, "attempted_dur", ae.info.durability);
             }
@@ -964,9 +974,14 @@ impl Sim {
         if next <= en.last_particle_drop {
             return (0.0, Element::NoElement);
         }
-        let count = next - en.last_particle_drop;
+        let prev = en.last_particle_drop;
+        let count = next - prev;
         en.last_particle_drop = next;
-        (en.particle_drop_count * count as f64, en.particle_element)
+        let out = (en.particle_drop_count * count as f64, en.particle_element);
+        let l = self.log_new("energy", -1, "particle hp threshold triggered");
+        self.log_w(l, "last", prev);
+        self.log_w(l, "current", next);
+        out
     }
 
     pub fn enemy_calc(&mut self, e: usize, ae: &mut AttackEvent, grp_mult: f64, calc_idx: usize, log_idx: usize) -> (f64, bool) {
@@ -1314,17 +1329,19 @@ impl Sim {
             w(self, "dmg_if_crit_react", serde_json::json!(0.0));
             w(self, "avg_crit_dmg_react", serde_json::json!(0.0));
             w(self, "target", serde_json::json!(target_key));
-            w(self, "base_damage_mods", serde_json::json!(info.trace_base_mods));
-            let base_inputs: Vec<serde_json::Value> = info
-                .trace_base_inputs
-                .iter()
-                .map(|x| match x {
-                    Some(v) => v.to_value(),
-                    None => serde_json::Value::Null,
-                })
-                .collect();
-            w(self, "base_damage_inputs", serde_json::Value::Array(base_inputs));
-            self.log_crit_and_elevation(l, &snap, &info.trace_elevation);
+            if self.tracing {
+                w(self, "base_damage_mods", serde_json::json!(info.trace_base_mods));
+                let base_inputs: Vec<serde_json::Value> = info
+                    .trace_base_inputs
+                    .iter()
+                    .map(|x| match x {
+                        Some(v) => v.to_value(),
+                        None => serde_json::Value::Null,
+                    })
+                    .collect();
+                w(self, "base_damage_inputs", serde_json::Value::Array(base_inputs));
+                self.log_crit_and_elevation(l, &snap, &info.trace_elevation);
+            }
         }
         (damage, is_crit)
     }

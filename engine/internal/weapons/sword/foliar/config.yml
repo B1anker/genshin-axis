@@ -1,9 +1,0 @@
-use: pipeline
-kind: weapon
-name: lightoffoliarincision
-
-shortcuts:
-  - foliar
-  - foliarincision
-  - incision
-  - lofi

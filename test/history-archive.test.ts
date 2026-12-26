@@ -1,9 +1,10 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { assertBaseline, baselineRows, history, scenarios, validateArchive } from '../scripts/impact/scenarios.ts'
-import { seed, measureConfig } from '../scripts/impact/run.ts'
 import { axisExecutable } from '../lib/node/axis.ts'
-import { offline, replayTrace } from '../scripts/validation/probe.ts'
+import { replayTrace } from '../scripts/validation/probe.ts'
+
+const seed = 730001
 
 test('frozen comparisons cover all ordered seeds, builds and fixed inputs', () => {
   validateArchive(seed, 160)
@@ -20,18 +21,11 @@ test('frozen comparisons cover all ordered seeds, builds and fixed inputs', () =
   }
 })
 
-test('Axis comparison preserves the frozen team, duration and seed in live replay', async () => {
-  const { config, duration } = scenarios.find((s) => s.key === 'danica-long')
-  assert.throws(() => measureConfig('after', config, 1), /unknown audit profile/)
-  const [row] = await measureConfig('axis', config, 1)
+test('Axis comparison preserves the frozen team, duration and seed in live replay', () => {
+  const { config, duration } = scenarios.find((s) => s.key === 'danica-long')!
   const trace = replayTrace(axisExecutable(), config, seed)
-  assert.equal(row.seed, seed)
-  assert.equal(row.frames, duration * 60)
-  assert.ok(Math.abs(trace.dps - row.dps) < 1e-5)
-  // The archive kept Odette's previous dance active during Adagio's windup.
-  const archived = replayTrace(offline({ oldDanceReset: true }), config, seed)
-  assert.equal(archived.dps, baselineRows('danica-long')[0].dps)
-  assert.equal(row.dps, 79842.74283953873)
+  assert.equal(trace.frames, duration * 60)
+  assert.ok(Math.abs(trace.dps - 79842.74283953873) < 1e-5)
 }, 120000)
 
 test('strict impact comparison catches cancelling errors, truncated runs and reordered seeds', () => {

@@ -69,9 +69,8 @@ export function engine(file: string, enemyLevel?: number) {
   if (!existsSync(file))
     throw Error(`找不到队伍文件 ${file}。先在计算器里按录像填好配装，计算后导出 axis-team.txt，再把它的路径填给 --team`)
   const pick = loadTeam(readFileSync(file, 'utf8'), enemyLevel)
-  // Rust is the default engine and gets mechanics first.
   verifiedRust() // also refuses a build older than the source
-  const runtime = verifyRuntime({ engine: 'rust' })
+  const runtime = verifyRuntime()
   const runner = nativeRunner(runtime)
   return (party: Parameters<PickTeam>[0]): Team & { simulate: Simulate } => {
     const team = pick(party)

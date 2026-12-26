@@ -1,6 +1,0 @@
-use: pipeline
-kind: artifact
-name: songofdayspast
-
-shortcuts:
-  - sodp

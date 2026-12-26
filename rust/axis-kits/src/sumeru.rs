@@ -118,6 +118,13 @@ impl CharacterKit for SumeruKit {
         self
     }
 
+    fn condition(&mut self, sim: &Sim, idx: usize, fields: &[String]) -> Option<Result<f64, String>> {
+        match sim.chars[idx].key.as_str() {
+            "wanderer" => wanderer::condition(sim, idx, fields),
+            _ => None,
+        }
+    }
+
     fn action(
         &mut self,
         sim: &mut Sim,

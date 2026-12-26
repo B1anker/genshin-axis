@@ -1,15 +1,12 @@
 // Local two-clip audit. Simulate first. HUD amounts never affect input,
 // RNG, action timing, resource checks or the selection of the reference seed.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { resolve, join } from 'node:path'
+import { readFileSync } from 'node:fs'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import input from '../public/recording-team.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
 import { parseSample } from '../lib/sample.ts'
-import { axisExecutable, verifyRuntime } from '../lib/node/axis.ts'
-import { outputDir } from './validation/output.ts'
-import { offline, ablation, type Probe, type Observer } from './validation/probe.ts'
+import { verifyRuntime } from '../lib/node/axis.ts'
+import type { Observer } from './validation/probe.ts'
 import { traceVideo } from './validate-video.ts'
 import { abilityName } from '../shared/combat/ability-names.ts'
 import { reactions, elementNames } from '../shared/labels.ts'
@@ -498,52 +495,5 @@ export function assemble(before: any, strict: any, pulse: any, replay: any, lega
     calibrated: merge(pulse, actions),
     revised: merge(replay, revisedActions),
     legacy: legacy ? merge(legacy, actions) : undefined,
-  }
-}
-
-// The original recording experiments must remain reproducible even
-// when a measured timing graduates to the production roster.
-export function withPreviousObserver(
-  fn: any,
-  options: Record<string, any> = { precision: { honorTiming: false, applicationTimer: false, handoff: false } },
-  experiment?: Probe,
-) {
-  const probe =
-    options.timing === false
-      ? { oldTiming: true, oldICD: true, oldHonor: true, oldAnchor: true }
-      : ablation(options.precision ?? {})
-  return fn(
-    offline({
-      oldHorn: true,
-      oldPlume: true,
-      oldAnchorContact: true,
-      oldHonorHits: true,
-      oldHonorSwap: true,
-      ...probe,
-      ...experiment,
-    }),
-  )
-}
-
-export function audit(iterations = 160) {
-  const current = axisExecutable()
-  const before = withPreviousObserver((binary) => batch(iterations, binary), { timing: false })
-  const marks = new Map(before.rows.filter((r) => r.ordinal).map((r) => [r.ordinal, r.crit]))
-  const live = Object.values(configs).map((c) => batch(iterations, current, c, marks)) as [any, any, any]
-  const legacy = withPreviousObserver((binary) => batch(iterations, binary, configs.team, marks))
-  return assemble(before, ...live, legacy)
-}
-
-export function publish(data: any, outDir = outputDir()) {
-  mkdirSync(outDir, { recursive: true })
-  for (const [name, script] of Object.entries(configs)) writeFileSync(join(outDir, name + '.txt'), script)
-  writeFileSync(join(outDir, 'recording.json'), JSON.stringify(data) + '\n')
-}
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const data = audit()
-  publish(data)
-  for (const sample of [data.before, data.legacy, data, data.calibrated, data.revised]) {
-    const { mean, p10, p90, matchedDps, metrics, completeCount } = sample
-    console.log({ mean, p10, p90, matchedDps, metrics, completeCount })
   }
 }

@@ -1,7 +1,0 @@
-use: pipeline
-kind: artifact
-name: noblesseoblige
-
-shortcuts:
-  - 'no'
-  - noblesse

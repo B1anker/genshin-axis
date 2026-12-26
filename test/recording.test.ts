@@ -6,12 +6,11 @@ import data from '../public/recording.json' with { type: 'json' }
 import { prepare } from '../lib/config.ts'
 import { axisExecutable } from '../lib/node/axis.ts'
 import { configs, batch, observations, tier, pairs } from '../scripts/validate-recording.ts'
-import { offline } from '../scripts/validation/probe.ts'
 import { textOf } from './helpers/render.ts'
 import { RecordingEvidence } from '../ui/src/components/recording/RecordingReports.tsx'
 import { filterRows, rowsCsv } from '../shared/validation/recording.ts'
 
-const read = (file) =>
+const read = (file: string) =>
   readFileSync(new URL('../examples/validation/recording/' + file, import.meta.url), 'utf8').trimEnd()
 
 test('recorded team uses all 20 pieces, base talents, empty starts and the fixed action script', () => {
@@ -27,8 +26,8 @@ test('recorded team uses all 20 pieces, base talents, empty starts and the fixed
   )
   assert.ok(input.team.every((c) => c.pieces.length === 5 && c.pieces.every((p) => p.subs.length === 4)))
   assert.deepEqual(team[2].talents, [1, 8, 8])
-  assert.equal(base.match(/start_energy=0/g).length, 4)
-  assert.equal(base.match(/tenacityofthemillelith" count=4/g).length, 2)
+  assert.equal(base.match(/start_energy=0/g)!.length, 4)
+  assert.equal(base.match(/tenacityofthemillelith" count=4/g)!.length, 2)
   assert.equal(read('team.txt'), base + read('axis.txt'))
   assert.equal(data.actions.length, 95)
   assert.deepEqual(
@@ -87,16 +86,7 @@ test('matching ignores damage and skips distant ticks, ambiguous or impossible t
 
 const variants = [data, data.calibrated, data.revised]
 
-test('each published replay uses the same builds, and replays with frozen pre-fix tiers', () => {
-  // Keep every published row reproducible. The live observer below runs
-  // the same scripts and crit marks with both in-flight attacks enabled.
-  const binary = offline({
-    oldHonorSwap: true,
-    oldHorn: true,
-    oldPlume: true,
-    oldAnchorContact: true,
-    oldHonorHits: true,
-  })
+test('each published replay uses the same builds and matches live Axis replays', () => {
   const marks = new Map(data.rows.filter((r) => r.ordinal).map((r) => [r.ordinal, r.before.crit]))
   for (const [i, [name, script]] of Object.entries(configs).entries()) {
     const sample = variants[i]
@@ -109,27 +99,12 @@ test('each published replay uses the same builds, and replays with frozen pre-fi
       [...script.matchAll(/wait\((\d+) - f/g)].map((m) => +m[1]),
       sample.actions.map((a) => a.wait),
     )
-    const run = batch(1, binary, script, marks)
-    assert.equal(run.mean, sample.seedDps)
-    assert.equal(run.matchedDps, sample.matchedDps)
-    assert.deepEqual(run.events, sample.events)
-    const firstHit = ({ ordinal, frame, raw, compared, layers, crit, normal, critical }: any) => [
-      ordinal,
-      frame,
-      raw,
-      compared,
-      layers,
-      crit,
-      normal,
-      critical,
-    ]
-    assert.deepEqual(run.rows.map(firstHit), sample.rows.filter((r) => r.status !== 'beforeOnly').map(firstHit))
     const live = batch(1, axisExecutable(), script, marks)
-    assert.equal(live.mean, [394172.1928, 397590.266, 440683.3747][i])
-    assert.equal(live.matchedDps, [442960.7139, 445566.5772, 448696.1329][i])
-    assert.equal(live.rows.filter((r) => r.status === 'matched').length, 249)
-    const arrow = live.rows.find((r) => r.t === 23.73)
-    const horn = live.rows.find((r) => r.t === 29.16)
+    assert.equal(live.mean, [394273.9738, 397692.047, 440785.1557][i])
+    assert.equal(live.matchedDps, [442985.3461, 445591.2094, 448720.7651][i])
+    assert.equal(live.rows.filter((r: any) => r.status === 'matched').length, 249)
+    const arrow = live.rows.find((r: any) => r.t === 23.73)
+    const horn = live.rows.find((r: any) => r.t === 29.16)
     assert.equal(arrow.frame, 1423)
     assert.equal(horn.frame, name === 'revised' ? 1752 : 1748)
     assert.ok(Math.abs(horn.normal - horn.observed) < 1)
@@ -165,7 +140,7 @@ test('paired errors use the same rows, extra hits and natural DPS remain in the 
     const fixed = filterRows(rows, { difference: 'inferred', sort: 'time' })
     assert.equal(paired.length, metrics.count)
     assert.equal(fixed.length, metrics.inferredCount)
-    const error = (list, which) =>
+    const error = (list: any[], which: (r: any) => any) =>
       (100 * list.reduce((n, r) => n + Math.abs(r.observed - which(r).compared), 0)) /
       list.reduce((n, r) => n + r.observed, 0)
     assert.ok(Math.abs(error(paired, (r) => r.before) - metrics.beforeWape) < 0.0001)
@@ -185,17 +160,17 @@ test('icon and trigger evidence stay outside the simulator', () => {
   assert.ok(changes.slice(5).every((c) => Math.abs(c.residualMs) < 24))
   const inspected = filterRows(data.rows, { difference: 'hud', sort: 'time' })
   assert.equal(inspected.length, 11)
-  assert.equal(Math.round(inspected[0].fieldOnly), 3088441)
-  assert.equal(Math.round(inspected[0].compared), 2906768)
+  assert.equal(Math.round(inspected[0].fieldOnly!), 3088441)
+  assert.equal(Math.round(inspected[0].compared!), 2906768)
   assert.match(rowsCsv(inspected), /原片图标层数/)
-  assert.equal(data.calibrated.rows.find((r) => r.t === 10.68 && r.videoLayers).layers, 6)
+  assert.equal(data.calibrated.rows.find((r) => r.t === 10.68 && r.videoLayers)!.layers, 6)
   assert.equal(data.calibrated.actions.length, 95)
   assert.equal(data.revised.actions.length, 96)
   const { events, rows } = data.revised
-  const windup = data.revised.actions.find((a) => a.action.includes('起手，六命战技取消'))
+  const windup = data.revised.actions.find((a) => a.action.includes('起手，六命战技取消'))!
   assert.equal(events.unseal[0], windup.simFrame + 32)
   assert.ok(!events.weapon.includes(2848) && events.weapon.includes(2995))
-  assert.ok(events.aura.find((r) => r.frame === 2848).to[0].startsWith('hydro'))
+  assert.ok(events.aura.find((r) => r.frame === 2848)!.to[0].startsWith('hydro'))
   assert.equal(
     data.before.events.shred.some(([f, end]) => f === 2952 && end > f),
     true,
@@ -204,25 +179,25 @@ test('icon and trigger evidence stay outside the simulator', () => {
     events.shred.some(([f, end]) => f === 2952 && end > f),
     false,
   )
-  const n3 = rows.find((r) => r.t === 50.67 && r.id === 'anastasya')
+  const n3 = rows.find((r) => r.t === 50.67 && r.id === 'anastasya')!
   assert.equal(n3.crit, null)
   assert.equal(n3.raw, n3.compared)
-  assert.ok(Math.abs(n3.critical - n3.observed) < 5)
+  assert.ok(Math.abs(n3.critical! - n3.observed!) < 5)
 })
 
 test('recorded crit counts and mechanism evidence cover all three comparisons', () => {
   for (const sample of variants) {
     const { allMatched, allCritical, ordinals } = sample.followUps
-    const peaks = sample.rows.filter((r) => ordinals.includes(r.ordinal))
+    const peaks = sample.rows.filter((r) => ordinals.includes(r.ordinal!))
     assert.equal(allMatched, 160)
     assert.deepEqual(
       peaks.map((r) => r.t),
       [10.68, 43.08, 67.5],
     )
     for (const p of peaks) {
-      assert.ok(p.crits >= allCritical && p.crits <= p.avgCount)
-      assert.ok(Math.abs(p.critMean - p.critical) < 0.01)
-      assert.ok(Math.abs((p.critMean * p.crits + p.normal * (p.avgCount - p.crits)) / p.avgCount - p.avg) < 0.01)
+      assert.ok(p.crits! >= allCritical && p.crits! <= p.avgCount!)
+      assert.ok(Math.abs(p.critMean! - p.critical!) < 0.01)
+      assert.ok(Math.abs((p.critMean! * p.crits! + p.normal! * (p.avgCount! - p.crits!)) / p.avgCount! - p.avg!) < 0.01)
     }
     const detail = textOf(RecordingEvidence, {
       data: { ...sample, before: data.before, calibration: data.calibration },

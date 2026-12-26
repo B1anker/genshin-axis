@@ -736,6 +736,17 @@ pub fn action_stam(
     None
 }
 
+pub fn condition(sim: &Sim, idx: usize, fields: &[String]) -> Option<Result<f64, String>> {
+    match fields[0].as_str() {
+        "skydweller-points" => Some(Ok(if sim.mod_active(idx, SKILL_KEY) {
+            sim.ivar(idx, "wanderer_points") as f64
+        } else {
+            0.0
+        })),
+        _ => None,
+    }
+}
+
 pub fn init(sim: &mut Sim, idx: usize) {
     sim.set_var(idx, "wanderer_max_points", 100.0);
     sim.set_var(idx, "wanderer_a4_prob", 0.16);

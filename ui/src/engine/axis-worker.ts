@@ -2,17 +2,10 @@ import { evaluateScriptWith } from '@lib/simulation/fixed-script.ts'
 import { initialPanelWith } from '@lib/simulation/panel.ts'
 import { searchWith } from '@lib/simulation/search.ts'
 import type { SimulationRunner, WasmRuntime } from '@lib/simulation/runtime.ts'
-import { compileTeam } from './wasm-parts.ts'
 import formulas from '@lib/active-formulas.ts'
-import capabilities from '../../../engine/cmd/axis/capabilities.json' with { type: 'json' }
+import capabilities from '@shared/team/capabilities.json' with { type: 'json' }
 import { getLocale, translate } from '../lib/i18n/core'
 import '../lib/locales/audit'
-
-declare const Go: new () => {
-  importObject: WebAssembly.Imports
-  run(instance: WebAssembly.Instance): Promise<void>
-}
-declare function axisRun(mode: string, config?: string, seed?: string): string
 
 interface RustAxisExports {
   memory: WebAssembly.Memory
@@ -24,8 +17,7 @@ interface RustAxisExports {
   axis_result_free(): void
 }
 
-let invokeWasm: (mode: string, config?: string, seed?: string) => string = (mode, config, seed) =>
-  axisRun(mode, config, seed)
+let invokeWasm: (mode: string, config?: string, seed?: string) => string
 
 function bindRustWasm(instance: WebAssembly.Instance) {
   const ex = instance.exports as unknown as RustAxisExports
@@ -51,46 +43,17 @@ function bindRustWasm(instance: WebAssembly.Instance) {
   }
 }
 
-async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Module) {
-  if (runtime.abi === 'rust') {
-    let module = compiled
-    if (!module) {
-      const response = await fetch('/axis-rust-' + runtime.buildId + '.wasm')
-      if (!response.ok) throw Error(translate(getLocale(), 'engine.worker.rebuildRustWasm'))
-      const [m, snapshot] = await Promise.all([WebAssembly.compileStreaming(response), import('@lib/formula-data.ts')])
-      Object.assign(formulas, snapshot.default)
-      module = m
-    }
-    const instance = await WebAssembly.instantiate(module, {})
-    bindRustWasm(instance)
-    const info = JSON.parse(invokeWasm('version'))
-    if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
-      throw Error(translate(getLocale(), 'engine.worker.versionMismatch'))
-    }
-    return module
-  }
-  const glue = '/wasm_exec-' + runtime.glueId + '.mjs'
-  async function compile() {
-    if (compiled) return compiled
-    if (runtime.split) return compileTeam(runtime, input, formulas)
-    const response = await fetch('/axis-' + runtime.buildId + '.wasm')
+async function load(runtime: WasmRuntime, compiled?: WebAssembly.Module) {
+  let module = compiled
+  if (!module) {
+    const response = await fetch('/axis-rust-' + runtime.buildId + '.wasm')
     if (!response.ok) throw Error(translate(getLocale(), 'engine.worker.rebuildWasm'))
-    const [module, snapshot] = await Promise.all([
-      WebAssembly.compileStreaming(response),
-      import('@lib/formula-data.ts'),
-    ])
+    const [m, snapshot] = await Promise.all([WebAssembly.compileStreaming(response), import('@lib/formula-data.ts')])
     Object.assign(formulas, snapshot.default)
-    return module
+    module = m
   }
-  const [module] = await Promise.all([compile(), import(/* @vite-ignore */ glue)])
-  const go = new Go()
-  const instance = await WebAssembly.instantiate(module, go.importObject)
-  // Go registers axisRun synchronously and keeps its event loop alive.
-  go.run(instance).then(
-    () => postMessage({ fatal: translate(getLocale(), 'engine.worker.exited') }),
-    (err) => postMessage({ fatal: err.message }),
-  )
-  invokeWasm = (mode, config, seed) => axisRun(mode, config, seed)
+  const instance = await WebAssembly.instantiate(module, {})
+  bindRustWasm(instance)
   const info = JSON.parse(invokeWasm('version'))
   if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
     throw Error(translate(getLocale(), 'engine.worker.versionMismatch'))
@@ -107,7 +70,7 @@ const run: SimulationRunner = async (mode, config, seed) => {
 }
 
 // Each runner gets one candidate at a time from the shared optimizer. Share
-// compiled code, but keep Go heaps independent and release them after search.
+// compiled code, but keep WASM linear memories independent and release them after search.
 function batchRunner(w: Worker, runtime: WasmRuntime, module: WebAssembly.Module): SimulationRunner {
   let disabled = false
   return async (mode, config, seed) => {
@@ -137,7 +100,6 @@ function batchRunner(w: Worker, runtime: WasmRuntime, module: WebAssembly.Module
 async function search(runtime: WasmRuntime, module: WebAssembly.Module, input: any, id: number) {
   const runners = [run]
   const helpers: Worker[] = []
-  // Small jobs cost less than starting more Go runtimes.
   const cores = navigator.hardwareConcurrency || 1
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
   const parallel = typeof Worker !== 'undefined' && cores >= 4 && (!memory || memory >= 4)
@@ -172,14 +134,14 @@ let ready: Promise<WebAssembly.Module>
 self.onmessage = async ({ data: { id, runtime, job, input, module } }) => {
   let compiled: WebAssembly.Module
   try {
-    compiled = await (ready ??= load(runtime, input, module))
-  } catch (err) {
+    compiled = await (ready ??= load(runtime, module))
+  } catch (err: any) {
     postMessage({ fatal: translate(getLocale(), 'engine.worker.loadFailed', { message: err.message }) })
     return
   }
   try {
     postMessage({ id, result: await jobs[job](runtime, input, compiled, id) })
-  } catch (err) {
+  } catch (err: any) {
     postMessage({ id, error: err.message })
   }
 }

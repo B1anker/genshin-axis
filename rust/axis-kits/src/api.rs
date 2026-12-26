@@ -94,7 +94,7 @@ pub fn run_batch(cfg: &Config, config: &str, seed: u64) -> Result<Value, String>
 pub fn run_mode(mode: &str, config: &str, seed: u64) -> Result<String, String> {
     if mode == "version" {
         let capabilities: Value =
-            serde_json::from_str(include_str!("../../../engine/cmd/axis/capabilities.json"))
+            serde_json::from_str(include_str!("../../../shared/team/capabilities.json"))
                 .map_err(|e| e.to_string())?;
         let v = json!({"version": version_string(), "capabilities": capabilities});
         return serde_json::to_string(&v).map_err(|e| e.to_string());

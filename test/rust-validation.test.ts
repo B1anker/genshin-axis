@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { axisExecutable, rustAxisExecutable } from '../lib/node/axis.ts'
+import { axisExecutable } from '../lib/node/axis.ts'
 import { compareCombat, compareHitLogs, replay, replayError } from '../scripts/rust-replay.ts'
 import { checkRust, rustWasm } from '../scripts/rust-validation.ts'
 
@@ -10,14 +10,7 @@ const config = fixture('charlotte-c0')
 const wasm = rustWasm()
 const seed = 1
 
-async function matchingClis(input: string) {
-  const [go, native] = await Promise.all(
-    [axisExecutable(), rustAxisExecutable()].map((bin) => replay(bin, input, seed)),
-  )
-  if (go.kind === 'ok' && native.kind === 'ok') expect(compareCombat(go.trace, native.trace)).toBeUndefined()
-  else expect(native).toEqual(go)
-  return native
-}
+const nativeReplay = (input: string) => replay(axisExecutable(), input, seed)
 
 // Keep the real ABI and parser. Corrupt one field only after each fresh WASM replay.
 function changing(mutate: (trace: any) => void): typeof wasm {
@@ -34,7 +27,7 @@ const changeTalent = (trace: any) => {
 }
 
 test('matching CLI replays still require the same WASM seed, hits and valid calculations', async () => {
-  const native = await matchingClis(config)
+  const native = await nativeReplay(config)
   if (native.kind !== 'ok') throw Error(native.reason)
   checkRust(wasm, config, seed, native)
   const verify = (mutate: (trace: any) => void) => () => checkRust(changing(mutate), config, seed, native)
@@ -47,7 +40,7 @@ test('matching CLI replays still require the same WASM seed, hits and valid calc
 test('matching CLI rejections still require WASM to reject for the same supported reason', async () => {
   const jump = fixture('fuzz/fuzz-0086')
   const charge = fixture('fuzz/fuzz-5k-0311')
-  const [valid, rejected, other] = await Promise.all([config, jump, charge].map(matchingClis))
+  const [valid, rejected, other] = await Promise.all([config, jump, charge].map(nativeReplay))
   expect(valid.kind).toBe('ok')
   if (rejected.kind !== 'rejected') throw Error('expected the jump to be rejected')
   expect(other.kind).toBe('rejected')
@@ -63,7 +56,7 @@ test('matching CLI rejections still require WASM to reject for the same supporte
 })
 
 test('identical Rust regressions must fail formula and total checks even when the targets agree', async () => {
-  const native = await matchingClis(config)
+  const native = await nativeReplay(config)
   if (native.kind !== 'ok') throw Error(native.reason)
   const verify = (mutate: (trace: any) => void, message: string) => {
     const corrupted = structuredClone(native)

@@ -19,7 +19,7 @@ export function createAppServer(options: ServerOptions = {}, host = defaultHost,
     ...enkaRoutes(),
     ...validationRoutes,
     ...recordings.pages,
-    ...catalogRoutes(options),
+    ...catalogRoutes(),
     // Last: any other file name is looked up in public/.
     ...staticRoutes,
   ]

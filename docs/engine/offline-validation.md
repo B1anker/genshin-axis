@@ -1,6 +1,8 @@
-# M7 离线验证与历史数据
+# M7 离线验证与历史数据（历史归档）
 
-在项目根目录运行 `bun run build:engine`。逐击回归和奥黛塔时序对照还需运行 `bun run build:rust`。默认写入 `.engine/validation/`，也可用 `--out <目录>` 单独保存一次结果。仓库中的录像、配装和已发布报告保留原样。测试不依赖任何旧程序或旧引擎目录。
+> **归档说明**：除常规实机逐击回归 `bun run validate:field` 已全面运行在 Rust 引擎上之外，下表其余依赖旧 Go `axis_audit` 编译标签的离线历史消融与判暴重算脚本已随 Go 引擎一同下线；其对应的生成报告与静态数据（`public/recording*.json`、`examples/validation/**`、`examples/mechanics.json`）作为冻结历史归档保留在仓库中，由 `bun test` 持续校验摘要、计数与当前 Rust 引擎对照点。
+
+在项目根目录运行 `bun run build:rust` 后可执行 `bun run validate:field`，默认写入 `.engine/validation/`，也可用 `--out <目录>` 单独保存一次结果。仓库中的录像、配装和已发布报告保留原样。
 
 | 命令 | 主要输出 | 复核对象 |
 | --- | --- | --- |

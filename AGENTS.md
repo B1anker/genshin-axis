@@ -1,6 +1,6 @@
 # 在 genshin-axis 上工作
 
-原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责排轴与回放分析，`shared/` 是界面和模拟共用的队伍、配装与战斗规则，`rust/` 是 Rust 引擎（默认），`engine/` 是 Go 引擎，用来核对 Rust 的结果。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [docs/engine/README.md](docs/engine/README.md) 与 [rust/README.md](rust/README.md)。
+原轴是原神配队 DPS 计算器：`ui/`（React + Vite）和 `server.ts` 提供页面与接口，`lib/` 负责排轴与回放分析，`shared/` 是界面和模拟共用的队伍、配装与战斗规则，`rust/` 是战斗模拟引擎（原生 CLI 与浏览器 WASM）。动手前先读 [README.md](README.md) 了解运行方式和用户可见行为；引擎相关内容见 [rust/README.md](rust/README.md) 与历史基线记录 [docs/engine/README.md](docs/engine/README.md)。
 
 ## 代码放在哪里
 
@@ -15,7 +15,7 @@
 
 ## 提交前检查
 
-- 环境：Bun 1.4.5（与 CI 一致，最低 1.2）、Go 1.27.0、Rust stable（含 `wasm32-unknown-unknown` 目标）。
+- 环境：Bun 1.4.5（与 CI 一致，最低 1.2）、Rust stable（含 `wasm32-unknown-unknown` 目标）。
 - 在新的 worktree 中先运行 `bun install --frozen-lockfile` 和 `bun run setup`（生成 `.engine/` 与前端产物）。
 - pre-commit 钩子（`.githooks/pre-commit`）会运行 `bun run format:check` 和 `bun run lint`，不要用 `--no-verify` 绕过。
 - 与 `.github/workflows/ci.yml` 保持一致，提交前本地运行：
@@ -23,8 +23,7 @@
   - `bun run lint`
   - `bun run format:check`
   - `bun test`
-- 涉及 Go 引擎时运行 `cd engine && go test ./pkg/agg ./pkg/core/player/character ./pkg/gcs/eval ./pkg/simulation ./cmd/axis`。
-- 涉及 Rust 引擎时运行 `cargo test --locked --manifest-path rust/Cargo.toml --workspace`、`bun run build:rust` 和 `bun run validate:field`；必要时再跑 `bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2 --compare-go` 和 `bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --out <目录>`。
+- 涉及 Rust 引擎时运行 `cargo test --locked --manifest-path rust/Cargo.toml --workspace`、`bun run build:wasm` 和 `bun run validate:field`；必要时再跑 `bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2` 和 `bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --out <目录>`。
 - 修复 bug 或新增机制时在 `test/` 补充对应的回归测试，用 `bun test` 运行。
 - GitHub Actions 已开启，PR 上会跑 CI。不要关闭或绕过 CI，也不要在 PR 里漏写没跑的检查。
 
@@ -38,7 +37,7 @@
 
 ## 文档同步
 
-用户可见的行为、命令、配装、机制或术语变化时，更新 `README.md`；引擎改动同步更新 `docs/engine/` 与 `rust/README.md` 中相关文档。
+用户可见的行为、命令、配装、机制或术语变化时，更新 `README.md`；引擎改动同步更新 `rust/README.md` 与 `docs/engine/` 中相关文档。
 
 ## 分支、提交与 PR
 

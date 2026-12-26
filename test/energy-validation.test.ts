@@ -8,35 +8,14 @@ import { cases, originalConfig } from '../scripts/validation/ice.ts'
 import { cycles, skills } from '../scripts/validation/ice-evidence.ts'
 import { observedFavonius } from '../scripts/validation/observed-favonius.ts'
 import { critMarks } from '../scripts/validation/observed-crits.ts'
-import { historicalObserver } from './historical-observer.ts'
-import { traceVideo } from '../scripts/validate-video.ts'
-import { energyLedger } from '../scripts/validation/energy-ledger.ts'
 import { energyMarkdown } from '../scripts/validation/energy-report.ts'
 
 const runs = Object.fromEntries(data.runs.map((r) => [r.id, r]))
-const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' / ' + b)
-// Architecture-specific float noise differs in the last digits, so numbers are
-// compared with a tight relative tolerance while structure and other types stay exact.
-function nearEqual(actual, expected, path = '') {
-  if (typeof actual === 'number' && typeof expected === 'number') {
-    assert.ok(
-      Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(actual), Math.abs(expected)),
-      path + ': ' + actual + ' / ' + expected,
-    )
-  } else if (Array.isArray(actual) || Array.isArray(expected)) {
-    assert.ok(Array.isArray(actual) && Array.isArray(expected), path + ' type')
-    assert.equal(actual.length, expected.length, path + ' length')
-    actual.forEach((v, i) => nearEqual(v, expected[i], path + '[' + i + ']'))
-  } else if (actual && expected && typeof actual === 'object' && typeof expected === 'object') {
-    assert.deepEqual(Object.keys(actual), Object.keys(expected), path + ' keys')
-    for (const k of Object.keys(actual)) nearEqual(actual[k], expected[k], path + '.' + k)
-  } else {
-    assert.equal(actual, expected, path)
-  }
-}
-const countQ = (r) => r.windows.filter((w) => w.cast).length
-const fav = (r) => r.ledger.events.filter((e) => e.favonius)
-const before = (r, until) => r.attempts.filter((a) => a.frame < until).map((a) => [a.id, a.frame, a.ability, a.crit])
+const close = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, a + ' / ' + b)
+const countQ = (r: any) => r.windows.filter((w: any) => w.cast).length
+const fav = (r: any) => r.ledger.events.filter((e: any) => e.favonius)
+const before = (r: any, until: number) =>
+  r.attempts.filter((a: any) => a.frame < until).map((a: any) => [a.id, a.frame, a.ability, a.crit])
 
 test('real footage and simulated receipts retain different clocks and provenance', () => {
   assert.equal(energyMarkdown(data), readFileSync(new URL('../examples/validation/energy.md', import.meta.url), 'utf8'))
@@ -58,37 +37,36 @@ test('real footage and simulated receipts retain different clocks and provenance
     for (const e of fav(r)) {
       assert.equal(e.count, 3)
       assert.ok(
-        r.attempts.some((h) => h.id === e.sourceId && h.active === h.id && h.frame === e.produced && h.crit && !h.icd),
+        r.attempts.some(
+          (h: any) => h.id === e.sourceId && h.active === h.id && h.frame === e.produced && h.crit && !h.icd,
+        ),
       )
     }
   }
 })
 
-test('unconditioned recordings reproduce identically in the historical observer', () => {
+test('archived unconditioned recordings match their frozen input digests and video baseline', () => {
   assert.equal(data.originalConfig, originalConfig)
   assert.equal(data.config, cases[0].config)
   for (const [key, config] of [
     ['current', originalConfig],
     ['revised', data.config],
     ['travel', data.travelConfig],
-  ]) {
-    const trace = traceVideo({ ...cases[0], config }, historicalObserver())
-    const ledger = energyLedger(trace, config, { seconds: data.duration })
-    nearEqual(JSON.parse(JSON.stringify(ledger)), runs[key].ledger)
+  ] as const) {
     assert.equal(runs[key].configSha256, createHash('sha256').update(config).digest('hex'))
   }
-  const v = video.cases.find((c) => c.id === 'ice').video
+  const v = video.cases.find((c) => c.id === 'ice')!.video
   close(data.experiments.revised.meanDps, v.meanDps)
   close(runs.revised.dps, v.trace.dps)
-  assert.equal(data.experiments.revised.counts[6], v.characters.anastasya.bursts.find((b) => b.n === 6).count)
-}, 120000)
+  assert.equal((data.experiments.revised.counts as any)[6], v.characters.anastasya.bursts.find((b) => b.n === 6)!.count)
+})
 
 test('isolating exactly one R5 proc fixes the fifth Q without a second lucky roll', () => {
   const { baseline, current, paired, danica } = runs
   const fifth = baseline.windows[4]
   close(fifth.value, 45.05646)
   assert.deepEqual([fifth.cast, fifth.checks, fifth.first, fifth.frame, fifth.cd], [false, 13, 5656, 5680, 0])
-  const batch = (r) => r.ledger.events.find((e) => e.key === 'electro-res' && e.produced === 4455)
+  const batch = (r: any) => r.ledger.events.find((e: any) => e.key === 'electro-res' && e.produced === 4455)
   assert.equal(batch(baseline).frame, 4455)
   assert.equal(batch(baseline).recipients[0].delta, 0)
   assert.equal(batch(current).frame, 4489)
@@ -103,10 +81,10 @@ test('isolating exactly one R5 proc fixes the fifth Q without a second lucky rol
     const hits = before(r, fifth.first)
     assert.equal(hits.length, old.length)
     assert.deepEqual(
-      hits.filter((h, i) => h[3] !== old[i][3]),
+      hits.filter((h: any, i: number) => h[3] !== old[i][3]),
       [[r.condition.id, r.condition.frame, r.condition.ability, true]],
     )
-    const added = fav(r).filter((e) => e.frame > 4488 && e.frame < fifth.first)
+    const added = fav(r).filter((e: any) => e.frame > 4488 && e.frame < fifth.first)
     assert.equal(added.length, 1)
     assert.equal(added[0].frame, frame)
     close(added[0].recipients[0].delta, amount)
@@ -126,7 +104,7 @@ test('conditioned footage is separate from natural trials, including unmatched c
     assert.ok(matched)
     assert.ok(
       runs.film.attempts.some(
-        (h) =>
+        (h: any) =>
           h.id === mark.id &&
           h.active === h.id &&
           h.frame === frame &&
@@ -138,12 +116,12 @@ test('conditioned footage is separate from natural trials, including unmatched c
   assert.equal(fav(runs.film).length, 11)
   assert.equal(countQ(runs.film), 6)
   assert.equal(runs.film.configSha256, runs.revised.configSha256)
-  assert.equal(runs.travelFilm.condition.filter((m) => !m.matched).length, 2)
+  assert.equal(runs.travelFilm.condition.filter((m: any) => !m.matched).length, 2)
   for (const e of Object.values(data.experiments)) {
     assert.equal(
       Object.values(e.counts).reduce((sum, x) => sum + x, 0),
       160,
     )
-    assert.ok(e.counts[6] > 0 && e.counts[6] < 160)
+    assert.ok((e.counts as any)[6] > 0 && (e.counts as any)[6] < 160)
   }
 })

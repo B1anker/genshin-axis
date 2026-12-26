@@ -1,6 +1,0 @@
-use: pipeline
-kind: weapon
-name: thedockhandsassistant
-
-shortcuts:
-  - dockhand

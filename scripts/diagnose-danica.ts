@@ -14,8 +14,8 @@ function buildProbe(dir: string) {
   const root = join(import.meta.dir, '..')
   const rust = join(dir, 'rust')
   cpSync(join(root, 'rust'), rust, { recursive: true, filter: (p) => !['target', 'dist'].includes(basename(p)) })
-  const capabilities = 'engine/cmd/axis/capabilities.json'
-  mkdirSync(join(dir, 'engine/cmd/axis'), { recursive: true })
+  const capabilities = 'shared/team/capabilities.json'
+  mkdirSync(join(dir, 'shared/team'), { recursive: true })
   cpSync(join(root, capabilities), join(dir, capabilities))
   const file = join(rust, 'axis-kits/src/danica.rs')
   const source = readFileSync(file, 'utf8')

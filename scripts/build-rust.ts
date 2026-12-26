@@ -18,7 +18,9 @@ const version = 'rust-prototype'
 // `start:wasm:rust` passes --require-wasm: install the target if needed and
 // fail early instead of skipping the WASM artifact and crashing the server.
 const requireWasm = process.argv.includes('--require-wasm')
+const nativeOnly = process.argv.includes('--native-only')
 const hasWasmTarget = () => {
+  if (nativeOnly) return false
   try {
     return execFileSync('rustup', ['target', 'list', '--installed'], { encoding: 'utf8' }).includes(
       'wasm32-unknown-unknown',

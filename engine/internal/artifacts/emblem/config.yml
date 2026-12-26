@@ -1,8 +1,0 @@
-use: pipeline
-kind: artifact
-name: emblemofseveredfate
-
-shortcuts:
-  - emblem
-  - eosf
-  - esf
