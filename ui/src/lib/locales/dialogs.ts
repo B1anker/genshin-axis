@@ -195,10 +195,10 @@ const zhCN = {
   'import.err.fetchFailed': '拉取失败',
   'import.err.enkaOffline': '无法连接 Enka，可改用离线粘贴 JSON。',
   'import.tabRosterCount': '我的角色库 ({count})',
-  'import.dropTitle': '离线导入 GOOD JSON / Enka JSON / gcsim 配置',
+  'import.dropTitle': '离线导入 GOOD JSON / Enka JSON / 角色面板文本 / gcsim 配置',
   'import.dropDesc': '拖入或选择本地文件（≤ 5 MB），或在下方直接粘贴文本。纯本地解析，不上传任何账号信息。',
   'import.chooseFile': '选择文件',
-  'import.pastePlaceholder': '粘贴 GOOD JSON、Enka.Network 展柜 JSON 或 gcsim 配置文本…',
+  'import.pastePlaceholder': '粘贴 GOOD JSON、Enka.Network 展柜 JSON、角色面板文本或 gcsim 配置文本…',
   'import.clear': '清空',
   'import.parseText': '解析文本',
   'import.enkaTitle': '可选：通过 UID 拉取 Enka.Network 角色展柜',
@@ -226,7 +226,7 @@ const zhCN = {
   'import.replaceSlot': '替换 {slot} 位 ({name})',
   'import.removeAria': '移除{name}',
   'import.emptyRosterFull':
-    '角色库还是空的。你可以从「导入配装」导入 GOOD / Enka / gcsim 数据，或编辑任意角色配装自动记入。',
+    '角色库还是空的。你可以从「导入配装」导入 GOOD / Enka / 角色面板 / gcsim 数据，或编辑任意角色配装自动记入。',
 
   // CharacterEditDialog.tsx
   'slot.0': '生之花',
@@ -559,10 +559,10 @@ const en: Record<keyof typeof zhCN, string> = {
   'import.err.fetchFailed': 'Fetch failed',
   'import.err.enkaOffline': 'Cannot reach Enka. Try pasting JSON offline instead.',
   'import.tabRosterCount': 'My Roster ({count})',
-  'import.dropTitle': 'Offline Import: GOOD JSON / Enka JSON / gcsim Config',
+  'import.dropTitle': 'Offline Import: GOOD JSON / Enka JSON / Chinese Panel Text / gcsim Config',
   'import.dropDesc': 'Drop or choose a local file (≤ 5 MB), or paste text below. Parsed locally with nothing uploaded.',
   'import.chooseFile': 'Choose File',
-  'import.pastePlaceholder': 'Paste GOOD JSON, Enka.Network showcase JSON, or gcsim config text…',
+  'import.pastePlaceholder': 'Paste GOOD JSON, Enka.Network showcase JSON, Chinese panel text, or gcsim config text…',
   'import.clear': 'Clear',
   'import.parseText': 'Parse Text',
   'import.enkaTitle': 'Optional: Fetch Enka.Network Showcase by UID',
@@ -590,7 +590,7 @@ const en: Record<keyof typeof zhCN, string> = {
   'import.replaceSlot': 'Replace Slot {slot} ({name})',
   'import.removeAria': 'Remove {name}',
   'import.emptyRosterFull':
-    'Your roster is empty. Import GOOD / Enka / gcsim data or edit any character build to save it here.',
+    'Your roster is empty. Import GOOD / Enka / panel text / gcsim data or edit any character build to save it here.',
 
   // CharacterEditDialog.tsx
   'slot.0': 'Flower',
@@ -921,10 +921,11 @@ const ko: Record<keyof typeof zhCN, string> = {
   'import.err.fetchFailed': '가져오기 실패',
   'import.err.enkaOffline': 'Enka에 연결할 수 없습니다. 오프라인 JSON 붙여넣기를 이용하세요.',
   'import.tabRosterCount': '내 캐릭터함 ({count})',
-  'import.dropTitle': '오프라인 가져오기: GOOD JSON / Enka JSON / gcsim 설정',
+  'import.dropTitle': '오프라인 가져오기: GOOD JSON / Enka JSON / 중국어 패널 텍스트 / gcsim 설정',
   'import.dropDesc': '로컬 파일(≤ 5 MB)을 놓거나 선택하거나 아래에 붙여넣으세요. 로컬에서만 파싱됩니다.',
   'import.chooseFile': '파일 선택',
-  'import.pastePlaceholder': 'GOOD JSON, Enka.Network 쇼케이스 JSON 또는 gcsim 설정 텍스트 붙여넣기…',
+  'import.pastePlaceholder':
+    'GOOD JSON, Enka.Network 쇼케이스 JSON, 중국어 패널 텍스트 또는 gcsim 설정 텍스트 붙여넣기…',
   'import.clear': '지우기',
   'import.parseText': '텍스트 파싱',
   'import.enkaTitle': '선택: UID로 Enka.Network 쇼케이스 불러오기',
@@ -952,7 +953,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'import.replaceSlot': '{slot}번 교체 ({name})',
   'import.removeAria': '{name} 제거',
   'import.emptyRosterFull':
-    '캐릭터함이 비어 있습니다. GOOD / Enka / gcsim 데이터를 가져오거나 캐릭터를 편집해 저장하세요.',
+    '캐릭터함이 비어 있습니다. GOOD / Enka / 패널 텍스트 / gcsim 데이터를 가져오거나 캐릭터를 편집해 저장하세요.',
 
   // CharacterEditDialog.tsx
   'slot.0': '꽃',
@@ -1282,10 +1283,11 @@ const ja: Record<keyof typeof zhCN, string> = {
   'import.err.fetchFailed': '取得に失敗しました',
   'import.err.enkaOffline': 'Enkaに接続できません。オフラインJSON貼り付けをご利用ください。',
   'import.tabRosterCount': 'キャラ庫 ({count})',
-  'import.dropTitle': 'オフライン取込：GOOD JSON / Enka JSON / gcsim 設定',
+  'import.dropTitle': 'オフライン取込：GOOD JSON / Enka JSON / 中国語パネルテキスト / gcsim 設定',
   'import.dropDesc': 'ローカルファイル（≤ 5 MB）をドロップ／選択、または下に貼り付け。ローカルでのみ解析します。',
   'import.chooseFile': 'ファイル選択',
-  'import.pastePlaceholder': 'GOOD JSON、Enka.Network ショーケースJSON、または gcsim 設定を貼り付け…',
+  'import.pastePlaceholder':
+    'GOOD JSON、Enka.Network ショーケースJSON、中国語パネルテキスト、または gcsim 設定を貼り付け…',
   'import.clear': 'クリア',
   'import.parseText': 'テキスト解析',
   'import.enkaTitle': '任意：UIDで Enka.Network ショーケースを取得',
@@ -1312,7 +1314,8 @@ const ja: Record<keyof typeof zhCN, string> = {
   'import.putInTeam': '編成へ配置…',
   'import.replaceSlot': '{slot}番を入替 ({name})',
   'import.removeAria': '{name}を削除',
-  'import.emptyRosterFull': 'キャラ庫が空です。GOOD / Enka / gcsim を取込するか、装備を編集して保存してください。',
+  'import.emptyRosterFull':
+    'キャラ庫が空です。GOOD / Enka / パネルテキスト / gcsim を取込するか、装備を編集して保存してください。',
 
   // CharacterEditDialog.tsx
   'slot.0': '花',
