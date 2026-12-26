@@ -46,7 +46,7 @@ export interface Cast {
   slot: number
   name: string | null
   id: string | null
-  frame: number
+  frame: number | null // null: added on the review page
   pts: number
   icon: number | null // which of this member's skill symbols was used, numbered from 1 in order of first use
   cooldown: number | null // first cooldown shown after the cast
@@ -65,6 +65,7 @@ export type Reason =
   | 'icon-swapped' // the symbol switched to another one with no other sign of a press
   | 'icon-locked' // the icon went dark and came back unchanged
   | 'hud-hidden' // HUD hidden without a burst cooldown afterwards
+  | 'manual' // confirmed or added on the review page
 
 // Spans below are counted in frames. ocr.py measures at most 30 to 40 per second.
 const white = 0.5

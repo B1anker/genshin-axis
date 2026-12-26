@@ -1,10 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
+// blob: lets the review page play a recording the user picked. It never leaves the browser.
 export const securityHeaders = {
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy':
-    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
 }
 /** For URLs that carry a content hash. */
 export const immutable = 'private, max-age=31536000, immutable'
@@ -18,6 +19,17 @@ export function respond(res: ServerResponse, status: number, body: any, type = '
     ...securityHeaders,
   })
   res.end(Buffer.isBuffer(body) ? body : JSON.stringify(body))
+}
+
+/** The body, or undefined once it exceeds the limit. */
+export async function readBody(req: IncomingMessage, maxBody = 48000) {
+  let body = ''
+  req.setEncoding('utf8')
+  for await (const chunk of req) {
+    body += chunk
+    if (body.length > maxBody) return
+  }
+  return body
 }
 
 /** One request with the helpers every route needs. */

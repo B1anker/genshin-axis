@@ -6,6 +6,7 @@ export const ko: Messages = {
   'page.title.app': '원축 · 원신 파티 DPS 계산기',
   'page.title.video': '실전 검증 · 원축',
   'page.title.recording': '원본 영상 검증 · 원축',
+  'page.title.review': '영상 검토 · 원축',
 
   // Language switcher & theme
   'lang.label': '언어',
@@ -56,6 +57,7 @@ export const ko: Messages = {
   'nav.switchToWasm': '브라우저 WASM으로 전환',
   'nav.videoAudit': '실전 검증',
   'nav.recordingAudit': '원본 영상',
+  'nav.recordingReview': '영상 검토',
   'nav.help': '계산 안내',
 
   // Party controls

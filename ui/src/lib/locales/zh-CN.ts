@@ -4,6 +4,7 @@ export const zhCN = {
   'page.title.app': '原轴 · 原神配队 DPS 计算器',
   'page.title.video': '实机核验 · 原轴',
   'page.title.recording': '木桩原片核验 · 原轴',
+  'page.title.review': '录像复核 · 原轴',
 
   // Language switcher & theme
   'lang.label': '语言',
@@ -54,6 +55,7 @@ export const zhCN = {
   'nav.switchToWasm': '切换到浏览器 WASM',
   'nav.videoAudit': '实机核验',
   'nav.recordingAudit': '木桩原片',
+  'nav.recordingReview': '录像复核',
   'nav.help': '计算说明',
 
   // Party controls

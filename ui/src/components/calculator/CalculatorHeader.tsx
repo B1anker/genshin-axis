@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  ClipboardCheck,
   Cpu,
   Film,
   HelpCircle,
@@ -149,6 +150,12 @@ export function CalculatorHeader({
                 <a href="/recording.html">
                   <Film />
                   {t('nav.recordingAudit')}
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <a href="/review.html">
+                  <ClipboardCheck />
+                  {t('nav.recordingReview')}
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={onHelp}>
