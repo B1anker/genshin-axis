@@ -9,6 +9,7 @@ use crate::kit::*;
 const SKILL_MARK: &str = "nahida-e";
 const SKILL_ICD: &str = "nahida-e-icd";
 const TRI_KARMA_ABIL: &str = "Tri-Karma Purification";
+const TRI_KARMA_INTERVAL: i32 = 150;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -78,7 +79,7 @@ fn a4_tick(sim: &mut Sim, idx: usize) {
 }
 
 fn update_tri_karma_interval(sim: &mut Sim, idx: usize) {
-    let mut cd = 2.5 * 60.0;
+    let mut cd = TRI_KARMA_INTERVAL as f64;
     let ec = sim.ivar(idx, "electro_count");
     if ec > 0 && sim.mod_active(idx, "nahida-q-within") {
         let talent = char_talent(sim, idx, 2);
@@ -100,7 +101,13 @@ fn trigger_tri_karma(sim: &mut Sim, idx: usize, enemy_idx: usize) {
     if !sim.enemy_status_active(enemy_idx, SKILL_MARK) {
         return;
     }
-    let interval = sim.ivar(idx, "tri_karma_interval");
+    // The last Electro sample can outlive the shrine until the next poll.
+    // Only a new cooldown needs to check whether the shrine is still active.
+    let interval = if sim.mod_active(idx, "nahida-q-within") {
+        sim.ivar(idx, "tri_karma_interval")
+    } else {
+        TRI_KARMA_INTERVAL
+    };
     sim.add_status(idx, SKILL_ICD, interval, true);
     let talent = char_talent(sim, idx, 1);
     let mut done = false;
@@ -474,8 +481,11 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
                 sim.set_var(idx, "a1_em", buff);
             }
             let mut i = 30;
-            while i <= f {
+            while i < f {
                 let area = burst_area.clone();
+                // Periodic range checks must not extend the Shrine itself.
+                // The field runs on world time, independently of hitlag.
+                let remaining = (f - i).min(60);
                 sim.add_task(
                     Box::new(move |sim| {
                         if sim.ivar(idx, "burst_src") != src {
@@ -484,7 +494,7 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
                         if !sim.player_in_shape(&area) {
                             return;
                         }
-                        sim.add_status(idx, "nahida-q-within", 60, true);
+                        sim.add_status(idx, "nahida-q-within", remaining, false);
                         if pyro > 0 {
                             let amount: AttackFn = Box::new(move |_, _, ai, _, _| {
                                 if ai.abil != TRI_KARMA_ABIL {
@@ -494,7 +504,7 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
                                 st[DMG_P] = pyro_buff;
                                 Some(st)
                             });
-                            sim.add_attack_mod(idx, "nahida-q", 60, true, amount);
+                            sim.add_attack_mod(idx, "nahida-q", remaining, false, amount);
                         }
                         if asc >= 1 {
                             for ci in 0..sim.chars.len() {
@@ -510,7 +520,7 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
                                 sim.add_stat_mod(
                                     ci,
                                     "nahida-a1",
-                                    60,
+                                    remaining,
                                     false,
                                     EM,
                                     true,

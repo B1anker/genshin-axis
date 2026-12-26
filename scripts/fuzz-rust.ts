@@ -2,6 +2,7 @@
 // random ascensions, weapons, artifact sets, single/multi targets, damage_mode,
 // and random action scripts) and replays them on Go Axis and Rust side by side.
 // --seed controls generated inputs. Combat uses trial + 1, or --legacy-inputs --replay-seed 1 for historical sweeps.
+// --check-rust validates native Rust against WASM and reports Go differences separately.
 // Usage: bun scripts/fuzz-rust.ts [--count 1000] [--seed 20261222] [--legacy-inputs] [--replay-seed 1] [--jobs 8] [--out dir]
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { cpus } from 'node:os'
@@ -10,6 +11,7 @@ import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { compareCombat, replay } from './rust-replay.ts'
 
+import { checkRust, rustWasm } from './rust-validation.ts'
 const args = process.argv.slice(2)
 const take = (name: string) => {
   const i = args.indexOf(name)
@@ -19,6 +21,9 @@ const count = Number(take('--count') ?? 1000)
 const baseSeed = Number(take('--seed') ?? 20261222)
 const jobs = Number(take('--jobs') ?? cpus().length)
 const fixedSeed = take('--replay-seed')
+// With --check-rust, compare every valid trace to WASM and audit its
+// formula. Keep the Go diff visible, including the reproducer on disk.
+const wasm = args.includes('--check-rust') ? rustWasm() : null
 const legacyInputs = args.includes('--legacy-inputs')
 const outDir = take('--out') ?? join(engineDir(), 'fuzz')
 const maxSave = Number(take('--max-save') ?? 50)
@@ -206,6 +211,7 @@ let done = 0
 let matched = 0
 let rejected = 0
 let mismatches = 0
+let validationErrors = 0
 let errors = 0
 let crashes = 0
 let saved = 0
@@ -231,7 +237,16 @@ await Promise.all(
         else errors++
         d = `Go ${go.kind}: ${go.kind === 'ok' ? '' : go.reason} | Rust ${ru.kind}: ${ru.kind === 'ok' ? '' : ru.reason}`
       }
-      if (d) {
+      let rustFailure = ''
+      if (wasm) {
+        try {
+          checkRust(wasm, config, seed, ru)
+        } catch (error) {
+          validationErrors++
+          rustFailure = error.message
+        }
+      }
+      if (d || rustFailure) {
         const teamLine = config
           .split('\n')
           .filter((l) => l.includes(' char '))
@@ -250,10 +265,16 @@ await Promise.all(
             fileNote = ` (preserved existing ${path})`
           }
         }
-        console.log(`FAIL #${trial} input=${baseSeed} replay=${seed} [${teamLine}]: ${d.slice(0, 260)}${fileNote}`)
+        const note = wasm && !rustFailure && go.kind === 'ok' && ru.kind === 'ok' ? 'GO DIFF' : 'FAIL'
+        const detail = [rustFailure, d].filter(Boolean).join(' | ')
+        console.log(
+          `${note} #${trial} input=${baseSeed} replay=${seed} [${teamLine}]: ${detail.slice(0, 400)}${fileNote}`,
+        )
       } else if (done % 100 === 0) {
         const s = ((performance.now() - t0) / 1000).toFixed(1)
-        console.log(`... ${done}/${count} (${mismatches + errors + crashes} failed, ${s}s)`)
+        console.log(
+          `... ${done}/${count} (${mismatches} Go differences, ${errors + crashes + validationErrors} errors, ${s}s)`,
+        )
       }
     }
   }),
@@ -264,4 +285,5 @@ console.log(
   `\nFUZZ SUMMARY: ${matched}/${count} matched, ${rejected} rejected, ${mismatches} mismatches, ${errors} errors, ${crashes} crashes. ` +
     `Input seed ${baseSeed}, replay ${fixedSeed ?? 'trial + 1'}, ${saved} saved to ${outDir} in ${elapsed}s`,
 )
-process.exit(matched === 0 || mismatches + errors + crashes > 0 ? 1 : 0)
+if (wasm) console.log(`Rust native/WASM and formula audit: ${validationErrors} failures`)
+process.exit(matched + mismatches === 0 || errors + crashes + validationErrors > 0 || (!wasm && mismatches > 0) ? 1 : 0)

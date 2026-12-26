@@ -1,0 +1,117 @@
+options iteration=160 duration=87.06 workers=2 swap_delay=6;
+target lvl=110 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+columbina char lvl=90/90 cons=2 talent=9,10,10 +params=[start_hp%=100,start_energy=0];
+columbina add weapon="nocturnescurtaincall" refine=1 lvl=90/90;
+columbina add set="aubadeofmorningstarandmoon" count=4;
+columbina add stats hp=4989 hp%=1.189 er=0.272 cd=1.08 cr=0.622 atk=327 def%=0.116 def=61;
+
+zibai char lvl=90/90 cons=2 talent=1,10,9 +params=[start_hp%=100,start_energy=0];
+zibai add weapon="lightbearingmoonshard" refine=1 lvl=90/90;
+zibai add set="nightoftheskysunveiling" count=4;
+zibai add stats hp=5288 cd=1.508 def%=0.889 cr=0.357 def=100 atk=311 er=0.518 em=58 hp%=0.087;
+
+linnea char lvl=90/90 cons=0 talent=1,9,9 +params=[start_hp%=100,start_energy=0];
+linnea add weapon="goldenfrostboundoath" refine=2 lvl=90/90;
+linnea add set="aubadeofmorningstarandmoon" count=4;
+linnea add stats hp=5467 cr=0.528 cd=1.134 em=165 def%=1.29 atk=327 atk%=0.053 def=53;
+
+illuga char lvl=80/90 cons=6 talent=1,1,9 +params=[start_hp%=100,start_energy=0];
+illuga add weapon="kitaincrossspear" refine=5 lvl=90/90;
+illuga add set="silkenmoonsserenade" count=4;
+illuga add stats hp=5348 def%=0.309 er=0.596 em=678 cr=0.093 atk=378 atk%=0.241 cd=0.529 def=60 hp%=0.258;
+
+set_particle_delay("columbina",60);
+set_particle_delay("zibai",60);
+set_particle_delay("linnea",60);
+set_particle_delay("illuga",60);
+active columbina;
+
+wait(22 - f()); columbina skill;
+wait(74 - f()); linnea swap;
+wait(92 - f()); linnea skill;
+wait(136 - f()); illuga swap;
+wait(175 - f()); illuga skill;
+wait(217 - f()); zibai swap;
+wait(229 - f()); zibai skill;
+wait(275 - f()); while f() < 323 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(324 - f()); zibai attack;
+wait(347 - f()); while f() < 395 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(398 - f()); zibai attack:3;
+wait(473 - f()); while f() < 521 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(527 - f()); zibai attack;
+wait(554 - f()); while f() < 602 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(599 - f()); zibai attack:4;
+wait(740 - f()); while f() < 788 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(790 - f()); zibai attack:3;
+wait(841 - f()); columbina swap;
+wait(881 - f()); columbina attack:3;
+wait(1014 - f()); columbina attack:2;
+wait(1085 - f()); columbina skill;
+wait(1127 - f()); columbina attack:3;
+wait(1201 - f()); linnea swap;
+wait(1228 - f()); linnea skill;
+wait(1267 - f()); illuga swap;
+wait(1305 - f()); illuga skill;
+wait(1407 - f()); if .illuga.burst.ready { illuga burst; }
+wait(1466 - f()); columbina swap;
+wait(1478 - f()); if .columbina.burst.ready { columbina burst; }
+wait(1622 - f()); zibai swap;
+wait(1639 - f()); zibai skill;
+wait(1693 - f()); while f() < 1741 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(1753 - f()); while f() < 1801 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(1804 - f()); zibai attack;
+wait(1817 - f()); if .zibai.burst.ready { zibai burst; }
+wait(1925 - f()); while f() < 1973 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(1978 - f()); zibai attack:3;
+wait(2069 - f()); while f() < 2117 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(2120 - f()); zibai attack:4;
+wait(2250 - f()); while f() < 2298 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(2299 - f()); zibai attack:6;
+wait(2501 - f()); columbina swap;
+wait(2522 - f()); columbina skill;
+wait(2571 - f()); linnea swap;
+wait(2587 - f()); linnea skill;
+wait(2636 - f()); illuga swap;
+wait(2674 - f()); illuga skill;
+wait(2784 - f()); if .illuga.burst.ready { illuga burst; }
+wait(2851 - f()); columbina swap;
+wait(2879 - f()); columbina attack:2;
+wait(2913 - f()); linnea swap;
+wait(2949 - f()); if .linnea.burst.ready { linnea burst; }
+wait(3073 - f()); columbina swap;
+wait(3079 - f()); columbina attack:3;
+wait(3219 - f()); zibai swap;
+wait(3238 - f()); zibai skill;
+wait(3284 - f()); while f() < 3332 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(3326 - f()); zibai attack;
+wait(3347 - f()); while f() < 3395 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(3400 - f()); zibai attack:3;
+wait(3486 - f()); while f() < 3534 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(3531 - f()); if .zibai.burst.ready { zibai burst; }
+wait(3640 - f()); zibai attack:2;
+wait(3667 - f()); while f() < 3715 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(3705 - f()); zibai attack:4;
+wait(3856 - f()); while f() < 3904 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(3904 - f()); zibai attack:3;
+wait(3988 - f()); columbina swap;
+wait(4002 - f()); columbina skill;
+wait(4027 - f()); if .columbina.burst.ready { columbina burst; }
+wait(4150 - f()); linnea swap;
+wait(4197 - f()); linnea skill;
+wait(4230 - f()); illuga swap;
+wait(4259 - f()); illuga skill;
+wait(4367 - f()); if .illuga.burst.ready { illuga burst; }
+wait(4430 - f()); zibai swap;
+wait(4447 - f()); zibai skill;
+wait(4493 - f()); while f() < 4541 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(4545 - f()); while f() < 4593 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(4599 - f()); zibai attack:3;
+wait(4697 - f()); while f() < 4745 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(4752 - f()); zibai attack;
+wait(4775 - f()); while f() < 4823 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(4815 - f()); if .zibai.burst.ready { zibai burst; }
+wait(4923 - f()); zibai attack;
+wait(4944 - f()); while f() < 4992 && .zibai.status.zibai-skill > 0 && !.zibai.skill.ready { wait(1); } if .zibai.status.zibai-skill > 0 && .zibai.skill.ready { zibai skill; }
+wait(4993 - f()); zibai attack:6;
+wait(6000);

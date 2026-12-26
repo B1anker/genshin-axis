@@ -50,10 +50,11 @@ jobs:
         run: |
           cargo test --locked --manifest-path rust/Cargo.toml --workspace
           (cd engine && go test ./pkg/agg ./pkg/core/player/character ./pkg/gcs/eval ./pkg/simulation ./cmd/axis)
-      - name: Check Rust invariants and randomized Go parity
+      - name: Check Rust invariants, WASM and damage formulas (report Go differences)
         run: |
-          bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2 --compare-go
-          bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --out "$RUNNER_TEMP/axis-fuzz"
+          bun scripts/audit-rust-invariants.ts --stress 500 --jobs 2 --compare-go --check-rust
+      - name: Fuzz Rust native and WASM (report Go differences)
+        run: bun scripts/fuzz-rust.ts --count 1000 --jobs 2 --check-rust --out "$RUNNER_TEMP/axis-fuzz"
       - name: Typecheck
         run: bun run typecheck
       - name: Lint

@@ -25,6 +25,12 @@ enum Phase {
 const GUOBA_INFUSE_WINDOW: i32 = 31;
 pub const GUOBA_INFUSE_DURABILITY: f64 = 20.0;
 
+// Fixed-duration runs use the nearest 60 Hz frame, including when the input
+// comes from a previously reported frame count divided by 60. The first tick is 1.
+fn duration_frames(seconds: f64) -> i32 {
+    ((seconds * 60.0).round() as i32).max(1)
+}
+
 impl Sim {
     pub fn core_tick(&mut self) {
         self.touch_gadgets();
@@ -337,7 +343,7 @@ impl Sim {
             }
             self.enemies.iter().all(|e| !e.alive)
         } else {
-            self.f == (self.cfg.settings.duration * 60.0) as i32
+            self.f >= self.end_frame
         }
     }
 
@@ -548,6 +554,7 @@ impl Sim {
         if self.cfg.settings.duration == 0.0 {
             self.cfg.settings.duration = 90.0;
         }
+        self.end_frame = duration_frames(self.cfg.settings.duration);
         self.flags.damage_mode = self.cfg.settings.damage_mode;
         let done = self.next_frame()?;
         if !done {
@@ -855,6 +862,7 @@ impl Host for Sim {
             .char_index_by_key(key)
             .ok_or_else(|| format!("set_particle_delay: {char_name} is not on this team"))?;
         self.chars[idx].particle_delay = delay as i32;
+        self.chars[idx].particle_delay_overridden = true;
         Ok(())
     }
     fn kill_target(&mut self, idx: i64) -> Result<(), String> {
@@ -900,6 +908,41 @@ impl Host for Sim {
         });
         Ok(())
     }
+}
+
+#[test]
+fn duration_rounds_to_the_nearest_tick_and_round_trips_reported_frames() {
+    for frame in 1..=7200 {
+        assert_eq!(duration_frames(frame as f64 / 60.0), frame);
+    }
+    assert_eq!(duration_frames(0.024), 1);
+    assert_eq!(duration_frames(0.025), 2);
+    assert_eq!(duration_frames(0.026), 2);
+}
+
+#[test]
+fn final_tick_runs_its_tasks_once_and_stops_before_the_next_tick() {
+    for (duration, limit) in [("0", 5400), ("0.001", 1), ("2.05", 123), ("2.047", 123)] {
+        let source = format!(
+            "options duration={duration}; target lvl=90; kaeya char lvl=90/90; active kaeya;"
+        );
+        let cfg = axis_gcsl::parse(&source).unwrap();
+        let mut sim = Sim::new(cfg, source, 1, false).unwrap();
+        sim.add_task(Box::new(|s| s.add_var(0, "ticks", 1.0)), limit);
+        sim.add_task(Box::new(|_| panic!("past the last tick")), limit + 1);
+        sim.run_script(&sim.cfg.program.clone()).unwrap();
+        assert_eq!(sim.f, limit);
+        assert_eq!(sim.ivar(0, "ticks"), 1);
+    }
+}
+
+#[test]
+fn damage_mode_keeps_its_own_time_limit() {
+    let source = "options duration=0.001 damage_mode_duration=0.049; target lvl=90 hp=50000; kaeya char lvl=90/90; active kaeya; wait(60);";
+    let cfg = axis_gcsl::parse(source).unwrap();
+    let mut sim = Sim::new(cfg, source.into(), 1, false).unwrap();
+    sim.run_script(&sim.cfg.program.clone()).unwrap();
+    assert_eq!(sim.f, 2);
 }
 
 #[test]

@@ -7,6 +7,7 @@ import { engineDir } from '../lib/node/axis.ts'
 import { verifiedRust } from './rust-build.ts'
 import { clockCheck, stressClock } from './validation/danica-clock.ts'
 import { bounds, recordings, score, seed, sweep, tolerance } from './validation/danica-triggers.ts'
+import { dec24Baseline, replayDec24 } from './validation/dec24.ts'
 import { regressionErrors, replayField, type Baseline } from './validation/field.ts'
 
 export function validateField() {
@@ -16,12 +17,24 @@ export function validateField() {
   const baseline: Baseline = JSON.parse(
     readFileSync(join(import.meta.dir, '../examples/validation/field/baseline.json'), 'utf8'),
   )
-  const regressions = regressionErrors(baseline, limits)
+  const december = replayDec24(build.path)
+  const regressions = [
+    ...regressionErrors(baseline, limits),
+    ...regressionErrors(dec24Baseline(december.limits), december.limits),
+  ]
   const clock = clockCheck(cases)
   const external = stressClock(clock.period)
   const thresholds = sweep(cases)
   const fixed = [90, 100, 105].map((f) => score(cases, f))
   const unresolved =
+    december.clips.some(
+      (c) =>
+        c.within !== c.observed ||
+        c.extra > 0 ||
+        c.inversions.length > 0 ||
+        c.harmony.possible !== c.harmony.observed ||
+        c.harmony.emitted !== c.harmony.observed,
+    ) ||
     clips.some((c) => c.incidents.length) ||
     controls.some((c) =>
       Object.entries(c.metrics).some(
@@ -30,6 +43,7 @@ export function validateField() {
     )
   return {
     build,
+    december,
     seed,
     tolerance,
     clips,
@@ -57,6 +71,17 @@ function describe(data: Report) {
     '',
     regressions.length ? '**出现 ' + regressions.length + ' 项回归或输入变更。**' : '**相对冻结基线没有退步。**',
     data.unresolved ? '仍有未解释的实机差异。' : '本批样本在检查范围内通过。',
+    '',
+    '## 12 月 24 日原轴',
+    '',
+    '| 录像 | 种子 | 非共算配对 | 伤害误差 <1% | ≥5% | 多击 | 相邻逆序 | 共算触发对齐 | 独立可比 | 可达 <1% |',
+    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ...data.december.clips.map(
+      ({ id, seed, matched, observed, within, large, extra, inversions, harmony: h }) =>
+        `| ${id} | ${seed} | ${matched}/${observed} | ${within} | ${large} | ${extra} | ${inversions.length} | ${h.aligned}/${h.observed} | ${h.singles} | ${h.possible} |`,
+    ),
+    '',
+    '逐角色、招式在前后 30 帧内保序配对。相邻逆序按非共算累计入账顺序统计，包含同一木桩时刻。共算按触发组次、归属、时点和波次核对，枚举可达暴击档只用于检验单笔的可能性。',
     '',
     '## 原生回放',
     '',

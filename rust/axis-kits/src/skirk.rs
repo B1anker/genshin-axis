@@ -8,9 +8,10 @@ const SS: &str = "skirk_ss";
 const FLASH: &str = "seven-phase-flash";
 const EXTINCT: &str = "skirk-burst-extinction";
 const HOLD_ANIM: &str = "skirk-hold-e-anim";
-const BURST_ANIM: &str = "skirk-burst-extinction-anim";
 const C2: &str = "skirk-c2";
+const C2_ATK: f64 = 0.7;
 const RIFT_DUR: i32 = 1054;
+const C1_DELAY: i32 = 3;
 const C6_DUR: i32 = 900;
 const WINDUP: i32 = 2;
 
@@ -23,12 +24,16 @@ const HITS: [&[NormalHit]; 5] = [
     &[(11, 0.05, 0.01, 2.5, 6.0, -1.0)],
     &[(35, 0.06, 0.01, 3.2, 0.0, -0.3)],
 ];
+// The skill can interrupt the physical N3 after the first slash.
+const N3_SKILL_CANCEL: i32 = HITS[2][0].0 - WINDUP;
 static FRAMES: [[i32; FRAMES_LEN]; 5] = [
     normal_frames(13, 27, [(CHARGE, 20), (ATTACK, 19)]),
     normal_frames(7, 25, [(ATTACK, 18), (CHARGE, 21)]),
-    normal_frames(22, 43, [(ATTACK, 37), (CHARGE, 30)]),
+    normal_frames(22, 43, [(ATTACK, 37), (CHARGE, 30), (SKILL, N3_SKILL_CANCEL)]),
     normal_frames(11, 23, [(ATTACK, 19), (CHARGE, 20)]),
-    normal_frames(35, 72, [(ATTACK, 67), (CHARGE, 48)]),
+    // Physical N5 to the first charged slash took 36f on contact.
+    // N5 hits at 33f and adds 4f hitlag. The charged slash takes 27f.
+    normal_frames(35, 72, [(ATTACK, 67), (CHARGE, 38)]),
 ];
 const FLASH_HITS: [&[NormalHit]; 5] = [
     &[(12, 0.02, 0.01, 7.0, 5.0, -0.4)],
@@ -40,9 +45,11 @@ const FLASH_HITS: [&[NormalHit]; 5] = [
 static FLASH_FRAMES: [[i32; FRAMES_LEN]; 5] = [
     normal_frames(12, 30, [(ATTACK, 12), (CHARGE, 13)]),
     normal_frames(11, 43, [(ATTACK, 21), (CHARGE, 12)]),
-    normal_frames(23, 42, [(ATTACK, 31), (CHARGE, 34)]),
+    // N3 can start a charged attack as its second slash connects.
+    normal_frames(23, 42, [(ATTACK, 31), (CHARGE, 23)]),
     normal_frames(27, 60, [(ATTACK, 33), (CHARGE, 40)]),
-    normal_frames(25, 72, [(ATTACK, 51), (CHARGE, 42)]),
+    // With 4f hitlag the next charged hit lands 36f after N5 (29 - 25 + 4 + 28).
+    normal_frames(25, 72, [(ATTACK, 51), (CHARGE, 29)]),
 ];
 
 #[derive(Default)]
@@ -120,7 +127,7 @@ fn pause_tick(s: &mut Sim, k: Shared) {
     }
 }
 
-fn on_absorb(s: &mut Sim, i: usize, k: &Shared, count: i32) {
+fn on_absorb(s: &mut Sim, i: usize, k: &Shared, count: i32, c1_delay: i32) {
     if count <= 0 {
         return;
     }
@@ -135,7 +142,7 @@ fn on_absorb(s: &mut Sim, i: usize, k: &Shared, count: i32) {
             let mut ai = attack_info(i, "Far to Fall (C1)", tag::EXTRA, Element::Cryo, 5.0);
             ai.icd_tag = icd_tag::SKIRK_CONS;
             let ap = s.pat_box_on_player(Some(Point::new(0.0, -3.0)), 4.0, 8.0);
-            s.queue_attack(ai, ap, 3, 3, Vec::new());
+            s.queue_attack(ai, ap, c1_delay, c1_delay, Vec::new());
         }
         if s.chars[i].cons >= 6 {
             push(&k.c6, s.chars[i].time_passed);
@@ -143,19 +150,16 @@ fn on_absorb(s: &mut Sim, i: usize, k: &Shared, count: i32) {
     }
 }
 
-fn absorb_rifts(s: &mut Sim, i: usize, k: &Shared) -> i32 {
+fn absorb_rifts(s: &mut Sim, i: usize, k: &Shared, c1_delay: i32) -> i32 {
     let count = fresh(&k.rifts, RIFT_DUR, s.f);
     k.rifts.borrow_mut().clear();
-    on_absorb(s, i, k, count);
+    on_absorb(s, i, k, count, c1_delay);
     count
 }
 
 fn new_rift(s: &mut Sim, i: usize, k: &Shared) {
     if on(s, i, HOLD_ANIM) {
-        on_absorb(s, i, k, 1);
-    } else if on(s, i, BURST_ANIM) {
-        on_absorb(s, i, k, 1);
-        k.burst_voids.set((k.burst_voids.get() + 1).min(3));
+        on_absorb(s, i, k, 1, C1_DELAY);
     } else {
         push(&k.rifts, s.f);
     }
@@ -226,10 +230,13 @@ fn c6_cb(s: &Sim, i: usize, k: &Shared) -> Vec<AttackCallback> {
 impl SkirkKit {
     fn attack(&self, s: &mut Sim, i: usize) -> ActionInfo {
         let flash = on(s, i, FLASH);
+        let c2 = flash && on(s, i, C2);
         let n = s.chars[i].normal_counter as usize;
         let skip = n == 0 && (s.anim_state == AnimState::NormalAttack || !flash && s.anim_state == AnimState::Burst);
         let early = if skip { WINDUP } else { 0 };
         let (hits, table) = if flash { (&FLASH_HITS, &FLASH_FRAMES) } else { (&HITS, &FRAMES) };
+        let started = s.f;
+        let physical_n3 = !flash && n == 2;
         let mut last = 0;
         for (hit, &(hitmark, halt, factor, w, h, y)) in hits[n].iter().enumerate() {
             let (abil, ele, mult) = if flash {
@@ -246,11 +253,31 @@ impl SkirkKit {
             let cbs = if flash { c6_cb(s, i, &self.0) } else { Vec::new() };
             // Outside the flash Go always takes the windup off the hit itself.
             let delay = hitmark - if flash { early } else { WINDUP };
-            later(s, i, delay, move |s| s.queue_attack(ai, ap, 0, 0, cbs));
+            later(s, i, delay, move |s| {
+                if physical_n3 && hit > 0 && s.current_state_start() > started {
+                    return;
+                }
+                let mut snap = s.make_snapshot(i, &mut ai);
+                // A flash normal already in motion keeps C2 across a natural stance exit.
+                // Other bonuses, including Azurelight, still update between hits.
+                if c2 && s.active == i && s.anim_state == AnimState::NormalAttack && !on(s, i, FLASH) {
+                    skill_bonus(&mut snap, i, ATKP, C2_ATK);
+                }
+                s.queue_attack_with_snap(ai, snap, ap, 0, cbs);
+            });
             last = hitmark;
         }
         self.0.flash_normal.set(flash);
-        let mut info = normal_attack_info(s, i, table, n, last - early);
+        // An unavailable skill cannot open N3's early queue window. Otherwise
+        // even unrelated readiness checks would run before the second slash.
+        let mut queue_after = last - early;
+        if physical_n3 {
+            let ready = s.cooldown(i, Action::Skill);
+            if ready < last - WINDUP {
+                queue_after = N3_SKILL_CANCEL.max(ready);
+            }
+        }
+        let mut info = normal_attack_info(s, i, table, n, queue_after);
         info.frames = Frames::Dynamic(Rc::new(move |s, next| atk_spd_adjust(table[n][next.index()], s.stat(i, ATK_SPD)) - early));
         info.animation_length -= early;
         advance_normal(s, i);
@@ -261,15 +288,19 @@ impl SkirkKit {
         // Right after one of the flash's first four normal attacks it still counts as one.
         let after = s.anim_state == AnimState::NormalAttack && s.chars[i].normal_counter > 0 && self.0.flash_normal.get();
         if on(s, i, FLASH) || after {
-            for (n, hitmark) in [28, 37, 46].into_iter().enumerate() {
+            const HITMARKS: [i32; 3] = [28, 37, 46];
+            for (n, hitmark) in HITMARKS.into_iter().enumerate() {
                 let mult = t::SKILLCHARGE[n][char_talent(s, i, 1)];
                 let mut ai = attack_info(i, format!("Charge (Skill) {n}"), tag::EXTRA, Element::Cryo, mult);
                 ai.strike_type = StrikeType::Slash;
                 ai.ignore_infusion = true;
                 let ap = s.pat_circle_on_player(None, 3.3);
                 let k = self.0.clone();
+                // Each slash can absorb a newly created rift. Its C1 blade
+                // takes the same time from absorption as the first blade.
+                let c1_delay = HITMARKS[2] - HITMARKS[0] + C1_DELAY;
                 let cb = on_enemy_cb(move |s| {
-                    absorb_rifts(s, i, &k);
+                    absorb_rifts(s, i, &k, c1_delay);
                 });
                 s.queue_attack(ai, ap, hitmark, hitmark, vec![cb]);
             }
@@ -293,7 +324,7 @@ impl SkirkKit {
             let extra = hold.min(184) - 1;
             later(s, i, 18, move |s| {
                 skill_gain(s, i, "skirk-skill-hold");
-                absorb_rifts(s, i, &k);
+                absorb_rifts(s, i, &k, C1_DELAY);
             });
             st(s, i, HOLD_ANIM, extra);
             s.set_cd_with_delay(i, Action::Skill, 480, extra + 18);
@@ -343,18 +374,18 @@ impl SkirkKit {
     fn burst_extinction(&self, s: &mut Sim, i: usize) -> ActionInfo {
         s.add_status(i, EXTINCT, 750, false);
         self.0.burst_count.set(10);
-        let voids = absorb_rifts(s, i, &self.0);
+        // Extinction absorbs on cast. Rifts created during the animation
+        // remain on the field, unlike those encountered during the hold.
+        let voids = absorb_rifts(s, i, &self.0, C1_DELAY);
         self.0.burst_voids.set(voids as usize);
-        st(s, i, BURST_ANIM, 41);
         if s.chars[i].cons >= 2 {
             // Only from the end of the animation: C1 hits of this burst go without it.
             later(s, i, 39, move |s| {
-                let buff: StatFn = Box::new(move |s, _| on(s, i, FLASH).then(|| sv(&[(ATKP, 0.7)])));
+                let buff: StatFn = Box::new(move |s, _| on(s, i, FLASH).then(|| sv(&[(ATKP, C2_ATK)])));
                 s.add_stat_mod(i, C2, 750, false, ATKP, false, buff, None);
             });
         }
         s.set_cd_with_delay(i, Action::Burst, 900, 0);
-        s.next_on_removed = Some(Box::new(move |s, _| s.delete_mod(i, BURST_ANIM)));
         ActionInfo::abil(abil_frames(41, [(ATTACK, 39), (CHARGE, 39), (DASH, 40), (JUMP, 40), (SWAP, 39)]), 39, AnimState::Burst)
     }
 

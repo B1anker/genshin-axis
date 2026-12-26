@@ -28,7 +28,8 @@ const SKILL_HITMARK: i32 = 34;
 const SKILL_FIRST_TICK: i32 = 190;
 const HORN_INTERVAL: i32 = 176;
 const HORN_TRAVEL: i32 = SKILL_FIRST_TICK - HORN_INTERVAL;
-const SKILL_FIRST_HEAL: i32 = 139;
+// First heal about 95 frames after skill contact, then every 88 frames.
+const SKILL_FIRST_HEAL: i32 = SKILL_HITMARK + 95;
 const SKILL_DUR: i32 = 1042;
 const BURST_HITMARK: i32 = 95;
 const IDLE_WINDUP: i32 = 15;
@@ -168,35 +169,54 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn skill_attack_task(sim: &mut Sim, idx: usize, src: i32) {
-    if !sim.mod_active(idx, SKILL_KEY) {
+fn horn_launch(sim: &mut Sim, idx: usize, src: i32) {
+    let end = src + SKILL_DUR + c2_skill_dur_bonus(sim, idx);
+    if !sim.mod_active(idx, SKILL_KEY) || sim.f >= end {
         return;
     }
-    // The old horn can land just after a recast hits (28.26s -> 28.41s).
-    // Allow only the shot launched before replacement, never extend its lifetime.
     let current = skill_src(sim, idx);
-    if current != src && (sim.f >= src + SKILL_DUR + c2_skill_dur_bonus(sim, idx)
-        || sim.f - HORN_TRAVEL >= current + SKILL_HITMARK) {
+    if current != src && sim.f >= current + SKILL_HITMARK {
+        // The previous horn stops transferring C2 on replacement. In
+        // the independent Swirl recording the holder still has it 30f
+        // after this missed launch and loses it within 95f. Estimate 1s
+        // of residual coverage, never extending the original 5s expiry.
+        if (2..6).contains(&sim.chars[idx].cons) {
+            for ci in 0..sim.chars.len() {
+                if ci != sim.active {
+                    sim.delete_mod(ci, C2_KEY);
+                } else {
+                    let left = sim.mod_duration(ci, C2_KEY);
+                    if left > 60 {
+                        sim.extend_mod(ci, C2_KEY, 60 - left);
+                    }
+                }
+            }
+        }
         return;
     }
+    // A projectile already in flight can land after the replacement.
+    // Snapshot stats on launch while retaining impact-time targeting.
+    if sim.f + HORN_TRAVEL < end {
+        let talent = char_talent(sim, idx, 1);
+        let mut ai = AttackInfo::new(idx, "Horn of Spring's Call", tag::ELEMENTAL_ART, Element::Hydro);
+        ai.icd_tag = icd_tag::ELEMENTAL_ART;
+        ai.icd_group = icd_group::DEFAULT;
+        ai.strike_type = StrikeType::Default;
+        ai.durability = 25.0;
+        ai.mult = T::SKILL[talent];
+        ai.use_hp = true;
+        let snap = sim.make_snapshot(idx, &mut ai);
+        sim.add_task(Box::new(move |sim| horn_impact(sim, idx, ai, snap)), HORN_TRAVEL);
+    }
+    sim.add_task(Box::new(move |sim| horn_launch(sim, idx, src)), HORN_INTERVAL);
+}
 
-    let talent = char_talent(sim, idx, 1);
-    let mut ai = AttackInfo::new(idx, "Horn of Spring's Call", tag::ELEMENTAL_ART, Element::Hydro);
-    ai.icd_tag = icd_tag::ELEMENTAL_ART;
-    ai.icd_group = icd_group::DEFAULT;
-    ai.strike_type = StrikeType::Default;
-    ai.durability = 25.0;
-    ai.mult = T::SKILL[talent];
-    ai.use_hp = true;
-
+fn horn_impact(sim: &mut Sim, idx: usize, ai: AttackInfo, snap: Snapshot) {
     let e = sim.primary_target();
     let ap = sim.pat_circle_on_enemy(e, 3.0);
-    sim.queue_attack(ai, ap, 0, 0, vec![particle_cb(idx)]);
+    sim.queue_attack_with_snap(ai, snap, ap, 0, vec![particle_cb(idx)]);
 
     c2_on_skill_attack(sim, idx);
-    if current == src {
-        sim.add_task(Box::new(move |sim| skill_attack_task(sim, idx, src)), HORN_INTERVAL);
-    }
 }
 
 fn skill_heal_task(sim: &mut Sim, idx: usize, src: i32) {
@@ -646,8 +666,8 @@ impl CharacterKit for VodyanitsaKit {
                 let dur = SKILL_DUR + c2_skill_dur_bonus(sim, idx);
                 sim.add_task(Box::new(move |sim| skill_heal_task(sim, idx, src)), SKILL_FIRST_HEAL);
                 sim.add_task(
-                    Box::new(move |sim| skill_attack_task(sim, idx, src)),
-                    SKILL_HITMARK + SKILL_FIRST_TICK,
+                    Box::new(move |sim| horn_launch(sim, idx, src)),
+                    SKILL_HITMARK + SKILL_FIRST_TICK - HORN_TRAVEL,
                 );
 
                 sim.add_status(idx, SKILL_KEY, dur, false);

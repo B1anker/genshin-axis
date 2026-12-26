@@ -1,6 +1,8 @@
 # 原生引擎迁移记录
 
-最新验收见 [M8–M10 收尾报告](closeout.md)。分支已合入 main 的 `7c87f2b`，下文保留 M0–M7 每一阶段的基线和程序摘要。
+默认引擎是 Rust。当前 CI 使用 `bun run validate:field` 验证[实机逐击记录](../../examples/validation/field/dec24/README.md)，同时执行 Rust 机制测试、原生版与 WASM 对照、伤害公式及状态检查。Go 保留为辅助参照。原有差分脚本不带 `--check-rust` 时仍会在两端结果不一致时退出失败。具体命令见 [Rust 验证说明](../../rust/README.md)。
+
+历史迁移验收见 [M8–M10 收尾报告](closeout.md)。分支已合入 main 的 `7c87f2b`，下文保留 M0–M7 每一阶段的基线和程序摘要。
 
 [固定队伍验收报告](report.md)包含两条基线、首处分歧、配对结果和复跑命令。锁定的 294 个上游提交见[处置清单](commits.tsv)。
 

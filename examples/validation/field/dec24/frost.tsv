@@ -1,0 +1,308 @@
+video_frame	seconds	actor	ability	damage	tier	harmony_start
+264	2.76	vodyanitsa	Rechitativ: Sonorous Dawn	3923	crit	-
+289	3.78	escoffier	Low-Temperature Cooking	11436	crit	-
+322	4.95	escoffier	Surging Blade (escoffier)	11017	crit	-
+325	5.04	furina	Salon Solitaire: Ousia Bubble	7098	normal	-
+325	5.04	escoffier	Frosty Parfait	7901	normal	-
+353	6.0	vodyanitsa	Horn of Spring's Call	5774	normal	-
+354	6.0	escoffier	Frosty Parfait	22795	crit	-
+403	6.45	furina	Salon Member: Surintendante Chevalmarin	7022	normal	-
+403	6.87	furina	Salon Member: Gentilhomme Usher	10075	normal	-
+403	6.99	furina	Salon Member: Mademoiselle Crabaletta	44696	crit	-
+403	6.99	escoffier	Frosty Parfait	7915	normal	-
+411	8.01	escoffier	Frosty Parfait	7928	normal	-
+412	8.04	skirk	Havoc: Ruin (DoT)	227301	crit	-
+413	8.13	furina	Salon Member: Surintendante Chevalmarin	26755	crit	-
+414	8.16	skirk	Havoc: Ruin (DoT)	227301	crit	-
+416	8.25	skirk	Havoc: Ruin (DoT)	227301	crit	-
+419	8.34	skirk	Havoc: Ruin (DoT)	227301	crit	-
+422	8.46	skirk	Havoc: Ruin (DoT)	227301	crit	-
+433	8.82	skirk	Havoc: Ruin (Final)	301704	crit	-
+436	8.85	vodyanitsa	Horn of Spring's Call	3292	normal	-
+437	8.97	escoffier	Frosty Parfait	5351	normal	-
+448	9.33	skirk	Normal 0	3747	crit	-
+456	9.63	skirk	Normal 1	3422	crit	-
+459	9.75	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+464	9.93	escoffier	Frosty Parfait	5351	normal	-
+466	9.99	skirk	Normal 2	2228	crit	-
+473	10.23	furina	Salon Member: Gentilhomme Usher	27343	crit	-
+492	10.89	escoffier	Frosty Parfait	5351	normal	-
+499	11.16	skirk	Charge (Skill) 0	42819	crit	-
+503	11.34	skirk	Charge (Skill) 1	42819	crit	-
+505	11.4	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+507	11.46	skirk	Charge (Skill) 2	42819	crit	-
+508	11.55	skirk	Far to Fall (C1)	137998	crit	-
+509	11.55	skirk	Far to Fall (C1)	137998	crit	-
+514	11.73	vodyanitsa	Horn of Spring's Call	3292	normal	-
+517	11.85	skirk	Normal (Skill) 0	26313	normal	-
+517	11.85	escoffier	Frosty Parfait	15437	crit	-
+523	12.06	skirk	Normal (Skill) 1	121812	crit	-
+528	12.21	furina	Salon Member: Mademoiselle Crabaletta	10787	normal	-
+534	12.45	skirk	Normal (Skill) 2	84612	crit	-
+540	12.69	skirk	Normal (Skill) 2	84612	crit	-
+546	12.87	escoffier	Frosty Parfait	5351	normal	-
+552	13.05	skirk	Normal (Skill) 3	17569	normal	-
+552	13.08	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+559	13.32	skirk	Normal (Skill) 3	88676	crit	-
+568	13.59	furina	Salon Member: Gentilhomme Usher	27343	crit	-
+575	13.8	escoffier	Frosty Parfait	4771	normal	-
+576	13.83	skirk	Normal (Skill) 4	36981	normal	-
+596	14.58	skirk	Normal (Skill) 0	132804	crit	-
+600	14.73	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+602	14.73	vodyanitsa	Horn of Spring's Call	5732	crit	-
+603	14.79	skirk	Normal (Skill) 1	121812	crit	-
+603	14.79	escoffier	Frosty Parfait	4771	normal	-
+613	15.18	skirk	Normal (Skill) 2	84612	crit	-
+621	15.42	skirk	Normal (Skill) 2	113856	crit	-
+632	15.81	skirk	Normal (Skill) 3	119325	crit	-
+633	15.84	escoffier	Frosty Parfait	13764	crit	-
+641	16.11	skirk	Normal (Skill) 3	91466	crit	-
+647	16.32	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+656	16.65	skirk	Normal (Skill) 4	223302	crit	-
+658	16.74	escoffier	Frosty Parfait	13764	crit	-
+665	16.95	furina	Salon Member: Gentilhomme Usher	27343	crit	-
+674	17.25	skirk	Charge (Skill) 0	4381	normal	-
+679	17.43	skirk	Charge (Skill) 1	4381	normal	-
+681	17.46	furina	Salon Member: Mademoiselle Crabaletta	38023	crit	-
+683	17.55	skirk	Charge (Skill) 2	22116	crit	-
+684	17.61	vodyanitsa	Horn of Spring's Call	3292	normal	-
+686	17.64	skirk	Far to Fall (C1)	117295	crit	-
+686	17.64	skirk	Far to Fall (C1)	117295	crit	-
+687	17.73	escoffier	Frosty Parfait	4771	normal	-
+692	17.91	skirk	Far to Fall (C1)	23240	normal	-
+694	18.0	furina	Salon Member: Surintendante Chevalmarin	4206	normal	-
+696	18.03	skirk	Normal (Skill) 0	150846	crit	-
+702	18.24	skirk	Normal (Skill) 1	136054	crit	-
+713	18.63	skirk	Normal (Skill) 2	85997	crit	-
+715	18.69	escoffier	Frosty Parfait	10901	crit	-
+719	18.84	skirk	Normal (Skill) 2	85997	crit	-
+731	19.26	skirk	Normal (Skill) 3	80593	crit	-
+740	19.53	skirk	Normal (Skill) 3	80593	crit	-
+741	19.59	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+743	19.68	escoffier	Frosty Parfait	10901	crit	-
+754	20.07	skirk	Normal (Skill) 4	196756	crit	-
+761	20.31	furina	Salon Member: Gentilhomme Usher	7757	normal	-
+767	20.52	vodyanitsa	Horn of Spring's Call	3292	normal	-
+771	20.64	escoffier	Frosty Parfait	4771	normal	-
+778	20.85	skirk	Normal (Skill) 0	132913	crit	-
+785	21.06	skirk	Normal (Skill) 1	119880	crit	-
+788	21.21	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+800	21.6	skirk	Charge (Skill) 0	19487	crit	-
+801	21.63	escoffier	Frosty Parfait	10901	crit	-
+804	21.75	skirk	Charge (Skill) 1	19487	crit	-
+810	21.9	skirk	Charge (Skill) 2	19487	crit	-
+810	21.96	skirk	Far to Fall (C1)	103351	crit	-
+819	22.29	skirk	Normal (Skill) 0	132913	crit	-
+825	22.5	skirk	Normal (Skill) 1	119880	crit	-
+827	22.59	escoffier	Frosty Parfait	10901	crit	-
+830	22.65	furina	Salon Member: Mademoiselle Crabaletta	38023	crit	-
+835	22.86	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+836	22.89	skirk	Normal (Skill) 2	59662	crit	-
+843	23.13	skirk	Normal (Skill) 2	14741	normal	-
+853	23.49	vodyanitsa	Horn of Spring's Call	3292	normal	-
+853	23.52	skirk	Normal 3	5198	crit	-
+855	23.58	escoffier	Frosty Parfait	10901	crit	-
+857	23.7	furina	Salon Member: Gentilhomme Usher	27343	crit	-
+881	24.48	furina	Salon Member: Surintendante Chevalmarin	14827	crit	-
+887	24.69	escoffier	Low-Temperature Cooking	2503	normal	-
+918	25.77	escoffier	Surging Blade (escoffier)	1668	normal	-
+921	25.89	vodyanitsa	Rechitativ: Sonorous Dawn	7378	crit	-
+927	26.07	furina	Salon Member: Surintendante Chevalmarin	28127	crit	-
+931	26.22	escoffier	Frosty Parfait	22871	crit	-
+951	26.94	furina	Salon Solitaire: Ousia Bubble	32400	crit	-
+958	27.18	escoffier	Frosty Parfait	22871	crit	-
+1019	28.17	escoffier	Frosty Parfait	7928	normal	-
+1019	28.35	furina	Salon Member: Surintendante Chevalmarin	28127	crit	-
+1019	28.86	furina	Salon Member: Mademoiselle Crabaletta	14561	normal	-
+1019	28.86	furina	Salon Member: Gentilhomme Usher	40643	crit	-
+1019	29.1	vodyanitsa	Horn of Spring's Call	5869	normal	-
+1019	29.13	escoffier	Frosty Parfait	30529	crit	-
+1019	29.13	furina	Let the People Rejoice	12598	normal	-
+1085	29.97	furina	Salon Member: Surintendante Chevalmarin	10077	normal	-
+1085	30.12	escoffier	Frosty Parfait	11822	normal	-
+1085	31.11	escoffier	Frosty Parfait	13288	normal	-
+1085	31.47	escoffier	Scoring Cuts	48435	normal	-
+1087	31.65	furina	Salon Member: Surintendante Chevalmarin	11218	normal	-
+1096	32.01	vodyanitsa	Horn of Spring's Call	11110	normal	-
+1097	32.07	escoffier	Frosty Parfait	43292	crit	-
+1104	32.28	furina	Salon Member: Gentilhomme Usher	48459	crit	-
+1121	32.88	skirk	Normal (Skill) 0	255205	crit	-
+1126	33.06	escoffier	Frosty Parfait	29220	crit	-
+1127	33.09	skirk	Normal (Skill) 1	234081	crit	-
+1134	33.3	furina	Salon Member: Surintendante Chevalmarin	27186	crit	-
+1142	33.6	skirk	Charge (Skill) 0	13371	normal	-
+1146	33.75	skirk	Charge (Skill) 1	67485	crit	-
+1151	33.9	skirk	Charge (Skill) 2	67485	crit	-
+1153	33.96	skirk	Far to Fall (C1)	217491	crit	-
+1156	34.02	skirk	Far to Fall (C1)	217491	crit	-
+1155	34.05	escoffier	Frosty Parfait	10129	normal	-
+1156	34.08	skirk	Far to Fall (C1)	43092	normal	-
+1158	34.17	furina	Salon Member: Mademoiselle Crabaletta	74671	crit	-
+1180	34.89	vodyanitsa	Horn of Spring's Call	6232	normal	-
+1181	34.92	furina	Salon Member: Surintendante Chevalmarin	30420	crit	-
+1183	35.01	escoffier	Frosty Parfait	9031	normal	-
+1184	35.07	skirk	Normal (Skill) 0	304692	crit	-
+1192	35.31	skirk	Normal (Skill) 1	55241	normal	-
+1199	35.58	furina	Salon Member: Gentilhomme Usher	58279	crit	-
+1203	35.67	skirk	Normal (Skill) 2	191218	crit	-
+1208	35.94	skirk	Normal (Skill) 2	191218	crit	-
+1211	36.0	escoffier	Frosty Parfait	9031	normal	-
+1218	36.27	skirk	Normal (Skill) 3	39783	normal	-
+1227	36.57	skirk	Normal (Skill) 3	200788	crit	-
+1230	36.63	furina	Salon Member: Surintendante Chevalmarin	32235	crit	-
+1241	37.05	escoffier	Frosty Parfait	9031	normal	-
+1245	37.17	skirk	Normal (Skill) 4	431477	crit	-
+1263	37.77	vodyanitsa	Horn of Spring's Call	6232	normal	-
+1265	37.83	skirk	Normal (Skill) 0	60369	normal	-
+1267	37.89	escoffier	Frosty Parfait	9031	normal	-
+1272	38.04	skirk	Normal (Skill) 1	278809	crit	-
+1278	38.28	furina	Salon Member: Surintendante Chevalmarin	9604	normal	-
+1285	38.55	skirk	Charge (Skill) 0	41708	crit	-
+1291	38.73	skirk	Charge (Skill) 1	41708	crit	-
+1294	38.88	skirk	Charge (Skill) 2	41708	crit	-
+1295	38.91	escoffier	Frosty Parfait	9031	normal	-
+1296	38.91	furina	Salon Member: Gentilhomme Usher	64462	crit	-
+1297	38.97	skirk	Far to Fall (C1)	221205	crit	-
+1308	39.33	skirk	Normal (Skill) 0	263953	crit	-
+1309	39.36	furina	Salon Member: Mademoiselle Crabaletta	90109	crit	-
+1313	39.54	skirk	Normal (Skill) 1	46064	normal	-
+1323	39.87	escoffier	Frosty Parfait	9031	normal	-
+1324	39.9	furina	Salon Member: Surintendante Chevalmarin	9969	normal	-
+1325	39.9	skirk	Normal (Skill) 2	146955	crit	-
+1330	40.11	skirk	Normal (Skill) 2	146955	crit	-
+1341	40.5	skirk	Normal (Skill) 3	156301	crit	-
+1349	40.77	vodyanitsa	Horn of Spring's Call	6232	normal	-
+1350	40.77	skirk	Normal (Skill) 3	156301	crit	-
+1351	40.83	escoffier	Frosty Parfait	26053	crit	-
+1364	41.31	skirk	Normal (Skill) 4	381587	crit	-
+1369	41.46	furina	Salon Member: Surintendante Chevalmarin	9969	normal	-
+1380	41.85	escoffier	Frosty Parfait	9031	normal	-
+1386	42.06	skirk	Normal (Skill) 0	257771	crit	-
+1392	42.27	skirk	Normal (Skill) 1	232494	crit	-
+1393	42.3	furina	Salon Member: Gentilhomme Usher	64799	crit	-
+1405	42.69	skirk	Normal (Skill) 2	146955	crit	-
+1407	42.78	escoffier	Frosty Parfait	9031	normal	-
+1411	42.93	skirk	Normal (Skill) 2	146955	crit	-
+1416	43.11	furina	Salon Member: Surintendante Chevalmarin	35139	crit	-
+1423	43.38	skirk	Charge (Skill) 0	41708	crit	-
+1427	43.53	skirk	Charge (Skill) 1	8263	normal	-
+1432	43.65	vodyanitsa	Horn of Spring's Call	6232	normal	-
+1432	43.68	skirk	Far to Fall (C1)	221205	crit	-
+1433	43.68	skirk	Charge (Skill) 2	41708	crit	-
+1434	43.77	skirk	Far to Fall (C1)	221205	crit	-
+1435	43.83	escoffier	Frosty Parfait	9031	normal	-
+1441	44.04	skirk	Normal (Skill) 0	257771	crit	-
+1450	44.25	skirk	Normal (Skill) 1	232494	crit	-
+1459	44.61	furina	Salon Member: Mademoiselle Crabaletta	90109	crit	-
+1460	44.64	skirk	Normal (Skill) 2	146955	crit	-
+1461	44.7	furina	Salon Member: Surintendante Chevalmarin	35139	crit	-
+1462	44.73	escoffier	Frosty Parfait	9031	normal	-
+1466	44.85	skirk	Normal (Skill) 2	146955	crit	-
+1478	45.24	skirk	Normal (Skill) 3	27479	normal	-
+1486	45.51	skirk	Normal (Skill) 3	111212	crit	-
+1492	45.69	furina	Salon Member: Gentilhomme Usher	18384	normal	-
+1507	46.23	skirk	Normal 4	3247	normal	-
+1511	46.38	furina	Salon Member: Surintendante Chevalmarin	9969	normal	-
+1517	46.56	vodyanitsa	Horn of Spring's Call	6232	normal	-
+1524	46.83	skirk	Charge 0	7141	crit	-
+1528	46.98	skirk	Charge 1	7141	crit	-
+1550	47.73	vodyanitsa	Rechitativ: Sonorous Dawn	3292	normal	-
+1558	48.0	furina	Salon Member: Surintendante Chevalmarin	28127	crit	-
+1588	49.05	furina	Salon Member: Gentilhomme Usher	11531	normal	-
+1592	49.17	escoffier	Low-Temperature Cooking	17195	crit	-
+1606	49.65	furina	Salon Member: Surintendante Chevalmarin	28127	crit	-
+1610	49.83	furina	Salon Member: Mademoiselle Crabaletta	51324	crit	-
+1623	50.31	furina	Salon Solitaire: Ousia Bubble	9192	normal	-
+1624	50.34	escoffier	Surging Blade (escoffier)	12248	crit	-
+1628	50.46	escoffier	Frosty Parfait	22871	crit	-
+1693	50.85	vodyanitsa	Horn of Spring's Call	5869	normal	-
+1693	51.42	escoffier	Frosty Parfait	7928	normal	-
+1693	51.81	furina	Salon Member: Surintendante Chevalmarin	32118	crit	-
+1693	52.14	furina	Salon Member: Gentilhomme Usher	46409	crit	-
+1693	52.2	furina	Salon Member: Mademoiselle Crabaletta	58604	crit	-
+1693	52.41	escoffier	Frosty Parfait	22871	crit	-
+1693	52.53	furina	Let the People Rejoice	50704	crit	-
+1713	53.37	escoffier	Frosty Parfait	10979	normal	-
+1715	53.46	furina	Salon Member: Surintendante Chevalmarin	21380	crit	-
+1726	53.85	vodyanitsa	Horn of Spring's Call	14151	crit	-
+1741	54.36	escoffier	Frosty Parfait	8029	normal	-
+1749	54.6	skirk	Normal (Skill) 0	225932	crit	-
+1755	54.81	skirk	Normal (Skill) 1	207231	crit	-
+1764	55.14	furina	Salon Member: Surintendante Chevalmarin	6149	normal	-
+1768	55.32	escoffier	Frosty Parfait	25875	crit	-
+1769	55.35	skirk	Charge (Skill) 0	61500	crit	-
+1772	55.47	furina	Salon Member: Gentilhomme Usher	39970	crit	-
+1774	55.53	skirk	Charge (Skill) 1	61500	crit	-
+1778	55.65	skirk	Charge (Skill) 2	62363	crit	-
+1780	55.71	skirk	Far to Fall (C1)	200984	crit	-
+1781	55.74	skirk	Far to Fall (C1)	200984	crit	-
+1789	56.04	skirk	Normal (Skill) 0	239320	crit	-
+1795	56.25	skirk	Normal (Skill) 1	219510	crit	-
+1796	56.28	escoffier	Frosty Parfait	26358	crit	-
+1806	56.64	skirk	Normal (Skill) 2	157891	crit	-
+1808	56.7	vodyanitsa	Horn of Spring's Call	5949	normal	-
+1811	56.82	furina	Salon Member: Surintendante Chevalmarin	6058	normal	-
+1812	56.85	skirk	Normal (Skill) 2	157891	crit	-
+1821	57.15	skirk	Normal (Skill) 3	170406	crit	-
+1823	57.27	escoffier	Frosty Parfait	29220	crit	-
+1828	57.45	skirk	Normal (Skill) 3	33763	normal	-
+1831	57.54	furina	Salon Member: Mademoiselle Crabaletta	63376	crit	-
+1847	58.14	skirk	Normal (Skill) 4	358679	crit	-
+1851	58.26	escoffier	Frosty Parfait	29220	crit	-
+1858	58.47	furina	Salon Member: Surintendante Chevalmarin	6822	normal	-
+1867	58.77	skirk	Charge (Skill) 0	67485	crit	-
+1871	58.89	furina	Salon Member: Gentilhomme Usher	46439	crit	-
+1872	58.95	skirk	Charge (Skill) 1	13371	normal	-
+1876	59.1	skirk	Charge (Skill) 2	13371	normal	-
+1877	59.16	skirk	Far to Fall (C1)	184862	crit	-
+1879	59.22	escoffier	Frosty Parfait	10129	normal	-
+1893	59.7	vodyanitsa	Horn of Spring's Call	6232	normal	-
+1904	60.09	skirk	Normal (Skill) 0	263953	crit	-
+1906	60.12	furina	Salon Member: Surintendante Chevalmarin	7828	normal	-
+1907	60.21	escoffier	Frosty Parfait	26053	crit	-
+1912	60.33	skirk	Normal (Skill) 1	238070	crit	-
+1927	60.87	skirk	Charge (Skill) 0	41708	crit	-
+1932	61.05	skirk	Charge (Skill) 1	41708	crit	-
+1936	61.17	escoffier	Frosty Parfait	26053	crit	-
+1937	61.17	skirk	Charge (Skill) 2	8263	normal	-
+1938	61.2	skirk	Far to Fall (C1)	43828	normal	-
+1950	61.62	skirk	Normal (Skill) 0	263953	crit	-
+1954	61.77	furina	Salon Member: Surintendante Chevalmarin	29053	crit	-
+1957	61.83	skirk	Normal (Skill) 1	238070	crit	-
+1964	62.16	escoffier	Frosty Parfait	26053	crit	-
+1966	62.22	skirk	Normal (Skill) 2	29815	normal	-
+1967	62.22	furina	Salon Member: Gentilhomme Usher	15695	normal	-
+1972	62.43	skirk	Normal (Skill) 2	29815	normal	-
+1978	62.61	vodyanitsa	Horn of Spring's Call	10850	crit	-
+1981	62.73	furina	Salon Member: Mademoiselle Crabaletta	76601	crit	-
+1983	62.79	skirk	Normal (Skill) 3	160049	crit	-
+1991	63.09	skirk	Normal (Skill) 3	160049	crit	-
+1995	63.21	escoffier	Frosty Parfait	9031	normal	-
+2000	63.36	furina	Salon Member: Surintendante Chevalmarin	9440	normal	-
+2007	63.63	skirk	Normal (Skill) 4	390738	crit	-
+2021	64.11	escoffier	Frosty Parfait	9031	normal	-
+2024	64.23	skirk	Charge (Skill) 0	8263	normal	-
+2030	64.41	skirk	Charge (Skill) 1	8263	normal	-
+2035	64.56	skirk	Charge (Skill) 2	36750	crit	-
+2035	64.59	skirk	Far to Fall (C1)	43828	normal	-
+2047	65.01	furina	Salon Member: Surintendante Chevalmarin	9898	normal	-
+2047	65.01	skirk	Normal (Skill) 0	232574	crit	-
+2047	65.04	escoffier	Frosty Parfait	20635	crit	-
+2053	65.25	skirk	Normal (Skill) 1	204855	crit	-
+2060	65.49	vodyanitsa	Horn of Spring's Call	6232	normal	-
+2062	65.61	furina	Salon Member: Gentilhomme Usher	64799	crit	-
+2067	65.73	skirk	Normal (Skill) 2	29116	normal	-
+2071	65.94	skirk	Normal (Skill) 2	129485	crit	-
+2075	66.03	escoffier	Frosty Parfait	20635	crit	-
+2084	66.36	skirk	Normal (Skill) 3	137720	crit	-
+2091	66.6	furina	Salon Member: Surintendante Chevalmarin	9257	normal	-
+2092	66.63	skirk	Normal (Skill) 3	111212	crit	-
+2107	67.14	escoffier	Frosty Parfait	20635	crit	-
+2118	67.53	skirk	Normal 4	11517	crit	-
+2130	67.95	furina	Salon Member: Mademoiselle Crabaletta	25565	normal	-
+2131	68.01	escoffier	Frosty Parfait	20635	crit	-
+2138	68.25	furina	Salon Member: Surintendante Chevalmarin	32629	crit	-
+2139	68.28	skirk	Normal 0	7574	crit	-
+2142	68.4	vodyanitsa	Horn of Spring's Call	6232	normal	-
+2159	68.97	furina	Salon Member: Gentilhomme Usher	61853	crit	-
+2160	68.97	escoffier	Frosty Parfait	8520	normal	-

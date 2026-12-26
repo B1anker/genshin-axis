@@ -1,4 +1,5 @@
 // Replay many fixtures on Go Axis and the Rust engine side by side and diff the traces.
+// --check-rust validates native Rust against WASM and reports Go differences separately.
 // Usage: bun scripts/compare-rust-bulk.ts [--seeds 1,2] [--jobs 4] [--no-meta] <file|dir>...
 // Prints one line per failing fixture and exits 1 when any differs. For the full gate on one
 // fixture (panel, batch, formula audit) use compare-rust.ts.
@@ -8,6 +9,7 @@ import { basename, join } from 'node:path'
 import { axisExecutable, engineDir } from '../lib/node/axis.ts'
 import { parseSeeds, replay, replayField } from './rust-replay.ts'
 
+import { checkRust, rustWasm } from './rust-validation.ts'
 const args = process.argv.slice(2)
 const take = (name: string) => {
   const i = args.indexOf(name)
@@ -19,6 +21,7 @@ const flag = (name: string) => {
 }
 const seeds = parseSeeds(take('--seeds') ?? '1')
 const jobs = Number(take('--jobs') ?? cpus().length)
+const wasm = flag('--check-rust') ? rustWasm() : null
 const meta = !flag('--no-meta')
 const files = args.flatMap((p) =>
   statSync(p).isDirectory()
@@ -87,6 +90,7 @@ function check(go: any, ru: any): string | undefined {
   }
 }
 
+let goDiffs = 0
 let failed = 0
 let next = 0
 const work = files.flatMap((file) => seeds.map((seed) => ({ file, seed })))
@@ -103,12 +107,24 @@ await Promise.all(
           : ru.kind !== 'ok'
             ? `Rust ${ru.kind}: ${ru.reason}`
             : check(go.trace, ru.trace)
-      if (d) {
+      if (wasm && go.kind === 'ok' && ru.kind === 'ok') {
+        try {
+          checkRust(wasm, config, seed, ru, check)
+        } catch (error) {
+          failed++
+          console.log(`FAIL ${basename(file)} seed ${seed}: ${error.message}`)
+        }
+        if (d) {
+          goDiffs++
+          console.error(`GO DIFF ${basename(file)} seed ${seed}: ${d.slice(0, 400)}`)
+        }
+      } else if (d) {
         failed++
         console.log(`FAIL ${basename(file, '.txt')} seed ${seed}: ${d.slice(0, 400)}`)
       }
     }
   }),
 )
-console.log(`${work.length - failed}/${work.length} replays match`)
+if (wasm) console.error(`Go differences: ${goDiffs}/${work.length}`)
+console.log(`${work.length - failed}/${work.length} ${wasm ? 'Rust replays validated' : 'replays match'}`)
 process.exit(failed ? 1 : 0)

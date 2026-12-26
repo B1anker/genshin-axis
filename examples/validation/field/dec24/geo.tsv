@@ -1,0 +1,349 @@
+video_frame	seconds	actor	ability	damage	tier	harmony_start
+199	0.72	columbina	Skill	17203	crit	-
+225	1.71	columbina	Gravity Interference (Lunar-Crystallize)	110167	crit	-
+257	2.85	columbina	Skill (DoT)	11609	crit	-
+270	3.42	illuga	Dawnbearing Songbird (Tap)	6831	normal	-
+279	3.69	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+287	4.08	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+307	4.83	columbina	Skill (DoT)	11609	crit	-
+315	5.13	zibai	Spirit Steed's Stride	7065	normal	-
+318	5.25	zibai	Spirit Steed's Stride (Lunar-Crystallize)	140980	normal	-
+325	5.55	zibai	lunarcrystallize	60899	shared	5.13
+326	5.58	linnea	Lumi Heavy Overdrive Hammer	155764	crit	-
+329	5.64	zibai	Normal 0	10598	crit	-
+331	5.73	zibai	lunarcrystallize	60899	shared	5.13
+337	5.94	zibai	lunarcrystallize	58142	shared	5.13
+347	6.3	zibai	Spirit Steed's Stride	32317	crit	-
+350	6.39	zibai	Spirit Steed's Stride (Lunar-Crystallize)	440109	crit	-
+356	6.63	linnea	Lumi Pound-Pound Pummeler 1	3225	normal	-
+360	6.75	columbina	Gravity Interference (Lunar-Crystallize)	280025	crit	-
+362	6.78	columbina	Skill (DoT)	11609	crit	-
+362	6.81	zibai	Normal 0	10598	crit	-
+366	6.99	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+376	7.32	zibai	Normal 1	9759	crit	-
+389	7.77	zibai	Normal 2	6475	crit	-
+408	8.43	zibai	Spirit Steed's Stride	32317	crit	-
+411	8.55	zibai	Spirit Steed's Stride (Lunar-Crystallize)	440109	crit	-
+416	8.7	columbina	Skill (DoT)	11609	crit	-
+420	8.82	zibai	lunarcrystallize	56822	shared	8.43
+424	8.97	zibai	Normal 0	10598	crit	-
+425	9.03	zibai	lunarcrystallize	37291	shared	8.43
+426	9.06	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+431	9.24	zibai	lunarcrystallize	56822	shared	8.43
+436	9.39	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+446	9.75	zibai	Spirit Steed's Stride	7065	normal	-
+450	9.87	zibai	Spirit Steed's Stride (Lunar-Crystallize)	96220	normal	-
+459	10.17	zibai	Normal 0	10598	crit	-
+473	10.65	columbina	Skill (DoT)	11609	crit	-
+475	10.68	zibai	Normal 1	9759	crit	-
+481	10.92	linnea	Lumi Heavy Overdrive Hammer	155764	crit	-
+486	11.13	columbina	Gravity Interference (Lunar-Crystallize)	280025	crit	-
+489	11.19	zibai	Normal 2	6475	crit	-
+497	11.46	zibai	Normal 2	6475	crit	-
+501	11.61	zibai	lunarcrystallize	51588	shared	11.19
+506	11.79	zibai	lunarcrystallize	60330	shared	11.19
+510	11.97	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+511	12.0	zibai	lunarcrystallize	46207	shared	11.19
+516	12.21	zibai	Normal 3	3570	normal	-
+519	12.3	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+529	12.63	columbina	Skill (DoT)	11609	crit	-
+530	12.69	zibai	Normal 4 (Lunar-Crystallize)	13931	normal	-
+536	12.87	zibai	Spirit Steed's Stride	32317	crit	-
+538	12.96	zibai	Spirit Steed's Stride (Lunar-Crystallize)	408535	crit	-
+548	13.35	zibai	Physical	1144	crit	-
+560	13.74	zibai	Physical	1054	crit	-
+574	14.22	zibai	Physical	699	crit	-
+578	14.37	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+584	14.61	columbina	Skill (DoT)	13351	crit	-
+588	14.76	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+596	15.06	columbina	Normal 0	1305	crit	-
+600	15.21	linnea	lunarcrystallize	43276	shared	14.76
+606	15.42	linnea	lunarcrystallize	48117	shared	14.76
+610	15.57	columbina	Gravity Interference (Lunar-Crystallize)	242809	crit	-
+611	15.57	columbina	Normal 1	1021	crit	-
+612	15.63	linnea	lunarcrystallize	47019	shared	14.76
+629	16.23	columbina	Normal 2	1631	crit	-
+630	16.26	linnea	Lumi Heavy Overdrive Hammer	128214	crit	-
+640	16.59	columbina	Skill (DoT)	13351	crit	-
+660	17.28	columbina	Normal 0	1305	crit	-
+661	17.31	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+669	17.64	columbina	Normal 1	1021	crit	-
+671	17.67	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+695	18.48	columbina	Skill	23849	crit	-
+696	18.51	columbina	Skill (DoT)	13351	crit	-
+714	19.17	columbina	Normal 0	1305	crit	-
+715	19.2	columbina	Gravity Interference (Lunar-Crystallize)	179307	crit	-
+724	19.53	columbina	Normal 1	1021	crit	-
+731	19.77	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+737	19.98	columbina	Gravity Interference (Lunar-Crystallize)	179307	crit	-
+740	20.1	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+742	20.16	columbina	Normal 2	1631	crit	-
+750	20.46	columbina	Skill (DoT)	11609	crit	-
+804	22.29	illuga	Dawnbearing Songbird (Tap)	8919	normal	-
+807	22.44	columbina	Skill (DoT)	11609	crit	-
+815	22.71	illuga	lunarcrystallize	48527	shared	22.29
+820	22.89	illuga	lunarcrystallize	45525	shared	22.29
+826	23.1	illuga	lunarcrystallize	45525	shared	22.29
+827	23.13	linnea	Lumi Heavy Overdrive Hammer	138893	crit	-
+858	24.18	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+862	24.3	illuga	Shadowless Reflection	48825	crit	-
+862	24.36	columbina	Skill (DoT)	11609	crit	-
+866	24.48	columbina	Gravity Interference (Lunar-Crystallize)	243739	crit	-
+868	24.54	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+925	26.34	columbina	Skill (DoT)	13351	crit	-
+927	26.61	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+930	26.7	columbina	Burst	45987	crit	-
+936	26.94	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+949	27.36	linnea	lunarcrystallize	53356	shared	26.94
+955	27.6	linnea	lunarcrystallize	53356	shared	26.94
+956	27.6	linnea	lunarcrystallize	53356	shared	26.94
+960	27.75	linnea	lunarcrystallize	53356	shared	26.94
+975	28.29	columbina	Skill (DoT)	11609	crit	-
+978	28.41	linnea	Lumi Heavy Overdrive Hammer	168418	crit	-
+988	28.74	zibai	Spirit Steed's Stride	37920	crit	-
+991	28.86	zibai	Spirit Steed's Stride (Lunar-Crystallize)	766426	crit	-
+999	29.16	columbina	Gravity Interference (Lunar-Crystallize)	316312	crit	-
+1009	29.49	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1016	29.73	zibai	Spirit Steed's Stride	37920	crit	-
+1018	29.82	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1019	29.85	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+1073	30.24	columbina	Skill (DoT)	11609	crit	-
+1073	30.24	zibai	Normal 0	14678	crit	-
+1078	31.92	zibai	Burst	27372	crit	-
+1078	31.92	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1079	31.98	zibai	Burst (Lunar-Crystallize)	112119	normal	-
+1083	32.19	columbina	Skill (DoT)	11609	crit	-
+1086	32.25	illuga	Aedon C2 Hit	4231	normal	-
+1087	32.25	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1088	32.34	zibai	lunarcrystallize	57506	shared	31.92
+1094	32.55	zibai	lunarcrystallize	67016	shared	31.92
+1095	32.61	zibai	Spirit Steed's Stride	37920	crit	-
+1099	32.73	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+1100	32.76	zibai	lunarcrystallize	67016	shared	31.92
+1100	32.76	zibai	lunarcrystallize	64251	shared	31.92
+1111	33.15	zibai	Normal 0	14678	crit	-
+1123	33.54	zibai	Normal 1	13780	crit	-
+1123	33.57	columbina	Gravity Interference (Lunar-Crystallize)	316312	crit	-
+1130	33.78	linnea	Lumi Heavy Overdrive Hammer	172636	crit	-
+1137	33.99	zibai	Normal 2	10266	crit	-
+1141	34.14	columbina	Skill (DoT)	11609	crit	-
+1145	34.26	zibai	Normal 2	2244	normal	-
+1158	34.71	zibai	lunarcrystallize	67645	shared	34.26
+1162	34.8	linnea	Lumi Pound-Pound Pummeler 1	3225	normal	-
+1164	34.92	zibai	lunarcrystallize	67645	shared	34.26
+1166	35.01	zibai	Spirit Steed's Stride	8290	normal	-
+1169	35.13	zibai	lunarcrystallize	58803	shared	34.26
+1170	35.13	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+1171	35.16	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1177	35.4	illuga	Aedon C2 Hit	4231	normal	-
+1180	35.52	zibai	Normal 0	14678	crit	-
+1192	35.91	zibai	Normal 1	13780	crit	-
+1195	36.06	columbina	Skill (DoT)	11609	crit	-
+1204	36.36	zibai	Normal 2	10266	crit	-
+1212	36.63	zibai	Normal 2	10266	crit	-
+1230	37.26	linnea	Lumi Pound-Pound Pummeler 1	3225	normal	-
+1233	37.38	zibai	Normal 3	4550	normal	-
+1239	37.59	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1248	37.92	zibai	Normal 4 (Lunar-Crystallize)	120098	crit	-
+1250	38.01	linnea	lunarcrystallize	67016	shared	37.59
+1252	38.04	columbina	Skill (DoT)	11609	crit	-
+1253	38.04	zibai	Spirit Steed's Stride	37920	crit	-
+1254	38.1	columbina	Gravity Interference (Lunar-Crystallize)	316312	crit	-
+1255	38.16	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+1258	38.25	illuga	Aedon C2 Hit	4231	normal	-
+1259	38.28	linnea	lunarcrystallize	67016	shared	37.59
+1261	38.28	linnea	lunarcrystallize	67016	shared	37.59
+1264	38.46	linnea	lunarcrystallize	67016	shared	37.59
+1265	38.49	zibai	Physical	267	normal	-
+1276	38.91	zibai	Physical	1054	crit	-
+1283	39.12	linnea	Lumi Heavy Overdrive Hammer	172636	crit	-
+1290	39.36	zibai	Physical	163	normal	-
+1297	39.6	zibai	Physical	699	crit	-
+1307	39.99	columbina	Skill (DoT)	11609	crit	-
+1313	40.17	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1319	40.41	zibai	Physical	1763	crit	-
+1324	40.53	linnea	Lumi Pound-Pound Pummeler 2	3225	normal	-
+1324	40.56	linnea	lunarcrystallize	59827	shared	40.17
+1332	40.83	linnea	lunarcrystallize	62585	shared	40.17
+1332	40.86	linnea	lunarcrystallize	59827	shared	40.17
+1337	41.04	linnea	lunarcrystallize	63186	shared	40.17
+1338	41.07	linnea	lunarcrystallize	62585	shared	40.17
+1342	41.22	zibai	Physical	1144	crit	-
+1357	41.7	zibai	Physical	1054	crit	-
+1364	41.91	columbina	Skill (DoT)	11609	crit	-
+1377	42.39	columbina	Skill	23849	crit	-
+1380	42.51	columbina	Gravity Interference (Lunar-Crystallize)	346963	crit	-
+1383	42.6	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1393	42.96	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1399	43.17	columbina	Gravity Interference (Lunar-Crystallize)	346963	crit	-
+1418	43.89	columbina	Skill (DoT)	11609	crit	-
+1454	45.12	illuga	Dawnbearing Songbird (Tap)	9528	normal	-
+1474	45.84	columbina	Skill (DoT)	11609	crit	-
+1475	45.9	linnea	Lumi Heavy Overdrive Hammer	155764	crit	-
+1504	46.89	columbina	Gravity Interference (Lunar-Crystallize)	243739	crit	-
+1506	46.95	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1516	47.28	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1516	47.28	illuga	Shadowless Reflection	24071	normal	-
+1517	47.34	linnea	lunarcrystallize	45525	shared	46.95
+1522	47.55	linnea	lunarcrystallize	45525	shared	46.95
+1527	47.73	linnea	lunarcrystallize	47194	shared	46.95
+1529	47.76	columbina	Skill (DoT)	13351	crit	-
+1545	48.36	columbina	Normal 0	1305	crit	-
+1558	48.78	columbina	Normal 1	888	crit	-
+1575	49.38	linnea	Lumi Pound-Pound Pummeler 1	20721	crit	-
+1621	49.74	columbina	Skill (DoT)	11609	crit	-
+1643	51.69	columbina	Skill (DoT)	11609	crit	-
+1665	52.47	columbina	Normal 0	1305	crit	-
+1680	52.95	columbina	Normal 1	1021	crit	-
+1695	53.49	linnea	Lumi Heavy Overdrive Hammer	138893	crit	-
+1698	53.58	columbina	Normal 2	1631	crit	-
+1700	53.67	columbina	Skill (DoT)	13351	crit	-
+1726	54.54	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1736	54.9	columbina	Gravity Interference (Lunar-Crystallize)	280025	crit	-
+1737	54.9	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1747	55.26	zibai	Spirit Steed's Stride	37920	crit	-
+1749	55.35	zibai	Spirit Steed's Stride (Lunar-Crystallize)	688431	crit	-
+1756	55.59	columbina	Skill (DoT)	11609	crit	-
+1758	55.62	zibai	Normal 0	14278	crit	-
+1759	55.65	zibai	lunarcrystallize	56737	shared	55.26
+1764	55.86	zibai	lunarcrystallize	55076	shared	55.26
+1770	56.07	zibai	lunarcrystallize	55076	shared	55.26
+1778	56.31	zibai	Spirit Steed's Stride	37521	crit	-
+1780	56.43	zibai	Spirit Steed's Stride (Lunar-Crystallize)	102612	normal	-
+1793	56.85	zibai	Normal 0	14278	crit	-
+1796	56.97	linnea	Lumi Pound-Pound Pummeler 1	3225	normal	-
+1804	57.24	zibai	Normal 1	13380	crit	-
+1807	57.33	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1811	57.48	illuga	Aedon C2 Hit	3899	normal	-
+1813	57.54	columbina	Skill (DoT)	11609	crit	-
+1819	57.69	zibai	Normal 2	10266	crit	-
+1826	57.93	zibai	Normal 2	10266	crit	-
+1831	58.14	zibai	lunarcrystallize	56822	shared	57.69
+1836	58.29	zibai	lunarcrystallize	56822	shared	57.69
+1842	58.5	zibai	lunarcrystallize	56822	shared	57.69
+1846	58.65	zibai	Spirit Steed's Stride	37920	crit	-
+1848	58.74	zibai	Spirit Steed's Stride (Lunar-Crystallize)	507502	crit	-
+1896	58.83	linnea	Lumi Heavy Overdrive Hammer	40808	normal	-
+1896	59.28	columbina	Gravity Interference (Lunar-Crystallize)	280025	crit	-
+1896	59.49	columbina	Skill (DoT)	11609	crit	-
+1896	59.88	linnea	Lumi Pound-Pound Pummeler 1	3225	normal	-
+1896	60.24	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1900	60.51	zibai	Burst	27372	crit	-
+1901	60.57	zibai	Burst (Lunar-Crystallize)	465394	crit	-
+1909	60.84	zibai	Normal 0	14678	crit	-
+1911	60.9	zibai	lunarcrystallize	51588	shared	60.51
+1916	61.05	illuga	Aedon C2 Hit	4231	normal	-
+1917	61.08	zibai	lunarcrystallize	60330	shared	60.51
+1921	61.23	zibai	Normal 1	3012	normal	-
+1922	61.29	zibai	lunarcrystallize	51588	shared	60.51
+1926	61.44	columbina	Skill (DoT)	11609	crit	-
+1939	61.86	zibai	Spirit Steed's Stride	8290	normal	-
+1941	61.95	zibai	Spirit Steed's Stride (Lunar-Crystallize)	507502	crit	-
+1949	62.25	zibai	Normal 0	14678	crit	-
+1950	62.28	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+1961	62.64	zibai	Normal 1	3012	normal	-
+1962	62.64	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+1975	63.12	zibai	Normal 2	10266	crit	-
+1982	63.36	columbina	Skill (DoT)	11609	crit	-
+1983	63.36	zibai	Normal 2	10266	crit	-
+1985	63.45	illuga	Aedon C2 Hit	4231	normal	-
+1990	63.66	columbina	Gravity Interference (Lunar-Crystallize)	280025	crit	-
+1998	63.87	illuga	lunarcrystallize	57975	shared	63.45
+2002	64.08	illuga	lunarcrystallize	57975	shared	63.45
+2004	64.14	zibai	Normal 3	20812	crit	-
+2004	64.14	linnea	Lumi Heavy Overdrive Hammer	155764	crit	-
+2008	64.29	illuga	lunarcrystallize	37860	shared	63.45
+2019	64.65	zibai	Normal 4 (Lunar-Crystallize)	111775	crit	-
+2024	64.8	zibai	Spirit Steed's Stride	37920	crit	-
+2026	64.89	zibai	Spirit Steed's Stride (Lunar-Crystallize)	507502	crit	-
+2035	65.19	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+2036	65.25	zibai	Physical	1144	crit	-
+2038	65.31	columbina	Skill (DoT)	11609	crit	-
+2045	65.55	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+2048	65.64	zibai	Physical	1054	crit	-
+2063	66.15	zibai	Physical	699	crit	-
+2071	66.42	zibai	Physical	699	crit	-
+2090	67.08	columbina	Skill	23849	crit	-
+2145	67.26	columbina	Skill (DoT)	13351	crit	-
+2145	67.65	linnea	Lumi Pound-Pound Pummeler 1	11342	crit	-
+2145	67.86	columbina	Gravity Interference (Lunar-Crystallize)	242255	crit	-
+2145	67.98	linnea	Lumi Pound-Pound Pummeler 2	11342	crit	-
+2145	68.85	columbina	Gravity Interference (Lunar-Crystallize)	267598	crit	-
+2151	69.18	columbina	Burst	45987	crit	-
+2151	69.24	columbina	Skill (DoT)	13351	crit	-
+2158	69.48	linnea	Lumi Heavy Overdrive Hammer	177812	crit	-
+2206	71.16	columbina	Skill (DoT)	11609	crit	-
+2219	71.55	illuga	Dawnbearing Songbird (Tap)	9528	normal	-
+2230	71.97	illuga	lunarcrystallize	54459	shared	71.55
+2236	72.15	illuga	lunarcrystallize	38534	shared	71.55
+2243	72.42	illuga	lunarcrystallize	53999	shared	71.55
+2243	72.42	illuga	lunarcrystallize	49553	shared	71.55
+2246	72.54	linnea	Lumi Heavy Overdrive Hammer	155764	crit	-
+2263	73.11	columbina	Skill (DoT)	11609	crit	-
+2267	73.26	columbina	Gravity Interference (Lunar-Crystallize)	280025	crit	-
+2278	73.62	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+2279	73.65	illuga	Shadowless Reflection	24071	normal	-
+2287	73.95	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+2320	75.09	columbina	Skill (DoT)	11609	crit	-
+2331	75.42	zibai	Spirit Steed's Stride	37920	crit	-
+2334	75.54	zibai	Spirit Steed's Stride (Lunar-Crystallize)	766426	crit	-
+2342	75.81	zibai	lunarcrystallize	67645	shared	75.42
+2349	76.05	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+2349	76.08	zibai	lunarcrystallize	64881	shared	75.42
+2351	76.08	zibai	lunarcrystallize	67645	shared	75.42
+2353	76.23	zibai	lunarcrystallize	67645	shared	75.42
+2355	76.29	zibai	Spirit Steed's Stride	37920	crit	-
+2357	76.38	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+2358	76.38	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+2370	76.83	zibai	Normal 0	14678	crit	-
+2375	77.01	columbina	Skill (DoT)	11609	crit	-
+2384	77.34	zibai	Normal 1	13780	crit	-
+2393	77.64	columbina	Gravity Interference (Lunar-Crystallize)	316312	crit	-
+2399	77.82	zibai	Normal 2	10266	crit	-
+2402	77.91	linnea	Lumi Heavy Overdrive Hammer	172636	crit	-
+2406	78.06	zibai	Normal 2	10266	crit	-
+2410	78.21	illuga	Aedon C2 Hit	4231	normal	-
+2421	78.63	illuga	lunarcrystallize	64048	shared	78.21
+2427	78.81	zibai	Spirit Steed's Stride	8290	normal	-
+2429	78.9	illuga	lunarcrystallize	64048	shared	78.21
+2430	78.9	illuga	lunarcrystallize	64048	shared	78.21
+2431	78.9	zibai	Spirit Steed's Stride (Lunar-Crystallize)	119664	normal	-
+2432	78.93	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+2433	78.96	columbina	Skill (DoT)	11609	crit	-
+2434	79.05	illuga	lunarcrystallize	64048	shared	78.21
+2442	79.32	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+2443	79.38	zibai	Normal 0	14678	crit	-
+2465	80.1	zibai	Spirit Steed's Stride	37920	crit	-
+2514	80.22	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+2514	80.91	columbina	Skill (DoT)	11609	crit	-
+2514	81.39	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+2514	81.72	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+2517	81.9	zibai	Burst	5984	normal	-
+2520	81.96	zibai	Burst (Lunar-Crystallize)	512830	crit	-
+2521	82.05	columbina	Gravity Interference (Lunar-Crystallize)	316312	crit	-
+2525	82.17	linnea	lunarcrystallize	67016	shared	81.72
+2527	82.23	zibai	Normal 0	3209	normal	-
+2531	82.38	linnea	lunarcrystallize	67016	shared	81.72
+2534	82.47	illuga	Aedon C2 Hit	8583	crit	-
+2536	82.56	linnea	lunarcrystallize	67016	shared	81.72
+2545	82.86	columbina	Skill (DoT)	11609	crit	-
+2547	82.92	zibai	Spirit Steed's Stride	37920	crit	-
+2550	83.04	zibai	Spirit Steed's Stride (Lunar-Crystallize)	547337	crit	-
+2556	83.22	linnea	Lumi Heavy Overdrive Hammer	172636	crit	-
+2561	83.4	zibai	Physical	267	normal	-
+2572	83.79	zibai	Physical	1054	crit	-
+2586	84.27	zibai	Physical	699	crit	-
+2587	84.27	linnea	Lumi Pound-Pound Pummeler 1	12310	crit	-
+2593	84.51	zibai	Physical	163	normal	-
+2596	84.63	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-
+2597	84.66	linnea	lunarcrystallize	39328	shared	84.27
+2602	84.84	columbina	Skill (DoT)	11609	crit	-
+2603	84.87	linnea	lunarcrystallize	62002	shared	84.27
+2608	85.08	linnea	lunarcrystallize	62002	shared	84.27
+2614	85.29	zibai	Physical	412	normal	-
+2637	86.07	zibai	Physical	1144	crit	-
+2648	86.43	columbina	Gravity Interference (Lunar-Crystallize)	289097	crit	-
+2650	86.49	zibai	Physical	1054	crit	-
+2656	86.7	linnea	Lumi Pound-Pound Pummeler 1	3225	normal	-
+2659	86.79	columbina	Skill (DoT)	11609	crit	-
+2666	87.06	linnea	Lumi Pound-Pound Pummeler 2	12310	crit	-

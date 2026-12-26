@@ -29,14 +29,18 @@ const CHARGE_HALT: [f64; 2] = [0.0, 0.06];
 const CHARGE_DEF_HALT: [bool; 2] = [false, true];
 
 const SKILL_HITMARK: i32 = 18;
+// Observed 0.48, 0.54 and 0.51 seconds after the fourth normal.
+const SKILL_NORMAL_4_DELAY: i32 = 30;
 const SKILL_STRIDE_HITMARK: [i32; 2] = [30, 34];
-const BURST_HITMARKS: [i32; 2] = [95, 95];
+// In all three observed bursts the Lunar hit followed the Geo hit by ~60 ms.
+const BURST_HITMARKS: [i32; 2] = [95, 99];
 
 const PARTICLE_ICD_KEY: &str = "zibai-particle-icd";
 const SKILL_KEY: &str = "zibai-skill";
 const RADIANCE_NA_ICD_KEY: &str = "zibai-radiance-na-icd";
 const RADIANCE_LCR_ICD_KEY: &str = "zibai-radiance-lcr-icd";
 const MAX_RADIANCE: f64 = 100.0;
+const SKILL_NORMAL_4_ABIL: &str = "Normal 4 (Lunar-Crystallize)";
 const SKILL_ABIL_1: &str = "Spirit Steed's Stride";
 const SKILL_ABIL_2: &str = "Spirit Steed's Stride (Lunar-Crystallize)";
 
@@ -44,6 +48,10 @@ const A1_KEY: &str = "zibai-a1";
 const A4_KEY: &str = "zibai-a4";
 const LUNAR_BONUS_KEY: &str = "zibai-lcr-bonus";
 const C1_KEY: &str = "zibai-c1";
+const C2_LINGER_KEY: &str = "zibai-c2-linger";
+// The last Stride ends the infusion before the party bonus. Teammate hits
+// bracket the latter's expiry between about 1.6 and 2.2 s of wall time.
+const C2_LINGER: i32 = 120;
 const C4_KEY: &str = "zibai-c4";
 const C6_KEY: &str = "zibai-c6";
 
@@ -55,8 +63,12 @@ static ATTACK_FRAMES: [[i32; FRAMES_LEN]; 4] = {
     a[1] = init_normal_cancel_slice(12, 36);
     a[1][Action::Attack as usize] = 18;
     a[1][Action::Walk as usize] = 29;
+    // N4 waits for the full N3 animation. Five uninterrupted strings put
+    // its impact 61–63 frames after N3's first strike, including hitlag.
     a[2] = init_normal_cancel_slice(27, 45);
-    a[2][Action::Attack as usize] = 40;
+    // Either a Stride or a swap can cut N3 short after its first hit.
+    a[2][Action::Swap as usize] = ATTACK_HITMARKS[2][0];
+    a[2][Action::Skill as usize] = ATTACK_HITMARKS[2][0];
     a[2][Action::Walk as usize] = 40;
     a[3] = init_normal_cancel_slice(27, 67);
     a[3][Action::Attack as usize] = 57;
@@ -86,7 +98,9 @@ static SKILL_FRAMES: [i32; FRAMES_LEN] = {
 
 static SKILL_SKILL_FRAMES: [i32; FRAMES_LEN] = {
     let mut a = init_abil_slice(61);
-    a[Action::Attack as usize] = 45;
+    // The shortest recorded Stride to N1 hit intervals were 22–23f.
+    // With the 30f first hit, hitlag and N1's 11f windup, allow N1 at 38f.
+    a[Action::Attack as usize] = 38;
     a[Action::Skill as usize] = 54;
     a[Action::Burst as usize] = 45;
     a[Action::Dash as usize] = 42;
@@ -161,8 +175,8 @@ fn a1_stride_bonus_dmg(sim: &Sim, idx: usize) -> f64 {
     if sim.chars[idx].ascension < 1 || !sim.mod_active(idx, A1_KEY) {
         return 0.0;
     }
-    let mult = if sim.chars[idx].cons >= 2 && sim.get_moonsign_level() >= 2 { 5.5 } else { 0.6 };
-    mult * total_def(sim, idx)
+    let c2_bonus = if sim.chars[idx].cons >= 2 && sim.get_moonsign_level() >= 2 { 5.5 } else { 0.0 };
+    (0.6 + c2_bonus) * total_def(sim, idx)
 }
 
 impl CharacterKit for ZibaiKit {
@@ -177,6 +191,7 @@ impl CharacterKit for ZibaiKit {
                 return;
             }
             sim.delete_mod(idx, SKILL_KEY);
+            sim.delete_mod(idx, C2_LINGER_KEY);
             if sim.chars[idx].cons >= 4 {
                 sim.delete_mod(idx, C4_KEY);
                 sim.chars[idx].normal_counter = 0;
@@ -185,6 +200,9 @@ impl CharacterKit for ZibaiKit {
 
         // Skill radiance on Lunar-Crystallize
         sim.subscribe(EV_LUNAR_CRYSTALLIZE, "zibai-radiance-lcr", move |sim, _ev| {
+            if sim.get_moonsign_level() < 2 {
+                return;
+            }
             if !sim.mod_active(idx, SKILL_KEY) || sim.mod_active(idx, RADIANCE_LCR_ICD_KEY) {
                 return;
             }
@@ -269,10 +287,10 @@ impl CharacterKit for ZibaiKit {
                     -1,
                     false,
                     Box::new(move |sim, _, ai| {
-                        if !sim.mod_active(idx, SKILL_KEY) {
+                        if !matches!(ai.attack_tag, tag::REACTION_LUNAR_CRYSTALLIZE | tag::DIRECT_LUNAR_CRYSTALLIZE) {
                             return 0.0;
                         }
-                        if matches!(ai.attack_tag, tag::REACTION_LUNAR_CRYSTALLIZE | tag::DIRECT_LUNAR_CRYSTALLIZE) {
+                        if sim.mod_active(idx, SKILL_KEY) || sim.mod_active(idx, C2_LINGER_KEY) {
                             0.3
                         } else {
                             0.0
@@ -333,14 +351,18 @@ impl CharacterKit for ZibaiKit {
             Action::Attack => {
                 let in_skill = sim.mod_active(idx, SKILL_KEY);
                 let nc = sim.chars[idx].normal_counter as usize;
-                let talent = char_talent(sim, idx, 0);
+                let talent = char_talent(sim, idx, if in_skill { 1 } else { 0 });
                 let table = if in_skill { T::SKILLATTACK[nc] } else { T::ATTACK[nc] };
+                let started = sim.f;
                 for (i, row) in table.iter().enumerate() {
                     let mult = row[talent];
                     let delay = ATTACK_HITMARKS[nc][i];
                     sim.queue_char_task(
                         idx,
                         Box::new(move |sim: &mut Sim| {
+                            if nc == 2 && i > 0 && sim.current_state_start() > started {
+                                return;
+                            }
                             let mut ai = AttackInfo::new(
                                 idx,
                                 &format!("Normal {nc}"),
@@ -381,26 +403,27 @@ impl CharacterKit for ZibaiKit {
                                         };
                                         let mut lcr = AttackInfo::new(
                                             idx,
-                                            "Normal 4 (Lunar-Crystallize)",
+                                            SKILL_NORMAL_4_ABIL,
                                             tag::DIRECT_LUNAR_CRYSTALLIZE,
                                             Element::Geo,
                                         );
                                         lcr.ignore_infusion = true;
-                                        lcr.durability = 25.0;
+                                        // Direct Lunar-Crystallize damage only. The normal
+                                        // owns the Geo application and its ICD.
                                         lcr.mult = T::SKILLLASTATTACKBONUS[talent] * (1.0 + bonus);
                                         lcr.use_def = true;
                                         lcr.ignore_def_percent = 1.0;
                                         let p = sim.pat_circle_on_player(Some(Point::new(0.0, 2.5)), 4.0);
                                         sim.queue_attack(lcr, p, 0, 0, vec![particle_cb(idx), radiance_cb(idx)]);
                                     }),
-                                    20,
+                                    SKILL_NORMAL_4_DELAY,
                                 );
                             }
                         }),
                         delay,
                     );
                 }
-                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, ATTACK_FRAMES[nc][Action::Dash as usize]);
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, nc, ATTACK_HITMARKS[nc][0]);
                 advance_normal(sim, idx);
                 Ok(info)
             }
@@ -459,11 +482,15 @@ impl CharacterKit for ZibaiKit {
                                     ai.poise_dmg = 50.0;
                                 }
                                 sim.queue_attack(ai, p, 0, 0, vec![particle_cb(idx), c4_skill_cb(idx)]);
+                                if i == 1 {
+                                    // Stride's own reaction uses the existing cooldown. Refresh it
+                                    // for the next reaction once both hits have resolved.
+                                    sim.delete_mod(idx, RADIANCE_LCR_ICD_KEY);
+                                }
                             }),
                             SKILL_STRIDE_HITMARK[i],
                         );
                     }
-                    sim.delete_mod(idx, RADIANCE_LCR_ICD_KEY);
                     let used = sim.ivar(idx, "skills_used") + 1;
                     sim.set_var(idx, "skills_used", used as f64);
                     if sim.chars[idx].cons >= 6 {
@@ -477,10 +504,13 @@ impl CharacterKit for ZibaiKit {
                     let max_skills = if sim.chars[idx].cons >= 1 { 5 } else { 4 };
                     if used >= max_skills {
                         sim.delete_mod(idx, SKILL_KEY);
+                        if sim.chars[idx].cons >= 2 {
+                            sim.add_status(idx, C2_LINGER_KEY, C2_LINGER, false);
+                        }
                     }
                     return Ok(ActionInfo::abil(
                         SKILL_SKILL_FRAMES,
-                        SKILL_SKILL_FRAMES[Action::Dash as usize],
+                        SKILL_SKILL_FRAMES[Action::Attack as usize],
                         AnimState::Skill,
                     ));
                 }
