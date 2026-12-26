@@ -9,6 +9,18 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 pub struct EscoffierKit;
+const SKILL_INITIAL: &str = "Low-Temperature Cooking";
+const SKILL_HIT: i32 = 23;
+// Recorded Surging Blade impacts were 65–70 frames after the initial hit.
+const ARKHE_DELAY: i32 = 70;
+const SKILL_TICKS: i32 = 20;
+
+fn skill_tick_frame(n: i32) -> i32 {
+    // Estimated first launch: initial hit at 23f + 77f to impact - 5f default travel.
+    // Alternate 58f and 59f. The twentieth impact is 1111f after the first.
+    95 + (117 * n) / 2
+}
+
 const NORMAL: [[i32; FRAMES_LEN]; 3] = {
     let mut f = [[0; FRAMES_LEN]; 3];
     f[0] = init_normal_cancel_slice(7, 22);
@@ -21,37 +33,43 @@ const NORMAL: [[i32; FRAMES_LEN]; 3] = {
     f[2][WALK] = 61;
     f
 };
+fn apply_a4(s: &mut Sim, idx: usize, enemy: usize) {
+    if s.chars[idx].ascension < 4 {
+        return;
+    }
+    let n = s
+        .chars
+        .iter()
+        .filter(|c| matches!(c.element, Element::Cryo | Element::Hydro))
+        .count()
+        .min(4);
+    let shred = [0.0, 0.05, 0.1, 0.15, 0.55][n];
+    s.add_enemy_resist_mod(
+        enemy,
+        "escoffier-a4-shred-cryo",
+        Element::Cryo,
+        -shred,
+        720,
+        true,
+    );
+    s.add_enemy_resist_mod(
+        enemy,
+        "escoffier-a4-shred-hydro",
+        Element::Hydro,
+        -shred,
+        720,
+        true,
+    );
+}
 fn a4(idx: usize) -> AttackCallback {
     Rc::new(RefCell::new(move |s: &mut Sim, cb: &AttackCB| {
-        if s.chars[idx].ascension < 4 || !cb.target_is_enemy {
+        if !cb.target_is_enemy {
             return;
         }
         let Some(e) = s.enemies.iter().position(|e| e.key == cb.target_key) else {
             return;
         };
-        let n = s
-            .chars
-            .iter()
-            .filter(|c| matches!(c.element, Element::Cryo | Element::Hydro))
-            .count()
-            .min(4);
-        let shred = [0.0, 0.05, 0.1, 0.15, 0.55][n];
-        s.add_enemy_resist_mod(
-            e,
-            "escoffier-a4-shred-cryo",
-            Element::Cryo,
-            -shred,
-            720,
-            true,
-        );
-        s.add_enemy_resist_mod(
-            e,
-            "escoffier-a4-shred-hydro",
-            Element::Hydro,
-            -shred,
-            720,
-            true,
-        );
+        apply_a4(s, idx, e);
     }))
 }
 fn particle(idx: usize) -> AttackCallback {
@@ -161,6 +179,18 @@ impl CharacterKit for EscoffierKit {
             )));
         }
         Ok(())
+    }
+    fn on_enemy_hit_event(
+        &mut self,
+        s: &mut Sim,
+        idx: usize,
+        attack: &mut AttackEvent,
+        enemy: usize,
+    ) {
+        // The initial hit already uses the reduced resistance of each enemy it hits.
+        if attack.info.abil == SKILL_INITIAL {
+            apply_a4(s, idx, enemy);
+        }
     }
     fn on_team_enemy_hit(
         &mut self,
@@ -293,28 +323,30 @@ impl CharacterKit for EscoffierKit {
                     "escoffier-travel",
                     *p.get("travel").unwrap_or(&5) as f64,
                 );
-                let mut ai = AttackInfo::new(
-                    idx,
-                    "Low-Temperature Cooking",
-                    tag::ELEMENTAL_ART,
-                    Element::Cryo,
-                );
+                let mut ai = AttackInfo::new(idx, SKILL_INITIAL, tag::ELEMENTAL_ART, Element::Cryo);
                 ai.icd_tag = icd_tag::ELEMENTAL_ART;
                 ai.icd_group = icd_group::ESCOFFIER_SKILL;
                 ai.durability = 25.0;
                 ai.mult = t::SKILLINITAL[char_talent(s, idx, 1)];
                 let pos = s.player_pos;
                 let pat = AttackPattern::new_circle(pos, 5.0, default_direction(), 360.0);
-                s.queue_attack(ai, pat, 23, 23, vec![particle(idx), a4(idx)]);
+                s.queue_attack(ai, pat, SKILL_HIT, SKILL_HIT, vec![particle(idx)]);
                 let src = s.f;
                 s.set_var(idx, "escoffier-skill-src", src as f64);
-                for i in 0..21 {
-                    let d = 148 + ((117 * i + 1) / 2);
-                    s.add_task(Box::new(move |s| tick(s, idx, src)), d);
+                for i in 0..SKILL_TICKS {
+                    s.add_task(Box::new(move |s| tick(s, idx, src)), skill_tick_frame(i));
                 }
-                s.add_status(idx, "escoffier-skill", 1318, false);
-                s.queue_char_task(
+                // The C6 window ends at the last launch, independent of projectile travel.
+                s.add_status(
                     idx,
+                    "escoffier-skill",
+                    skill_tick_frame(SKILL_TICKS - 1),
+                    false,
+                );
+                // Take the blade's snapshot just after the initial reaction.
+                // It includes Scroll from that hit, but subsequent swaps and
+                // party ATK changes do not alter the blade in flight.
+                s.add_task(
                     Box::new(move |s| {
                         if s.mod_active(idx, "escoffier-aligned-icd") {
                             return;
@@ -329,9 +361,9 @@ impl CharacterKit for EscoffierKit {
                         ai.strike_type = StrikeType::Spear;
                         ai.mult = t::ARKHE[char_talent(s, idx, 1)];
                         let pat = s.pat_circle_on_player(None, 5.0);
-                        s.queue_attack(ai, pat, 0, 0, vec![a4(idx)]);
+                        s.queue_attack(ai, pat, 0, ARKHE_DELAY, vec![a4(idx)]);
                     }),
-                    83,
+                    SKILL_HIT,
                 );
                 s.set_cd_with_delay(idx, Action::Skill, 900, 22);
                 c1(s, idx);

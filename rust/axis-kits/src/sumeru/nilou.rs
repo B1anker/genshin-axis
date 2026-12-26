@@ -11,9 +11,14 @@ const LUNAR_PRAYER: &str = "lunarprayer";
 const TRANQUILITY_AURA: &str = "tranquilityaura";
 const SKILL_STEP: &str = "dancestep";
 const SKILL_HITMARK: i32 = 16;
+// Estimated from dance hits, including pickups after swapping out.
+const DANCE_PARTICLE_DELAY: i32 = 68;
 const DELAY_DANCE: i32 = 30;
 const DELAY_STEPS: i32 = 40;
 const SKILL_CD: i32 = 18 * 60;
+// Measured reaction-to-damage median over 88 Bountiful Cores: 52.2f.
+// Spawn already takes 30f, and damage resolves one frame after expiry.
+const BOUNTIFUL_CORE_DURATION: i32 = 21;
 
 const ATTACK_FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
@@ -81,7 +86,7 @@ fn initial_particle_cb(idx: usize) -> AttackCallback {
         if sim.rng.float64() < 0.5 {
             count = 2.0;
         }
-        let delay = sim.chars[idx].particle_delay;
+        let delay = sim.chars[idx].skill_particle_delay(DANCE_PARTICLE_DELAY);
         sim.queue_particle("nilou", count, Element::Hydro, delay);
     }))
 }
@@ -95,7 +100,7 @@ fn pirouette_particle_cb(idx: usize) -> AttackCallback {
             return;
         }
         sim.add_status(idx, "nilou-pirouette-particle-icd", 6, true);
-        let delay = sim.chars[idx].particle_delay;
+        let delay = sim.chars[idx].skill_particle_delay(DANCE_PARTICLE_DELAY);
         sim.queue_particle("nilou", 1.0, Element::Hydro, delay);
     }))
 }
@@ -170,11 +175,11 @@ fn finish_dance(sim: &mut Sim, idx: usize, dance: bool) {
         sim.add_status(idx, TRANQUILITY_AURA, dur, true);
         let src = sim.f;
         sim.set_var(idx, "aura_src", src as f64);
-        tranquility_aura(sim, idx, src);
+        tranquility_aura(sim, idx, src, 0);
     }
 }
 
-fn tranquility_aura(sim: &mut Sim, idx: usize, src: i32) {
+fn tranquility_aura(sim: &mut Sim, idx: usize, src: i32, pulse: i32) {
     if sim.ivar(idx, "aura_src") != src {
         return;
     }
@@ -188,10 +193,14 @@ fn tranquility_aura(sim: &mut Sim, idx: usize, src: i32) {
     ai.durability = 25.0;
     let ap = sim.pat_circle_on_player(None, 2.5);
     sim.queue_attack(ai, ap, -1, 1, Vec::new());
+    // Six pulses span about 179 frames across the recorded dance cycles.
+    // Rounding each interval to 30 drops the final pulse before expiry,
+    // which also changes the shared Hydro ICD on the next cast.
+    let offset = |n| (179 * n + 3) / 6;
     sim.queue_char_task(
         idx,
-        Box::new(move |sim| tranquility_aura(sim, idx, src)),
-        30,
+        Box::new(move |sim| tranquility_aura(sim, idx, src, pulse + 1)),
+        offset(pulse + 1) - offset(pulse),
     );
 }
 
@@ -388,7 +397,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
             if let Some(gd) = sim.gadgets.get_mut(g) {
                 if gd.kind == 1 {
                     gd.bountiful = true;
-                    gd.duration = 24;
+                    gd.duration = BOUNTIFUL_CORE_DURATION;
                 }
             }
         });

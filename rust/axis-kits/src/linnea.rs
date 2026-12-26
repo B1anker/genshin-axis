@@ -21,15 +21,18 @@ const AIMED_HITMARKS: [i32; 2] = [15, 86];
 const SKILL_RECAST_KEY: &str = "linnea-skill-recast";
 const SKILL_RECAST_DUR: i32 = 36;
 const SKILL_DUR: i32 = 1500;
-const SKILL_SECOND_HIT_DELAY: i32 = 12;
+// 28 observed light pairs averaged 0.350 s. The next cycle still starts from hit one.
+const SKILL_SECOND_HIT_DELAY: i32 = 21;
 const SKILL_SUPER_POWER: &str = "linnea-super-power";
-const SKILL_SUPER_START: i32 = 78;
+// From the end of the recast window to the first impact.
+const SKILL_LIGHT_START: i32 = 90;
+const SKILL_HEAVY_START: i32 = 120;
 const SKILL_STANDARD_POWER: &str = "linnea-standard-power";
 const SKILL_MILLION_TON_HITMARK: i32 = 50;
 const SKILL_STANDARD_START: i32 = 48;
 const SKILL_STANDARD_INTERVAL: i32 = 340;
 const SKILL_MILLION_ABIL: &str = "Lumi Million Ton Crush";
-const SKILL_SUPER_INTERVAL: [i32; 3] = [111, 63, 144];
+const SKILL_SUPER_INTERVAL: [i32; 3] = [111, 63, 146];
 const SKILL_CD: i32 = 1080;
 const SKILL_CD_START: i32 = 1;
 const PARTICLE_ICD_KEY: &str = "linnea-particle-icd";
@@ -37,6 +40,9 @@ const PARTICLE_ICD: i32 = 540;
 
 const BURST_INITIAL_HEAL: i32 = 97;
 const BURST_HITMARK: i32 = 92;
+const BURST_SUMMON_START: i32 = 78;
+// Observed ~242 frames from the burst cut-in to the returning heavy hammer.
+const BURST_RETURN_START: i32 = 150;
 
 const A1_KEY: &str = "linnea-a1";
 const A4_KEY: &str = "linnea-a4";
@@ -97,8 +103,13 @@ fn particle_cb(idx: usize) -> AttackCallback {
     }))
 }
 
+fn lumi_active(sim: &Sim, idx: usize, src: i32) -> bool {
+    sim.ivar(idx, "skill_src") == src
+        && (sim.mod_active(idx, SKILL_STANDARD_POWER) || sim.mod_active(idx, SKILL_SUPER_POWER))
+}
+
 fn a1_ticker(sim: &mut Sim, idx: usize, src: i32) {
-    if sim.chars[idx].ascension < 1 || sim.ivar(idx, "skill_src") != src {
+    if sim.chars[idx].ascension < 1 || !lumi_active(sim, idx, src) {
         return;
     }
     let res = if sim.get_moonsign_level() >= 2 { -0.30 } else { -0.15 };
@@ -138,7 +149,7 @@ fn pound_pound_hammer(sim: &mut Sim, idx: usize, src: i32) {
     sim.queue_attack(ai.clone(), ap.clone(), 0, 0, vec![particle_cb(idx)]);
     sim.add_task(
         Box::new(move |sim: &mut Sim| {
-            if sim.ivar(idx, "skill_src") != src {
+            if !lumi_active(sim, idx, src) {
                 return;
             }
             ai.abil = "Lumi Pound-Pound Pummeler 2".to_string();
@@ -178,10 +189,7 @@ fn million_ton_hammer(sim: &mut Sim, idx: usize) {
 }
 
 fn lumi_attack(sim: &mut Sim, idx: usize, src: i32) {
-    if sim.ivar(idx, "skill_src") != src {
-        return;
-    }
-    if !sim.mod_active(idx, SKILL_STANDARD_POWER) && !sim.mod_active(idx, SKILL_SUPER_POWER) {
+    if !lumi_active(sim, idx, src) {
         return;
     }
     let hit_num = sim.ivar(idx, "skill_hit_num") as usize;
@@ -205,40 +213,54 @@ fn lumi_attack(sim: &mut Sim, idx: usize, src: i32) {
     sim.add_task(Box::new(move |sim| lumi_attack(sim, idx, src)), delay);
 }
 
+fn deploy_super(sim: &mut Sim, idx: usize, src: i32, returning: bool) {
+    let heavy = sim.count_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE) > 0;
+    sim.set_var(idx, "skill_hit_num", if heavy { 1.0 } else { 0.0 });
+    sim.add_status(idx, SKILL_SUPER_POWER, SKILL_DUR, false);
+    sim.set_var(idx, "skill_src", src as f64);
+    a1_ticker(sim, idx, src);
+    let delay = if returning {
+        BURST_RETURN_START
+    } else if heavy {
+        SKILL_HEAVY_START
+    } else {
+        SKILL_LIGHT_START
+    };
+    sim.add_task(Box::new(move |sim| lumi_attack(sim, idx, src)), delay);
+}
+
+fn open_recast_window(sim: &mut Sim, idx: usize, src: i32) {
+    sim.add_status(idx, SKILL_RECAST_KEY, SKILL_RECAST_DUR, true);
+    sim.set_var(idx, "skill_recast_src", src as f64);
+    sim.queue_char_task(
+        idx,
+        Box::new(move |sim| {
+            if sim.ivar(idx, "skill_recast_src") == src {
+                deploy_super(sim, idx, src, false);
+            }
+        }),
+        SKILL_RECAST_DUR,
+    );
+}
+
 fn skill_recast(sim: &mut Sim, idx: usize) -> ActionInfo {
     let rc = sim.ivar(idx, "recast_count") + 1;
     sim.set_var(idx, "recast_count", rc as f64);
     let src = sim.f;
-    sim.set_var(idx, "skill_recast_src", src as f64);
     if rc == 3 {
+        sim.set_var(idx, "skill_recast_src", src as f64);
         sim.delete_mod(idx, SKILL_RECAST_KEY);
         sim.set_var(idx, "skill_hit_num", 0.0);
         sim.set_var(idx, "skill_src", src as f64);
+        sim.add_status(idx, SKILL_STANDARD_POWER, SKILL_DUR, false);
         a1_ticker(sim, idx, src);
         sim.add_task(Box::new(move |sim| million_ton_hammer(sim, idx)), SKILL_MILLION_TON_HITMARK);
-        sim.add_status(idx, SKILL_STANDARD_POWER, SKILL_DUR, false);
         sim.add_task(
             Box::new(move |sim| lumi_attack(sim, idx, src)),
             SKILL_MILLION_TON_HITMARK + SKILL_STANDARD_START,
         );
     } else {
-        sim.add_status(idx, SKILL_RECAST_KEY, SKILL_RECAST_DUR, true);
-        sim.queue_char_task(
-            idx,
-            Box::new(move |sim: &mut Sim| {
-                if sim.ivar(idx, "skill_recast_src") != src {
-                    return;
-                }
-                if !sim.mod_active(idx, SKILL_SUPER_POWER) && sim.count_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE) > 0 {
-                    sim.set_var(idx, "skill_hit_num", 1.0);
-                }
-                sim.add_status(idx, SKILL_SUPER_POWER, SKILL_DUR, false);
-                sim.set_var(idx, "skill_src", src as f64);
-                a1_ticker(sim, idx, src);
-                sim.add_task(Box::new(move |sim| lumi_attack(sim, idx, src)), SKILL_SUPER_START);
-            }),
-            SKILL_RECAST_DUR,
-        );
+        open_recast_window(sim, idx, src);
     }
     ActionInfo::abil(SKILL_RECAST_FRAMES, SKILL_RECAST_FRAMES[Action::Jump as usize], AnimState::Skill)
 }
@@ -468,25 +490,7 @@ impl CharacterKit for LinneaKit {
                 sim.set_var(idx, "recast_count", 0.0);
                 sim.delete_mod(idx, SKILL_STANDARD_POWER);
                 sim.delete_mod(idx, SKILL_SUPER_POWER);
-                sim.add_status(idx, SKILL_RECAST_KEY, SKILL_RECAST_DUR, true);
-                let src = sim.f;
-                sim.set_var(idx, "skill_recast_src", src as f64);
-                sim.queue_char_task(
-                    idx,
-                    Box::new(move |sim: &mut Sim| {
-                        if sim.ivar(idx, "skill_recast_src") != src {
-                            return;
-                        }
-                        if !sim.mod_active(idx, SKILL_SUPER_POWER) && sim.count_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE) > 0 {
-                            sim.set_var(idx, "skill_hit_num", 1.0);
-                        }
-                        sim.add_status(idx, SKILL_SUPER_POWER, SKILL_DUR, false);
-                        sim.set_var(idx, "skill_src", src as f64);
-                        a1_ticker(sim, idx, src);
-                        sim.add_task(Box::new(move |sim| lumi_attack(sim, idx, src)), SKILL_SUPER_START);
-                    }),
-                    SKILL_RECAST_DUR,
-                );
+                open_recast_window(sim, idx, sim.f);
                 if sim.chars[idx].cons >= 1 {
                     if !sim.mod_active(idx, C1_KEY) {
                         sim.set_var(idx, "c1_stacks", 0.0);
@@ -501,19 +505,30 @@ impl CharacterKit for LinneaKit {
             }
             Action::Burst => {
                 let talent = char_talent(sim, idx, 2);
+                let returning = sim.mod_active(idx, SKILL_SUPER_POWER);
+                // Burst preserves the form present at cast. Keep Standard Lumi's
+                // attack cycle alive until the duration refresh at the hitmark.
+                sim.extend_status(idx, SKILL_STANDARD_POWER, BURST_HITMARK);
+                if returning {
+                    // Lumi joins the cut-in. Invalidate both the next swing and any pending second hit.
+                    sim.set_var(idx, "skill_src", -1.0);
+                }
                 sim.queue_char_task(
                     idx,
                     Box::new(move |sim: &mut Sim| {
                         if sim.mod_active(idx, SKILL_STANDARD_POWER) {
                             sim.add_status(idx, SKILL_STANDARD_POWER, SKILL_DUR, false);
+                        } else if returning {
+                            deploy_super(sim, idx, sim.f, true);
                         } else if sim.mod_active(idx, SKILL_SUPER_POWER) {
+                            // A pending skill deployment may have finished during the cut-in.
                             sim.add_status(idx, SKILL_SUPER_POWER, SKILL_DUR, false);
                         } else {
                             let src = sim.f;
                             sim.add_status(idx, SKILL_SUPER_POWER, SKILL_DUR, false);
                             sim.set_var(idx, "skill_src", src as f64);
                             a1_ticker(sim, idx, src);
-                            sim.add_task(Box::new(move |sim| lumi_attack(sim, idx, src)), SKILL_SUPER_START);
+                            sim.add_task(Box::new(move |sim| lumi_attack(sim, idx, src)), BURST_SUMMON_START);
                         }
                     }),
                     BURST_HITMARK,

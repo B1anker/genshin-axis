@@ -5,6 +5,8 @@ use crate::events::*;
 use crate::geometry::*;
 use crate::sim::*;
 
+type ReactionBonus = (f64, serde_json::Map<String, serde_json::Value>);
+
 impl Sim {
     pub fn next_attack_sequence(&mut self) -> i32 {
         self.attack_sequence += 1;
@@ -1380,6 +1382,12 @@ impl Sim {
         }
     }
 
+    fn contributor_bonus(&self, ai: &AttackInfo) -> ReactionBonus {
+        let mut sources = serde_json::Map::new();
+        let value = self.react_bonus_traced(ai.actor_index, ai, self.debug.then_some(&mut sources));
+        (value, sources)
+    }
+
     pub fn queue_special_reaction_attack_with_snap(
         &mut self,
         r: SpecialReaction,
@@ -1388,16 +1396,28 @@ impl Sim {
         dmg_delay: i32,
         callbacks: Vec<AttackCallback>,
     ) {
-        if dmg_delay > 0 {
-            self.add_task(
-                Box::new(move |sim: &mut Sim| {
-                    sim.apply_special_reaction_attack_with_snap(r, ai, snaps, callbacks);
-                }),
-                dmg_delay,
-            );
-        } else {
-            self.apply_special_reaction_attack_with_snap(r, ai, snaps, callbacks);
+        if dmg_delay <= 0 {
+            self.apply_special_reaction_attack_with_snap(r, ai, snaps, None, callbacks);
+            return;
         }
+        // Each Moondrift projectile takes its contributors' reaction bonuses
+        // with their EM at launch. Keep the matching trace through the flight.
+        let bonuses = (ai.attack_tag == tag::REACTION_LUNAR_CRYSTALLIZE).then(|| {
+            let mut part = ai.clone();
+            std::array::from_fn(|i| {
+                if i >= self.chars.len() || !r.contributors[i] {
+                    return None;
+                }
+                part.actor_index = i;
+                Some(self.contributor_bonus(&part))
+            })
+        });
+        self.add_task(
+            Box::new(move |sim: &mut Sim| {
+                sim.apply_special_reaction_attack_with_snap(r, ai, snaps, bonuses, callbacks);
+            }),
+            dmg_delay,
+        );
     }
 
     fn apply_special_reaction_attack_with_snap(
@@ -1405,6 +1425,7 @@ impl Sim {
         r: SpecialReaction,
         ai: AttackInfo,
         snaps: [Snapshot; 4],
+        mut bonuses: Option<[Option<ReactionBonus>; 4]>,
         callbacks: Vec<AttackCallback>,
     ) {
         if r.target >= self.enemies.len() || !self.enemies[r.target].alive {
@@ -1456,13 +1477,10 @@ impl Sim {
             let em = atk.snapshot.stats[EM];
             let base = crate::reaction::reaction_lvl_base(lvl);
             let em_bonus = (6.0 * em) / (2000.0 + em);
-            let mut sources_opt = if self.debug {
-                Some(serde_json::Map::new())
-            } else {
-                None
-            };
-            let react_bonus = self.react_bonus_traced(i, &atk.info, sources_opt.as_mut());
-            let sources = sources_opt.unwrap_or_default();
+            let (react_bonus, sources) = bonuses
+                .as_mut()
+                .and_then(|b| b[i].take())
+                .unwrap_or_else(|| self.contributor_bonus(&atk.info));
             let mut damage = (coeff * (1.0 + em_bonus + react_bonus) * base * (1.0 + atk.info.base_dmg_bonus) + atk.info.flat_dmg)
                 * (1.0 + atk.info.elevation)
                 * special_multiplier;

@@ -627,13 +627,39 @@ fn golden_frostbound(s: &mut Sim, g: G) {
             }
         }
     }
+    fn empower(s: &mut Sim, g: G) {
+        const DURATION: i32 = 360;
+        let v = 0.3 + 0.1 * g.r;
+        let bonus = sv(&[(GEO_P, v)]);
+        // Show the Geo bonus on the panel for its full duration. Apply it only
+        // at impact so pre-buff snapshots benefit and later ones don't double dip.
+        s.add_stat_mod(
+            g.i,
+            "golden-frostbound-oath-geo",
+            DURATION,
+            true,
+            GEO_P,
+            false,
+            Box::new(|_, _| None),
+            Some(Box::new(move |_, _| Some(bonus))),
+        );
+        atk_fn(s, g.i, "golden-frostbound-oath-hit", DURATION, move |_, _, _| Some(bonus));
+        react_tags(s, g.i, "golden-frostbound-oath-lcr", DURATION, LCR, v);
+    }
+    // The triggering hit benefits even though its stat snapshot already exists.
+    on_hit(s, g, &g.key("goldenfrostboundoath-hit"), move |s, _, ae| {
+        if matches!(ae.info.attack_tag, tag::ELEMENTAL_ART | tag::DIRECT_LUNAR_CRYSTALLIZE) {
+            empower(s, g);
+        }
+    });
     on_dmg(s, g, &g.key("goldenfrostboundoath"), move |s, h| {
         if !h.is(TRIGGERS) {
             return;
         }
-        let v = 0.3 + 0.1 * g.r;
-        stat(s, i, "golden-frostbound-oath-geo", 360, &[(GEO_P, v)]);
-        react_tags(s, i, "golden-frostbound-oath-lcr", 360, LCR, v);
+        if h.tag == tag::REACTION_LUNAR_CRYSTALLIZE {
+            empower(s, g);
+        }
+        // Check for Moondrifts after the hit has had a chance to create them.
         src.set(s.f);
         tick(s, g, s.f, src.clone());
     });
