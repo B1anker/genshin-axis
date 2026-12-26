@@ -7,7 +7,7 @@
 - `shared/`：队伍、配装、命中说明等纯函数，不引用 `lib/`、`ui/` 或 Node。
 - `lib/`：排轴搜索与结果分析，服务端和浏览器 Worker 都会运行，不引用 Node。读文件、启动引擎进程等放在 `lib/node/`。
 - `server/`：一个 `routes/` 文件对应一组接口，`server.ts` 只负责启动。
-- `ui/src/entries/` 只负责挂载页面。组件按页面分在 `components/` 的 `calculator/`、`timeline/`、`recording/`、`video/`，状态逻辑放 `hooks/`，请求与 Worker 放 `engine/`。
+- `ui/src/entries/` 只负责挂载页面。组件按页面分在 `components/` 的 `calculator/`、`timeline/`、`recording/`、`review/`、`video/`，状态逻辑放 `hooks/`，请求与 Worker 放 `engine/`。
 - `public/` 只放直接对外提供的文件和构建产物，不放源码。
 - Rust 新角色：写好角色模块后，在 `rust/axis-kits/src/roster.rs` 加一行。
 
