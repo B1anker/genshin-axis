@@ -792,7 +792,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
         <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <DialogBody className="space-y-4">
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label>{t('bs.driverLabel')}</Label>
                 <Select value={form.driver} onValueChange={(v) => updateForm((f) => ({ ...f, driver: v }))}>
                   <SelectTrigger aria-label={t('bs.driverLabel')}>
@@ -809,7 +809,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 </Select>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label>{t('bs.iterationsLabel')}</Label>
                 <Select value={form.iterations} onValueChange={(v) => updateForm((f) => ({ ...f, iterations: v }))}>
                   <SelectTrigger aria-label={t('bs.iterationsLabel')}>
@@ -823,7 +823,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 </Select>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label>{t('bs.depthLabel')}</Label>
                 <Select value={form.depth} onValueChange={(v) => updateForm((f) => ({ ...f, depth: v }))}>
                   <SelectTrigger aria-label={t('bs.depthLabel')}>
@@ -841,7 +841,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 {teamMembers.some((c) => c.id === 'danica') && !form.driver && t('bs.depthDanicaHint')}
               </p>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label htmlFor="bs-duration">{t('bs.durationLabel')}</Label>
                 <Input
                   id="bs-duration"
@@ -860,7 +860,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label htmlFor="bs-delay">{t('bs.delayLabel')}</Label>
                 <Input
                   id="bs-delay"
@@ -879,7 +879,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label htmlFor="bs-pdelay">{t('bs.particleDelayLabel')}</Label>
                 <Input
                   id="bs-pdelay"
@@ -898,7 +898,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label>{t('bs.energyModeLabel')}</Label>
                 <Select value={form.energyMode} onValueChange={(v) => updateForm((f) => ({ ...f, energyMode: v }))}>
                   <SelectTrigger aria-label={t('bs.energyModeLabel')}>
@@ -912,7 +912,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 </Select>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <Label htmlFor="bs-particles">{t('bs.particlesLabel')}</Label>
                 <Input
                   id="bs-particles"
@@ -971,7 +971,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
             <div className="border-t border-border pt-3">
               <h3 className="mb-3 text-[0.9375rem] font-semibold text-foreground">{t('bs.enemySection')}</h3>
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <Label>{t('bs.enemyPresetLabel')}</Label>
                   <Select value={form.enemyPreset} onValueChange={handleEnemyPreset}>
                     <SelectTrigger aria-label={t('bs.enemyPresetLabel')}>
@@ -989,7 +989,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   </Select>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <Label>{t('bs.enemyCountLabel')}</Label>
                   <Select value={form.count} onValueChange={(v) => updateForm((f) => ({ ...f, count: v }))}>
                     <SelectTrigger aria-label={t('bs.enemyCountLabel')}>
@@ -1003,7 +1003,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   </Select>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <Label htmlFor="bs-elvl">{t('dlg.settings.enemyLevel')}</Label>
                   <Input
                     id="bs-elvl"
@@ -1022,7 +1022,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   )}
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <Label>{t('bs.freezeLabel')}</Label>
                   <Select value={form.freeze} onValueChange={(v) => updateForm((f) => ({ ...f, freeze: v }))}>
                     <SelectTrigger aria-label={t('bs.freezeLabel')}>
@@ -1038,7 +1038,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
               {form.count !== '1' && (
                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 items-end">
-                  <div className="space-y-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <Label htmlFor="bs-spacing">{t('bs.spacingLabel')}</Label>
                     <Input
                       id="bs-spacing"

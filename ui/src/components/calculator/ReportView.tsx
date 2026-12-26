@@ -819,10 +819,13 @@ export function ReportView({
                 variant={baseline ? 'secondary' : 'outline'}
                 size="xs"
                 onClick={onToggleBaseline}
+                aria-label={baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
                 className="text-xs"
               >
                 <Pin className={cn('size-3.5', baseline && 'text-primary')} />
-                {baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
+                <span className="hidden sm:inline">
+                  {baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
+                </span>
               </Button>
             </div>
           </div>
@@ -960,7 +963,7 @@ export function ReportView({
                             key={c.id}
                             className={cn(
                               c.meta.element,
-                              'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 min-h-[2.875rem] rounded-lg px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
+                              'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
                             )}
                           >
                             <div className="flex min-w-0 items-center gap-2">

@@ -366,7 +366,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
           {t('energy.filter.onlyOverflow')}
         </label>
 
-        <Button variant="outline" size="sm" onClick={reset} className="text-primary">
+        <Button variant="ghost" size="sm" onClick={reset} className="justify-self-start text-primary">
           <RotateCcw className="size-3.5" />
           {t('analysis.reset')}
         </Button>
@@ -635,7 +635,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
             </div>
           )}
 
-          <div className="max-h-[21.5625rem] divide-y divide-border/70 overflow-y-auto thin-scrollbar">
+          <div className="max-h-[21.5625rem] divide-y divide-border/70 overflow-y-auto rounded-xl border border-border bg-card px-2.5 thin-scrollbar">
             {burstRows.length ? (
               burstRows.map((q, idx) => {
                 const c = chars[q.index]
@@ -668,7 +668,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                         {meter}（{cost}）{q.cast ? ` · ${actual}` : ''}
                       </span>
                       {q.cast && (
-                        <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-muted-foreground">
+                        <div className="mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1.5 text-muted-foreground">
                           {q.drain != null && (
                             <QJumpBtn
                               frame={q.drain}
