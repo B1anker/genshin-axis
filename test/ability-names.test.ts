@@ -3,7 +3,7 @@ import { test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { literal } from '../shared/combat/ability-data.ts'
-import { abilityName } from '../shared/combat/ability-names.ts'
+import { abilityName, englishAbilityName } from '../shared/combat/ability-names.ts'
 
 test('Mavuika and Citlali retain the names of each individual damage source', () => {
   assert.equal(abilityName('mavuika', 'Rings of Searing Radiance', 4), '焚曜之环')
@@ -60,4 +60,13 @@ test('fallback uses the category without exposing IDs, changing the source or gu
   assert.equal(abilityName('unknown', 'Other Hit', 29), '超绽放')
   assert.equal(abilityName('unknown', '__proto__'), '未分类伤害')
   assert.equal(abilityName('odette', '自定义舞步'), '自定义舞步')
+})
+
+test('English names count combos from 1 and stay safe in a table', () => {
+  assert.equal(englishAbilityName('odette', 'Normal 0'), 'Normal 1')
+  assert.equal(englishAbilityName('anastasya', 'Normal 3 (Stellar-Conduct)'), 'Normal 4 (Stellar-Conduct)')
+  assert.equal(englishAbilityName('danica', 'Storm Anchor Normal 1'), 'Storm Anchor Normal 1')
+  assert.equal(englishAbilityName('wriothesley', 'Normal 1'), 'Normal 1')
+  assert.equal(englishAbilityName('anastasya', 'Doom 3 (C6)'), 'Doom 3 (C6)')
+  assert.equal(englishAbilityName('odette', '"Plume" Dance Move'), 'Plume Dance Move')
 })

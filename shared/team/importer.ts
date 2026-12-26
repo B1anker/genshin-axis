@@ -439,6 +439,112 @@ function parseEnka(data, db, lookup) {
   }
 }
 
+const panelStatMap = {
+  生命值: 'hp',
+  攻击力: 'atk',
+  防御力: 'def',
+  元素精通: 'em',
+  元素充能效率: 'er',
+  暴击率: 'cr',
+  暴击伤害: 'cd',
+  治疗加成: 'heal',
+  火元素伤害加成: 'pyro%',
+  水元素伤害加成: 'hydro%',
+  冰元素伤害加成: 'cryo%',
+  雷元素伤害加成: 'electro%',
+  风元素伤害加成: 'anemo%',
+  岩元素伤害加成: 'geo%',
+  草元素伤害加成: 'dendro%',
+  物理伤害加成: 'phys%',
+}
+// Flat and percent HP, ATK and DEF share a name, only the unit tells them apart.
+const panelStat = (name, unit) => {
+  const key = panelStatMap[name]
+  return ['hp', 'atk', 'def'].includes(key) ? key + unit : key
+}
+const panelSlotIndex = { '🌷': 0, '🪶': 1, '⏳': 2, '🍷': 3, '👑': 4 }
+const panelChar = /^(.+?) \[Lv\. (\d+), ☆\d, C(\d)\] \[Lv\. (.+)\]$/
+const panelWeapon = /^(.+?) \[Lv\. (\d+), ☆\d, ❖(\d)\]$/
+const panelPiece = /^(\S+) (\S+?): ([\d.]+)(%?) \[☆\d \+\d+ (.+?)\]/
+const isPanelText = (text) => /^\/\/ .+ \[Lv\. \d+, ☆\d, C\d\]/m.test(text)
+
+// Chinese panel dump: one comment block per character between "=====" lines,
+// with the weapon, the final stats and the five artifacts.
+function parsePanelText(text, db, lookup) {
+  const lines = text.split(/\r?\n/).map((l) => l.replace(/^\s*\/\/ ?/, '').trim())
+  const blocks: string[][] = [[]]
+  for (const line of lines) {
+    if (/^={5,}$/.test(line)) blocks.push([])
+    else if (line && !/^-{5,}$/.test(line)) blocks.at(-1).push(line)
+  }
+  // Every block ends in a separator, so text after the last one was cut off.
+  const cut = blocks.pop().length > 0
+
+  const characters = []
+  const skipped = []
+  for (const block of blocks) {
+    const head = block.length && panelChar.exec(block[0])
+    if (!head) continue
+    const charMeta = lookup.charByKey.get(norm(head[1]))
+    if (!charMeta) {
+      skipped.push(head[1])
+      continue
+    }
+    const warnings = []
+    // "Lv. 11 (8 +3)" is 8 plus a constellation bonus the engine adds itself.
+    const talents = head[4].split(/, Lv\. /).map((t) => Number(/\((\d+) /.exec(t)?.[1] ?? t))
+    const level = Number(head[2])
+    if (ascensionCaps.includes(level)) warnings.push(`文件没写 ${level} 级是否已突破，按已突破处理`)
+    const w = block.map((l) => panelWeapon.exec(l)).find(Boolean)
+    const pieces = Array(5).fill(null)
+    const setCounts = {}
+    block.forEach((line, i) => {
+      const piece = panelPiece.exec(line)
+      const slot = piece && panelSlotIndex[piece[1]]
+      if (slot == null) return
+      const setMeta = lookup.setByKey.get(norm(piece[5]))
+      if (setMeta) setCounts[setMeta.id] = (setCounts[setMeta.id] ?? 0) + 1
+      else warnings.push(`未收录圣遗物套装「${piece[5]}」`)
+      pieces[slot] = {
+        main: panelStat(piece[2], piece[4]),
+        value: Number(piece[3]),
+        subs: [...(block[i + 1] ?? '').matchAll(/\[([^[\]:]+): ([\d.]+)(%?)[^\]]*\]/g)].map((m) => [
+          panelStat(m[1], m[3]),
+          Number(m[2]),
+        ]),
+      }
+    })
+    const missingCount = pieces.filter((p) => !p).length
+    if (missingCount > 0 && missingCount < 5) warnings.push(`仅装备了 ${5 - missingCount} 件圣遗物，空缺部位按 0 填充`)
+    if (missingCount === 5) warnings.push('未发现已装备圣遗物，词条按 0 填充')
+    characters.push(
+      finalizeMember(
+        charMeta,
+        {
+          level,
+          cons: Number(head[3]),
+          talents,
+          weapon: w && lookup.weaponByKey.get(norm(w[1])),
+          weaponLabel: w?.[1],
+          weaponLevel: w?.[2],
+          refine: w?.[3],
+          sets: setsFromCounts(setCounts),
+          pieces,
+        },
+        db,
+        warnings,
+      ),
+    )
+  }
+  return {
+    format: 'PANEL',
+    label: '角色面板文本',
+    characters,
+    skipped,
+    globalWarnings: cut ? ['文本末尾不完整，最后一名角色没有导入。请选择完整的文件。'] : [],
+  }
+}
+
 function splitAggregateToPieces(stats, charElement, warnings) {
   // Choose plausible main stats that fit inside the aggregate stat pool so total stays exact.
   const remain = { ...stats }
@@ -562,7 +668,7 @@ function parseGcsim(text, db, lookup) {
   }
 
   if (!byChar.size) {
-    throw new Error('未能识别配置格式。请粘贴 GOOD JSON、Enka.Network JSON 或 gcsim 配置文本。')
+    throw new Error('未能识别配置格式。请粘贴 GOOD JSON、Enka.Network JSON、角色面板文本或 gcsim 配置文本。')
   }
 
   const characters = []
@@ -645,5 +751,6 @@ export function parseImport(input: any, db: any): any {
     }
     return parseImport(parsed, db)
   }
+  if (isPanelText(text)) return parsePanelText(text, db, lookup)
   return parseGcsim(text, db, lookup)
 }
