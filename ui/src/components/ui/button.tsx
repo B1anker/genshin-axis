@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
   [
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium',
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium',
     'transition-all duration-150 select-none',
     'cursor-pointer active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
@@ -14,19 +14,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-xs hover:bg-[#066d66] active:bg-[#055e58]',
+        default:
+          'bg-primary text-primary-foreground shadow-xs border border-[var(--lab-gold)]/60 hover:brightness-110 active:brightness-95',
         destructive: 'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
         outline:
-          'border border-border bg-card text-foreground shadow-2xs hover:bg-accent/70 hover:text-accent-foreground hover:border-primary/35',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-[#e1ecef] hover:text-foreground',
+          'border border-border bg-card text-foreground shadow-2xs hover:bg-accent/70 hover:text-accent-foreground hover:border-[var(--lab-gold)]',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground',
         ghost: 'text-foreground/80 hover:bg-accent/80 hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline active:scale-100',
       },
       size: {
         default: 'h-9 px-4 py-2',
-        sm: 'h-8 rounded-md px-3 text-xs',
-        xs: 'h-7 rounded-md px-2.5 text-xs',
-        lg: 'h-10 rounded-lg px-5 text-sm font-semibold',
+        sm: 'h-8 px-3.5 text-xs',
+        xs: 'h-7 px-3 text-xs',
+        lg: 'h-10 px-6 text-sm font-semibold',
         icon: 'size-9',
         'icon-sm': 'size-8',
         'icon-xs': 'size-7',

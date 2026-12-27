@@ -17,7 +17,7 @@ export function FrameHitsDialog({ open, onOpenChange, frame, hits, selectedHit =
         </DialogHeader>
         <DialogBody className="space-y-3">
           {note && <p className="rounded-lg bg-[#fff6e9] px-3 py-2 text-xs text-[#9d5316]">{note}</p>}
-          <div className="rounded-xl border border-border bg-white overflow-hidden">
+          <div className="rounded-xl border border-border bg-card overflow-hidden">
             {hits.map((hit, i) => (
               <HitDetailRow
                 key={`${hit.frame}-${hit.index}-${hit.target}-${i}`}

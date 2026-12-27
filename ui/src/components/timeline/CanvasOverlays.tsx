@@ -20,7 +20,7 @@ export function TimelineTooltip({ tooltip }: { tooltip: TooltipState | null }) {
         top: tooltip.y + 'px',
         transform: tooltip.below ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
       }}
-      className="pointer-events-none fixed z-50 w-max max-w-[min(28.75rem,calc(100vw-1.5rem))] rounded-lg bg-[#1b2e40]/95 px-2.5 py-1.5 font-sans text-[0.71875rem] leading-snug text-white shadow-lg"
+      className="pointer-events-none fixed z-50 w-max max-w-[min(28.75rem,calc(100vw-1.5rem))] rounded-lg bg-[#2f3850]/95 px-2.5 py-1.5 font-sans text-[0.71875rem] leading-snug text-white shadow-lg"
     >
       <div className="truncate font-semibold">{tooltip.title}</div>
       {tooltip.subtitle && (
