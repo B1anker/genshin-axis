@@ -299,7 +299,7 @@ export function CompareView({
     return (
       <div className="space-y-4">
         <Card className="lab-compare-empty px-5 py-4">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1 max-w-3xl">
               <div className="flex items-center gap-2 font-semibold text-base">
                 <Scale className="size-4.5 shrink-0" />

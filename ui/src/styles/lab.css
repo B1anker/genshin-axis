@@ -98,6 +98,9 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-console > .studio-art { z-index: -1; height: 100%; }
 .lab-headline { font-size: clamp(1.5rem, 1.9vw, 2.125rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .lab-lead { margin-top: 0.625rem; max-width: 34em; font-size: 0.8125rem; line-height: 1.65; color: var(--stage-ink-soft); text-wrap: pretty; }
+/* Break between words, not inside them. */
+.lab-stage:lang(ko) { word-break: keep-all; }
+.lab-stage:lang(ja) { word-break: auto-phrase; }
 .lab-dps { display: block; width: 100%; margin-top: auto; text-align: left; }
 .lab-dps-label { display: flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--stage-ink-soft); }
 .lab-dps strong {
@@ -300,7 +303,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 
 @keyframes lab-spin { to { rotate: 360deg; } }
 @keyframes lab-sheen { 0%, 55% { translate: -100%; } 85%, 100% { translate: 100%; } }
-@keyframes lab-arrive { from { opacity: 0; transform: translate(3rem, 0); } }
+/* Solid early on: a see-through face would show the colour field growing behind it. */
+@keyframes lab-arrive { from { opacity: 0; transform: translate(3rem, 0); } 12% { opacity: 1; } }
 @keyframes lab-sheet { from { translate: 0 2.5rem; } }
 @keyframes lab-rise { from { opacity: 0; translate: 0 0.625rem; } }
 @keyframes lab-fill { from { scale: 0 1; } }
