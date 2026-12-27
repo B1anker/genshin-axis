@@ -1,0 +1,204 @@
+// Read a general 16:9 combat video (without requiring a dummy-stage damage log):
+// runs v2 ONNX floating-damage extraction + HUD switches/E/Q, then bridges into
+// the Rust engine replay and fit() to verify damage ratios and skill timings.
+//   bun run read:combat <video.mp4 | vision.json> --team <file> [--enemy-level 110] [--stride 2] [--out dir]
+// Setup and limits: docs/recording-combat.md
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, extname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
+import catalog from '../public/catalog.json' with { type: 'json' }
+import { engineDir } from '../lib/node/axis.ts'
+import { knownNames } from './read-log.ts'
+import {
+  attributeFloatingHits,
+  deduplicateFragments,
+  detectCombatWindow,
+  formatCombatReport,
+  rescueCrossActorMatches,
+  type VisionPayload,
+} from './recording/combat.ts'
+import { attacksTsv, explain, fit, script, skillsTsv } from './recording/fit.ts'
+import { type Cast, castsTsv, fieldTsv, readHud } from './recording/hud.ts'
+import { engine } from './recording/replay.ts'
+
+const CHAR_ELEMENT = new Map<string, string>(catalog.characters.map((c) => [c.id, c.element.toLowerCase()]))
+const CHAR_NAME = new Map<string, string>(catalog.characters.map((c) => [c.id, c.name]))
+
+async function extractVision(video: string, outJson: string, extraArgs: string[]) {
+  const local = join(engineDir(), 'ocr', 'bin', 'python')
+  const python = process.env.PYTHON || (existsSync(local) ? local : 'python3')
+  const scriptPath = fileURLToPath(new URL('./recording/combat_vision.py', import.meta.url))
+  const child = Bun.spawn([python, scriptPath, video, '--out', outJson, ...extraArgs], {
+    stdout: 'inherit',
+    stderr: 'inherit',
+  })
+  const code = await child.exited
+  if (code) throw Error('画面识别失败。请先按 docs/recording-combat.md 安装 .engine/ocr Python 依赖')
+}
+
+async function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      team: { type: 'string' },
+      out: { type: 'string' },
+      'enemy-level': { type: 'string', default: '110' },
+      'min-conf': { type: 'string', default: '0.42' },
+      stride: { type: 'string', default: '2' },
+      conf: { type: 'string', default: '0.35' },
+      yolo: { type: 'string' },
+      ocr: { type: 'string' },
+      'start-sec': { type: 'string' },
+      'end-sec': { type: 'string' },
+      name: { type: 'string', multiple: true },
+    },
+  })
+
+  if (positionals.length !== 1) {
+    throw Error(
+      '用法：bun run read:combat <录像.mp4 或 vision.json> --team <配装文件> [--enemy-level 110] [--stride 2]',
+    )
+  }
+  const input = resolve(positionals[0])
+  if (!existsSync(input)) throw Error('找不到文件 ' + input)
+
+  const enemyLevel = Number(values['enemy-level'])
+  const minConf = Number(values['min-conf'])
+  if (!Number.isFinite(enemyLevel) || enemyLevel <= 0) throw Error('--enemy-level 需要正数')
+  if (!Number.isFinite(minConf) || minConf < 0 || minConf > 1) throw Error('--min-conf 需要在 0 到 1 之间')
+
+  const known = knownNames(values.name)
+  const replay = values.team ? engine(values.team, enemyLevel) : null
+
+  const clipStem = basename(input, extname(input))
+  const outDir = resolve(values.out ?? join(engineDir(), 'recordings', `${clipStem}-combat`))
+  mkdirSync(outDir, { recursive: true })
+
+  const visionPath = extname(input) === '.json' ? input : join(outDir, 'vision.json')
+  if (extname(input) !== '.json') {
+    await extractVision(input, visionPath, [
+      '--stride',
+      values.stride,
+      '--conf',
+      values.conf,
+      ...(values.yolo ? ['--yolo', values.yolo] : []),
+      ...(values.ocr ? ['--ocr', values.ocr] : []),
+      ...(values['start-sec'] ? ['--start-sec', values['start-sec']] : []),
+      ...(values['end-sec'] ? ['--end-sec', values['end-sec']] : []),
+    ])
+  }
+
+  const vision: VisionPayload = JSON.parse(readFileSync(visionPath, 'utf8'))
+  const rawFloats = vision.floating_hits
+    .filter((h) => h.confidence >= minConf && h.damage >= 100)
+    .sort((a, b) => a.first_pts - b.first_pts)
+  const { kept: floatsAll, dropped: droppedFrags } = deduplicateFragments(rawFloats)
+  if (!floatsAll.length) throw Error('过滤后没有可用的飘字命中，请检查 --min-conf 或画面内容')
+
+  const fullHud = readHud(vision.hud, known)
+  if (!fullHud.stretches.length) {
+    throw Error('未从右侧队伍栏识别出站场信息。目前仅支持 16:9 键鼠四人界面')
+  }
+
+  const { start, end, duration } = detectCombatWindow(floatsAll, fullHud.casts)
+  const field = readHud(vision.hud, known, start, end)
+  const floats = floatsAll.filter((h) => h.first_pts >= start && h.first_pts <= end)
+
+  console.log(`\n=== 无战报实战识别：${clipStem} ===`)
+  if (droppedFrags) console.log(`去重剔除同窗口截断碎片：${droppedFrags} 条`)
+  console.log(`自动定位战斗窗口：${start.toFixed(2)}s ~ ${end.toFixed(2)}s（时长 ${duration.toFixed(2)}s）`)
+  console.log(`右侧队伍栏识别：${field.party.map((n, i) => `${i + 1}.${n ?? '?'}`).join('  ')}`)
+  console.log(
+    `站场 ${field.stretches.length} 段，HUD 观测施放 ${field.casts.filter((c) => c.status === 'observed').length} 次，高置信飘字 ${floats.length} 击（conf>=${minConf}）`,
+  )
+
+  const hitsTsvLines = [
+    'first_frame\tpeak_frame\tseconds\tdamage\telement_est\tconfidence\ttrack_len',
+    ...floats.map(
+      (f) =>
+        `${f.first_frame}\t${f.peak_frame}\t${Math.max(0, f.first_pts - start).toFixed(3)}\t${f.damage}\t${f.element_est}\t${f.confidence.toFixed(3)}\t${f.track_len}`,
+    ),
+  ]
+  writeFileSync(join(outDir, 'floating-hits.tsv'), hitsTsvLines.join('\n') + '\n')
+
+  if (!replay) {
+    writeFileSync(join(outDir, 'field.tsv'), fieldTsv(field.stretches, start, []))
+    writeFileSync(join(outDir, 'casts.tsv'), castsTsv(field.casts, start))
+    console.log('\n未提供 --team，仅写出 floating-hits.tsv、field.tsv 和 casts.tsv：' + outDir)
+    return
+  }
+
+  const party = field.party.flatMap((name, i) => {
+    const id = known.get(name ?? '') ?? field.stretches.find((s) => s.slot === i + 1)?.id
+    return id ? [{ id, name: name ?? id }] : []
+  })
+  const { simulate, notes } = replay(party)
+  for (const note of notes) console.log('配装 ' + note)
+
+  console.log('\n[1/3] 运行 Rust 基础回放（切人 + E/Q）归属后台与技能飘字…')
+  const { log, matchedBase, activeFallback } = await attributeFloatingHits(
+    floats,
+    field.stretches,
+    field.casts,
+    start,
+    duration,
+    simulate,
+    CHAR_ELEMENT,
+  )
+  console.log(`  基础回放直接归属 ${matchedBase} 击，余下 ${activeFallback} 击送入 fit()`)
+
+  console.log('[2/3] 运行 fit() 反推普攻、重击、E 点/长按与技能来源…')
+  const fitRes = await fit(log, field.stretches, field.casts, start, duration, simulate, undefined, field.taps)
+  const explained = explain(log, fitRes)
+
+  console.log('[3/3] 执行终轮跨角色核验与误差归因…')
+  const rescued = rescueCrossActorMatches(floats, log, explained.hits, fitRes.replay.hits, fitRes.pairs, fitRes.sources)
+  const { hits, attacks, entries, presses } = explained
+
+  const landed = field.casts.map((_, i) => log.filter((_, j) => hits[j].source?.cast === i))
+  const row = (action: 'E' | 'Switch-in') => (e: { frame: number; id: string; hits: number[] }) => ({
+    seconds: e.frame / 60,
+    id: e.id,
+    action,
+    hits: e.hits.map((i) => log[i]),
+  })
+  const inferred = [
+    ...entries.map(row('Switch-in')),
+    ...presses.filter((p) => p.cast === undefined && p.hits.length).map(row('E')),
+  ]
+  const settled = new Set(presses.filter((p) => p.hits.length).map((p) => p.cast))
+  const finalCasts = field.casts.map((c, i): Cast => (settled.has(i) ? { ...c, status: 'inferred' } : c))
+
+  writeFileSync(join(outDir, 'field.tsv'), fieldTsv(field.stretches, start, log))
+  writeFileSync(join(outDir, 'casts.tsv'), castsTsv(finalCasts, start, landed, inferred))
+  writeFileSync(join(outDir, 'attacks.tsv'), attacksTsv(log, attacks))
+  writeFileSync(join(outDir, 'skills.tsv'), skillsTsv(log, hits))
+  writeFileSync(join(outDir, 'reconstructed.txt'), script(fitRes.steps, field.stretches[0].id))
+
+  const report = formatCombatReport({
+    clipStem,
+    start,
+    end,
+    duration,
+    party,
+    stretches: field.stretches,
+    casts: finalCasts,
+    attacksCount: attacks.length,
+    floats,
+    log,
+    hits,
+    rescued,
+    charName: CHAR_NAME,
+  })
+  writeFileSync(join(outDir, 'report.md'), report)
+  console.log('\n' + report)
+  console.log('已写入 ' + outDir)
+}
+
+if (import.meta.main)
+  await main().catch((e) => {
+    console.error(e.message)
+    process.exitCode = 1
+  })
