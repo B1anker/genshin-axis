@@ -231,7 +231,7 @@ export function HitBreakdownCard({
             title={t('hitCard.openFormulaTitle')}
             className={cn(
               hitElement,
-              'cursor-pointer font-serif text-lg font-bold italic leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline',
+              'cursor-pointer text-lg font-bold leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline',
             )}
           >
             {fmt(hit.damage)}

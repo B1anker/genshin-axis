@@ -169,7 +169,7 @@ function InitialPanelsGrid({ trace, source, people, gear }) {
             [t('audit.video.stat.energy'), fmt(p.energy)],
           ]
           return (
-            <div key={id} className={cn(c.element, 'overflow-hidden rounded-xl border border-border bg-white pb-2')}>
+            <div key={id} className={cn(c.element, 'overflow-hidden rounded-xl border border-border bg-card pb-2')}>
               <strong className="mb-1.5 flex items-center gap-2 bg-[color-mix(in_srgb,var(--pastel),white_42%)] px-3.5 py-2.5 text-sm">
                 <Avatar char={c} />
                 {whoName(people, id, t)}
@@ -243,13 +243,13 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn('border-t border-[#edf1f2]', isBig(h) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
+      className={cn('border-t border-border', isBig(h) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
     >
       <CollapsibleTrigger
         className={cn(
-          'grid w-full cursor-pointer items-center gap-2.5 px-5 py-2.5 text-right text-[13px] transition-colors hover:bg-[#097a740a]',
+          'grid w-full cursor-pointer items-center gap-2.5 px-5 py-2.5 text-right text-[13px] transition-colors hover:bg-primary/5',
           'grid-cols-[58px_minmax(160px,2.2fr)_repeat(6,minmax(0,1fr))_14px]',
-          open && 'bg-[#097a740a]',
+          open && 'bg-primary/5',
         )}
       >
         <span className="text-left text-muted-foreground">{seconds(h.t)}</span>
@@ -401,11 +401,11 @@ function VideoApp({ results, catalog }) {
           {bars.map(([label, v, err, kind]) => (
             <div key={label} className="grid min-h-8 grid-cols-[54px_1fr_65px_64px] items-center gap-2.5 text-right">
               <span className="text-left">{label}</span>
-              <div className="h-2 overflow-hidden rounded-full bg-[#f0f3f5]">
+              <div className="h-2 overflow-hidden rounded-full bg-muted">
                 <i
                   className={cn(
                     'block h-full rounded-full',
-                    kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
+                    kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-[var(--lab-gold)]',
                   )}
                   style={{ width: `${(100 * v) / max}%` }}
                 />
@@ -450,7 +450,7 @@ function VideoApp({ results, catalog }) {
                   </div>
                   <div>
                     {observed == null ? '—' : fmt(observed)}
-                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#f0f3f5]">
+                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
                       <i
                         className="block h-full bg-[#415d7c]"
                         style={{ width: `${(100 * (observed ?? 0)) / ceiling}%` }}
@@ -459,7 +459,7 @@ function VideoApp({ results, catalog }) {
                   </div>
                   <div>
                     {fmt(now.damage)}
-                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#f0f3f5]">
+                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
                       <i className="block h-full bg-primary" style={{ width: `${(100 * now.damage) / ceiling}%` }} />
                     </div>
                   </div>
@@ -731,8 +731,8 @@ function VideoApp({ results, catalog }) {
                 className={cn(
                   'flex cursor-pointer flex-col items-center justify-between gap-2 rounded-2xl border px-3 py-3 font-semibold transition-all duration-150 sm:flex-row sm:px-4 active:scale-[0.99]',
                   pressed
-                    ? 'border-primary bg-[#e7f6f3] text-[#066d66] shadow-2xs'
-                    : 'border-border bg-white hover:border-[#84bcb6] hover:bg-muted/30',
+                    ? 'border-primary bg-[var(--info-soft)] text-primary shadow-2xs'
+                    : 'border-border bg-card hover:border-primary/50 hover:bg-muted/30',
                 )}
               >
                 <span className="text-xs sm:text-sm">{teamLabel}</span>

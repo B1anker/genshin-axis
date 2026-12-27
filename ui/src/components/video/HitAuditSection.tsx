@@ -109,13 +109,13 @@ function AuditShotRow({ row: r, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn('border-t border-[#edf1f2]', uncertain(r) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
+      className={cn('border-t border-border', uncertain(r) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
     >
       <CollapsibleTrigger
         className={cn(
-          'grid w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-right text-[13px] transition-colors hover:bg-[#097a740a]',
+          'grid w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-right text-[13px] transition-colors hover:bg-primary/5',
           'grid-cols-[58px_minmax(150px,2.2fr)_repeat(6,minmax(0,1fr))_14px]',
-          open && 'bg-[#097a740a]',
+          open && 'bg-primary/5',
         )}
       >
         <span className="text-left text-muted-foreground">
@@ -151,7 +151,7 @@ function AuditShotRow({ row: r, people }) {
         <ChevronRight className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')} />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="bg-[#f6f9fa] px-5 py-3 text-xs leading-relaxed">
+      <CollapsibleContent className="bg-muted/50 px-5 py-3 text-xs leading-relaxed">
         <div>
           <b className="text-primary">{r.category ?? t('audit.hits.status.' + r.status)}</b>　{r.detail ?? ''}
           {!isCommon(r) && t('audit.hits.notCountedInTotal')}
@@ -164,7 +164,7 @@ function AuditShotRow({ row: r, people }) {
             : t('audit.hits.simCritWas', { verdict: t(r.simCrit ? 'audit.common.crit' : 'audit.common.nonCrit') })}
         </div>
         {mathItems.length > 0 && (
-          <div className="my-2 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-white px-3 py-2 sm:grid-cols-3 md:grid-cols-4">
+          <div className="my-2 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-card px-3 py-2 sm:grid-cols-3 md:grid-cols-4">
             {mathItems.map(([k, v]) => (
               <span key={k} className="flex items-center justify-between gap-2 text-muted-foreground">
                 <span>{k}</span>
@@ -298,11 +298,11 @@ export function HitAuditSection({ data, people, extraStages }) {
             ].map(([label, value, kind]) => (
               <div key={label} className="grid grid-cols-[46px_1fr_84px_64px] items-center gap-2.5 text-right">
                 <span className="text-left">{label}</span>
-                <div className="h-2.5 overflow-hidden rounded-full bg-[#f0f3f5]">
+                <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                   <i
                     className={cn(
                       'block h-full rounded-full',
-                      kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
+                      kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-[var(--lab-gold)]',
                     )}
                     style={{ width: `${(100 * (value ?? 0)) / max}%` }}
                   />
@@ -334,7 +334,7 @@ export function HitAuditSection({ data, people, extraStages }) {
               <span>{t('audit.common.live')}</span>
               <span>{t('audit.hits.colReplay')}</span>
             </div>
-            <div className="divide-y divide-[#edf1f2]">
+            <div className="divide-y divide-border">
               {entries.map(([id, p]) => {
                 const m = people.get(id)
                 return (
@@ -360,7 +360,7 @@ export function HitAuditSection({ data, people, extraStages }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-xl bg-[#eef7f5] px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-xl bg-[var(--info-soft)] px-3.5 py-2.5 text-xs">
           <span>
             {t('audit.hits.pillRecorded')}{' '}
             <b className="ml-1 text-primary">

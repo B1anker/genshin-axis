@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -22,6 +22,7 @@ import {
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
+import { ElementProgress } from '../ui/src/components/common/Ornaments'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
 import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
@@ -102,6 +103,30 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
   const expanded = teamCards(initial(catalog, '冰神双冰双雷'), true)
   assert.ok(expanded.includes('lab-stats-grid'))
   assert.ok(expanded.includes('min-h-[7.75rem]'))
+})
+
+test('cards show rarity and the running simulation lights the seven elements in turn', () => {
+  const html = teamCards(initial(catalog, '冰神双冰双雷'))
+  assert.equal(attributes(html, '.lab-rarity', 'aria-label').length, 4)
+  assert.equal(attributes(html, '.vision', 'aria-hidden').length, 4)
+
+  const progress = renderToStaticMarkup(createElement(ElementProgress, { percent: 50, label: '首轮评估' }))
+  assert.deepEqual(attributes(progress, '[role=progressbar]', 'aria-valuenow'), ['50'])
+  // Half way: three elements lit, the fourth half lit, three still dark
+  assert.deepEqual(
+    attributes(progress, 'span[style]', 'style').map((style) => Number(style.match(/inset\(0 ([\d.]+)%/)[1])),
+    [0, 0, 0, 50, 100, 100, 100],
+  )
+})
+
+test('styles load artwork from files, since the content policy refuses data URLs', () => {
+  for (const name of ['shadcn', 'lab', 'rotation']) {
+    const css = readFileSync(resolve(import.meta.dir, `../ui/src/styles/${name}.css`), 'utf8')
+    assert.ok(!/url\(["']?data:/.test(css), name)
+    for (const [, file] of css.matchAll(/url\(["']?\/([^)"']+)/g)) {
+      assert.ok(existsSync(resolve(import.meta.dir, '../public', file)), file)
+    }
+  }
 })
 
 test('ReportView promotes Overview to the primary tabs and exposes baseline toggle in the report bar', () => {

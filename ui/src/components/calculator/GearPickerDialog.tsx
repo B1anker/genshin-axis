@@ -216,7 +216,7 @@ export function GearPickerDialog({
                           </span>
                         )}
                         {pressed && (
-                          <span className="absolute top-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-primary text-white shadow-[0_0_0_0.125rem_white]">
+                          <span className="absolute top-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_0_0.125rem_white]">
                             <Check className="size-3" />
                           </span>
                         )}

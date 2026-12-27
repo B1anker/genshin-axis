@@ -22,7 +22,7 @@ function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
-  return <tr className={cn('border-b border-[#eef1f2] transition-colors hover:bg-muted/35', className)} {...props} />
+  return <tr className={cn('border-b border-border/70 transition-colors hover:bg-muted/35', className)} {...props} />
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
