@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Single-pass no-panel combat vision extractor (HUD + v2 ONNX floating damage).
+"""No-panel combat vision extractor (HUD v3 / OBS Key Overlay + v2 ONNX floating damage).
 
-Ignores any dummy combat log and reads strictly from the 16:9 party/skill HUD plus
+Ignores any dummy combat log and reads strictly from the 16:9 party/skill HUD (via
+OBS 9-key overlay fusion, HUD v3 ONNX temporal model, or legacy ocr.py rules) plus
 center combat floating numbers. Outputs JSON consumed by scripts/read-combat.ts.
 """
 
@@ -30,6 +31,8 @@ from floating import (  # noqa: E402
     classify_element_from_crop,
     merge_fragmented_tracks,
 )
+from hud_nn import DEFAULT_HUD_ENCODER_ONNX, DEFAULT_HUD_TEMPORAL_ONNX, NeuralHudExtractor  # noqa: E402
+from obs_keys import extract_obs_hud_and_keys, has_obs_key_overlay  # noqa: E402
 
 
 def extract_vision(
@@ -41,6 +44,9 @@ def extract_vision(
     conf: float = 0.35,
     start_sec: float = 0.0,
     end_sec: float = 1e9,
+    hud_mode: str = "auto",
+    hud_encoder_path: Path = DEFAULT_HUD_ENCODER_ONNX,
+    hud_temporal_path: Path = DEFAULT_HUD_TEMPORAL_ONNX,
 ) -> dict:
     if not yolo_path.exists():
         raise SystemExit(f"找不到 YOLO 权重：{yolo_path}")
@@ -48,14 +54,39 @@ def extract_vision(
         raise SystemExit(f"找不到 OCR 权重：{ocr_path}")
 
     models = FloatingDamageV2(yolo_path, ocr_path)
-    hud_ocr = RapidOCR()
+    hud_nn_result: dict | None = None
+    hud = None
+    party_shift = 0
 
-    with av.open(str(video_path)) as container:
-        ctx = container.streams.video[0].codec_context
-        w, h = ctx.width, ctx.height
-        hud = axis_ocr.Hud(hud_ocr, w, h)
+    resolved_hud_mode = hud_mode
+    if hud_mode == "auto":
+        resolved_hud_mode = "obs" if has_obs_key_overlay(video_path) else "nn"
 
-    party_shift = hud.find_party(str(video_path))
+    if resolved_hud_mode in ("obs", "nn"):
+        if not hud_encoder_path.exists():
+            raise SystemExit(f"找不到 HUD 编码器权重：{hud_encoder_path}")
+        if not hud_temporal_path.exists():
+            raise SystemExit(f"找不到 HUD 时序权重：{hud_temporal_path}")
+        nn_ext = NeuralHudExtractor(hud_encoder_path, hud_temporal_path)
+        if resolved_hud_mode == "obs":
+            hud_nn_result = extract_obs_hud_and_keys(
+                video_path, hud_ext=nn_ext, start_sec=start_sec, end_sec=end_sec
+            )
+            # Keep vision.json compact (input_actions already retains attacks/charges/dashes/jumps).
+            hud_nn_result.pop("raw_key_events", None)
+        else:
+            hud_nn_result = nn_ext.extract_video(video_path, start_sec=start_sec, end_sec=end_sec)
+        party_shift = int(hud_nn_result["meta"]["partyShift"])
+        w = int(hud_nn_result["meta"]["width"])
+        h = int(hud_nn_result["meta"]["height"])
+    else:
+        hud_ocr = RapidOCR()
+        with av.open(str(video_path)) as container:
+            ctx = container.streams.video[0].codec_context
+            w, h = ctx.width, ctx.height
+            hud = axis_ocr.Hud(hud_ocr, w, h)
+        party_shift = hud.find_party(str(video_path))
+
     rx0, ry0 = round(w * ROI_X0), round(h * ROI_Y0)
     rx1, ry1 = round(w * ROI_X1), round(h * ROI_Y1)
 
@@ -67,7 +98,7 @@ def extract_vision(
     ocr_x_rejected = 0
 
     print(
-        f"[combat-vision] {video_path.name} ({w}x{h}, partyShift={party_shift}, stride={stride})",
+        f"[combat-vision] {video_path.name} ({w}x{h}, hud={resolved_hud_mode}, partyShift={party_shift}, stride={stride})",
         file=sys.stderr,
         flush=True,
     )
@@ -82,14 +113,14 @@ def extract_vision(
             if pts > end_sec:
                 break
 
-            need_hud = last_hud_pts is None or (pts - last_hud_pts) >= axis_ocr.STEP
+            need_hud = (hud is not None) and (last_hud_pts is None or (pts - last_hud_pts) >= axis_ocr.STEP)
             need_dmg = (fidx % stride) == 0
             if not need_hud and not need_dmg:
                 continue
 
             img = frame.to_ndarray(format="bgr24")
 
-            if need_hud:
+            if need_hud and hud is not None:
                 last_hud_pts = pts
                 hud_frames.append({"type": "frame", "i": fidx, "pts": round(pts, 6), "hud": hud.measure(img)})
 
@@ -138,17 +169,19 @@ def extract_vision(
             "video": str(video_path.resolve()),
             "width": w,
             "height": h,
+            "hud_mode": resolved_hud_mode,
             "partyShift": party_shift,
             "stride": stride,
             "conf": conf,
             "processed_dmg_frames": processed,
-            "hud_frames": len(hud_frames),
+            "hud_frames": len(hud_frames) if resolved_hud_mode == "rules" else hud_nn_result["meta"]["num_frames"],
             "yolo_suppressed_non_damage": yolo_non_dmg,
             "ocr_x_rejected": ocr_x_rejected,
             "raw_tracks": len(raw_tracks),
             "floating_hits": len(tracks),
         },
         "hud": hud_frames,
+        "hud_nn": hud_nn_result,
         "floating_hits": tracks,
     }
     out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -163,13 +196,33 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--yolo", type=Path, default=DEFAULT_YOLO_ONNX)
     parser.add_argument("--ocr", type=Path, default=DEFAULT_OCR_ONNX)
+    parser.add_argument(
+        "--hud-mode",
+        choices=["auto", "obs", "nn", "rules"],
+        default="auto",
+        help="HUD 识别模式：auto（有 OBS 9 键悬浮窗走 obs，否则走 HUD v3 神经模型）、obs、nn 或 rules",
+    )
+    parser.add_argument("--hud-encoder", type=Path, default=DEFAULT_HUD_ENCODER_ONNX)
+    parser.add_argument("--hud-temporal", type=Path, default=DEFAULT_HUD_TEMPORAL_ONNX)
     parser.add_argument("--stride", type=int, default=2, help="飘字抽帧步长（1=逐帧最准，2=约2倍速）")
     parser.add_argument("--conf", type=float, default=0.35, help="YOLO 检测置信度阈值")
     parser.add_argument("--start-sec", type=float, default=0.0)
     parser.add_argument("--end-sec", type=float, default=1e9)
     args = parser.parse_args()
 
-    extract_vision(args.video, args.out, args.yolo, args.ocr, args.stride, args.conf, args.start_sec, args.end_sec)
+    extract_vision(
+        args.video,
+        args.out,
+        args.yolo,
+        args.ocr,
+        args.stride,
+        args.conf,
+        args.start_sec,
+        args.end_sec,
+        hud_mode=args.hud_mode,
+        hud_encoder_path=args.hud_encoder,
+        hud_temporal_path=args.hud_temporal,
+    )
 
 
 if __name__ == "__main__":

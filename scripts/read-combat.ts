@@ -16,6 +16,8 @@ import {
   deduplicateFragments,
   detectCombatWindow,
   formatCombatReport,
+  formatObsKeysTsv,
+  readNeuralHud,
   rescueCrossActorMatches,
   type VisionPayload,
 } from './recording/combat.ts'
@@ -48,6 +50,9 @@ async function main() {
       'min-conf': { type: 'string', default: '0.42' },
       stride: { type: 'string', default: '2' },
       conf: { type: 'string', default: '0.35' },
+      'hud-mode': { type: 'string', default: 'auto' },
+      'hud-encoder': { type: 'string' },
+      'hud-temporal': { type: 'string' },
       yolo: { type: 'string' },
       ocr: { type: 'string' },
       'start-sec': { type: 'string' },
@@ -58,7 +63,7 @@ async function main() {
 
   if (positionals.length !== 1) {
     throw Error(
-      '用法：bun run read:combat <录像.mp4 或 vision.json> --team <配装文件> [--enemy-level 110] [--stride 2]',
+      '用法：bun run read:combat <录像.mp4 或 vision.json> --team <配装文件> [--enemy-level 110] [--stride 2] [--hud-mode auto|obs|nn|rules]',
     )
   }
   const input = resolve(positionals[0])
@@ -66,8 +71,12 @@ async function main() {
 
   const enemyLevel = Number(values['enemy-level'])
   const minConf = Number(values['min-conf'])
+  const hudMode = values['hud-mode']
   if (!Number.isFinite(enemyLevel) || enemyLevel <= 0) throw Error('--enemy-level 需要正数')
   if (!Number.isFinite(minConf) || minConf < 0 || minConf > 1) throw Error('--min-conf 需要在 0 到 1 之间')
+  if (!['auto', 'obs', 'nn', 'rules'].includes(hudMode)) {
+    throw Error('--hud-mode 仅支持 auto、obs、nn 或 rules')
+  }
 
   const known = knownNames(values.name)
   const replay = values.team ? engine(values.team, enemyLevel) : null
@@ -83,6 +92,10 @@ async function main() {
       values.stride,
       '--conf',
       values.conf,
+      '--hud-mode',
+      hudMode,
+      ...(values['hud-encoder'] ? ['--hud-encoder', values['hud-encoder']] : []),
+      ...(values['hud-temporal'] ? ['--hud-temporal', values['hud-temporal']] : []),
       ...(values.yolo ? ['--yolo', values.yolo] : []),
       ...(values.ocr ? ['--ocr', values.ocr] : []),
       ...(values['start-sec'] ? ['--start-sec', values['start-sec']] : []),
@@ -97,16 +110,20 @@ async function main() {
   const { kept: floatsAll, dropped: droppedFrags } = deduplicateFragments(rawFloats)
   if (!floatsAll.length) throw Error('过滤后没有可用的飘字命中，请检查 --min-conf 或画面内容')
 
-  const fullHud = readHud(vision.hud, known)
+  const getHud = (from = -Infinity, to = Infinity) =>
+    vision.hud_nn ? readNeuralHud(vision.hud_nn, known, from, to) : readHud(vision.hud, known, from, to)
+  const fullHud = getHud()
   if (!fullHud.stretches.length) {
     throw Error('未从右侧队伍栏识别出站场信息。目前仅支持 16:9 键鼠四人界面')
   }
 
   const { start, end, duration } = detectCombatWindow(floatsAll, fullHud.casts)
-  const field = readHud(vision.hud, known, start, end)
+  const field = getHud(start, end)
   const floats = floatsAll.filter((h) => h.first_pts >= start && h.first_pts <= end)
+  const resolvedHudMode = typeof vision.meta.hud_mode === 'string' ? vision.meta.hud_mode : undefined
 
   console.log(`\n=== 无战报实战识别：${clipStem} ===`)
+  if (resolvedHudMode) console.log(`HUD 识别模式：${resolvedHudMode}`)
   if (droppedFrags) console.log(`去重剔除同窗口截断碎片：${droppedFrags} 条`)
   console.log(`自动定位战斗窗口：${start.toFixed(2)}s ~ ${end.toFixed(2)}s（时长 ${duration.toFixed(2)}s）`)
   console.log(`右侧队伍栏识别：${field.party.map((n, i) => `${i + 1}.${n ?? '?'}`).join('  ')}`)
@@ -122,6 +139,9 @@ async function main() {
     ),
   ]
   writeFileSync(join(outDir, 'floating-hits.tsv'), hitsTsvLines.join('\n') + '\n')
+  if (vision.hud_nn?.input_actions?.length) {
+    writeFileSync(join(outDir, 'obs_keys.tsv'), formatObsKeysTsv(vision.hud_nn.input_actions, field.party, start, end))
+  }
 
   if (!replay) {
     writeFileSync(join(outDir, 'field.tsv'), fieldTsv(field.stretches, start, []))
@@ -182,6 +202,7 @@ async function main() {
     start,
     end,
     duration,
+    hudMode: resolvedHudMode,
     party,
     stretches: field.stretches,
     casts: finalCasts,
