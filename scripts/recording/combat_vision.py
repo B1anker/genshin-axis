@@ -140,7 +140,7 @@ def extract_vision(
                     cx0, cy0 = max(0, bx0 - px), max(0, by0 - py)
                     cx1, cy1 = min(roi.shape[1], bx1 + px), min(roi.shape[0], by1 + py)
                     crop = roi[cy0:cy1, cx0:cx1]
-                    text, ocr_conf, rejected = models.read_digits(crop)
+                    text, ocr_conf, rejected, element, style = models.read_crop(crop)
                     if rejected:
                         ocr_x_rejected += 1
                         continue
@@ -149,10 +149,11 @@ def extract_vision(
                             frame=fidx,
                             pts=pts,
                             bbox=d["bbox"],
-                            element=classify_element_from_crop(crop),
+                            element=element,
                             det_conf=d["det_conf"],
                             text=text,
                             ocr_conf=ocr_conf,
+                            style=style,
                         )
                     )
                 tracker.update(fidx, obs_list)

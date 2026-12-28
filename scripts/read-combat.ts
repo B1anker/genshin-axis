@@ -10,6 +10,17 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { engineDir } from '../lib/node/axis.ts'
+import {
+  type CombatAttack,
+  type CombatCast,
+  type CombatHit,
+  type CombatObsKey,
+  type CombatPartyMember,
+  type CombatReportData,
+  type CombatStretch,
+  computeGearStats,
+  computeSummary,
+} from '../lib/recording/combat-report.ts'
 import { knownNames } from './read-log.ts'
 import {
   attributeFloatingHits,
@@ -29,6 +40,9 @@ import { engine } from './recording/replay.ts'
 
 const CHAR_ELEMENT = new Map<string, string>(catalog.characters.map((c) => [c.id, c.element.toLowerCase()]))
 const CHAR_NAME = new Map<string, string>(catalog.characters.map((c) => [c.id, c.name]))
+const CATALYST_IDS = new Set<string>(
+  catalog.characters.filter((c) => c.weaponType.toLowerCase() === 'catalyst').map((c) => c.id),
+)
 
 async function extractVision(video: string, outJson: string, extraArgs: string[]) {
   const python = resolveRecordingPython()
@@ -181,6 +195,7 @@ async function main() {
     duration,
     simulate,
     CHAR_ELEMENT,
+    { inputActions: vision.hud_nn?.input_actions, catalystIds: CATALYST_IDS },
   )
   console.log(`  基础回放直接归属 ${matchedBase} 击，余下 ${activeFallback} 击送入 fit()`)
 
@@ -206,11 +221,12 @@ async function main() {
   const settled = new Set(presses.filter((p) => p.hits.length).map((p) => p.cast))
   const finalCasts = field.casts.map((c, i): Cast => (settled.has(i) ? { ...c, status: 'inferred' } : c))
 
+  const reconstructedText = script(fitRes.steps, field.stretches[0].id)
   writeFileSync(join(outDir, 'field.tsv'), fieldTsv(field.stretches, start, log))
   writeFileSync(join(outDir, 'casts.tsv'), castsTsv(finalCasts, start, landed, inferred))
   writeFileSync(join(outDir, 'attacks.tsv'), attacksTsv(log, attacks))
   writeFileSync(join(outDir, 'skills.tsv'), skillsTsv(log, hits))
-  writeFileSync(join(outDir, 'reconstructed.txt'), script(fitRes.steps, field.stretches[0].id))
+  writeFileSync(join(outDir, 'reconstructed.txt'), reconstructedText)
 
   const report = formatCombatReport({
     clipStem,
@@ -229,8 +245,140 @@ async function main() {
     charName: CHAR_NAME,
   })
   writeFileSync(join(outDir, 'report.md'), report)
+
+  const partyMembers: CombatPartyMember[] = field.party.flatMap((name, i) => {
+    const id = known.get(name ?? '') ?? field.stretches.find((s) => s.slot === i + 1)?.id
+    return id ? [{ slot: i + 1, id, name: CHAR_NAME.get(id) ?? name ?? id }] : []
+  })
+  const stretchRows: CombatStretch[] = field.stretches.map((s) => {
+    const segStart = Math.max(0, +(s.pts - start).toFixed(3))
+    const segEnd = Math.max(segStart, +(s.end - start).toFixed(3))
+    const segHits = log.filter((h) => h.id === s.id && h.time >= segStart - 0.05 && h.time <= segEnd + 0.05)
+    return {
+      slot: s.slot,
+      id: s.id ?? 'unknown',
+      name: s.id ? (CHAR_NAME.get(s.id) ?? s.name ?? s.id) : s.name,
+      start: segStart,
+      end: segEnd,
+      duration: +(segEnd - segStart).toFixed(3),
+      frame: s.frame,
+      pts: s.pts,
+      damage: segHits.reduce((sum, h) => sum + h.damage, 0),
+      hitCount: segHits.length,
+    }
+  })
+  const castRows: CombatCast[] = [
+    ...finalCasts.map((c, i): CombatCast => {
+      const ch = landed[i] ?? []
+      return {
+        time: Math.max(0, +(c.pts - start).toFixed(3)),
+        id: c.id ?? 'unknown',
+        action: c.action,
+        status: c.status,
+        reason: c.reason,
+        hold: Boolean((c as { hold?: boolean }).hold),
+        icon: c.icon ?? null,
+        cooldown: c.cooldown ?? null,
+        frame: c.frame,
+        pts: c.pts,
+        damage: ch.reduce((sum, h) => sum + h.damage, 0),
+        hitCount: ch.length,
+      }
+    }),
+    ...inferred.map(
+      (c): CombatCast => ({
+        time: +c.seconds.toFixed(3),
+        id: c.id,
+        action: c.action,
+        status: 'inferred',
+        damage: c.hits.reduce((sum, h) => sum + h.damage, 0),
+        hitCount: c.hits.length,
+      }),
+    ),
+  ].sort((a, b) => a.time - b.time)
+  const attackRows: CombatAttack[] = attacks.map((a) => ({
+    time: +(a.frame / 60).toFixed(3),
+    id: a.id,
+    name: a.name,
+    damage: a.hits.reduce((sum, idx) => sum + (log[idx]?.damage ?? 0), 0),
+    hitCount: a.hits.length,
+  }))
+  const obsKeyRows: CombatObsKey[] = (vision.hud_nn?.input_actions ?? [])
+    .filter((a) => a.pts >= start && a.pts <= end)
+    .map((a) => ({
+      time: +(a.pts - start).toFixed(3),
+      frame: a.frame,
+      slot: a.slot,
+      char: field.party[a.slot - 1] ?? `slot${a.slot}`,
+      action: a.kind,
+      key: a.key,
+      durationMs: Math.round(a.duration * 1000),
+    }))
+  const hitRows: CombatHit[] = log.map((l, i) => {
+    const h = hits[i]
+    const f = floats[i]
+    return {
+      index: i,
+      time: l.time,
+      firstFrame: f?.first_frame ?? null,
+      peakFrame: f?.peak_frame ?? null,
+      pts: f ? +f.first_pts.toFixed(3) : +(start + l.time).toFixed(3),
+      id: l.id,
+      element: l.element,
+      elementEst: f?.element_est ?? l.element,
+      damage: l.damage,
+      simDamage: h.ratio && h.ratio > 0 ? Math.round(l.damage / h.ratio) : null,
+      skill: h.skill ?? null,
+      action: h.source?.kind ?? null,
+      pressed: h.source ? +(h.source.frame / 60).toFixed(2) : null,
+      crit: h.crit,
+      status: h.status,
+      ratio: h.ratio,
+      confidence: f ? +f.confidence.toFixed(3) : null,
+      trackLen: f?.track_len ?? null,
+    }
+  })
+  const combatData: CombatReportData = {
+    version: 1,
+    clipStem,
+    meta: {
+      start,
+      end,
+      duration,
+      hudMode: resolvedHudMode,
+      fps: typeof vision.meta.fps === 'number' ? vision.meta.fps : undefined,
+      width: typeof vision.meta.width === 'number' ? vision.meta.width : undefined,
+      height: typeof vision.meta.height === 'number' ? vision.meta.height : undefined,
+      droppedFragments: droppedFrags,
+      matchedBase,
+      activeFallback,
+      rescued,
+    },
+    party: partyMembers,
+    summary: computeSummary({
+      hits: hitRows,
+      stretches: stretchRows,
+      casts: castRows,
+      attacks: attackRows,
+      obsKeys: obsKeyRows,
+    }),
+    gear: computeGearStats(
+      hitRows,
+      partyMembers.map((p) => p.id),
+    ),
+    stretches: stretchRows,
+    casts: castRows,
+    attacks: attackRows,
+    obsKeys: obsKeyRows,
+    hits: hitRows,
+    reconstructed: reconstructedText,
+    reportMarkdown: report,
+  }
+  writeFileSync(join(outDir, 'combat.json'), JSON.stringify(combatData, null, 2) + '\n')
+
   console.log('\n' + report)
   console.log('已写入 ' + outDir)
+  console.log('可视化报告：http://127.0.0.1:4371/combat.html?name=' + encodeURIComponent(basename(outDir)))
 }
 
 if (import.meta.main)

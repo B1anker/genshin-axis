@@ -5,6 +5,7 @@ export const zhCN = {
   'page.title.video': '实机核验 · 原轴',
   'page.title.recording': '木桩原片核验 · 原轴',
   'page.title.review': '录像复核 · 原轴',
+  'page.title.combat': '实战核验报告 · 原轴',
 
   // Language switcher & theme
   'lang.label': '语言',
@@ -56,6 +57,7 @@ export const zhCN = {
   'nav.videoAudit': '实机核验',
   'nav.recordingAudit': '木桩原片',
   'nav.recordingReview': '录像复核',
+  'nav.combatReport': '实战报告',
   'nav.help': '计算说明',
 
   // Party controls

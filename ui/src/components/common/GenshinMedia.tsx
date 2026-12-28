@@ -37,11 +37,11 @@ export function SlotIcon({ index, className }: { index: number; className?: stri
 export function Avatar({ char, className, lazy = false }: { char: any; className?: string; lazy?: boolean }) {
   const [hidden, setHidden] = useState(false)
   if (!char) return null
-  const src = char.image || `/icons/characters/${char.icon}.png`
+  const src = char.image || (char.icon ? `/icons/characters/${char.icon}.png` : '')
   return (
     <span className={cn('avatar', char.element, className)}>
       <span>{char.name?.[0] ?? '?'}</span>
-      {!hidden && (
+      {!hidden && src && (
         <img className="face" alt="" loading={lazy ? 'lazy' : undefined} src={src} onError={() => setHidden(true)} />
       )}
     </span>
