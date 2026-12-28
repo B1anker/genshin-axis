@@ -96,16 +96,12 @@ export function CommandBar({
         </button>
         {status === 'running' ? (
           <button type="button" className="lab-start" onClick={onCancel}>
-            <span className="lab-start-icon">
-              <Square />
-            </span>
+            <Square />
             {t('cmd.cancelSim')}
           </button>
         ) : (
           <button type="button" className="lab-start" onClick={onRun}>
-            <span className="lab-start-icon">
-              <Play />
-            </span>
+            <Play />
             {hasBaseline ? t('compare.reoptCompare') : isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
           </button>
         )}

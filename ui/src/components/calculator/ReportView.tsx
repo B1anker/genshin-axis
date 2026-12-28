@@ -9,7 +9,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/common/GenshinMedia'
-import { StarMark } from '@/components/common/Ornaments'
 import { HitListView } from '@/components/common/HitListView'
 import { ElementIcon } from './PartyArt'
 import { TimelineView } from '@/components/timeline/TimelineView'
@@ -409,7 +408,7 @@ function StatsTab({ best, chars }) {
 
       <div className="space-y-2">
         <h3 className="text-[0.9375rem] font-semibold">{t('report.damageSources')}</h3>
-        <div className="divide-y divide-border rounded-xl border border-border bg-card">
+        <div className="divide-y divide-border rounded-xl border border-border bg-white">
           {best.characters.map((c, i) => (
             <CharacterSourceBreakdown key={c.id} char={chars[i]} charStats={c} />
           ))}
@@ -797,13 +796,13 @@ export function ReportView({
             <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
               {primaryTabs.map((key) => (
                 <TabsTrigger key={key} value={key}>
-                  {activeTab === key && <StarMark />}
+                  {activeTab === key && <img src="/lab-star.webp" alt="" />}
                   {tabLabels[key]}
                 </TabsTrigger>
               ))}
               {otherTabs.includes(activeTab) && (
                 <TabsTrigger value={activeTab}>
-                  <StarMark />
+                  <img src="/lab-star.webp" alt="" />
                   {tabLabels[activeTab]}
                 </TabsTrigger>
               )}
@@ -905,7 +904,7 @@ export function ReportView({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
               <Card className="lab-overview-card flex flex-col px-5 py-4">
                 <div className="flex items-center gap-2">
-                  <h2 className="lab-overview-title star-heading text-[1.0625rem] tracking-[0.04em] text-foreground">
+                  <h2 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
                     {t('cmd.avgDps')}
                   </h2>
                   <div className="ml-auto inline-flex items-baseline gap-1.5 rounded-lg border border-border/80 bg-muted/65 px-2.5 py-0.5 text-xs text-muted-foreground">
@@ -958,7 +957,7 @@ export function ReportView({
 
               <Card className="lab-overview-card flex flex-col px-5 py-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="lab-overview-title star-heading text-[1.0625rem] tracking-[0.04em] text-foreground">
+                  <h2 className="lab-overview-title text-[1.0625rem] tracking-[0.04em] text-foreground">
                     {t('report.contribution')}
                   </h2>
                   <span

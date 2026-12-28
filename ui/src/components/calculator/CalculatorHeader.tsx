@@ -14,7 +14,6 @@ import {
   UserRound,
 } from 'lucide-react'
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
-import { BrandLogo } from '@/components/common/Ornaments'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,7 +71,7 @@ export function CalculatorHeader({
     <div className="lab-mast">
       <header className="lab-header">
         <h1>
-          <BrandLogo />
+          <img src="/yuanzhou-dark.svg" alt={t('brand.name')} width="1178" height="632" />
         </h1>
         <Select
           value={presetName || custom}
