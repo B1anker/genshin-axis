@@ -76,3 +76,28 @@ export type Exchange = ReturnType<typeof createExchange>
 
 /** Answers the request, or returns false to pass it on to the next route. */
 export type Route = (exchange: Exchange) => void | boolean | Promise<void | boolean>
+
+/**
+ * The URL asked for, or null if the target is not a plain path. Resolving the
+ * target against a base instead would read "//name" as another host.
+ */
+export const requestUrl = (target: string, authority: string) =>
+  target.startsWith('/') ? URL.parse('http://' + authority + target) : null
+
+/** Try each route in turn. A failure ends its own request, never the server. */
+export async function dispatch(exchange: Exchange, routes: Route[]) {
+  const { req, res, path } = exchange
+  try {
+    for (const route of routes) {
+      if ((await route(exchange)) !== false) return
+    }
+    exchange.respond(404, { error: '地址无效' })
+  } catch (e) {
+    // The client left while its body was being read, so nobody is waiting.
+    if (e?.code === 'ECONNRESET') return
+    console.error(req.method, path, e)
+    // Too late to change the status: cut the response short so it can't pass for a complete one.
+    if (res.headersSent) res.destroy()
+    else exchange.respond(500, { error: '服务内部错误，详情见启动服务的终端。' })
+  }
+}

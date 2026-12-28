@@ -1,6 +1,7 @@
-import { createRoot } from 'react-dom/client'
 import { CalculatorApp } from '@/components/calculator/CalculatorApp'
+import { mountPage } from '@/components/common/ErrorBoundary'
 import { getLocale, translate } from '@/lib/i18n'
+import { resetCalculator } from '@/lib/storage'
 import { parseImport } from '@shared/team/importer.ts'
 import { initial, type TeamState } from '@shared/team/settings.ts'
 import '@/styles/shadcn.css'
@@ -44,9 +45,13 @@ async function boot() {
   }
   const video = query.get('video')
   const videoTeam = /^(ice|danica|swirl)$/.test(video) ? await loadVideoTeam(video, db) : null
-  createRoot(root).render(
+  mountPage(
     <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} runtime={runtime} wasm={wasm} />,
+    resetCalculator,
   )
 }
 
-boot()
+boot().catch((e) => {
+  console.error(e)
+  document.getElementById('root').textContent = translate(getLocale(), 'boot.loadFailed')
+})

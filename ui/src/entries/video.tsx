@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { createRoot } from 'react-dom/client'
 import { ChevronDown, ChevronRight, Download, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -13,6 +12,7 @@ import { Avatar } from '@/components/common/GenshinMedia'
 import { HitAuditSection } from '@/components/video/HitAuditSection'
 import { IceComparisonSection } from '@/components/video/IceComparisonSection'
 import { VideoEnergySection } from '@/components/video/VideoEnergySection'
+import { mountPage } from '@/components/common/ErrorBoundary'
 import { AuditHeader } from '@/components/common/AuditHeader'
 import { localizeElement, useDocumentTitle, useT } from '@/lib/i18n'
 import '@/lib/locales/audit'
@@ -823,4 +823,4 @@ function VideoRoot() {
   return <VideoApp results={loaded.results} catalog={loaded.catalog} />
 }
 
-createRoot(document.getElementById('root')).render(<VideoRoot />)
+mountPage(<VideoRoot />)

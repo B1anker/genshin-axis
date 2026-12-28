@@ -162,6 +162,16 @@ export const ko: Messages = {
   'notice.legacyEngine': '구버전 엔진',
   'boot.wasmUnavailable': 'WASM 엔진을 사용할 수 없습니다. `bun run build:wasm` 실행 후 새로고침하세요.',
   'boot.runtimeError': '엔진 버전을 읽을 수 없습니다. 로컬 서버를 확인하고 새로고침하세요.',
+  'toast.unreadableTeam': '파티 데이터를 읽을 수 없어 현재 파티를 유지했습니다',
+  'notice.unreadableCurrent':
+    '마지막 파티 또는 전투 설정을 읽을 수 없어 기본값을 사용합니다. 저장된 파티와 캐릭터함은 영향을 받지 않습니다.',
+  'boot.loadFailed': '페이지를 불러오지 못했습니다. 로컬 서버를 확인하고 새로고침하세요.',
+  'crash.title': '페이지에 오류가 발생했습니다',
+  'crash.body': '페이지를 새로고침하세요. 다시 오류가 나면 아래 오류 내용을 알려 주세요.',
+  'crash.bodyReset':
+    '먼저 새로고침하세요. 다시 오류가 나면 현재 파티와 대조군을 지우고 다시 시작할 수 있습니다. 저장된 파티와 캐릭터함은 유지됩니다.',
+  'crash.reload': '새로고침',
+  'crash.reset': '현재 파티를 지우고 다시 시작',
   'baseline.name': '{driver} 온필드 · {party}',
 
   // Footer

@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import { useT } from '@/lib/i18n'
 import { readLocal, writeLocal } from '@/lib/storage'
+import { isRecord, readBaseline } from '@shared/team/schema.ts'
+
+const readSaved = (list: any): any[] => (Array.isArray(list) ? list.filter(isRecord) : [])
 
 /** What the user keeps in this browser: saved teams, character builds and the pinned baseline. */
-export function useLibrary() {
+export function useLibrary(db: any) {
   const t = useT()
-  const [saved, setSaved] = useState<any[]>(() => readLocal('saved', []))
-  const [roster, setRoster] = useState<Record<string, any>>(() => readLocal('roster', {}))
-  const [baseline, setBaseline] = useState<any>(() => readLocal('baseline', null))
+  const [saved, setSaved] = useState<any[]>(() => readSaved(readLocal('saved', [])))
+  const [roster, setRoster] = useState<Record<string, any>>(() => {
+    const stored = readLocal('roster', {})
+    return isRecord(stored) ? stored : {}
+  })
+  const [baseline, setBaseline] = useState<any>(() => readBaseline(readLocal('baseline', null), db))
   const [notice, setNotice] = useState('')
 
   function persist(key: string, data: any) {
@@ -35,7 +41,9 @@ export function useLibrary() {
       if (ok) setSaved(next)
       return ok
     },
-    updateBaseline(next: any) {
+    updateBaseline(value: any) {
+      // An archive can bring in a baseline from an older version or an edited backup.
+      const next = readBaseline(value, db)
       setBaseline(next)
       if (persist('baseline', next) || !next) return
       // Short of space, keep at least the numbers. Loading or retesting the team then needs a new baseline.

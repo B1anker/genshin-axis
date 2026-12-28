@@ -159,6 +159,14 @@ export const zhCN = {
   'notice.legacyEngine': '历史引擎',
   'boot.wasmUnavailable': 'WASM 引擎不可用，请运行 bun run build:wasm 并刷新页面。',
   'boot.runtimeError': '无法读取引擎版本，请检查本地服务并刷新页面。',
+  'toast.unreadableTeam': '存档中的队伍数据无法读取，已保留当前队伍',
+  'notice.unreadableCurrent': '上次的队伍或战斗设置无法读取，已改用默认内容。已保存的存档和角色库不受影响。',
+  'boot.loadFailed': '页面加载失败，请检查本地服务并刷新页面。',
+  'crash.title': '页面出错了',
+  'crash.body': '请重新加载页面。如果仍然出错，请反馈下面的错误信息。',
+  'crash.bodyReset': '请先重新加载。如果仍然出错，可以清除当前队伍和对照组后重新开始，已保存的存档和角色库会保留。',
+  'crash.reload': '重新加载',
+  'crash.reset': '清除当前队伍并重新开始',
   'baseline.name': '{driver}站场 · {party}',
 
   // Footer

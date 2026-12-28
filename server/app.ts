@@ -1,5 +1,5 @@
 import { createServer } from 'node:http'
-import { createExchange, respond, type Route } from './http.ts'
+import { createExchange, dispatch, requestUrl, respond, type Route } from './http.ts'
 import { createJobs } from './jobs.ts'
 import { isWasmOnly, type ServerOptions } from './options.ts'
 import { catalogRoutes } from './routes/catalog.ts'
@@ -25,18 +25,16 @@ export function createAppServer(options: ServerOptions = {}, host = defaultHost,
   ]
   const runJob: Route = isWasmOnly(options) ? () => false : createJobs(options)
 
-  const server = createServer(async (req, res) => {
+  const server = createServer((req, res) => {
     const addr = server.address()
     const port = typeof addr === 'object' && addr?.port ? addr.port : fallbackPort
     const authority = host + ':' + port
     // Other sites, and names that merely resolve to this machine, stay out.
     if (req.headers.host !== authority || (req.headers.origin && req.headers.origin !== 'http://' + authority))
       return respond(res, 403, { error: '仅允许从本机页面访问' })
-    const exchange = createExchange(req, res, new URL(req.url!, 'http://' + authority))
-    for (const route of req.method === 'GET' ? pages : [recordings.save, runJob]) {
-      if ((await route(exchange)) !== false) return
-    }
-    exchange.respond(404, { error: '地址无效' })
+    const url = requestUrl(req.url!, authority)
+    if (!url) return respond(res, 400, { error: '地址无效' })
+    void dispatch(createExchange(req, res, url), req.method === 'GET' ? pages : [recordings.save, runJob])
   })
   return server
 }

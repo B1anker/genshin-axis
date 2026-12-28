@@ -19,6 +19,7 @@ import { historyShortcut } from '@/lib/shortcuts'
 import { readLocal } from '@/lib/storage'
 import { cn } from '@/lib/utils'
 import { applyTeamTier, teamTierPresets } from '@shared/team/quick-build.ts'
+import { isTeamState, restoreTeam } from '@shared/team/schema.ts'
 import { initial, presets, startFlags, type TeamState } from '@shared/team/settings.ts'
 import { conditionsOf, moveMember, presetNameOf, recordingName, replaceMember } from '@shared/team/state.ts'
 import { CalculatorHeader } from './CalculatorHeader'
@@ -47,12 +48,15 @@ interface CalculatorProps {
   wasm: boolean
 }
 
-function firstTeam({ db, recording, videoTeam }: CalculatorProps): TeamState {
-  if (videoTeam) return videoTeam
+/** The team to open with, and whether some of the stored one had to be left out. */
+function firstTeam({ db, recording, videoTeam }: CalculatorProps): { team: TeamState; unreadable?: boolean } {
+  if (videoTeam) return { team: videoTeam }
   const preset = new URLSearchParams(location.search).get('preset')
-  if (preset === 'recording') return structuredClone(recording)
-  if (preset && Object.hasOwn(presets, preset)) return initial(db, preset)
-  return readLocal('current', initial(db, '冰神双冰双雷'))
+  if (preset === 'recording') return { team: structuredClone(recording) }
+  if (preset && Object.hasOwn(presets, preset)) return { team: initial(db, preset) }
+  const stored = readLocal('current', null)
+  const team = restoreTeam(stored, db, initial(db, '冰神双冰双雷'))
+  return { team, unreadable: stored !== null && team !== stored }
 }
 
 /** Once edited, a shared example should reload the user's changes. */
@@ -72,11 +76,12 @@ export function CalculatorApp(props: CalculatorProps) {
   const t = useT()
   useDocumentTitle('page.title.app')
   const [client] = useState<EngineClient>(() => (wasm ? createWasmClient(runtime.wasm) : httpClient))
-  const library = useLibrary()
+  const library = useLibrary(db)
   const { baseline, updateBaseline } = library
   const toast = useToast()
 
-  const [teams, setTeams] = useState(() => startHistory(firstTeam(props)))
+  const [opened] = useState(() => firstTeam(props))
+  const [teams, setTeams] = useState(() => startHistory(opened.team))
   const state = teams.present
   const findChar = useCallback((id: string) => db.characters.find((c) => c.id === id), [db.characters])
   const membersOf = useCallback((s: TeamState) => s.team.map((c) => findChar(c.id)), [findChar])
@@ -132,6 +137,11 @@ export function CalculatorApp(props: CalculatorProps) {
     if (text) toast.show(text, action)
   }
   function change(next: TeamState, andRun = false, message = '') {
+    // Archives, baselines and stored builds can come from another version or an edited file.
+    if (!isTeamState(next, db)) {
+      toast.show(t('toast.unreadableTeam'))
+      return
+    }
     // Nothing to undo, and the result on screen still holds.
     if (JSON.stringify(next) === JSON.stringify(state)) {
       if (andRun) simulation.run(state)
@@ -386,7 +396,10 @@ export function CalculatorApp(props: CalculatorProps) {
           )}
           <SimulationStatus
             simulation={simulation}
-            storageNotice={library.notice}
+            storageNotice={
+              library.notice ||
+              (opened.unreadable && teams.present === opened.team ? t('notice.unreadableCurrent') : '')
+            }
             baseline={baseline}
             conditionsKey={conditionsKey}
             iterations={state.iterations}

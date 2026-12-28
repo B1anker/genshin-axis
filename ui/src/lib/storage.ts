@@ -27,3 +27,10 @@ export const readLocal = (key: string, fallback: any) => read(local, key, fallba
 export const writeLocal = (key: string, data: any) => write(local, key, data)
 export const readSession = (key: string, fallback: any) => read(session, key, fallback)
 export const writeSession = (key: string, data: any) => write(session, key, data)
+
+/** Forget what the calculator shows on load. Saved teams and characters stay. */
+export function resetCalculator() {
+  writeLocal('current', null)
+  writeLocal('baseline', null)
+  writeSession('lastSim', null)
+}
