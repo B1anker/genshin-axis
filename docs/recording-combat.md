@@ -1,8 +1,8 @@
 # 从无战报实战录像提取飘字、施放并核对 Rust 引擎
 
-`bun run read:combat` 面向**没有千星奇域左侧战报**的普通 16:9 键鼠实战/深渊/Boss 录像。它通过内置的轻量 ONNX 模型（`scripts/recording/models/`）提取右侧队伍切人、E/Q 施放（支持 OBS 9 键悬浮窗融合、HUD v3 时空神经模型或旧版规则回退）以及画面中心的伤害飘字，再桥接到 Rust 引擎回放与 `fit.ts` 反推普攻、重击和每击来源，输出逐击偏差报告。
+`bun run read:combat` 面向**没有千星奇域左侧战报**的普通 16:9 键鼠实战/深渊/Boss 录像。它使用托管在 Hugging Face（[seavey/genshin-combat-vision](https://huggingface.co/seavey/genshin-combat-vision)）的轻量 ONNX 模型（按需自动下载到 `.engine/models/` 并校验 SHA-256）提取右侧队伍切人、E/Q 施放（支持 OBS 9 键悬浮窗融合、HUD v3 时空神经模型或旧版规则回退）以及画面中心的伤害飘字，再桥接到 Rust 引擎回放与 `fit.ts` 反推普攻、重击和每击来源，输出逐击偏差报告。
 
-## 依赖安装
+## 依赖与模型安装
 
 复用 `bun run read:log` 的同一套 Python 环境（不需要本地安装 PyTorch，需 Python 3.9–3.13，推荐 3.12）：
 
@@ -10,7 +10,10 @@
 bun run setup:ocr
 ```
 
-脚本会优先通过 `uv` 自动拉取独立的 Python 3.12 并安装到 `.engine/ocr`（即使系统默认 Python 是 3.14+/3.15 或未装 Python 也可直接完成）；未装 `uv` 时会自动探测本机兼容的 Python 3.9–3.13 并用 `venv` + `pip` 安装，安装后自动校验所有依赖导入。也可用 `bun run setup:ocr --check` 检查环境，或 `--python <路径>` 指定解释器。
+脚本会优先通过 `uv` 自动拉取独立的 Python 3.12 并安装到 `.engine/ocr`（即使系统默认 Python 是 3.14+/3.15 或未装 Python 也可直接完成）；未装 `uv` 时会自动探测本机兼容的 Python 3.9–3.13 并用 `venv` + `pip` 安装，同时从 Hugging Face 拉取 5 个视觉权重（共 21.2 MB）到 `.engine/models/` 并逐一校验 SHA-256。
+
+- 国内网络下载慢时可设置镜像：`HF_ENDPOINT=https://hf-mirror.com bun run setup:ocr`
+- 仅运行 `bun run read:combat` 时若本地缺少权重也会自动补齐下载；可用 `GENSHIN_AXIS_MODELS_DIR` 自定义模型缓存目录，或用 `bun run setup:ocr --check` 一并校验 Python 依赖与本地模型完整性。
 
 运行前确认 Rust 引擎已编译（`bun run build:rust`）。
 
@@ -29,8 +32,8 @@ bun run read:combat 实战录像.mp4 --team ~/Downloads/my.txt --enemy-level 110
 | `--conf` | `0.35` | YOLO 检测阈值 |
 | `--min-conf` | `0.42` | 进入 Rust 回放核验的轨迹综合置信度下限 |
 | `--start-sec` / `--end-sec` | 全片 | 截取长录像的战斗时间段（秒） |
-| `--yolo` / `--ocr` | `scripts/recording/models/*.onnx` | 覆盖自定义飘字 ONNX 权重路径 |
-| `--hud-encoder` / `--hud-temporal` | `scripts/recording/models/hud_*_v3*.onnx` | 覆盖自定义 HUD ONNX 权重路径 |
+| `--yolo` / `--ocr` | `.engine/models/*.onnx`（自动从 HF 下载） | 覆盖自定义飘字 ONNX 权重路径 |
+| `--hud-encoder` / `--hud-temporal` | `.engine/models/hud_*_v3*.onnx`（自动从 HF 下载） | 覆盖自定义 HUD ONNX 权重路径 |
 | `--out 目录` | `.engine/recordings/<录像名>-combat/` | 指定输出目录 |
 | `--name 昵称=角色标识` | 无 | 为旅行者等自定义昵称指定角色 ID |
 
@@ -43,7 +46,7 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 ## HUD 识别模式与 OBS 按键悬浮窗
 
 - **`obs` 模式（本地自录推荐）**：若录屏时在左下角放置 9 键输入悬浮窗（`1 / 2 / 3 / 4 / Q / E / SPACE / LMB / RMB`，空闲暗灰、按下亮青），`scripts/recording/obs_keys.py` 会按原生 60fps 读取物理按键，并结合 HUD v3 与紧致中心区域 `[24:58, 16:64]` 冷却数字 OCR 过滤冷却期误按、保留多充能战技与长按 E 时长（`hold=true`），同时输出完整 `obs_keys.tsv`。
-- **`nn` 模式（外部/B 站压缩视频推荐）**：无键显时直接运行内置 HUD v3 ONNX 双阶段模型（`hud_encoder_v3.onnx` + `hud_temporal_v3_1a.onnx`，共 5.6 MB），仅对约 8 帧抽样调用 RapidOCR 读队友名字，在 720p H.264 压缩视频下速度约为旧版逐帧 OCR 规则的 3.3 倍，且显著降低压缩模糊导致的漏检。
+- **`nn` 模式（外部/B 站压缩视频推荐）**：无键显时直接运行 HUD v3 ONNX 双阶段模型（`hud_encoder_v3.onnx` + `hud_temporal_v3_1a.onnx`，共 5.6 MB），仅对约 8 帧抽样调用 RapidOCR 读队友名字，在 720p H.264 压缩视频下速度约为旧版逐帧 OCR 规则的 3.3 倍，且显著降低压缩模糊导致的漏检。
 - **`rules` 模式**：回退到原 `ocr.py` + `hud.ts` 逐帧像素与冷却 OCR 规则，适合与旧版结果对照排查。
 
 ## 输出文件
@@ -55,9 +58,9 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 - `reconstructed.txt`：可直接交给 `axis-rust` 复跑的回放脚本
 - `report.md`：汇总各角色「实测 / Rust 引擎中位比值」、偏差 ≥ 5% 的已配对命中及高置信度未匹配飘字（附精确录像帧号，便于快速定位引擎机制或倍率差异）
 
-## 内置模型与实测表现
+## 模型权重与实测表现
 
-训练与评测脚本见 [scripts/recording/ml/README.md](../scripts/recording/ml/README.md)。
+模型权重统一托管在 [seavey/genshin-combat-vision](https://huggingface.co/seavey/genshin-combat-vision)，版本与 SHA-256 锁定在 [scripts/recording/models.json](../scripts/recording/models.json)；训练与评测脚本见 [scripts/recording/ml/README.md](../scripts/recording/ml/README.md)。
 
 ### 1. 飘字检测与数字识别（v2，15.6 MB）
 

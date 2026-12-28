@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Local ONNX Spatio-Temporal Genshin HUD Extractor (HUD v3).
 
-Models live in scripts/recording/models/:
+Models are downloaded from Hugging Face (`seavey/genshin-combat-vision`) into `.engine/models/`
+by `bun run setup:ocr` / `bun run read:combat` (or overridden via `GENSHIN_AXIS_MODELS_DIR`):
 - hud_encoder_v3.onnx: Stage 1 per-frame CNN encoder for E (96x80), Q (96x80), and
   4 party slots (4x48x96) -> visual embeddings, clean state logits, cooldown attrs,
   and continuous normalized E cooldown regressor.
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -25,7 +27,24 @@ import numpy as np
 import onnxruntime as ort
 from rapidocr_onnxruntime import RapidOCR
 
-DEFAULT_MODELS_DIR = Path(__file__).resolve().parent / "models"
+
+def default_models_dir() -> Path:
+    env_dir = os.environ.get("GENSHIN_AXIS_MODELS_DIR", "").strip()
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    engine_root = os.environ.get("TEYVAT_ENGINE_DIR", "").strip()
+    engine_models = (
+        Path(engine_root).expanduser().resolve() / "models"
+        if engine_root
+        else Path(__file__).resolve().parents[2] / ".engine" / "models"
+    )
+    legacy_models = Path(__file__).resolve().parent / "models"
+    if not engine_models.exists() and legacy_models.exists():
+        return legacy_models
+    return engine_models
+
+
+DEFAULT_MODELS_DIR = default_models_dir()
 DEFAULT_HUD_ENCODER_ONNX = DEFAULT_MODELS_DIR / "hud_encoder_v3.onnx"
 DEFAULT_HUD_TEMPORAL_ONNX = DEFAULT_MODELS_DIR / "hud_temporal_v3_1a.onnx"
 

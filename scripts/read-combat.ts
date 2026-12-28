@@ -23,6 +23,7 @@ import {
 } from './recording/combat.ts'
 import { attacksTsv, explain, fit, script, skillsTsv } from './recording/fit.ts'
 import { type Cast, castsTsv, fieldTsv, readHud } from './recording/hud.ts'
+import { ensureCombatModels, requiredModelsForCombat } from './recording/models.ts'
 import { resolveRecordingPython } from './recording/python.ts'
 import { engine } from './recording/replay.ts'
 
@@ -88,6 +89,19 @@ async function main() {
 
   const visionPath = extname(input) === '.json' ? input : join(outDir, 'vision.json')
   if (extname(input) !== '.json') {
+    const neededModels = requiredModelsForCombat({
+      hudMode,
+      yolo: values.yolo,
+      ocr: values.ocr,
+      hudEncoder: values['hud-encoder'],
+      hudTemporal: values['hud-temporal'],
+    })
+    const cached = neededModels.length ? (await ensureCombatModels({ keys: neededModels })).paths : null
+    const yoloPath = values.yolo ?? cached?.yolo
+    const ocrPath = values.ocr ?? cached?.ocr
+    const hudEncoderPath = values['hud-encoder'] ?? (hudMode !== 'rules' ? cached?.hudEncoder : undefined)
+    const hudTemporalPath = values['hud-temporal'] ?? (hudMode !== 'rules' ? cached?.hudTemporal : undefined)
+
     await extractVision(input, visionPath, [
       '--stride',
       values.stride,
@@ -95,10 +109,10 @@ async function main() {
       values.conf,
       '--hud-mode',
       hudMode,
-      ...(values['hud-encoder'] ? ['--hud-encoder', values['hud-encoder']] : []),
-      ...(values['hud-temporal'] ? ['--hud-temporal', values['hud-temporal']] : []),
-      ...(values.yolo ? ['--yolo', values.yolo] : []),
-      ...(values.ocr ? ['--ocr', values.ocr] : []),
+      ...(hudEncoderPath ? ['--hud-encoder', hudEncoderPath] : []),
+      ...(hudTemporalPath ? ['--hud-temporal', hudTemporalPath] : []),
+      ...(yoloPath ? ['--yolo', yoloPath] : []),
+      ...(ocrPath ? ['--ocr', ocrPath] : []),
       ...(values['start-sec'] ? ['--start-sec', values['start-sec']] : []),
       ...(values['end-sec'] ? ['--end-sec', values['end-sec']] : []),
     ])

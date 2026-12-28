@@ -1,13 +1,15 @@
-// One-command setup for the recording OCR/ONNX Python environment (`.engine/ocr`).
+// One-command setup for the recording OCR/ONNX Python environment (`.engine/ocr`)
+// and Hugging Face ONNX vision models (`.engine/models`).
 // Prefers `uv` (which automatically provisions Python 3.12 even when system python3 is 3.14+
 // or absent), and falls back to probing compatible Python 3.9–3.13 runtimes + `venv` + `pip`.
-//   bun run setup:ocr [--python <path|version>] [--no-uv] [--force] [--check]
+//   bun run setup:ocr [--python <path|version>] [--no-uv] [--no-models] [--force] [--check]
 
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+import { ALL_MODEL_KEYS, MODEL_MANIFEST, checkCombatModels, ensureCombatModels } from './recording/models.ts'
 import {
   PREFERRED_PYTHON_VERSION,
   REQUIRED_OCR_MODULES,
@@ -76,11 +78,12 @@ function findCompatiblePython(explicit?: string): { candidate: PythonCandidate; 
   throw Error(formatUnsupportedPythonError(seen))
 }
 
-function main() {
+async function main() {
   const { values } = parseArgs({
     options: {
       python: { type: 'string' },
       'no-uv': { type: 'boolean', default: false },
+      'no-models': { type: 'boolean', default: false },
       force: { type: 'boolean', default: false },
       check: { type: 'boolean', default: false },
     },
@@ -115,6 +118,16 @@ function main() {
     console.log(
       `OCR Python 环境已就绪：${venvPython} (Python ${formatPythonVersion(ver)}, onnxruntime ${check.detail})`,
     )
+    if (!values['no-models']) {
+      const m = checkCombatModels()
+      if (!m.ok) {
+        const bad = [...m.missing, ...m.mismatched].map((k) => MODEL_MANIFEST.files[k].filename).join('、')
+        console.error(`视觉模型未就绪（缺少或校验不通过：${bad}），请运行 bun run setup:ocr 下载`)
+        process.exitCode = 1
+        return
+      }
+      console.log(`视觉模型已就绪：${m.dir} (${m.valid.length}/${ALL_MODEL_KEYS.length}，SHA-256 校验通过)`)
+    }
     return
   }
 
@@ -193,14 +206,15 @@ function main() {
   console.log(
     `\n录像识别 Python 环境已就绪：${venvPython} (Python ${finalVer ? formatPythonVersion(finalVer) : '?'}, onnxruntime ${verify.detail})`,
   )
+  if (!values['no-models']) {
+    await ensureCombatModels({ force: values.force })
+  }
   console.log('现在可直接运行 bun run read:combat 或 bun run read:log。')
 }
 
 if (import.meta.main) {
-  try {
-    main()
-  } catch (e) {
+  await main().catch((e) => {
     console.error(e instanceof Error ? e.message : String(e))
     process.exitCode = 1
-  }
+  })
 }
