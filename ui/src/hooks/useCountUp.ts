@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Runs a number up (or down) to each new value. The first value shows at once, as does every value with reduced motion. */
-export function useCountUp(value: number, ms = 900) {
-  const [shown, setShown] = useState(value)
-  const current = useRef(value)
+/**
+ * Runs a number up (or down) to each new value. The first value shows at once, as does every value with reduced motion.
+ * `null` stands for no number yet: it clears the count, and the next value climbs from zero.
+ */
+export function useCountUp(value: number | null, ms = 900) {
+  const [shown, setShown] = useState(value ?? 0)
+  const current = useRef(value ?? 0)
   useEffect(() => {
+    if (value == null) {
+      current.current = 0
+      setShown(0)
+      return
+    }
     const from = current.current
     if (from === value) return
     const span = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : ms
