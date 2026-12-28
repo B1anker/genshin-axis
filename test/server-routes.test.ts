@@ -25,6 +25,17 @@ test('validation files are served from their own folder and scripts download und
   assert.equal((await get('/recording-image.jpg')).status, 404)
 })
 
+test('only images and fonts from public/ may be cached', async () => {
+  const headers = async (path: string) => {
+    const res = await get(path)
+    assert.equal(res.status, 200, path)
+    return [res.headers.get('content-type'), res.headers.get('cache-control')]
+  }
+  const day = 'private, max-age=86400'
+  assert.deepEqual(await headers('/ui-asset-alegreya-sans-latin-800-normal.woff2'), ['font/woff2', day])
+  assert.deepEqual(await headers('/index.html'), ['text/html; charset=utf-8', 'no-store'])
+})
+
 test('unknown paths, inherited object keys and traversal all end in the same 404', async () => {
   for (const path of ['/nope.html', '/constructor', '/__proto__', '/%2e%2e/package.json', '/icons/none.png']) {
     const res = await get(path)

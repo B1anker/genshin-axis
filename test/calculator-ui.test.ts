@@ -22,8 +22,12 @@ import {
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
-import { ElementProgress } from '../ui/src/components/common/Ornaments'
+import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
+import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
+import { SimulationStatus } from '../ui/src/components/calculator/SimulationStatus.tsx'
+import { StudioArt } from '../ui/src/components/calculator/StudioArt.tsx'
+import { MOTIFS } from '../ui/src/lib/studio-art.ts'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
 import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
 import { frostLayout } from '../ui/src/components/timeline/frost.ts'
@@ -94,7 +98,10 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
     attributes(html, 'button[aria-label^="替换"]', 'aria-label'),
     party.map((c) => '替换' + c.name),
   )
-  assert.ok(!html.includes('/lab-party.webp'))
+  // Each banner carries the art of its member's element, and nothing else from the old art set
+  assert.equal(html.match(/data-element="cryo"/g)?.length, 2)
+  assert.equal(html.match(/data-element="electro"/g)?.length, 2)
+  assert.ok(!html.includes('/lab-'))
   // Compact by default even when panel data is ready, so results stay above the fold
   assert.ok(html.includes('查看初始面板'))
   assert.ok(!html.includes('lab-stats-grid'))
@@ -105,28 +112,35 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
   assert.ok(expanded.includes('min-h-[7.75rem]'))
 })
 
-test('cards show rarity and the running simulation lights the seven elements in turn', () => {
-  const html = teamCards(initial(catalog, '冰神双冰双雷'))
-  assert.equal(attributes(html, '.lab-rarity', 'aria-label').length, 4)
-  assert.equal(attributes(html, '.vision', 'aria-hidden').length, 4)
-
-  const progress = renderToStaticMarkup(createElement(ElementProgress, { percent: 50, label: '首轮评估' }))
-  assert.deepEqual(attributes(progress, '[role=progressbar]', 'aria-valuenow'), ['50'])
-  // Half way: three elements lit, the fourth half lit, three still dark
-  assert.deepEqual(
-    attributes(progress, 'span[style]', 'style').map((style) => Number(style.match(/inset\(0 ([\d.]+)%/)[1])),
-    [0, 0, 0, 50, 100, 100, 100],
-  )
+test('every element has its own emblem and floating pieces', () => {
+  const elements = ['anemo', 'cryo', 'dendro', 'electro', 'geo', 'hydro', 'pyro']
+  const emblems = elements.map((element) => renderToStaticMarkup(createElement(ElementIcon, { element })))
+  assert.equal(new Set(emblems).size, elements.length)
+  assert.deepEqual(Object.keys(MOTIFS).sort(), elements)
+  const pieces = Object.values(MOTIFS).flatMap((m) => [m.lit, m.shade])
+  assert.equal(new Set(pieces).size, elements.length * 2)
+  // A path that does not start with a move draws nothing
+  for (const d of pieces) assert.match(d, /^M[-\d. ]+.*Z$/)
+  // An element without art still shows the portrait it wraps
+  const plain = renderToStaticMarkup(createElement(StudioArt, { element: 'physical' }, createElement('i')))
+  assert.equal(plain, '<i></i>')
 })
 
-test('styles load artwork from files, since the content policy refuses data URLs', () => {
-  for (const name of ['shadcn', 'lab', 'rotation']) {
-    const css = readFileSync(resolve(import.meta.dir, `../ui/src/styles/${name}.css`), 'utf8')
-    assert.ok(!/url\(["']?data:/.test(css), name)
-    for (const [, file] of css.matchAll(/url\(["']?\/([^)"']+)/g)) {
-      assert.ok(existsSync(resolve(import.meta.dir, '../public', file)), file)
-    }
-  }
+test('the baseline bar stays out of the way until a baseline is pinned', () => {
+  const html = renderToStaticMarkup(
+    createElement(CompareBar, {
+      baseline: null,
+      changes: [],
+      running: false,
+      retesting: false,
+      isStale: false,
+      onUnpin() {},
+      onLoad: null,
+      onFixedCompare: null,
+      onUpgrade() {},
+    }),
+  )
+  assert.equal(html, '')
 })
 
 test('ReportView promotes Overview to the primary tabs and exposes baseline toggle in the report bar', () => {
@@ -188,10 +202,10 @@ test('ReportView promotes Overview to the primary tabs and exposes baseline togg
       setTab() {},
     }),
   )
-  assert.match(overviewHtml, /role="tab"[^>]*>.*总览<\/button>/)
-  assert.match(overviewHtml, /role="tab"[^>]*>.*时间轴<\/button>/)
-  assert.match(overviewHtml, /role="tab"[^>]*>.*充能<\/button>/)
-  assert.match(overviewHtml, /role="tab"[^>]*>.*伤害明细<\/button>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>总览<\/span>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>时间轴<\/span>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>充能<\/span>/)
+  assert.match(overviewHtml, /role="tab"[^>]*><span>伤害明细<\/span>/)
   assert.match(overviewHtml, /lab-report-actions[^>]*>.*设为对照组/)
   assert.match(overviewHtml, /lab-overview-card/)
   assert.match(overviewHtml, /lab-chart-frame/)
@@ -1082,4 +1096,22 @@ test('InputNumber and ConstellationSlider render expected controls and starry tr
   assert.match(css, /@keyframes cs-slider-star-drift-c/)
   assert.match(css, /@keyframes cs-slider-burst-spark/)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
+})
+
+test('styles load artwork from files, since the content policy refuses data URLs', () => {
+  for (const name of ['shadcn', 'lab', 'rotation']) {
+    const css = readFileSync(resolve(import.meta.dir, `../ui/src/styles/${name}.css`), 'utf8')
+    assert.ok(!/url\(["']?data:/.test(css), name)
+    for (const [, file] of css.matchAll(/url\(["']?\/([^)"']+)/g)) {
+      assert.ok(existsSync(resolve(import.meta.dir, '../public', file)), file)
+    }
+  }
+})
+
+test('the running simulation announces its progress', () => {
+  const simulation = { status: 'running', progress: { done: 6, total: 24, label: '首轮评估' }, result: null }
+  const html = renderToStaticMarkup(
+    createElement(SimulationStatus, { simulation, iterations: 48, duration: 60 } as any),
+  )
+  assert.match(html, /role="progressbar" aria-label="首轮评估"[^>]*aria-valuenow="25"/)
 })

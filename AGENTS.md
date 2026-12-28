@@ -10,7 +10,8 @@
 - 从浏览器存储或文件读入的队伍先经过 `shared/team/schema.ts` 的 Zod 校验再使用。
 - `ui/src/entries/` 只负责挂载页面。组件按页面分在 `components/` 的 `calculator/`、`timeline/`、`recording/`、`review/`、`video/`，状态逻辑放 `hooks/`，请求与 Worker 放 `engine/`。
 - `public/` 只放直接对外提供的文件和构建产物，不放源码。
-- Rust 新角色：写好角色模块后，在 `rust/axis-kits/src/roster.rs` 加一行。
+- Rust 新角色：写好角色模块后，在 `rust/axis-kits/src/roster.rs` 加一行，并在 `start_delay.rs` 补上普攻触发延迟。
+- `rust/axis-core/` 只放所有队伍共用的规则，不出现角色名或武器名；专属逻辑写在 `axis-kits`，接入方式见 [rust/README.md](rust/README.md#where-code-goes)。
 
 `test/architecture.test.ts` 会检查这些 TypeScript 依赖方向。
 

@@ -1170,6 +1170,12 @@ fn burst_honor(sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
 }
 
 impl CharacterKit for AnastasyaKit {
+    // Go run.go: swapping to an ally with the doom-ready status first casts her skill to unseal them.
+    fn action_before_swap(&self, sim: &Sim, idx: usize, next: usize) -> Option<(Action, HashMap<String, i32>)> {
+        let unseal = sim.chars[idx].hp_ratio > 0.0 && sim.mod_duration(next, DOOM_READY_KEY) > 0;
+        unseal.then(|| (Action::Skill, HashMap::from([("unseal".to_string(), next as i32 + 1)])))
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         burst_init(sim, idx);
         a1_init(sim, idx);

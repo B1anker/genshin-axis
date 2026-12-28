@@ -6,7 +6,7 @@ pub struct XiaoKit {
     c6_hits: Var,
 }
 
-const AIRBORNE: &str = "xianyun-airborne-buff";
+const AIRBORNE: &str = XIANYUN_AIRBORNE_KEY;
 const C6_KEY: &str = "xiao-c6";
 
 

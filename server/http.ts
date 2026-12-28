@@ -37,11 +37,11 @@ export const localPageOnly =
 
 export const fail = (c: C, status: ContentfulStatusCode, error: string) => c.json({ error }, status)
 
-/** Send bytes read from disk. Only images may be cached. */
+/** Send bytes read from disk. Only images and fonts may be cached. */
 export function sendFile(c: C, bytes: Uint8Array, type = 'application/json') {
-  const image = type.startsWith('image/')
-  if (image) c.header('Cache-Control', 'private, max-age=86400')
-  return c.body(new Uint8Array(bytes), 200, { 'Content-Type': image ? type : type + '; charset=utf-8' })
+  const asset = /^(image|font)\//.test(type)
+  if (asset) c.header('Cache-Control', 'private, max-age=86400')
+  return c.body(new Uint8Array(bytes), 200, { 'Content-Type': asset ? type : type + '; charset=utf-8' })
 }
 
 /** Name the download of the response that follows. */

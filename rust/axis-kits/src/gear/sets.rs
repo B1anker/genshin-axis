@@ -1022,7 +1022,7 @@ fn song(s: &mut Sim, g: G) {
             });
         }
     });
-    s.events.subscribe_enemy_hit(
+    s.events.enemy_hit.subscribe(
         &g.key(WAVES),
         Rc::new(|s: &mut Sim, _, ae: &mut AttackEvent| {
             let t = ae.info.attack_tag;

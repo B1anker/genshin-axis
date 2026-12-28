@@ -9,7 +9,6 @@ dependencies = [
  "axis-core",
  "axis-gcsl",
  "axis-kits",
- "serde_json",
 ]
 
 [[package]]

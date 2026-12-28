@@ -235,7 +235,7 @@ pub fn on_field_dmg(s: &mut Sim, g: G, key: &str, f: impl Fn(&mut Sim, &Hit) + '
 }
 /// `OnEnemyHit` by the holder; the attack may still be changed.
 pub fn on_hit(s: &mut Sim, g: G, key: &str, f: impl Fn(&mut Sim, usize, &mut AttackEvent) + 'static) {
-    s.events.subscribe_enemy_hit(
+    s.events.enemy_hit.subscribe(
         key,
         Rc::new(move |s, e, ae| {
             if ae.info.actor_index == g.i {
@@ -246,7 +246,7 @@ pub fn on_hit(s: &mut Sim, g: G, key: &str, f: impl Fn(&mut Sim, usize, &mut Att
 }
 /// `OnSpecialReactionContrib` of the holder.
 pub fn on_contrib(s: &mut Sim, g: G, key: &str, f: impl Fn(&mut Sim, usize, &mut AttackEvent) + 'static) {
-    s.events.subscribe_special_contrib(
+    s.events.special_contrib.subscribe(
         key,
         Rc::new(move |s, e, ae| {
             if ae.info.actor_index == g.i {
@@ -256,11 +256,11 @@ pub fn on_contrib(s: &mut Sim, g: G, key: &str, f: impl Fn(&mut Sim, usize, &mut
     );
 }
 /// Any argument-free event (`EV_SKILL`, `EV_BURST`, `EV_DASH`, ...).
-pub fn on_ev(s: &mut Sim, ev: usize, key: &str, f: impl Fn(&mut Sim) + 'static) {
+pub fn on_ev(s: &mut Sim, ev: EventKind, key: &str, f: impl Fn(&mut Sim) + 'static) {
     s.on(ev, key, move |s, _| f(s));
 }
 /// The same, only while the holder is on field.
-pub fn on_own(s: &mut Sim, g: G, ev: usize, key: &str, f: impl Fn(&mut Sim) + 'static) {
+pub fn on_own(s: &mut Sim, g: G, ev: EventKind, key: &str, f: impl Fn(&mut Sim) + 'static) {
     s.on(ev, key, move |s, _| {
         if s.active == g.i {
             f(s);

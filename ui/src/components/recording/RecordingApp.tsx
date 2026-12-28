@@ -280,7 +280,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                       'grid cursor-pointer gap-1 rounded-xl border px-4 py-3 text-left transition-all duration-150 active:scale-[0.99]',
                       pressed
                         ? 'border-primary bg-[var(--info-soft)] text-primary ring-1 ring-primary shadow-2xs'
-                        : 'border-border bg-card hover:border-primary/50 hover:bg-muted/30',
+                        : 'border-border bg-white hover:border-primary/50 hover:bg-muted/30',
                     )}
                   >
                     <span className="flex flex-wrap items-baseline gap-1.5 text-[15px] font-semibold">
@@ -407,7 +407,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                           className={cn(
                             'block h-full rounded-full',
                             item.type === 'natural'
-                              ? 'bg-[var(--lab-gold)]'
+                              ? 'bg-primary'
                               : item.type === 'previous'
                                 ? 'bg-[#9cb1c1]'
                                 : 'bg-[#455f7e]',
@@ -531,18 +531,18 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
             </CardContent>
           </Card>
 
-          <aside className="space-y-2 rounded-2xl bg-[var(--info-soft)] px-5 py-3.5 text-[13px] text-muted-foreground lg:col-span-2">
+          <aside className="space-y-2 rounded-2xl bg-muted px-5 py-3.5 text-[13px] text-muted-foreground lg:col-span-2">
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
               <b className="text-foreground">{t('audit.rec.diagTitle')}</b>
               {before && (
-                <div className="text-[#68528f]">
+                <div className="text-foreground">
                   {t('audit.common.beforeShort')}{' '}
-                  <b className="mx-1 text-base text-[#5a4282]">{number(before.matchedDps)}</b>{' '}
+                  <b className="mx-1 text-base text-foreground">{number(before.matchedDps)}</b>{' '}
                   {percent(relative(before.matchedDps, reported))}
                 </div>
               )}
-              <div className="text-[#68528f]">
-                {afterLabel} <b className="mx-1 text-base text-[#5a4282]">{number(data.matchedDps)}</b>{' '}
+              <div className="text-foreground">
+                {afterLabel} <b className="mx-1 text-base text-foreground">{number(data.matchedDps)}</b>{' '}
                 {percent(relative(data.matchedDps, reported))}
               </div>
             </div>
@@ -571,7 +571,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               })}
             </p>
             {data.metrics && (
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-lg bg-card/80 px-3 py-2 text-xs">
+              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-lg bg-card px-3 py-2 text-xs">
                 <b className="text-foreground">{t('audit.rec.wapeTitle')}</b>
                 <span>
                   {t('audit.rec.wapeBothPaired', { n: number(data.metrics.count) })}
@@ -828,7 +828,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
                       className={cn(
                         'cursor-pointer rounded-md px-3 py-1 text-xs transition-all duration-150',
                         pressed
-                          ? 'bg-card font-semibold text-primary shadow-xs'
+                          ? 'bg-white font-semibold text-primary shadow-xs'
                           : 'text-muted-foreground hover:text-foreground',
                       )}
                     >
@@ -865,7 +865,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-1">
                 <Label htmlFor="filter-person">{t('audit.rec.filterSource')}</Label>
                 <Select value={person} onValueChange={setPerson}>
-                  <SelectTrigger id="filter-person" className="bg-card">
+                  <SelectTrigger id="filter-person" className="bg-white">
                     <SelectValue placeholder={t('audit.rec.allSources')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -882,7 +882,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-1">
                 <Label htmlFor="filter-difference">{t('audit.rec.filterResult')}</Label>
                 <Select value={difference} onValueChange={setDifference}>
-                  <SelectTrigger id="filter-difference" className="bg-card">
+                  <SelectTrigger id="filter-difference" className="bg-white">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -928,7 +928,7 @@ export function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="space-y-1">
                 <Label htmlFor="filter-sort">{t('audit.rec.filterSort')}</Label>
                 <Select value={sort} onValueChange={setSort}>
-                  <SelectTrigger id="filter-sort" className="bg-card">
+                  <SelectTrigger id="filter-sort" className="bg-white">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

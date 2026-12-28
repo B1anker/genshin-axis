@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { buildSummariesFromState, diffBuilds } from '@lib/compare.ts'
 import { ActionToast } from '@/components/common/ActionToast'
-import { StarMark } from '@/components/common/Ornaments'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import type { EngineClient } from '@/engine/client'
 import { httpClient } from '@/engine/http-client'
@@ -300,20 +299,20 @@ export function CalculatorApp(props: CalculatorProps) {
           onHelp={() => setHelpOpen(true)}
         />
         <main>
-          <section className="lab-details" aria-labelledby="party-title">
-            <TeamToolbar
-              engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
-              starts={starts}
-              panelsExpanded={panelsExpanded}
-              canUndo={teams.past.length > 0}
-              onTier={applyTier}
-              onEmpty={(empty) => change({ ...state, empty, emptyById: {} }, true)}
-              onTogglePanels={() => {
-                setPanelsExpanded(!panelsExpanded)
-                if (!panelsExpanded) panels.request()
+          <div className="lab-stage">
+            <CommandBar
+              state={state}
+              simulation={simulation}
+              leadElement={members[0].element}
+              hasBaseline={!!baseline}
+              baselineDps={baseline?.dps}
+              findChar={findChar}
+              onSettings={() => setSettingsOpen(true)}
+              onReport={() => setReportTab('compare')}
+              onRun={() => simulation.run(state)}
+              onCancel={() => {
+                if (simulation.cancel()) toast.show(t('app.cancelled'))
               }}
-              onUndo={handleUndo}
-              onSave={() => setSaveOpen(true)}
             />
             <TeamCards
               db={db}
@@ -322,6 +321,8 @@ export function CalculatorApp(props: CalculatorProps) {
               starts={starts}
               panelsState={panels}
               panelsExpanded={panelsExpanded}
+              running={simulation.status === 'running'}
+              result={simulation.result}
               onEdit={setEditSlot}
               onSwap={setSwapSlot}
               onMove={(from, to) => {
@@ -337,6 +338,22 @@ export function CalculatorApp(props: CalculatorProps) {
                 panels.request()
                 setUpgradeSlot(slot)
               }}
+            />
+          </div>
+          <section className="lab-details" aria-labelledby="party-title">
+            <TeamToolbar
+              engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
+              starts={starts}
+              panelsExpanded={panelsExpanded}
+              canUndo={teams.past.length > 0}
+              onTier={applyTier}
+              onEmpty={(empty) => change({ ...state, empty, emptyById: {} }, true)}
+              onTogglePanels={() => {
+                setPanelsExpanded(!panelsExpanded)
+                if (!panelsExpanded) panels.request()
+              }}
+              onUndo={handleUndo}
+              onSave={() => setSaveOpen(true)}
             />
             <TeamMechanics
               team={state.team}
@@ -354,19 +371,6 @@ export function CalculatorApp(props: CalculatorProps) {
               }}
             />
           </section>
-          <CommandBar
-            state={state}
-            simulation={simulation}
-            hasBaseline={!!baseline}
-            baselineDps={baseline?.dps}
-            findChar={findChar}
-            onSettings={() => setSettingsOpen(true)}
-            onReport={() => setReportTab('compare')}
-            onRun={() => simulation.run(state)}
-            onCancel={() => {
-              if (simulation.cancel()) toast.show(t('app.cancelled'))
-            }}
-          />
           <CompareBar
             baseline={baseline}
             changes={changesSinceBaseline}
@@ -374,13 +378,6 @@ export function CalculatorApp(props: CalculatorProps) {
             running={simulation.status === 'running'}
             retesting={simulation.retesting}
             isStale={isStale}
-            onPin={
-              freshResult &&
-              (() => {
-                pinBaseline()
-                setReportTab('compare')
-              })
-            }
             onUnpin={() => updateBaseline(null)}
             onLoad={baseline?.state && loadBaseline}
             onFixedCompare={baseline?.script && sameCharacters ? compareWithSameScript : null}
@@ -434,9 +431,6 @@ export function CalculatorApp(props: CalculatorProps) {
           )}
         </main>
         <footer className="py-5 text-center text-xs text-muted-foreground">
-          <div className="star-divider mb-3" aria-hidden="true">
-            <StarMark />
-          </div>
           {t('footer.prefix')}
           <a
             href="https://github.com/genshinsim/gcsim/releases/tag/v2.52.1"

@@ -5,7 +5,7 @@ pub use std::collections::HashMap;
 pub use axis_core::action::*;
 // Over the attack tag list of the same name.
 pub use axis_core::action::BURST;
-pub use axis_core::start_delay::StartDelay;
+pub use crate::start_delay::{animation_start_delay, StartDelay};
 
 pub use crate::common::*;
 pub use crate::gear::dsl::*;
@@ -171,7 +171,7 @@ impl Watcher {
                     self.queue(s, s.f, src, fire);
                 }
             };
-            match s.animation_start_delay(s.active, self.delay) {
+            match animation_start_delay(s, s.active, self.delay) {
                 ..=0 => start(s),
                 delay => core_later(s, delay, start),
             }
@@ -185,7 +185,7 @@ impl Watcher {
                 return;
             }
             let first = s.chars[s.active].normal_counter == 1;
-            if first && s.f - s.current_state_start() < s.animation_start_delay(s.active, self.delay) {
+            if first && s.f - s.current_state_start() < animation_start_delay(s, s.active, self.delay) {
                 return;
             }
             fire(s);

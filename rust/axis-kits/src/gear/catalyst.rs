@@ -492,6 +492,12 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
                         false,
                         Box::new(move |s, _, _, _, _| (s.active == c).then(|| sv(&[(DMG_P, 0.21 + 0.07 * r)]))),
                     );
+                    let trace = move |_: &Sim, src: &mut TraceSource| {
+                        if src.column == DMG_P {
+                            (src.stacks, src.rate, src.extra, src.factor) = (r, 0.07, 0.21, 1.0);
+                        }
+                    };
+                    s.set_mod_hooks(c, "starcallerswatch-buff", ModHooks { trace: Some(Rc::new(trace)), ..Default::default() });
                 }
             });
         }

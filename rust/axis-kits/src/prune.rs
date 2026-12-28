@@ -451,7 +451,7 @@ impl CharacterKit for PruneKit {
         // can distinguish initial Skill Swirls from Burst DoT (Witchlure Bell) Swirls.
         let last_hit_abil = Rc::new(RefCell::new(String::new()));
         let lha_w = last_hit_abil.clone();
-        sim.events.subscribe_enemy_hit(
+        sim.events.enemy_hit.subscribe(
             "prune-track-abil",
             Rc::new(move |_sim: &mut Sim, _enemy: usize, ae: &mut AttackEvent| {
                 if ae.info.actor_index == idx {

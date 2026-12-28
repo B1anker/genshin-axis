@@ -39,7 +39,7 @@ const SOURCE_KEYS = ['mark', 'tier', 'unknown']
 const STATE_KEYS = ['common', 'outliers', 'timing', 'missing', 'extra']
 const uncertain = (r) => r.status !== 'matched' || Math.abs(difference(r)) >= 5
 const isCommon = (r) => r.common ?? (r.status === 'matched' && Number.isFinite(r.before) && Number.isFinite(r.compared))
-const warnCls = (n) => (Math.abs(n) >= 5 ? 'text-[#b14917] font-semibold' : '')
+const warnCls = (n) => (Math.abs(n) >= 5 ? 'text-[var(--warning)] font-semibold' : '')
 
 function AuditStageCollapsible({ title, children }) {
   const [open, setOpen] = useState(false)
@@ -109,7 +109,10 @@ function AuditShotRow({ row: r, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn('border-t border-border', uncertain(r) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
+      className={cn(
+        'border-t border-border',
+        uncertain(r) && 'bg-[var(--warning-soft)] shadow-[inset_3px_0_var(--warning)]',
+      )}
     >
       <CollapsibleTrigger
         className={cn(
@@ -121,7 +124,7 @@ function AuditShotRow({ row: r, people }) {
         <span className="text-left text-muted-foreground">
           {seconds(when)}
           {r.status !== 'matched' && (
-            <small className="block text-[11px] text-[#b14917]">{t('audit.hits.status.' + r.status)}</small>
+            <small className="block text-[11px] text-[var(--warning)]">{t('audit.hits.status.' + r.status)}</small>
           )}
         </span>
         <span className="flex min-w-0 items-center gap-2 text-left font-semibold">
@@ -151,7 +154,7 @@ function AuditShotRow({ row: r, people }) {
         <ChevronRight className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')} />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="bg-muted/50 px-5 py-3 text-xs leading-relaxed">
+      <CollapsibleContent className="bg-muted/60 px-5 py-3 text-xs leading-relaxed">
         <div>
           <b className="text-primary">{r.category ?? t('audit.hits.status.' + r.status)}</b>　{r.detail ?? ''}
           {!isCommon(r) && t('audit.hits.notCountedInTotal')}
@@ -164,7 +167,7 @@ function AuditShotRow({ row: r, people }) {
             : t('audit.hits.simCritWas', { verdict: t(r.simCrit ? 'audit.common.crit' : 'audit.common.nonCrit') })}
         </div>
         {mathItems.length > 0 && (
-          <div className="my-2 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-card px-3 py-2 sm:grid-cols-3 md:grid-cols-4">
+          <div className="my-2 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-white px-3 py-2 sm:grid-cols-3 md:grid-cols-4">
             {mathItems.map(([k, v]) => (
               <span key={k} className="flex items-center justify-between gap-2 text-muted-foreground">
                 <span>{k}</span>
@@ -302,7 +305,7 @@ export function HitAuditSection({ data, people, extraStages }) {
                   <i
                     className={cn(
                       'block h-full rounded-full',
-                      kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-[var(--lab-gold)]',
+                      kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
                     )}
                     style={{ width: `${(100 * (value ?? 0)) / max}%` }}
                   />
@@ -461,7 +464,7 @@ export function HitAuditSection({ data, people, extraStages }) {
                   <span>{s.statFrame ?? '—'}</span>
                   <span>{s.frame ?? '—'}</span>
                   <b>{s.observed}</b>
-                  <b className={s.observed === s.simulated ? '' : 'text-[#b14917]'}>{s.simulated ?? '—'}</b>
+                  <b className={s.observed === s.simulated ? '' : 'text-[var(--warning)]'}>{s.simulated ?? '—'}</b>
                 </div>
               ))}
             </div>

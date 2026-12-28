@@ -1,5 +1,6 @@
 use axis_data::talents::mavuika as T;
 
+use axis_core::trace::BurstState;
 use crate::kit::*;
 
 /// `charge_cancel`: a dash that has to be followed by a biked charge.
@@ -717,6 +718,13 @@ fn bike_ca_final(sim: &mut Sim, idx: usize, mut ca_frames: i32, skip: i32) -> Ac
 }
 
 impl CharacterKit for MavuikaKit {
+    fn trace_burst(&self, sim: &Sim, idx: usize, burst: &mut BurstState) {
+        burst.value = sim.var(idx, "mav_fs");
+        burst.max = 200.0;
+        burst.need = 100.0;
+        burst.mode = "spirit";
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         let start_fs = *sim.chars[idx].params.get("start_energy").unwrap_or(&(MAX_FIGHTING_SPIRIT as i32));
         let fs = start_fs.clamp(0, MAX_FIGHTING_SPIRIT as i32) as f64;
@@ -788,6 +796,15 @@ impl CharacterKit for MavuikaKit {
                     Some(st)
                 });
                 sim.add_attack_mod_owned(ch, idx, A4_BUF_KEY, -1, false, amt);
+                let trace = move |s: &Sim, src: &mut TraceSource| {
+                    if src.column == DMG_P {
+                        src.stacks = s.var(idx, "mav_burst_stacks");
+                        src.rate = 0.002;
+                        src.extra = if s.chars[idx].cons >= 4 { 0.1 } else { 0.0 };
+                        src.factor = s.ivar(idx, "mav_a4_stacks") as f64 / 20.0;
+                    }
+                };
+                sim.set_mod_hooks(ch, A4_BUF_KEY, ModHooks { trace: Some(Rc::new(trace)), ..Default::default() });
             }
         }
 
@@ -1237,7 +1254,7 @@ impl CharacterKit for MavuikaKit {
             }
             Action::Jump => {
                 let riding = is_bike(sim, idx) && sim.ns_has_blessing(idx) && sim.anim_state == AnimState::Walk;
-                if riding && !sim.mod_active(idx, "xianyun-airborne-buff") {
+                if riding && !sim.mod_active(idx, XIANYUN_AIRBORNE_KEY) {
                     sim.set_var(idx, BIKE_PLUNGE_READY, 1.0);
                     later(sim, idx, 42, move |s| s.set_var(idx, BIKE_PLUNGE_READY, 0.0));
                     return Ok(ActionInfo::abil(abil_frames(42, [(LOW_PLUNGE, 16)]), 16, AnimState::Jump));

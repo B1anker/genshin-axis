@@ -158,11 +158,11 @@ impl FailureTimes {
 }
 
 impl Sim {
-    pub fn on_event_record(&mut self, ev_idx: usize, ev: &Event) {
+    pub fn on_event_record(&mut self, ev: &Event) {
         if self.stats.is_none() {
             return;
         }
-        match ev_idx {
+        match ev.kind() {
             EV_ENEMY_DAMAGE => {
                 if let Event::EnemyDamage { enemy_key, actor, abil, element, source_frame, dmg, crit, amped, amp_type, catalyzed, catalyzed_type, .. } = ev {
                     let modifier = if *amped {

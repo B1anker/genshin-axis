@@ -10,6 +10,7 @@ const mime = {
   svg: 'image/svg+xml',
   png: 'image/png',
   webp: 'image/webp',
+  woff2: 'font/woff2',
 }
 
 const read = (file: string) => readFile(new URL(file, directory))
@@ -33,7 +34,7 @@ export function staticRoutes() {
 
   app.get('/:file?', async (c, next) => {
     const file = c.req.param('file') ?? 'index.html'
-    if (!/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp)$/.test(file)) return next()
+    if (!/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp|woff2)$/.test(file)) return next()
     let bytes: Buffer
     try {
       bytes = await read(file)

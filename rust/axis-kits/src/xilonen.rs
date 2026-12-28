@@ -279,8 +279,16 @@ fn c6(sim: &mut Sim, idx: usize) {
     if !icd(sim, idx, "xilonen-c6-icd", 15 * 60) {
         return;
     }
-    // Adds 300% DEF to her blade rolls; `Sim::apply_attack_mods` knows this key.
     sim.add_attack_mod(idx, C6_KEY, 5 * 60, true, Box::new(|_, _, _, _, _| None));
+    // Adds 300% DEF to her blade rolls.
+    let roll = |s: &Sim, ai: &mut AttackInfo| {
+        if matches!(ai.attack_tag, tag::NORMAL | tag::PLUNGE) && ai.is_nightsoul() {
+            let actor = ai.actor_index;
+            let def = s.char_total_def(actor);
+            ai.flat_dmg += ai.trace_scale(s.tracing, C6_KEY, "attack", actor, "def", def, 3.0, None);
+        }
+    };
+    sim.set_mod_hooks(idx, C6_KEY, ModHooks { on_attack: Some(Rc::new(roll)), ..Default::default() });
     let dur = sim.ns_duration(idx) + 5 * 60;
     sim.ns_set_exit_timer(idx, dur, Box::new(move |s| exit_nightsoul(s, idx)));
     for n in 1..=3 {

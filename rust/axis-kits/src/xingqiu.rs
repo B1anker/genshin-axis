@@ -9,7 +9,7 @@ use axis_core::sim::*;
 use axis_data::talents::xingqiu as T;
 use axis_gcsl::attr::*;
 
-use axis_core::start_delay::StartDelay;
+use crate::start_delay::StartDelay;
 
 use crate::common::*;
 use crate::kit::Watcher;
