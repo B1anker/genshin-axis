@@ -16,6 +16,7 @@ import { checkTotal, hitsTsv, reactionName, readLog, type Hit, type RawFrame, ty
 import { readSums, reconcile } from './recording/totals.ts'
 import { castsTsv, fieldTsv, readHud, type Cast, type HudFrame } from './recording/hud.ts'
 import { attacksTsv, explain, fit, gearCheck, skillsTsv } from './recording/fit.ts'
+import { resolveRecordingPython } from './recording/python.ts'
 import { engine } from './recording/replay.ts'
 
 export function knownNames(aliases: string[] = []) {
@@ -55,8 +56,7 @@ export function parseFrames(jsonl: string) {
 }
 
 async function recognize(video: string, raw: string, args: string[]) {
-  const local = join(engineDir(), 'ocr', 'bin', 'python')
-  const python = process.env.PYTHON || (existsSync(local) ? local : 'python3')
+  const python = resolveRecordingPython()
   const script = fileURLToPath(new URL('./recording/ocr.py', import.meta.url))
   const out = openSync(raw, 'w')
   const child = Bun.spawn([python, script, video, ...args], {
@@ -65,7 +65,7 @@ async function recognize(video: string, raw: string, args: string[]) {
   })
   const code = await child.exited
   closeSync(out)
-  if (code) throw Error('画面识别失败。依赖安装方法见 docs/recording-log.md')
+  if (code) throw Error('画面识别失败。请先运行 bun run setup:ocr 安装依赖（详见 docs/recording-log.md）')
 }
 
 const reasons = {

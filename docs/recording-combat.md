@@ -4,12 +4,13 @@
 
 ## 依赖安装
 
-复用 `bun run read:log` 的同一套 Python 环境（不需要本地安装 PyTorch）：
+复用 `bun run read:log` 的同一套 Python 环境（不需要本地安装 PyTorch，需 Python 3.9–3.13，推荐 3.12）：
 
 ```sh
-python3 -m venv .engine/ocr
-.engine/ocr/bin/pip install -r scripts/recording/requirements.txt
+bun run setup:ocr
 ```
+
+脚本会优先通过 `uv` 自动拉取独立的 Python 3.12 并安装到 `.engine/ocr`（即使系统默认 Python 是 3.14+/3.15 或未装 Python 也可直接完成）；未装 `uv` 时会自动探测本机兼容的 Python 3.9–3.13 并用 `venv` + `pip` 安装，安装后自动校验所有依赖导入。也可用 `bun run setup:ocr --check` 检查环境，或 `--python <路径>` 指定解释器。
 
 运行前确认 Rust 引擎已编译（`bun run build:rust`）。
 
