@@ -168,7 +168,6 @@ test('the production search retains all original plans, respects a custom driver
       data: r,
       chars: prepare(input).team,
       baseline: null,
-      onToggleBaseline: () => {},
       tab: 'ranking',
       setTab: () => {},
     }),

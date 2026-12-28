@@ -3,11 +3,13 @@ import { Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
+import type { comparisonPhase } from '@/lib/results'
 import '@/lib/locales/compare'
 import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
 import { enablesStellarConduct } from '@shared/team/mechanics.ts'
 import type { TeamState } from '@shared/team/settings.ts'
+import { EndComparisonButton } from './CompareBar'
 import { DpsAreaChart, dominantDamageElement } from './ReportView'
 import { StudioArt } from './StudioArt'
 
@@ -26,7 +28,8 @@ export function CommandBar({
   state,
   simulation,
   leadElement,
-  hasBaseline,
+  phase,
+  onEndComparison,
   baselineDps,
   findChar,
   onSettings,
@@ -35,10 +38,11 @@ export function CommandBar({
   onCancel,
 }: {
   state: TeamState
-  simulation: Simulation
+  simulation: Pick<Simulation, 'result' | 'members' | 'status' | 'isStale' | 'retesting'>
   /** Element of the first member, which colours the panel. */
   leadElement: string
-  hasBaseline: boolean
+  phase: ReturnType<typeof comparisonPhase>
+  onEndComparison: () => void
   /** DPS of the pinned baseline. */
   baselineDps?: number
   findChar: (id: string) => any
@@ -65,6 +69,9 @@ export function CommandBar({
   ]
   const element = useMemo(() => (result ? dominantDamageElement(result.best, members) : ''), [result, members])
   const dps = useCountUp(result?.best.dps ?? 0)
+  const hasBaseline = phase != null
+  const unchanged = phase === 'unchanged'
+  const optimized = hasBaseline && result?.fixed && !result.fixed.sameAsBest
   return (
     <section
       className={cn('lab-console', leadElement, status === 'running' && 'is-running')}
@@ -72,12 +79,21 @@ export function CommandBar({
     >
       <StudioArt element={leadElement} quiet running={status === 'running'} />
       <div className="lab-console-intro">
-        <p className="lab-headline">{t('cmd.headline')}</p>
-        <p className="lab-lead">{t('cmd.lead', { count: state.iterations })}</p>
+        <div className="lab-console-heading">
+          <p className="lab-headline">{t(hasBaseline ? 'compare.editB' : 'cmd.headline')}</p>
+          {hasBaseline && (
+            <EndComparisonButton disabled={status === 'running' || simulation.retesting} onClick={onEndComparison} />
+          )}
+        </div>
+        <p className="lab-lead">
+          {hasBaseline
+            ? t(unchanged ? 'cmd.compareUnchanged' : 'cmd.compareLead')
+            : t('cmd.lead', { count: state.iterations })}
+        </p>
       </div>
       <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onReport}>
         <span className="lab-dps-label">
-          {isStale ? t('cmd.lastDps') : t('cmd.avgDps')}
+          {t(isStale ? 'cmd.lastDps' : optimized ? 'cmd.optimizedDps' : 'cmd.avgDps')}
           {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
         </span>
         <strong className={cn(!result && 'is-empty')}>{result ? fmt(dps) : '—'}</strong>
@@ -92,11 +108,11 @@ export function CommandBar({
             {t('cmd.cancelSim')}
           </button>
         ) : (
-          <button type="button" className="lab-start" onClick={onRun}>
+          <button type="button" className="lab-start" onClick={onRun} disabled={unchanged || simulation.retesting}>
             <i aria-hidden="true">
               <Play />
             </i>
-            {hasBaseline ? t('compare.reoptCompare') : isStale ? t('cmd.rerunSim') : t('cmd.startSim')}
+            {t(hasBaseline ? 'compare.reoptCompare' : isStale ? 'cmd.rerunSim' : 'cmd.startSim')}
           </button>
         )}
         <button

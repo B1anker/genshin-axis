@@ -8,6 +8,7 @@ import {
   buildBaselineRotationRequest,
   buildCompareSnapshot,
   buildDualComparison,
+  diffBuilds,
   canReuseBaselineRotation,
 } from '../lib/compare.ts'
 import { Invalid, prepare } from '../lib/config.ts'
@@ -20,6 +21,7 @@ import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
 import { CompareView } from '../ui/src/components/calculator/CompareView.tsx'
 import { ReportView } from '../ui/src/components/calculator/ReportView.tsx'
 import { buildPairedRetestRequests } from '../ui/src/hooks/useSimulation.ts'
+import { fixedUpgradeInput } from '../ui/src/lib/results.ts'
 import { setLocale } from '../ui/src/lib/i18n/index.ts'
 
 afterEach(() => {
@@ -243,41 +245,82 @@ test('default search and evaluateScript are reproducible without firstSeed, and 
   assert.ok(dual.rotationDeltaDps >= 0)
   assert.ok(dual.fixedReport.significance.diffPct > 0.05)
 
-  // Verify UI renders dual-metric cards, toggle controls, compare bar tags, and seed info cleanly
+  // The current build in a fixed-rotation upgrade table must match the overview (16 trials, not 8).
+  const fixedInput = fixedUpgradeInput(inputA, resA1)
+  assert.equal(fixedInput.iterations, 16)
+  assert.equal(fixedInput.firstSeed, resA1.optimization.evalSeed)
+  const reference = await evaluateScript(fixedInput, resA1.best.script, { driver: resA1.best.driver })
+  assert.equal(reference.best.dps, resA1.best.dps)
+
   setLocale('zh-CN', false)
   const compareHtml = renderToStaticMarkup(
     createElement(CompareView, {
-      data: resB,
       chars: members,
       baseline: snapA,
       currentSnapshot: snapBest,
       fixedSnapshot: snapFixed,
-      onPinBaseline() {},
-      onClearBaseline() {},
       onReverify() {},
     }),
   )
-  assert.match(compareHtml, /同手法（纯配装）/)
-  assert.match(compareHtml, /各自最优（重新排轴）/)
-  assert.match(compareHtml, /查看同手法明细/)
-  assert.match(compareHtml, /查看各自最优明细/)
-
-  const barHtml = renderToStaticMarkup(
-    createElement(CompareBar, {
+  if (dual.sameAsFixed) {
+    assert.doesNotMatch(compareHtml, /为 B 优化手法|沿用 A 的手法/)
+  } else {
+    assert.match(compareHtml, /沿用 A 的手法/)
+    assert.match(compareHtml, /为 B 优化手法/)
+    assert.match(compareHtml, /aria-pressed="true"[^>]*>为 B 优化手法/)
+    assert.match(compareHtml, /aria-pressed="false"[^>]*>沿用 A 的手法/)
+  }
+  assert.match(compareHtml, /命座 0命 → 2命[\s\S]*队伍 DPS 变化（B 相比 A）/)
+  const changedBuilds = snapBest.builds.map((build, slot) =>
+    slot === 0 ? { ...build, level: build.level - 1, talents: [1, 1, 1] } : build,
+  )
+  const multipleChanges = renderToStaticMarkup(
+    createElement(CompareView, {
+      chars: members,
       baseline: snapA,
-      changes: [],
-      dualDiff: { fixedPct: 0.12, bestPct: 0.15, sameAsFixed: false },
-      running: false,
-      retesting: false,
-      isStale: false,
-      onUnpin() {},
-      onLoad() {},
-      onFixedCompare() {},
-      onUpgrade() {},
+      currentSnapshot: { ...snapBest, builds: changedBuilds },
+      fixedSnapshot: snapFixed,
+      reverifying: true,
+      onReverify() {},
     }),
   )
-  assert.match(barHtml, /同手法 \+12\.0%/)
-  assert.match(barHtml, /最优 \+15\.0%/)
+  assert.match(
+    multipleChanges,
+    /<details class="group"><summary[\s\S]*3 处配置变化[\s\S]*命座 0命 → 2命[\s\S]*<\/details>/,
+  )
+  assert.match(multipleChanges, /队伍 DPS 变化（B 相比 A）/)
+  if (!dual.sameAsFixed) assert.match(multipleChanges, /沿用 A 的手法/)
+  const editor = (phase: 'unchanged' | 'pending' | 'ready', compatible = true) =>
+    renderToStaticMarkup(
+      createElement(CompareBar, {
+        baseline: snapA,
+        builds: phase === 'unchanged' ? snapA.builds : snapBest.builds,
+        findChar,
+        changes: phase === 'unchanged' ? [] : diffBuilds(snapA.builds, snapBest.builds),
+        phase,
+        busy: false,
+        onEdit() {},
+        onSwap() {},
+        onSwapAB() {},
+        onRun() {},
+        onUnpin() {},
+        onLoad() {},
+        onFixedCompare: compatible ? () => {} : null,
+      }),
+    )
+  const start = editor('unchanged')
+  assert.match(start, /原方案 A/)
+  assert.match(start, /方案 B · 当前队伍/)
+  assert.match(start, /修改方案 B 中雷电将军的配装/)
+  assert.match(start, /替换方案 B 中的行秋/)
+  assert.doesNotMatch(start, /模拟 B 并对比|沿用 A|算持平|重置为 A/)
+  const pending = editor('pending')
+  assert.match(pending, /命座 0命 → 2命/)
+  assert.match(pending, /模拟 B 并对比/)
+  assert.match(pending, /<details[^>]*><summary[^>]*>只想看配装影响/)
+  assert.doesNotMatch(editor('pending', false), /用 A 的手法模拟 B/)
+  assert.match(editor('ready'), /调整方案 B[\s\S]*交换 A \/ B/)
+  assert.doesNotMatch(editor('ready'), /下方是|修改方案 B 中雷电将军的配装/)
 
   const rankHtml = renderToStaticMarkup(
     createElement(ReportView, {
@@ -286,7 +329,6 @@ test('default search and evaluateScript are reproducible without firstSeed, and 
       baseline: snapA,
       currentSnapshot: snapBest,
       fixedSnapshot: snapFixed,
-      onToggleBaseline() {},
       tab: 'ranking',
       setTab() {},
     }),

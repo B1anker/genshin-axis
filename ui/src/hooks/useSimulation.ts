@@ -18,8 +18,6 @@ interface Options {
   startLabel: string
   /** What to do on load without a result from this tab. */
   onLoad: 'run' | 'wait' | 'outdated'
-  /** A search has just finished. */
-  onSearched: () => void
 }
 
 const retestIterations = 160
@@ -89,8 +87,8 @@ export function buildPairedRetestRequests(baseline: CompareSnapshot, currentStat
 }
 
 export function useSimulation(options: Options) {
-  const { client, state, baseline = null, membersOf, buildId, startLabel, onLoad, onSearched } = options
-  const [pack, setPack] = useState<{ result: any; members: any[]; stateKey: string } | null>(null)
+  const { client, state, baseline = null, membersOf, buildId, startLabel, onLoad } = options
+  const [pack, setPack] = useState<{ result: any; members: any[]; stateKey: string; state: any } | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
   const [progress, setProgress] = useState<any>(null)
@@ -122,12 +120,23 @@ export function useSimulation(options: Options) {
     }
   }
 
-  /** Puts a result on screen as that of `target`. */
-  function show(result: any, target: any) {
-    setPack({ result, members: membersOf(target), stateKey: JSON.stringify(target) })
+  /** Keep B in sync with the saved baseline after a fixed run or paired retest, including on reload. */
+  function show(result: any, target: any, restored = false) {
+    const targetKey = JSON.stringify(target)
+    setPack({ result, state: target, members: membersOf(target), stateKey: targetKey })
     setStatus('idle')
     setError('')
     setProgress(null)
+    if (restored) return
+    const saved = writeSession('lastSim', {
+      version: simulationVersion,
+      buildId: result.buildId ?? buildId,
+      engineId: result.engineId ?? 'axis',
+      stateKey: targetKey,
+      result,
+    })
+    // A previous run for the same team could otherwise return alongside the new A.
+    if (!saved) writeSession('lastSim', null)
   }
 
   function begin(stage: string, label: string) {
@@ -147,15 +156,6 @@ export function useSimulation(options: Options) {
     )
     if (!result) return
     show(result, target)
-    onSearched()
-    // Only spares a rerun after a reload, so running out of quota is fine.
-    writeSession('lastSim', {
-      version: simulationVersion,
-      buildId: result.buildId ?? buildId,
-      engineId: result.engineId ?? 'axis',
-      stateKey: JSON.stringify(target),
-      result,
-    })
   }
 
   /** Runs `target` with the baseline's own script and seed, so only the builds differ. Returns whether it finished. */
@@ -229,7 +229,7 @@ export function useSimulation(options: Options) {
   // Restore this tab's result if it matches. A heavy search never starts by itself.
   useEffect(() => {
     const cached = readSession('lastSim', null)
-    if (isLastSimCompatible(cached, stateKey, buildId)) show(cached.result, state)
+    if (isLastSimCompatible(cached, stateKey, buildId)) show(cached.result, state, true)
     else if (onLoad === 'outdated') setStatus('dirty')
     else if (onLoad === 'run') run(state)
     return () => current.current?.abort()
@@ -237,6 +237,7 @@ export function useSimulation(options: Options) {
 
   return {
     result: pack?.result ?? null,
+    resultState: pack?.state ?? null,
     members: pack?.members ?? membersOf(state),
     status,
     error,
@@ -246,10 +247,6 @@ export function useSimulation(options: Options) {
     run,
     runScriptOf,
     retest,
-    show(result: any, target: any) {
-      abort()
-      show(result, target)
-    },
     /**
      * The team changed to `next`: stop, and mark what is on screen as out of
      * date unless it is the result of that very team. Returns whether a
