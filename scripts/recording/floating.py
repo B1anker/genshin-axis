@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""ONNX floating-damage detection (YOLO11n v2), digit+reject OCR (CRNN v2), and multi-frame tracker.
+
+Models live in scripts/recording/models/:
+- floating_dmg_yolo_v2.onnx: 2-class detector (0=damage, 1=non_damage reaction words & +healing)
+- floating_dmg_ocr_v2.onnx: 48x224 BGR CRNN with 8px left pad, chars='0123456789X' ('X'=reject)
+"""
+
+from __future__ import annotations
+
+import math
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import cv2
+import numpy as np
+import onnxruntime as ort
+
+# Combat center ROI for 16:9 (excludes left dummy log if present, top timer, right HUD, bottom stats).
+ROI_X0, ROI_Y0, ROI_X1, ROI_Y1 = 0.298, 0.115, 0.835, 0.855
+CHARS = "0123456789X"
+IDX2CHAR = {i + 1: c for i, c in enumerate(CHARS)}
+OCR_H, OCR_W, LEFT_PAD = 48, 224, 8
+
+DEFAULT_MODELS_DIR = Path(__file__).resolve().parent / "models"
+DEFAULT_YOLO_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_yolo_v2.onnx"
+DEFAULT_OCR_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_ocr_v2.onnx"
+
+
+def letterbox(img: np.ndarray, new_size: int = 960) -> tuple[np.ndarray, float, tuple[int, int]]:
+    h, w = img.shape[:2]
+    r = min(new_size / h, new_size / w)
+    nw, nh = int(round(w * r)), int(round(h * r))
+    resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
+    dw, dh = (new_size - nw) / 2, (new_size - nh) / 2
+    top, bottom = int(round(dh - 0.1)), int(round(dh + 0.1))
+    left, right = int(round(dw - 0.1)), int(round(dw + 0.1))
+    padded = cv2.copyMakeBorder(resized, top, bottom, left, right, cv2.BORDER_CONSTANT, value=(114, 114, 114))
+    return padded, r, (left, top)
+
+
+def nms_boxes(boxes: np.ndarray, scores: np.ndarray, iou_thresh: float = 0.55) -> list[int]:
+    if len(boxes) == 0:
+        return []
+    x1, y1, x2, y2 = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
+    areas = np.maximum(0.0, x2 - x1) * np.maximum(0.0, y2 - y1)
+    order = scores.argsort()[::-1]
+    keep: list[int] = []
+    while order.size > 0:
+        i = int(order[0])
+        keep.append(i)
+        if order.size == 1:
+            break
+        xx1 = np.maximum(x1[i], x1[order[1:]])
+        yy1 = np.maximum(y1[i], y1[order[1:]])
+        xx2 = np.minimum(x2[i], x2[order[1:]])
+        yy2 = np.minimum(y2[i], y2[order[1:]])
+        inter = np.maximum(0.0, xx2 - xx1) * np.maximum(0.0, yy2 - yy1)
+        iou = inter / (areas[i] + areas[order[1:]] - inter + 1e-6)
+        order = order[1:][iou <= iou_thresh]
+    return keep
+
+
+def box_iou(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> float:
+    ix0, iy0 = max(a[0], b[0]), max(a[1], b[1])
+    ix1, iy1 = min(a[2], b[2]), min(a[3], b[3])
+    if ix1 <= ix0 or iy1 <= iy0:
+        return 0.0
+    inter = (ix1 - ix0) * (iy1 - iy0)
+    area_a = max(1, (a[2] - a[0]) * (a[3] - a[1]))
+    area_b = max(1, (b[2] - b[0]) * (b[3] - b[1]))
+    return inter / (area_a + area_b - inter)
+
+
+def edit_distance(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    dp = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        prev, dp[0] = dp[0], i
+        for j, cb in enumerate(b, 1):
+            prev, dp[j] = dp[j], min(dp[j] + 1, dp[j - 1] + 1, prev + (ca != cb))
+    return dp[-1]
+
+
+def classify_element_from_crop(crop_bgr: np.ndarray) -> str:
+    """Estimate Genshin damage element from bright foreground glyph HSV pixels."""
+    if crop_bgr.size == 0:
+        return "unknown"
+    hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
+    v, s, h = hsv[..., 2], hsv[..., 1], hsv[..., 0]
+    mask = v >= max(float(np.percentile(v, 70)), 140.0)
+    if mask.sum() < 12:
+        return "unknown"
+    med_h, med_s = float(np.median(h[mask])), float(np.median(s[mask]))
+    if med_s < 28:
+        return "physical"
+    if med_h <= 18 or med_h >= 165:
+        return "pyro"
+    if 19 <= med_h <= 34:
+        return "geo"
+    if 35 <= med_h <= 74:
+        return "dendro"
+    if 75 <= med_h <= 88:
+        return "anemo"
+    if 89 <= med_h <= 102:
+        return "cryo"
+    if 103 <= med_h <= 125:
+        return "hydro"
+    if 126 <= med_h <= 164:
+        return "electro"
+    return "unknown"
+
+
+class FloatingDamageV2:
+    def __init__(
+        self,
+        yolo_onnx: Path = DEFAULT_YOLO_ONNX,
+        ocr_onnx: Path = DEFAULT_OCR_ONNX,
+        imgsz: int = 960,
+        threads: int = 4,
+    ):
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = threads
+        providers = ["CPUExecutionProvider"]
+        self.yolo = ort.InferenceSession(str(yolo_onnx), sess_options=opts, providers=providers)
+        self.ocr = ort.InferenceSession(str(ocr_onnx), sess_options=opts, providers=providers)
+        self.yolo_in = self.yolo.get_inputs()[0].name
+        self.ocr_in = self.ocr.get_inputs()[0].name
+        self.imgsz = imgsz
+
+    def detect(
+        self, roi_bgr: np.ndarray, conf_thresh: float = 0.35, iou_thresh: float = 0.55
+    ) -> tuple[list[dict], list[dict]]:
+        """Run class-agnostic NMS over (damage, non_damage) and return (damage_dets, non_damage_dets)."""
+        img_lb, r, (pad_x, pad_y) = letterbox(roi_bgr, self.imgsz)
+        rgb = cv2.cvtColor(img_lb, cv2.COLOR_BGR2RGB)
+        blob = (rgb.astype(np.float32) / 255.0).transpose(2, 0, 1)[None, ...]
+        out = self.yolo.run(None, {self.yolo_in: blob})[0][0]  # [6, N]
+        preds = out.T  # [N, 6]: cx, cy, w, h, p_damage, p_non_damage
+        class_scores = preds[:, 4:]
+        cls_ids = class_scores.argmax(axis=1)
+        confs = class_scores[np.arange(len(preds)), cls_ids]
+        mask = confs >= conf_thresh
+        if not np.any(mask):
+            return [], []
+
+        preds, cls_ids, confs = preds[mask], cls_ids[mask], confs[mask]
+        cx, cy, bw, bh = preds[:, 0], preds[:, 1], preds[:, 2], preds[:, 3]
+        x0 = (cx - bw / 2 - pad_x) / r
+        y0 = (cy - bh / 2 - pad_y) / r
+        x1 = (cx + bw / 2 - pad_x) / r
+        y1 = (cy + bh / 2 - pad_y) / r
+        boxes = np.stack([x0, y0, x1, y1], axis=1)
+
+        keep = nms_boxes(boxes, confs, iou_thresh=iou_thresh)
+        rh, rw = roi_bgr.shape[:2]
+        dmg_dets, non_dets = [], []
+        for idx in keep:
+            bx0 = max(0, int(math.floor(boxes[idx, 0])))
+            by0 = max(0, int(math.floor(boxes[idx, 1])))
+            bx1 = min(rw, int(math.ceil(boxes[idx, 2])))
+            by1 = min(rh, int(math.ceil(boxes[idx, 3])))
+            if bx1 - bx0 < 14 or by1 - by0 < 12:
+                continue
+            item = {"bbox": (bx0, by0, bx1, by1), "cls": int(cls_ids[idx]), "det_conf": float(confs[idx])}
+            if item["cls"] == 0:
+                dmg_dets.append(item)
+            else:
+                non_dets.append(item)
+        return dmg_dets, non_dets
+
+    def read_digits(self, crop_bgr: np.ndarray) -> tuple[str, float, bool]:
+        """Run DigitCRNNv2 at batch=1 (matches BGR training preprocessing). Returns (text, conf, rejected)."""
+        h, w = crop_bgr.shape[:2]
+        avail_w = OCR_W - LEFT_PAD * 2
+        scale = min(avail_w / max(1, w), OCR_H / max(1, h))
+        nw, nh = max(1, int(w * scale)), max(1, int(h * scale))
+        resized = cv2.resize(crop_bgr, (nw, nh), interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+        canvas = np.zeros((OCR_H, OCR_W, 3), dtype=np.uint8)
+        oy = (OCR_H - nh) // 2
+        canvas[oy : oy + nh, LEFT_PAD : LEFT_PAD + nw] = resized
+        x = (canvas.astype(np.float32).transpose(2, 0, 1) / 255.0)[None, ...]
+
+        logits = self.ocr.run(None, {self.ocr_in: x})[0][0]  # [56, 12]
+        shifted = logits - logits.max(axis=-1, keepdims=True)
+        probs = np.exp(shifted)
+        probs /= probs.sum(axis=-1, keepdims=True)
+
+        pred_ids = probs.argmax(axis=-1)
+        chars: list[str] = []
+        char_probs: list[float] = []
+        prev = 0
+        for t, idx in enumerate(pred_ids):
+            idx_i = int(idx)
+            if idx_i != 0 and idx_i != prev:
+                chars.append(IDX2CHAR[idx_i])
+                char_probs.append(float(probs[t, idx_i]))
+            prev = idx_i
+        text = "".join(chars)
+        conf = float(np.mean(char_probs)) if char_probs else 0.0
+        if "X" in text or len(text) < 2:
+            return text, conf, True
+        return text, conf, False
+
+
+@dataclass
+class Observation:
+    frame: int
+    pts: float
+    bbox: tuple[int, int, int, int]
+    element: str
+    det_conf: float
+    text: str
+    ocr_conf: float
+
+
+@dataclass
+class Track:
+    tid: int
+    obs: list[Observation] = field(default_factory=list)
+
+    @property
+    def last(self) -> Observation:
+        return self.obs[-1]
+
+    def finalize(self) -> dict | None:
+        valid = [o for o in self.obs if len(o.text) >= 2 and o.text.isdigit()]
+        if not valid:
+            return None
+        votes: dict[str, float] = defaultdict(float)
+        for o in valid:
+            votes[o.text] += o.det_conf * (o.ocr_conf**2)
+        best_text, best_weight = max(votes.items(), key=lambda kv: kv[1])
+        vote_share = best_weight / max(1e-6, sum(votes.values()))
+
+        matching = [o for o in valid if o.text == best_text]
+        peak = max(matching, key=lambda o: o.det_conf * o.ocr_conf)
+        element = Counter(o.element for o in matching).most_common(1)[0][0]
+        return {
+            "tid": self.tid,
+            "first_frame": self.obs[0].frame,
+            "last_frame": self.obs[-1].frame,
+            "peak_frame": peak.frame,
+            "first_pts": round(self.obs[0].pts, 4),
+            "peak_pts": round(peak.pts, 4),
+            "damage": int(best_text),
+            "text": best_text,
+            "element_est": element,
+            "track_len": len(self.obs),
+            "match_votes": len(matching),
+            "vote_share": round(vote_share, 3),
+            "det_conf": round(peak.det_conf, 3),
+            "ocr_conf": round(peak.ocr_conf, 3),
+            "confidence": round(peak.det_conf * peak.ocr_conf * (0.6 + 0.4 * vote_share), 3),
+            "first_bbox": list(self.obs[0].bbox),
+            "last_bbox": list(self.obs[-1].bbox),
+            "peak_bbox": list(peak.bbox),
+        }
+
+
+class DamageTracker:
+    def __init__(self, max_gap: int = 10):
+        self.max_gap = max_gap
+        self.next_id = 1
+        self.active: list[Track] = []
+        self.closed: list[Track] = []
+
+    def update(self, frame: int, observations: list[Observation]) -> None:
+        still_active = []
+        for tr in self.active:
+            if frame - tr.last.frame > self.max_gap:
+                self.closed.append(tr)
+            else:
+                still_active.append(tr)
+        self.active = still_active
+
+        pairs: list[tuple[float, int, int]] = []
+        for oi, ob in enumerate(observations):
+            ox, oy = (ob.bbox[0] + ob.bbox[2]) * 0.5, (ob.bbox[1] + ob.bbox[3]) * 0.5
+            oh = max(16.0, ob.bbox[3] - ob.bbox[1])
+            for ti, tr in enumerate(self.active):
+                lb = tr.last.bbox
+                lx, ly = (lb[0] + lb[2]) * 0.5, (lb[1] + lb[3]) * 0.5
+                lh = max(16.0, lb[3] - lb[1])
+                iou = box_iou(ob.bbox, lb)
+                dist = math.hypot(ox - lx, oy - ly) / max(oh, lh)
+                same_text = ob.text == tr.last.text and len(ob.text) >= 2
+                near_text = len(ob.text) >= 3 and len(tr.last.text) >= 3 and edit_distance(ob.text, tr.last.text) <= 1
+                size_ratio = min(oh, lh) / max(oh, lh)
+
+                if (
+                    iou >= 0.22
+                    or (same_text and dist <= 2.3 and size_ratio >= 0.45)
+                    or (near_text and dist <= 1.3 and size_ratio >= 0.55)
+                    or (dist <= 0.85 and size_ratio >= 0.65)
+                ):
+                    score = iou * 2.0 + max(0.0, 2.0 - dist) + (1.8 if same_text else 0.7 if near_text else 0.0)
+                    pairs.append((score, ti, oi))
+
+        pairs.sort(reverse=True)
+        used_t: set[int] = set()
+        used_o: set[int] = set()
+        for _, ti, oi in pairs:
+            if ti in used_t or oi in used_o:
+                continue
+            self.active[ti].obs.append(observations[oi])
+            used_t.add(ti)
+            used_o.add(oi)
+
+        for oi, ob in enumerate(observations):
+            if oi not in used_o:
+                self.active.append(Track(tid=self.next_id, obs=[ob]))
+                self.next_id += 1
+
+    def finish(self, min_len: int = 2) -> list[dict]:
+        out = []
+        for tr in self.closed + self.active:
+            fin = tr.finalize()
+            if fin is None:
+                continue
+            if fin["track_len"] >= min_len or (
+                fin["det_conf"] >= 0.68 and fin["ocr_conf"] >= 0.90 and len(fin["text"]) >= 3
+            ):
+                out.append(fin)
+        out.sort(key=lambda r: (r["first_frame"], r["tid"]))
+        return out
+
+
+def merge_fragmented_tracks(tracks: list[dict], max_frame_gap: int = 18, max_span: int = 38) -> list[dict]:
+    """Merge sequential track fragments caused by brief occlusion of the same floating number."""
+    merged: list[dict] = []
+    for cur in sorted(tracks, key=lambda r: (r["first_frame"], r["tid"])):
+        matched_prev = None
+        cx0, cy0, cx1, cy1 = cur["first_bbox"]
+        ccx, ccy, ch = (cx0 + cx1) * 0.5, (cy0 + cy1) * 0.5, max(16.0, cy1 - cy0)
+        for prev in reversed(merged):
+            if cur["first_frame"] - prev["last_frame"] > max_frame_gap:
+                continue
+            if cur["first_frame"] <= prev["last_frame"]:
+                continue
+            if cur["last_frame"] - prev["first_frame"] > max_span:
+                continue
+            if prev["text"] != cur["text"] and not (
+                len(prev["text"]) >= 4 and len(cur["text"]) >= 4 and edit_distance(prev["text"], cur["text"]) <= 1
+            ):
+                continue
+            px0, py0, px1, py1 = prev["last_bbox"]
+            pcx, pcy, ph = (px0 + px1) * 0.5, (py0 + py1) * 0.5, max(16.0, py1 - py0)
+            if math.hypot(ccx - pcx, ccy - pcy) / max(ch, ph) <= 2.4:
+                matched_prev = prev
+                break
+        if matched_prev is None:
+            merged.append(cur)
+        else:
+            matched_prev["last_frame"] = max(matched_prev["last_frame"], cur["last_frame"])
+            matched_prev["last_bbox"] = cur["last_bbox"]
+            matched_prev["track_len"] += cur["track_len"]
+            matched_prev["match_votes"] += cur["match_votes"]
+            if cur["confidence"] > matched_prev["confidence"]:
+                for k in ("damage", "text", "peak_frame", "peak_pts", "peak_bbox", "det_conf", "ocr_conf", "confidence"):
+                    matched_prev[k] = cur[k]
+    return merged
