@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium',
-    'transition-colors duration-150 select-none',
+    'transition-[color,background-color,border-color,box-shadow,scale] duration-150 select-none enabled:active:scale-[0.96] motion-reduce:enabled:active:scale-100',
     'cursor-pointer disabled:cursor-not-allowed disabled:opacity-45',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',

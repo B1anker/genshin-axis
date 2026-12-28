@@ -381,12 +381,10 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 /* Solid early on: a see-through face would show the colour field growing behind it. */
 @keyframes lab-arrive { from { opacity: 0; transform: translate(3rem, 0); } 12% { opacity: 1; } }
 @keyframes lab-sheet { from { translate: 0 2.5rem; } }
-@keyframes lab-rise { from { opacity: 0; translate: 0 0.625rem; } }
 @keyframes lab-fill { from { scale: 0 1; } }
 @keyframes lab-now { from { opacity: 0; translate: -1.25rem 0; } }
 @keyframes lab-flash { from { color: var(--art); text-shadow: 0 0 1.75rem var(--art-light); } }
-/* Report panels settle in when a tab opens, and their bars grow from the left. */
-.lab-tab-body > [data-slot=tabs-content]:not(.lab-timeline) { animation: lab-rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* Report bars grow from the left. The panels' own entrances are in motion.css. */
 .lab-share-fill { transform-origin: 0 50%; animation: lab-fill 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @media (prefers-reduced-motion: reduce) {
   .lab-page *, .lab-page *::before, .lab-page *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }

@@ -22,6 +22,7 @@ import {
 import { maxRefine } from '@shared/team/gear.ts'
 import { fmt } from '@shared/format.ts'
 import { CompareView, significanceBadgeStyle } from './CompareView'
+import { UpgradeRace } from './UpgradeRace'
 import { DpsAreaChart } from './ReportView'
 
 interface EvaluatedRow {
@@ -79,6 +80,12 @@ export function UpgradeComparePanel({
   const [error, setError] = useState('')
   const [rows, setRows] = useState<EvaluatedRow[]>([])
   const ctrlRef = useRef<AbortController | null>(null)
+  const raceRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!running) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    raceRef.current?.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' })
+  }, [running])
 
   const hasCurrentScript = Boolean(currentResult?.best?.script)
 
@@ -459,24 +466,50 @@ export function UpgradeComparePanel({
           </div>
         )}
 
-        {running && progress && (
-          <div className="rounded-xl border border-primary/35 bg-[var(--info-soft)]/50 px-4 py-3 space-y-2">
+        {run && (running || rows.length > 1) && (
+          <div
+            ref={raceRef}
+            className="mo-rise space-y-2 rounded-xl border border-primary/35 bg-[var(--info-soft)]/50 px-4 py-3"
+          >
             <div className="flex items-center gap-2 text-xs font-medium text-primary">
-              <Loader2 className="size-3.5 animate-spin shrink-0" />
+              {running ? (
+                <Loader2 className="size-3.5 shrink-0 animate-spin" />
+              ) : (
+                <CircleArrowUp className="size-3.5 shrink-0" />
+              )}
               <span>
-                {t('upgrade.runningProgress', {
-                  done: progress.done + 1,
-                  total: progress.total,
-                  label: progress.label,
-                })}
+                {progress
+                  ? t('upgrade.runningProgress', {
+                      done: progress.done + 1,
+                      total: progress.total,
+                      label: progress.label,
+                    })
+                  : t('upgrade.raceTitle')}
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            {/* Keeps its place when the run ends, so the lanes do not jump. */}
+            <div className={cn('h-1.5 w-full overflow-hidden rounded-full bg-muted', !running && 'invisible')}>
               <div
                 className="h-full rounded-full bg-primary transition-all duration-200"
-                style={{ width: `${Math.max(8, Math.round((100 * progress.done) / Math.max(1, progress.total)))}%` }}
+                style={{
+                  width: `${progress ? Math.max(8, Math.round((100 * progress.done) / Math.max(1, progress.total))) : 100}%`,
+                }}
               />
             </div>
+            <UpgradeRace
+              lanes={run.variants.slice(1).map((variant) => {
+                const sig = rows.find((row) => row.variant.id === variant.id)?.report?.significance
+                return {
+                  id: variant.id,
+                  label: t(variant.labelKey, variant.labelVars),
+                  gain: sig?.diffPct ?? null,
+                  clear: sig?.status === 'significant_up',
+                }
+              })}
+              current={progress ? run.variants[progress.done].id : null}
+              running={running}
+              element={charMeta?.element ?? ''}
+            />
           </div>
         )}
 
@@ -502,7 +535,7 @@ export function UpgradeComparePanel({
                 <TableHead className="text-right">{t('upgrade.colActions')}</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody className="mo-cascade">
               {rows.map((row) => {
                 const isBase = row.variant.id === 'baseline'
                 const label = t(row.variant.labelKey, row.variant.labelVars)

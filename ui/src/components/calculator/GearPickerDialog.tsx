@@ -169,7 +169,7 @@ export function GearPickerDialog({
               ref={gridRef}
               role="group"
               aria-label={t('gear.listAria', { kind })}
-              className="grid flex-1 content-start grid-cols-3 gap-2 overflow-y-auto pb-4 pr-1 sm:grid-cols-4 thin-scrollbar"
+              className="mo-cascade grid flex-1 content-start grid-cols-3 gap-2 overflow-y-auto pb-4 pr-1 sm:grid-cols-4 thin-scrollbar"
             >
               {search.status ? (
                 <div className="col-span-full text-xs">{search.status}</div>
@@ -216,7 +216,7 @@ export function GearPickerDialog({
                           </span>
                         )}
                         {pressed && (
-                          <span className="absolute top-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-primary text-white shadow-[0_0_0_0.125rem_white]">
+                          <span className="mo-pop absolute top-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-primary text-white shadow-[0_0_0_0.125rem_white]">
                             <Check className="size-3" />
                           </span>
                         )}
@@ -248,6 +248,7 @@ export function GearPickerDialog({
               detail.status
             ) : currentItem ? (
               <GearDetailPreview
+                key={currentItem.id}
                 item={detail.data ? { ...currentItem, ...detail.data } : currentItem}
                 isWeapons={isWeapons}
                 refine={refine}
@@ -283,9 +284,9 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
     const maxR = maxRefine(item)
     const rank = Math.min(refine, maxR)
     return (
-      <div className="space-y-4">
+      <div className="mo-rise space-y-4">
         <div className="flex items-center gap-3.5 border-b border-border pb-4">
-          <GearImage item={item} className="!w-20 rounded-xl" />
+          <GearImage item={item} className="mo-gleam !w-20 rounded-xl" />
           <div className="min-w-0">
             <small className="text-xs text-muted-foreground">
               {item.weaponTypeName} · Lv.{level}
@@ -355,9 +356,9 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mo-rise space-y-4">
       <div className="flex items-center gap-3.5 border-b border-border pb-4">
-        <GearImage item={item} className="!w-20 rounded-xl" />
+        <GearImage item={item} className="mo-gleam !w-20 rounded-xl" />
         <div className="min-w-0">
           <small className="text-xs text-muted-foreground">{t('gear.kindSet')}</small>
           <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">{item.name}</h2>

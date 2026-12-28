@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState, useLayoutEffect, useRef } from 'react'
 import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { CountUp, nth } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -137,7 +138,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
       preserveAspectRatio="none"
       role="img"
       aria-label={t('report.chartAria', { max: fmt(max) })}
-      className={cn(element, compact ? 'lab-spark' : 'block h-[5.375rem] w-full overflow-visible')}
+      className={cn(element, 'mo-draw', compact ? 'lab-spark' : 'block h-[5.375rem] w-full overflow-visible')}
     >
       {!compact &&
         [8, 55, 102].map((y, idx) => (
@@ -213,10 +214,11 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
         }}
       >
         {chart}
+        <span aria-hidden="true" className="mo-scan" />
         {peakPoint && hoverIdx == null && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-card bg-[var(--chart-line,var(--primary))] shadow-2xs"
+            className="mo-peak pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-card bg-[var(--chart-line,var(--primary))] shadow-2xs"
             style={{
               left: `${peakPoint[0] / 6}%`,
               top: `${(peakPoint[1] / 108) * 5.375}rem`,
@@ -283,7 +285,7 @@ function SearchNoteBanner({ data, className = '' }) {
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-lg bg-muted px-3.5 py-2 text-[0.8125rem] text-foreground',
+        'mo-rise flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-lg bg-muted px-3.5 py-2 text-[0.8125rem] text-foreground',
         className,
       )}
     >
@@ -594,7 +596,7 @@ function RankingTab({ data, chars }) {
               <TableHead>{t('rank.colSd')}</TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="mo-cascade">
             {rows.map((r, i) => (
               <TableRow key={i}>
                 <TableCell>{nameOf(r.driver)}</TableCell>
@@ -630,7 +632,7 @@ function RankingTab({ data, chars }) {
           <h3 className="text-[0.9375rem] font-semibold">{t('rank.configHeading')}</h3>
           <div className="ml-auto flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleCopy}>
-              {copied ? <Check className="size-3.5 text-primary" /> : <Copy className="size-3.5" />}
+              {copied ? <Check className="mo-pop size-3.5 text-primary" /> : <Copy className="size-3.5" />}
               {copied ? t('common.copied') : t('rank.copyConfig')}
             </Button>
             <Button variant="outline" size="sm" onClick={handleExport}>
@@ -690,6 +692,24 @@ interface ReportProps {
   setTab: (tab: string) => void
 }
 
+/** The marker under the open tab. It slides to the next one. */
+function TabInk({ active }: { active: string }) {
+  const ref = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const ink = ref.current
+    const list = ink.parentElement
+    const place = () => {
+      const tab = list.querySelector<HTMLElement>('[data-state=active]')
+      ink.style.transform = `translateX(${tab?.offsetLeft ?? 0}px) scaleX(${tab?.offsetWidth ?? 0})`
+    }
+    place()
+    const seen = new ResizeObserver(place)
+    for (const tab of list.children) if (tab !== ink) seen.observe(tab)
+    return () => seen.disconnect()
+  }, [active])
+  return <i ref={ref} className="lab-tab-ink" aria-hidden="true" />
+}
+
 export function ReportView(props: ReportProps) {
   const { data, tab = 'overview', setTab, editor, upgrades } = props
   const t = useT()
@@ -715,9 +735,15 @@ export function ReportView(props: ReportProps) {
     ...(data ? ['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'] : []),
   ]
   const otherTabs = ['ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
+  // Panels come in from the side their tab is on.
+  const [trail, setTrail] = useState({ tab: activeTab, back: false })
+  if (trail.tab !== activeTab) {
+    const place = (key: string) => [...primaryTabs, ...otherTabs].indexOf(key)
+    setTrail({ tab: activeTab, back: place(activeTab) < place(trail.tab) })
+  }
   return (
     <section className="lab-report">
-      <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
+      <Tabs value={activeTab} onValueChange={setTab} data-back={trail.back || undefined} className="gap-0">
         <div className="lab-reports-wrap">
           <div className="lab-reports-bar">
             <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
@@ -733,6 +759,7 @@ export function ReportView(props: ReportProps) {
                   <small>{t(tabNotes[activeTab])}</small>
                 </TabsTrigger>
               )}
+              <TabInk active={activeTab} />
             </TabsList>
             {data && (
               <DropdownMenu>
@@ -890,11 +917,15 @@ function ReportPanels({
                 </h2>
                 <div className="ml-auto inline-flex items-baseline gap-1.5 text-xs text-muted-foreground">
                   <span>{t('report.totalDamage')}</span>
-                  <b className="font-semibold text-foreground">{fmt(b.total)}</b>
+                  <b className="font-semibold text-foreground">
+                    <CountUp value={b.total} ms={1000} />
+                  </b>
                 </div>
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <strong className="lab-overview-dps text-foreground">{fmt(b.dps)}</strong>
+                <strong className="lab-overview-dps text-foreground">
+                  <CountUp value={b.dps} ms={1000} />
+                </strong>
                 {diff !== null && (
                   <span
                     className={cn(
@@ -947,7 +978,7 @@ function ReportPanels({
 
               {/* Team elemental share bar */}
               <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-xs">
-                {ranked.map((c) => {
+                {ranked.map((c, i) => {
                   const pct = b.dps > 0 ? (100 * c.dps) / b.dps : 0
                   if (pct <= 0) return null
                   return (
@@ -955,7 +986,7 @@ function ReportPanels({
                       key={c.id}
                       title={`${c.meta.name} · ${pct.toFixed(1)}%`}
                       className={cn(c.meta.element, 'lab-share-fill block h-full')}
-                      style={{ width: `${pct}%` }}
+                      style={{ ...nth(i), width: `${pct}%` }}
                     />
                   )
                 })}
@@ -969,8 +1000,8 @@ function ReportPanels({
                     <span>{t('report.share')}</span>
                     <span className="text-right">{t('report.charDps')}</span>
                   </div>
-                  <div className="divide-y divide-border/50">
-                    {ranked.map((c) => {
+                  <div className="mo-cascade divide-y divide-border/50">
+                    {ranked.map((c, i) => {
                       const share = percentage(c.dps, b.dps)
                       const baseChar = baselineCharMap.get(c.id)
                       const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
@@ -1011,14 +1042,14 @@ function ReportPanels({
                           </span>
                           <div className="flex items-center gap-2.5">
                             <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
-                              <i className="lab-share-fill block h-full" style={{ width: share }} />
+                              <i className="lab-share-fill block h-full" style={{ ...nth(i + 2), width: share }} />
                             </div>
                             <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
                               {share}
                             </b>
                           </div>
                           <strong className="text-right font-bold leading-tight text-foreground">
-                            {fmt(c.dps)}
+                            <CountUp value={c.dps} ms={900} />
                             {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
                               <small
                                 className={cn(

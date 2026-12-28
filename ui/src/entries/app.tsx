@@ -7,6 +7,7 @@ import { initial, type TeamState } from '@shared/team/settings.ts'
 import '@/styles/shadcn.css'
 import '@/styles/lab.css'
 import '@/styles/rotation.css'
+import '@/styles/motion.css'
 
 /** The team behind one of the video page's scripts, or null to start normally. */
 async function loadVideoTeam(id: string, db: any): Promise<TeamState | null> {

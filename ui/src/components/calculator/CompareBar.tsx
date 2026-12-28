@@ -84,8 +84,8 @@ export function CompareBar({
             </>
           )}
           {ready && onSwapAB && (
-            <Button variant="ghost" size="sm" disabled={busy} onClick={onSwapAB}>
-              <ArrowLeftRight className="size-3.5" />
+            <Button variant="ghost" size="sm" disabled={busy} onClick={onSwapAB} className="group">
+              <ArrowLeftRight className="size-3.5 transition-transform duration-300 group-hover:rotate-180 motion-reduce:transition-none" />
               {t('compare.swapAB')}
             </Button>
           )}
@@ -108,7 +108,10 @@ export function CompareBar({
                 <div className="mr-auto flex flex-wrap gap-1.5 text-xs" aria-live="polite">
                   {changes.flatMap((item) =>
                     item.changes.map((change, idx) => (
-                      <span key={item.charId + idx} className="rounded-md bg-[var(--info-soft)] px-2 py-1 text-primary">
+                      <span
+                        key={item.charId + idx}
+                        className="mo-pop rounded-md bg-[var(--info-soft)] px-2 py-1 text-primary"
+                      >
                         <b>{item.charName}</b> {formatConfigChange(change, t)}
                       </span>
                     )),

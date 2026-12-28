@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { cn } from '@/lib/utils'
+import { Fresh } from './Motion'
 import { dec, fmt } from '@shared/format.ts'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 
@@ -123,12 +124,14 @@ export function StatGrid({
         const full = k === dmgKey ? t('stat.elemDmg', { elem: elemLabel }) : statNames[k]
         return (
           <span
-            key={k}
+            key={`${char.id}-${k}`}
             title={`${full} ${value}`}
             className="flex items-center justify-between gap-2 text-xs leading-5 whitespace-nowrap text-muted-foreground"
           >
             <span>{label}</span>
-            <b className="font-semibold text-foreground">{value}</b>
+            <Fresh as="b" value={value} className="rounded-xs font-semibold text-foreground">
+              {value}
+            </Fresh>
           </span>
         )
       })}

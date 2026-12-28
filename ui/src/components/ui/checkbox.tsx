@@ -26,7 +26,7 @@ const Checkbox = React.forwardRef<
       {checked === 'indeterminate' ? (
         <Minus className="size-3 stroke-[2.75]" />
       ) : (
-        <Check className="size-3 stroke-[2.75]" />
+        <Check className="size-3 stroke-[2.75] motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-200" />
       )}
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
