@@ -1,7 +1,7 @@
 // Pure logic for bridging no-panel floating damage tracks + HUD events into fit.ts
 // and generating per-character Rust engine verification reports.
 
-import type { Cast, HudFrame, Stretch } from './hud.ts'
+import { type Cast, type HudFrame, partyNames, type Stretch, type Tap } from './hud.ts'
 import {
   damageGap,
   type Explained,
@@ -33,10 +33,100 @@ export interface FloatingHit {
   confidence: number
 }
 
+export type ObservedCast = Cast & { hold?: boolean }
+
+export interface InputAction {
+  kind: 'attack' | 'charge' | 'dash' | 'jump'
+  key: string
+  slot: number
+  frame: number
+  pts: number
+  duration: number
+}
+
+export interface NeuralHudCast {
+  action: 'E' | 'Q'
+  slot: number
+  frame: number
+  pts: number
+  hold?: boolean
+  hold_dur?: number
+  icon: number | null
+  cooldown: number | null
+  status: Cast['status']
+  reason: Cast['reason'] | 'icon-glow' | 'hold-key' | 'charge-spent'
+  confidence?: number
+}
+
+export interface NeuralHudPayload {
+  meta: Record<string, unknown>
+  party_reads: string[][]
+  stretches: { slot: number; frame: number; pts: number; end: number }[]
+  casts: NeuralHudCast[]
+  taps: { slot: number; frame: number; pts: number; confidence?: number }[]
+  input_actions?: InputAction[]
+}
+
 export interface VisionPayload {
   meta: Record<string, unknown>
   hud: HudFrame[]
+  hud_nn?: NeuralHudPayload | null
   floating_hits: FloatingHit[]
+}
+
+const normalizeNeuralReason = (reason: NeuralHudCast['reason']): Cast['reason'] =>
+  reason === 'icon-glow' || reason === 'hold-key' || reason === 'charge-spent' ? 'icon-flame' : reason
+
+/** Convert a `hud_nn` payload (from HUD v3 or OBS 9-key fusion) into hud.ts structures. */
+export function readNeuralHud(
+  nn: NeuralHudPayload,
+  known: Map<string, string>,
+  from = -Infinity,
+  to = Infinity,
+): { party: (string | null)[]; stretches: Stretch[]; casts: ObservedCast[]; taps: Tap[] } {
+  const party = partyNames(nn.party_reads ?? [], known)
+  const who = (slot: number) => {
+    const name = party[slot - 1] ?? null
+    return { slot, name, id: name ? (known.get(name) ?? null) : null }
+  }
+  const stretches: Stretch[] = nn.stretches
+    .filter((s) => s.end >= from && s.pts <= to)
+    .map((s) => ({
+      ...who(s.slot),
+      frame: s.frame,
+      pts: Math.max(s.pts, from),
+      end: Math.min(s.end, to),
+    }))
+  const casts: ObservedCast[] = nn.casts
+    .filter((c) => c.pts >= from && c.pts <= to)
+    .map((c) => ({
+      action: c.action,
+      ...who(c.slot),
+      frame: c.frame,
+      pts: c.pts,
+      hold: Boolean(c.hold),
+      icon: c.icon,
+      cooldown: c.cooldown,
+      status: c.status,
+      reason: normalizeNeuralReason(c.reason),
+    }))
+  const taps: Tap[] = (nn.taps ?? [])
+    .filter((t) => t.pts >= from && t.pts <= to)
+    .map((t) => ({ slot: t.slot, id: who(t.slot).id, frame: t.frame, pts: t.pts }))
+  return { party, stretches, casts, taps }
+}
+
+/** Format 60fps OBS mouse/keyboard actions within [start, end] as a TSV table. */
+export function formatObsKeysTsv(actions: InputAction[], party: (string | null)[], start: number, end: number): string {
+  const rows = ['time\tframe\tslot\tchar\taction\tkey\tduration_ms']
+  for (const a of actions) {
+    if (a.pts < start || a.pts > end) continue
+    const cname = party[a.slot - 1] ?? `slot${a.slot}`
+    rows.push(
+      `${(a.pts - start).toFixed(3)}\t${a.frame}\t${a.slot}\t${cname}\t${a.kind}\t${a.key}\t${Math.round(a.duration * 1000)}`,
+    )
+  }
+  return rows.join('\n') + '\n'
 }
 
 // Color-adjacent element pairs where HSV heuristics can blur under bright burst glare.
@@ -121,7 +211,7 @@ export function detectCombatWindow(
 export async function attributeFloatingHits(
   floats: FloatingHit[],
   stretches: Stretch[],
-  casts: Cast[],
+  casts: ObservedCast[],
   start: number,
   duration: number,
   simulate: Simulate,
@@ -137,7 +227,7 @@ export async function attributeFloatingHits(
         (c): Step =>
           c.action === 'Q'
             ? { kind: 'Q', frame: at60(c.pts - start), id: c.id, cast: c.idx }
-            : { kind: 'E', frame: at60(c.pts - start), id: c.id, icon: c.icon, hold: false, cast: c.idx },
+            : { kind: 'E', frame: at60(c.pts - start), id: c.id, icon: c.icon, hold: Boolean(c.hold), cast: c.idx },
       ),
   ]
 
@@ -302,6 +392,7 @@ export function formatCombatReport(params: {
   start: number
   end: number
   duration: number
+  hudMode?: string
   party: { id: string; name: string }[]
   stretches: Stretch[]
   casts: Cast[]
@@ -317,6 +408,7 @@ export function formatCombatReport(params: {
     start,
     end,
     duration,
+    hudMode,
     party,
     stretches,
     casts,
@@ -337,7 +429,7 @@ export function formatCombatReport(params: {
     '',
     `- **战斗窗口**：\`${start.toFixed(2)}s ~ ${end.toFixed(2)}s\`（时长 \`${duration.toFixed(2)}s\`）`,
     `- **识别队伍**：${party.map((p) => p.name).join(' / ')}`,
-    `- **HUD 动作**：站场 \`${stretches.length}\` 段，观测 E/Q \`${casts.filter((c) => c.status === 'observed').length}\` 次，Rust 反推普攻/重击 \`${attacksCount}\` 次`,
+    `- **HUD 动作**${hudMode ? `（模式 \`${hudMode}\`）` : ''}：站场 \`${stretches.length}\` 段，观测 E/Q \`${casts.filter((c) => c.status === 'observed').length}\` 次，Rust 反推普攻/重击 \`${attacksCount}\` 次`,
     `- **飘字逐击核验（共 ${log.length} 击，二次跨角色补齐 ${rescued} 击）**：`,
     `  - \`matched\`（时间 & 伤害误差 ≤ 20%）：**${nMatched}**（${((nMatched / Math.max(1, log.length)) * 100).toFixed(1)}%）`,
     `  - \`damage\`（时间对上但伤害偏离 > 20%）：**${nDamage}**`,

@@ -4,8 +4,11 @@ import {
   deduplicateFragments,
   detectCombatWindow,
   formatCombatReport,
+  formatObsKeysTsv,
+  readNeuralHud,
   rescueCrossActorMatches,
   type FloatingHit,
+  type NeuralHudPayload,
 } from '../scripts/recording/combat.ts'
 import type { Explained, LogHit, SimHit, Simulate } from '../scripts/recording/fit.ts'
 import type { Cast, Stretch } from '../scripts/recording/hud.ts'
@@ -212,5 +215,147 @@ describe('recording-combat helpers', () => {
     })
     expect(md).toContain('# 无战报实战 → Rust 引擎核验报告（demo）')
     expect(md).toContain('| 哥伦比娅 | 2 | 100.01% | +0.01% |')
+  })
+
+  test('readNeuralHud resolves party names, clamps window, normalizes neural reasons, and preserves hold', () => {
+    const known = new Map([
+      ['班尼特', 'bennett'],
+      ['玛薇卡', 'mavuika'],
+      ['枫原万叶', 'kaedeharakazuha'],
+      ['希诺宁', 'xilonen'],
+    ])
+    const nn: NeuralHudPayload = {
+      meta: { hud_mode: 'obs' },
+      party_reads: [
+        ['班尼特', '玛薇卡', '枫原万叶', '希诺宁'],
+        ['班尼特', '玛薇卡', '枫原万叶', '希诺宁'],
+      ],
+      stretches: [
+        { slot: 1, frame: 60, pts: 1.0, end: 5.0 },
+        { slot: 2, frame: 300, pts: 5.0, end: 12.0 },
+        { slot: 3, frame: 720, pts: 12.0, end: 18.0 },
+      ],
+      casts: [
+        {
+          action: 'E',
+          slot: 1,
+          frame: 90,
+          pts: 1.5,
+          hold: false,
+          icon: 1,
+          cooldown: 4.5,
+          status: 'observed',
+          reason: 'cooldown',
+        },
+        {
+          action: 'E',
+          slot: 2,
+          frame: 360,
+          pts: 6.0,
+          hold: true,
+          hold_dur: 0.42,
+          icon: 1,
+          cooldown: 14.8,
+          status: 'observed',
+          reason: 'hold-key',
+        },
+        {
+          action: 'E',
+          slot: 3,
+          frame: 780,
+          pts: 13.0,
+          hold: false,
+          icon: 1,
+          cooldown: null,
+          status: 'observed',
+          reason: 'charge-spent',
+        },
+      ],
+      taps: [
+        { slot: 1, frame: 100, pts: 1.6 },
+        { slot: 2, frame: 400, pts: 6.7 },
+      ],
+    }
+
+    const res = readNeuralHud(nn, known, 3.0, 14.0)
+    expect(res.party).toEqual(['班尼特', '玛薇卡', '枫原万叶', '希诺宁'])
+    expect(res.stretches.map((s) => [s.id, s.pts, s.end])).toEqual([
+      ['bennett', 3.0, 5.0],
+      ['mavuika', 5.0, 12.0],
+      ['kaedeharakazuha', 12.0, 14.0],
+    ])
+    expect(res.casts.map((c) => ({ id: c.id, hold: c.hold, reason: c.reason }))).toEqual([
+      { id: 'mavuika', hold: true, reason: 'icon-flame' },
+      { id: 'kaedeharakazuha', hold: false, reason: 'icon-flame' },
+    ])
+    expect(res.taps).toEqual([{ slot: 2, id: 'mavuika', frame: 400, pts: 6.7 }])
+  })
+
+  test('attributeFloatingHits forwards hold=true E casts into the base replay script', async () => {
+    let seenScript = ''
+    const simulate: Simulate = async (s) => {
+      seenScript = s
+      return { hits: [], actions: [] }
+    }
+    await attributeFloatingHits(
+      [mkFloat({ tid: 1, damage: 6122, first_frame: 380, first_pts: 6.3, element_est: 'pyro' })],
+      [{ slot: 2, name: '玛薇卡', id: 'mavuika', frame: 350, pts: 5.8, end: 10.0 }],
+      [
+        {
+          action: 'E',
+          slot: 2,
+          name: '玛薇卡',
+          id: 'mavuika',
+          frame: 362,
+          pts: 6.0,
+          hold: true,
+          icon: 1,
+          cooldown: 14.8,
+          status: 'observed',
+          reason: 'icon-flame',
+        },
+      ],
+      5.8,
+      4.2,
+      simulate,
+      new Map([['mavuika', 'pyro']]),
+    )
+    expect(seenScript).toContain('mavuika skill[hold=1];')
+  })
+
+  test('formatObsKeysTsv filters to combat window and formatCombatReport prints hudMode', () => {
+    const tsv = formatObsKeysTsv(
+      [
+        { kind: 'attack', key: 'LMB', slot: 1, frame: 30, pts: 0.5, duration: 0.08 },
+        { kind: 'charge', key: 'LMB', slot: 2, frame: 360, pts: 6.0, duration: 0.456 },
+        { kind: 'dash', key: 'RMB', slot: 4, frame: 600, pts: 10.0, duration: 0.12 },
+      ],
+      ['班尼特', '玛薇卡', '枫原万叶', null],
+      2.0,
+      11.0,
+    )
+    expect(tsv).toBe(
+      'time\tframe\tslot\tchar\taction\tkey\tduration_ms\n' +
+        '4.000\t360\t2\t玛薇卡\tcharge\tLMB\t456\n' +
+        '8.000\t600\t4\tslot4\tdash\tRMB\t120\n',
+    )
+
+    const md = formatCombatReport({
+      clipStem: 'obs-demo',
+      start: 2.0,
+      end: 11.0,
+      duration: 9.0,
+      hudMode: 'obs',
+      party: [{ id: 'mavuika', name: '玛薇卡' }],
+      stretches: [{ slot: 2, name: '玛薇卡', id: 'mavuika', frame: 120, pts: 2.0, end: 11.0 }],
+      casts: [],
+      attacksCount: 0,
+      floats: [],
+      log: [],
+      hits: [],
+      rescued: 0,
+      charName: new Map([['mavuika', '玛薇卡']]),
+    })
+    expect(md).toContain('HUD 动作**（模式 `obs`）')
   })
 })
