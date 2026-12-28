@@ -2,6 +2,7 @@ import { Loader2 } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
+import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useLocale, useT } from '@/lib/i18n'
 import { hasBaselineEngineMismatch } from '@/lib/results'
@@ -40,6 +41,19 @@ function useResultNotices(result: any, baseline: any, conditionsKey: string, fin
   return msgs
 }
 
+/** The leading DPS runs up to each new best and flashes. Screen readers only get the final number. */
+function BestSoFar({ dps }: { dps: number }) {
+  const t = useT()
+  const shown = useCountUp(dps, 500)
+  return (
+    <Badge className="lab-best ml-auto tabular-nums">
+      <i key={dps} aria-hidden="true" />
+      <span aria-hidden="true">{t('cmd.bestSoFar', { dps: fmt(shown) })}</span>
+      <span className="sr-only">{t('cmd.bestSoFar', { dps: fmt(dps) })}</span>
+    </Badge>
+  )
+}
+
 /** Live progress, errors and notes about the result below. */
 export function SimulationStatus({
   simulation,
@@ -67,20 +81,22 @@ export function SimulationStatus({
     <div role="status" aria-live="polite" className="lab-notices space-y-3">
       {storageNotice && <Alert variant="destructive">{storageNotice}</Alert>}
       {status === 'running' && (
-        <Card className="mb-4 px-5 py-4 space-y-2.5 border-primary/35">
+        <Card className="lab-progress mb-4 px-5 py-4 space-y-2.5 border-primary/35">
           <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-primary">
             <Loader2 className="size-4 animate-spin shrink-0" />
-            <span>{progress?.label || t('cmd.computing')}</span>
+            <span key={progress?.stage} className="lab-progress-stage">
+              {progress?.label || t('cmd.computing')}
+            </span>
             {progress?.total > 0 && (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground tabular-nums">
                 ({progress.done} / {progress.total})
               </span>
             )}
-            {progress?.bestDps != null && (
-              <Badge className="ml-auto">{t('cmd.bestSoFar', { dps: fmt(progress.bestDps) })}</Badge>
-            )}
+            {progress?.bestDps != null && <BestSoFar dps={progress.bestDps} />}
             {progress?.elapsedMs != null && (
-              <span className="text-xs text-muted-foreground">{(progress.elapsedMs / 1000).toFixed(1)}s</span>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {(progress.elapsedMs / 1000).toFixed(1)}s
+              </span>
             )}
           </div>
           <div
@@ -89,12 +105,10 @@ export function SimulationStatus({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={percent}
-            className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+            className="h-1.5 w-full rounded-full bg-muted"
           >
-            <div
-              className="h-full rounded-full bg-primary transition-all duration-200"
-              style={{ width: `${Math.max(5, percent)}%` }}
-            />
+            {/* Each stage counts from zero, so it gets a new bar instead of sliding the last one back. */}
+            <div key={progress?.stage} className="lab-progress-fill" style={{ width: `${Math.max(5, percent)}%` }} />
           </div>
           <div className="text-xs text-muted-foreground">
             {t('cmd.progressHint', { iterations: iterations, duration: duration })}

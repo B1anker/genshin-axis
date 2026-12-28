@@ -1115,3 +1115,15 @@ test('the running simulation announces its progress', () => {
   )
   assert.match(html, /role="progressbar" aria-label="首轮评估"[^>]*aria-valuenow="25"/)
 })
+
+test('a new best DPS is read out once while the visible number runs up', () => {
+  const progress = { stage: 'initial', done: 9, total: 19, label: '首轮评估', bestDps: 310745, elapsedMs: 1000 }
+  const html = renderToStaticMarkup(
+    createElement(SimulationStatus, {
+      simulation: { status: 'running', progress, result: null },
+      iterations: 48,
+      duration: 60,
+    } as any),
+  )
+  assert.match(html, /<span aria-hidden="true">[^<]*310,745[^<]*<\/span><span class="sr-only">[^<]*310,745/)
+})
