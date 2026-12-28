@@ -86,50 +86,103 @@ pub fn run_batch(cfg: &Config, config: &str, seed: u64) -> Result<Value, String>
         Ok(Iteration { frames: sim.f, total_damage: sim.total_damage, stats })
     };
     let mut accum = BatchAccum::new(cfg.characters.len());
-    for it in run_all(cfg.settings.workers.max(1) as usize, iterations, run)? {
+    for_each_run(cfg.settings.workers.max(1) as usize, iterations, run, |it| {
         accum.add_iter(it.frames, it.total_damage, &it.stats);
-    }
+    })?;
     // Random substats differ per seed. Always describe the team of the first one, `sample_seed`.
     let first = crate::build_sim(cfg.clone(), config.to_string(), seed as i64, false, false)?;
     Ok(accum.to_json(&first))
 }
 
-#[cfg(target_arch = "wasm32")]
-fn run_all<T>(_workers: usize, count: usize, run: impl Fn(usize) -> Result<T, String>) -> Result<Vec<T>, String> {
-    (0..count).map(run).collect()
+/// Pass `run(0)`, `run(1)`, … to `each` in that order, one at a time so that results do not pile up.
+/// Stops at the first error.
+fn run_in_turn<T>(count: usize, run: impl Fn(usize) -> Result<T, String>, mut each: impl FnMut(T)) -> Result<(), String> {
+    (0..count).try_for_each(|i| run(i).map(&mut each))
 }
 
-/// `run` for every index below `count`, on up to `workers` threads. Results keep their order.
+#[cfg(target_arch = "wasm32")]
+fn for_each_run<T>(_workers: usize, count: usize, run: impl Fn(usize) -> Result<T, String>, each: impl FnMut(T)) -> Result<(), String> {
+    run_in_turn(count, run, each)
+}
+
+/// `run_in_turn` with the runs spread over up to `workers` threads. The outcome is the same.
 #[cfg(not(target_arch = "wasm32"))]
-fn run_all<T: Send>(workers: usize, count: usize, run: impl Fn(usize) -> Result<T, String> + Sync) -> Result<Vec<T>, String> {
-    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+fn for_each_run<T: Send>(
+    workers: usize,
+    count: usize,
+    run: impl Fn(usize) -> Result<T, String> + Sync,
+    mut each: impl FnMut(T),
+) -> Result<(), String> {
+    use std::collections::BTreeMap;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::mpsc::sync_channel;
 
     let workers = workers.min(count).min(std::thread::available_parallelism().map_or(1, |n| n.get()));
     if workers <= 1 {
-        return (0..count).map(run).collect();
+        return run_in_turn(count, run, each);
     }
-    let next = AtomicUsize::new(0);
-    let failed = AtomicBool::new(false);
-    let work = || {
-        let mut done = Vec::new();
-        while !failed.load(Ordering::Relaxed) {
-            let i = next.fetch_add(1, Ordering::Relaxed);
-            if i >= count {
-                break;
-            }
-            let result = run(i);
-            if result.is_err() {
-                failed.store(true, Ordering::Relaxed);
-            }
-            done.push((i, result));
+    let started = AtomicUsize::new(0);
+    std::thread::scope(|s| {
+        let (sender, results) = sync_channel(workers);
+        for _ in 0..workers {
+            let (sender, started, run) = (sender.clone(), &started, &run);
+            s.spawn(move || loop {
+                let i = started.fetch_add(1, Ordering::Relaxed);
+                // Nobody receives any more once an earlier run has failed.
+                if i >= count || sender.send((i, run(i))).is_err() {
+                    break;
+                }
+            });
         }
-        done
-    };
-    let mut all: Vec<(usize, Result<T, String>)> = std::thread::scope(|s| {
-        let threads: Vec<_> = (0..workers).map(|_| s.spawn(work)).collect();
-        threads.into_iter().flat_map(|t| t.join().expect("simulation thread panicked")).collect()
-    });
-    // Indices are handed out in order, so a gap can only follow a failure.
-    all.sort_by_key(|(i, _)| *i);
-    all.into_iter().map(|(_, result)| result).collect()
+        drop(sender);
+        let mut early = BTreeMap::new();
+        let mut next = 0;
+        for (i, result) in results {
+            early.insert(i, result);
+            while let Some(result) = early.remove(&next) {
+                each(result?);
+                next += 1;
+            }
+        }
+        Ok(())
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    #[test]
+    fn runs_arrive_in_order_for_any_worker_count() {
+        for workers in [1, 4] {
+            let mut seen = Vec::new();
+            for_each_run(workers, 200, Ok, |i| seen.push(i)).unwrap();
+            assert_eq!(seen, (0..200).collect::<Vec<_>>());
+        }
+    }
+
+    #[test]
+    fn the_earliest_failure_is_reported() {
+        for workers in [1, 4] {
+            let mut seen = 0;
+            let run = |i| if i >= 50 { Err(format!("run {i}")) } else { Ok(i) };
+            assert_eq!(for_each_run(workers, 200, run, |_| seen += 1), Err("run 50".to_string()));
+            assert_eq!(seen, 50);
+        }
+    }
+
+    /// Collecting the results first took over 100 MB for 2000 runs, in the browser too.
+    #[test]
+    fn a_single_worker_keeps_one_result_at_a_time() {
+        let waiting = AtomicUsize::new(0);
+        let run = |_| {
+            assert_eq!(waiting.fetch_add(1, Ordering::Relaxed), 0);
+            Ok(())
+        };
+        for_each_run(1, 20, run, |()| {
+            waiting.fetch_sub(1, Ordering::Relaxed);
+        })
+        .unwrap();
+    }
 }

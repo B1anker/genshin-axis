@@ -17,7 +17,7 @@ pub enum ModKind {
 }
 
 /// What a modifier does beyond the stats it returns; see `Sim::set_mod_hooks`.
-#[derive(Clone, Default)]
+#[derive(Default)]
 pub struct ModHooks {
     /// Stat modifier: runs whenever the holder's stats are snapshotted for an attack.
     pub on_snapshot: Option<Rc<dyn Fn(&mut Sim)>>,
@@ -36,7 +36,8 @@ pub struct Mod {
     pub event_idx: usize,
     pub trace_owner: Option<usize>,
     pub kind: ModKind,
-    pub hooks: ModHooks,
+    /// Behind one pointer because almost no modifier has any.
+    pub hooks: Option<Rc<ModHooks>>,
 }
 
 impl Mod {
@@ -172,7 +173,7 @@ impl Sim {
                     self.log_w(eidx, "expiry", expiry);
                     self.log_set_ended(old_event, expiry);
                     event_idx = old_event;
-                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: ModHooks::default() };
+                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: None };
                     self.chars[idx].mods[pos] = m;
                 } else {
                     let eidx = self.log_new("status", idx as i32, format!("{prefix} mod added"));
@@ -181,7 +182,7 @@ impl Sim {
                     self.log_w(eidx, "expiry", expiry);
                     self.log_set_ended(eidx, expiry);
                     event_idx = eidx;
-                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: ModHooks::default() };
+                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: None };
                     self.chars[idx].mods[pos] = m;
                 }
             }
@@ -192,7 +193,7 @@ impl Sim {
                 self.log_w(eidx, "expiry", expiry);
                 self.log_set_ended(eidx, expiry);
                 event_idx = eidx;
-                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: ModHooks::default() };
+                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: None };
                 self.chars[idx].mods.push(m);
             }
         }
@@ -200,7 +201,7 @@ impl Sim {
     /// Attach hooks to the modifier just added under `key`. Adding it again clears them.
     pub fn set_mod_hooks(&mut self, idx: usize, key: &str, hooks: ModHooks) {
         if let Some(m) = self.chars[idx].mods.iter_mut().find(|m| m.key == key) {
-            m.hooks = hooks;
+            m.hooks = Some(Rc::new(hooks));
         }
     }
     pub fn delete_mod(&mut self, idx: usize, key: &str) {

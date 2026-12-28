@@ -41,7 +41,7 @@ impl Sim {
         };
         snap.trace_stats("base-stats", "base", &base_stats);
         // Evaluate active stat mods without holding a borrow across log writes.
-        let results: Vec<(String, i32, Option<Stats>, Option<Rc<dyn Fn(&mut Sim)>>, Option<usize>)> = {
+        let results: Vec<(String, i32, Option<Stats>, Option<Rc<ModHooks>>, Option<usize>)> = {
             let mods = &self.chars[idx].mods;
             let mut out = Vec::new();
             for m in mods.iter() {
@@ -50,7 +50,7 @@ impl Sim {
                 }
                 if let ModKind::Stat { amount, .. } = &m.kind {
                     let vals = amount(self, idx);
-                    out.push((m.key.clone(), m.exp(), vals, m.hooks.on_snapshot.clone(), m.trace_owner));
+                    out.push((m.key.clone(), m.exp(), vals, m.hooks.clone(), m.trace_owner));
                 }
             }
             out
@@ -58,8 +58,8 @@ impl Sim {
         // Mirror Go SnapshotStats pruning expired StatMods in-place.
         self.chars[idx].mods.retain(|m| !matches!(m.kind, ModKind::Stat { .. }) || m.active(f));
         let mut debug_pairs: Vec<(String, serde_json::Value)> = Vec::new();
-        for (key, exp, vals, on_snapshot, owner) in results {
-            if let Some(f) = on_snapshot {
+        for (key, exp, vals, hooks, owner) in results {
+            if let Some(f) = hooks.as_ref().and_then(|h| h.on_snapshot.as_ref()) {
                 f(self);
             }
             let status: Vec<String> = match &vals {
@@ -557,7 +557,7 @@ impl Sim {
             return debug;
         }
         ae.info.snapshot_frame = ae.snapshot.source_frame;
-        let active: Vec<(String, i32, Option<Stats>, Option<usize>, ModHooks)> = {
+        let active: Vec<(String, i32, Option<Stats>, Option<usize>, Option<Rc<ModHooks>>)> = {
             let mods = &self.chars[actor].mods;
             let mut out = Vec::new();
             for m in mods.iter() {
@@ -576,7 +576,7 @@ impl Sim {
             f(self);
         }
         for (key, exp, vals, owner, hooks) in active {
-            if let Some(f) = &hooks.on_attack {
+            if let Some(f) = hooks.as_ref().and_then(|h| h.on_attack.as_ref()) {
                 f(self, &mut ae.info);
             }
             let status = match &vals {
@@ -604,7 +604,7 @@ impl Sim {
                             let mut src = TraceSource::base(&key, "attack", amount);
                             src.column = column;
                             src.source = owner;
-                            if let Some(f) = &hooks.trace {
+                            if let Some(f) = hooks.as_ref().and_then(|h| h.trace.as_ref()) {
                                 f(self, &mut src);
                             }
                             list.push(src);

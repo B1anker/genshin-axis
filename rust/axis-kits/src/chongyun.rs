@@ -90,7 +90,7 @@ fn infuse(sim: &mut Sim, idx: usize, active: usize) {
             event_idx: axis_core::log::NO_LOG,
             trace_owner: None,
             kind: ModKind::Cooldown(cd_mod),
-            hooks: ModHooks::default(),
+            hooks: None,
         });
     }
     match sim.chars[active].weapon_class {
