@@ -139,8 +139,16 @@ export const ja: Messages = {
   'cmd.recordingNote': 'このページは整数秒でローテーションを自動最適化します。',
   'cmd.recordingLink': '元動画 73.29秒の固定回しと各ヒット誤差を見る',
   'cmd.computing': 'ローテーションを計算中…',
-  'cmd.bestSoFar': '現在最高 {dps} DPS',
-  'cmd.progressHint': '1案あたり {iterations} 回 · {duration}秒 · 「中止」でいつでも中断できます。',
+  'cmd.bestSoFar': '現在の最高 DPS',
+  'cmd.stage.initial': '初回評価',
+  'cmd.stage.refine': 'コンボとスキルの深掘り',
+  'cmd.stage.observe': '元素付着とエネルギーの診断',
+  'cmd.stage.timing': '反応とローテのタイミング調整',
+  'cmd.stage.adaptive': '粒子回収と交代の最適化',
+  'cmd.stage.policy': '初動・バフ・表時間の最適化',
+  'cmd.stage.combine': '有力案の組み合わせ',
+  'cmd.stage.retest': '新シードで候補を再検証',
+  'cmd.stage.sample': 'タイムラインを生成',
   'cmd.simError': '計算が未完了です。{error}',
 
   // Notices & toasts

@@ -3,6 +3,7 @@ import { Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
+import { stageLabel } from '@/lib/progress'
 import '@/lib/locales/compare'
 import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
@@ -48,7 +49,8 @@ export function CommandBar({
   onCancel: () => void
 }) {
   const t = useT()
-  const { result, members, status, isStale } = simulation
+  const { result, members, status, progress, isStale } = simulation
+  const running = status === 'running'
   const conditions = [
     ['', t('cmd.target1'), t('cmd.target2'), t('cmd.target3')][state.enemy.count] +
       (state.enemy.count > 1 ? t('cmd.spacing', { spacing: state.enemy.spacing ?? 1.5 }) : ''),
@@ -64,27 +66,52 @@ export function CommandBar({
         : t('cmd.autoMode'),
   ]
   const element = useMemo(() => (result ? dominantDamageElement(result.best, members) : ''), [result, members])
-  const dps = useCountUp(result?.best.dps ?? 0)
+  // While running, the figure is the best rotation found so far and climbs from zero.
+  const figure: number | null = (running ? progress?.bestDps : result?.best.dps) ?? null
+  const dps = useCountUp(figure ?? 0)
   return (
-    <section
-      className={cn('lab-console', leadElement, status === 'running' && 'is-running')}
-      aria-label={t('cmd.consoleAria')}
-    >
-      <StudioArt element={leadElement} quiet running={status === 'running'} />
+    <section className={cn('lab-console', leadElement, running && 'is-running')} aria-label={t('cmd.consoleAria')}>
+      <StudioArt element={leadElement} quiet running={running} />
       <div className="lab-console-intro">
         <p className="lab-headline">{t('cmd.headline')}</p>
         <p className="lab-lead">{t('cmd.lead', { count: state.iterations })}</p>
       </div>
-      <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onReport}>
+      <button
+        type="button"
+        className="lab-dps"
+        disabled={!result || running}
+        title={t('cmd.viewContrib')}
+        onClick={onReport}
+      >
         <span className="lab-dps-label">
-          {isStale ? t('cmd.lastDps') : t('cmd.avgDps')}
-          {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
+          {running ? t('cmd.bestSoFar') : isStale ? t('cmd.lastDps') : t('cmd.avgDps')}
+          {!running && result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
         </span>
-        <strong className={cn(!result && 'is-empty')}>{result ? fmt(dps) : '—'}</strong>
-        {result && <DpsAreaChart best={result.best} element={element} compact />}
+        {/* Remounted by each new best, which replays its flash. */}
+        <strong key={running ? figure : 'result'} className={cn(figure == null && 'is-empty')}>
+          {figure == null ? '—' : fmt(dps)}
+        </strong>
+        {!running && result && <DpsAreaChart best={result.best} element={element} compact />}
+        {/* Takes the chart's place at the same height, so nothing below it moves. */}
+        {(running || !result) && (
+          <span className="lab-step">
+            {running && (
+              <>
+                <b key={progress?.stage}>{stageLabel(progress, t)}</b>
+                <small aria-hidden="true">
+                  {progress?.total > 0 && `${progress.done} / ${progress.total} · `}
+                  {((progress?.elapsedMs ?? 0) / 1000).toFixed(1)}s
+                </small>
+              </>
+            )}
+          </span>
+        )}
       </button>
+      <p className="sr-only" aria-live="polite">
+        {running && stageLabel(progress, t)}
+      </p>
       <div className="lab-run">
-        {status === 'running' ? (
+        {running ? (
           <button type="button" className="lab-start" onClick={onCancel}>
             <i aria-hidden="true">
               <Square />

@@ -61,6 +61,42 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-header nav svg { width: 1.125rem; height: 1.125rem; }
 .lab-header nav button:is(:hover, [data-state=open]) { background: var(--accent); color: var(--accent-foreground); }
 
+/* Running simulation: one stretch of colour per member, behind a bright tip. It takes no room and stays in view on scroll. */
+.lab-beam { --beam: 0.375rem; position: sticky; top: 0; z-index: 20; height: var(--beam); margin-bottom: calc(var(--beam) * -1); pointer-events: none; background: color-mix(in srgb, var(--foreground) 22%, var(--card)); }
+.lab-beam-fill {
+  position: relative;
+  display: flex;
+  height: var(--beam);
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+  transition: clip-path 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lab-beam-fill i { flex: 1; background: linear-gradient(90deg, var(--art-dark), var(--art) 45%, var(--art-light)); }
+.lab-beam-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #fff0 55%, #ffffffd9 80%, #fff0);
+  animation: lab-stream 1.6s linear infinite;
+}
+.lab-beam-tip { position: absolute; top: 0; left: var(--at); transition: left 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.lab-beam-tip::before, .lab-beam-tip::after, .lab-beam-tip i { content: ''; position: absolute; }
+.lab-beam-tip::before {
+  inset: calc(var(--beam) / 2 - 1.5rem) -4.5rem auto -9rem;
+  height: 3rem;
+  background: radial-gradient(closest-side at 66.7% 50%, #4d8dffd9, #6fb4ff73 35%, #8c9dff33 65%, #fff0);
+  animation: lab-breathe 1.1s ease-in-out infinite;
+}
+.lab-beam-tip::after {
+  inset: calc(var(--beam) / 2 - 0.4375rem) -0.4375rem auto;
+  height: 0.875rem;
+  border: 2px solid #1b2333;
+  background: #fff;
+  box-shadow: 0 0 0.75rem #4d8dff;
+  rotate: 45deg;
+}
+/* An outline of the same diamond, thrown outwards by each new best. */
+.lab-beam-tip i { inset: -5rem -5rem auto; height: 10rem; border: 3px solid #4d8dff; box-shadow: 0 0 1.5rem #6fb4ff, inset 0 0 1.5rem #6fb4ff; rotate: 45deg; opacity: 0; animation: lab-flare 800ms cubic-bezier(0.16, 1, 0.3, 1); }
+
 /* Stage: the control panel, then one banner per member, edge to edge */
 .lab-stage {
   --stage-paper: #fff;
@@ -118,6 +154,10 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-dps-diff.is-up { color: #0f5a40; background: #b9efd2; }
 .lab-dps-diff.is-down { color: #862415; background: #ffd0c5; }
 .lab-spark { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; }
+.is-running .lab-dps strong:not(.is-empty) { animation: lab-flash 900ms ease-out; }
+.lab-step { display: flex; flex-direction: column; justify-content: center; height: 2.25rem; margin-top: 0.5rem; line-height: 1.3; white-space: nowrap; }
+.lab-step b { overflow: hidden; text-overflow: ellipsis; font-size: 0.9375rem; font-weight: 700; animation: lab-step-in 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.lab-step small { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--stage-ink-soft); }
 .lab-run { display: grid; gap: 0.75rem; }
 /* A capsule with a ringed icon at its head, after the game's own confirm button. */
 .lab-start {
@@ -308,17 +348,19 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 @keyframes lab-sheet { from { translate: 0 2.5rem; } }
 @keyframes lab-rise { from { opacity: 0; translate: 0 0.625rem; } }
 @keyframes lab-fill { from { scale: 0 1; } }
-@keyframes lab-stage-in { from { opacity: 0; translate: -0.75rem 0; } }
-@keyframes lab-flow { to { background-position-x: 12rem; } }
-@keyframes lab-ping { from { opacity: 0.7; } to { opacity: 0; scale: 3; } }
-@keyframes lab-flash { from { opacity: 1; } to { opacity: 0; scale: 1.08 1.3; } }
+@keyframes lab-step-in { from { opacity: 0; translate: -0.75rem 0; } }
+@keyframes lab-flash { from { color: var(--art); text-shadow: 0 0 1.75rem var(--art-light); } }
+@keyframes lab-stream { from { translate: -100%; } to { translate: 100%; } }
+@keyframes lab-breathe { 50% { opacity: 0.6; } }
+@keyframes lab-flare { from { opacity: 1; scale: 0.2; } to { opacity: 0; scale: 1; } }
 /* Report panels settle in when a tab opens, and their bars grow from the left. */
 .lab-tab-body > [data-slot=tabs-content]:not(.lab-timeline) { animation: lab-rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
 .lab-share-fill { transform-origin: 0 50%; animation: lab-fill 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @media (prefers-reduced-motion: reduce) {
   .lab-page *, .lab-page *::before, .lab-page *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
   .lab-start::after { display: none; }
-  .lab-progress-fill { transition: none; }
+  .lab-beam-fill, .lab-beam-tip { transition: none; }
+  .lab-beam-fill::after { display: none; }
 }
 
 @container (max-width: 250px) {
@@ -335,33 +377,6 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   padding: 1rem var(--lab-gutter);
 }
 .lab-details { padding-block: 0.875rem; }
-
-/* Running simulation: light flows along the bar to a glowing tip, and each new best flashes. */
-.lab-progress { --glow: color-mix(in oklab, var(--primary) 45%, #6fd0ff); animation: lab-rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
-.lab-progress-stage { animation: lab-stage-in 320ms cubic-bezier(0.16, 1, 0.3, 1); }
-.lab-progress-fill {
-  position: relative;
-  height: 100%;
-  border-radius: 99rem;
-  background: linear-gradient(90deg, var(--primary), var(--glow), var(--primary)) 0 0 / 12rem 100%;
-  transform-origin: 0 50%;
-  transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1);
-  animation: lab-flow 1.4s linear infinite, lab-fill 320ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.lab-progress-fill::before, .lab-progress-fill::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: -0.125rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-top: -0.375rem;
-  border-radius: 50%;
-}
-.lab-progress-fill::before { background: var(--glow); opacity: 0; animation: lab-ping 1.4s ease-out infinite; }
-.lab-progress-fill::after { border: 2px solid var(--primary); background: var(--card); box-shadow: 0 0 0.625rem var(--glow); }
-.lab-best { position: relative; }
-.lab-best i { position: absolute; inset: 0; border-radius: inherit; opacity: 0; box-shadow: 0 0 0 2px var(--glow), 0 0 1rem var(--glow); animation: lab-flash 800ms ease-out; }
 .lab-details h2 { font-size: 1.125rem; font-weight: 700; }
 .lab-recording-note { max-width: var(--lab-max); margin-inline: auto; padding: 0 var(--lab-gutter) 0.75rem; }
 .lab-compare-wrap { background: var(--info-soft); }
@@ -526,6 +541,11 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   .lab-dps { margin-top: 0; }
   .lab-run { align-self: end; }
   .lab-spark { display: none; }
+  /* With no chart to stand in for, the step sits beside the figure. */
+  .lab-dps { position: relative; }
+  .lab-step { position: absolute; right: 0; bottom: 0.25rem; width: 11rem; max-width: 48%; height: auto; margin: 0; text-align: right; white-space: normal; text-shadow: 0 0 0.25rem var(--stage-paper), 0 0 0.25rem var(--stage-paper); }
+  .lab-step b { font-size: 0.8125rem; }
+  .lab-step small { color: var(--stage-ink); }
   .lab-team { --art-height: clamp(11rem, 25vw, 17rem); }
   .lab-tabs [data-slot=tabs-trigger] { padding-inline: 0.875rem; }
   .lab-tabs [data-slot=tabs-trigger]:first-child { margin-left: -0.875rem; }

@@ -139,8 +139,16 @@ export const en: Messages = {
   'cmd.recordingNote': 'This page auto-optimizes rotations on whole seconds.',
   'cmd.recordingLink': 'View 73.29s fixed recording & per-hit error',
   'cmd.computing': 'Computing rotations…',
-  'cmd.bestSoFar': 'Best so far: {dps} DPS',
-  'cmd.progressHint': '{iterations} runs per rotation · {duration}s duration · Click "Cancel" anytime to stop.',
+  'cmd.bestSoFar': 'Best DPS so far',
+  'cmd.stage.initial': 'First pass',
+  'cmd.stage.refine': 'Refining combos and skills',
+  'cmd.stage.observe': 'Checking auras and energy',
+  'cmd.stage.timing': 'Tuning reaction timing',
+  'cmd.stage.adaptive': 'Tuning energy and swaps',
+  'cmd.stage.policy': 'Tuning openers and field time',
+  'cmd.stage.combine': 'Combining the best ideas',
+  'cmd.stage.retest': 'Retesting the finalists',
+  'cmd.stage.sample': 'Building the timeline',
   'cmd.simError': 'Simulation failed. {error}',
 
   // Notices & toasts

@@ -28,6 +28,7 @@ import { CompareBar } from './CompareBar'
 import { ImportDialog } from './ImportDialog'
 import { PanelDetailDialog } from './PanelDetailDialog'
 import { ReportView } from './ReportView'
+import { SimulationBeam } from './SimulationBeam'
 import { SimulationStatus } from './SimulationStatus'
 import { TeamCards } from './TeamCards'
 import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog, SaveTeamDialog } from './TeamDialogs'
@@ -299,6 +300,7 @@ export function CalculatorApp(props: CalculatorProps) {
           onHelp={() => setHelpOpen(true)}
         />
         <main>
+          <SimulationBeam simulation={simulation} elements={members.map((c) => c.element)} />
           <div className="lab-stage">
             <CommandBar
               state={state}
@@ -399,8 +401,6 @@ export function CalculatorApp(props: CalculatorProps) {
             }
             baseline={baseline}
             conditionsKey={conditionsKey}
-            iterations={state.iterations}
-            duration={state.duration}
             findChar={findChar}
           />
 

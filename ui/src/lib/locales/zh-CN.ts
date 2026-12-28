@@ -136,8 +136,16 @@ export const zhCN = {
   'cmd.recordingNote': '本页按整秒自动排轴。',
   'cmd.recordingLink': '查看原片 73.29 秒固定手法与逐击误差',
   'cmd.computing': '正在计算手法…',
-  'cmd.bestSoFar': '当前最高 {dps} DPS',
-  'cmd.progressHint': '每套模拟 {iterations} 次 · 时长 {duration} 秒 · 随时可点「取消模拟」中断。',
+  'cmd.bestSoFar': '当前最高 DPS',
+  'cmd.stage.initial': '首轮评估',
+  'cmd.stage.refine': '连段与技能深化',
+  'cmd.stage.observe': '逐帧诊断元素底与能量缺口',
+  'cmd.stage.timing': '反应与循环时机优化',
+  'cmd.stage.adaptive': '动态补能与切人接球优化',
+  'cmd.stage.policy': '优化起手、增益与站场时间',
+  'cmd.stage.combine': '组合入选策略',
+  'cmd.stage.retest': '独立新种子复测候选手法',
+  'cmd.stage.sample': '生成入选手法逐帧时间轴',
   'cmd.simError': '模拟未完成。{error}',
 
   // Notices & toasts

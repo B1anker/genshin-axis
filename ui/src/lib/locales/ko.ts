@@ -139,8 +139,16 @@ export const ko: Messages = {
   'cmd.recordingNote': '이 페이지는 정수 초 단위로 로테이션을 자동 최적화합니다.',
   'cmd.recordingLink': '원본 영상 73.29초 고정 조작법 및 타격별 오차 보기',
   'cmd.computing': '로테이션 계산 중…',
-  'cmd.bestSoFar': '현재 최고 {dps} DPS',
-  'cmd.progressHint': '조합당 {iterations}회 · {duration}초 · 언제든지 "취소"를 눌러 중단할 수 있습니다.',
+  'cmd.bestSoFar': '현재 최고 DPS',
+  'cmd.stage.initial': '1차 평가',
+  'cmd.stage.refine': '콤보·스킬 심화',
+  'cmd.stage.observe': '원소 부착·에너지 진단',
+  'cmd.stage.timing': '반응·사이클 타이밍 최적화',
+  'cmd.stage.adaptive': '에너지 수급·교대 최적화',
+  'cmd.stage.policy': '시작·버프·필드 시간 최적화',
+  'cmd.stage.combine': '선별 전략 조합',
+  'cmd.stage.retest': '새 시드로 후보 재검증',
+  'cmd.stage.sample': '프레임 타임라인 생성',
   'cmd.simError': '시뮬레이션 실패. {error}',
 
   // Notices & toasts
