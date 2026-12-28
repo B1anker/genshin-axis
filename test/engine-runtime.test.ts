@@ -13,12 +13,7 @@ import { matchesReplay } from '../lib/replay.ts'
 import { createPanelCache, initialPanel } from '../lib/node/panel.ts'
 import { simulate } from '../lib/node/engine.ts'
 import { prepare } from '../lib/config.ts'
-import {
-  hasBaselineEngineMismatch,
-  isLastSimCompatible,
-  makeBaselineSnapshot,
-  simulationVersion,
-} from '../ui/src/lib/results.ts'
+import { isLastSimCompatible, makeBaselineSnapshot, simulationVersion } from '../ui/src/lib/results.ts'
 
 async function withServer(opts: Parameters<typeof startAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
   const server = startAppServer(opts, 0)
@@ -266,21 +261,6 @@ test('stale builds and historical baselines are detected by the client', () => {
   )
   assert.equal(snap.engineId, 'axis')
   assert.equal(snap.buildId, 'abcd1234abcd1234')
-  assert.equal(
-    hasBaselineEngineMismatch(snap, { engineId: 'axis', buildId: 'abcd1234abcd1234', engine: 'renamed label' }),
-    false,
-  )
-  assert.equal(
-    hasBaselineEngineMismatch(snap, { engineId: 'axis', buildId: 'ffff0000ffff0000', engine: snap.engine }),
-    true,
-  )
-  assert.equal(
-    hasBaselineEngineMismatch(snap, { engineId: 'standard', buildId: 'abcd1234abcd1234', engine: 'gcsim' }),
-    true,
-  )
-  // Legacy localStorage baseline without engineId still compares engine string
-  assert.equal(hasBaselineEngineMismatch({ engine: 'gcsim v2.52.1 · 本地充能修正' }, { engine: 'Genshin Axis' }), true)
-
   assert.equal(abilityName('wriothesley', 'Normal 1', 1), '第 1 段')
 
   // Replay verification rejects even a single frame/damage mismatch

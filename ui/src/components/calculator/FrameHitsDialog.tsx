@@ -23,7 +23,7 @@ export function FrameHitsDialog({ open, onOpenChange, frame, hits, selectedHit =
                 key={`${hit.frame}-${hit.index}-${hit.target}-${i}`}
                 hit={hit}
                 names={names}
-                charId={chars?.[hit.index]?.id}
+                char={chars?.[hit.index]}
                 defaultOpen={i === selectedHit}
               />
             ))}

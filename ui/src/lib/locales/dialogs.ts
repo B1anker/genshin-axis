@@ -169,6 +169,8 @@ const zhCN = {
   'bs.particleNote1':
     '微粒默认飞行 100 帧，按 60 帧每秒估算。影响采用角色飞行时间的技能、西风和双雷共鸣。接球时按前后台和当时的充能效率结算。敌人掉球与部分技能有独立延迟。',
   'bs.particleNote2': '玛薇卡使用战意，丝柯克使用蛇之狡谋。技能、装备直接回能按来源结算，不再乘受益者的充能效率。',
+  'bs.rotationSection': '手法搜索',
+  'bs.fightSection': '节奏与能量',
   'bs.enemySection': '敌人属性',
   'bs.enemyPresetLabel': '基础抗性模板',
   'bs.enemyCustom': '自定义',
@@ -312,7 +314,6 @@ const zhCN = {
   // ReportView.tsx - RankingTab
   'rank.missingTrace': '其中 {count} 套领先手法缺少逐帧记录，只用了常规统计。',
   'rank.refinedExtra': '，调整连段与技能后增加 {count} 套',
-  'rank.title': '固定配装下的手法优化',
   'rank.summary1':
     '首轮 {initial} 套{strategy}，再根据元素附着、反应和能量循环比较 {timed} 套。{missing}每套使用同一组随机种子模拟 {iters} 次，每次 {duration} 秒。',
   'rank.adaptiveSummary':
@@ -320,6 +321,7 @@ const zhCN = {
   'rank.policySummary': '排轴器 V2 另比较了 {count} 套起手、增益、站场和收尾策略。',
   'rank.policyImproved': '最高平均 DPS 从 {from} 提高到 {to}。',
   'rank.policyKept': '保留前一阶段的最佳手法。',
+  'rank.howSearched': '手法是怎么找到的',
   'rank.diffHeader': '首轮最佳 → 入选',
   'rank.eCount': 'E 次数',
   'rank.qCount': 'Q 次数',
@@ -328,7 +330,6 @@ const zhCN = {
   'rank.closeWarning': '前两名差距在约两倍合并标准误内，排名可能随抽样改变。',
   'rank.rankingNote': '结果只代表本轮候选。表中列出循环中的队友顺序，开局动作和实际回切以时间轴为准。',
   'rank.danicaNote': '达妮卡的战技次数包含切入时自动触发的护持之志。',
-  'rank.colDriver': '站场角色',
   'rank.colStrategy': '策略',
   'rank.colOrder': '队友顺序',
   'rank.colAvgDps': '平均 DPS',
@@ -345,7 +346,6 @@ const zhCN = {
   'rank.searchDpsHint': '搜索 {dps}',
   'rank.retestNote': '已独立复测的候选排在前面，其余候选仅显示搜索阶段均值。',
   'rank.sampleSeed': '单场种子',
-  'rank.diagSummary': '排轴诊断种子与单场结果',
   'rank.diagFailed': '（诊断失败）',
   'rank.diagNoTrace': '（无完整记录）',
   'rank.diagSample': '时间轴单场 DPS {dps} · 总伤害 {total}',
@@ -538,6 +538,8 @@ const en: Record<keyof typeof zhCN, string> = {
     'Particles default to 100 frames (at 60 fps), affecting skills, Favonius, and Electro resonance that use character travel time. Energy gain uses on/off-field status and ER at catch time.',
   'bs.particleNote2':
     'Mavuika uses Fighting Spirit; Skirk uses Serpent’s Subtlety. Flat energy from skills/gear ignores the recipient’s ER.',
+  'bs.rotationSection': 'Rotation search',
+  'bs.fightSection': 'Timing & energy',
   'bs.enemySection': 'Enemy Stats',
   'bs.enemyPresetLabel': 'Base RES Preset',
   'bs.enemyCustom': 'Custom',
@@ -683,7 +685,6 @@ const en: Record<keyof typeof zhCN, string> = {
   // ReportView.tsx - RankingTab
   'rank.missingTrace': '{count} leading rotation(s) lacked frame traces and used summary stats only. ',
   'rank.refinedExtra': ', plus {count} refined combo/skill variants',
-  'rank.title': 'Rotation Optimization (Fixed Builds)',
   'rank.summary1':
     'Initial pass: {initial} rotation(s){strategy}, then {timed} compared by aura, reactions, and energy. {missing}Each simulated {iters} times ({duration} s) with shared seeds.',
   'rank.adaptiveSummary':
@@ -691,6 +692,7 @@ const en: Record<keyof typeof zhCN, string> = {
   'rank.policySummary': 'Scheduler V2 tested {count} extra opening, buff, driver, and finisher strategies. ',
   'rank.policyImproved': 'Best average DPS improved from {from} to {to}.',
   'rank.policyKept': 'Kept the previous best rotation.',
+  'rank.howSearched': 'How these were found',
   'rank.diffHeader': 'Initial Best → Selected',
   'rank.eCount': 'E Casts',
   'rank.qCount': 'Q Casts',
@@ -700,7 +702,6 @@ const en: Record<keyof typeof zhCN, string> = {
   'rank.rankingNote':
     'Results reflect only this round’s candidates. Listed order is the loop order; see timeline for exact openings.',
   'rank.danicaNote': ' Danica’s skill count includes automatic switch-in casts.',
-  'rank.colDriver': 'Driver',
   'rank.colStrategy': 'Strategy',
   'rank.colOrder': 'Teammate Order',
   'rank.colAvgDps': 'Avg DPS',
@@ -718,7 +719,6 @@ const en: Record<keyof typeof zhCN, string> = {
   'rank.searchDpsHint': 'Search {dps}',
   'rank.retestNote': 'Independently retested candidates appear first; remaining rows show search-stage means.',
   'rank.sampleSeed': 'Sample Seed',
-  'rank.diagSummary': 'Diagnostic seeds & sample results',
   'rank.diagFailed': ' (failed)',
   'rank.diagNoTrace': ' (incomplete trace)',
   'rank.diagSample': 'Timeline sample DPS {dps} · Total DMG {total}',
@@ -909,6 +909,8 @@ const ko: Record<keyof typeof zhCN, string> = {
   'bs.particleNote1':
     '입자는 기본 100프레임(60fps 기준) 비행하며 스킬, 페보니우스, 번개 공명에 적용됩니다. 수급 시점의 온/오프필드와 원충으로 계산됩니다.',
   'bs.particleNote2': '마비카는 전의, 스커크는 뱀의 계략을 사용합니다. 직접 에너지 회복은 원충의 영향을 받지 않습니다.',
+  'bs.rotationSection': '사이클 탐색',
+  'bs.fightSection': '시간과 에너지',
   'bs.enemySection': '적 속성',
   'bs.enemyPresetLabel': '기본 내성 템플릿',
   'bs.enemyCustom': '사용자 지정',
@@ -1052,7 +1054,6 @@ const ko: Record<keyof typeof zhCN, string> = {
   // ReportView.tsx - RankingTab
   'rank.missingTrace': '선두 {count}개 사이클은 프레임 기록이 없어 일반 통계만 사용했습니다. ',
   'rank.refinedExtra': ', 콤보/스킬 조정으로 {count}개 추가',
-  'rank.title': '고정 세팅 사이클 최적화',
   'rank.summary1':
     '1차 {initial}개{strategy}, 이후 원소 부착·반응·에너지로 {timed}개 비교. {missing}각각 {iters}회({duration}초) 동일 시드로 시뮬레이션.',
   'rank.adaptiveSummary':
@@ -1060,6 +1061,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'rank.policySummary': '스케줄러 V2가 {count}개의 오프닝/버프/마무리 전략을 추가로 비교했습니다. ',
   'rank.policyImproved': '최고 평균 DPS가 {from}에서 {to}(으)로 상승했습니다.',
   'rank.policyKept': '이전 단계 최고 사이클을 유지했습니다.',
+  'rank.howSearched': '사이클을 찾은 방법',
   'rank.diffHeader': '1차 최고 → 선택',
   'rank.eCount': 'E 횟수',
   'rank.qCount': 'Q 횟수',
@@ -1068,7 +1070,6 @@ const ko: Record<keyof typeof zhCN, string> = {
   'rank.closeWarning': '1·2위 차이가 표준오차의 약 2배 이내라 샘플링에 따라 변동될 수 있습니다. ',
   'rank.rankingNote': '이번 후보 범위 내 결과이며 실제 오프닝과 교체는 타임라인을 기준으로 합니다.',
   'rank.danicaNote': ' 다니카의 스킬 횟수에는 자동 교체 발동이 포함됩니다.',
-  'rank.colDriver': '온필드',
   'rank.colStrategy': '전략',
   'rank.colOrder': '파티 순서',
   'rank.colAvgDps': '평균 DPS',
@@ -1085,7 +1086,6 @@ const ko: Record<keyof typeof zhCN, string> = {
   'rank.searchDpsHint': '탐색 {dps}',
   'rank.retestNote': '독립 재검증 후보가 상단에 배치되며, 나머지는 탐색 단계 평균입니다.',
   'rank.sampleSeed': '샘플 시드',
-  'rank.diagSummary': '진단 시드 및 단일 결과',
   'rank.diagFailed': ' (진단 실패)',
   'rank.diagNoTrace': ' (기록 불완전)',
   'rank.diagSample': '타임라인 단일 DPS {dps} · 총 피해 {total}',
@@ -1104,7 +1104,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'app.redone': '변경사항을 다시 적용했습니다',
   'app.replacedSlot': '{slot}번 자리를 {name}(으)로 교체했습니다',
   'app.reordered': '파티 순서를 변경했습니다',
-  'app.limit.swirl': '성 확산은 약 6m 병합 반경을 사용합니다. 전투 설정에서 간격을 조정하세요',
+  'app.limit.swirl': '별 확산은 약 6m 병합 반경을 사용합니다. 전투 설정에서 간격을 조정하세요',
 }
 
 const ja: Record<keyof typeof zhCN, string> = {
@@ -1276,6 +1276,8 @@ const ja: Record<keyof typeof zhCN, string> = {
   'bs.particleNote1':
     '粒子は既定100フレーム（60fps）で飛行し、スキル・西風・雷共鳴に反映されます。回収時の出場状況とチャージ効率で計算されます。',
   'bs.particleNote2': 'マーヴィカは戦意、スカークは蛇の狡猾を使用します。固定回復はチャージ効率を受けません。',
+  'bs.rotationSection': 'ローテ探索',
+  'bs.fightSection': '時間とエネルギー',
   'bs.enemySection': '敵ステータス',
   'bs.enemyPresetLabel': '基礎耐性テンプレート',
   'bs.enemyCustom': 'カスタム',
@@ -1420,7 +1422,6 @@ const ja: Record<keyof typeof zhCN, string> = {
   // ReportView.tsx - RankingTab
   'rank.missingTrace': '上位{count}件はフレーム記録がなく通常統計のみ使用しました。',
   'rank.refinedExtra': '、コンボ・スキル調整で{count}件追加',
-  'rank.title': '固定装備でのローテ最適化',
   'rank.summary1':
     '初回{initial}件{strategy}、その後付着・反応・エネルギーで{timed}件を比較。{missing}各{iters}回（{duration}秒）同一シードで計算。',
   'rank.adaptiveSummary':
@@ -1428,6 +1429,7 @@ const ja: Record<keyof typeof zhCN, string> = {
   'rank.policySummary': 'スケジューラV2で{count}件の開始・バフ・締め戦略を追加比較。',
   'rank.policyImproved': '最高平均DPSが {from} から {to} へ向上。',
   'rank.policyKept': '前段階の最良ローテを維持。',
+  'rank.howSearched': '探索の内訳',
   'rank.diffHeader': '初回最良 → 採用',
   'rank.eCount': 'E回数',
   'rank.qCount': 'Q回数',
@@ -1436,7 +1438,6 @@ const ja: Record<keyof typeof zhCN, string> = {
   'rank.closeWarning': '上位2件の差が標準誤差の約2倍以内のため、変動する可能性があります。',
   'rank.rankingNote': '本候補内の結果です。開始動作や交代タイミングはタイムラインを参照してください。',
   'rank.danicaNote': 'ダニーカのスキル回数には交代時自動発動を含みます。',
-  'rank.colDriver': '出場',
   'rank.colStrategy': '方針',
   'rank.colOrder': '編成順',
   'rank.colAvgDps': '平均DPS',
@@ -1453,7 +1454,6 @@ const ja: Record<keyof typeof zhCN, string> = {
   'rank.searchDpsHint': '探索 {dps}',
   'rank.retestNote': '独立再検証済みの候補が上位に並び、残りは探索段階の平均値です。',
   'rank.sampleSeed': 'サンプルシード',
-  'rank.diagSummary': '診断シードと単発結果',
   'rank.diagFailed': '（診断失敗）',
   'rank.diagNoTrace': '（記録不完全）',
   'rank.diagSample': 'タイムライン単発 DPS {dps} · 総ダメージ {total}',

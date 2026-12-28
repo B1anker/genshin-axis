@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MessageKey } from '../locales/zh-CN'
-import { applyLocale, i18n, normalizeLocale, setLocale, translate, type Locale } from './core'
+import { applyLocale, i18n, normalizeLocale, translate, type Locale } from './core'
+import { switchLocale } from './game'
 
 export function useLocale(): [Locale, (next: Locale) => void] {
   const { i18n: instance } = useTranslation(undefined, { i18n })
@@ -9,12 +10,12 @@ export function useLocale(): [Locale, (next: Locale) => void] {
   useEffect(() => {
     applyLocale(locale)
   }, [locale])
-  return [locale, setLocale]
+  return [locale, switchLocale]
 }
 
 export function useT() {
-  const { t } = useTranslation(undefined, { i18n })
-  return (key: string, vars?: Record<string, string | number>): string => t(key, vars)
+  const [locale] = useLocale()
+  return useCallback((key: string, vars?: Record<string, string | number>) => translate(locale, key, vars), [locale])
 }
 
 export function useDocumentTitle(key: MessageKey) {

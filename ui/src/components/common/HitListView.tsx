@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { ArrowDownWideNarrow, ChevronDown, Crosshair, RotateCcw, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useIntro } from '@/components/common/Motion'
+import { Who } from '@/components/common/Themed'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -31,13 +32,13 @@ const reactionName = (r) => {
 export function HitDetailRow({
   hit,
   names,
-  charId,
+  char,
   defaultOpen = false,
   onJumpToFrame = undefined,
 }: {
   hit: any
   names: any
-  charId?: any
+  char?: any
   defaultOpen?: boolean
   onJumpToFrame?: (frame: number, hit: any) => void
 }) {
@@ -52,7 +53,7 @@ export function HitDetailRow({
   const type = hit.tag >= 1 && hit.tag <= 8 ? t(`hit.attack.${hit.tag}`) : ''
   const title = reactions[hit.ability]
     ? localizeReaction(hit.ability, locale)
-    : abilityName(charId, hit.ability, hit.tag)
+    : abilityName(char?.id, hit.ability, hit.tag)
   const ability = type && !title.startsWith(type) && title !== t('hit.elemPrefix') + type ? `${type} · ${title}` : title
 
   const buffCount = useMemo(() => countHitBuffs(hit), [hit])
@@ -139,13 +140,15 @@ export function HitDetailRow({
         onBlur={() => setHovered(false)}
         className={cn(
           'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[0.8125rem] transition-colors',
-          'grid-cols-[4rem_minmax(0,1fr)_2.75rem_auto_1.125rem] md:grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.75rem_4.5rem_6.875rem_1.125rem]',
+          'grid-cols-[4rem_minmax(0,1fr)_2.75rem_auto_1.125rem] md:grid-cols-[3.75rem_9rem_minmax(0,1fr)_5rem_8.5rem_7.5rem_1.125rem]',
           'hover:bg-accent/40',
           open && 'bg-accent/45',
         )}
       >
         <time className="text-xs text-muted-foreground">{time}</time>
-        <span className="hidden md:inline truncate font-medium text-foreground">{names[hit.index]}</span>
+        <span className="hidden min-w-0 md:block">
+          {char ? <Who char={char} className="max-w-full" /> : names[hit.index]}
+        </span>
         <span className="min-w-0 truncate text-xs text-muted-foreground">
           <span className="mr-1.5 font-medium text-foreground md:hidden">{names[hit.index]} ·</span>
           {ability}
@@ -159,7 +162,12 @@ export function HitDetailRow({
           <ElementIcon element={hit.element} className="size-3" />
           {element}
         </span>
-        <span className={cn('hidden md:inline text-xs', hit.reaction ? 'text-primary' : 'text-muted-foreground/60')}>
+        <span
+          className={cn(
+            'hidden md:inline text-xs',
+            hit.reaction ? 'font-semibold text-primary' : 'text-muted-foreground/60',
+          )}
+        >
           {reactionName(hit.reaction)}
         </span>
         <strong className="text-right font-semibold text-foreground">
@@ -303,8 +311,6 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
   return (
     <section className="space-y-4">
-      <p className="text-xs text-muted-foreground">{t('hit.note')}</p>
-
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6 items-end">
         <div className="col-span-2 space-y-1">
           <Label htmlFor="hit-skill-q">{t('hit.filter.search')}</Label>
@@ -498,7 +504,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
       </div>
 
       <div className="rounded-xl border border-border bg-card overflow-visible">
-        <div className="hidden md:grid grid-cols-[4.5rem_5.25rem_minmax(0,1fr)_2.75rem_4.5rem_6.875rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
+        <div className="hidden md:grid grid-cols-[3.75rem_9rem_minmax(0,1fr)_5rem_8.5rem_7.5rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
           <span>{t('hit.col.time')}</span>
           <span>{t('hit.col.char')}</span>
           <span>{t('hit.col.source')}</span>
@@ -513,7 +519,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               key={`${hit.frame}-${hit.index}-${hit.target}-${i}`}
               hit={hit}
               names={names}
-              charId={chars?.[hit.index]?.id}
+              char={chars?.[hit.index]}
               onJumpToFrame={onJumpToFrame}
             />
           ))}

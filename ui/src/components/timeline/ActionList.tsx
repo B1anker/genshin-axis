@@ -26,7 +26,7 @@ export function ActionList({
   const last = Math.ceil(end)
   return (
     <div className="space-y-2 pt-2">
-      <h3 className="text-[0.9375rem] font-semibold">{t('timeline.actions.title')}</h3>
+      <h3 className="lab-title">{t('timeline.actions.title')}</h3>
       <div className="divide-y divide-border/60">
         {turns.map((g, gi) => {
           const c = chars[g.index]

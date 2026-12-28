@@ -148,7 +148,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
 
           <div className="rounded-xl bg-muted/85 px-4 py-3.5">
             <div className="flex items-center">
-              <h3 className="text-[0.9375rem] font-semibold">{t('panel.baseStats')}</h3>
+              <h3 className="lab-title">{t('panel.baseStats')}</h3>
               <span className="ml-auto text-xs text-muted-foreground">
                 {t('panel.baseLabel')} <i className="not-italic text-primary">{t('panel.bonusLabel')}</i>
               </span>
@@ -191,12 +191,12 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
           <p className="text-xs text-muted-foreground">{t('panel.talentNote')}</p>
 
           <div>
-            <h3 className="text-[0.9375rem] font-semibold mb-1">{t('panel.dmgAndSpeed')}</h3>
+            <h3 className="lab-title mb-1">{t('panel.dmgAndSpeed')}</h3>
             {renderFields(dmgFields)}
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-[0.9375rem] font-semibold">{t('panel.sourcesTitle')}</h3>
+            <h3 className="lab-title">{t('panel.sourcesTitle')}</h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
               {t('panel.sourcesNote', { name: members[0].name })}
             </p>

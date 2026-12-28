@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { FillGradient, GraphicsPath } from 'pixi.js'
-import { getLocale, translate } from '@/lib/i18n'
+import { gameText, getLocale, translate } from '@/lib/i18n'
 import { uiScale } from '@/lib/ui-scale'
 import { collapseActions, turnLabel } from '@shared/combat/timeline.ts'
 import { fmt } from '@shared/format.ts'
@@ -787,7 +787,7 @@ export function PixiRotationCanvas({
         const token = (text: string, idx: number) => {
           const tier = tokenTier(text)
           const isBurst = tier === 'burst'
-          const txt = acquireText(text, {
+          const txt = acquireText(gameText(text), {
             family: SANS_FONT,
             size: barFontSize,
             color: textColor,

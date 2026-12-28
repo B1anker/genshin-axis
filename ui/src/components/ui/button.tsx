@@ -54,6 +54,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={asChild ? undefined : type}
         data-slot="button"
+        data-variant={variant ?? 'default'}
         className={cn(buttonVariants({ variant, size, className }))}
         {...props}
       />

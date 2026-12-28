@@ -104,6 +104,20 @@ export function registerLocaleBundle(bundle: Record<Locale, Record<string, strin
   }
 }
 
-export function translate(locale: Locale, key: string, vars?: Record<string, string | number>): string {
-  return i18n.getFixedT(locale)(key, vars)
+type Vars = Record<string, string | number>
+
+let localizeValue: (value: string, locale: Locale) => string = (value) => value
+
+/** Lets ./game translate the names that callers put into a message, without the worker having to load it. */
+export function setValueLocalizer(localize: typeof localizeValue) {
+  localizeValue = localize
+}
+
+export function translate(locale: Locale, key: string, vars?: Vars): string {
+  if (!vars || locale === 'zh-CN') return i18n.getFixedT(locale)(key, vars)
+  const shown = Object.entries(vars).map(([name, value]) => [
+    name,
+    typeof value === 'string' ? localizeValue(value, locale) : value,
+  ])
+  return i18n.getFixedT(locale)(key, Object.fromEntries(shown) as Vars)
 }

@@ -519,7 +519,7 @@ export function CompareView({
 
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
-          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.charTableTitle')}</h3>
+          <h3 className="lab-title">{t('compare.charTableTitle')}</h3>
           <div className="overflow-x-auto">
             <Table className="max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:text-xs">
               <TableHeader>
@@ -563,7 +563,7 @@ export function CompareView({
         </Card>
         {/* Attribution Waterfall Card */}
         <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
-          <h3 className="lab-overview-title text-[1.0625rem]">{t('compare.attrTitle')}</h3>
+          <h3 className="lab-title">{t('compare.attrTitle')}</h3>
 
           {!report.sampleConsistency.hasProfiles ? (
             <Alert variant="warning" className="text-xs">
@@ -604,7 +604,7 @@ export function CompareView({
         </summary>
         <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
           <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
-            <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.actionsTitle')}</h3>
+            <h3 className="lab-title">{t('compare.actionsTitle')}</h3>
             <div className="overflow-x-auto">
               <Table className="max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:text-xs">
                 <TableHeader>
@@ -685,7 +685,7 @@ export function CompareView({
 
           {activeChart && (
             <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-2">
-              <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.curveTitle')}</h3>
+              <h3 className="lab-title">{t('compare.curveTitle')}</h3>
               {activeChart}
             </Card>
           )}

@@ -44,16 +44,6 @@ export function makeBaselineSnapshot(
   return buildCompareSnapshot(result, members, partyLabel, conditionsKey, findChar, { ...extra, label })
 }
 
-export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {
-  if (!baseline || !result) return false
-  if (baseline.engineId && result.engineId) {
-    if (baseline.engineId !== result.engineId) return true
-    if (baseline.buildId && result.buildId && baseline.buildId !== result.buildId) return true
-    return false
-  }
-  return Boolean(baseline.engine && baseline.engine !== result.engine)
-}
-
 /** Only a fresh result for a different team or settings can support a verdict. */
 export function comparisonPhase(reference: { state?: TeamState } | null, state: TeamState, fresh: boolean) {
   if (!reference) return null

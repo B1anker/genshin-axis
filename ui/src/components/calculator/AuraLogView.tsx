@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Avatar } from '@/components/common/GenshinMedia'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -427,18 +428,21 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                     {t('analysis.frame', { frame: h.frame })}
                   </small>
                 </span>
-                <span className="min-w-0">
-                  {name} · {t('analysis.target', { id: h.target })}
-                  <small className="block text-xs text-muted-foreground">
-                    {series ? t('aura.series', { series }) : ''}
-                    {ability}
-                  </small>
-                  {gap != null && (
-                    <small className="block text-xs text-primary">
-                      {t(`aura.scope.${scopeKey}`)} {t('analysis.frame', { frame: gap })}
-                      {dash ? t('aura.duringDash') : ''}
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Avatar char={h.shared ? null : chars[h.index]} className="size-8 shrink-0 text-xs" />
+                  <span className="min-w-0">
+                    <b className="font-semibold">{name}</b> · {t('analysis.target', { id: h.target })}
+                    <small className="block text-xs text-muted-foreground">
+                      {series ? t('aura.series', { series }) : ''}
+                      {ability}
                     </small>
-                  )}
+                    {gap != null && (
+                      <small className="block text-xs text-primary">
+                        {t(`aura.scope.${scopeKey}`)} {t('analysis.frame', { frame: gap })}
+                        {dash ? t('aura.duringDash') : ''}
+                      </small>
+                    )}
+                  </span>
                 </span>
                 <span className="col-span-2 md:col-span-1 min-w-0">
                   {h.aura ? `${auraText(h.aura.before)} → ${auraText(h.aura.after)}` : t('aura.unrecordedAura')}

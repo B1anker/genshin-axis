@@ -794,9 +794,9 @@ export function CharacterEditDialog({
                       })
                     }
                   />
-                  <div className="grid grid-cols-2 items-start gap-3 min-[840px]:grid-cols-[6.75rem_7rem_minmax(0,1fr)] min-[840px]:gap-4">
+                  <div className="grid grid-cols-2 items-start gap-3 min-[840px]:grid-cols-[8.5rem_7rem_minmax(0,1fr)] min-[840px]:gap-4">
                     <div className="space-y-1">
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex items-baseline gap-2 whitespace-nowrap">
                         <Label htmlFor="ed-wl" className="text-xs font-medium text-muted-foreground">
                           {t('edit.weaponLevel')}
                         </Label>

@@ -1,7 +1,6 @@
 import { Alert } from '@/components/ui/alert'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useLocale, useT } from '@/lib/i18n'
-import { hasBaselineEngineMismatch } from '@/lib/results'
 
 /** Caveats to read a finished result with. */
 function useResultNotices(result: any, baseline: any, conditionsKey: string, findChar: (id: string) => any) {
@@ -28,10 +27,6 @@ function useResultNotices(result: any, baseline: any, conditionsKey: string, fin
   }
   if (baseline && baseline.conditions && baseline.conditions !== conditionsKey) {
     msgs.push(t('notice.diffConditions'))
-  }
-  if (hasBaselineEngineMismatch(baseline, result)) {
-    const baseLabel = baseline.engine || baseline.engineId || t('notice.legacyEngine')
-    msgs.push(t('notice.engineMismatch', { base: baseLabel, current: result.engine }))
   }
   return msgs
 }

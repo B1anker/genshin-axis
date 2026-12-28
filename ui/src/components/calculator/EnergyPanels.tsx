@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { ChevronDown, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { nth } from '@/components/common/Motion'
+import { Hint, Who } from '@/components/common/Themed'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -500,8 +501,11 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
       id="energyPanel"
     >
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <h3 className="text-base font-semibold text-foreground">{t('energy.panel.title')}</h3>
-        <span>{t('energy.panel.mode', { mode })}</span>
+        <h3 className="lab-title text-foreground">
+          {t('energy.panel.title')}
+          <Hint label={t('common.details')}>{t('energy.panel.note')}</Hint>
+          <small>{t('energy.panel.mode', { mode })}</small>
+        </h3>
         <span
           className={cn('ml-auto font-medium', warnings.length ? 'text-[var(--warning)]' : 'text-[var(--positive)]')}
         >
@@ -541,10 +545,10 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                 key={c.id}
                 className={cn(
                   c.element,
-                  'grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-border/70 px-2.5 py-2 text-center text-xs',
+                  'lab-row grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-border/70 px-2.5 py-2 text-center text-xs',
                 )}
               >
-                <b className="text-left text-[var(--tone)]">{c.name}</b>
+                <Who char={c} />
                 <span title={resourceName(c.id)}>
                   {amount(q.value)}/{q.max}
                   {q.max > 0 && (
@@ -570,31 +574,19 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground">{t('energy.panel.note')}</p>
       {notes.map((s, i) => (
         <p key={i} className="text-xs text-muted-foreground">
           {s}
         </p>
       ))}
 
-      <div className="flex flex-wrap items-center gap-1.5 pt-2">
+      <div className="lab-segments flex flex-wrap items-center pt-2">
         {[
           ['burst', t('energy.tab.burst')],
           ['produce', t('energy.tab.produce')],
           ['energy', t('energy.tab.energy')],
         ].map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={subTab === id}
-            onClick={() => setSubTab(id)}
-            className={cn(
-              'cursor-pointer rounded-lg px-3 py-1.5 text-[0.8125rem] font-medium transition-colors',
-              subTab === id
-                ? 'bg-[var(--info-soft)] text-primary font-semibold'
-                : 'text-muted-foreground hover:bg-muted',
-            )}
-          >
+          <button key={id} type="button" aria-pressed={subTab === id} onClick={() => setSubTab(id)}>
             {label}
           </button>
         ))}
@@ -660,13 +652,13 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                     key={`${q.frame}-${q.index}-${idx}`}
                     className={cn(
                       c.element,
-                      'grid grid-cols-[3.375rem_4.75rem_1fr] sm:grid-cols-[4rem_6.5rem_1fr] items-baseline gap-2 py-2 text-xs',
+                      'lab-row grid grid-cols-[3.375rem_6.5rem_1fr] sm:grid-cols-[4rem_9rem_1fr] items-center gap-2 py-2 text-xs',
                     )}
                   >
                     <div>
                       <QJumpBtn frame={q.frame} onJump={onJump} />
                     </div>
-                    <b className="text-[var(--tone)]">{c.name}</b>
+                    <Who char={c} className="max-w-full" />
                     <div>
                       <strong className={cn('mr-2.5', q.cast ? 'text-[var(--positive)]' : 'text-[var(--warning)]')}>
                         {q.cast
@@ -674,7 +666,9 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                           : t('energy.burst.skip', { label, reason: reasonOf(q) })}
                       </strong>
                       <span className="text-muted-foreground">
-                        {meter}（{cost}）{q.cast ? ` · ${actual}` : ''}
+                        {meter}
+                        {locale === 'en' || locale === 'ko' ? ` (${cost})` : `（${cost}）`}
+                        {q.cast ? ` · ${actual}` : ''}
                       </span>
                       {q.cast && (
                         <div className="mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1.5 text-muted-foreground">

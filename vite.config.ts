@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
   publicDir: false,
-  plugins: [react(), tailwindcss()],
+  plugins: [react({ jsxImportSource: '@/lib/i18n' }), tailwindcss()],
   worker: {
     format: 'es',
     plugins: () => [
@@ -61,6 +61,8 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/pixi.js')) return 'ui-pixi'
           if (id.includes('node_modules')) return 'ui-vendor'
+          // Loaded with the game text of the chosen language only.
+          if (id.includes('/ui/src/lib/locales/game-phrases')) return
           if (id.includes('/ui/src/components/ui/') || id.includes('/ui/src/lib/')) return 'ui-kit'
           if (id.includes('/ui/src/components/common/') || id.includes('/shared/')) return 'ui-shared'
         },
