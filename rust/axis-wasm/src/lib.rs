@@ -1,4 +1,4 @@
-//! Minimal wasm ABI for the Rust prototype: the JS host allocates the input
+//! Minimal wasm ABI: the JS host allocates the input
 //! buffers, calls `axis_run`, then reads the JSON result out of linear memory.
 #![allow(static_mut_refs)]
 
