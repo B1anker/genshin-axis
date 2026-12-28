@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -25,6 +25,7 @@ import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
 import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
+import { SimulationStatus } from '../ui/src/components/calculator/SimulationStatus.tsx'
 import { StudioArt } from '../ui/src/components/calculator/StudioArt.tsx'
 import { MOTIFS } from '../ui/src/lib/studio-art.ts'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
@@ -1095,4 +1096,22 @@ test('InputNumber and ConstellationSlider render expected controls and starry tr
   assert.match(css, /@keyframes cs-slider-star-drift-c/)
   assert.match(css, /@keyframes cs-slider-burst-spark/)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
+})
+
+test('styles load artwork from files, since the content policy refuses data URLs', () => {
+  for (const name of ['shadcn', 'lab', 'rotation']) {
+    const css = readFileSync(resolve(import.meta.dir, `../ui/src/styles/${name}.css`), 'utf8')
+    assert.ok(!/url\(["']?data:/.test(css), name)
+    for (const [, file] of css.matchAll(/url\(["']?\/([^)"']+)/g)) {
+      assert.ok(existsSync(resolve(import.meta.dir, '../public', file)), file)
+    }
+  }
+})
+
+test('the running simulation announces its progress', () => {
+  const simulation = { status: 'running', progress: { done: 6, total: 24, label: '首轮评估' }, result: null }
+  const html = renderToStaticMarkup(
+    createElement(SimulationStatus, { simulation, iterations: 48, duration: 60 } as any),
+  )
+  assert.match(html, /role="progressbar" aria-label="首轮评估"[^>]*aria-valuenow="25"/)
 })

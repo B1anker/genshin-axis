@@ -83,7 +83,14 @@ export function SimulationStatus({
               <span className="text-xs text-muted-foreground">{(progress.elapsedMs / 1000).toFixed(1)}s</span>
             )}
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+          <div
+            role="progressbar"
+            aria-label={progress?.label || t('cmd.computing')}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+            className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+          >
             <div
               className="h-full rounded-full bg-primary transition-all duration-200"
               style={{ width: `${Math.max(5, percent)}%` }}
