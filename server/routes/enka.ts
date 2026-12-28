@@ -1,4 +1,5 @@
-import type { Route } from '../http.ts'
+import type { ContentfulStatusCode } from 'hono/utils/http-status'
+import { createRoutes, fail } from '../http.ts'
 
 const statusErrors: Record<number, string> = {
   400: 'UID 格式无效，请检查 9–10 位数字 UID。',
@@ -34,24 +35,21 @@ function createEnkaClient() {
 }
 
 /** Import a player's showcase by UID. */
-export function enkaRoutes(): Route[] {
+export function enkaRoutes() {
   const fetchPlayer = createEnkaClient()
-  return [
-    async ({ path, url, respond, clientSignal }) => {
-      if (path !== '/import/enka') return false
-      const uid = (url.searchParams.get('uid') ?? '').trim()
-      if (!/^\d{9,10}$/.test(uid)) return respond(400, { error: '请输入 9–10 位数字 UID。' })
-      const signal = clientSignal()
-      try {
-        respond(200, await fetchPlayer(uid, signal))
-      } catch (e) {
-        if (signal.aborted) return
-        const error =
-          e.name === 'TimeoutError'
-            ? '连接 Enka 超时，请检查网络或改用离线粘贴 JSON。'
-            : e.message || '无法连接 Enka，可改用离线粘贴 JSON。'
-        respond(e.status || 502, { error })
-      }
-    },
-  ]
+  return createRoutes().get('/import/enka', async (c) => {
+    const uid = (c.req.query('uid') ?? '').trim()
+    if (!/^\d{9,10}$/.test(uid)) return fail(c, 400, '请输入 9–10 位数字 UID。')
+    const { signal } = c.req.raw
+    try {
+      return c.json(await fetchPlayer(uid, signal))
+    } catch (e) {
+      if (signal.aborted) throw e
+      const error =
+        e.name === 'TimeoutError'
+          ? '连接 Enka 超时，请检查网络或改用离线粘贴 JSON。'
+          : e.message || '无法连接 Enka，可改用离线粘贴 JSON。'
+      return fail(c, (e.status || 502) as ContentfulStatusCode, error)
+    }
+  })
 }

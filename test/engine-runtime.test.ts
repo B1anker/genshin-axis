@@ -8,7 +8,7 @@ import catalog from '../public/catalog.json' with { type: 'json' }
 import recordingTeam from '../public/recording-team.json' with { type: 'json' }
 import { initial } from '../shared/team/settings.ts'
 import { abilityName } from '../shared/combat/ability-names.ts'
-import { createAppServer } from '../server.ts'
+import { startAppServer } from '../server/app.ts'
 import { matchesReplay } from '../lib/replay.ts'
 import { createPanelCache, initialPanel } from '../lib/node/panel.ts'
 import { simulate } from '../lib/node/engine.ts'
@@ -20,14 +20,12 @@ import {
   simulationVersion,
 } from '../ui/src/lib/results.ts'
 
-async function withServer(opts: Parameters<typeof createAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
-  const server = createAppServer(opts)
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-  const port = (server.address() as any).port
+async function withServer(opts: Parameters<typeof startAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
+  const server = startAppServer(opts, 0)
   try {
-    await fn(`http://127.0.0.1:${port}`)
+    await fn(server.url.origin)
   } finally {
-    await new Promise<void>((resolve) => server.close(() => resolve()))
+    await server.stop()
   }
 }
 
@@ -195,6 +193,28 @@ test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', a
       body: JSON.stringify(state),
     })
     assert.equal(afterAbort.status, 200)
+
+    // A stream holds its slot until it ends, not just until its headers are sent, and leaving frees it.
+    const stream = (body: any, signal?: AbortSignal) =>
+      fetch(`${baseUrl}/simulate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+        body: JSON.stringify(body),
+        signal,
+      })
+    const leave = new AbortController()
+    const running = await Promise.all([stream(slowState, leave.signal), stream(slowState, leave.signal)])
+    assert.deepEqual(
+      running.map((r) => r.status),
+      [200, 200],
+    )
+    assert.equal((await stream(state)).status, 429)
+    leave.abort()
+    await new Promise((r) => setTimeout(r, 150))
+    const next = await stream(state)
+    assert.equal(next.status, 200)
+    assert.match(await next.text(), /event: done/)
+    assert.equal((await stream({ team: [] })).status, 400)
   })
 }, 30000)
 

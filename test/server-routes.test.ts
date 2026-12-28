@@ -1,15 +1,11 @@
 import { afterAll, test } from 'bun:test'
 import assert from 'node:assert/strict'
-import type { AddressInfo } from 'node:net'
-import { createAppServer } from '../server.ts'
+import { startAppServer } from '../server/app.ts'
 import { isWasmOnly, optionsFromFlags } from '../server/options.ts'
 
-const server = createAppServer({ wasmOnly: true })
-await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-const origin = 'http://127.0.0.1:' + (server.address() as AddressInfo).port
-afterAll(() => {
-  server.close()
-})
+const server = startAppServer({ wasmOnly: true }, 0)
+const { origin } = server.url
+afterAll(() => server.stop())
 const get = (path: string, init?: RequestInit) => fetch(origin + path, init)
 
 test('validation files are served from their own folder and scripts download under their page name', async () => {

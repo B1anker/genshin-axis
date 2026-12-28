@@ -9,7 +9,7 @@ import { wasmRuntime } from '../lib/node/wasm.ts'
 import { verifiedRust } from '../scripts/rust-build.ts'
 import { replay } from '../scripts/rust-replay.ts'
 import { bindRust } from '../scripts/rust-validation.ts'
-import { createAppServer } from '../server.ts'
+import { startAppServer } from '../server/app.ts'
 import { createWasmClient } from '../ui/src/engine/wasm-client.ts'
 import { combatRegressions } from './combat-regressions.ts'
 
@@ -69,10 +69,9 @@ test('WASM client starts on demand, shares one worker and recovers from cancella
 
 test('WASM-only server needs no native program, serves verified assets lazily and runs regressions', async () => {
   const root = mkdtempSync(join(tmpdir(), 'axis-rust-browser-'))
-  const server = createAppServer({ engineRoot: root, wasmOnly: true })
+  const server = startAppServer({ engineRoot: root, wasmOnly: true }, 0)
   try {
-    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-    const base = 'http://127.0.0.1:' + (server.address() as any).port
+    const base = server.url.origin
     const copy = (file: string) => copyFileSync(join(engineDir(), file), join(root, file))
     assert.equal((await fetch(base + '/runtime.json')).status, 503)
     copy('rust-wasm.json')
@@ -127,7 +126,7 @@ test('WASM-only server needs no native program, serves verified assets lazily an
     assert.equal(triggers, 8101)
     assert.ok(Math.abs(stats.source_reactions[2].sources.hyperbloom.mean * stats.iterations - triggers) < 1e-8)
   } finally {
-    await new Promise<void>((resolve) => server.close(() => resolve()))
+    await server.stop()
     rmSync(root, { recursive: true, force: true })
   }
 }, 120_000)

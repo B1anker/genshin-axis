@@ -1,29 +1,22 @@
 import { afterAll, spyOn, test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { createServer, type RequestListener, type Server } from 'node:http'
-import { connect, type AddressInfo } from 'node:net'
+import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createAppServer } from '../server.ts'
-import { createExchange, dispatch, requestUrl, type Route } from '../server/http.ts'
+import { createApp, startAppServer } from '../server/app.ts'
 
 const engineRoot = mkdtempSync(join(tmpdir(), 'axis-failures-'))
 const folder = join(engineRoot, 'recordings', 'clip')
 mkdirSync(folder, { recursive: true })
 writeFileSync(join(folder, 'log.json'), '{"hits":[]}')
 
-const open: Server[] = []
-async function listen(server: Server) {
-  open.push(server)
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-  return (server.address() as AddressInfo).port
-}
+const server = startAppServer({ wasmOnly: true, engineRoot }, 0)
+const { port } = server
 afterAll(() => {
-  for (const server of open) server.close()
+  void server.stop()
   rmSync(engineRoot, { recursive: true })
 })
-const port = await listen(createAppServer({ wasmOnly: true, engineRoot }))
 
 /** Send bytes fetch() would refuse to. `leave` hangs up without waiting for an answer. */
 function raw(head: string, { body = '', leave = false } = {}) {
@@ -46,12 +39,8 @@ test('an odd request target gets an answer and leaves the server running', async
   assert.match(await raw('GET // HTTP/1.1'), /^HTTP\/1\.1 404 /)
   assert.match(await raw('GET //example.com/sets.json HTTP/1.1'), /^HTTP\/1\.1 404 /)
   assert.match(await raw('GET /%zz HTTP/1.1'), /^HTTP\/1\.1 404 /)
+  assert.match(await raw('GET * HTTP/1.1'), /^HTTP\/1\.1 400 /)
   assert.equal(await alive(), 200)
-
-  assert.equal(requestUrl('//', '127.0.0.1:1')?.pathname, '//')
-  assert.equal(requestUrl('/a?b=c', '127.0.0.1:1')?.search, '?b=c')
-  assert.equal(requestUrl('*', '127.0.0.1:1'), null)
-  assert.equal(requestUrl('@example.com/', '127.0.0.1:1'), null)
 })
 
 test('leaving while a review is being sent saves nothing and leaves the server running', async () => {
@@ -69,28 +58,18 @@ test('leaving while a review is being sent saves nothing and leaves the server r
   }
 })
 
-test('a failing route answers 500 without its details, or cuts off a response already under way', async () => {
-  const routes: Route[] = [
-    ({ path, res }) => {
-      if (path === '/late') {
-        res.writeHead(200, { 'Content-Length': 10 })
-        res.write('half')
-      }
-      if (path !== '/fine') throw Error('secret path /home/me')
-      return false
-    },
-  ]
-  const listener: RequestListener = (req, res) =>
-    void dispatch(createExchange(req, res, requestUrl(req.url!, 'localhost')!), routes)
-  const base = 'http://127.0.0.1:' + (await listen(createServer(listener)))
+test('a failing route answers 500 without its details', async () => {
+  const app = createApp({ wasmOnly: true, engineRoot })
+  app.get('/broken', () => {
+    throw Error('secret path /home/me')
+  })
   const log = spyOn(console, 'error').mockImplementation(() => {})
   try {
-    const failed = await fetch(base + '/early')
-    assert.equal(failed.status, 500)
-    assert.doesNotMatch(await failed.text(), /secret/)
+    const res = await app.request('/broken', { headers: { host: '127.0.0.1:1' } }, { port: 1 })
+    assert.equal(res.status, 500)
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
+    assert.doesNotMatch(await res.text(), /secret/)
     assert.match(String(log.mock.calls[0]), /secret/)
-    await assert.rejects(fetch(base + '/late').then((r) => r.text()))
-    assert.equal((await fetch(base + '/fine')).status, 404)
   } finally {
     log.mockRestore()
   }
