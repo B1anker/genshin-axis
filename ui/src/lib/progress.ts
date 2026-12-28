@@ -33,3 +33,9 @@ export function stageLabel(progress: Progress, t: ReturnType<typeof useT>): stri
   if (stages.includes(progress?.stage)) return t(`cmd.stage.${progress.stage as Stage}`)
   return progress?.label || t('cmd.computing')
 }
+
+/** One sentence on what that stage does. */
+export function stageHint(progress: Progress, t: ReturnType<typeof useT>): string {
+  if (stages.includes(progress?.stage)) return t(`cmd.stageHint.${progress.stage as Stage}`)
+  return t('cmd.stageHint.other')
+}

@@ -149,6 +149,16 @@ export const ko: Messages = {
   'cmd.stage.combine': '선별 전략 조합',
   'cmd.stage.retest': '새 시드로 후보 재검증',
   'cmd.stage.sample': '프레임 타임라인 생성',
+  'cmd.stageHint.initial': '메인 딜러와 행동 순서를 바꿔 가며 대미지를 비교합니다.',
+  'cmd.stageHint.refine': '앞선 로테이션에 더 긴 콤보와 스킬 연계를 더합니다.',
+  'cmd.stageHint.observe': '앞선 로테이션을 프레임별로 재생해 부착과 에너지의 빈틈을 찾습니다.',
+  'cmd.stageHint.timing': '스킬과 폭발 시점을 미세 조정해 반응을 더 채웁니다.',
+  'cmd.stageHint.adaptive': '제때 교대해 입자를 받아 폭발 에너지를 채웁니다.',
+  'cmd.stageHint.policy': '다른 시작, 버프 순서, 필드 시간을 시험합니다.',
+  'cmd.stageHint.combine': '효과가 있던 변경을 하나의 로테이션으로 합칩니다.',
+  'cmd.stageHint.retest': '새 랜덤 시드로 상위 후보를 다시 비교합니다.',
+  'cmd.stageHint.sample': '선정된 로테이션의 모든 프레임을 기록합니다.',
+  'cmd.stageHint.other': '현재 파티와 전투 설정으로 계산합니다.',
   'cmd.simError': '시뮬레이션 실패. {error}',
 
   // Notices & toasts

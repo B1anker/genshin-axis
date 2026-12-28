@@ -28,7 +28,7 @@ import { CompareBar } from './CompareBar'
 import { ImportDialog } from './ImportDialog'
 import { PanelDetailDialog } from './PanelDetailDialog'
 import { ReportView } from './ReportView'
-import { SimulationBeam } from './SimulationBeam'
+import { SearchTheatre, useCurtain } from './SearchTheatre'
 import { SimulationStatus } from './SimulationStatus'
 import { TeamCards } from './TeamCards'
 import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog, SaveTeamDialog } from './TeamDialogs'
@@ -117,6 +117,7 @@ export function CalculatorApp(props: CalculatorProps) {
       if (baseline) setReportTab('compare')
     },
   })
+  const curtain = useCurtain(simulation)
   const { result, isStale } = simulation
   const freshResult = isStale ? null : result
 
@@ -300,8 +301,7 @@ export function CalculatorApp(props: CalculatorProps) {
           onHelp={() => setHelpOpen(true)}
         />
         <main>
-          <SimulationBeam simulation={simulation} elements={members.map((c) => c.element)} />
-          <div className="lab-stage">
+          <div className={cn('lab-stage', curtain.shown && 'is-covered')}>
             <CommandBar
               state={state}
               simulation={simulation}
@@ -341,6 +341,7 @@ export function CalculatorApp(props: CalculatorProps) {
                 setUpgradeSlot(slot)
               }}
             />
+            <SearchTheatre members={members} {...curtain} />
           </div>
           <section className="lab-details" aria-labelledby="party-title">
             <TeamToolbar

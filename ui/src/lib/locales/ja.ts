@@ -149,6 +149,16 @@ export const ja: Messages = {
   'cmd.stage.combine': '有力案の組み合わせ',
   'cmd.stage.retest': '新シードで候補を再検証',
   'cmd.stage.sample': 'タイムラインを生成',
+  'cmd.stageHint.initial': 'メインアタッカーと行動順を変えながらダメージを比べます。',
+  'cmd.stageHint.refine': '上位のローテに長いコンボとスキルの連携を加えます。',
+  'cmd.stageHint.observe': '上位のローテを1フレームずつ再生し、付着と元素エネルギーの不足を探します。',
+  'cmd.stageHint.timing': 'スキルと爆発のタイミングを微調整し、反応を増やします。',
+  'cmd.stageHint.adaptive': '適切に交代して粒子を拾い、爆発のエネルギーを補います。',
+  'cmd.stageHint.policy': '初動、バフの順番、表に出る時間を変えて試します。',
+  'cmd.stageHint.combine': '効果のあった変更を1つのローテにまとめます。',
+  'cmd.stageHint.retest': '新しい乱数シードで上位の案を比べ直します。',
+  'cmd.stageHint.sample': '選ばれたローテの全フレームを記録します。',
+  'cmd.stageHint.other': '現在の編成と戦闘設定で計算します。',
   'cmd.simError': '計算が未完了です。{error}',
 
   // Notices & toasts

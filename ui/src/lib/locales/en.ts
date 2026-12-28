@@ -149,6 +149,16 @@ export const en: Messages = {
   'cmd.stage.combine': 'Combining the best ideas',
   'cmd.stage.retest': 'Retesting the finalists',
   'cmd.stage.sample': 'Building the timeline',
+  'cmd.stageHint.initial': 'Trying different main damage dealers and action orders, and comparing their damage.',
+  'cmd.stageHint.refine': 'Adding longer combos and skill links to the leading rotations.',
+  'cmd.stageHint.observe': 'Replaying the leaders frame by frame to find gaps in auras and energy.',
+  'cmd.stageHint.timing': 'Shifting skills and bursts slightly so more reactions land.',
+  'cmd.stageHint.adaptive': 'Swapping in to catch particles in time for each burst.',
+  'cmd.stageHint.policy': 'Trying other openers, buff orders and field times.',
+  'cmd.stageHint.combine': 'Putting the changes that worked into one rotation.',
+  'cmd.stageHint.retest': 'Comparing the best few again with new random seeds.',
+  'cmd.stageHint.sample': 'Recording every frame of the winner for the timeline.',
+  'cmd.stageHint.other': 'Calculating with the current team and battle settings.',
   'cmd.simError': 'Simulation failed. {error}',
 
   // Notices & toasts

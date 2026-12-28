@@ -3,7 +3,7 @@ import { Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
-import { stageLabel } from '@/lib/progress'
+import { stageHint, stageLabel } from '@/lib/progress'
 import '@/lib/locales/compare'
 import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
@@ -72,9 +72,20 @@ export function CommandBar({
   return (
     <section className={cn('lab-console', leadElement, running && 'is-running')} aria-label={t('cmd.consoleAria')}>
       <StudioArt element={leadElement} quiet running={running} />
+      {/* Both texts share one place, so the panel keeps its height when they swap. */}
       <div className="lab-console-intro">
-        <p className="lab-headline">{t('cmd.headline')}</p>
-        <p className="lab-lead">{t('cmd.lead', { count: state.iterations })}</p>
+        <div className={cn(running && 'is-away')}>
+          <p className="lab-headline">{t('cmd.headline')}</p>
+          <p className="lab-lead">{t('cmd.lead', { count: state.iterations })}</p>
+        </div>
+        <div className={cn(!running && 'is-away')} aria-live="polite">
+          {running && (
+            <div key={progress?.stage} className="lab-now">
+              <p className="lab-headline">{stageLabel(progress, t)}</p>
+              <p className="lab-lead">{stageHint(progress, t)}</p>
+            </div>
+          )}
+        </div>
       </div>
       <button
         type="button"
@@ -97,19 +108,13 @@ export function CommandBar({
           <span className="lab-step">
             {running && (
               <>
-                <b key={progress?.stage}>{stageLabel(progress, t)}</b>
-                <small aria-hidden="true">
-                  {progress?.total > 0 && `${progress.done} / ${progress.total} · `}
-                  {((progress?.elapsedMs ?? 0) / 1000).toFixed(1)}s
-                </small>
+                {progress?.total > 0 && `${progress.done} / ${progress.total} · `}
+                {((progress?.elapsedMs ?? 0) / 1000).toFixed(1)}s
               </>
             )}
           </span>
         )}
       </button>
-      <p className="sr-only" aria-live="polite">
-        {running && stageLabel(progress, t)}
-      </p>
       <div className="lab-run">
         {running ? (
           <button type="button" className="lab-start" onClick={onCancel}>

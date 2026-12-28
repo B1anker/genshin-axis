@@ -25,7 +25,7 @@ import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
 import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
-import { SimulationBeam } from '../ui/src/components/calculator/SimulationBeam.tsx'
+import { SearchTheatre } from '../ui/src/components/calculator/SearchTheatre.tsx'
 import { setLocale } from '../ui/src/lib/i18n/index.ts'
 import { overallPercent } from '../ui/src/lib/progress.ts'
 import { StudioArt } from '../ui/src/components/calculator/StudioArt.tsx'
@@ -1111,15 +1111,13 @@ test('styles load artwork from files, since the content policy refuses data URLs
 })
 
 test('the running simulation announces its progress in the page language', () => {
-  const simulation = {
-    status: 'running',
-    progress: { stage: 'timing', done: 10, total: 20, label: '反应与循环时机优化' },
-  }
-  const beam = () => renderToStaticMarkup(createElement(SimulationBeam, { simulation, elements: ['cryo'] } as any))
-  assert.match(beam(), /role="progressbar" aria-label="反应与循环时机优化"[^>]*aria-valuenow="49"/)
+  const shown = { stage: 'timing', done: 10, total: 20, label: '反应与循环时机优化' }
+  const members = [{ id: 'ayaka', element: 'cryo' }]
+  const theatre = () => renderToStaticMarkup(createElement(SearchTheatre, { members, shown, finished: false }))
+  assert.match(theatre(), /role="progressbar" aria-label="反应与循环时机优化"[^>]*aria-valuenow="49"/)
   setLocale('en', false)
   try {
-    assert.match(beam(), /aria-label="Tuning reaction timing"/)
+    assert.match(theatre(), /aria-label="Tuning reaction timing"/)
   } finally {
     setLocale('zh-CN', false)
   }

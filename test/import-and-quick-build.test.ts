@@ -294,5 +294,7 @@ test('search emits stage progress events with monotonic done/total and live best
   assert.ok(stages.has('initial'))
   assert.ok(stages.has('sample'))
   assert.ok(events.some((e) => e.bestDps > 0))
+  const trials = events.flatMap((e) => (e.trial ? [e.trial.dps] : []))
+  assert.equal(Math.max(...trials), events.at(-1).bestDps)
   assert.ok(res.best.dps > 0)
 })
