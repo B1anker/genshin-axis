@@ -270,7 +270,6 @@ test('default search and evaluateScript are reproducible without firstSeed, and 
       running: false,
       retesting: false,
       isStale: false,
-      onPin: null,
       onUnpin() {},
       onLoad() {},
       onFixedCompare() {},

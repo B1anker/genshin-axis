@@ -114,6 +114,10 @@ export const ko: Messages = {
   'card.swap': '교체',
 
   // Command bar & simulation
+  'cmd.consoleAria': '시뮬레이션과 전투 설정',
+  'cmd.headline': '이 파티의 최고 대미지 사이클 찾기',
+  'cmd.lead':
+    '캐릭터를 눌러 세팅을 바꾸거나 교체한 뒤 시뮬레이션을 시작하세요. 사이클마다 {count}회 전투를 평균 내어 가장 높은 것을 남깁니다.',
   'cmd.battleSettings': '전투 설정',
   'cmd.battleSettingsTitle': '전투 설정 · Lv.{level} · 대상 {count}개',
   'cmd.target1': '단일',
@@ -180,6 +184,14 @@ export const ko: Messages = {
   'report.searchKept': '초기 최고 로테이션 유지',
   'report.searchCount': '세팅 고정 · {count}개 로테이션',
   'report.reserveGuard': '다니카 보호막 우선',
+  'report.note.compare': '하나 바꾸면 얼마나 차이 나는지',
+  'report.note.overview': '누가 얼마나 넣었는지',
+  'report.note.timeline': '모든 타격을 프레임 단위로',
+  'report.note.energy': '원소폭발이 준비되는 시점',
+  'report.note.hits': '타격별 계산 과정',
+  'report.note.ranking': '시도한 다른 사이클',
+  'report.note.stats': '반응 횟수와 스탯',
+  'report.note.aura': '적에게 부착된 원소',
   'report.tabOverview': '개요',
   'report.tabTimeline': '타임라인',
   'report.tabHits': '피해 상세',

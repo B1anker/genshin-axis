@@ -56,7 +56,7 @@ function VideoEnergyReceipt({ e, r, who }) {
       onOpenChange={setOpen}
       className={cn(
         'border-t border-border',
-        e.favonius && 'bg-[var(--info-soft)] shadow-[inset_3px_0_var(--lab-gold)]',
+        e.favonius && 'bg-[var(--info-soft)] shadow-[inset_3px_0_var(--primary)]',
       )}
     >
       <CollapsibleTrigger className="grid w-full cursor-pointer grid-cols-[1fr_1.3fr_.7fr_12px] md:grid-cols-[.8fr_1.8fr_.8fr_1.2fr_1.2fr_.8fr_14px] items-center gap-2 px-3 py-2.5 text-right text-xs transition-colors hover:bg-primary/5">
@@ -90,7 +90,7 @@ function VideoEnergyReceipt({ e, r, who }) {
           {fixed(r.pre)} → {fixed(r.post)}
         </span>
         <span>
-          <b className={r.delta < 0 ? 'text-[#b14917]' : 'text-primary'}>{energyFmt(r.delta)}</b>
+          <b className={r.delta < 0 ? 'text-[var(--warning)]' : 'text-primary'}>{energyFmt(r.delta)}</b>
           {r.overflow > 0 && (
             <small className="block text-[11px] text-muted-foreground">
               {t('audit.energy.overflow', { amount: fixed(r.overflow) })}
@@ -298,7 +298,7 @@ export function VideoEnergySection({
                 'cursor-pointer rounded-xl border p-3.5 text-left transition-all duration-150 active:scale-[0.99]',
                 pressed
                   ? 'border-primary bg-[var(--info-soft)] text-primary shadow-2xs'
-                  : 'border-border bg-card hover:border-primary/40 hover:bg-muted/40',
+                  : 'border-border bg-white hover:border-primary/40 hover:bg-muted/40',
               )}
             >
               <div className="flex items-baseline gap-1.5">
@@ -310,11 +310,11 @@ export function VideoEnergySection({
               <div className="mt-1 flex items-baseline gap-1.5">
                 <b className="text-[22px] leading-tight">{fixed(w?.value)}</b>
                 <span className="text-muted-foreground">/ {need ?? '—'}</span>
-                <strong className={cn('ml-auto', w?.cast ? 'text-primary' : 'text-[#b14917]')}>{note}</strong>
+                <strong className={cn('ml-auto', w?.cast ? 'text-primary' : 'text-[var(--warning)]')}>{note}</strong>
               </div>
               <span className="my-2 block h-1.5 overflow-hidden rounded-full bg-muted">
                 <i
-                  className={cn('block h-full rounded-full', w?.cast ? 'bg-primary' : 'bg-[#c17235]')}
+                  className={cn('block h-full rounded-full', w?.cast ? 'bg-primary' : 'bg-[var(--warning)]')}
                   style={{ width: `${need && w ? Math.min((w.value / need) * 100, 100) : 0}%` }}
                 />
               </span>
@@ -338,7 +338,7 @@ export function VideoEnergySection({
       </p>
 
       {ledger.warnings.map((w, i) => (
-        <p key={i} className="text-xs font-semibold text-[#b14917]">
+        <p key={i} className="text-xs font-semibold text-[var(--warning)]">
           {w}
         </p>
       ))}
@@ -567,7 +567,7 @@ export function VideoEnergySection({
           </VideoEnergyCollapsible>
         </div>
 
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="rounded-xl border border-border bg-white overflow-hidden">
           <div className="hidden md:grid grid-cols-[.8fr_1.8fr_.8fr_1.2fr_1.2fr_.8fr_14px] gap-2 bg-muted px-3 py-2 text-right text-xs font-medium text-muted-foreground">
             <span className="text-left">{t('audit.energy.colPickupSettle')}</span>
             <span className="text-left">{t('audit.energy.colSource')}</span>

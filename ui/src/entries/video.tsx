@@ -42,7 +42,7 @@ const whoName = (people, id, t) => (people.get(id)?.name ?? id).replace(' (冰�
 const sign = (x) => (x > 0 ? '+' : '')
 const percent = (x) => (x == null ? '—' : sign(x) + x.toFixed(2) + '%')
 const statPct = (v) => (v * 100).toFixed(1) + '%'
-const warnCls = (x) => (Math.abs(x) >= 5 ? 'text-[#b14917] font-semibold' : '')
+const warnCls = (x) => (Math.abs(x) >= 5 ? 'text-[var(--warning)] font-semibold' : '')
 const isBig = (h) => h.status !== 'matched' || Math.abs(h.errorPct) >= 5
 const seconds = (t) => t.toFixed(2) + ' s'
 const shownDmg = (h, t) =>
@@ -169,7 +169,7 @@ function InitialPanelsGrid({ trace, source, people, gear }) {
             [t('audit.video.stat.energy'), fmt(p.energy)],
           ]
           return (
-            <div key={id} className={cn(c.element, 'overflow-hidden rounded-xl border border-border bg-card pb-2')}>
+            <div key={id} className={cn(c.element, 'overflow-hidden rounded-xl border border-border bg-white pb-2')}>
               <strong className="mb-1.5 flex items-center gap-2 bg-[color-mix(in_srgb,var(--pastel),white_42%)] px-3.5 py-2.5 text-sm">
                 <Avatar char={c} />
                 {whoName(people, id, t)}
@@ -243,7 +243,10 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn('border-t border-border', isBig(h) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
+      className={cn(
+        'border-t border-border',
+        isBig(h) && 'bg-[var(--warning-soft)] shadow-[inset_3px_0_var(--warning)]',
+      )}
     >
       <CollapsibleTrigger
         className={cn(
@@ -405,7 +408,7 @@ function VideoApp({ results, catalog }) {
                 <i
                   className={cn(
                     'block h-full rounded-full',
-                    kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-[var(--lab-gold)]',
+                    kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
                   )}
                   style={{ width: `${(100 * v) / max}%` }}
                 />
@@ -732,7 +735,7 @@ function VideoApp({ results, catalog }) {
                   'flex cursor-pointer flex-col items-center justify-between gap-2 rounded-2xl border px-3 py-3 font-semibold transition-all duration-150 sm:flex-row sm:px-4 active:scale-[0.99]',
                   pressed
                     ? 'border-primary bg-[var(--info-soft)] text-primary shadow-2xs'
-                    : 'border-border bg-card hover:border-primary/50 hover:bg-muted/30',
+                    : 'border-border bg-white hover:border-primary/40 hover:bg-muted/30',
                 )}
               >
                 <span className="text-xs sm:text-sm">{teamLabel}</span>

@@ -18,7 +18,7 @@ const range = (s) => fmt(s.p10) + ' – ' + fmt(s.p90)
 
 function DeviationSpan({ dps, actual }) {
   const d = diff(dps, actual)
-  return <span className={Math.abs(d) >= 5 ? 'font-semibold text-[#b14917]' : ''}>{pct(d)}</span>
+  return <span className={Math.abs(d) >= 5 ? 'font-semibold text-[var(--warning)]' : ''}>{pct(d)}</span>
 }
 
 export function IceComparisonSection({ team, batch, energy, policy }) {
@@ -60,7 +60,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
         <i
           className={cn(
             'block h-full rounded-full',
-            kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-[var(--lab-gold)]',
+            kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
           )}
           style={{ width: `${(dps / max) * 100}%` }}
         />
