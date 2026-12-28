@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AuraLogView } from '@/components/calculator/AuraLogView'
 import { EnergyPanelView } from '@/components/calculator/EnergyPanels'
 import { FrameHitsDialog } from '@/components/calculator/FrameHitsDialog'
@@ -32,6 +32,7 @@ import { hitsMatchingEffect, resolveHitEffects } from './hit-effects'
 import { type CritState, timelineHitLabel } from './hits'
 import { useLaneMetrics } from './hooks'
 import { createHoverBus } from './hover-bus'
+import { runningDamage, usePlayback } from './playback'
 import {
   type RowMeta,
   auraTracks,
@@ -77,6 +78,7 @@ export function TimelineView({
 
   const firstHit = useMemo(() => openingHit(sample.hits), [sample.hits])
   const hoverBus = useMemo(() => createHoverBus(), [])
+  const playbackBus = useMemo(() => createHoverBus(), [])
   const [f, setF] = useState(firstHit?.frame ?? 0)
   const [span, setSpan] = useState(() => Math.min(defaultWindow, total))
   const [viewStart, setViewStart] = useState(0)
@@ -179,6 +181,48 @@ export function TimelineView({
   const start = clamp(viewStart, 0, maxStart)
   const end = Math.min(start + effectiveSpan, total)
 
+  const [playedOut, setPlayedOut] = useState(false)
+  const playback = usePlayback({
+    bus: playbackBus,
+    view: { start, span: effectiveSpan, total },
+    // The pointer must keep moving while the panels below catch up.
+    onFrame: (frame) => startTransition(() => setF(frame)),
+    onTurnPage: setViewStart,
+    onEnd(frame) {
+      setF(frame)
+      setPlayedOut(true)
+    },
+    isHidden: () => !dockRef.current?.checkVisibility(),
+  })
+  const { playing } = playback
+  const playhead = playing ? playbackBus : null
+  // The view opens on a notable hit. Until the user moves from there, playing starts at the beginning.
+  const explored = useRef(false)
+  useEffect(() => {
+    playback.stop()
+    explored.current = false
+    setPlayedOut(false)
+  }, [sample])
+  const damageSoFar = useMemo(() => runningDamage(hitFrames, chars.length), [hitFrames, chars.length])
+  // The final totals stay until the pointer moves away from the end.
+  const dealt = playing || (playedOut && f === limit) ? (atFrame(damageSoFar, f) ?? { total: 0, byMember: [] }) : null
+
+  function togglePlay() {
+    if (playing) {
+      setF(playback.stop())
+      return
+    }
+    const from = !explored.current || f >= limit ? 0 : f
+    explored.current = true
+    setHoverFollow(false)
+    // The rows of a single hit would change with every hit that passes.
+    setHitOnly(false)
+    setFocusedRowKey(null)
+    setF(from)
+    if (from < start || from >= end) setViewStart(clamp(Math.round(from - effectiveSpan * 0.04), 0, maxStart))
+    playback.play(from)
+  }
+
   function zoomTo(nextSpan: number) {
     const clampedSpan = clamp(nextSpan, minSpan, total)
     setSpan(clampedSpan)
@@ -227,6 +271,8 @@ export function TimelineView({
       applyFilterCode(jumpRequest.filter)
       if (cabinMode === 'collapsed') setCabinMode('compact')
     }
+    playback.stop()
+    explored.current = true
     setFocusedRowKey(null)
     setF(target)
     setHoverFollow(false)
@@ -266,7 +312,7 @@ export function TimelineView({
   const selectedHit = Math.max(0, latestHits?.indexOf(chosenHit) ?? 0)
   const selectedHitObj = latestHits?.[selectedHit]
   // atFrame also returns the last hit on empty frames. Keep it only for the formula recap.
-  const currentHit = selectedHitObj?.frame === f ? selectedHitObj : null
+  const currentHit = !playing && selectedHitObj?.frame === f ? selectedHitObj : null
 
   // Fixed pixel metrics follow the root font-size so large screens scale the whole timeline.
   const uiK = uiScale()
@@ -441,6 +487,8 @@ export function TimelineView({
 
   function inspectFrame(next: number, focusKey: string | null = null, centerView = false) {
     const clamped = clamp(Math.round(next), 0, limit)
+    playback.stop()
+    explored.current = true
     setF(clamped)
     setFocusedRowKey(focusKey)
     if (centerView || clamped < start || clamped >= end) {
@@ -520,6 +568,8 @@ export function TimelineView({
 
   const currentAction = useMemo(() => actions.findLast((a: any) => a.frame <= f), [actions, f])
   const activeIndex = available ? atFrame(trace.active, f) : currentAction?.index
+  // The lane chart is slow to redraw. While the playhead covers the pointer, it only needs to know whose turn it is.
+  const laneFrame = playing ? (groups.find((g) => g.start <= f && f < g.end)?.start ?? 0) : f
 
   const activeEffects = useMemo(
     () => groupActiveEffects(activeTracks, f, focusedRowKey),
@@ -634,7 +684,7 @@ export function TimelineView({
         selectHit(nextHitFrame.data[0])
       } else if (e.key === ' ' && e.target === e.currentTarget) {
         e.preventDefault()
-        toggleFollow()
+        togglePlay()
       }
     },
   }
@@ -650,6 +700,7 @@ export function TimelineView({
           <div
             {...keyboardInteraction}
             aria-label={t('timeline.aria')}
+            data-playing={playing || undefined}
             className="timeline-dock-shell focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <TimelineToolbar
@@ -663,6 +714,10 @@ export function TimelineView({
               skippedBurst={firstSkippedQ && { frame: firstSkippedQ.frame, name: chars[firstSkippedQ.index]?.name }}
               hoverFollow={hoverFollow}
               showSeals={seals.length > 0}
+              playing={playing}
+              speed={playback.speed}
+              onTogglePlay={togglePlay}
+              onSpeed={playback.setSpeed}
               onZoom={zoomTo}
               onPan={pan}
               onInspectFrame={(frame) => inspectFrame(frame)}
@@ -681,7 +736,14 @@ export function TimelineView({
                 style={{ height: `${FX_RULER_H * uiK}px` }}
                 className="relative flex items-end justify-between border-r border-border/60 px-2.5 pb-1.5 text-[0.6875rem] text-muted-foreground shadow-[inset_0_-0.0625rem_0_var(--track-rule)]"
               >
-                {activeSeal ? (
+                {dealt ? (
+                  <span className="flex min-w-0 flex-col gap-1 leading-none">
+                    <span className="truncate">{t('timeline.dealtSoFar')}</span>
+                    <strong className="text-[0.9375rem] font-bold leading-none tabular-nums text-foreground">
+                      {fmt(dealt.total)}
+                    </strong>
+                  </span>
+                ) : activeSeal ? (
                   <SealStatus
                     seal={activeSeal}
                     count={activeSealByChar.size}
@@ -695,7 +757,7 @@ export function TimelineView({
                     {t('timeline.header.title')}
                   </span>
                 )}
-                {!activeSeal && (
+                {!activeSeal && !dealt && (
                   <span className="hidden text-[0.65625rem] opacity-75 lg:inline">
                     {t('timeline.header.filterHint')}
                   </span>
@@ -707,6 +769,7 @@ export function TimelineView({
                 span={effectiveSpan}
                 f={f}
                 hoverBus={hoverBus}
+                playhead={playhead}
                 onViewportChange={updateViewport}
                 onInspectFrame={(frame) => inspectFrame(frame)}
                 onCenterFrame={() => setViewStart(clamp(Math.round(f - effectiveSpan / 2), 0, maxStart))}
@@ -742,6 +805,7 @@ export function TimelineView({
                     <MemberLabel
                       char={c}
                       share={shares[c.id]}
+                      damage={dealt ? (dealt.byMember[i] ?? 0) : undefined}
                       seal={activeSeal}
                       selfSealed={selfSeal}
                       meter={sealMeterAtF}
@@ -776,7 +840,10 @@ export function TimelineView({
                 total={total}
                 start={start}
                 span={effectiveSpan}
-                f={f}
+                f={laneFrame}
+                playhead={playhead}
+                speed={playback.speed}
+                peakDamage={peakHit?.damage}
                 selectedHit={selectedHit}
                 latestHits={currentHit ? latestHits : undefined}
                 hoverFollow={hoverFollow}
@@ -862,6 +929,7 @@ export function TimelineView({
                   hoveredRowKey={hoveredRowKey}
                   matchedRowKeys={matchedRowKeys}
                   hoverBus={hoverBus}
+                  playhead={playhead}
                   onHoverRowChange={setHoveredRowKey}
                   onViewportChange={updateViewport}
                   onInspectFrame={(frame, key) => inspectFrame(frame, key ?? null)}
@@ -958,6 +1026,7 @@ export function TimelineView({
                         hoveredRowKey={hoveredRowKey}
                         matchedRowKeys={matchedRowKeys}
                         hoverBus={hoverBus}
+                        playhead={playhead}
                         onHoverRowChange={setHoveredRowKey}
                         onViewportChange={updateViewport}
                         onInspectFrame={(frame, key) => inspectFrame(frame, key ?? null)}

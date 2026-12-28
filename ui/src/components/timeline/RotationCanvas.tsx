@@ -6,12 +6,14 @@ import { collapseActions, turnLabel } from '@shared/combat/timeline.ts'
 import { fmt } from '@shared/format.ts'
 import { frostGlint, frostIce } from './FrostSealFrame'
 import { CrosshairLine, TimelineTooltip, type TooltipState } from './CanvasOverlays'
+import { PlaybackLayer, PlayheadLine } from './PlaybackLayer'
 import { clamp, clock } from './format'
 import { SEAL_STAR_RADIUS, drawFrostPrism, frostLayout } from './frost'
 import { type CritState, hitStyle, layoutHitRows, pickHit, reactionPaths, stackHitRow, timelineHitLabel } from './hits'
 import { useDarkClass, useTimelineWheel } from './hooks'
 import type { HoverBus } from './hover-bus'
 import { SANS_FONT, fxColorOf, mixColor, paletteOf } from './palette'
+import { hitFlashes } from './playback'
 import { panViewport, tickStepSeconds } from './viewport'
 import '@/lib/locales/analysis'
 
@@ -152,6 +154,9 @@ export function PixiRotationCanvas({
   seals = [],
   sealSeries = null,
   hoverBus = null,
+  playhead = null,
+  speed = 1,
+  peakDamage = 0,
   onViewportChange,
   onInspectFrame,
   onSelectHit,
@@ -183,6 +188,11 @@ export function PixiRotationCanvas({
   seals?: { start: number; end: number; source?: number | null; recipient?: number | null; label?: string }[]
   sealSeries?: { frame: number; data: { progress: number; total: number } }[] | null
   hoverBus?: HoverBus | null
+  /** Set during playback. It then draws the pointer, and `f` only says whose turn it is. */
+  playhead?: HoverBus | null
+  speed?: number
+  /** The biggest hit of the fight, which flashes the brightest. */
+  peakDamage?: number
   onViewportChange: (nextStart: number, nextSpan?: number) => void
   onInspectFrame: (frame: number, focusKey?: string | null) => void
   onSelectHit: (frame: number, hit: any, via?: 'hover' | 'overflow') => void
@@ -609,7 +619,7 @@ export function PixiRotationCanvas({
 
     // Playhead horizontal badge box calculated early so ruler labels don't collide
     const rulerFontSize = clamp(Math.round(width * 0.0135), 11 * k, 17 * k)
-    const inView = f >= start && f <= end
+    const inView = !playhead && f >= start && f <= end
     const needleX = ((f - start) / span) * width
     const badgeStr = inView
       ? `${(f / 60).toFixed(2)} s`
@@ -1110,7 +1120,18 @@ export function PixiRotationCanvas({
     visibleSeals,
     dark,
     uiK,
+    playhead,
   ])
+
+  const flashes = useMemo(
+    () => (playhead ? hitFlashes(visibleHits, peakDamage, 72 * uiK) : []),
+    [playhead, visibleHits, peakDamage, uiK],
+  )
+  const playedTurn = playhead ? groups.find((g) => g.start <= f && f < g.end) : null
+  const playedLane = playedTurn && {
+    top: resolvedRowBottoms[playedTurn.index],
+    ...laneBarMetrics(resolvedRowBottoms[playedTurn.index + 1] - resolvedRowBottoms[playedTurn.index]),
+  }
 
   function hitTest(localX: number, localY: number): HoverTarget | null {
     if (width <= 0) return null
@@ -1490,6 +1511,26 @@ export function PixiRotationCanvas({
       }}
     >
       <CrosshairLine hoverBus={hoverBus} start={start} span={span} />
+      <PlayheadLine playhead={playhead} start={start} span={span} />
+      <PlaybackLayer
+        playhead={playhead}
+        start={start}
+        span={span}
+        width={width}
+        height={totalHeight}
+        speed={speed}
+        flashes={flashes}
+        turn={
+          playedTurn && {
+            start: playedTurn.start,
+            end: playedTurn.end,
+            element: chars[playedTurn.index]?.element,
+            y: playedLane.top + playedLane.barOffsetY,
+            h: playedLane.barH,
+          }
+        }
+        chars={chars}
+      />
       <TimelineTooltip tooltip={dragging ? null : tooltip} />
     </div>
   )

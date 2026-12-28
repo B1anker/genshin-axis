@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { getLocale, translate } from '@/lib/i18n'
 import { uiScale } from '@/lib/ui-scale'
 import { CrosshairLine, TimelineTooltip, type TooltipState } from './CanvasOverlays'
+import { PlayheadLine } from './PlaybackLayer'
 import { clamp, clock } from './format'
 import { useDarkClass, useTimelineWheel } from './hooks'
 import type { HoverBus } from './hover-bus'
@@ -38,6 +39,7 @@ export function PixiEffectsCanvas({
   hoveredRowKey = null,
   matchedRowKeys = null,
   hoverBus = null,
+  playhead = null,
   onHoverRowChange,
   onWidthChange,
   onViewportChange,
@@ -63,6 +65,8 @@ export function PixiEffectsCanvas({
   hoveredRowKey?: string | null
   matchedRowKeys?: Set<string> | null
   hoverBus?: HoverBus | null
+  /** Set during playback, when it draws the pointer. */
+  playhead?: HoverBus | null
   onHoverRowChange?: (rowKey: string | null) => void
   onWidthChange?: (w: number) => void
   onViewportChange: (nextStart: number, nextSpan?: number) => void
@@ -282,7 +286,7 @@ export function PixiEffectsCanvas({
     }
 
     ctx.globalAlpha = 1
-    if (f >= start && f <= end) {
+    if (!playhead && f >= start && f <= end) {
       const nx = ((f - start) / span) * width
       ctx.strokeStyle = pointerColor
       ctx.globalAlpha = 0.95
@@ -308,6 +312,7 @@ export function PixiEffectsCanvas({
     focusedRowKey,
     matchedRowKeys,
     dark,
+    playhead,
   ])
 
   function hitTestFx(localX: number, localY: number): EffectHover | null {
@@ -472,6 +477,7 @@ export function PixiEffectsCanvas({
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
       <CrosshairLine hoverBus={hoverBus} start={start} span={span} />
+      <PlayheadLine playhead={playhead} start={start} span={span} />
       <TimelineTooltip tooltip={dragging ? null : tooltip} />
     </div>
   )

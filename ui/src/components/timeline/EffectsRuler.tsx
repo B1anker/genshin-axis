@@ -16,6 +16,7 @@ export function PixiEffectsRuler({
   span,
   f,
   hoverBus = null,
+  playhead = null,
   onViewportChange,
   onInspectFrame,
   onCenterFrame,
@@ -25,6 +26,8 @@ export function PixiEffectsRuler({
   span: number
   f: number
   hoverBus?: HoverBus | null
+  /** Set during playback. It then moves the pointer instead of `f`. */
+  playhead?: HoverBus | null
   onViewportChange: (nextStart: number, nextSpan?: number) => void
   onInspectFrame: (frame: number) => void
   onCenterFrame?: () => void
@@ -80,7 +83,7 @@ export function PixiEffectsRuler({
     return hoverBus.subscribe(sync)
   }, [hoverBus, start, span, f])
 
-  useEffect(() => {
+  function draw(f: number) {
     const canvas = canvasRef.current
     if (!canvas || width <= 0) return
     const k = uiScale()
@@ -204,7 +207,19 @@ export function PixiEffectsRuler({
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText(badgeStr, badgeCenterX, badgeY + badgeH / 2 + 0.5)
-  }, [width, start, end, span, f, dark])
+  }
+  const drawRef = useRef(draw)
+  drawRef.current = draw
+  useEffect(() => {
+    drawRef.current(playhead?.getFrame() ?? f)
+  }, [width, start, end, span, f, dark, playhead])
+  useEffect(
+    () =>
+      playhead?.subscribe((frame) => {
+        if (frame != null) drawRef.current(frame)
+      }),
+    [playhead],
+  )
 
   function hitNeedle(localX: number): { offscreen: boolean } | null {
     if (width <= 0) return null

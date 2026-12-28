@@ -3,6 +3,7 @@ import { ElementIcon } from '@/components/calculator/PartyArt'
 import { Avatar, compactName } from '@/components/common/GenshinMedia'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+import { fmt } from '@shared/format.ts'
 import { FrostSealFrame } from './FrostSealFrame'
 import { HintTooltip } from './HintTooltip'
 import { clock } from './format'
@@ -12,6 +13,7 @@ import '@/lib/locales/analysis'
 export function MemberLabel({
   char,
   share,
+  damage,
   seal,
   selfSealed,
   meter,
@@ -20,6 +22,8 @@ export function MemberLabel({
 }: {
   char: any
   share?: number
+  /** Damage dealt so far, in place of the share during playback. */
+  damage?: number
   seal: any
   selfSealed: boolean
   meter: { progress: number; total: number } | null
@@ -75,7 +79,7 @@ export function MemberLabel({
             </strong>
             <span className="rotation-share">
               <ElementIcon element={char.element} className="rotation-element" />
-              {share != null && `${share.toFixed(1)}%`}
+              {damage != null ? fmt(damage) : share != null && `${share.toFixed(1)}%`}
             </span>
           </div>
           {seal && <Snowflake aria-hidden="true" className="rotation-snow" strokeWidth={1.6} />}
