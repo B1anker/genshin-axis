@@ -23,21 +23,22 @@ import {
 } from './recording/combat.ts'
 import { attacksTsv, explain, fit, script, skillsTsv } from './recording/fit.ts'
 import { type Cast, castsTsv, fieldTsv, readHud } from './recording/hud.ts'
+import { resolveRecordingPython } from './recording/python.ts'
 import { engine } from './recording/replay.ts'
 
 const CHAR_ELEMENT = new Map<string, string>(catalog.characters.map((c) => [c.id, c.element.toLowerCase()]))
 const CHAR_NAME = new Map<string, string>(catalog.characters.map((c) => [c.id, c.name]))
 
 async function extractVision(video: string, outJson: string, extraArgs: string[]) {
-  const local = join(engineDir(), 'ocr', 'bin', 'python')
-  const python = process.env.PYTHON || (existsSync(local) ? local : 'python3')
+  const python = resolveRecordingPython()
   const scriptPath = fileURLToPath(new URL('./recording/combat_vision.py', import.meta.url))
   const child = Bun.spawn([python, scriptPath, video, '--out', outJson, ...extraArgs], {
     stdout: 'inherit',
     stderr: 'inherit',
   })
   const code = await child.exited
-  if (code) throw Error('画面识别失败。请先按 docs/recording-combat.md 安装 .engine/ocr Python 依赖')
+  if (code)
+    throw Error('画面识别失败。请先运行 bun run setup:ocr 安装录像识别 Python 依赖（详见 docs/recording-combat.md）')
 }
 
 async function main() {
