@@ -21,6 +21,8 @@ import {
   constellationMotionEnergy,
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
+import { TeamMechanics } from '../ui/src/components/calculator/TeamMechanics.tsx'
+import { TeamToolbar } from '../ui/src/components/calculator/TeamToolbar.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { CommandBar } from '../ui/src/components/calculator/CommandBar.tsx'
 import { UpgradeComparePanel } from '../ui/src/components/calculator/UpgradeComparePanel.tsx'
@@ -86,15 +88,15 @@ function teamCards(state: ReturnType<typeof initial>, panelsExpanded = false) {
   )
 }
 
-test('the lineup shows equipment, initial panels and swap controls directly on the four cards', () => {
+test('the lineup keeps build, swap and a named menu on each card and reveals panels on request', () => {
   const html = teamCards(initial(catalog, '冰神双冰双雷'))
   assert.deepEqual(
     attributes(html, 'button[aria-label^="编辑"]', 'aria-label'),
     party.map((c) => '编辑' + c.name + '配装'),
   )
   assert.deepEqual(
-    attributes(html, 'button[aria-label^="查看"]', 'aria-label'),
-    party.map((c) => '查看' + c.name + '初始面板'),
+    attributes(html, '.lab-team-actions button[aria-haspopup="menu"]', 'aria-label'),
+    party.map((c) => c.name + '的更多操作'),
   )
   assert.deepEqual(
     attributes(html, 'button[aria-label^="替换"]', 'aria-label'),
@@ -105,20 +107,70 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
   assert.equal(html.match(/data-element="electro"/g)?.length, 2)
   assert.ok(!html.includes('/lab-'))
   // Compact by default even when panel data is ready, so results stay above the fold
-  assert.ok(html.includes('查看初始面板'))
+  assert.equal(attributes(html, '.lab-team-actions button', 'type').length, party.length * 3)
+  assert.doesNotMatch(html, />查看初始面板<|>向左移动站位</)
+  assert.ok(
+    attributes(html, '.lab-member-more', 'title').every(
+      (title) => title.includes('查看初始面板') && title.includes('向左移动站位'),
+    ),
+  )
   assert.ok(!html.includes('lab-stats-grid'))
   assert.ok(!html.includes('min-h-[7.75rem]'))
 
   const expanded = teamCards(initial(catalog, '冰神双冰双雷'), true)
+  assert.deepEqual(
+    attributes(expanded, 'button.lab-stats', 'aria-label'),
+    party.map((c) => '查看' + c.name + '初始面板'),
+  )
   assert.ok(expanded.includes('lab-stats-grid'))
   assert.ok(expanded.includes('min-h-[7.75rem]'))
+})
+
+test('team options start folded while multi-target reaction warnings stay visible', () => {
+  const tools = (expanded: boolean) =>
+    renderToStaticMarkup(
+      createElement(TeamToolbar, {
+        expanded,
+        starts: [false, false, false, false],
+        canUndo: false,
+        panelsExpanded: false,
+        onToggle() {},
+        onTier() {},
+        onEmpty() {},
+        onTogglePanels() {},
+        onUndo() {},
+        onSave() {},
+      }),
+    )
+  assert.deepEqual(attributes(tools(false), 'button[aria-controls=party-options]', 'aria-expanded'), ['false'])
+  assert.equal(attributes(tools(false), '#party-options[hidden]', 'id').length, 1)
+  const opened = tools(true)
+  assert.deepEqual(attributes(opened, 'button[aria-controls=party-options]', 'aria-expanded'), ['true'])
+  assert.equal(attributes(opened, '#party-options[hidden]', 'id').length, 0)
+  assert.match(opened, /统一练度档位[\s\S]*零能量开局/)
+  const state = initial(catalog, '冰神双冰双雷')
+  const members = [...party.slice(0, 3), character('kaedeharakazuha')]
+  const mechanics = (expanded: boolean, enemyCount: number) =>
+    renderToStaticMarkup(
+      createElement(TeamMechanics, {
+        team: state.team,
+        members,
+        enemyCount,
+        best: null,
+        expanded,
+      }),
+    )
+  assert.equal(mechanics(false, 1), '')
+  assert.match(mechanics(true, 1), /双冰/)
+  assert.match(mechanics(false, 2), /role="alert"/)
+  assert.doesNotMatch(mechanics(false, 2), /双冰/)
 })
 
 function commandBar(phase: ReturnType<typeof comparisonPhase>, status: 'idle' | 'running' = 'idle', retesting = false) {
   return renderToStaticMarkup(
     createElement(CommandBar, {
       state: initial(catalog, '冰神双冰双雷'),
-      simulation: { members: party, result: null, status, retesting, isStale: false },
+      simulation: { members: party, result: null, progress: null, status, retesting, isStale: false },
       leadElement: party[0].element,
       phase,
       findChar: character,
@@ -242,22 +294,32 @@ test('ReportView opens on Overview and keeps both comparison tools in the report
       setTab() {},
     }),
   )
-  assert.match(overviewHtml, /role="tab"[^>]*><span>总览<\/span>/)
-  assert.match(overviewHtml, /role="tab"[^>]*><span>时间轴<\/span>/)
-  assert.match(overviewHtml, /role="tab"[^>]*><span>充能<\/span>/)
-  assert.match(overviewHtml, /role="tab"[^>]*><span>伤害明细<\/span>/)
-  assert.deepEqual(attributes(overviewHtml, '[role=tab]', 'aria-selected'), [
-    'true',
-    'false',
-    'false',
-    'false',
-    'false',
-    'false',
-  ])
+  assert.deepEqual(attributes(overviewHtml, '[role=tab]', 'aria-selected'), ['true', 'false', 'false'])
+  assert.match(overviewHtml, /更多分析/)
+  assert.match(overviewHtml, /lab-timeline-link[\s\S]*时间轴/)
+  assert.match(overviewHtml, /<details class="lab-fold"><summary>[\s\S]*排轴详情/)
+  assert.doesNotMatch(overviewHtml, /伤害明细|每一击落在哪一帧|爆发什么时候能放/)
+  const statsHtml = renderToStaticMarkup(
+    createElement(ReportView, { data: sampleData, chars: party, baseline: null, tab: 'stats', setTab() {} }),
+  )
+  assert.deepEqual(attributes(statsHtml, '[role=tab]', 'aria-selected'), ['false', 'false', 'false', 'true'])
+  assert.match(statsHtml, /统计/)
+  const unavailableHtml = renderToStaticMarkup(
+    createElement(ReportView, {
+      data: { ...sampleData, sample: { ...sampleData.sample, trace: { warning: 'no trace' } } },
+      chars: party,
+      baseline: null,
+      tab: 'energy',
+      setTab() {},
+    }),
+  )
+  assert.deepEqual(attributes(unavailableHtml, '[role=tab]', 'aria-selected'), ['true', 'false', 'false'])
   assert.ok(overviewHtml.indexOf('总览') < overviewHtml.indexOf('方案对比'))
   assert.match(overviewHtml, /命座与武器/)
   assert.doesNotMatch(overviewHtml, /设为对照组|锁定为基准|差距来源拆解/)
   assert.match(overviewHtml, /lab-overview-card/)
+  assert.match(overviewHtml, /伤害走势[\s\S]*lab-chart-frame[\s\S]*队伍平均 DPS/)
+  assert.doesNotMatch(overviewHtml, /lab-overview-dps/)
   assert.match(overviewHtml, /lab-chart-frame/)
   assert.match(overviewHtml, /cryo lab-chart-frame/)
   assert.match(overviewHtml, /lab-share-fill/)
@@ -305,6 +367,10 @@ test('ReportView opens on Overview and keeps both comparison tools in the report
   assert.match(upgradesHtml, /命座、专武与精炼收益/)
   assert.match(upgradesHtml, /当前配装/)
   assert.match(upgradesHtml, /开始对比/)
+  assert.match(
+    upgradesHtml,
+    /<details class="lab-fold[^"]*"><summary>[\s\S]*自选武器与模拟设置[\s\S]*出招顺序[\s\S]*双暴[\s\S]*<\/details>[\s\S]*开始对比/,
+  )
   assert.doesNotMatch(upgradesHtml, /role="dialog"|同轴快比/)
   assert.equal(attributes(upgradesHtml, 'button[aria-pressed]', 'aria-pressed')[1], 'true')
 
@@ -371,10 +437,10 @@ test('the cards follow team order when reordering or switching lineups', () => {
       attributes(html, 'img.face', 'src'),
       state.team.map((c) => `/icons/characters/${character(c.id).icon}.png`),
     )
-    assert.deepEqual(attributes(html, 'button[aria-label^="将"][disabled]', 'aria-label'), [
-      '将' + character(state.team[0].id).name + '左移',
-      '将' + character(state.team[3].id).name + '右移',
-    ])
+    assert.deepEqual(
+      attributes(html, 'button.lab-member-more', 'aria-label'),
+      state.team.map((c) => character(c.id).name + '的更多操作'),
+    )
   }
 })
 
@@ -1188,5 +1254,9 @@ test('the running simulation announces its progress', () => {
   const html = renderToStaticMarkup(
     createElement(SimulationStatus, { simulation, iterations: 48, duration: 60 } as any),
   )
+  assert.match(commandBar(null, 'running'), /role="progressbar"/)
+  assert.doesNotMatch(commandBar('pending', 'running'), /role="progressbar"/)
+  const quiet = renderToStaticMarkup(createElement(SimulationStatus, { simulation, showProgress: false } as any))
+  assert.doesNotMatch(quiet, /role="progressbar"/)
   assert.match(html, /role="progressbar" aria-label="首轮评估"[^>]*aria-valuenow="25"/)
 })

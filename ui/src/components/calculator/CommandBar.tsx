@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Play, Settings, Square } from 'lucide-react'
+import { ArrowDown, Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
@@ -11,6 +11,7 @@ import { enablesStellarConduct } from '@shared/team/mechanics.ts'
 import type { TeamState } from '@shared/team/settings.ts'
 import { EndComparisonButton } from './CompareBar'
 import { DpsAreaChart, dominantDamageElement } from './ReportView'
+import { SimulationProgress } from './SimulationStatus'
 import { StudioArt } from './StudioArt'
 
 function DpsDiff({ diff }: { diff: number }) {
@@ -38,7 +39,7 @@ export function CommandBar({
   onCancel,
 }: {
   state: TeamState
-  simulation: Pick<Simulation, 'result' | 'members' | 'status' | 'isStale' | 'retesting'>
+  simulation: Pick<Simulation, 'result' | 'members' | 'status' | 'isStale' | 'retesting' | 'progress'>
   /** Element of the first member, which colours the panel. */
   leadElement: string
   phase: ReturnType<typeof comparisonPhase>
@@ -85,20 +86,31 @@ export function CommandBar({
             <EndComparisonButton disabled={status === 'running' || simulation.retesting} onClick={onEndComparison} />
           )}
         </div>
-        <p className="lab-lead">
-          {hasBaseline
-            ? t(unchanged ? 'cmd.compareUnchanged' : 'cmd.compareLead')
-            : t('cmd.lead', { count: state.iterations })}
-        </p>
+        {status !== 'running' && (
+          <p className="lab-lead">
+            {hasBaseline
+              ? t(unchanged ? 'cmd.compareUnchanged' : 'cmd.compareLead')
+              : t(isStale ? 'cmd.staleHint' : 'cmd.lead')}
+          </p>
+        )}
       </div>
-      <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onReport}>
-        <span className="lab-dps-label">
-          {t(isStale ? 'cmd.lastDps' : optimized ? 'cmd.optimizedDps' : 'cmd.avgDps')}
-          {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
-        </span>
-        <strong className={cn(!result && 'is-empty')}>{result ? fmt(dps) : '—'}</strong>
-        {result && <DpsAreaChart best={result.best} element={element} compact />}
-      </button>
+      {status === 'running' && !hasBaseline ? (
+        <SimulationProgress progress={simulation.progress} iterations={state.iterations} duration={state.duration} />
+      ) : (
+        <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onReport}>
+          <span className="lab-dps-label">
+            {t(isStale ? 'cmd.lastDps' : optimized ? 'cmd.optimizedDps' : 'cmd.avgDps')}
+            {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
+            {result && (
+              <span className="lab-view-result">
+                {t('cmd.overview')} <ArrowDown />
+              </span>
+            )}
+          </span>
+          <strong className={cn(!result && 'is-empty')}>{result ? fmt(dps) : '—'}</strong>
+          {result && <DpsAreaChart best={result.best} element={element} compact />}
+        </button>
+      )}
       <div className="lab-run">
         {status === 'running' ? (
           <button type="button" className="lab-start" onClick={onCancel}>
@@ -123,7 +135,7 @@ export function CommandBar({
         >
           <Settings />
           <b>{t('cmd.battleSettings')}</b>
-          <span>{conditions.join(' / ')}</span>
+          <span>{conditions.join(' · ')}</span>
         </button>
       </div>
     </section>

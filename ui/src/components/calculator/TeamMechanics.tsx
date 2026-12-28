@@ -8,11 +8,13 @@ import { coverage } from '@shared/team/mechanics.ts'
 /** Resonances and reactions the team can trigger, with measured averages once there is a result. */
 export function TeamMechanics({
   team: builds,
+  expanded,
   members,
   enemyCount,
   best,
 }: {
   team: any[]
+  expanded: boolean
   members: any[]
   enemyCount: number
   best: any
@@ -26,10 +28,11 @@ export function TeamMechanics({
       info.warnings.push(t('app.limit.swirl') + (locale === 'en' ? '.' : '。'))
     }
     return info
-  }, [builds, members, enemyCount, best, locale])
+  }, [builds, members, enemyCount, best, locale, t])
+  if (!expanded && !warnings.length) return null
   return (
-    <section aria-label={t('party.mechanicsAria')} className="lab-mechanics space-y-2">
-      {(labels.length > 0 || reactions.length > 0) && (
+    <section aria-label={t('party.mechanicsAria')} className="lab-mechanics mt-3 space-y-2">
+      {expanded && (labels.length > 0 || reactions.length > 0) && (
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
           <b className="font-semibold text-foreground">{t('party.mechanics')}</b>
           {labels.map((label, idx) => {

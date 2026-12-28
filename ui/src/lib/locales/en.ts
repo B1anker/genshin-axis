@@ -92,6 +92,7 @@ export const en: Messages = {
   // Team cards
   'card.sectionAria': 'Party builds and initial stats',
   'card.noSet': 'No Set',
+  'card.more': 'More actions for {name}',
   'card.configAria': 'Configure {name}',
   'card.consShort': 'C{cons}',
   'card.driverBadge': 'On-Field',
@@ -116,8 +117,9 @@ export const en: Messages = {
   // Command bar & simulation
   'cmd.consoleAria': 'Simulation and battle settings',
   'cmd.headline': "Find this team's best rotation",
-  'cmd.lead':
-    'Click a character to edit or swap them, then run the simulation. Each rotation is averaged over {count} fights and the best one is kept.',
+  'cmd.lead': 'Select a character to edit their build or swap a teammate.',
+  'cmd.overview': 'View results',
+  'cmd.staleHint': 'Run again to update the results after your changes.',
   'cmd.compareLead': 'Gear and team changes only affect B. Ending the comparison keeps your current team.',
   'cmd.compareUnchanged': 'B matches A. Select a character card to change gear or swap a teammate before comparing.',
   'cmd.battleSettings': 'Battle Settings',
@@ -187,6 +189,7 @@ export const en: Messages = {
 
   // Report view
   'report.chartAria': 'Average damage per second, peak {max}',
+  'report.trend': 'Damage over time',
   'report.chartHeader': 'Avg damage/s · Peak {max}',
   'report.currentLegend': 'Current',
   'report.baselineLegend': 'Original A',
@@ -295,6 +298,11 @@ export const en: Messages = {
 
   // Report remaining
   'report.tabsAria': 'Simulation results',
+  'report.rotationDetails': 'Rotation details',
+  'report.replayGroup': 'Battle replay',
+  'report.resultsGroup': 'Across runs',
+  'report.upgradeOptions': 'Weapon and simulation options',
+  'report.compareDetails': 'Actions, reactions and damage curves',
   'report.moreAnalysis': 'More views',
   'report.snapshotNote':
     'Calculated using the rotation starter. Character cards above assume slot 1 starts on-field. Dynamic hit buffs are visible in Hits.',
