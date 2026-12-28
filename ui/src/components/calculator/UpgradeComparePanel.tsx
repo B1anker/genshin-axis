@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, CircleArrowUp, Loader2, Play, Square, Scale } from 'lucide-react'
+import { Check, ChevronDown, SlidersHorizontal, CircleArrowUp, Loader2, Play, Square, Scale } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -248,7 +248,7 @@ export function UpgradeComparePanel({
         {/* Character switcher */}
         <div className="space-y-1.5">
           <div className="text-xs font-semibold text-foreground">{t('upgrade.targetChar')}</div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="lab-roster">
             {members.map((c: any, idx: number) => {
               const m = state.team[idx]
               const w = db.weapons.find((x: any) => x.id === m.weapon)
@@ -260,12 +260,7 @@ export function UpgradeComparePanel({
                   disabled={running}
                   aria-pressed={active}
                   onClick={() => onSlotChange(idx)}
-                  className={cn(
-                    'flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition-colors',
-                    active
-                      ? 'border-primary bg-[var(--info-soft)]/70 text-foreground shadow-xs'
-                      : 'border-border bg-card hover:bg-muted/50 text-foreground/85',
-                  )}
+                  className={cn('lab-roster-slot flex items-center gap-2 text-left text-xs', c.element)}
                 >
                   <Avatar char={c} className="size-8 shrink-0" />
                   <div className="min-w-0 flex-1">
@@ -282,10 +277,10 @@ export function UpgradeComparePanel({
 
         {/* Options Panel */}
         {charMeta && member && (
-          <div className="rounded-xl border border-border bg-muted/30 p-3.5 space-y-3">
+          <div className="space-y-3">
             <div className="space-y-2">
               <div className="text-xs font-semibold text-foreground">{t('upgrade.optionsLabel')}</div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <div className="lab-upgrade-choices flex flex-wrap gap-2 text-[0.8125rem]">
                 {!isAloy && member.cons + 1 <= 6 && (
                   <label className="flex cursor-pointer items-center gap-1.5 select-none">
                     <Checkbox
@@ -359,80 +354,85 @@ export function UpgradeComparePanel({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 border-t border-border/70 pt-3 sm:grid-cols-2">
-              <div className="space-y-1">
-                <div className="text-xs font-medium text-muted-foreground">{t('upgrade.customWeapon')}</div>
-                <div className="flex items-center gap-2">
-                  <div className="min-w-0 flex-1">
-                    <Select
-                      value={customWeaponId}
-                      disabled={running}
-                      onValueChange={(v) => {
-                        setCustomWeaponId(v)
-                        const w = weaponOptions.find((x: any) => x.id === v)
-                        if (w) setCustomRefine(w.rarity === 5 ? '1' : String(maxRefine(w)))
-                      }}
-                    >
-                      <SelectTrigger size="sm" className="h-8 text-xs">
-                        <SelectValue placeholder={t('upgrade.customWeaponNone')} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="">{t('upgrade.customWeaponNone')}</SelectItem>
-                        {weaponOptions.map((w: any) => (
-                          <SelectItem key={w.id} value={w.id}>
-                            {'★'.repeat(w.rarity)} {w.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  {customWeaponObj && (
-                    <div className="w-20">
-                      <Select value={customRefine} disabled={running} onValueChange={setCustomRefine}>
-                        <SelectTrigger size="sm" className="h-8 text-xs">
-                          <SelectValue />
+            <details className="lab-fold border-t border-border/70">
+              <summary>
+                <SlidersHorizontal />
+                {t('report.upgradeOptions')}
+                <ChevronDown className="lab-caret" />
+              </summary>
+              <div className="grid grid-cols-1 gap-3 pb-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <div className="text-xs font-medium text-muted-foreground">{t('upgrade.customWeapon')}</div>
+                  <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <Select
+                        value={customWeaponId}
+                        disabled={running}
+                        onValueChange={(v) => {
+                          setCustomWeaponId(v)
+                          const w = weaponOptions.find((x: any) => x.id === v)
+                          if (w) setCustomRefine(w.rarity === 5 ? '1' : String(maxRefine(w)))
+                        }}
+                      >
+                        <SelectTrigger aria-label={t('upgrade.customWeapon')} size="sm" className="h-8 text-xs">
+                          <SelectValue placeholder={t('upgrade.customWeaponNone')} />
                         </SelectTrigger>
                         <SelectContent>
-                          {Array.from({ length: maxRefine(customWeaponObj) }, (_, i) => i + 1).map((r) => (
-                            <SelectItem key={r} value={String(r)}>
-                              {t('card.refineShort', { refine: r })}
+                          <SelectItem value="">{t('upgrade.customWeaponNone')}</SelectItem>
+                          {weaponOptions.map((w: any) => (
+                            <SelectItem key={w.id} value={w.id}>
+                              {'★'.repeat(w.rarity)} {w.name}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                     </div>
-                  )}
+                    {customWeaponObj && (
+                      <div className="w-20">
+                        <Select value={customRefine} disabled={running} onValueChange={setCustomRefine}>
+                          <SelectTrigger size="sm" className="h-8 text-xs">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {Array.from({ length: maxRefine(customWeaponObj) }, (_, i) => i + 1).map((r) => (
+                              <SelectItem key={r} value={String(r)}>
+                                {t('card.refineShort', { refine: r })}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-xs font-medium text-muted-foreground">{t('upgrade.modeLabel')}</div>
+                  <Select
+                    value={effectiveMode}
+                    disabled={running || !hasCurrentScript}
+                    onValueChange={(v) => setMode(v as 'fixed' | 'reopt')}
+                  >
+                    <SelectTrigger aria-label={t('upgrade.modeLabel')} size="sm" className="h-8 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="fixed">{t('upgrade.modeFixed')}</SelectItem>
+                      <SelectItem value="reopt">{t('upgrade.modeReopt')}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-muted-foreground">
+                    {t(
+                      !hasCurrentScript
+                        ? 'upgrade.modeFixedNoScript'
+                        : effectiveMode === 'fixed'
+                          ? 'upgrade.fixedExplain'
+                          : 'upgrade.bestExplain',
+                    )}
+                  </p>
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <div className="text-xs font-medium text-muted-foreground">{t('upgrade.modeLabel')}</div>
-                <Select
-                  value={effectiveMode}
-                  disabled={running || !hasCurrentScript}
-                  onValueChange={(v) => setMode(v as 'fixed' | 'reopt')}
-                >
-                  <SelectTrigger size="sm" className="h-8 text-xs">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="fixed">{t('upgrade.modeFixed')}</SelectItem>
-                    <SelectItem value="reopt">{t('upgrade.modeReopt')}</SelectItem>
-                  </SelectContent>
-                </Select>
-                <p className="text-xs text-muted-foreground">
-                  {t(
-                    !hasCurrentScript
-                      ? 'upgrade.modeFixedNoScript'
-                      : effectiveMode === 'fixed'
-                        ? 'upgrade.fixedExplain'
-                        : 'upgrade.bestExplain',
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5">
               <label className="flex cursor-pointer items-center gap-2 text-xs select-none">
                 <Checkbox
                   checked={rebalanceCrit}
@@ -441,6 +441,17 @@ export function UpgradeComparePanel({
                 />
                 <span>{t('upgrade.rebalanceLabel')}</span>
               </label>
+            </details>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-muted-foreground">
+                {[
+                  t(effectiveMode === 'fixed' ? 'upgrade.modeFixed' : 'upgrade.modeReopt'),
+                  customWeaponObj && customWeaponObj.name + ' ' + t('card.refineShort', { refine: customRefine }),
+                  rebalanceCrit && t('upgrade.rebalancedTag'),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
               {running ? (
                 <Button size="sm" variant="destructive" onClick={stopRun}>
                   <Square className="size-3.5" />

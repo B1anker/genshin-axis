@@ -465,7 +465,7 @@ test('CompareView gives one verdict for the selected rotation and keeps uncertai
   assert.doesNotMatch(render(0, 58000).split('各角色 DPS 变化')[0], />0\.0%<|NaN|Infinity/)
 })
 
-test('CompareView and TeamCards render localized verdict, waterfall, and upgrade button cleanly', () => {
+test('CompareView and TeamCards render localized verdict, waterfall, and character menu', () => {
   const state = initial(fullCatalog, '雷神国家队')
   const members = state.team.map((m) => fullCatalog.characters.find((c) => c.id === m.id)!)
   const hitsA = Array.from({ length: 10 }, () => makeSyntheticHit({ bonus_dmg: 0.5 }))
@@ -515,5 +515,7 @@ test('CompareView and TeamCards render localized verdict, waterfall, and upgrade
       onUpgrade() {},
     }),
   )
-  assert.match(cardsHtml, /一键对比雷电将军的命座、专武与精炼收益/)
+  assert.match(cardsHtml, /aria-label="雷电将军的更多操作"/)
+  assert.doesNotMatch(cardsHtml, />升金<|>命座与武器</)
+  assert.match(zhHtml, /<details class="lab-fold"><summary>[\s\S]*出招、反应与伤害曲线[\s\S]*站场、技能与反应/)
 })

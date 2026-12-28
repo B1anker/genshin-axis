@@ -14,7 +14,7 @@ export const frostGlint = [
   { offset: 1, color: '#ffffff94' },
 ]
 
-// The transparent ice sits over the portrait, below the name and damage share.
+// A full-lane backdrop. The portrait has its own frost rim so the facets never obscure the face.
 export function FrostSealFrame({ label }: { label: string }) {
   const id = useId()
   const outline = 'M5 32 31 4H209L235 32 209 60H31Z'

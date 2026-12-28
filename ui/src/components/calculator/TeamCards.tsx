@@ -1,6 +1,24 @@
-import React, { useState } from 'react'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, ChevronRight, CircleArrowUp, Loader2, Pencil } from 'lucide-react'
+import React, { useRef, useState } from 'react'
+import {
+  ArrowLeft,
+  ArrowLeftRight,
+  ArrowRight,
+  ChevronRight,
+  CircleArrowUp,
+  Ellipsis,
+  Loader2,
+  PanelTop,
+  Pencil,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
 import { ElementIcon } from './PartyArt'
 import { StudioArt } from './StudioArt'
@@ -48,6 +66,7 @@ export function TeamCards({
   onRetry: () => void
   onUpgrade?: (slot: number) => void
 }) {
+  const upgradeAfterClose = useRef<number | null>(null)
   const [dragIdx, setDragIdx] = useState<number | null>(null)
   const [locale] = useLocale()
   const t = useT()
@@ -72,6 +91,12 @@ export function TeamCards({
         const w = db.weapons.find((x) => x.id === b.weapon)
         const panel = panelsState.panels?.[i]
         const setInfo = setSummaryText(b.sets)
+        const loading = panelsState.status === 'loading' && !panel
+        const retry = panelsState.status === 'error'
+        const viewPanel = () => {
+          if (retry) onRetry()
+          else if (panel || panelsState.status === 'idle') onPanel(i)
+        }
         const isDriver = state.driver === b.id
         const isZero = starts[i]
         return (
@@ -125,77 +150,39 @@ export function TeamCards({
               </span>
             </button>
 
-            <button
-              type="button"
-              disabled={panelsState.status === 'loading' && !panel}
-              aria-label={t('card.viewPanelAria', { name: c.name })}
-              onClick={() => {
-                if (panelsState.status === 'error') {
-                  onRetry()
-                } else if (panel || panelsState.status === 'idle') {
-                  onPanel(i)
-                }
-              }}
-              className={cn(
-                panelsExpanded && panelsState.status !== 'idle' && 'min-h-[7.75rem]',
-                'lab-stats',
-                panelsState.status === 'loading' && !panel ? 'cursor-wait' : 'cursor-pointer',
-              )}
-            >
-              {!panelsExpanded ? (
-                panelsState.status === 'loading' && !panel ? (
-                  <span className="flex items-center gap-1.5">
-                    <Loader2 className="size-3 animate-spin shrink-0" />
-                    <span className="truncate">{t('card.loadingPanel')}</span>
-                  </span>
-                ) : panelsState.status === 'error' && !panel ? (
-                  <span className="block truncate font-medium lab-error">{t('card.panelError')}</span>
+            {panelsExpanded && (
+              <button
+                type="button"
+                disabled={loading}
+                aria-label={t('card.viewPanelAria', { name: c.name })}
+                onClick={viewPanel}
+                className={cn('lab-stats', panelsState.status !== 'idle' && 'min-h-[7.75rem]')}
+              >
+                {loading ? (
+                  <span>{t('card.loadingPanel')}</span>
+                ) : retry ? (
+                  <>
+                    <span className="block font-medium lab-error">{t('card.panelError')}</span>
+                    <span className="mt-1 block opacity-80">{panelsState.error}</span>
+                  </>
+                ) : panel ? (
+                  <>
+                    <span className="mb-1.5 flex items-center text-xs font-semibold">
+                      {t('card.initialPanel')}
+                      {panelsState.status === 'loading' && <Loader2 className="ml-1.5 size-3 animate-spin" />}
+                      <span className="ml-auto flex items-center gap-0.5 text-[0.6875rem] font-medium">
+                        {t('common.details')} <ChevronRight className="size-3.5" />
+                      </span>
+                    </span>
+                    <StatGrid char={c} panel={panel} className="lab-stats-grid" />
+                  </>
                 ) : (
-                  <span className="flex items-center justify-between font-medium">
-                    <span className="flex items-center gap-1.5">
-                      {t('card.viewPanel')}
-                      {panelsState.status === 'loading' && <Loader2 className="size-3 animate-spin" />}
-                    </span>
-                    <ChevronRight className="size-3.5 shrink-0" />
-                  </span>
-                )
-              ) : panelsState.status === 'idle' ? (
-                <span className="flex items-center justify-between font-medium">
-                  {t('card.viewPanel')} <ChevronRight className="size-3.5" />
-                </span>
-              ) : panelsState.status === 'loading' && !panel ? (
-                <span>{t('card.loadingPanel')}</span>
-              ) : panelsState.status === 'error' && !panel ? (
-                <>
-                  <span className="block font-medium lab-error">{t('card.panelError')}</span>
-                  <span className="mt-1 block opacity-80">{panelsState.error}</span>
-                </>
-              ) : panel ? (
-                <>
-                  <span className="mb-1.5 flex items-center text-xs font-semibold">
-                    {t('card.initialPanel')}
-                    {panelsState.status === 'loading' && <Loader2 className="ml-1.5 size-3 animate-spin" />}
-                    <span className="ml-auto flex items-center gap-0.5 text-[0.6875rem] font-medium">
-                      {t('common.details')} <ChevronRight className="size-3.5" />
-                    </span>
-                  </span>
-                  <StatGrid char={c} panel={panel} className="lab-stats-grid" />
-                </>
-              ) : null}
-            </button>
+                  t('card.viewPanel')
+                )}
+              </button>
+            )}
 
             <div className="lab-team-actions">
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                disabled={i === 0}
-                title={t('card.moveLeftTitle')}
-                aria-label={t('card.moveLeftAria', { name: c.name })}
-                onClick={() => onMove(i, i - 1)}
-                className="lab-move"
-              >
-                <ArrowLeft className="size-3" />
-              </Button>
               <Button
                 variant="ghost"
                 size="xs"
@@ -203,7 +190,7 @@ export function TeamCards({
                 onClick={() => onEdit(i)}
                 className="lab-act"
               >
-                <Pencil className="size-3" />
+                <Pencil />
                 {t('card.build')}
               </Button>
               <Button
@@ -213,33 +200,74 @@ export function TeamCards({
                 onClick={() => onSwap(i)}
                 className="lab-act"
               >
-                <ArrowLeftRight className="size-3" />
+                <ArrowLeftRight />
                 {t('card.swap')}
               </Button>
-              {onUpgrade && (
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  title={t('compare.cardUpgradeAria', { name: c.name })}
-                  aria-label={t('compare.cardUpgradeAria', { name: c.name })}
-                  onClick={() => onUpgrade(i)}
-                  className="lab-act"
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    className="lab-member-more"
+                    aria-label={t('card.more', { name: c.name })}
+                    title={[
+                      t('card.viewPanel'),
+                      onUpgrade && t('report.tabUpgrades'),
+                      t('card.moveLeftTitle'),
+                      t('card.moveRightTitle'),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  >
+                    <Ellipsis />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  className={cn('lab-menu', c.element)}
+                  onCloseAutoFocus={(event) => {
+                    // Let the report take focus after the menu releases its scroll lock.
+                    if (upgradeAfterClose.current !== i) return
+                    upgradeAfterClose.current = null
+                    event.preventDefault()
+                    onUpgrade?.(i)
+                  }}
                 >
-                  <CircleArrowUp className="size-3" />
-                  {t('compare.cardUpgrade')}
-                </Button>
-              )}
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                disabled={i === 3}
-                title={t('card.moveRightTitle')}
-                aria-label={t('card.moveRightAria', { name: c.name })}
-                onClick={() => onMove(i, i + 1)}
-                className="lab-move"
-              >
-                <ArrowRight className="size-3" />
-              </Button>
+                  <DropdownMenuLabel>{c.name}</DropdownMenuLabel>
+                  <DropdownMenuItem disabled={loading} onSelect={viewPanel}>
+                    <PanelTop />
+                    {t(loading ? 'card.loadingPanel' : retry ? 'card.panelError' : 'card.viewPanel')}
+                  </DropdownMenuItem>
+                  {onUpgrade && (
+                    <DropdownMenuItem
+                      aria-label={t('compare.cardUpgradeAria', { name: c.name })}
+                      onSelect={() => {
+                        upgradeAfterClose.current = i
+                      }}
+                    >
+                      <CircleArrowUp />
+                      {t('report.tabUpgrades')}
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={i === 0}
+                    aria-label={t('card.moveLeftAria', { name: c.name })}
+                    onSelect={() => onMove(i, i - 1)}
+                  >
+                    <ArrowLeft />
+                    {t('card.moveLeftTitle')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={i === state.team.length - 1}
+                    aria-label={t('card.moveRightAria', { name: c.name })}
+                    onSelect={() => onMove(i, i + 1)}
+                  >
+                    <ArrowRight />
+                    {t('card.moveRightTitle')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         )

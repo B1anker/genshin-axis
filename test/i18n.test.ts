@@ -138,6 +138,7 @@ test('TeamCards and StatGrid render localized labels via i18next across all loca
         members,
         starts: startFlags(state),
         panelsState: { status: 'idle', panels: [] },
+        panelsExpanded: true,
         onMove() {},
         onEdit() {},
         onSwap() {},
