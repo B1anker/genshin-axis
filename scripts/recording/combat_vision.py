@@ -49,9 +49,9 @@ def extract_vision(
     hud_temporal_path: Path = DEFAULT_HUD_TEMPORAL_ONNX,
 ) -> dict:
     if not yolo_path.exists():
-        raise SystemExit(f"找不到 YOLO 权重：{yolo_path}")
+        raise SystemExit(f"找不到 YOLO 权重：{yolo_path}（请先运行 bun run setup:ocr 自动从 Hugging Face 下载）")
     if not ocr_path.exists():
-        raise SystemExit(f"找不到 OCR 权重：{ocr_path}")
+        raise SystemExit(f"找不到 OCR 权重：{ocr_path}（请先运行 bun run setup:ocr 自动从 Hugging Face 下载）")
 
     models = FloatingDamageV2(yolo_path, ocr_path)
     hud_nn_result: dict | None = None
@@ -64,9 +64,13 @@ def extract_vision(
 
     if resolved_hud_mode in ("obs", "nn"):
         if not hud_encoder_path.exists():
-            raise SystemExit(f"找不到 HUD 编码器权重：{hud_encoder_path}")
+            raise SystemExit(
+                f"找不到 HUD 编码器权重：{hud_encoder_path}（请先运行 bun run setup:ocr 自动从 Hugging Face 下载）"
+            )
         if not hud_temporal_path.exists():
-            raise SystemExit(f"找不到 HUD 时序权重：{hud_temporal_path}")
+            raise SystemExit(
+                f"找不到 HUD 时序权重：{hud_temporal_path}（请先运行 bun run setup:ocr 自动从 Hugging Face 下载）"
+            )
         nn_ext = NeuralHudExtractor(hud_encoder_path, hud_temporal_path)
         if resolved_hud_mode == "obs":
             hud_nn_result = extract_obs_hud_and_keys(

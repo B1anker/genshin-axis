@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """ONNX floating-damage detection (YOLO11n v2), digit+reject OCR (CRNN v2), and multi-frame tracker.
 
-Models live in scripts/recording/models/:
+Models are downloaded from Hugging Face (`seavey/genshin-combat-vision`) into `.engine/models/`
+by `bun run setup:ocr` / `bun run read:combat` (or overridden via `GENSHIN_AXIS_MODELS_DIR`):
 - floating_dmg_yolo_v2.onnx: 2-class detector (0=damage, 1=non_damage reaction words & +healing)
 - floating_dmg_ocr_v2.onnx: 48x224 BGR CRNN with 8px left pad, chars='0123456789X' ('X'=reject)
 """
@@ -9,6 +10,7 @@ Models live in scripts/recording/models/:
 from __future__ import annotations
 
 import math
+import os
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -23,7 +25,24 @@ CHARS = "0123456789X"
 IDX2CHAR = {i + 1: c for i, c in enumerate(CHARS)}
 OCR_H, OCR_W, LEFT_PAD = 48, 224, 8
 
-DEFAULT_MODELS_DIR = Path(__file__).resolve().parent / "models"
+
+def default_models_dir() -> Path:
+    env_dir = os.environ.get("GENSHIN_AXIS_MODELS_DIR", "").strip()
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    engine_root = os.environ.get("TEYVAT_ENGINE_DIR", "").strip()
+    engine_models = (
+        Path(engine_root).expanduser().resolve() / "models"
+        if engine_root
+        else Path(__file__).resolve().parents[2] / ".engine" / "models"
+    )
+    legacy_models = Path(__file__).resolve().parent / "models"
+    if not engine_models.exists() and legacy_models.exists():
+        return legacy_models
+    return engine_models
+
+
+DEFAULT_MODELS_DIR = default_models_dir()
 DEFAULT_YOLO_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_yolo_v2.onnx"
 DEFAULT_OCR_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_ocr_v2.onnx"
 

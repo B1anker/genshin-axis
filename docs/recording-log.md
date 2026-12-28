@@ -25,7 +25,7 @@
 bun run setup:ocr
 ```
 
-脚本会优先使用 `uv`（若已安装）自动准备独立的 Python 3.12 虚拟环境，否则自动在常见路径中查找兼容的 Python 3.9–3.13 并安装依赖；若已有 `.engine/ocr` 使用了不兼容的 Python 版本会自动重建。macOS、Linux 和 Windows 下都会自动识别 `.engine/ocr` 内的 Python，也可以用环境变量 `PYTHON` 覆盖。
+脚本会优先使用 `uv`（若已安装）自动准备独立的 Python 3.12 虚拟环境，否则自动在常见路径中查找兼容的 Python 3.9–3.13 并安装依赖；若已有 `.engine/ocr` 使用了不兼容的 Python 版本会自动重建，同时默认将 `read:combat` 所需的视觉模型下载到 `.engine/models/`（仅使用 `read:log` 时可加 `--no-models` 跳过模型下载）。macOS、Linux 和 Windows 下都会自动识别 `.engine/ocr` 内的 Python，也可以用环境变量 `PYTHON` 覆盖。
 
 如需手动安装，请确认所用的 `python` 版本在 3.9–3.13 之间：
 
