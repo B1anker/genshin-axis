@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Activity, ChevronDown, Loader2, RefreshCw, AlertTriangle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { CountUp, nth, Sparks } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -141,7 +142,7 @@ function DetailChip({
   )
 }
 
-function FactorRow({ factor, maxAbs }: { factor: AttributionFactor; maxAbs: number }) {
+function FactorRow({ factor, maxAbs, index }: { factor: AttributionFactor; maxAbs: number; index: number }) {
   const t = useT()
   const [locale] = useLocale()
   const [expanded, setExpanded] = useState(false)
@@ -174,11 +175,11 @@ function FactorRow({ factor, maxAbs }: { factor: AttributionFactor; maxAbs: numb
           <span className="absolute left-1/2 -inset-y-0.5 border-l border-border" />
           <span
             className={cn(
-              'absolute inset-y-0',
-              positive ? 'left-1/2 rounded-r-full' : 'right-1/2 rounded-l-full',
+              'mo-grow absolute inset-y-0',
+              positive ? 'left-1/2 rounded-r-full' : 'is-left right-1/2 rounded-l-full',
               muted ? 'bg-muted-foreground/40' : positive ? 'bg-[var(--positive)]' : 'bg-[var(--danger)]',
             )}
-            style={{ width: `${(50 * Math.abs(factor.deltaDps)) / maxAbs}%` }}
+            style={{ ...nth(index), width: `${(50 * Math.abs(factor.deltaDps)) / maxAbs}%` }}
           />
         </span>
         <span className="flex items-baseline justify-end gap-1 text-right tabular-nums">
@@ -194,7 +195,7 @@ function FactorRow({ factor, maxAbs }: { factor: AttributionFactor; maxAbs: numb
         </span>
       </button>
       {expanded && expandable && (
-        <div className="flex flex-wrap gap-1.5 pb-3">
+        <div className="mo-cascade flex flex-wrap gap-1.5 pb-3">
           {factor.details.map((d, idx) => (
             <DetailChip key={idx} detail={d} locale={locale} t={t} />
           ))}
@@ -278,12 +279,12 @@ function TeamDpsBars({ a, b }: { a: number; b: number }) {
           <span className={cn('font-medium', current ? 'text-primary' : 'text-muted-foreground')}>{label}</span>
           <div aria-hidden="true" className="h-2.5 rounded-full bg-muted">
             <div
-              className={cn('h-full rounded-full', current ? 'bg-primary' : 'bg-muted-foreground/55')}
+              className={cn('mo-grow h-full rounded-full', current ? 'bg-primary' : 'bg-muted-foreground/55')}
               style={{ width: `${(100 * dps) / max}%` }}
             />
           </div>
           <strong className={cn('text-right text-base', current && 'text-primary')}>
-            {fmt(dps)} <span className="text-xs font-medium">DPS</span>
+            <CountUp value={dps} ms={1000} /> <span className="text-xs font-medium">DPS</span>
           </strong>
         </React.Fragment>
       ))}
@@ -399,7 +400,7 @@ export function CompareView({
                 <h2 className="text-sm font-medium text-muted-foreground">{t('report.teamDpsDelta')}</h2>
                 <span
                   className={cn(
-                    'rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
+                    'mo-stamp rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
                     significanceBadgeStyle(sig.status),
                   )}
                 >
@@ -407,14 +408,22 @@ export function CompareView({
                 </span>
               </div>
               <div className="mt-1 flex flex-wrap items-baseline gap-x-3 tabular-nums">
+                {/* Read out once, not at every step of the count. */}
+                <span className="sr-only">{report.a.dps > 0 ? signedPct(sig.diffPct) : signedDps(sig.diffDps)}</span>
                 <strong
+                  aria-hidden="true"
                   className={cn(
-                    'lab-overview-dps',
+                    'lab-overview-dps relative',
                     sig.status === 'significant_up' && 'text-[var(--positive)]',
                     sig.status === 'significant_down' && 'text-[var(--danger)]',
                   )}
                 >
-                  {report.a.dps > 0 ? signedPct(sig.diffPct) : signedDps(sig.diffDps)}
+                  {report.a.dps > 0 ? (
+                    <CountUp value={sig.diffPct} format={signedPct} ms={1000} />
+                  ) : (
+                    <CountUp value={sig.diffDps} format={signedDps} ms={1000} />
+                  )}
+                  {sig.status === 'significant_up' && <Sparks />}
                 </strong>
                 <span className="text-base font-semibold text-muted-foreground">
                   {report.a.dps > 0 && signedDps(sig.diffDps)} DPS
@@ -521,7 +530,7 @@ export function CompareView({
                   <TableHead className="text-right">{t('compare.colDelta')}</TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody>
+              <TableBody className="mo-cascade">
                 {report.characters.map((row) => (
                   <TableRow key={row.id}>
                     {memberCell(row)}
@@ -572,8 +581,8 @@ export function CompareView({
               )}
               {report.factors.length > 0 ? (
                 <div className="divide-y divide-border">
-                  {report.factors.map((f) => (
-                    <FactorRow key={f.key} factor={f} maxAbs={maxAbsFactor} />
+                  {report.factors.map((f, i) => (
+                    <FactorRow key={f.key} factor={f} maxAbs={maxAbsFactor} index={i} />
                   ))}
                 </div>
               ) : (
@@ -606,7 +615,7 @@ export function CompareView({
                     <TableHead className="text-right">{t('compare.colBurst')}</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody className="mo-cascade">
                   {report.characters.map((row) => {
                     const qDiff = row.burstB - row.burstA
                     return (

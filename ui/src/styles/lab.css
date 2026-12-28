@@ -436,8 +436,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 @keyframes lab-fill { from { scale: 0 1; } }
 @keyframes lab-now { from { opacity: 0; translate: -1.25rem 0; } }
 @keyframes lab-flash { from { color: var(--art); text-shadow: 0 0 1.75rem var(--art-light); } }
-/* Report panels settle in when a tab opens, and their bars grow from the left. */
-.lab-tab-body > [data-slot=tabs-content]:not(.lab-timeline) { animation: lab-rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* Report bars grow from the left. The panels' own entrances are in motion.css. */
 .lab-share-fill { transform-origin: 0 50%; animation: lab-fill 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 /* Movement follows an interaction or a result, leaving text stationary. */
 .lab-band::after {
@@ -451,7 +450,6 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   transform: translateX(-115%);
 }
 .lab-member:has(.lab-profile:is(:hover, :focus-visible)) .lab-band::after { animation: lab-sweep 760ms ease-out; }
-.lab-damage-graph { animation: lab-trace 680ms cubic-bezier(.22,.7,.23,1) backwards; }
 .lab-stats, .lab-team-options:not([hidden]), .lab-mechanics, .lab-fold[open] > :not(summary) { animation: lab-rise 240ms ease-out; }
 .lab-caret { transition: rotate 200ms; }
 [aria-expanded=true] > .lab-caret, details[open] > summary > .lab-caret { rotate: 180deg; }

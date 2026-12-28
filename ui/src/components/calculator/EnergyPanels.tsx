@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { ChevronDown, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { nth } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -381,7 +382,7 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
       </div>
 
       {filtered.length > 0 && (
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="mo-cascade rounded-xl border border-border bg-card overflow-hidden">
           <div className="hidden md:grid grid-cols-[9.125rem_minmax(0,1fr)_minmax(5.875rem,.55fr)_4.875rem_4.125rem_0.875rem] gap-2.5 bg-muted px-3 py-2 text-right text-xs font-medium text-muted-foreground">
             <span className="text-left">{t('energy.col.time')}</span>
             <span className="text-left">{t('energy.col.source')}</span>
@@ -546,6 +547,14 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                 <b className="text-left text-[var(--tone)]">{c.name}</b>
                 <span title={resourceName(c.id)}>
                   {amount(q.value)}/{q.max}
+                  {q.max > 0 && (
+                    <span className="mx-auto mt-1 block h-1 w-14 overflow-hidden rounded-full bg-muted">
+                      <span
+                        className="lab-share-fill block h-full"
+                        style={{ ...nth(i), width: `${Math.min(100, (100 * q.value) / q.max)}%` }}
+                      />
+                    </span>
+                  )}
                 </span>
                 <span>{dec(p.particles)}</span>
                 <div>
@@ -635,7 +644,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
             </div>
           )}
 
-          <div className="max-h-[21.5625rem] divide-y divide-border/70 overflow-y-auto rounded-xl border border-border bg-card px-2.5 thin-scrollbar">
+          <div className="mo-cascade max-h-[21.5625rem] divide-y divide-border/70 overflow-y-auto rounded-xl border border-border bg-card px-2.5 thin-scrollbar">
             {burstRows.length ? (
               burstRows.map((q, idx) => {
                 const c = chars[q.index]
@@ -724,7 +733,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         <div className="space-y-2">
           <div className="text-xs text-muted-foreground">{t('energy.produce.note')}</div>
           {groups.length ? (
-            <div className="divide-y divide-border/70">
+            <div className="mo-cascade divide-y divide-border/70">
               {groups.map((g, idx) => (
                 <div key={idx} className="py-2.5 text-[0.8125rem] text-foreground/85">
                   <b>{g.label}</b> ·{' '}

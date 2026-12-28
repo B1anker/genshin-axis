@@ -23,6 +23,8 @@ import { compactName, GearImage, portraitSrc, StatGrid } from '@/components/comm
 import { ElementIcon } from './PartyArt'
 import { StudioArt } from './StudioArt'
 import { cn } from '@/lib/utils'
+import { Fresh } from '@/components/common/Motion'
+import { useGlide } from '@/hooks/useGlide'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
 
@@ -69,6 +71,9 @@ export function TeamCards({
   const [dragIdx, setDragIdx] = useState<number | null>(null)
   const [locale] = useLocale()
   const t = useT()
+  const ref = useRef<HTMLElement>(null)
+  const keys = state.team.map((b, i) => `${b.id}-${state.team.slice(0, i).filter((m) => m.id === b.id).length}`)
+  useGlide(ref, keys.join())
   const findSet = (id) => db.sets.find((s) => s.id === id)
 
   function setSummaryText(sets) {
@@ -84,7 +89,7 @@ export function TeamCards({
   }
 
   return (
-    <section aria-label={t('card.sectionAria')} className="lab-team" inert={running}>
+    <section aria-label={t('card.sectionAria')} ref={ref} className="lab-team" inert={running}>
       {state.team.map((b, i) => {
         const c = members[i]
         const w = db.weapons.find((x) => x.id === b.weapon)
@@ -100,7 +105,8 @@ export function TeamCards({
         const isZero = starts[i]
         return (
           <div
-            key={`${b.id}-${i}`}
+            // Follows the character, not the slot, so the banner can slide when the party is reordered.
+            key={keys[i]}
             draggable
             onDragStart={() => setDragIdx(i)}
             onDragOver={(e) => e.preventDefault()}
@@ -127,26 +133,31 @@ export function TeamCards({
                 {isDriver && <span>{t('card.driverBadge')}</span>}
                 {isZero && <span className="is-zero">{t('card.zeroBadge')}</span>}
               </span>
-              <span className="lab-vision">
+              <Fresh value={JSON.stringify(b)} className="lab-vision">
                 <ElementIcon element={c.element} />
-              </span>
+              </Fresh>
               <strong title={c.name}>{compactName(c.name)}</strong>
-              <span className="lab-level">
+              <Fresh value={`${b.level}/${b.cons}`} className="lab-level">
                 {localizeElement(c.element, locale)} Lv.{b.level} · {t('card.consShort', { cons: b.cons })}
-              </span>
-              <span title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })} className="lab-gear">
+              </Fresh>
+              <Fresh
+                value={`${b.weapon}/${b.refine}`}
+                title={t('card.weaponTitle', { name: w?.name ?? '', refine: b.refine })}
+                className="lab-gear"
+              >
                 <GearImage item={w} />
                 <span className="truncate">{w?.name}</span>
                 <b>{t('card.refineShort', { refine: b.refine })}</b>
-              </span>
-              <span
+              </Fresh>
+              <Fresh
+                value={`${b.sets}/${b.talents}`}
                 title={t('card.setTitle', { set: setInfo.text, talents: b.talents.join('/') })}
                 className="lab-gear"
               >
                 {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} />}
                 <span className="truncate">{setInfo.text}</span>
                 <b>{b.talents.join('/')}</b>
-              </span>
+              </Fresh>
             </button>
 
             {panelsExpanded && (

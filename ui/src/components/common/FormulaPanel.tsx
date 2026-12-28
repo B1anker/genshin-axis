@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, Copy } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { CountUp, nth } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/input'
@@ -321,7 +322,7 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
           <Button variant="outline" size="xs" onClick={handleCopy} className="ml-auto text-primary">
             {copyState === 'copied' ? (
               <>
-                <Check className="size-3.5" />
+                <Check className="mo-pop size-3.5" />
                 {t('formula.copied')}
               </>
             ) : (
@@ -339,7 +340,7 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
           title={t('formula.recalcTitle', { val: display(r.value) })}
           className={cn('text-2xl font-bold tracking-tight', issue ? 'text-[var(--warning)]' : 'text-primary')}
         >
-          {amount(r.value)}
+          <CountUp value={r.value} format={amount} ms={700} />
         </b>
         <span>{t('formula.recorded', { recorded: display(r.recorded), delta: display(delta) })}</span>
         {r.raw && <span className="sm:ml-auto">{t('formula.interactHint')}</span>}
@@ -365,8 +366,9 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                 <div
                   key={i}
                   onMouseEnter={() => setSelectedStage(i)}
+                  style={nth(i)}
                   className={cn(
-                    'flex max-w-full flex-wrap items-center gap-0.5 rounded-lg px-1 py-0.5 transition-colors',
+                    'mo-pop flex max-w-full flex-wrap items-center gap-0.5 rounded-lg px-1 py-0.5 transition-colors',
                     current && 'bg-[var(--info-soft)]',
                   )}
                 >
@@ -430,10 +432,10 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                     >
                       <span
                         className={cn(
-                          'block h-full rounded-full transition-all',
+                          'mo-grow block h-full rounded-full',
                           isLast || selected ? 'bg-primary' : 'bg-muted-foreground/45',
                         )}
-                        style={{ width: `${width}%` }}
+                        style={{ ...nth(i), width: `${width}%` }}
                       />
                     </span>
                   </button>

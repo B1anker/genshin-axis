@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { ArrowDownWideNarrow, ChevronDown, Crosshair, RotateCcw, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useIntro } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -250,6 +251,8 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
     [hits],
   )
 
+  // Only when the tab opens: the rows must hold still while a search is typed.
+  const intro = useIntro()
   const filtered = useMemo(() => {
     const lo = fromStr === '' ? 0 : Number(fromStr) || 0
     const hi = toStr === '' ? Infinity : Number(toStr)
@@ -504,7 +507,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
           <span className="text-right">{t('hit.col.damage')}</span>
           <span />
         </div>
-        <div>
+        <div className={cn(intro && 'mo-cascade')}>
           {shown.map((hit, i) => (
             <HitDetailRow
               key={`${hit.frame}-${hit.index}-${hit.target}-${i}`}

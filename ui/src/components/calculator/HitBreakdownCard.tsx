@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, Sparkle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { nth } from '@/components/common/Motion'
 import { ElementIcon } from './PartyArt'
 import { hitActionLabel } from '@/components/timeline/hit-effects'
 import { hitKind, hitLabel, hitSourceName } from '@shared/combat/hit-labels.ts'
@@ -155,6 +156,13 @@ export function HitBreakdownCard({
   const formula: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const actorName = hit.shared ? t('analysis.shared') : names[hit.index]
   const sourceTitle = hitTitle(hit, chars[hit.index])
+  // The formula plays only when the user steps to a hit; scrubbing or playback changes hits too fast for it.
+  const [steps, setSteps] = useState(0)
+  const step = (go: () => void) => () => {
+    setSteps((n) => n + 1)
+    go()
+  }
+  const bump = steps > 0 && 'mo-bump'
 
   return (
     <div className="text-xs">
@@ -167,7 +175,7 @@ export function HitBreakdownCard({
               aria-label={t('hitCard.prevAria')}
               title={t('hitCard.prevTitle')}
               disabled={!hasPrev}
-              onClick={onPrevHit}
+              onClick={onPrevHit && step(onPrevHit)}
               className="inline-grid size-7 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary disabled:opacity-35"
             >
               <ChevronLeft className="size-4" />
@@ -177,7 +185,7 @@ export function HitBreakdownCard({
               aria-label={t('hitCard.nextAria')}
               title={t('hitCard.nextTitle')}
               disabled={!hasNext}
-              onClick={onNextHit}
+              onClick={onNextHit && step(onNextHit)}
               className="inline-grid size-7 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary disabled:opacity-35"
             >
               <ChevronRight className="size-4" />
@@ -268,7 +276,7 @@ export function HitBreakdownCard({
             title={t('hitCard.openFormulaTitle')}
             className="group cursor-pointer overflow-x-auto overflow-y-hidden rounded-xl border border-border/70 bg-muted/45 px-3 py-2 transition-colors hover:border-primary/40 hover:bg-muted/70 thin-scrollbar"
           >
-            <div className="mx-auto flex w-fit items-center gap-1.5 sm:gap-2">
+            <div key={steps} className="mx-auto flex w-fit items-center gap-1.5 sm:gap-2">
               {formula.stages.map((stage: any, idx: number) => (
                 <React.Fragment key={`${stage.label}-${idx}`}>
                   {idx > 0 && (
@@ -278,7 +286,11 @@ export function HitBreakdownCard({
                   )}
                   <div
                     title={stageTooltip(stage, idx, hit)}
-                    className="min-w-[4rem] shrink-0 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(15,23,42,0.03)] transition-colors group-hover:border-border"
+                    style={nth(idx)}
+                    className={cn(
+                      bump,
+                      'min-w-[4rem] shrink-0 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(15,23,42,0.03)] transition-colors group-hover:border-border',
+                    )}
                   >
                     <div className="text-[0.65625rem] leading-tight text-muted-foreground">{stage.label}</div>
                     <div className="mt-0.5 text-[0.8125rem] font-semibold leading-tight tabular-nums text-foreground">
@@ -288,7 +300,13 @@ export function HitBreakdownCard({
                 </React.Fragment>
               ))}
               <span className="shrink-0 select-none px-0.5 text-sm font-semibold text-muted-foreground">=</span>
-              <div className="min-w-[5.25rem] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(8,126,121,0.06)]">
+              <div
+                style={nth(formula.stages.length + 1)}
+                className={cn(
+                  bump,
+                  'min-w-[5.25rem] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(8,126,121,0.06)]',
+                )}
+              >
                 <div className="text-[0.625rem] font-medium leading-tight text-accent-foreground/80">
                   {t('hitCard.finalDamage')}
                 </div>
