@@ -61,7 +61,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-header nav svg { width: 1.125rem; height: 1.125rem; }
 .lab-header nav button:is(:hover, [data-state=open]) { background: var(--accent); color: var(--accent-foreground); }
 
-/* Stage: the control panel, then one banner per member, edge to edge */
+/* The four party banners share the space to the left of the controls. */
 .lab-stage {
   --stage-paper: #fff;
   --stage-tint: #eef2f8;
@@ -70,7 +70,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   --stage-line: #1b23331f;
   --stage-gap: #d9e0ea;
   display: grid;
-  grid-template-columns: clamp(20rem, 26vw, 28rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 26vw, 28rem);
   overflow: hidden;
   color: var(--stage-ink);
   background: var(--stage-paper);
@@ -93,11 +93,17 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  padding: 2.25rem 2.25rem 2rem var(--lab-gutter);
+  padding: 2.25rem var(--lab-gutter) 2rem 2.25rem;
 }
 .lab-console > .studio-art { z-index: -1; height: 100%; }
+.lab-console-heading { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.625rem; }
 .lab-headline { font-size: clamp(1.5rem, 1.9vw, 2.125rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .lab-lead { margin-top: 0.625rem; max-width: 34em; font-size: 0.8125rem; line-height: 1.65; color: var(--stage-ink-soft); text-wrap: pretty; }
+.lab-console-heading:has(button) + .lab-lead { text-wrap: balance; }
+@container (max-width: 20rem) {
+  .lab-console-heading:lang(en) .lab-headline:has(+ button) { font-size: 1.25rem; }
+  .lab-console-heading:lang(en) button { font-size: 0.8125rem; padding-inline: 0.5rem; }
+}
 /* Break between words, not inside them. */
 .lab-stage:lang(ko) { word-break: keep-all; }
 .lab-stage:lang(ja) { word-break: auto-phrase; }
@@ -166,8 +172,11 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 }
 .dark .lab-start::after { background: linear-gradient(105deg, #fff0 40%, #ffffffd9 50%, #fff0 60%); }
 .lab-start svg { width: 0.9375rem; height: 0.9375rem; fill: currentColor; }
-.lab-start:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--art) 45%, transparent); }
-.lab-start:active { scale: 0.98; }
+.lab-start:disabled { background: color-mix(in srgb, var(--stage-ink) 58%, var(--stage-paper)); }
+.lab-start:disabled i { color: var(--stage-ink-soft); }
+.lab-start:disabled::after, .lab-start:disabled i::after { display: none; }
+.lab-start:enabled:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--art) 45%, transparent); }
+.lab-start:enabled:active { scale: 0.98; }
 .is-running .lab-start i::after { animation-duration: 0.7s; }
 .lab-console button:focus-visible { outline-offset: 2px; }
 .lab-conditions {
@@ -192,6 +201,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   --lean: 2rem;
   --art-height: clamp(16rem, 20vw, 23rem);
   display: grid;
+  overflow: clip;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--stage-gap);
 }
@@ -332,18 +342,6 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-details { padding-block: 0.875rem; }
 .lab-details h2 { font-size: 1.125rem; font-weight: 700; }
 .lab-recording-note { max-width: var(--lab-max); margin-inline: auto; padding: 0 var(--lab-gutter) 0.75rem; }
-.lab-compare-wrap { background: var(--info-soft); }
-.lab-compare-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  max-width: var(--lab-max);
-  margin-inline: auto;
-  padding: 0.5rem var(--lab-gutter);
-}
-
 /* Report */
 .lab-reports-wrap { border-bottom: 1px solid var(--border); background: var(--card); }
 .lab-reports-bar { display: flex; align-items: center; gap: 0.5rem; max-width: var(--lab-max); margin-inline: auto; padding-inline: var(--lab-gutter); }
@@ -489,7 +487,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 
 @media (max-width: 1180px) {
   .lab-stage { grid-template-columns: minmax(0, 1fr); }
-  .lab-console { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); gap: 1rem 2rem; padding: 1.5rem var(--lab-gutter); }
+  .lab-console { grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); gap: 1rem 2rem; padding: 1.5rem var(--lab-gutter); }
   .lab-console-intro { grid-column: 1 / -1; }
   .lab-dps { margin-top: 0; }
   .lab-run { align-self: end; }

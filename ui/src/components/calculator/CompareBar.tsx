@@ -1,147 +1,202 @@
-import { CircleArrowUp, PinOff, RotateCcw, Scale, Zap } from 'lucide-react'
-import type { CompareSnapshot, ConfigDiffItem } from '@lib/compare.ts'
-import { Badge } from '@/components/ui/badge'
+import { useState } from 'react'
+import { ArrowLeftRight, Pencil, Play, RotateCcw, X, Zap } from 'lucide-react'
+import type { CompareBuildSummary, CompareSnapshot, ConfigDiffItem } from '@lib/compare.ts'
+import { Avatar } from '@/components/common/GenshinMedia'
 import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 import { useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
-import { cn } from '@/lib/utils'
 import { fmt } from '@shared/format.ts'
 import { formatConfigChange } from './CompareView'
 
-const signedPct = (v: number) => `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`
-
-const deltaTone = (v: number) =>
-  Math.abs(v) < 0.0005
-    ? 'border-border bg-muted text-muted-foreground'
-    : v > 0
-      ? 'border-[var(--positive)]/35 bg-[var(--positive-soft)] text-[var(--positive)]'
-      : 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
-
-function PendingChanges({ changes }: { changes: ConfigDiffItem[] }) {
+export function EndComparisonButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
   const t = useT()
   return (
-    <div className="flex flex-wrap items-center gap-1">
-      {changes.slice(0, 3).map((item) =>
-        item.changes.slice(0, 2).map((change, idx) => (
-          <span
-            key={`${item.charId}-${idx}`}
-            className="inline-flex items-center gap-1 rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-1.5 py-0.5 text-[0.6875rem] text-primary"
-          >
-            <b>{item.charName}</b>
-            <span>{formatConfigChange(change, t)}</span>
-          </span>
-        )),
-      )}
-    </div>
+    <Button
+      variant="outline"
+      className="shrink-0 gap-1.5 border-primary/50 px-3 font-semibold text-primary hover:border-primary"
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <X className="size-4" />
+      {t('compare.unpinA')}
+    </Button>
   )
 }
 
-/** Shown once a baseline is pinned: the baseline A, how the current team differs from it, and ways to compare the two. */
+interface CompareBarProps {
+  baseline: CompareSnapshot
+  builds: CompareBuildSummary[]
+  findChar: (id: string) => any
+  changes: ConfigDiffItem[]
+  phase: 'unchanged' | 'pending' | 'ready'
+  busy: boolean
+  onEdit: (slot: number) => void
+  onSwap: (slot: number) => void
+  onSwapAB?: (() => void) | null
+  onRun: () => void
+  onFixedCompare: (() => void) | null
+  onLoad: (() => void) | null
+  onUnpin: () => void
+}
+
+/** A is the last simulated team until the first change. B always edits the live team. */
 export function CompareBar({
   baseline,
+  builds,
+  findChar,
   changes,
-  dualDiff = null,
-  running,
-  retesting,
-  isStale,
-  onUnpin,
-  onLoad,
+  phase,
+  busy,
+  onEdit,
+  onSwap,
+  onSwapAB,
+  onRun,
   onFixedCompare,
-  onUpgrade,
-}: {
-  baseline: CompareSnapshot | null
-  /** Build changes since the baseline. */
-  changes: ConfigDiffItem[]
-  /** Dual-metric percentages for a fresh result against `baseline`. */
-  dualDiff?: { fixedPct: number; bestPct: number; sameAsFixed: boolean } | null
-  running: boolean
-  retesting: boolean
-  isStale: boolean
-  onUnpin: () => void
-  /** Null for older baselines, which did not keep their team. */
-  onLoad: (() => void) | null
-  /** Null unless the baseline's script suits the current team. */
-  onFixedCompare: (() => void) | null
-  onUpgrade: () => void
-}) {
+  onLoad,
+  onUnpin,
+}: CompareBarProps) {
   const t = useT()
-  if (!baseline) return null
-  const busy = running || retesting
+  const [editing, setEditing] = useState(false)
+  const ready = phase === 'ready'
+  const Container = ready ? 'div' : Card
+  const unchanged = phase === 'unchanged'
+  const gear = (build: CompareBuildSummary) =>
+    [t('card.consShort', { cons: build.cons }), build.weaponName, t('card.refineShort', { refine: build.refine })].join(
+      ' · ',
+    )
+
   return (
-    <div className="lab-compare-wrap">
-      <div className="lab-compare-bar">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
-          <Badge variant="secondary" className="shrink-0 gap-1 font-semibold text-primary">
-            <Scale className="size-3" />
-            {t('compare.baselineLabel')}
-          </Badge>
-          <strong className="tabular-nums text-sm text-foreground">{fmt(baseline.dps)} DPS</strong>
-          {!isStale && dualDiff && (
-            <div className="inline-flex flex-wrap items-center gap-1 tabular-nums">
-              <span
-                className={cn(
-                  'inline-flex items-center rounded border px-2 py-0.5 text-[0.6875rem] font-semibold',
-                  deltaTone(dualDiff.fixedPct),
-                )}
-              >
-                {t('compare.barFixedTag', { pct: signedPct(dualDiff.fixedPct) })}
-              </span>
-              {!dualDiff.sameAsFixed && (
-                <span
-                  className={cn(
-                    'inline-flex items-center rounded border px-2 py-0.5 text-[0.6875rem] font-semibold',
-                    deltaTone(dualDiff.bestPct),
-                  )}
-                >
-                  {t('compare.barBestTag', { pct: signedPct(dualDiff.bestPct) })}
-                </span>
-              )}
-            </div>
-          )}
-          <span className="truncate text-muted-foreground max-w-[20rem]" title={baseline.names}>
-            {baseline.names}
-          </span>
-          {changes.length > 0 ? (
-            <PendingChanges changes={changes} />
+    <Container className={ready ? 'border-t border-border' : 'overflow-hidden'}>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {ready ? (
+            <Button size="sm" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+              <Pencil className="size-3.5" />
+              {t('compare.editB')}
+            </Button>
           ) : (
-            isStale && <span className="text-[0.6875rem] text-muted-foreground">{t('compare.pendingDiff')}</span>
+            <>
+              <h2 className="font-semibold">{t('compare.editB')}</h2>
+              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
+                {t(unchanged ? 'compare.noChangesYet' : 'compare.pendingDiff')}
+              </p>
+            </>
           )}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-          {onFixedCompare && (
-            <Button
-              size="xs"
-              variant={isStale ? 'default' : 'outline'}
-              disabled={busy}
-              title={t('compare.fixedCompareTitle')}
-              onClick={onFixedCompare}
-            >
-              <Zap className="size-3" />
-              {t('compare.fixedCompare')}
+          {ready && onSwapAB && (
+            <Button variant="ghost" size="sm" disabled={busy} onClick={onSwapAB}>
+              <ArrowLeftRight className="size-3.5" />
+              {t('compare.swapAB')}
             </Button>
           )}
-          <Button size="xs" variant="outline" disabled={busy} onClick={onUpgrade}>
-            <CircleArrowUp className="size-3" />
-            {t('compare.upgradeBtn')}
-          </Button>
-          {onLoad && (
-            <Button size="xs" variant="ghost" disabled={busy} onClick={onLoad}>
-              <RotateCcw className="size-3" />
+        </div>
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
+          {onLoad && !unchanged && (
+            <Button variant="ghost" size="sm" disabled={busy} onClick={onLoad}>
+              <RotateCcw className="size-3.5" />
               {t('compare.loadA')}
             </Button>
           )}
-          <Button
-            size="xs"
-            variant="ghost"
-            disabled={retesting}
-            onClick={onUnpin}
-            className="text-muted-foreground hover:text-destructive"
-          >
-            <PinOff className="size-3" />
-            {t('compare.unpinA')}
-          </Button>
+          <EndComparisonButton disabled={busy} onClick={onUnpin} />
         </div>
       </div>
-    </div>
+      {(!ready || editing) && (
+        <>
+          {!unchanged && (
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border px-4 py-3 sm:px-5">
+              {!ready && changes.length > 0 && (
+                <div className="mr-auto flex flex-wrap gap-1.5 text-xs" aria-live="polite">
+                  {changes.flatMap((item) =>
+                    item.changes.map((change, idx) => (
+                      <span key={item.charId + idx} className="rounded-md bg-[var(--info-soft)] px-2 py-1 text-primary">
+                        <b>{item.charName}</b> {formatConfigChange(change, t)}
+                      </span>
+                    )),
+                  )}
+                </div>
+              )}
+              {onFixedCompare && (
+                <details className="text-xs text-muted-foreground">
+                  <summary className="cursor-pointer py-2">{t('compare.fixedOption')}</summary>
+                  <p className="max-w-sm leading-relaxed">{t('compare.fixedCompareTitle')}</p>
+                  <Button className="mt-2" size="sm" variant="outline" disabled={busy} onClick={onFixedCompare}>
+                    <Zap className="size-3.5" />
+                    {t('compare.fixedCompare')}
+                  </Button>
+                </details>
+              )}
+              <Button disabled={busy} onClick={onRun}>
+                <Play className="size-4" />
+                {t('compare.reoptCompare')}
+              </Button>
+            </div>
+          )}
+          <div className="grid border-t border-border md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <section className="min-w-0 bg-muted/50 px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-1">
+                <h3 className="text-sm font-semibold">{t('compare.baselineLabel')}</h3>
+                <strong className="text-base tabular-nums">{fmt(baseline.dps)} DPS</strong>
+              </div>
+              {baseline.builds?.length ? (
+                <div className="mt-2 grid grid-cols-2 gap-x-3 md:grid-cols-1">
+                  {baseline.builds.map((build) => {
+                    const char = findChar(build.id)
+                    return (
+                      <div key={build.id} className="flex min-w-0 items-center gap-2 py-1.5 md:min-h-13">
+                        {char && <Avatar char={char} className="size-8 shrink-0" />}
+                        <div className="min-w-0 text-xs md:text-[0.8125rem] md:flex md:flex-wrap md:items-center md:gap-x-3">
+                          <b className="block truncate">{build.name}</b>
+                          <span className="block truncate text-muted-foreground" title={gear(build)}>
+                            {gear(build)}
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              ) : (
+                <p className="mt-2 text-xs text-muted-foreground">{baseline.names}</p>
+              )}
+            </section>
+            <section className="min-w-0 border-t border-border px-4 py-3 sm:px-5 md:border-t-0 md:border-l">
+              <h3 className="text-sm font-semibold leading-6 text-primary">
+                {t('compare.currentLabel')} · {t('compare.liveTeam')}
+              </h3>
+              <div className="mt-2 divide-y divide-border/60">
+                {builds.map((build, slot) => (
+                  <div key={build.id} className="flex min-h-13 items-center gap-2 py-1.5">
+                    <Avatar char={findChar(build.id)} className="size-8 shrink-0" />
+                    <div className="min-w-0 flex-1 text-xs md:text-[0.8125rem] sm:flex sm:flex-wrap sm:items-center sm:gap-x-3">
+                      <b className="block truncate">{build.name}</b>
+                      <span className="block truncate text-muted-foreground" title={gear(build)}>
+                        {gear(build)}
+                      </span>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-label={t('compare.editMember', { name: build.name })}
+                      onClick={() => onEdit(slot)}
+                    >
+                      <Pencil className="hidden size-3.5 sm:block" />
+                      {t('card.build')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      aria-label={t('compare.swapMember', { name: build.name })}
+                      onClick={() => onSwap(slot)}
+                    >
+                      <ArrowLeftRight className="hidden size-3.5 sm:block" />
+                      {t('card.swap')}
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        </>
+      )}
+    </Container>
   )
 }

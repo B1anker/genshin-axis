@@ -110,7 +110,16 @@ function SectionTitle({ icon: Icon, children }) {
   )
 }
 
-export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadPanel, state, db, onApplyTeam }) {
+export function CharacterEditDialog({
+  comparing = false,
+  open,
+  onOpenChange,
+  initialSlot = 0,
+  loadPanel,
+  state,
+  db,
+  onApplyTeam,
+}) {
   const t = useT()
   const [slotIndex, setSlotIndex] = useState(initialSlot ?? 0)
   const [slots, setSlots] = useState([])
@@ -417,7 +426,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
             />
             <DialogTitle className="min-w-0 max-[370px]:pl-3">
               <span className="block font-sans text-[0.6875rem] font-medium tracking-widest text-muted-foreground sm:text-xs">
-                {t('edit.headerTitle')}
+                {t(comparing ? 'compare.editB' : 'edit.headerTitle')}
               </span>
               <span className="mt-0.5 flex items-center gap-1.5">
                 <span className="truncate text-base sm:text-2xl" title={char.name}>
@@ -1261,7 +1270,7 @@ export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadP
                 </Button>
                 <Button type="submit" className="hover:bg-primary/90">
                   <Play className="size-3.5 fill-current max-[360px]:hidden" />
-                  {t('bs.applyAndRun')}
+                  {t(comparing ? 'compare.applyRun' : 'bs.applyAndRun')}
                 </Button>
               </div>
             </DialogFooter>
