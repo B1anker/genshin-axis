@@ -2,7 +2,6 @@ import { Snowflake } from 'lucide-react'
 import { ElementIcon } from '@/components/calculator/PartyArt'
 import { Avatar, compactName } from '@/components/common/GenshinMedia'
 import { useT } from '@/lib/i18n'
-import { cn } from '@/lib/utils'
 import { FrostSealFrame } from './FrostSealFrame'
 import { HintTooltip } from './HintTooltip'
 import { clock } from './format'
@@ -63,7 +62,10 @@ export function MemberLabel({
           onClick={onToggle}
           className="rotation-member-label relative cursor-pointer"
         >
-          <Avatar char={char} className={cn('rotation-face', seal && 'rotation-face-sealed')} />
+          <span className="relative shrink-0">
+            <Avatar char={char} className="rotation-face" />
+            {seal && <Snowflake aria-hidden="true" className="rotation-snow" strokeWidth={1.8} />}
+          </span>
           <div className="rotation-member-info min-w-0 flex-1">
             <strong className="flex items-center gap-1 truncate">
               <span className="truncate">{compactName(char.name)}</span>
@@ -78,7 +80,6 @@ export function MemberLabel({
               {share != null && `${share.toFixed(1)}%`}
             </span>
           </div>
-          {seal && <Snowflake aria-hidden="true" className="rotation-snow" strokeWidth={1.6} />}
         </button>
       </HintTooltip>
     </>

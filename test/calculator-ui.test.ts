@@ -897,8 +897,15 @@ test('timeline renders frost-seal state on sealed teammates and self-sealed arch
   const teamHtml = renderToStaticMarkup(
     createElement(TimelineView, { sample: teamSealSample, chars: party, seconds: 60 }),
   )
+  const releasedHtml = renderToStaticMarkup(
+    createElement(TimelineView, { sample: { ...teamSealSample, effects: [] }, chars: party, seconds: 60 }),
+  )
+  const portraits = (html: string) => attributes(html, '.rotation-member-label .rotation-face', 'class')
+  assert.equal(portraits(teamHtml).length, party.length)
+  assert.deepEqual(portraits(teamHtml), portraits(releasedHtml))
   assert.equal(teamHtml.match(/rotation-frost-frame/g)?.length, 2)
-  assert.equal(teamHtml.match(/rotation-face-sealed/g)?.length, 2)
+  assert.equal(teamHtml.match(/rotation-snow/g)?.length, 2)
+  assert.doesNotMatch(releasedHtml, /rotation-snow|rotation-frost-frame/)
   assert.match(teamHtml, /冰封封存中/)
   assert.equal(teamHtml.match(/跳至解封帧/g)?.length, 1)
   assert.match(teamHtml, /解封 6\.00s/)
@@ -929,8 +936,19 @@ test('timeline renders frost-seal state on sealed teammates and self-sealed arch
     createElement(TimelineView, { sample: selfSealSample, chars: party, seconds: 60 }),
   )
   assert.equal(selfHtml.match(/rotation-frost-frame/g)?.length, 1)
-  assert.equal(selfHtml.match(/rotation-face-sealed/g)?.length, 1)
+  assert.deepEqual(portraits(selfHtml), portraits(releasedHtml))
+  assert.equal(selfHtml.match(/rotation-snow/g)?.length, 1)
   assert.match(selfHtml, /慈爱自封中/)
+})
+
+test('timeline frost decorations stay out of the portrait and text layout at every breakpoint', () => {
+  const css = readFileSync(resolve(import.meta.dir, '../ui/src/styles/rotation.css'), 'utf8')
+  assert.match(css, /\.rotation-frost-frame\s*\{[^}]*position: absolute/)
+  assert.match(css, /\.rotation-snow\s*\{[^}]*position: absolute/)
+  for (const [, selector, rules] of css.matchAll(/(\.rotation-member-sealed[^{]+)\{([^}]+)\}/g)) {
+    if (selector.includes('::')) continue
+    assert.doesNotMatch(rules, /(?:width|height|padding|margin|gap|font|clip-path|transform|scale)[\w-]*:/, selector)
+  }
 })
 
 test('the compact overview counts matches beyond its first seven rows and inside folded effects', () => {
