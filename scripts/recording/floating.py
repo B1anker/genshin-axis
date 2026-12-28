@@ -23,6 +23,8 @@ import onnxruntime as ort
 ROI_X0, ROI_Y0, ROI_X1, ROI_Y1 = 0.298, 0.115, 0.835, 0.855
 CHARS = "0123456789X"
 IDX2CHAR = {i + 1: c for i, c in enumerate(CHARS)}
+ELEMENTS = ("pyro", "hydro", "cryo", "electro", "anemo", "geo", "dendro", "physical")
+STYLES = ("normal", "lunar", "stellar")
 OCR_H, OCR_W, LEFT_PAD = 48, 224, 8
 
 
@@ -147,6 +149,7 @@ class FloatingDamageV2:
         self.ocr = ort.InferenceSession(str(ocr_onnx), sess_options=opts, providers=providers)
         self.yolo_in = self.yolo.get_inputs()[0].name
         self.ocr_in = self.ocr.get_inputs()[0].name
+        self.ocr_has_attrs = len(self.ocr.get_outputs()) >= 3
         self.imgsz = imgsz
 
     def detect(
@@ -190,8 +193,8 @@ class FloatingDamageV2:
                 non_dets.append(item)
         return dmg_dets, non_dets
 
-    def read_digits(self, crop_bgr: np.ndarray) -> tuple[str, float, bool]:
-        """Run DigitCRNNv2 at batch=1 (matches BGR training preprocessing). Returns (text, conf, rejected)."""
+    def read_crop(self, crop_bgr: np.ndarray) -> tuple[str, float, bool, str, str]:
+        """Run DigitCRNN (v2 or v3). Returns (text, conf, rejected, element, style)."""
         h, w = crop_bgr.shape[:2]
         avail_w = OCR_W - LEFT_PAD * 2
         scale = min(avail_w / max(1, w), OCR_H / max(1, h))
@@ -202,7 +205,8 @@ class FloatingDamageV2:
         canvas[oy : oy + nh, LEFT_PAD : LEFT_PAD + nw] = resized
         x = (canvas.astype(np.float32).transpose(2, 0, 1) / 255.0)[None, ...]
 
-        logits = self.ocr.run(None, {self.ocr_in: x})[0][0]  # [56, 12]
+        outputs = self.ocr.run(None, {self.ocr_in: x})
+        logits = outputs[0][0]  # [56, 12]
         shifted = logits - logits.max(axis=-1, keepdims=True)
         probs = np.exp(shifted)
         probs /= probs.sum(axis=-1, keepdims=True)
@@ -220,8 +224,22 @@ class FloatingDamageV2:
         text = "".join(chars)
         conf = float(np.mean(char_probs)) if char_probs else 0.0
         if "X" in text or len(text) < 2:
-            return text, conf, True
-        return text, conf, False
+            return text, conf, True, "unknown", "normal"
+
+        if self.ocr_has_attrs and len(outputs) >= 3:
+            el_idx = int(outputs[1][0].argmax())
+            st_idx = int(outputs[2][0].argmax())
+            element = ELEMENTS[el_idx] if 0 <= el_idx < len(ELEMENTS) else "unknown"
+            style = STYLES[st_idx] if 0 <= st_idx < len(STYLES) else "normal"
+        else:
+            element = classify_element_from_crop(crop_bgr)
+            style = "normal"
+        return text, conf, False, element, style
+
+    def read_digits(self, crop_bgr: np.ndarray) -> tuple[str, float, bool]:
+        """Backward-compatible wrapper returning (text, conf, rejected)."""
+        text, conf, rejected, _, _ = self.read_crop(crop_bgr)
+        return text, conf, rejected
 
 
 @dataclass
@@ -233,6 +251,7 @@ class Observation:
     det_conf: float
     text: str
     ocr_conf: float
+    style: str = "normal"
 
 
 @dataclass
@@ -257,6 +276,7 @@ class Track:
         matching = [o for o in valid if o.text == best_text]
         peak = max(matching, key=lambda o: o.det_conf * o.ocr_conf)
         element = Counter(o.element for o in matching).most_common(1)[0][0]
+        style = Counter(o.style for o in matching).most_common(1)[0][0]
         return {
             "tid": self.tid,
             "first_frame": self.obs[0].frame,
@@ -267,6 +287,7 @@ class Track:
             "damage": int(best_text),
             "text": best_text,
             "element_est": element,
+            "style_est": style,
             "track_len": len(self.obs),
             "match_votes": len(matching),
             "vote_share": round(vote_share, 3),

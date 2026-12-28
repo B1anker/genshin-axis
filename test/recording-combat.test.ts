@@ -51,6 +51,158 @@ describe('recording-combat helpers', () => {
     expect(kept.map((h) => h.tid)).toEqual([2, 4, 3])
   })
 
+  test('deduplicateFragments stitches broken continuation tracks of the same floating number', () => {
+    const floats = [
+      mkFloat({
+        tid: 15,
+        damage: 1425,
+        first_frame: 368,
+        last_frame: 400,
+        first_pts: 6.13,
+        element_est: 'physical',
+        confidence: 0.91,
+        track_len: 17,
+      }),
+      mkFloat({
+        tid: 21,
+        damage: 1425,
+        first_frame: 402,
+        last_frame: 406,
+        first_pts: 6.7,
+        element_est: 'physical',
+        confidence: 0.87,
+        track_len: 3,
+      }),
+      mkFloat({
+        tid: 19,
+        damage: 16509,
+        first_frame: 390,
+        last_frame: 410,
+        first_pts: 6.5,
+        element_est: 'pyro',
+        confidence: 0.85,
+        track_len: 11,
+      }),
+      mkFloat({
+        tid: 22,
+        damage: 16509,
+        first_frame: 408,
+        last_frame: 412,
+        first_pts: 6.8,
+        element_est: 'pyro',
+        confidence: 0.76,
+        track_len: 3,
+      }),
+      mkFloat({
+        tid: 23,
+        damage: 16509,
+        first_frame: 412,
+        last_frame: 438,
+        first_pts: 6.87,
+        element_est: 'geo',
+        confidence: 0.88,
+        track_len: 14,
+      }),
+    ]
+    const { kept, dropped } = deduplicateFragments(floats)
+    expect(dropped).toBe(3)
+    expect(kept.length).toBe(2)
+    expect(kept[0]).toMatchObject({ tid: 15, damage: 1425, first_frame: 368, last_frame: 406, track_len: 20 })
+    expect(kept[1]).toMatchObject({
+      tid: 19,
+      damage: 16509,
+      first_frame: 390,
+      last_frame: 438,
+      element_est: 'geo',
+      track_len: 28,
+    })
+  })
+
+  test('deduplicateFragments drops static UI countdown timers and low-confidence glued 8-digit outliers', () => {
+    const floats = [
+      mkFloat({
+        tid: 107,
+        damage: 139,
+        first_frame: 1000,
+        last_frame: 1222,
+        first_pts: 19.23,
+        element_est: 'physical',
+        confidence: 0.62,
+        track_len: 104,
+      }),
+      mkFloat({
+        tid: 304,
+        damage: 21877689,
+        first_frame: 3400,
+        last_frame: 3416,
+        first_pts: 57.93,
+        element_est: 'pyro',
+        confidence: 0.59,
+        track_len: 8,
+      }),
+      mkFloat({
+        tid: 112,
+        damage: 16916,
+        first_frame: 1170,
+        last_frame: 1274,
+        first_pts: 19.56,
+        element_est: 'pyro',
+        confidence: 0.73,
+        track_len: 52,
+      }),
+    ]
+    const { kept, dropped } = deduplicateFragments(floats)
+    expect(dropped).toBe(2)
+    expect(kept.map((h) => h.tid)).toEqual([112])
+  })
+
+  test('attributeFloatingHits rejects non-adjacent cross-element matches and preserves element for multi-owner off-field hits', async () => {
+    const stretches: Stretch[] = [
+      { slot: 1, name: '尼可', id: 'nicole', frame: 0, pts: 1.0, end: 2.0 },
+      { slot: 2, name: '阿蕾奇诺', id: 'arlecchino', frame: 60, pts: 2.0, end: 4.0 },
+      { slot: 3, name: '枫原万叶', id: 'kaedeharakazuha', frame: 180, pts: 4.0, end: 10.0 },
+    ]
+    const casts: Cast[] = [
+      {
+        action: 'E',
+        slot: 3,
+        name: '枫原万叶',
+        id: 'kaedeharakazuha',
+        frame: 200,
+        pts: 4.3,
+        icon: 1,
+        cooldown: 6.0,
+        status: 'observed',
+        reason: 'cooldown',
+      },
+    ]
+    const charElement = new Map([
+      ['nicole', 'pyro'],
+      ['arlecchino', 'pyro'],
+      ['kaedeharakazuha', 'anemo'],
+    ])
+    const baseSimHits: SimHit[] = [
+      {
+        frame: 210,
+        id: 'kaedeharakazuha',
+        element: 'anemo',
+        damage: 7079,
+        ability: 'Chihayaburu (Press)',
+        crit: true,
+        calc: { cr: 0.5, cd: 1.0 },
+      },
+    ]
+    const simulate: Simulate = async () => ({ hits: baseSimHits, actions: [] })
+    const floats = [
+      mkFloat({ tid: 34, damage: 8729, first_frame: 210, first_pts: 4.5, element_est: 'pyro' }),
+      mkFloat({ tid: 40, damage: 4650, first_frame: 270, first_pts: 5.5, element_est: 'pyro' }),
+    ]
+    const { log, matchedBase } = await attributeFloatingHits(floats, stretches, casts, 1.0, 9.0, simulate, charElement)
+    expect(matchedBase).toBe(0)
+    expect(log[0]).toMatchObject({ id: 'reaction', element: 'pyro', damage: 8729 })
+    expect(log[1]).toMatchObject({ id: 'reaction', element: 'pyro', damage: 4650 })
+  })
+
   test('detectCombatWindow anchors start before opening setup cast and ends after last hit', () => {
     const floats = [
       mkFloat({ tid: 1, damage: 11609, first_frame: 210, first_pts: 7.0 }),
@@ -142,6 +294,44 @@ describe('recording-combat helpers', () => {
     expect(log[1]).toMatchObject({ id: 'furina', element: 'hydro', damage: 14188 })
     expect(log[2]).toMatchObject({ id: 'furina', element: 'hydro', damage: 21407 })
     expect(log[3]).toMatchObject({ id: 'arlecchino', element: 'pyro', damage: 115162 })
+  })
+
+  test('attributeFloatingHits preserves physical NA during brief support stretch when OBS LMB input is present and avoids physical fallback for catalysts', async () => {
+    const stretches: Stretch[] = [
+      { slot: 1, name: '尼可', id: 'nicole', frame: 0, pts: 1.0, end: 4.0 },
+      { slot: 4, name: '希诺宁', id: 'xilonen', frame: 200, pts: 4.5, end: 6.67 },
+    ]
+    const casts: Cast[] = [
+      {
+        action: 'E',
+        slot: 4,
+        name: '希诺宁',
+        id: 'xilonen',
+        frame: 240,
+        pts: 5.2,
+        icon: 1,
+        cooldown: 7.0,
+        status: 'observed',
+        reason: 'icon-changed',
+      },
+    ]
+    const charElement = new Map([
+      ['nicole', 'pyro'],
+      ['xilonen', 'geo'],
+    ])
+    const simulate: Simulate = async () => ({ hits: [], actions: [] })
+    const floats = [
+      mkFloat({ tid: 1, damage: 139, first_frame: 90, first_pts: 2.5, element_est: 'physical' }),
+      mkFloat({ tid: 2, damage: 1425, first_frame: 230, first_pts: 5.07, element_est: 'physical' }),
+    ]
+    const { log } = await attributeFloatingHits(floats, stretches, casts, 1.0, 6.0, simulate, charElement, {
+      inputActions: [{ kind: 'attack', key: 'LMB', slot: 4, frame: 228, pts: 5.03, duration: 0.117 }],
+      catalystIds: new Set(['nicole']),
+    })
+    // Catalyst user Nicole never gets physical fallback
+    expect(log[0]).toMatchObject({ id: 'nicole', element: 'pyro', damage: 139 })
+    // Xilonen pre-E physical NA with OBS LMB input stays attributed to xilonen instead of 'reaction'
+    expect(log[1]).toMatchObject({ id: 'xilonen', element: 'physical', damage: 1425 })
   })
 
   test('rescueCrossActorMatches pairs only unpaired replay hits and formatCombatReport renders summary', () => {

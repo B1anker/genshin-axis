@@ -24,6 +24,7 @@ import { dialogsBundle } from '../ui/src/lib/locales/dialogs.ts'
 import { analysisBundle } from '../ui/src/lib/locales/analysis.ts'
 import { auditBundle } from '../ui/src/lib/locales/audit.ts'
 import { compareBundle } from '../ui/src/lib/locales/compare.ts'
+import { combatBundle } from '../ui/src/lib/locales/combat.ts'
 import { reviewBundle } from '../ui/src/lib/locales/review.ts'
 
 afterEach(() => {
@@ -39,6 +40,7 @@ test('all locale bundles share identical keys, non-empty values, and matching pl
     ['analysis', analysisBundle],
     ['audit', auditBundle],
     ['compare', compareBundle],
+    ['combat', combatBundle],
     ['review', reviewBundle],
   ] as const
   for (const [name, bundle] of bundles) {
@@ -61,7 +63,9 @@ test('all locale bundles share identical keys, non-empty values, and matching pl
 
 test('every key written in the interface exists', () => {
   const known = new Set(
-    [dictionaries, dialogsBundle, analysisBundle, auditBundle, reviewBundle].flatMap((b) => Object.keys(b['zh-CN'])),
+    [dictionaries, dialogsBundle, analysisBundle, auditBundle, compareBundle, combatBundle, reviewBundle].flatMap((b) =>
+      Object.keys(b['zh-CN']),
+    ),
   )
   const root = new URL('../ui/src/', import.meta.url)
   let used = 0
