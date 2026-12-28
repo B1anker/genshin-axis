@@ -91,6 +91,7 @@ export function CalculatorApp(props: CalculatorProps) {
   const conditionsKey = useMemo(() => conditionsOf(state), [state])
   const starts = startFlags(state)
 
+  const [teamOptionsOpen, setTeamOptionsOpen] = useState(false)
   const [panelsExpanded, setPanelsExpanded] = useState(false)
   const [reportTab, setReportTab] = useState('overview')
   const reportRef = useRef<HTMLDivElement>(null)
@@ -237,7 +238,11 @@ export function CalculatorApp(props: CalculatorProps) {
   function openReport(tab: string) {
     if (tab === 'upgrades') setUpgradeSlot((slot) => slot ?? 0)
     setReportTab(tab)
-    requestAnimationFrame(() => reportRef.current?.scrollIntoView({ block: 'start' }))
+    requestAnimationFrame(() => {
+      const report = reportRef.current
+      report?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true })
+      report?.scrollIntoView({ block: 'start' })
+    })
   }
 
   // Visiting the tab is just a preview. Keep the original before committing an edit or running B.
@@ -364,6 +369,8 @@ export function CalculatorApp(props: CalculatorProps) {
           </div>
           <section className="lab-details" aria-labelledby="party-title">
             <TeamToolbar
+              expanded={teamOptionsOpen}
+              onToggle={() => setTeamOptionsOpen(!teamOptionsOpen)}
               engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
               starts={starts}
               panelsExpanded={panelsExpanded}
@@ -378,20 +385,23 @@ export function CalculatorApp(props: CalculatorProps) {
               onSave={() => setSaveOpen(true)}
             />
             <TeamMechanics
+              expanded={teamOptionsOpen}
               team={state.team}
               members={members}
               enemyCount={state.enemy.count}
               best={simulation.status === 'idle' ? freshResult?.best : null}
             />
-            <TechniquePicker
-              team={state.team}
-              driver={state.driver}
-              findChar={findChar}
-              onChange={(id, technique) => {
-                const team = state.team.map((c) => (c.id === id ? { ...c, technique } : c))
-                change({ ...state, team, driver: technique !== 'standard' ? id : state.driver }, true)
-              }}
-            />
+            {teamOptionsOpen && (
+              <TechniquePicker
+                team={state.team}
+                driver={state.driver}
+                findChar={findChar}
+                onChange={(id, technique) => {
+                  const team = state.team.map((c) => (c.id === id ? { ...c, technique } : c))
+                  change({ ...state, team, driver: technique !== 'standard' ? id : state.driver }, true)
+                }}
+              />
+            )}
           </section>
           {presetName === recordingName && (
             <p className="lab-recording-note text-xs text-muted-foreground">
@@ -416,7 +426,7 @@ export function CalculatorApp(props: CalculatorProps) {
             {(result || reportTab === 'upgrades' || (reference && reportTab === 'compare')) && (
               <ReportView
                 tab={reportTab}
-                setTab={(tab) => (tab === 'compare' || tab === 'upgrades' ? openReport(tab) : setReportTab(tab))}
+                setTab={openReport}
                 data={result}
                 chars={simulation.members}
                 stale={isStale}

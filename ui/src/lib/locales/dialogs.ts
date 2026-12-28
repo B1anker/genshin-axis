@@ -76,25 +76,25 @@ const zhCN = {
   // TeamDialogs.tsx - HelpDialog
   'help.s1.title': '怎样找到新角色',
   'help.s1.body':
-    '点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。 当前全站使用 Genshin Axis。可在「手法对比」查看引擎版本和导出配置。',
+    '点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。 当前全站使用 Genshin Axis。可在「更多分析」的「候选手法」中查看引擎版本和导出配置。',
   'help.s2.title': '如何找到站场角色',
   'help.s2.body':
     '自动模式比较站场人选，按逐击记录调整挂元素、接球、技能顺序和切人时机。其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。想让她站场输出，可在战斗设置中指定。 Q 需要就绪才能施放，等待也占战斗时间。深度优化还会比较队友顺序、连段和技能取舍。所有候选沿用当前配装，按整场平均 DPS 排名。',
   'help.s3.title': '配队机制',
   'help.s3.body':
-    '在顶栏下方的「队伍配置」中，可以直接查看各角色的初始面板、共鸣、月兆、魔导人数和元素匹配的月、星反应。模拟后显示入选手法的平均触发次数，技能直接造成的月、星伤害可在逐击详情查看。魔导课业、部分角色的星反应强化和旅行者剧情加成默认开启，可在对应角色的「配装」中关闭。',
+    '点角色卡的「…」查看单人初始面板，或点「展开面板」查看全队属性。展开「队伍配置」可查看共鸣、月兆、魔导人数和元素匹配的月、星反应。模拟后显示入选手法的平均触发次数，技能直接造成的月、星伤害可在逐击详情查看。魔导课业、部分角色的星反应强化和旅行者剧情加成默认开启，可在对应角色的「配装」中关闭。',
   'help.s4.title': '试试只换圣遗物',
   'help.s4.body':
     '选择「雷神绫人 · 常规」，计算后打开「方案对比」，再选「雷神绫人 · 三精通」。后者只把雷电将军的沙、杯、冠改成精通主词条，并将冲突的精通副词条清零。看站场人选、超绽放次数和队伍总伤分别怎么变。',
   'help.s5.title': '核对输出时间轴',
   'help.s5.body':
-    '点击或拖动时间轴查看四人面板，按左右箭头逐帧对照。E 为元素战技，Q 为元素爆发，A 为普通攻击。在「草行久超绽放」里点击「深林的记忆 4件」查看目标草抗，再点「摩耶之殿 · 精通分享」查看前台精通变化。点击命中记录可查看该击的实际计算。',
+    '从总览的伤害曲线或「更多分析」进入时间轴。点击或拖动时间轴查看四人面板，按左右箭头逐帧对照。E 为元素战技，Q 为元素爆发，A 为普通攻击。在「草行久超绽放」里点击「深林的记忆 4件」查看目标草抗，再点「摩耶之殿 · 精通分享」查看前台精通变化。点击命中记录可查看该击的实际计算。',
   'help.s6.title': '为什么还不能开 Q',
   'help.s6.body':
-    '「零能量开局」切换全队，战斗设置可逐人选择。打开「能量与爆发」查看首次满能、就绪和施放时间。点「Q 判定」核对施放前的资源和冷却，再到「回能明细」看每批微粒由谁产生、谁在前台接球、实际回能和溢出量。双雷共鸣、西风武器和雷电将军的直接回能可按来源筛选。',
+    '在「队伍配置」中切换全队「零能量开局」，战斗设置可逐人选择。打开「更多分析」里的「充能」查看首次满能、就绪和施放时间。点「Q 判定」核对施放前的资源和冷却，再到「回能明细」看每批微粒由谁产生、谁在前台接球、实际回能和溢出量。双雷共鸣、西风武器和雷电将军的直接回能可按来源筛选。',
   'help.s7.title': '怎样判断谁打出了融化',
   'help.s7.body':
-    '选择「火神融化」，在「元素底与反应」中按目标查看。冰底上挂火，玛薇卡触发融化的基础倍率为 2 倍。火底上挂冰，茜特菈莉触发的基础倍率为 1.5 倍。反应后可能残留旧元素，也可能清空。逐击记录按结算顺序显示，时间轴色条显示帧末状态。附着冷却中的攻击仍能造成伤害。',
+    '选择「火神融化」，在「更多分析」里的「附着」中按目标查看。冰底上挂火，玛薇卡触发融化的基础倍率为 2 倍。火底上挂冰，茜特菈莉触发的基础倍率为 1.5 倍。反应后可能残留旧元素，也可能清空。逐击记录按结算顺序显示，时间轴色条显示帧末状态。附着冷却中的攻击仍能造成伤害。',
   'help.s8.title': '如何比较手法',
   'help.s8.body':
     '先在「战斗设置」指定站场人，模拟后打开「方案对比」，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A 闪与重击收裂隙」或「5A 闪接 3A 重闪」。A、重、闪分别表示普攻、重击和闪避。',
@@ -443,28 +443,28 @@ const en: Record<keyof typeof zhCN, string> = {
   // TeamDialogs.tsx - HelpDialog
   'help.s1.title': 'Finding New Characters',
   'help.s1.body':
-    'Click "Swap" below a character card and choose "New", or search by alias (e.g. Cryo Archon) to find Anastasya. The site runs on Genshin Axis; check "Rotation" for engine version and config export.',
+    'Click "Swap" below a character card and choose "New", or search by alias (e.g. Cryo Archon) to find Anastasya. The site runs on Genshin Axis. Open "Candidates" under "More views" for the engine version and config export.',
   'help.s2.title': 'How the On-Field Driver Is Chosen',
   'help.s2.body':
     'Auto mode compares candidate drivers using hit logs to tune elemental application, funneling, skill order, and swap timing. When teammates cannot provide an opening shield, Danica prioritizes shielding; set her as driver in Battle Settings to play her on-field. Bursts wait until ready, and waiting counts toward fight time. Deep search also tests teammate order, combos, and skill trade-offs. All candidates use current builds and rank by average DPS.',
   'help.s3.title': 'Team Mechanics',
   'help.s3.body':
-    'Under "Team Setup", inspect initial stats, resonance, Moonsign, Hexerei counts, and matched Lunar/Stellar reactions. After simulating, average triggers are shown; direct skill hits appear in Hit Details. Hexerei lessons, Stellar upgrades, and Traveler story bonuses default to on and can be toggled in Build.',
+    'Use the menu on a character card for initial stats or "Show Stats" for the whole team. Expand "Team Setup" for resonance, Moonsign, Hexerei counts, and matched Lunar/Stellar reactions. After simulating, average triggers are shown. See "Hits" for direct skill damage. Hexerei lessons, Stellar upgrades, and Traveler story bonuses default to on and can be toggled in Build.',
   'help.s4.title': 'Try Swapping Only Artifacts',
   'help.s4.body':
-    'Pick "Raiden Ayato · Standard", simulate, open "Compare teams", then switch to "Raiden Ayato · Triple EM". The latter only swaps Raiden’s sands, goblet, and circlet to EM and clears conflicting EM substats so you can compare Hyperbloom counts and total DPS.',
+    'Pick "Raiden Ayato · Standard", simulate, open "Compare", then switch to "Raiden Ayato · Triple EM". The latter only swaps Raiden’s sands, goblet, and circlet to EM and clears conflicting EM substats so you can compare Hyperbloom counts and total DPS.',
   'help.s5.title': 'Inspecting the Rotation Timeline',
   'help.s5.body':
-    'Click or drag the timeline to inspect all four characters’ stats; use Left/Right arrows to step frame by frame. E = Skill, Q = Burst, A = Normal Attack. Click any buff bar or hit entry to see exact calculations.',
+    'Open Timeline from the chart or "More views". Click or drag to inspect all four characters’ stats. Use the arrow keys to step frame by frame. E = Skill, Q = Burst, A = Normal Attack. Click any buff bar or hit entry to see exact calculations.',
   'help.s6.title': 'Why Can’t a Burst Be Cast Yet',
   'help.s6.body':
-    'Toggle "Start 0 Energy" for the whole team or configure per character in Battle Settings. Open the Energy tab to see first full energy, ready time, and cast time, plus per-particle generation, catcher, gained energy, and overflow.',
+    'Toggle "Start 0 Energy" for the whole team or configure per character in Battle Settings. Open "Energy" under "More views" to see first full energy, ready time, and cast time, plus per-particle generation, catcher, gained energy, and overflow.',
   'help.s7.title': 'Checking Who Triggered Melt',
   'help.s7.body':
     'Pick "Mavuika Melt" and inspect the Aura tab by target. Pyro onto Cryo triggers 2× Melt; Cryo onto Pyro triggers 1.5× Melt. Hits are listed in settlement order while timeline bars show end-of-frame aura state.',
   'help.s8.title': 'Comparing Techniques',
   'help.s8.body':
-    'Set a driver in Battle Settings, simulate, open "Compare teams", then switch techniques under Team Setup. Picking an advanced technique assigns that character as driver. Mavuika and Skirk each include approximated advanced combo options.',
+    'Set a driver in Battle Settings, simulate, open "Compare", then switch techniques under Team Setup. Picking an advanced technique assigns that character as driver. Mavuika and Skirk each include approximated advanced combo options.',
   'help.s9.title': 'Reading Results',
   'help.s9.body':
     'Every run starts from the configured initial state. DPS equals total team damage against all targets divided by duration. Timeline and hit logs come from one extra sample run. When results are close, increase iterations or duration.',
@@ -822,16 +822,16 @@ const ko: Record<keyof typeof zhCN, string> = {
     '자동 모드는 타격 기록을 바탕으로 원소 부착, 입자 수급, 스킬 순서 및 교체 타이밍을 조정해 온필드 후보를 비교합니다. 정밀 탐색은 파티 순서와 콤보 길이도 비교하며 모든 후보는 현재 세팅으로 평균 DPS 순위를 매깁니다.',
   'help.s3.title': '파티 메커니즘',
   'help.s3.body':
-    '「파티 구성」에서 초기 스탯, 공명, 달의 징조, 마도 인원 및 대응하는 달/성 반응을 바로 확인할 수 있습니다. 시뮬레이션 후 평균 발동 횟수가 표시됩니다.',
+    '캐릭터 카드의 메뉴에서 초기 스탯을 보거나 「스탯 펼치기」로 파티 전체를 확인하세요. 「파티 구성」을 펼치면 공명, 달의 징조, 마도 인원 및 대응하는 달/성 반응을 바로 확인할 수 있습니다. 시뮬레이션 후 평균 발동 횟수가 표시됩니다.',
   'help.s4.title': '성유물만 바꿔 비교하기',
   'help.s4.body':
     '「라이덴 아야토 · 기본」을 계산 후 「파티 비교」를 열고 「라이덴 아야토 · 3원마」로 전환해 만개 횟수와 총 피해 변화를 비교해 보세요.',
   'help.s5.title': '타임라인 확인',
   'help.s5.body':
-    '타임라인을 클릭하거나 드래그해 4명의 스탯을 확인하고 좌우 방향키로 프레임 단위로 이동하세요. E는 원소전투 스킬, Q는 원소폭발, A는 일반 공격입니다.',
+    '그래프나 「더 보기」에서 타임라인을 열 수 있습니다. 타임라인을 클릭하거나 드래그해 4명의 스탯을 확인하고 좌우 방향키로 프레임 단위로 이동하세요. E는 원소전투 스킬, Q는 원소폭발, A는 일반 공격입니다.',
   'help.s6.title': 'Q를 아직 쓸 수 없는 이유',
   'help.s6.body':
-    '「0에너지 시작」으로 전체 또는 개별 캐릭터의 시작 에너지를 설정하세요. 에너지 탭에서 첫 충전 완료 시점과 입자 수급, 초과량을 확인할 수 있습니다.',
+    '「0에너지 시작」으로 전체 또는 개별 캐릭터의 시작 에너지를 설정하세요. 「더 보기」의 「충전」에서 첫 충전 완료 시점과 입자 수급, 초과량을 확인할 수 있습니다.',
   'help.s7.title': '융해 발동 주체 확인',
   'help.s7.body':
     '「마비카 융해」를 선택해 부착 탭에서 대상별로 확인하세요. 얼음 위 불은 2배, 불 위 얼음은 1.5배 융해입니다. 타격 기록은 정산 순서대로 표시됩니다.',
@@ -1189,16 +1189,16 @@ const ja: Record<keyof typeof zhCN, string> = {
     '自動モードはヒット記録から付着・粒子回収・スキル順・交代タイミングを調整します。詳細探索では編成順やコンボ長も比較し、平均DPS順に並べます。',
   'help.s3.title': '編成ギミック',
   'help.s3.body':
-    '「編成構成」で初期ステータス・共鳴・月兆・魔導人数・対応する月/星反応を確認できます。シミュレーション後に平均発動回数が表示されます。',
+    'キャラカードのメニューで初期ステータスを確認できます。「ステ展開」で全員分を表示します。「編成設定」を開くと共鳴・月兆・魔導人数・対応する月/星反応を確認できます。シミュレーション後に平均発動回数が表示されます。',
   'help.s4.title': '聖遺物だけ変えて比較',
   'help.s4.body':
     '「雷電綾人 · 通常」を計算後に「編成比較」を開き、「雷電綾人 · 熟知3部位」へ切り替えると超開花回数と総ダメージの変化が分かります。',
   'help.s5.title': 'タイムラインの確認',
   'help.s5.body':
-    'タイムラインをクリックまたはドラッグして4人のステータスを確認でき、左右キーで1フレームずつ移動できます。E=元素スキル、Q=元素爆発、A=通常攻撃です。',
+    'グラフまたは「その他の分析」からタイムラインを開けます。クリックまたはドラッグして4人のステータスを確認でき、左右キーで1フレームずつ移動できます。E=元素スキル、Q=元素爆発、A=通常攻撃です。',
   'help.s6.title': 'Qをまだ撃てない理由',
   'help.s6.body':
-    '「0エネ開始」で全員または個別に開始エネルギーを設定できます。エネルギー画面で初回満タン時刻や粒子回収、溢れ量を確認できます。',
+    '「0エネ開始」で全員または個別に開始エネルギーを設定できます。「その他の分析」の「チャージ」で初回満タン時刻や粒子回収、溢れ量を確認できます。',
   'help.s7.title': '溶解のトリガー確認',
   'help.s7.body':
     '「マーヴィカ溶解」を選び、付着タブで対象ごとに確認してください。氷下地に炎は2倍、炎下地に氷は1.5倍です。ヒット記録は処理順に表示されます。',
