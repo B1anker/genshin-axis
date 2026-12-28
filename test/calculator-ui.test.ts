@@ -22,7 +22,9 @@ import {
   shouldBurstIntoMax,
 } from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
-import { CompareBar } from '../ui/src/components/calculator/CompareBar.tsx'
+import { CommandBar } from '../ui/src/components/calculator/CommandBar.tsx'
+import { UpgradeComparePanel } from '../ui/src/components/calculator/UpgradeComparePanel.tsx'
+import { comparisonPhase } from '../ui/src/lib/results.ts'
 import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
 import { SearchTheatre } from '../ui/src/components/calculator/SearchTheatre.tsx'
@@ -114,6 +116,47 @@ test('the lineup shows equipment, initial panels and swap controls directly on t
   assert.ok(expanded.includes('min-h-[7.75rem]'))
 })
 
+function commandBar(phase: ReturnType<typeof comparisonPhase>, status: 'idle' | 'running' = 'idle', retesting = false) {
+  return renderToStaticMarkup(
+    createElement(CommandBar, {
+      state: initial(catalog, '冰神双冰双雷'),
+      simulation: { members: party, result: null, status, progress: null, retesting, isStale: false },
+      leadElement: party[0].element,
+      phase,
+      findChar: character,
+      onEndComparison() {},
+      onSettings() {},
+      onReport() {},
+      onRun() {},
+      onCancel() {},
+    }),
+  )
+}
+
+test('the console runs B rather than opening the editor and waits for the first change', () => {
+  assert.match(commandBar(null), /开始模拟<\/button>/)
+  for (const phase of ['unchanged', 'pending', 'ready'] as const) {
+    const html = commandBar(phase)
+    assert.equal(html.match(/调整方案 B/g)?.length, 1)
+    assert.match(html, /模拟 B 并对比<\/button>/)
+    assert.equal(attributes(html, '.lab-start[disabled]', 'type').length, phase === 'unchanged' ? 1 : 0)
+  }
+  assert.match(commandBar('unchanged'), /先点角色卡改配装或换人/)
+  assert.match(commandBar('pending', 'running'), /取消模拟<\/button>/)
+  assert.deepEqual(attributes(commandBar('ready', 'idle', true), '.lab-start[disabled]', 'type'), ['button'])
+})
+
+test('the comparison exit sits beside the console title and stays disabled during a run or retest', () => {
+  assert.doesNotMatch(commandBar(null), /结束对比/)
+  const comparing = commandBar('unchanged')
+  assert.match(comparing, /调整方案 B<\/p><button[^>]*>[\s\S]*?结束对比<\/button>/)
+  assert.equal(attributes(comparing, '.lab-lead button', 'type').length, 0)
+  const disabled = (html: string) => attributes(html, '.lab-console-heading button[disabled]', 'type')
+  assert.deepEqual(disabled(comparing), [])
+  assert.deepEqual(disabled(commandBar('pending', 'running')), ['button'])
+  assert.deepEqual(disabled(commandBar('ready', 'idle', true)), ['button'])
+})
+
 test('every element has its own emblem and floating pieces', () => {
   const elements = ['anemo', 'cryo', 'dendro', 'electro', 'geo', 'hydro', 'pyro']
   const emblems = elements.map((element) => renderToStaticMarkup(createElement(ElementIcon, { element })))
@@ -128,24 +171,22 @@ test('every element has its own emblem and floating pieces', () => {
   assert.equal(plain, '<i></i>')
 })
 
-test('the baseline bar stays out of the way until a baseline is pinned', () => {
-  const html = renderToStaticMarkup(
-    createElement(CompareBar, {
-      baseline: null,
-      changes: [],
-      running: false,
-      retesting: false,
-      isStale: false,
-      onUnpin() {},
-      onLoad: null,
-      onFixedCompare: null,
-      onUpgrade() {},
-    }),
-  )
-  assert.equal(html, '')
+test('a comparison needs changes and a matching new result before showing a verdict', () => {
+  const team = initial(catalog, '冰神双冰双雷')
+  const original = { state: structuredClone(team) }
+  assert.equal(comparisonPhase(null, team, true), null)
+  assert.equal(comparisonPhase(original, team, true), 'unchanged')
+  team.team[0].cons++
+  assert.equal(comparisonPhase(original, team, false), 'pending')
+  assert.equal(comparisonPhase(original, team, true), 'ready')
+  team.team[0].cons--
+  assert.equal(comparisonPhase(original, team, false), 'unchanged')
+  assert.equal(comparisonPhase(original, { ...team, duration: 45 }, false), 'pending')
+  assert.equal(comparisonPhase(original, { ...team, driver: team.team[0].id }, true), 'ready')
+  assert.equal(comparisonPhase({}, team, true), 'ready') // legacy DPS-only baseline
 })
 
-test('ReportView promotes Overview to the primary tabs and exposes baseline toggle in the report bar', () => {
+test('ReportView opens on Overview and keeps both comparison tools in the report', () => {
   const sampleData = {
     engine: 'Genshin Axis',
     version: 'test',
@@ -199,8 +240,7 @@ test('ReportView promotes Overview to the primary tabs and exposes baseline togg
       data: sampleData,
       chars: party,
       baseline: null,
-      onToggleBaseline() {},
-      tab: 'overview',
+      upgrades: createElement('div'),
       setTab() {},
     }),
   )
@@ -208,7 +248,17 @@ test('ReportView promotes Overview to the primary tabs and exposes baseline togg
   assert.match(overviewHtml, /role="tab"[^>]*><span>时间轴<\/span>/)
   assert.match(overviewHtml, /role="tab"[^>]*><span>充能<\/span>/)
   assert.match(overviewHtml, /role="tab"[^>]*><span>伤害明细<\/span>/)
-  assert.match(overviewHtml, /lab-report-actions[^>]*>.*设为对照组/)
+  assert.deepEqual(attributes(overviewHtml, '[role=tab]', 'aria-selected'), [
+    'true',
+    'false',
+    'false',
+    'false',
+    'false',
+    'false',
+  ])
+  assert.ok(overviewHtml.indexOf('总览') < overviewHtml.indexOf('方案对比'))
+  assert.match(overviewHtml, /命座与武器/)
+  assert.doesNotMatch(overviewHtml, /设为对照组|锁定为基准|差距来源拆解/)
   assert.match(overviewHtml, /lab-overview-card/)
   assert.match(overviewHtml, /lab-chart-frame/)
   assert.match(overviewHtml, /cryo lab-chart-frame/)
@@ -232,20 +282,45 @@ test('ReportView promotes Overview to the primary tabs and exposes baseline togg
     'dendro',
   )
 
-  // Baseline toggle and delta remain accessible directly in the report bar on non-overview tabs
-  const timelineHtml = renderToStaticMarkup(
+  const team = initial(catalog, '冰神双冰双雷')
+  const upgradesHtml = renderToStaticMarkup(
     createElement(ReportView, {
-      data: { ...sampleData, sample: { ...sampleData.sample, trace: { warning: 'no replay' } } },
+      data: sampleData,
+      chars: party,
+      baseline: null,
+      tab: 'upgrades',
+      setTab() {},
+      upgrades: createElement(UpgradeComparePanel, {
+        state: team,
+        db: catalog,
+        slot: 1,
+        onSlotChange() {},
+        busy: false,
+        conditionsKey: '',
+        currentResult: sampleData,
+        async runEvaluate() {},
+        async runSimulate() {},
+        onApplyVariant() {},
+      }),
+    }),
+  )
+  assert.match(upgradesHtml, /命座、专武与精炼收益/)
+  assert.match(upgradesHtml, /当前配装/)
+  assert.match(upgradesHtml, /开始对比/)
+  assert.doesNotMatch(upgradesHtml, /role="dialog"|同轴快比/)
+  assert.equal(attributes(upgradesHtml, 'button[aria-pressed]', 'aria-pressed')[1], 'true')
+
+  const withBaseline = renderToStaticMarkup(
+    createElement(ReportView, {
+      data: sampleData,
       chars: party,
       baseline: { names: '对照队', dps: 200000, characters: [] },
-      onToggleBaseline() {},
-      tab: 'timeline',
+      tab: 'overview',
       setTab() {},
     }),
   )
-  assert.match(timelineHtml, /lab-report-actions[^>]*>.*对照 200,000/)
-  assert.match(timelineHtml, /\+13\.9%/)
-  assert.match(timelineHtml, /取消对照/)
+  assert.match(withBaseline, /原方案 A · 对照队 · 200,000 DPS/)
+  assert.match(withBaseline, /\+13\.9%/)
 })
 
 test('ActionToast keeps an aria-live region and renders undo/redo/dismiss controls', () => {

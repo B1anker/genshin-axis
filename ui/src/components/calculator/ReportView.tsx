@@ -97,6 +97,7 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
 /** What each tab answers. */
 const tabNotes = {
   compare: 'report.note.compare',
+  upgrades: 'report.note.upgrades',
   overview: 'report.note.overview',
   timeline: 'report.note.timeline',
   energy: 'report.note.energy',
@@ -107,7 +108,6 @@ const tabNotes = {
 }
 
 export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond = null, compact = false }) {
-  const [locale] = useLocale()
   const t = useT()
   const [hoverIdx, setHoverIdx] = useState(null)
   const damage = useMemo(() => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [], [best])
@@ -192,7 +192,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
               </span>
               <span className="inline-flex items-center gap-1 text-muted-foreground">
                 <i className="inline-block w-3 border-t-2 border-dashed border-muted-foreground/75" />
-                {t('report.baselineLegend').replace(/^---\s*/, '')}
+                {t('report.baselineLegend')}
               </span>
             </>
           )}
@@ -268,7 +268,6 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
 }
 
 function SearchNoteBanner({ data, className = '' }) {
-  const [locale] = useLocale()
   const t = useT()
   const { optimization: o, firstPass, best: b } = data
   const gain = b.dps - firstPass
@@ -675,43 +674,122 @@ function RankingTab({ data, chars }) {
   )
 }
 
-export function ReportView({
-  data,
-  chars,
-  baseline,
-  currentSnapshot = null,
-  fixedSnapshot = null,
-  onToggleBaseline,
-  onPinBaseline = null,
-  onClearBaseline = null,
-  onSwapAB = null,
-  onLoadBaseline = null,
-  onReverify = null,
-  reverifying = false,
-  onOpenUpgrade = null,
-  tab,
-  setTab,
-}: {
+interface ReportProps {
   data: any
   chars: any[]
+  /** Present only when a distinct, up-to-date B can be compared. */
   baseline: any
   currentSnapshot?: any
   fixedSnapshot?: any
-  onToggleBaseline: () => void
-  onPinBaseline?: (() => void) | null
-  onClearBaseline?: (() => void) | null
-  onSwapAB?: (() => void) | null
-  onLoadBaseline?: (() => void) | null
+  editor?: React.ReactNode
+  upgrades?: React.ReactNode
+  stale?: boolean
   onReverify?: (() => void) | null
   reverifying?: boolean
-  onOpenUpgrade?: (() => void) | null
-  tab: string
+  tab?: string
   setTab: (tab: string) => void
-}) {
+}
+
+export function ReportView(props: ReportProps) {
+  const { data, tab = 'overview', setTab, editor, upgrades } = props
+  const t = useT()
+  const traceAvailable =
+    !!data && !data.sample?.trace?.warning && data.sample?.trace?.frames === data.best.duration * 60
+  const tabLabels = {
+    overview: t('report.tabOverview'),
+    compare: t('report.tabCompare'),
+    upgrades: t('report.tabUpgrades'),
+    timeline: t('report.tabTimeline'),
+    energy: t('report.tabEnergy'),
+    aura: t('report.tabAura'),
+    stats: t('report.tabStats'),
+    ranking: t('report.tabRanking'),
+    hits: t('report.tabHits'),
+  }
+
+  const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'overview' : tab
+  const primaryTabs = [
+    ...(data ? ['overview'] : []),
+    ...(editor || data ? ['compare'] : []),
+    'upgrades',
+    ...(data ? ['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'] : []),
+  ]
+  const otherTabs = ['ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
+  return (
+    <section className="lab-report">
+      <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
+        <div className="lab-reports-wrap">
+          <div className="lab-reports-bar">
+            <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
+              {primaryTabs.map((key) => (
+                <TabsTrigger key={key} value={key}>
+                  <span>{tabLabels[key]}</span>
+                  <small>{t(tabNotes[key])}</small>
+                </TabsTrigger>
+              ))}
+              {otherTabs.includes(activeTab) && (
+                <TabsTrigger value={activeTab}>
+                  <span>{tabLabels[activeTab]}</span>
+                  <small>{t(tabNotes[activeTab])}</small>
+                </TabsTrigger>
+              )}
+            </TabsList>
+            {data && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="lab-more"
+                    aria-label={t('report.moreAnalysis')}
+                    title={t('report.moreAnalysis')}
+                  >
+                    <Ellipsis />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {otherTabs.map((key) => (
+                    <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
+                      {tabLabels[key]}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+          </div>
+        </div>
+        <div className="lab-tab-body">
+          <TabsContent value="upgrades" forceMount hidden={activeTab !== 'upgrades'}>
+            {upgrades}
+          </TabsContent>
+          {!data && <TabsContent value="compare">{editor}</TabsContent>}
+        </div>
+        {data && (
+          <ReportPanels {...props} activeTab={activeTab} tabLabels={tabLabels} traceAvailable={traceAvailable} />
+        )}
+      </Tabs>
+    </section>
+  )
+}
+
+function ReportPanels({
+  data,
+  chars,
+  baseline,
+  currentSnapshot,
+  fixedSnapshot,
+  editor,
+  stale,
+  onReverify,
+  reverifying,
+  tab,
+  setTab,
+  activeTab,
+  tabLabels,
+  traceAvailable,
+}: ReportProps & { activeTab: string; tabLabels: Record<string, string>; traceAvailable: boolean }) {
   const [jumpReq, setJumpReq] = useState(null)
   const b = data.best
   const totalFrames = b.duration * 60
-  const traceAvailable = !data.sample?.trace?.warning && data.sample?.trace?.frames === totalFrames
 
   const resolvedCurrentSnapshot = useMemo(
     () =>
@@ -757,20 +835,6 @@ export function ReportView({
       return warningNames[k] ? t(key as any) : k
     })
 
-  const tabLabels = {
-    compare: t('report.tabCompare'),
-    overview: t('report.tabOverview'),
-    timeline: t('report.tabTimeline'),
-    energy: t('report.tabEnergy'),
-    aura: t('report.tabAura'),
-    stats: t('report.tabStats'),
-    ranking: t('report.tabRanking'),
-    hits: t('report.tabHits'),
-  }
-
-  const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'overview' : tab
-  const primaryTabs = ['compare', 'overview', 'timeline', ...(traceAvailable ? ['energy'] : []), 'hits']
-  const otherTabs = ['ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
   const showTimeline = activeTab === 'timeline'
   // Keep the timeline's state and scroll position after its first visit. A fresh
   // simulation can reuse the previous seed, so reset by sample identity.
@@ -788,387 +852,306 @@ export function ReportView({
   }
 
   return (
-    <section className="lab-report">
-      <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
-        <div className="lab-reports-wrap">
-          <div className="lab-reports-bar">
-            <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
-              {primaryTabs.map((key) => (
-                <TabsTrigger key={key} value={key}>
-                  <span>{tabLabels[key]}</span>
-                  <small>{t(tabNotes[key])}</small>
-                </TabsTrigger>
-              ))}
-              {otherTabs.includes(activeTab) && (
-                <TabsTrigger value={activeTab}>
-                  <span>{tabLabels[activeTab]}</span>
-                  <small>{t(tabNotes[activeTab])}</small>
-                </TabsTrigger>
-              )}
-            </TabsList>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="lab-more"
-                  aria-label={t('report.moreAnalysis')}
-                  title={t('report.moreAnalysis')}
-                >
-                  <Ellipsis />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {otherTabs.map((key) => (
-                  <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
-                    {tabLabels[key]}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <div className="lab-report-actions ml-auto flex shrink-0 items-center gap-2">
-              {baseline && (
-                <span
-                  title={t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
-                  className="hidden md:inline-flex max-w-[16rem] items-center gap-1.5 truncate text-xs text-muted-foreground"
-                >
-                  <span className="truncate">{t('report.baselineTag', { dps: fmt(baseline.dps) })}</span>
-                  {diff !== null && (
-                    <b
-                      className={cn(
-                        'shrink-0 font-semibold',
-                        Math.abs(diff) < 0.0005
-                          ? 'text-muted-foreground'
-                          : diff < 0
-                            ? 'text-[var(--danger)]'
-                            : 'text-[var(--positive)]',
-                      )}
-                    >
-                      {diff > 0.0005 ? '+' : ''}
-                      {(diff * 100).toFixed(1)}%
-                    </b>
-                  )}
-                </span>
-              )}
-              <Button
-                variant={baseline ? 'secondary' : 'outline'}
-                size="xs"
-                onClick={onToggleBaseline}
-                aria-label={baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
-                className="text-xs"
-              >
-                <Pin className={cn('size-3.5', baseline && 'text-primary')} />
-                <span className="hidden sm:inline">
-                  {baseline ? t('report.unpinBaseline') : t('report.pinBaseline')}
-                </span>
-              </Button>
-            </div>
-          </div>
-        </div>
-        <div className="lab-tab-body" key={replay.key}>
-          <TabsContent value="compare" className="space-y-4">
-            <CompareView
-              data={data}
-              chars={chars}
-              baseline={baseline}
-              currentSnapshot={resolvedCurrentSnapshot}
-              fixedSnapshot={fixedSnapshot}
-              onPinBaseline={onPinBaseline ?? onToggleBaseline}
-              onClearBaseline={onClearBaseline ?? onToggleBaseline}
-              onSwapAB={onSwapAB}
-              onLoadBaseline={onLoadBaseline}
-              onReverify={onReverify}
-              reverifying={reverifying}
-              onOpenUpgrade={onOpenUpgrade ?? undefined}
-              chart={
-                <DpsAreaChart
-                  best={b}
-                  baseline={baseline}
-                  element={primaryElement}
-                  onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', 'compare')}
-                />
-              }
-              fixedChart={
-                data.fixed ? (
-                  <DpsAreaChart
-                    best={data.fixed}
-                    baseline={baseline}
-                    element={primaryElement}
-                    onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', 'compare')}
-                  />
-                ) : undefined
-              }
-            />
-          </TabsContent>
-          <TabsContent value="overview" className="space-y-3">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
-              <Card className="lab-overview-card flex flex-col px-5 py-4">
-                <div className="flex items-center gap-2">
-                  <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('cmd.avgDps')}</h2>
-                  <div className="ml-auto inline-flex items-baseline gap-1.5 text-xs text-muted-foreground">
-                    <span>{t('report.totalDamage')}</span>
-                    <b className="font-semibold text-foreground">{fmt(b.total)}</b>
-                  </div>
+    <div className={cn('lab-tab-body', stale && activeTab !== 'compare' && 'opacity-70')}>
+      {/* A paired retest replaces the replay, but keeps the selected rotation and its open details. */}
+      <TabsContent value="compare" className="space-y-4">
+        {baseline ? (
+          <CompareView
+            chars={chars}
+            baseline={baseline}
+            currentSnapshot={resolvedCurrentSnapshot}
+            fixedSnapshot={fixedSnapshot}
+            editor={editor}
+            onReverify={onReverify}
+            reverifying={reverifying}
+            chart={
+              <DpsAreaChart
+                best={b}
+                baseline={baseline}
+                element={primaryElement}
+                onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', 'compare')}
+              />
+            }
+            fixedChart={
+              data.fixed ? <DpsAreaChart best={data.fixed} baseline={baseline} element={primaryElement} /> : undefined
+            }
+          />
+        ) : (
+          editor
+        )}
+      </TabsContent>
+      <React.Fragment key={replay.key}>
+        <TabsContent value="overview" className="space-y-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
+            <Card className="lab-overview-card flex flex-col px-5 py-4">
+              <div className="flex items-center gap-2">
+                <h2 className="lab-overview-title text-[1.0625rem] text-foreground">
+                  {t(stale ? 'cmd.lastDps' : 'cmd.avgDps')}
+                </h2>
+                <div className="ml-auto inline-flex items-baseline gap-1.5 text-xs text-muted-foreground">
+                  <span>{t('report.totalDamage')}</span>
+                  <b className="font-semibold text-foreground">{fmt(b.total)}</b>
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <strong className="lab-overview-dps text-foreground">{fmt(b.dps)}</strong>
-                  {diff !== null && (
-                    <span
-                      className={cn(
-                        'inline-flex items-center rounded border px-2 py-0.5 text-xs font-semibold leading-none',
-                        Math.abs(diff) < 0.0005
-                          ? 'border-border bg-muted text-muted-foreground'
-                          : diff < 0
-                            ? 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
-                            : 'border-[var(--positive)]/30 bg-[var(--positive-soft)] text-[var(--positive)]',
-                      )}
-                    >
-                      {diff > 0.0005 ? '+' : ''}
-                      {(diff * 100).toFixed(1)}%
-                    </span>
-                  )}
-                </div>
-                {baseline ? (
-                  <div
-                    title={t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
-                    className="mt-2 flex items-center gap-2 rounded bg-muted px-2.5 py-1 text-xs text-foreground"
-                  >
-                    <Pin className="size-3 shrink-0 text-primary" aria-hidden="true" />
-                    <span className="min-w-0 truncate">
-                      {t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="mt-1.5 text-xs text-muted-foreground">
-                    {t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
-                  </div>
-                )}
-                <DpsAreaChart
-                  best={b}
-                  baseline={baseline}
-                  element={primaryElement}
-                  onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', null)}
-                />
-              </Card>
-
-              <Card className="lab-overview-card flex flex-col px-5 py-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h2>
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <strong className="lab-overview-dps text-foreground">{fmt(b.dps)}</strong>
+                {diff !== null && (
                   <span
-                    title={`${t('cmd.driverMode', { name: driver.meta.name })} · ${b.title}`}
-                    className="ml-auto max-w-[min(100%,24rem)] truncate text-xs text-muted-foreground"
+                    className={cn(
+                      'inline-flex items-center rounded border px-2 py-0.5 text-xs font-semibold leading-none',
+                      Math.abs(diff) < 0.0005
+                        ? 'border-border bg-muted text-muted-foreground'
+                        : diff < 0
+                          ? 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
+                          : 'border-[var(--positive)]/30 bg-[var(--positive-soft)] text-[var(--positive)]',
+                    )}
                   >
-                    {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
+                    {diff > 0.0005 ? '+' : ''}
+                    {(diff * 100).toFixed(1)}%
                   </span>
-                </div>
-
-                {/* Team elemental share bar */}
-                <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-xs">
-                  {ranked.map((c) => {
-                    const pct = b.dps > 0 ? (100 * c.dps) / b.dps : 0
-                    if (pct <= 0) return null
-                    return (
-                      <span
-                        key={c.id}
-                        title={`${c.meta.name} · ${pct.toFixed(1)}%`}
-                        className={cn(c.meta.element, 'lab-share-fill block h-full')}
-                        style={{ width: `${pct}%` }}
-                      />
-                    )
-                  })}
-                </div>
-
-                <div className="mt-2.5 overflow-x-auto">
-                  <div className="min-w-[20.625rem]">
-                    <div className="grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 border-b border-border/75 px-1.5 pb-1.5 text-[0.6875rem] font-medium text-muted-foreground">
-                      <span>{t('report.colChar')}</span>
-                      <span className="text-right">{t('report.fieldTime')}</span>
-                      <span>{t('report.share')}</span>
-                      <span className="text-right">{t('report.charDps')}</span>
-                    </div>
-                    <div className="divide-y divide-border/50">
-                      {ranked.map((c) => {
-                        const share = percentage(c.dps, b.dps)
-                        const baseChar = baselineCharMap.get(c.id)
-                        const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
-                        const isRowDriver = c.id === b.driver
-                        return (
-                          <div
-                            key={c.id}
-                            className={cn(
-                              c.meta.element,
-                              'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
-                            )}
-                          >
-                            <div className="flex min-w-0 items-center gap-2">
-                              <Avatar
-                                char={c.meta}
-                                className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs"
-                              />
-                              <div className="min-w-0 flex items-center gap-1.5">
-                                <ElementIcon element={c.meta.element} className="size-3.5" />
-                                <strong className="truncate font-semibold leading-snug text-foreground">
-                                  {c.meta.name}
-                                </strong>
-                                {isRowDriver && (
-                                  <span className="shrink-0 rounded bg-[var(--pastel)] px-1.5 py-0.5 text-[0.625rem] font-semibold leading-none text-[var(--chart-ink,var(--tone))]">
-                                    {t('card.driverBadge')}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            <span className="text-right text-xs sm:text-[0.8125rem] text-muted-foreground">
-                              <b className="font-medium text-foreground/90">{c.field.toFixed(1)}s</b>
-                              {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
-                                <small className="block text-[0.625rem] text-muted-foreground">
-                                  {c.field - baseChar.field > 0 ? '+' : ''}
-                                  {(c.field - baseChar.field).toFixed(1)}s
-                                </small>
-                              )}
-                            </span>
-                            <div className="flex items-center gap-2.5">
-                              <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
-                                <i className="lab-share-fill block h-full" style={{ width: share }} />
-                              </div>
-                              <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
-                                {share}
-                              </b>
-                            </div>
-                            <strong className="text-right font-bold leading-tight text-foreground">
-                              {fmt(c.dps)}
-                              {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
-                                <small
-                                  className={cn(
-                                    'block text-[0.625rem] font-semibold',
-                                    charDiff < 0 ? 'text-[var(--danger)]' : 'text-[var(--positive)]',
-                                  )}
-                                >
-                                  {charDiff > 0 ? '+' : ''}
-                                  {(charDiff * 100).toFixed(1)}%
-                                </small>
-                              )}
-                            </strong>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </div>
-            <div className="space-y-1.5">
-              <SearchNoteBanner data={data} />
-              {(comparison || focus || warns.length > 0) && (
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-1 text-xs text-muted-foreground">
-                  {(comparison || focus) && (
-                    <span>
-                      {comparison}
-                      {focus}
-                    </span>
-                  )}
-                  {warns.length > 0 && (
-                    <span>{t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}</span>
-                  )}
-                </div>
-              )}
-            </div>
-          </TabsContent>
-          <TabsContent
-            value="timeline"
-            className="lab-timeline"
-            forceMount={replay.visited || undefined}
-            hidden={!showTimeline}
-          >
-            <TimelineView
-              sample={data.sample}
-              shares={Object.fromEntries(ranked.map((c) => [c.id, b.dps ? (100 * c.dps) / b.dps : 0]))}
-              chars={chars}
-              seconds={b.duration}
-              embedLedgers={false}
-              jumpRequest={jumpReq}
-              onOpenLedgerTab={(targetTab) => setTab(targetTab)}
-            />
-            <div className="rotation-details space-y-3">
-              <div className="flex flex-wrap items-start gap-2">
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold">
-                    {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
-                  </h3>
-                  {(comparison || focus) && (
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {comparison}
-                      {focus}
-                    </p>
-                  )}
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {t('report.timelineReplayNote', { reason: b.reason })}
-                  </p>
-                </div>
-                {jumpReq?.fromTab && (
-                  <Button
-                    variant="secondary"
-                    size="xs"
-                    onClick={() => {
-                      const prev = jumpReq.fromTab
-                      setJumpReq(null)
-                      setTab(prev)
-                    }}
-                  >
-                    <ArrowLeft className="size-3.5" />
-                    {t('common.back')} · {tabLabels[jumpReq.fromTab]}
-                  </Button>
                 )}
               </div>
-              <SearchNoteBanner data={data} />
-              {warns.length > 0 && (
-                <p className="text-xs text-muted-foreground">
-                  {t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}
+              {baseline ? (
+                <div
+                  title={t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
+                  className="mt-2 flex items-center gap-2 rounded bg-muted px-2.5 py-1 text-xs text-foreground"
+                >
+                  <Pin className="size-3 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 truncate">
+                    {t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
+                  </span>
+                </div>
+              ) : (
+                <div className="mt-1.5 text-xs text-muted-foreground">
+                  {t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
+                </div>
+              )}
+              <DpsAreaChart
+                best={b}
+                baseline={baseline}
+                element={primaryElement}
+                onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', null)}
+              />
+            </Card>
+
+            <Card className="lab-overview-card flex flex-col px-5 py-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h2>
+                <span
+                  title={`${t('cmd.driverMode', { name: driver.meta.name })} · ${b.title}`}
+                  className="ml-auto max-w-[min(100%,24rem)] truncate text-xs text-muted-foreground"
+                >
+                  {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
+                </span>
+              </div>
+
+              {/* Team elemental share bar */}
+              <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-xs">
+                {ranked.map((c) => {
+                  const pct = b.dps > 0 ? (100 * c.dps) / b.dps : 0
+                  if (pct <= 0) return null
+                  return (
+                    <span
+                      key={c.id}
+                      title={`${c.meta.name} · ${pct.toFixed(1)}%`}
+                      className={cn(c.meta.element, 'lab-share-fill block h-full')}
+                      style={{ width: `${pct}%` }}
+                    />
+                  )
+                })}
+              </div>
+
+              <div className="mt-2.5 overflow-x-auto">
+                <div className="min-w-[20.625rem]">
+                  <div className="grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 border-b border-border/75 px-1.5 pb-1.5 text-[0.6875rem] font-medium text-muted-foreground">
+                    <span>{t('report.colChar')}</span>
+                    <span className="text-right">{t('report.fieldTime')}</span>
+                    <span>{t('report.share')}</span>
+                    <span className="text-right">{t('report.charDps')}</span>
+                  </div>
+                  <div className="divide-y divide-border/50">
+                    {ranked.map((c) => {
+                      const share = percentage(c.dps, b.dps)
+                      const baseChar = baselineCharMap.get(c.id)
+                      const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
+                      const isRowDriver = c.id === b.driver
+                      return (
+                        <div
+                          key={c.id}
+                          className={cn(
+                            c.meta.element,
+                            'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
+                          )}
+                        >
+                          <div className="flex min-w-0 items-center gap-2">
+                            <Avatar
+                              char={c.meta}
+                              className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs"
+                            />
+                            <div className="min-w-0 flex items-center gap-1.5">
+                              <ElementIcon element={c.meta.element} className="size-3.5" />
+                              <strong className="truncate font-semibold leading-snug text-foreground">
+                                {c.meta.name}
+                              </strong>
+                              {isRowDriver && (
+                                <span className="shrink-0 rounded bg-[var(--pastel)] px-1.5 py-0.5 text-[0.625rem] font-semibold leading-none text-[var(--chart-ink,var(--tone))]">
+                                  {t('card.driverBadge')}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <span className="text-right text-xs sm:text-[0.8125rem] text-muted-foreground">
+                            <b className="font-medium text-foreground/90">{c.field.toFixed(1)}s</b>
+                            {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
+                              <small className="block text-[0.625rem] text-muted-foreground">
+                                {c.field - baseChar.field > 0 ? '+' : ''}
+                                {(c.field - baseChar.field).toFixed(1)}s
+                              </small>
+                            )}
+                          </span>
+                          <div className="flex items-center gap-2.5">
+                            <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
+                              <i className="lab-share-fill block h-full" style={{ width: share }} />
+                            </div>
+                            <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
+                              {share}
+                            </b>
+                          </div>
+                          <strong className="text-right font-bold leading-tight text-foreground">
+                            {fmt(c.dps)}
+                            {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
+                              <small
+                                className={cn(
+                                  'block text-[0.625rem] font-semibold',
+                                  charDiff < 0 ? 'text-[var(--danger)]' : 'text-[var(--positive)]',
+                                )}
+                              >
+                                {charDiff > 0 ? '+' : ''}
+                                {(charDiff * 100).toFixed(1)}%
+                              </small>
+                            )}
+                          </strong>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+          <div className="space-y-1.5">
+            <SearchNoteBanner data={data} />
+            {(comparison || focus || warns.length > 0) && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-1 text-xs text-muted-foreground">
+                {(comparison || focus) && (
+                  <span>
+                    {comparison}
+                    {focus}
+                  </span>
+                )}
+                {warns.length > 0 && (
+                  <span>{t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}</span>
+                )}
+              </div>
+            )}
+          </div>
+        </TabsContent>
+        <TabsContent
+          value="timeline"
+          className="lab-timeline"
+          forceMount={replay.visited || undefined}
+          hidden={!showTimeline}
+        >
+          <TimelineView
+            sample={data.sample}
+            shares={Object.fromEntries(ranked.map((c) => [c.id, b.dps ? (100 * c.dps) / b.dps : 0]))}
+            chars={chars}
+            seconds={b.duration}
+            embedLedgers={false}
+            jumpRequest={jumpReq}
+            onOpenLedgerTab={(targetTab) => setTab(targetTab)}
+          />
+          <div className="rotation-details space-y-3">
+            <div className="flex flex-wrap items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-semibold">
+                  {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
+                </h3>
+                {(comparison || focus) && (
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {comparison}
+                    {focus}
+                  </p>
+                )}
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t('report.timelineReplayNote', { reason: b.reason })}
                 </p>
+              </div>
+              {jumpReq?.fromTab && (
+                <Button
+                  variant="secondary"
+                  size="xs"
+                  onClick={() => {
+                    const prev = jumpReq.fromTab
+                    setJumpReq(null)
+                    setTab(prev)
+                  }}
+                >
+                  <ArrowLeft className="size-3.5" />
+                  {t('common.back')} · {tabLabels[jumpReq.fromTab]}
+                </Button>
               )}
             </div>
-          </TabsContent>
+            <SearchNoteBanner data={data} />
+            {warns.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}
+              </p>
+            )}
+          </div>
+        </TabsContent>
 
-          {traceAvailable && (
-            <TabsContent value="energy">
-              <EnergyPanelView
-                sample={data.sample}
-                chars={chars}
-                standalone
-                onJump={(frame) => jumpToTimeline(frame, 'energy', 'energy')}
-              />
-            </TabsContent>
-          )}
-
-          {traceAvailable && (
-            <TabsContent value="aura" className="space-y-3">
-              <h3 className="text-base font-semibold">{t('report.tabAura')}</h3>
-              <AuraLogView
-                hits={data.sample.hits}
-                chars={chars}
-                totalFrames={totalFrames}
-                onJump={(frame, hit) => jumpToTimeline(frame, 'aura', 'aura', hit)}
-                actions={data.sample.actions}
-              />
-            </TabsContent>
-          )}
-
-          <TabsContent value="stats">
-            <StatsTab best={b} chars={chars} />
-          </TabsContent>
-
-          <TabsContent value="ranking">
-            <RankingTab data={data} chars={chars} />
-          </TabsContent>
-
-          <TabsContent value="hits">
-            <HitListView
+        {traceAvailable && (
+          <TabsContent value="energy">
+            <EnergyPanelView
               sample={data.sample}
-              names={chars.map((c) => c.name)}
               chars={chars}
-              onJumpToFrame={(frame, hit) => jumpToTimeline(frame, 'all', 'hits', hit)}
+              standalone
+              onJump={(frame) => jumpToTimeline(frame, 'energy', 'energy')}
             />
           </TabsContent>
-        </div>
-      </Tabs>
-    </section>
+        )}
+
+        {traceAvailable && (
+          <TabsContent value="aura" className="space-y-3">
+            <h3 className="text-base font-semibold">{t('report.tabAura')}</h3>
+            <AuraLogView
+              hits={data.sample.hits}
+              chars={chars}
+              totalFrames={totalFrames}
+              onJump={(frame, hit) => jumpToTimeline(frame, 'aura', 'aura', hit)}
+              actions={data.sample.actions}
+            />
+          </TabsContent>
+        )}
+
+        <TabsContent value="stats">
+          <StatsTab best={b} chars={chars} />
+        </TabsContent>
+
+        <TabsContent value="ranking">
+          <RankingTab data={data} chars={chars} />
+        </TabsContent>
+
+        <TabsContent value="hits">
+          <HitListView
+            sample={data.sample}
+            names={chars.map((c) => c.name)}
+            chars={chars}
+            onJumpToFrame={(frame, hit) => jumpToTimeline(frame, 'all', 'hits', hit)}
+          />
+        </TabsContent>
+      </React.Fragment>
+    </div>
   )
 }

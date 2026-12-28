@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { buildSummariesFromState, diffBuilds } from '@lib/compare.ts'
+import { buildSummariesFromState, canReuseBaselineRotation, diffBuilds } from '@lib/compare.ts'
 import { ActionToast } from '@/components/common/ActionToast'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import type { EngineClient } from '@/engine/client'
@@ -13,7 +13,7 @@ import { commit, redo, startHistory, undo } from '@/lib/history'
 import { localizePreset, localizeTier, useDocumentTitle, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
 import '@/lib/locales/dialogs'
-import { makeBaselineSnapshot } from '@/lib/results'
+import { comparisonPhase, makeBaselineSnapshot } from '@/lib/results'
 import { historyShortcut } from '@/lib/shortcuts'
 import { readLocal } from '@/lib/storage'
 import { cn } from '@/lib/utils'
@@ -35,7 +35,7 @@ import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog,
 import { TeamMechanics } from './TeamMechanics'
 import { TeamToolbar } from './TeamToolbar'
 import { TechniquePicker } from './TechniquePicker'
-import { UpgradeCompareDialog } from './UpgradeCompareDialog'
+import { UpgradeComparePanel } from './UpgradeComparePanel'
 
 interface CalculatorProps {
   db: any
@@ -85,14 +85,15 @@ export function CalculatorApp(props: CalculatorProps) {
   const state = teams.present
   const findChar = useCallback((id: string) => db.characters.find((c) => c.id === id), [db.characters])
   const membersOf = useCallback((s: TeamState) => s.team.map((c) => findChar(c.id)), [findChar])
-  const members = useMemo(() => membersOf(state), [state.team, membersOf])
+  const members = useMemo(() => membersOf(state), [state, membersOf])
   const partyLabel = members.map((c) => c.name).join(' / ')
-  const presetName = useMemo(() => presetNameOf(state, recording), [state.team, recording])
+  const presetName = useMemo(() => presetNameOf(state, recording), [state, recording])
   const conditionsKey = useMemo(() => conditionsOf(state), [state])
   const starts = startFlags(state)
 
   const [panelsExpanded, setPanelsExpanded] = useState(false)
-  const [reportTab, setReportTab] = useState('compare')
+  const [reportTab, setReportTab] = useState('overview')
+  const reportRef = useRef<HTMLDivElement>(null)
   const [saveOpen, setSaveOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -105,20 +106,18 @@ export function CalculatorApp(props: CalculatorProps) {
   const [upgradeSlot, setUpgradeSlot] = useState<number | null>(null)
 
   const panels = usePanels(client, state, () => setPanelSlot(null))
+  const buildId = wasm ? runtime.wasm.buildId : runtime.buildId
   const simulation = useSimulation({
     client,
     state,
     baseline,
     membersOf,
-    buildId: wasm ? runtime.wasm.buildId : runtime.buildId,
+    buildId,
     startLabel: wasm ? t('app.prepWasm') : t('app.prepSim'),
     onLoad: wasm ? 'wait' : state.deep && !videoTeam ? 'outdated' : 'run',
-    onSearched() {
-      if (baseline) setReportTab('compare')
-    },
   })
   const curtain = useCurtain(simulation)
-  const { result, isStale } = simulation
+  const { result, resultState, isStale } = simulation
   const freshResult = isStale ? null : result
 
   /** Every change of team goes through here, so all of them are stored. */
@@ -132,7 +131,8 @@ export function CalculatorApp(props: CalculatorProps) {
     setTeams(next)
     if (library.persist('current', next.present)) forgetSharedExample()
     let cancelled = false
-    if (andRun) simulation.run(next.present, baselineOverride)
+    const original = baselineOverride ?? retainReference()
+    if (andRun) runTeam(next.present, original)
     else cancelled = simulation.invalidate(next.present)
     const text = [message, cancelled && t('app.cancelled')].filter(Boolean).join(' · ')
     if (text) toast.show(text, action)
@@ -145,7 +145,7 @@ export function CalculatorApp(props: CalculatorProps) {
     }
     // Nothing to undo, and the result on screen still holds.
     if (JSON.stringify(next) === JSON.stringify(state)) {
-      if (andRun) simulation.run(state)
+      if (andRun) runTeam(state)
       else if (message) toast.show(message)
       return
     }
@@ -191,58 +191,77 @@ export function CalculatorApp(props: CalculatorProps) {
     change({ ...state, team: applyTeamTier(state.team, id, db) }, false, t('toast.appliedTier', { label }))
   }
 
-  /** The result on screen. Its builds are only known while the team is still the one simulated. */
+  /** Even after edits, the last run can still serve as A with its own settings and builds. */
   const currentSnapshot = useMemo(() => {
     if (!result) return null
     const party = simulation.members.map((c) => c.name).join(' / ')
-    return makeBaselineSnapshot(result, simulation.members, party, conditionsKey, findChar, {
-      ...(isStale ? {} : { team: state.team, state }),
+    return makeBaselineSnapshot(result, simulation.members, party, conditionsOf(resultState), findChar, {
+      state: resultState,
       db,
       verified: Boolean(result.verified || result.optimization?.retested),
       fixedScript: Boolean(result.fixedScript),
     })
-  }, [result, simulation.members, conditionsKey, findChar, isStale, state, db])
+  }, [result, simulation.members, resultState, findChar, db])
 
   /** Same-rotation snapshot paired against the active baseline when `result.fixed` matches it. */
   const fixedSnapshot = useMemo(() => {
-    if (!result?.fixed || !baseline?.script) return null
+    if (!freshResult?.fixed || !baseline?.script) return null
     if (result.fixed.baselineScript !== baseline.script.trim()) return null
     const party = simulation.members.map((c) => c.name).join(' / ')
-    return makeBaselineSnapshot(result, simulation.members, party, conditionsKey, findChar, {
-      ...(isStale ? {} : { team: state.team, state }),
+    return makeBaselineSnapshot(result, simulation.members, party, conditionsOf(resultState), findChar, {
+      state: resultState,
       db,
       source: 'fixed',
       verified: true,
       fixedScript: true,
     })
-  }, [result, baseline, simulation.members, conditionsKey, findChar, isStale, state, db])
+  }, [result, baseline, simulation.members, resultState, findChar, freshResult, db])
 
-  const dualDiff = useMemo(() => {
-    if (!baseline || !freshResult || !currentSnapshot || !fixedSnapshot || !(baseline.dps > 0)) return null
-    return {
-      fixedPct: fixedSnapshot.dps / baseline.dps - 1,
-      bestPct: currentSnapshot.dps / baseline.dps - 1,
-      sameAsFixed: Boolean(freshResult.fixed?.sameAsBest),
+  const reference = baseline ?? (reportTab === 'compare' ? currentSnapshot : null)
+  const phase = useMemo(() => comparisonPhase(reference, state, !!freshResult), [reference, state, freshResult])
+  const busy = simulation.status === 'running' || simulation.retesting
+  const builds = useMemo(() => buildSummariesFromState(state.team, members, db), [state.team, members, db])
+  const changes = useMemo(() => (reference?.builds ? diffBuilds(reference.builds, builds) : []), [reference, builds])
+
+  // The editor can be taller than a phone screen. Show the change and verdict together
+  // after running B, without interrupting a retest or someone reading another tab.
+  const runningComparison = useRef(false)
+  useEffect(() => {
+    const comparing = reportTab === 'compare'
+    if (runningComparison.current && comparing && simulation.status === 'idle' && phase === 'ready') {
+      reportRef.current?.scrollIntoView({ block: 'start' })
     }
-  }, [baseline, freshResult, currentSnapshot, fixedSnapshot])
+    runningComparison.current = comparing && simulation.status === 'running'
+  }, [reportTab, simulation.status, phase])
 
-  const changesSinceBaseline = useMemo(() => {
-    const builds = baseline?.builds && buildSummariesFromState(state.team, members, db)
-    return builds ? diffBuilds(baseline.builds, builds) : []
-  }, [baseline, state.team, members, db])
-  const sameCharacters =
-    baseline?.characters?.length === 4 && state.team.every((c) => baseline.characters.some(({ id }) => id === c.id))
-
-  function pinBaseline(message = t('compare.toastPinnedA')) {
-    updateBaseline(currentSnapshot)
-    toast.show(message)
+  function openReport(tab: string) {
+    if (tab === 'upgrades') setUpgradeSlot((slot) => slot ?? 0)
+    setReportTab(tab)
+    requestAnimationFrame(() => reportRef.current?.scrollIntoView({ block: 'start' }))
   }
+
+  // Visiting the tab is just a preview. Keep the original before committing an edit or running B.
+  function retainReference() {
+    if (reference && !baseline) updateBaseline(reference)
+    return reference
+  }
+
+  function runTeam(target: TeamState, original = retainReference()) {
+    if (original) setReportTab('compare')
+    else if (reportTab === 'upgrades') setReportTab('overview')
+    simulation.run(target, original)
+  }
+
   function unpinBaseline() {
-    updateBaseline(null)
-    toast.show(t('toast.unpinnedBaseline'))
+    if (baseline) {
+      updateBaseline(null)
+      toast.show(t('toast.unpinnedBaseline'))
+    }
+    setReportTab('overview')
   }
   function loadBaseline() {
-    change(structuredClone(baseline.state), false, t('compare.toastLoadedA'))
+    const needsResult = JSON.stringify(reference.state) !== JSON.stringify(resultState)
+    change(structuredClone(reference.state), needsResult, t('compare.toastLoadedA'))
   }
   function swapWithBaseline() {
     const nextBase = currentSnapshot
@@ -250,8 +269,7 @@ export function CalculatorApp(props: CalculatorProps) {
     show(commit(teams, structuredClone(baseline.state)), true, t('compare.toastSwapped'), 'undo', nextBase)
   }
   async function compareWithSameScript() {
-    if (!(await simulation.runScriptOf(baseline, state, t('compare.fixedCompare')))) return
-    setReportTab('compare')
+    if (!(await simulation.runScriptOf(retainReference(), state, t('compare.fixedCompare')))) return
     if (wasm) panels.request()
   }
   async function retestBoth() {
@@ -302,20 +320,6 @@ export function CalculatorApp(props: CalculatorProps) {
         />
         <main>
           <div className={cn('lab-stage', curtain.shown && 'is-covered')}>
-            <CommandBar
-              state={state}
-              simulation={simulation}
-              leadElement={members[0].element}
-              hasBaseline={!!baseline}
-              baselineDps={baseline?.dps}
-              findChar={findChar}
-              onSettings={() => setSettingsOpen(true)}
-              onReport={() => setReportTab('compare')}
-              onRun={() => simulation.run(state)}
-              onCancel={() => {
-                if (simulation.cancel()) toast.show(t('app.cancelled'))
-              }}
-            />
             <TeamCards
               db={db}
               state={state}
@@ -337,8 +341,23 @@ export function CalculatorApp(props: CalculatorProps) {
               }}
               onRetry={panels.retry}
               onUpgrade={(slot) => {
-                panels.request()
                 setUpgradeSlot(slot)
+                openReport('upgrades')
+              }}
+            />
+            <CommandBar
+              state={state}
+              simulation={simulation}
+              leadElement={members[0].element}
+              phase={phase}
+              baselineDps={phase === 'ready' && reportTab !== 'compare' ? reference.dps : undefined}
+              onEndComparison={unpinBaseline}
+              findChar={findChar}
+              onSettings={() => setSettingsOpen(true)}
+              onReport={() => openReport('overview')}
+              onRun={() => runTeam(state)}
+              onCancel={() => {
+                if (simulation.cancel()) toast.show(t('app.cancelled'))
               }}
             />
             <SearchTheatre members={members} {...curtain} />
@@ -374,18 +393,6 @@ export function CalculatorApp(props: CalculatorProps) {
               }}
             />
           </section>
-          <CompareBar
-            baseline={baseline}
-            changes={changesSinceBaseline}
-            dualDiff={dualDiff}
-            running={simulation.status === 'running'}
-            retesting={simulation.retesting}
-            isStale={isStale}
-            onUnpin={() => updateBaseline(null)}
-            onLoad={baseline?.state && loadBaseline}
-            onFixedCompare={baseline?.script && sameCharacters ? compareWithSameScript : null}
-            onUpgrade={() => setUpgradeSlot(0)}
-          />
           {presetName === recordingName && (
             <p className="lab-recording-note text-xs text-muted-foreground">
               {t('cmd.recordingNote')}
@@ -405,31 +412,68 @@ export function CalculatorApp(props: CalculatorProps) {
             findChar={findChar}
           />
 
-          {/* Simulation Report (preserved while dirty/running so user keeps context) */}
-          {result && (
-            <div className={cn(isStale && 'opacity-70 transition-opacity')}>
+          <div ref={reportRef}>
+            {(result || reportTab === 'upgrades' || (reference && reportTab === 'compare')) && (
               <ReportView
                 tab={reportTab}
-                setTab={setReportTab}
+                setTab={(tab) => (tab === 'compare' || tab === 'upgrades' ? openReport(tab) : setReportTab(tab))}
                 data={result}
                 chars={simulation.members}
-                baseline={baseline}
+                stale={isStale}
+                baseline={phase === 'ready' ? baseline : null}
                 currentSnapshot={currentSnapshot}
                 fixedSnapshot={fixedSnapshot}
-                onToggleBaseline={() => {
-                  if (baseline) unpinBaseline()
-                  else pinBaseline(t('toast.pinnedBaseline', { name: currentSnapshot.names }))
-                }}
-                onPinBaseline={() => pinBaseline()}
-                onClearBaseline={unpinBaseline}
-                onLoadBaseline={baseline?.state ? loadBaseline : null}
-                onSwapAB={baseline?.state && currentSnapshot.state ? swapWithBaseline : null}
-                onReverify={baseline?.script && baseline.state && result.best.script && !isStale ? retestBoth : null}
+                onReverify={
+                  baseline?.script && baseline.state && freshResult?.best.script && simulation.status !== 'running'
+                    ? retestBoth
+                    : null
+                }
                 reverifying={simulation.retesting}
-                onOpenUpgrade={() => setUpgradeSlot(0)}
+                editor={
+                  reference && (
+                    <CompareBar
+                      baseline={reference}
+                      phase={phase}
+                      builds={builds}
+                      findChar={findChar}
+                      changes={changes}
+                      busy={busy}
+                      onEdit={setEditSlot}
+                      onSwap={setSwapSlot}
+                      onSwapAB={baseline?.state && freshResult ? swapWithBaseline : null}
+                      onRun={() => runTeam(state)}
+                      onUnpin={unpinBaseline}
+                      onLoad={reference.state ? loadBaseline : null}
+                      onFixedCompare={
+                        canReuseBaselineRotation(reference, state, buildId, conditionsKey)
+                          ? compareWithSameScript
+                          : null
+                      }
+                    />
+                  )
+                }
+                upgrades={
+                  upgradeSlot !== null && (
+                    <UpgradeComparePanel
+                      key={state.team[upgradeSlot].id}
+                      slot={upgradeSlot}
+                      onSlotChange={setUpgradeSlot}
+                      state={state}
+                      db={db}
+                      busy={busy}
+                      currentResult={freshResult}
+                      conditionsKey={conditionsKey}
+                      runEvaluate={client.evaluate}
+                      runSimulate={client.simulate}
+                      onApplyVariant={(team, label) =>
+                        change({ ...state, team }, true, t('upgrade.toastApplied', { label }))
+                      }
+                    />
+                  )
+                }
               />
-            </div>
-          )}
+            )}
+          </div>
         </main>
         <footer className="py-5 text-center text-xs text-muted-foreground">
           {t('footer.prefix')}
@@ -482,7 +526,7 @@ export function CalculatorApp(props: CalculatorProps) {
           }}
           onPinBaseline={(item) => {
             updateBaseline(item.summary ?? { names: item.name, dps: item.dps })
-            setReportTab('compare')
+            openReport('compare')
             toast.show(t('toast.pinnedBaseline', { name: item.name }))
           }}
           onImportArchives={(entries) => library.updateSaved([...entries, ...library.saved])}
@@ -517,6 +561,7 @@ export function CalculatorApp(props: CalculatorProps) {
         <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={db} />
 
         <BattleSettingsDialog
+          comparing={!!reference}
           open={settingsOpen}
           onOpenChange={setSettingsOpen}
           state={state}
@@ -525,6 +570,7 @@ export function CalculatorApp(props: CalculatorProps) {
         />
 
         <CharacterPickerDialog
+          comparing={!!reference}
           open={swapSlot !== null}
           onOpenChange={(isOpen) => !isOpen && setSwapSlot(null)}
           team={state.team}
@@ -539,6 +585,7 @@ export function CalculatorApp(props: CalculatorProps) {
         />
 
         <CharacterEditDialog
+          comparing={!!reference}
           open={editSlot !== null}
           onOpenChange={(isOpen) => !isOpen && setEditSlot(null)}
           initialSlot={editSlot ?? 0}
@@ -573,25 +620,6 @@ export function CalculatorApp(props: CalculatorProps) {
           onRedo={handleRedo}
           onDismiss={toast.dismiss}
           onPauseChange={toast.setPaused}
-        />
-
-        <UpgradeCompareDialog
-          open={upgradeSlot !== null}
-          onOpenChange={(isOpen) => !isOpen && setUpgradeSlot(null)}
-          initialSlot={upgradeSlot ?? 0}
-          state={state}
-          db={db}
-          currentResult={freshResult}
-          conditionsKey={conditionsKey}
-          runEvaluate={client.evaluate}
-          runSimulate={client.simulate}
-          onApplyVariant={(team, label) => change({ ...state, team }, true, t('upgrade.toastApplied', { label }))}
-          onInspectDiff={(before, variantResult, variant) => {
-            updateBaseline(before)
-            change(variant)
-            simulation.show(variantResult, variant)
-            setReportTab('compare')
-          }}
         />
       </div>
     </TooltipProvider>

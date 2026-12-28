@@ -433,6 +433,38 @@ while 1 {
   assert.ok(report.factors[0].deltaDps > 3000)
 }, 30_000)
 
+test('CompareView gives one verdict for the selected rotation and keeps uncertainty in the details', () => {
+  setLocale('zh-CN', false)
+  const snap = (dps: number, script: string) => ({
+    ...makeSyntheticSnapshot({ dps, hits: [] }),
+    script,
+  })
+  const render = (a: number, b: number) =>
+    renderToStaticMarkup(
+      createElement(CompareView, {
+        chars: [],
+        baseline: snap(a, 'original'),
+        currentSnapshot: snap(b, 'optimized'),
+        fixedSnapshot: snap(55000, 'original'),
+        editor: createElement('button', null, '调整方案 B'),
+        chart: 'optimized-chart',
+        fixedChart: 'fixed-chart',
+        onReverify() {},
+      }),
+    )
+  const html = render(50000, 58000)
+  const header = html.split('各角色 DPS 变化')[0]
+  assert.match(header, /队伍 DPS 变化（B 相比 A）[\s\S]*显著提升[\s\S]*\+16\.0%[\s\S]*\+8,000 DPS/)
+  assert.match(header, /50,000[\s\S]*58,000[\s\S]*调整方案 B/)
+  assert.doesNotMatch(header, /\+10\.0%|55,000|置信区间|160 场独立复测/)
+  assert.match(header, /aria-expanded="false"[^>]*>模拟与误差/)
+  assert.match(html, /各角色 DPS 变化[\s\S]*差距来源拆解[\s\S]*站场、技能与反应[\s\S]*optimized-chart/)
+  assert.doesNotMatch(html, /fixed-chart/)
+  assert.match(render(60000, 57000), /显著下降[\s\S]*-5\.0%/)
+  assert.match(render(60000, 60001), /误差范围内 · 算持平/)
+  assert.doesNotMatch(render(0, 58000).split('各角色 DPS 变化')[0], />0\.0%<|NaN|Infinity/)
+})
+
 test('CompareView and TeamCards render localized verdict, waterfall, and upgrade button cleanly', () => {
   const state = initial(fullCatalog, '雷神国家队')
   const members = state.team.map((m) => fullCatalog.characters.find((c) => c.id === m.id)!)
@@ -440,57 +472,28 @@ test('CompareView and TeamCards render localized verdict, waterfall, and upgrade
   const hitsB = Array.from({ length: 10 }, () => makeSyntheticHit({ bonus_dmg: 0.9 }))
   const snapA = makeSyntheticSnapshot({ dps: 50000, sd: 1200, iterations: 48, hits: hitsA })
   const snapB = makeSyntheticSnapshot({ dps: 58000, sd: 1200, iterations: 48, hits: hitsB })
-  const dummyData = {
-    best: {
-      driver: 'raidenshogun',
-      dps: 58000,
-      sd: 1200,
-      iterations: 48,
-      total: 3480000,
-      q1: 57000,
-      q3: 59000,
-      duration: 60,
-      bucketFrames: 60,
-      damage: Array(60).fill(58000),
-      characters: members.map((m, i) => ({
-        id: m.id,
-        dps: i === 0 ? 58000 : 0,
-        field: 15,
-        actions: { skill: 4, burst: 3 },
-        reactions: {},
-      })),
-    },
-  }
-
   setLocale('zh-CN', false)
   const zhHtml = renderToStaticMarkup(
     createElement(CompareView, {
-      data: dummyData,
       chars: members,
       baseline: snapA,
       currentSnapshot: snapB,
-      onPinBaseline() {},
-      onClearBaseline() {},
       onReverify() {},
-      onOpenUpgrade() {},
     }),
   )
   assert.match(zhHtml, /显著提升/)
   assert.match(zhHtml, /差距来源拆解/)
   assert.match(zhHtml, /增伤区/)
-  assert.match(zhHtml, /160 场独立复测 A 与 B/)
+  assert.match(zhHtml, /模拟与误差/)
+  assert.doesNotMatch(zhHtml, /沿用 A 的手法|为 B 优化手法/)
 
   setLocale('en', false)
   const enHtml = renderToStaticMarkup(
     createElement(CompareView, {
-      data: dummyData,
       chars: members,
       baseline: snapA,
       currentSnapshot: snapB,
-      onPinBaseline() {},
-      onClearBaseline() {},
       onReverify() {},
-      onOpenUpgrade() {},
     }),
   )
   assert.match(enHtml, /Significant Gain/)

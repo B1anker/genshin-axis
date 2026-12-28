@@ -1,4 +1,5 @@
 import { buildCompareSnapshot } from '@lib/compare.ts'
+import type { TeamState } from '@shared/team/settings.ts'
 import { getLocale, translate } from './i18n/core'
 
 // Planner changes can invalidate a cached winner even with the same Axis build.
@@ -51,4 +52,21 @@ export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {
     return false
   }
   return Boolean(baseline.engine && baseline.engine !== result.engine)
+}
+
+/** Only a fresh result for a different team or settings can support a verdict. */
+export function comparisonPhase(reference: { state?: TeamState } | null, state: TeamState, fresh: boolean) {
+  if (!reference) return null
+  if (reference.state && JSON.stringify(reference.state) === JSON.stringify(state)) return 'unchanged'
+  return fresh ? 'ready' : 'pending'
+}
+
+/** The overview displays the final retest, which can use more trials than the search. */
+export function fixedUpgradeInput(state: TeamState, result: any) {
+  const firstSeed = result.optimization?.evalSeed ?? result.optimization?.firstSeed
+  return {
+    ...state,
+    iterations: result.best.iterations ?? state.iterations,
+    ...(firstSeed != null ? { firstSeed } : {}),
+  }
 }

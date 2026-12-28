@@ -380,7 +380,16 @@ export function HelpDialog({ open, onOpenChange, db }) {
 const weaponTypeKeys = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 
-export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db, roster = {}, onPick }) {
+export function CharacterPickerDialog({
+  comparing = false,
+  open,
+  onOpenChange,
+  team,
+  slotIndex,
+  db,
+  roster = {},
+  onPick,
+}) {
   const [locale] = useLocale()
   const t = useT()
   const [query, setQuery] = useState('')
@@ -462,7 +471,10 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,45rem)]">
         <DialogHeader>
-          <DialogTitle>{t('dlg.picker.title', { slot: slotIndex + 1 })}</DialogTitle>
+          <DialogTitle>
+            {comparing && t('compare.currentLabel') + ' · '}
+            {t('dlg.picker.title', { slot: slotIndex + 1 })}
+          </DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-3 pt-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -686,7 +698,7 @@ export function battleSettingsForm(state, enemies) {
   }
 }
 
-export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply }) {
+export function BattleSettingsDialog({ comparing = false, open, onOpenChange, state, db, onApply }) {
   const [locale] = useLocale()
   const t = useT()
   const keys = Object.keys(elementNames)
@@ -787,7 +799,10 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
         className="w-[min(94vw,40rem)]"
       >
         <DialogHeader>
-          <DialogTitle>{t('dlg.settings.title')}</DialogTitle>
+          <DialogTitle>
+            {comparing && t('compare.currentLabel') + ' · '}
+            {t('dlg.settings.title')}
+          </DialogTitle>
         </DialogHeader>
         <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <DialogBody className="space-y-4">
@@ -1111,7 +1126,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
             </Button>
             <Button type="submit">
               <Play className="size-3.5 fill-current" />
-              {t('bs.applyAndRun')}
+              {t(comparing ? 'compare.applyRun' : 'bs.applyAndRun')}
             </Button>
           </DialogFooter>
         </form>

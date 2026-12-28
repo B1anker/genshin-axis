@@ -1,23 +1,11 @@
 import React, { useMemo, useState } from 'react'
-import {
-  ArrowLeftRight,
-  ChevronDown,
-  CircleArrowUp,
-  Loader2,
-  Pin,
-  PinOff,
-  RefreshCw,
-  RotateCcw,
-  Scale,
-  AlertTriangle,
-} from 'lucide-react'
+import { ChevronDown, Loader2, RefreshCw, AlertTriangle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Alert } from '@/components/ui/alert'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { ElementIcon } from './PartyArt'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
@@ -25,6 +13,7 @@ import {
   buildDualComparison,
   type AttributionDetail,
   type AttributionFactor,
+  type CharacterDiffRow,
   type CompareSnapshot,
   type ConfigDiffItem,
   type SignificanceStatus,
@@ -152,89 +141,60 @@ function DetailChip({
   )
 }
 
-function FactorRow({
-  factor,
-  maxAbs,
-  locale,
-  t,
-}: {
-  factor: AttributionFactor
-  maxAbs: number
-  locale: any
-  t: (k: string, vars?: Record<string, string | number>) => string
-}) {
-  const [expanded, setExpanded] = useState(factor.details.length <= 4)
-  const pctWidth = maxAbs > 0 ? Math.min(100, (100 * Math.abs(factor.deltaDps)) / maxAbs) : 0
+function FactorRow({ factor, maxAbs }: { factor: AttributionFactor; maxAbs: number }) {
+  const t = useT()
+  const [locale] = useLocale()
+  const [expanded, setExpanded] = useState(false)
   const positive = factor.deltaDps > 0
-  const neutral = Math.abs(factor.deltaDps) < 1
-  const isVariance = factor.key === 'variance'
+  const muted = factor.key === 'variance' || Math.abs(factor.deltaDps) < 1
+  const expandable = factor.details.length > 0
+  const label = t(`compare.factor.${factor.key}`)
 
   return (
-    <div className="space-y-1.5 py-2.5 first:pt-1 last:pb-1">
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[11rem_minmax(0,1fr)_8.75rem] sm:items-center">
-        <div className="flex items-center justify-between gap-2 sm:justify-start">
-          <span className={cn('text-[0.8125rem] font-semibold', isVariance && 'text-muted-foreground font-medium')}>
-            {t(`compare.factor.${factor.key}`)}
-          </span>
-          {factor.details.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              className="inline-flex items-center gap-0.5 text-[0.6875rem] text-muted-foreground hover:text-foreground"
-            >
-              <span>{factor.details.length}</span>
-              <ChevronDown className={cn('size-3.5 transition-transform', expanded && 'rotate-180')} />
-            </button>
+    <div>
+      <button
+        type="button"
+        aria-expanded={expandable ? expanded : undefined}
+        disabled={!expandable}
+        onClick={() => setExpanded(!expanded)}
+        className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-md py-2.5 text-left text-[0.8125rem] enabled:hover:bg-muted/50 sm:grid-cols-[10rem_minmax(0,1fr)_8.75rem]"
+      >
+        <span className={cn('flex items-center gap-1 font-medium', muted && 'text-muted-foreground')}>
+          {label}
+          {expandable && (
+            <ChevronDown
+              className={cn('size-3.5 shrink-0 text-muted-foreground transition-transform', expanded && 'rotate-180')}
+            />
           )}
-        </div>
-
-        {/* Center-zero diverging bar */}
-        <div className="grid grid-cols-2 items-center gap-0 h-3 rounded-full bg-muted/65 overflow-hidden px-0.5">
-          <div className="flex justify-end h-2 pr-0.5 border-r border-border">
-            {!positive && !neutral && (
-              <div
-                className={cn(
-                  'h-full rounded-l-full transition-all',
-                  isVariance ? 'bg-muted-foreground/45' : 'bg-[var(--danger)]',
-                )}
-                style={{ width: `${pctWidth}%` }}
-              />
+        </span>
+        <span
+          aria-hidden="true"
+          className="relative col-span-2 row-start-2 h-1.5 rounded-full bg-muted sm:col-span-1 sm:row-start-auto"
+        >
+          <span className="absolute left-1/2 -inset-y-0.5 border-l border-border" />
+          <span
+            className={cn(
+              'absolute inset-y-0',
+              positive ? 'left-1/2 rounded-r-full' : 'right-1/2 rounded-l-full',
+              muted ? 'bg-muted-foreground/40' : positive ? 'bg-[var(--positive)]' : 'bg-[var(--danger)]',
             )}
-          </div>
-          <div className="flex justify-start h-2 pl-0.5">
-            {positive && !neutral && (
-              <div
-                className={cn(
-                  'h-full rounded-r-full transition-all',
-                  isVariance ? 'bg-muted-foreground/45' : 'bg-[var(--positive)]',
-                )}
-                style={{ width: `${pctWidth}%` }}
-              />
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-baseline justify-end gap-1.5 text-right tabular-nums">
+            style={{ width: `${(50 * Math.abs(factor.deltaDps)) / maxAbs}%` }}
+          />
+        </span>
+        <span className="flex items-baseline justify-end gap-1 text-right tabular-nums">
           <strong
             className={cn(
-              'text-[0.8125rem] font-semibold',
-              isVariance
-                ? 'text-muted-foreground'
-                : neutral
-                  ? 'text-muted-foreground'
-                  : positive
-                    ? 'text-[var(--positive)]'
-                    : 'text-[var(--danger)]',
+              'font-semibold',
+              muted ? 'text-muted-foreground' : positive ? 'text-[var(--positive)]' : 'text-[var(--danger)]',
             )}
           >
             {signedDps(factor.deltaDps)} DPS
           </strong>
-          <span className="text-[0.6875rem] text-muted-foreground min-w-[3rem]">{signedPct(factor.deltaPct)}</span>
-        </div>
-      </div>
-
-      {expanded && factor.details.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 sm:pl-[11.5rem]">
+          <span className="min-w-[3rem] text-[0.6875rem] text-muted-foreground">{signedPct(factor.deltaPct)}</span>
+        </span>
+      </button>
+      {expanded && expandable && (
+        <div className="flex flex-wrap gap-1.5 pb-3">
           {factor.details.map((d, idx) => (
             <DetailChip key={idx} detail={d} locale={locale} t={t} />
           ))}
@@ -244,145 +204,131 @@ function FactorRow({
   )
 }
 
+function BuildChanges({ diffs, charMetaMap }: { diffs: ConfigDiffItem[]; charMetaMap: Map<string, any> }) {
+  const t = useT()
+  const count = diffs.reduce((total, item) => total + item.changes.length, 0)
+  if (!count) return null
+  const changes = (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      {diffs.map((item) => (
+        <div key={item.charId} className="flex min-w-0 items-center gap-2">
+          <Avatar char={charMetaMap.get(item.charId)} className="size-8 shrink-0" />
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <strong className="text-base">{item.charName}</strong>
+            {item.changes.map((change, idx) => (
+              <span key={idx} className="text-sm font-medium text-foreground/85">
+                {formatConfigChange(change, t)}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+  if (count <= 2) return changes
+  return (
+    <details className="group">
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-sm font-semibold">
+        <span className="flex -space-x-1.5">
+          {diffs.map((item) => (
+            <Avatar key={item.charId} char={charMetaMap.get(item.charId)} className="size-7 ring-2 ring-card" />
+          ))}
+        </span>
+        {t('compare.configDiffTitle', { count })}
+        <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="mt-3">{changes}</div>
+    </details>
+  )
+}
+
+function SimulationInfo({ label, snapshot }: { label: string; snapshot: CompareSnapshot }) {
+  const t = useT()
+  return (
+    <div className="space-y-1 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-2">
+        <strong className="text-foreground">{label}</strong>
+        {snapshot.iterations != null && (
+          <span className="tabular-nums">
+            {t('compare.metaStats', {
+              iters: snapshot.iterations,
+              sd: snapshot.sd != null ? fmt(Math.round(snapshot.sd)) : '—',
+            })}
+          </span>
+        )}
+        {snapshot.verified && <Badge variant="secondary">{t('compare.verifiedBadge')}</Badge>}
+        {snapshot.fixedScript && <Badge variant="secondary">{t('compare.fixedScriptBadge')}</Badge>}
+      </div>
+      <p>{snapshot.names}</p>
+      {snapshot.rotationTitle && <p>{snapshot.rotationTitle}</p>}
+    </div>
+  )
+}
+
+function TeamDpsBars({ a, b }: { a: number; b: number }) {
+  const t = useT()
+  const max = Math.max(1, a, b)
+  return (
+    <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 text-sm tabular-nums">
+      {[
+        { label: t('compare.baselineLabel'), dps: a, current: false },
+        { label: t('compare.currentLabel'), dps: b, current: true },
+      ].map(({ label, dps, current }) => (
+        <React.Fragment key={label}>
+          <span className={cn('font-medium', current ? 'text-primary' : 'text-muted-foreground')}>{label}</span>
+          <div aria-hidden="true" className="h-2.5 rounded-full bg-muted">
+            <div
+              className={cn('h-full rounded-full', current ? 'bg-primary' : 'bg-muted-foreground/55')}
+              style={{ width: `${(100 * dps) / max}%` }}
+            />
+          </div>
+          <strong className={cn('text-right text-base', current && 'text-primary')}>
+            {fmt(dps)} <span className="text-xs font-medium">DPS</span>
+          </strong>
+        </React.Fragment>
+      ))}
+    </div>
+  )
+}
+
 export function CompareView({
-  data,
   chars,
   baseline,
   currentSnapshot,
   fixedSnapshot = null,
-  onPinBaseline,
-  onClearBaseline,
-  onSwapAB,
-  onLoadBaseline,
+  editor,
   onReverify,
   reverifying = false,
-  onOpenUpgrade,
   chart,
   fixedChart,
 }: {
-  data: any
   chars: any[]
-  baseline: CompareSnapshot | null
+  baseline: CompareSnapshot
   currentSnapshot: CompareSnapshot
   fixedSnapshot?: CompareSnapshot | null
-  onPinBaseline: () => void
-  onClearBaseline: () => void
-  onSwapAB?: (() => void) | null
-  onLoadBaseline?: (() => void) | null
+  editor?: React.ReactNode
   onReverify?: (() => void) | null
   reverifying?: boolean
-  onOpenUpgrade?: () => void
   chart?: React.ReactNode
   fixedChart?: React.ReactNode
 }) {
   const [locale] = useLocale()
   const t = useT()
-  const [metricView, setMetricView] = useState<'fixed' | 'best'>('fixed')
+  const [showStats, setShowStats] = useState(false)
+  const [metricView, setMetricView] = useState<'fixed' | 'best'>('best')
 
   const dual = useMemo(
-    () => (baseline ? buildDualComparison(baseline, currentSnapshot, fixedSnapshot) : null),
+    () => buildDualComparison(baseline, currentSnapshot, fixedSnapshot),
     [baseline, currentSnapshot, fixedSnapshot],
   )
-  const hasDual = Boolean(dual?.fixedReport)
+  const hasDual = Boolean(dual.fixedReport && !dual.sameAsFixed)
   const effectiveView: 'fixed' | 'best' = hasDual ? metricView : 'best'
-  const report = dual ? (effectiveView === 'fixed' && dual.fixedReport ? dual.fixedReport : dual.bestReport) : null
+  const report = effectiveView === 'fixed' && dual.fixedReport ? dual.fixedReport : dual.bestReport
   const activeChart = effectiveView === 'fixed' && fixedChart ? fixedChart : chart
 
   const charMetaMap = useMemo(() => new Map(chars.map((c) => [c.id, c])), [chars])
-  const b = data.best
-  const ranked = useMemo(
-    () => b.characters.map((c: any, i: number) => ({ ...c, meta: chars[i] })).sort((x: any, y: any) => y.dps - x.dps),
-    [b.characters, chars],
-  )
-
-  if (!baseline || !report) {
-    return (
-      <div className="space-y-4">
-        <Card className="lab-compare-empty px-5 py-4">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-1 max-w-3xl">
-              <div className="flex items-center gap-2 font-semibold text-base">
-                <Scale className="size-4.5 shrink-0" />
-                <h2>{t('compare.emptyTitle')}</h2>
-              </div>
-              <p className="text-xs leading-relaxed text-foreground/80">{t('compare.emptyDesc')}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <Button size="sm" onClick={onPinBaseline}>
-                <Pin className="size-3.5" />
-                {t('compare.emptyPinAction')}
-              </Button>
-              {onOpenUpgrade && (
-                <Button size="sm" variant="outline" onClick={onOpenUpgrade}>
-                  <CircleArrowUp className="size-3.5" />
-                  {t('compare.emptyUpgradeAction')}
-                </Button>
-              )}
-            </div>
-          </div>
-        </Card>
-
-        {/* Still show current DPS + breakdown below so Compare tab is immediately informative */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
-          <Card className="lab-overview-card px-5 py-4">
-            <div className="flex items-center gap-2">
-              <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('cmd.avgDps')}</h3>
-              <span className="ml-auto text-xs text-muted-foreground">
-                {t('compare.metaStats', { iters: b.iterations, sd: fmt(Math.round(b.sd ?? 0)) })}
-              </span>
-            </div>
-            <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-              <strong className="lab-overview-dps text-foreground">{fmt(b.dps)}</strong>
-              <div className="ml-auto text-xs text-muted-foreground">
-                {t('report.totalDamage')} <b className="ml-1 text-[0.9375rem] text-foreground">{fmt(b.total)}</b>
-              </div>
-            </div>
-            <div className="mt-1.5 text-xs text-muted-foreground">
-              {t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
-            </div>
-            {chart}
-          </Card>
-
-          <Card className="lab-overview-card px-5 py-4">
-            <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h3>
-            <div className="mt-2 divide-y divide-border/50">
-              {ranked.map((c: any) => {
-                const share = b.dps ? `${((100 * c.dps) / b.dps).toFixed(1)}%` : '0%'
-                return (
-                  <div
-                    key={c.id}
-                    className={cn(
-                      c.meta.element,
-                      'grid grid-cols-[minmax(0,1.6fr)_2.25rem_minmax(0,1.2fr)_3.5rem] items-center gap-2.5 min-h-[2.875rem] py-1.5 text-[0.8125rem] sm:grid-cols-[1.35fr_.75fr_1.4fr_.85fr]',
-                    )}
-                  >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <Avatar char={c.meta} className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs" />
-                      <ElementIcon element={c.meta.element} className="hidden size-3.5 sm:block" />
-                      <strong className="truncate font-semibold">{c.meta.name}</strong>
-                    </div>
-                    <span className="text-right text-xs text-muted-foreground">{c.field.toFixed(1)}s</span>
-                    <div className="flex items-center gap-2">
-                      <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
-                        <i className="lab-share-fill block h-full" style={{ width: share }} />
-                      </div>
-                      <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
-                        {share}
-                      </b>
-                    </div>
-                    <strong className="text-right font-semibold">{fmt(c.dps)}</strong>
-                  </div>
-                )
-              })}
-            </div>
-          </Card>
-        </div>
-      </div>
-    )
-  }
-
   const sig = report.significance
-  const sanitizedHolders = dual?.sanitized?.removedFavonius ?? report.b.sanitized?.removedFavonius ?? []
+  const sanitizedHolders = dual.sanitized?.removedFavonius ?? report.b.sanitized?.removedFavonius ?? []
   const sanitizedNames = sanitizedHolders
     .map((id) => charMetaMap.get(id)?.name ?? id)
     .join(locale === 'en' ? ', ' : '、')
@@ -407,6 +353,21 @@ export function CompareView({
               margin: `${(sig.marginPct * 100).toFixed(1)}%`,
             })
 
+  const memberCell = (row: CharacterDiffRow) => (
+    <TableCell>
+      <div className="flex items-center gap-2">
+        <Avatar char={charMetaMap.get(row.id)} className="size-7 shrink-0" />
+        <span className="font-medium">{row.name}</span>
+        {row.status === 'added' && <Badge className="text-[0.625rem]">{t('compare.charAdded')}</Badge>}
+        {row.status === 'removed' && (
+          <Badge variant="muted" className="text-[0.625rem]">
+            {t('compare.charRemoved')}
+          </Badge>
+        )}
+      </div>
+    </TableCell>
+  )
+
   const maxAbsFactor = Math.max(1, ...report.factors.map((f) => Math.abs(f.deltaDps)), Math.abs(sig.diffDps) * 0.5)
 
   return (
@@ -421,344 +382,218 @@ export function CompareView({
         </Alert>
       )}
 
-      {/* Hero Verdict Card */}
-      <Card className="px-5 py-4.5 space-y-4">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.35fr_1fr] lg:items-center">
-          {/* Side A */}
-          <div className="rounded-xl border border-border bg-muted/35 px-4 py-3 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Badge variant="muted" className="text-[0.6875rem]">
-                {t('compare.baselineLabel')}
-              </Badge>
-              {report.a.verified && (
-                <Badge variant="secondary" className="text-[0.625rem]">
-                  {t('compare.verifiedBadge')}
-                </Badge>
-              )}
-              {report.a.iterations != null && (
-                <span className="ml-auto tabular-nums">
-                  {t('compare.metaStats', {
-                    iters: report.a.iterations,
-                    sd: fmt(Math.round(report.a.sd ?? 0)),
-                  })}
-                </span>
-              )}
-            </div>
-            <div className="text-xl font-bold tabular-nums text-foreground">{fmt(report.a.dps)} DPS</div>
-            <div className="text-xs text-muted-foreground truncate" title={report.a.names}>
-              {report.a.names}
-            </div>
-            {report.a.rotationTitle && (
-              <div className="text-[0.6875rem] text-muted-foreground truncate">{report.a.rotationTitle}</div>
+      <Card>
+        <div className="grid items-center gap-5 px-4 py-5 sm:px-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
+          <div className="min-w-0 space-y-3">
+            <BuildChanges diffs={report.configDiffs} charMetaMap={charMetaMap} />
+            {report.driverChanged && (
+              <p className="text-sm font-medium">
+                {t('compare.driverRotated', {
+                  from: report.a.driverName ?? report.a.driver ?? '',
+                  to: report.b.driverName ?? report.b.driver ?? '',
+                })}
+              </p>
             )}
-          </div>
-
-          {/* Center Delta + Significance */}
-          <div className="flex flex-col items-center text-center space-y-2 px-1">
-            {hasDual && dual?.fixedReport ? (
-              <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => setMetricView('fixed')}
-                  className={cn(
-                    'flex flex-col items-center rounded-xl border px-3 py-2 text-center transition-colors',
-                    effectiveView === 'fixed'
-                      ? 'border-primary bg-[var(--info-soft)]/70 shadow-2xs'
-                      : 'border-border bg-muted/30 hover:bg-muted/55',
-                  )}
-                >
-                  <span className="text-[0.6875rem] font-semibold text-muted-foreground">
-                    {t('compare.dualFixedTitle')}
-                  </span>
-                  <strong
-                    className={cn(
-                      'mt-0.5 text-2xl font-bold tracking-tight tabular-nums leading-tight',
-                      dual.fixedReport.significance.status === 'tie' ||
-                        dual.fixedReport.significance.status === 'insufficient'
-                        ? 'text-foreground'
-                        : dual.fixedReport.significance.diffDps > 0
-                          ? 'text-[var(--positive)]'
-                          : 'text-[var(--danger)]',
-                    )}
-                  >
-                    {signedPct(dual.fixedReport.significance.diffPct)}
-                  </strong>
-                  <span className="text-[0.6875rem] font-medium text-muted-foreground tabular-nums">
-                    {signedDps(dual.fixedReport.significance.diffDps)} DPS
-                  </span>
-                  <span
-                    className={cn(
-                      'mt-1 inline-flex items-center rounded-full border px-2 py-0.5 text-[0.625rem] font-semibold',
-                      significanceBadgeStyle(dual.fixedReport.significance.status),
-                    )}
-                  >
-                    {t(`compare.verdict.${dual.fixedReport.significance.status}`)}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMetricView('best')}
-                  className={cn(
-                    'flex flex-col items-center rounded-xl border px-3 py-2 text-center transition-colors',
-                    effectiveView === 'best'
-                      ? 'border-primary bg-[var(--info-soft)]/70 shadow-2xs'
-                      : 'border-border bg-muted/30 hover:bg-muted/55',
-                  )}
-                >
-                  <span className="text-[0.6875rem] font-semibold text-muted-foreground">
-                    {t('compare.dualBestTitle')}
-                  </span>
-                  <strong
-                    className={cn(
-                      'mt-0.5 text-2xl font-bold tracking-tight tabular-nums leading-tight',
-                      dual.bestReport.significance.status === 'tie' ||
-                        dual.bestReport.significance.status === 'insufficient'
-                        ? 'text-foreground'
-                        : dual.bestReport.significance.diffDps > 0
-                          ? 'text-[var(--positive)]'
-                          : 'text-[var(--danger)]',
-                    )}
-                  >
-                    {signedPct(dual.bestReport.significance.diffPct)}
-                  </strong>
-                  <span className="text-[0.6875rem] font-medium text-muted-foreground tabular-nums">
-                    {signedDps(dual.bestReport.significance.diffDps)} DPS
-                  </span>
-                  <span className="mt-1 inline-flex items-center rounded-full border border-border bg-card/80 px-2 py-0.5 text-[0.625rem] font-medium text-muted-foreground tabular-nums">
-                    {dual.sameAsFixed
-                      ? t('compare.dualSameRotation')
-                      : t('compare.dualRotationGain', { pct: signedPct(dual.rotationDeltaPct) })}
-                  </span>
-                </button>
-              </div>
-            ) : (
-              <>
+            <div aria-live="polite" aria-atomic="true">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-sm font-medium text-muted-foreground">{t('report.teamDpsDelta')}</h2>
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold',
+                    'rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
                     significanceBadgeStyle(sig.status),
                   )}
                 >
                   {t(`compare.verdict.${sig.status}`)}
                 </span>
-                <div className="flex flex-wrap items-baseline justify-center gap-x-2.5 tabular-nums">
-                  <strong
-                    className={cn(
-                      'text-3xl sm:text-[2.25rem] font-bold tracking-tight leading-none',
-                      sig.status === 'tie' || sig.status === 'insufficient'
-                        ? 'text-foreground'
-                        : sig.diffDps > 0
-                          ? 'text-[var(--positive)]'
-                          : 'text-[var(--danger)]',
-                    )}
-                  >
-                    {signedPct(sig.diffPct)}
-                  </strong>
-                  <span className="text-sm font-semibold text-muted-foreground">{signedDps(sig.diffDps)} DPS</span>
+              </div>
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-3 tabular-nums">
+                <strong
+                  className={cn(
+                    'lab-overview-dps',
+                    sig.status === 'significant_up' && 'text-[var(--positive)]',
+                    sig.status === 'significant_down' && 'text-[var(--danger)]',
+                  )}
+                >
+                  {report.a.dps > 0 ? signedPct(sig.diffPct) : signedDps(sig.diffDps)}
+                </strong>
+                <span className="text-base font-semibold text-muted-foreground">
+                  {report.a.dps > 0 && signedDps(sig.diffDps)} DPS
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="min-w-0 space-y-4 md:border-l md:border-border md:pl-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {hasDual ? (
+                <div className="inline-flex rounded-lg bg-muted p-1">
+                  {(['best', 'fixed'] as const).map((mode) => (
+                    <button
+                      type="button"
+                      key={mode}
+                      aria-pressed={effectiveView === mode}
+                      onClick={() => setMetricView(mode)}
+                      className={cn(
+                        'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                        effectiveView === mode
+                          ? 'bg-card text-primary shadow-sm'
+                          : 'text-muted-foreground hover:text-foreground',
+                      )}
+                    >
+                      {t(mode === 'best' ? 'compare.dualBestTitle' : 'compare.dualFixedTitle')}
+                    </button>
+                  ))}
                 </div>
-              </>
-            )}
-            <p className="text-xs leading-relaxed text-foreground/85 max-w-md">{summaryLine}</p>
-            {sig.status !== 'insufficient' && (
-              <p className="text-[0.6875rem] text-muted-foreground tabular-nums">
-                {t('compare.ciRange', {
-                  low: signedDps(sig.ciLowDps),
-                  high: signedDps(sig.ciHighDps),
-                  margin: fmt(Math.round(sig.marginDps)),
-                })}
-                {' · '}
-                {report.sameScript ? t('compare.sameScriptNote') : t('compare.diffScriptNote')}
-              </p>
-            )}
+              ) : (
+                <span className="text-xs text-muted-foreground">
+                  {report.a.script && report.b.script
+                    ? t(report.sameScript ? 'compare.sameScriptNote' : 'compare.diffScriptNote')
+                    : t('cmd.avgDps')}
+                </span>
+              )}
+              <button
+                type="button"
+                aria-expanded={showStats}
+                onClick={() => setShowStats(!showStats)}
+                className="inline-flex items-center gap-1 py-1.5 text-xs text-muted-foreground hover:text-primary"
+              >
+                {t('compare.simulationDetails')}
+                <ChevronDown className={cn('size-3.5 transition-transform', showStats && 'rotate-180')} />
+              </button>
+            </div>
+            <TeamDpsBars a={report.a.dps} b={report.b.dps} />
           </div>
-
-          {/* Side B */}
-          <div className="rounded-xl border border-primary/35 bg-[var(--info-soft)]/45 px-4 py-3 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Badge className="text-[0.6875rem]">{t('compare.currentLabel')}</Badge>
-              {report.b.verified && (
-                <Badge variant="secondary" className="text-[0.625rem]">
-                  {t('compare.verifiedBadge')}
-                </Badge>
-              )}
-              {report.b.fixedScript && !report.b.verified && (
-                <Badge variant="secondary" className="text-[0.625rem]">
-                  {t('compare.fixedScriptBadge')}
-                </Badge>
-              )}
-              {report.b.iterations != null && (
-                <span className="ml-auto tabular-nums">
-                  {t('compare.metaStats', {
-                    iters: report.b.iterations,
-                    sd: fmt(Math.round(report.b.sd ?? 0)),
+        </div>
+        {sanitizedHolders.length > 0 && (
+          <p className="px-4 pb-3 text-xs text-[var(--warning)] sm:px-5">
+            {t('compare.sanitizedFavonius', { names: sanitizedNames })}
+          </p>
+        )}
+        {showStats && (
+          <div className="space-y-3 border-t border-border bg-muted/30 px-4 py-4 text-xs leading-relaxed sm:px-5">
+            <div className="grid gap-4 md:grid-cols-2">
+              <SimulationInfo label={t('compare.baselineLabel')} snapshot={report.a} />
+              <SimulationInfo label={t('compare.currentLabel')} snapshot={report.b} />
+            </div>
+            <div className="space-y-1 tabular-nums">
+              {hasDual && (
+                <p>
+                  {t('compare.dualRotationGain', {
+                    dps: signedDps(dual.rotationDeltaDps),
+                    pct: signedPct(dual.rotationDeltaPct),
                   })}
-                </span>
+                </p>
+              )}
+              {(report.a.dps > 0 || sig.status === 'insufficient') && <p>{summaryLine}</p>}
+              {sig.status !== 'insufficient' && (
+                <p>
+                  {t('compare.ciRange', {
+                    low: signedDps(sig.ciLowDps),
+                    high: signedDps(sig.ciHighDps),
+                    margin: fmt(Math.round(sig.marginDps)),
+                  })}
+                </p>
               )}
             </div>
-            <div className="text-xl font-bold tabular-nums text-primary">{fmt(report.b.dps)} DPS</div>
-            <div className="text-xs text-muted-foreground truncate" title={report.b.names}>
-              {report.b.names}
-            </div>
-            {report.b.rotationTitle && (
-              <div className="text-[0.6875rem] text-muted-foreground truncate">{report.b.rotationTitle}</div>
-            )}
-          </div>
-        </div>
-
-        {/* Config Diff Chips & Dual View Toggle */}
-        {(report.configDiffs.length > 0 || report.driverChanged || hasDual || sanitizedHolders.length > 0) && (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-3 text-xs">
-            {report.configDiffs.length > 0 && (
-              <span className="font-semibold text-muted-foreground mr-1">{t('compare.configDiffTitle')}</span>
-            )}
-            {report.configDiffs.map((item) =>
-              item.changes.map((chg, idx) => (
-                <span
-                  key={`${item.charId}-${idx}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/50 px-2 py-0.5 text-[0.75rem]"
-                >
-                  <strong className="font-medium text-foreground">{item.charName}</strong>
-                  <span className="text-muted-foreground">{formatConfigChange(chg, t)}</span>
-                </span>
-              )),
-            )}
-            {report.driverChanged && (
-              <span className="inline-flex items-center rounded-md border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[0.75rem] text-primary">
-                {t('compare.driverRotated', {
-                  from: report.a.driverName ?? report.a.driver ?? '',
-                  to: report.b.driverName ?? report.b.driver ?? '',
-                })}
-              </span>
-            )}
-            {sanitizedHolders.length > 0 && (
-              <span className="inline-flex items-center rounded-md border border-[var(--warning-border)] bg-[var(--warning-soft)] px-2 py-0.5 text-[0.75rem] text-[var(--warning)]">
-                {t('compare.sanitizedFavonius', { names: sanitizedNames })}
-              </span>
-            )}
-            {hasDual && (
-              <div className="ml-auto inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setMetricView('fixed')}
-                  className={cn(
-                    'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                    effectiveView === 'fixed'
-                      ? 'bg-card text-foreground shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {t('compare.viewFixedDetail')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMetricView('best')}
-                  className={cn(
-                    'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                    effectiveView === 'best'
-                      ? 'bg-card text-foreground shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {t('compare.viewBestDetail')}
-                </button>
+            {onReverify && (
+              <div className="flex flex-wrap items-center gap-2">
+                <Button size="sm" variant="outline" disabled={reverifying} onClick={onReverify}>
+                  {reverifying ? <Loader2 className="size-3.5 animate-spin" /> : <RefreshCw className="size-3.5" />}
+                  {reverifying ? t('compare.reverifying') : t('compare.reverifyBtn')}
+                </Button>
+                {sig.hasSelectionBiasRisk && <p className="text-muted-foreground">{t('compare.selectionBiasHint')}</p>}
               </div>
             )}
           </div>
         )}
-
-        {/* Action Bar & Selection Bias Hint */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-          {onReverify && (
-            <Button
-              size="sm"
-              variant={sig.canTighten ? 'default' : 'outline'}
-              disabled={reverifying}
-              onClick={onReverify}
-            >
-              {reverifying ? <Loader2 className="size-3.5 animate-spin" /> : <RefreshCw className="size-3.5" />}
-              {reverifying ? t('compare.reverifying') : t('compare.reverifyBtn')}
-            </Button>
-          )}
-          {onSwapAB && (
-            <Button size="sm" variant="outline" disabled={reverifying} onClick={onSwapAB}>
-              <ArrowLeftRight className="size-3.5" />
-              {t('compare.swapAB')}
-            </Button>
-          )}
-          {onLoadBaseline && (
-            <Button size="sm" variant="outline" disabled={reverifying} onClick={onLoadBaseline}>
-              <RotateCcw className="size-3.5" />
-              {t('compare.loadA')}
-            </Button>
-          )}
-          {onOpenUpgrade && (
-            <Button size="sm" variant="outline" disabled={reverifying} onClick={onOpenUpgrade}>
-              <CircleArrowUp className="size-3.5" />
-              {t('compare.upgradeBtn')}
-            </Button>
-          )}
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled={reverifying}
-            onClick={onClearBaseline}
-            className="ml-auto text-muted-foreground hover:text-destructive"
-          >
-            <PinOff className="size-3.5" />
-            {t('compare.unpinA')}
-          </Button>
-          {sig.hasSelectionBiasRisk && onReverify && (
-            <p className="w-full text-[0.6875rem] text-muted-foreground">{t('compare.selectionBiasHint')}</p>
-          )}
-        </div>
+        {editor}
       </Card>
 
-      {/* Attribution Waterfall Card */}
-      <Card className="px-5 py-4.5 space-y-3">
-        <div className="space-y-1">
-          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.attrTitle')}</h3>
-          <p className="text-xs text-muted-foreground">{t('compare.attrSubtitle')}</p>
-        </div>
-
-        {!report.sampleConsistency.hasProfiles ? (
-          <Alert variant="warning" className="text-xs">
-            {t('compare.attrNoProfile')}
-          </Alert>
-        ) : (
-          <>
-            {report.sampleConsistency.divergent && (
-              <p className="rounded-lg border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)]">
-                {t('compare.attrDivergentNote', {
-                  sampleDelta: signedDps(report.sampleConsistency.sampleExpectedDeltaDps) + ' DPS',
-                  batchDelta: signedDps(report.sampleConsistency.batchDeltaDps) + ' DPS',
-                })}
-              </p>
-            )}
-            {report.factors.length > 0 ? (
-              <div className="divide-y divide-border">
-                {report.factors.map((f) => (
-                  <FactorRow key={f.key} factor={f} maxAbs={maxAbsFactor} locale={locale} t={t} />
-                ))}
-              </div>
-            ) : (
-              <p className="py-4 text-center text-xs text-muted-foreground">{t('compare.attrEmpty')}</p>
-            )}
-          </>
-        )}
-      </Card>
-
-      {/* Character, Skill & Reaction Table + Overlaid Curve */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[58fr_42fr]">
-        <Card className="px-5 py-4.5 space-y-3">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
           <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.charTableTitle')}</h3>
           <div className="overflow-x-auto">
-            <Table>
+            <Table className="max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:text-xs">
               <TableHeader>
                 <TableRow>
                   <TableHead>{t('compare.colChar')}</TableHead>
                   <TableHead className="text-right">{t('compare.colDpsA')}</TableHead>
                   <TableHead className="text-right">{t('compare.colDpsB')}</TableHead>
                   <TableHead className="text-right">{t('compare.colDelta')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {report.characters.map((row) => (
+                  <TableRow key={row.id}>
+                    {memberCell(row)}
+                    <TableCell className="text-right tabular-nums text-muted-foreground">
+                      {row.status === 'added' ? '—' : fmt(row.dpsA)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums font-medium">
+                      {row.status === 'removed' ? '—' : fmt(row.dpsB)}
+                    </TableCell>
+                    <TableCell
+                      className={cn(
+                        'text-right tabular-nums font-semibold',
+                        Math.abs(row.deltaDps) < 10
+                          ? 'text-muted-foreground'
+                          : row.deltaDps > 0
+                            ? 'text-[var(--positive)]'
+                            : 'text-[var(--danger)]',
+                      )}
+                    >
+                      <div>{signedDps(row.deltaDps)}</div>
+                      {row.deltaPct != null && Math.abs(row.deltaPct) >= 0.005 && (
+                        <div className="text-[0.6875rem] font-normal">{signedPct(row.deltaPct)}</div>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </Card>
+        {/* Attribution Waterfall Card */}
+        <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
+          <h3 className="lab-overview-title text-[1.0625rem]">{t('compare.attrTitle')}</h3>
+
+          {!report.sampleConsistency.hasProfiles ? (
+            <Alert variant="warning" className="text-xs">
+              {t('compare.attrNoProfile')}
+            </Alert>
+          ) : (
+            <>
+              {report.sampleConsistency.divergent && (
+                <p className="rounded-lg border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)]">
+                  {t('compare.attrDivergentNote', {
+                    sampleDelta: signedDps(report.sampleConsistency.sampleExpectedDeltaDps) + ' DPS',
+                    batchDelta: signedDps(report.sampleConsistency.batchDeltaDps) + ' DPS',
+                  })}
+                </p>
+              )}
+              {report.factors.length > 0 ? (
+                <div className="divide-y divide-border">
+                  {report.factors.map((f) => (
+                    <FactorRow key={f.key} factor={f} maxAbs={maxAbsFactor} />
+                  ))}
+                </div>
+              ) : (
+                <p className="py-4 text-center text-xs text-muted-foreground">{t('compare.attrEmpty')}</p>
+              )}
+              <details className="text-xs leading-relaxed text-muted-foreground">
+                <summary className="w-fit cursor-pointer hover:text-primary">{t('nav.help')}</summary>
+                <p className="mt-2">{t('compare.attrSubtitle')}</p>
+              </details>
+            </>
+          )}
+        </Card>
+
+        <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
+          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.actionsTitle')}</h3>
+          <div className="overflow-x-auto">
+            <Table className="max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:text-xs">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('compare.colChar')}</TableHead>
                   <TableHead className="text-right">{t('compare.colField')}</TableHead>
                   <TableHead className="text-right">{t('compare.colSkill')}</TableHead>
                   <TableHead className="text-right">{t('compare.colBurst')}</TableHead>
@@ -766,45 +601,10 @@ export function CompareView({
               </TableHeader>
               <TableBody>
                 {report.characters.map((row) => {
-                  const meta = charMetaMap.get(row.id)
                   const qDiff = row.burstB - row.burstA
                   return (
                     <TableRow key={row.id}>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          {meta && <Avatar char={meta} className="size-7" />}
-                          <span className="font-medium">{row.name}</span>
-                          {row.status === 'added' && (
-                            <Badge className="text-[0.625rem]">{t('compare.charAdded')}</Badge>
-                          )}
-                          {row.status === 'removed' && (
-                            <Badge variant="muted" className="text-[0.625rem]">
-                              {t('compare.charRemoved')}
-                            </Badge>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums text-muted-foreground">
-                        {row.status === 'added' ? '—' : fmt(row.dpsA)}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums font-medium">
-                        {row.status === 'removed' ? '—' : fmt(row.dpsB)}
-                      </TableCell>
-                      <TableCell
-                        className={cn(
-                          'text-right tabular-nums font-semibold',
-                          Math.abs(row.deltaDps) < 10
-                            ? 'text-muted-foreground'
-                            : row.deltaDps > 0
-                              ? 'text-[var(--positive)]'
-                              : 'text-[var(--danger)]',
-                        )}
-                      >
-                        <div>{signedDps(row.deltaDps)}</div>
-                        {row.deltaPct != null && Math.abs(row.deltaPct) >= 0.005 && (
-                          <div className="text-[0.6875rem] font-normal">{signedPct(row.deltaPct)}</div>
-                        )}
-                      </TableCell>
+                      {memberCell(row)}
                       <TableCell className="text-right tabular-nums text-xs">
                         {row.status === 'shared'
                           ? `${row.fieldA.toFixed(1)} → ${row.fieldB.toFixed(1)}`
@@ -865,10 +665,12 @@ export function CompareView({
           )}
         </Card>
 
-        <Card className="px-5 py-4.5 space-y-2">
-          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.curveTitle')}</h3>
-          {activeChart}
-        </Card>
+        {activeChart && (
+          <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-2">
+            <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.curveTitle')}</h3>
+            {activeChart}
+          </Card>
+        )}
       </div>
     </div>
   )

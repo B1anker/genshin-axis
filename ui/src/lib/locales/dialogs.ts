@@ -63,8 +63,8 @@ const zhCN = {
   'archive.importedCount': '已导入 {count} 支队伍存档。',
   'archive.importFailed': '导入失败',
   'archive.searchPlaceholder': '搜索存档名称或队员…',
-  'archive.pinTitle': '直接设为对照组',
-  'archive.pinAria': '将{name}设为对照',
+  'archive.pinTitle': '用作原方案 A',
+  'archive.pinAria': '用{name}作为原方案 A',
   'archive.renameAria': '重命名{name}',
   'archive.confirmDelete': '确认删除',
   'archive.deleteAria': '删除存档',
@@ -85,7 +85,7 @@ const zhCN = {
     '在顶栏下方的「队伍配置」中，可以直接查看各角色的初始面板、共鸣、月兆、魔导人数和元素匹配的月、星反应。模拟后显示入选手法的平均触发次数，技能直接造成的月、星伤害可在逐击详情查看。魔导课业、部分角色的星反应强化和旅行者剧情加成默认开启，可在对应角色的「配装」中关闭。',
   'help.s4.title': '试试只换圣遗物',
   'help.s4.body':
-    '选择「雷神绫人 · 常规」，计算后在结果栏点「设为对照组」，再选「雷神绫人 · 三精通」。后者只把雷电将军的沙、杯、冠改成精通主词条，并将冲突的精通副词条清零。看站场人选、超绽放次数和队伍总伤分别怎么变。',
+    '选择「雷神绫人 · 常规」，计算后打开「方案对比」，再选「雷神绫人 · 三精通」。后者只把雷电将军的沙、杯、冠改成精通主词条，并将冲突的精通副词条清零。看站场人选、超绽放次数和队伍总伤分别怎么变。',
   'help.s5.title': '核对输出时间轴',
   'help.s5.body':
     '点击或拖动时间轴查看四人面板，按左右箭头逐帧对照。E 为元素战技，Q 为元素爆发，A 为普通攻击。在「草行久超绽放」里点击「深林的记忆 4件」查看目标草抗，再点「摩耶之殿 · 精通分享」查看前台精通变化。点击命中记录可查看该击的实际计算。',
@@ -97,7 +97,7 @@ const zhCN = {
     '选择「火神融化」，在「元素底与反应」中按目标查看。冰底上挂火，玛薇卡触发融化的基础倍率为 2 倍。火底上挂冰，茜特菈莉触发的基础倍率为 1.5 倍。反应后可能残留旧元素，也可能清空。逐击记录按结算顺序显示，时间轴色条显示帧末状态。附着冷却中的攻击仍能造成伤害。',
   'help.s8.title': '如何比较手法',
   'help.s8.body':
-    '先在「战斗设置」指定站场人，模拟后在结果栏点「设为对照组」，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A 闪与重击收裂隙」或「5A 闪接 3A 重闪」。A、重、闪分别表示普攻、重击和闪避。',
+    '先在「战斗设置」指定站场人，模拟后打开「方案对比」，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A 闪与重击收裂隙」或「5A 闪接 3A 重闪」。A、重、闪分别表示普攻、重击和闪避。',
   'help.s9.title': '怎样读结果',
   'help.s9.body':
     '每次战斗都从当前设置的初始状态开始。DPS 等于全队对所有敌人的总伤害除以模拟秒数。时间轴与逐击明细来自额外一轮独立样本。若结果接近，建议提高模拟次数、延长时间后再比较。',
@@ -430,8 +430,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'archive.importedCount': 'Imported {count} saved team(s).',
   'archive.importFailed': 'Import failed',
   'archive.searchPlaceholder': 'Search archive name or members…',
-  'archive.pinTitle': 'Set as baseline',
-  'archive.pinAria': 'Set {name} as baseline',
+  'archive.pinTitle': 'Use as original A',
+  'archive.pinAria': 'Use {name} as original A',
   'archive.renameAria': 'Rename {name}',
   'archive.confirmDelete': 'Confirm Delete',
   'archive.deleteAria': 'Delete archive',
@@ -452,7 +452,7 @@ const en: Record<keyof typeof zhCN, string> = {
     'Under "Team Setup", inspect initial stats, resonance, Moonsign, Hexerei counts, and matched Lunar/Stellar reactions. After simulating, average triggers are shown; direct skill hits appear in Hit Details. Hexerei lessons, Stellar upgrades, and Traveler story bonuses default to on and can be toggled in Build.',
   'help.s4.title': 'Try Swapping Only Artifacts',
   'help.s4.body':
-    'Pick "Raiden Ayato · Standard", simulate, pin average DPS as baseline, then switch to "Raiden Ayato · Triple EM". The latter only swaps Raiden’s sands, goblet, and circlet to EM and clears conflicting EM substats so you can compare Hyperbloom counts and total DPS.',
+    'Pick "Raiden Ayato · Standard", simulate, open "Compare teams", then switch to "Raiden Ayato · Triple EM". The latter only swaps Raiden’s sands, goblet, and circlet to EM and clears conflicting EM substats so you can compare Hyperbloom counts and total DPS.',
   'help.s5.title': 'Inspecting the Rotation Timeline',
   'help.s5.body':
     'Click or drag the timeline to inspect all four characters’ stats; use Left/Right arrows to step frame by frame. E = Skill, Q = Burst, A = Normal Attack. Click any buff bar or hit entry to see exact calculations.',
@@ -464,7 +464,7 @@ const en: Record<keyof typeof zhCN, string> = {
     'Pick "Mavuika Melt" and inspect the Aura tab by target. Pyro onto Cryo triggers 2× Melt; Cryo onto Pyro triggers 1.5× Melt. Hits are listed in settlement order while timeline bars show end-of-frame aura state.',
   'help.s8.title': 'Comparing Techniques',
   'help.s8.body':
-    'Set a driver in Battle Settings, simulate, pin as baseline, then switch techniques under Team Setup. Picking an advanced technique assigns that character as driver. Mavuika and Skirk each include approximated advanced combo options.',
+    'Set a driver in Battle Settings, simulate, open "Compare teams", then switch techniques under Team Setup. Picking an advanced technique assigns that character as driver. Mavuika and Skirk each include approximated advanced combo options.',
   'help.s9.title': 'Reading Results',
   'help.s9.body':
     'Every run starts from the configured initial state. DPS equals total team damage against all targets divided by duration. Timeline and hit logs come from one extra sample run. When results are close, increase iterations or duration.',
@@ -803,8 +803,8 @@ const ko: Record<keyof typeof zhCN, string> = {
   'archive.importedCount': '파티 저장본 {count}개를 가져왔습니다.',
   'archive.importFailed': '가져오기 실패',
   'archive.searchPlaceholder': '저장본 이름 또는 멤버 검색…',
-  'archive.pinTitle': '기준(비교군)으로 설정',
-  'archive.pinAria': '{name}을(를) 기준으로 설정',
+  'archive.pinTitle': '기준 A로 설정',
+  'archive.pinAria': '{name}을(를) 기준 A로 설정',
   'archive.renameAria': '{name} 이름 변경',
   'archive.confirmDelete': '삭제 확인',
   'archive.deleteAria': '저장본 삭제',
@@ -825,7 +825,7 @@ const ko: Record<keyof typeof zhCN, string> = {
     '「파티 구성」에서 초기 스탯, 공명, 달의 징조, 마도 인원 및 대응하는 달/성 반응을 바로 확인할 수 있습니다. 시뮬레이션 후 평균 발동 횟수가 표시됩니다.',
   'help.s4.title': '성유물만 바꿔 비교하기',
   'help.s4.body':
-    '「라이덴 아야토 · 기본」을 계산 후 평균 DPS를 기준으로 고정하고「라이덴 아야토 · 3원마」로 전환해 만개 횟수와 총 피해 변화를 비교해 보세요.',
+    '「라이덴 아야토 · 기본」을 계산 후 「파티 비교」를 열고 「라이덴 아야토 · 3원마」로 전환해 만개 횟수와 총 피해 변화를 비교해 보세요.',
   'help.s5.title': '타임라인 확인',
   'help.s5.body':
     '타임라인을 클릭하거나 드래그해 4명의 스탯을 확인하고 좌우 방향키로 프레임 단위로 이동하세요. E는 원소전투 스킬, Q는 원소폭발, A는 일반 공격입니다.',
@@ -837,7 +837,7 @@ const ko: Record<keyof typeof zhCN, string> = {
     '「마비카 융해」를 선택해 부착 탭에서 대상별로 확인하세요. 얼음 위 불은 2배, 불 위 얼음은 1.5배 융해입니다. 타격 기록은 정산 순서대로 표시됩니다.',
   'help.s8.title': '콤보 비교 방법',
   'help.s8.body':
-    '전투 설정에서 온필드를 지정하고 기준으로 고정한 뒤「파티 구성」에서 테크닉을 바꿔 비교하세요. 고급 테크닉 선택 시 해당 캐릭터가 온필드로 자동 지정됩니다.',
+    '전투 설정에서 온필드를 지정하고 「파티 비교」를 연 뒤「파티 구성」에서 테크닉을 바꿔 비교하세요. 고급 테크닉 선택 시 해당 캐릭터가 온필드로 자동 지정됩니다.',
   'help.s9.title': '결과 해석',
   'help.s9.body':
     '모든 전투는 현재 설정의 초기 상태에서 시작합니다. DPS는 전체 적에 대한 총 피해를 시간으로 나눈 값입니다. 결과가 비슷하면 반복 횟수나 시간을 늘려 보세요.',
@@ -1170,8 +1170,8 @@ const ja: Record<keyof typeof zhCN, string> = {
   'archive.importedCount': '{count}件の編成をインポートしました。',
   'archive.importFailed': 'インポート失敗',
   'archive.searchPlaceholder': '保存名・メンバーを検索…',
-  'archive.pinTitle': '比較対象に設定',
-  'archive.pinAria': '{name}を比較対象に設定',
+  'archive.pinTitle': '元の編成 A に設定',
+  'archive.pinAria': '{name}を元の編成 A に設定',
   'archive.renameAria': '{name}の名前を変更',
   'archive.confirmDelete': '削除を確認',
   'archive.deleteAria': '保存データを削除',
@@ -1192,7 +1192,7 @@ const ja: Record<keyof typeof zhCN, string> = {
     '「編成構成」で初期ステータス・共鳴・月兆・魔導人数・対応する月/星反応を確認できます。シミュレーション後に平均発動回数が表示されます。',
   'help.s4.title': '聖遺物だけ変えて比較',
   'help.s4.body':
-    '「雷電綾人 · 通常」を計算後に平均DPSを比較対象に固定し、「雷電綾人 · 熟知3部位」へ切り替えると超開花回数と総ダメージの変化が分かります。',
+    '「雷電綾人 · 通常」を計算後に「編成比較」を開き、「雷電綾人 · 熟知3部位」へ切り替えると超開花回数と総ダメージの変化が分かります。',
   'help.s5.title': 'タイムラインの確認',
   'help.s5.body':
     'タイムラインをクリックまたはドラッグして4人のステータスを確認でき、左右キーで1フレームずつ移動できます。E=元素スキル、Q=元素爆発、A=通常攻撃です。',
@@ -1204,7 +1204,7 @@ const ja: Record<keyof typeof zhCN, string> = {
     '「マーヴィカ溶解」を選び、付着タブで対象ごとに確認してください。氷下地に炎は2倍、炎下地に氷は1.5倍です。ヒット記録は処理順に表示されます。',
   'help.s8.title': 'コンボ比較の方法',
   'help.s8.body':
-    '戦闘設定で出場キャラを指定し比較対象に固定してから「編成構成」で手法を切り替えます。上級を選ぶと該当キャラが自動で出場設定されます。',
+    '戦闘設定で出場キャラを指定し「編成比較」を開いてから「編成構成」で手法を切り替えます。上級を選ぶと該当キャラが自動で出場設定されます。',
   'help.s9.title': '結果の見方',
   'help.s9.body':
     '毎回現在の初期状態から計算します。DPSは全敵への総ダメージを秒数で割った値です。差が小さい場合は回数や時間を増やして再比較してください。',
