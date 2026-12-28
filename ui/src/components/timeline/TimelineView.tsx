@@ -714,10 +714,7 @@ export function TimelineView({
               skippedBurst={firstSkippedQ && { frame: firstSkippedQ.frame, name: chars[firstSkippedQ.index]?.name }}
               hoverFollow={hoverFollow}
               showSeals={seals.length > 0}
-              playing={playing}
-              speed={playback.speed}
-              onTogglePlay={togglePlay}
-              onSpeed={playback.setSpeed}
+              playback={{ playing, speed: playback.speed, onTogglePlay: togglePlay, onSpeed: playback.setSpeed }}
               onZoom={zoomTo}
               onPan={pan}
               onInspectFrame={(frame) => inspectFrame(frame)}

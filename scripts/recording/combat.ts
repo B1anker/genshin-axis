@@ -25,6 +25,7 @@ export interface FloatingHit {
   damage: number
   text: string
   element_est: string
+  style_est?: 'normal' | 'lunar' | 'stellar'
   track_len: number
   match_votes: number
   vote_share: number
@@ -143,6 +144,21 @@ export const CLOSE_ELEMENTS = new Set([
 
 const at60 = (sec: number) => Math.round(sec * 60)
 
+export function isElementCompatible(est: string, simEl: string): boolean {
+  if (!est || est === 'unknown' || est === simEl) return true
+  return CLOSE_ELEMENTS.has(`${est}/${simEl}`)
+}
+
+export function stylePenalty(styleEst: FloatingHit['style_est'], simAbility: string): number {
+  if (!styleEst || styleEst === 'normal') return 0
+  const ab = simAbility.toLowerCase()
+  const isLunar = ab.includes('lunar') || ab.includes('月')
+  const isStellar = ab.includes('stellar') || ab.includes('星')
+  if (styleEst === 'lunar') return isLunar ? -0.04 : 0.14
+  if (styleEst === 'stellar') return isStellar ? -0.04 : 0.14
+  return 0
+}
+
 export function elementPenalty(est: string, simEl: string): number {
   if (!est || est === 'unknown' || est === simEl) return 0
   if (CLOSE_ELEMENTS.has(`${est}/${simEl}`)) return 0.06
@@ -160,12 +176,69 @@ export function hitLogRatio(
   return { gap, crit: null, ratio: observed / sim.damage }
 }
 
-/** Drop truncated OCR fragments (e.g. "709" near "7098") within the same floating-number window. */
+/**
+ * Clean up floating-number tracks:
+ * 0. Drop static UI/timer false positives (continuous lifetime > 130 frames / ~2.17s)
+ *    and low-confidence glued 8-digit OCR outliers (>= 10M with conf < 0.75).
+ * 1. Stitch broken continuations of the exact same damage text (e.g. camera pan/flash splits one
+ *    floating number into two adjacent tracks within a few frames of the previous track's end).
+ * 2. Drop truncated OCR fragments (e.g. "709" near "7098") within the same floating-number window.
+ */
 export function deduplicateFragments(
   floats: FloatingHit[],
   maxFrameGap = 15,
 ): { kept: FloatingHit[]; dropped: number } {
-  const sorted = [...floats].sort((a, b) => a.first_frame - b.first_frame || b.text.length - a.text.length)
+  // Pass 0: drop static UI counters (e.g. countdown timer "01:39" -> "139" lasting >2s) and glued 8-digit outliers.
+  let filteredOut = 0
+  const clean: FloatingHit[] = []
+  for (const h of floats) {
+    const span = h.last_frame - h.first_frame
+    if (span > 130 || (h.damage >= 10_000_000 && h.confidence < 0.75)) {
+      filteredOut++
+      continue
+    }
+    clean.push(h)
+  }
+
+  // Pass 1: stitch broken continuation tracks with identical text within a single floating-number lifetime.
+  // Allow a wider gap (up to 36 frames within 60-frame total span) when element_est also matches,
+  // which catches floating numbers briefly hidden behind top UI banners (e.g. Xilonen 2929 geo).
+  const byTime = [...clean].sort((a, b) => a.first_frame - b.first_frame || b.track_len - a.track_len)
+  const stitched: FloatingHit[] = []
+  let mergedCount = 0
+  for (const cur of byTime) {
+    const prev = stitched.find((p) => {
+      if (p.text !== cur.text || cur.first_frame <= p.first_frame) return false
+      const span = cur.last_frame - p.first_frame
+      const gap = cur.first_frame - p.last_frame
+      if (gap >= -4 && gap <= 6 && span <= 75) return true
+      if (
+        p.element_est &&
+        p.element_est !== 'unknown' &&
+        p.element_est === cur.element_est &&
+        gap > 6 &&
+        gap <= 36 &&
+        span <= 60
+      ) {
+        return true
+      }
+      return false
+    })
+    if (prev) {
+      mergedCount++
+      prev.last_frame = Math.max(prev.last_frame, cur.last_frame)
+      prev.track_len += cur.track_len
+      if (cur.confidence > prev.confidence) {
+        prev.confidence = cur.confidence
+        if (cur.element_est && cur.element_est !== 'unknown') prev.element_est = cur.element_est
+      }
+      continue
+    }
+    stitched.push({ ...cur })
+  }
+
+  // Pass 2: drop truncated substring fragments within the same window.
+  const sorted = [...stitched].sort((a, b) => a.first_frame - b.first_frame || b.text.length - a.text.length)
   const droppedIdx = new Set<number>()
   for (let i = 0; i < sorted.length; i++) {
     const a = sorted[i]
@@ -181,7 +254,7 @@ export function deduplicateFragments(
   }
   return {
     kept: sorted.filter((_, i) => !droppedIdx.has(i)).sort((a, b) => a.first_pts - b.first_pts),
-    dropped: droppedIdx.size,
+    dropped: filteredOut + mergedCount + droppedIdx.size,
   }
 }
 
@@ -216,6 +289,7 @@ export async function attributeFloatingHits(
   duration: number,
   simulate: Simulate,
   charElement: Map<string, string>,
+  options?: { inputActions?: InputAction[]; catalystIds?: Set<string> },
 ): Promise<{ log: LogHit[]; matchedBase: number; activeFallback: number }> {
   const first = stretches[0].id
   const baseSteps: Step[] = [
@@ -242,9 +316,10 @@ export async function attributeFloatingHits(
       const s = simHits[si]
       const dt = Math.abs(t - s.frame / 60)
       if (dt > 0.55) continue
+      if (!isElementCompatible(f.element_est, s.element)) continue
       const lr = hitLogRatio(f.damage, s)
       if (!lr || lr.gap > 0.28) continue
-      const cost = dt * 0.6 + lr.gap + elementPenalty(f.element_est, s.element)
+      const cost = dt * 0.6 + lr.gap + elementPenalty(f.element_est, s.element) + stylePenalty(f.style_est, s.ability)
       cands.push({ cost, fi, si })
     }
   }
@@ -265,9 +340,21 @@ export async function attributeFloatingHits(
     stretches.find((s) => pts >= s.pts - 0.1 && pts <= s.end + 0.1) ??
     stretches.reduce((best, s) => (Math.abs(s.pts - pts) < Math.abs(best.pts - pts) ? s : best), stretches[0])
 
+  const inputActions = options?.inputActions ?? []
+  const catalystIds = options?.catalystIds
+  const hasRecentAttackInput = (f: FloatingHit, active: Stretch) =>
+    inputActions.some(
+      (a) =>
+        (a.kind === 'attack' || a.kind === 'charge') &&
+        a.slot === active.slot &&
+        a.pts >= f.first_pts - 0.85 &&
+        a.pts <= f.first_pts + 0.05,
+    )
+
   const isBriefSupportFragment = (f: FloatingHit, active: Stretch) =>
     f.damage < 1500 &&
     active.end - active.pts < 2.2 &&
+    !hasRecentAttackInput(f, active) &&
     casts.some((c) => c.id === active.id && c.pts >= active.pts && c.pts <= active.end)
 
   const partyIds = [...new Set(stretches.map((s) => s.id).filter(Boolean))]
@@ -311,11 +398,15 @@ export async function attributeFloatingHits(
       if (owners.length === 1) {
         return { time: t, id: owners[0], element: snapped, damage: f.damage }
       }
+      if (owners.length > 1) {
+        return { time: t, id: 'reaction', element: snapped, damage: f.damage }
+      }
     }
     if (isBriefSupportFragment(f, active)) {
       return { time: t, id: 'reaction', element: snapped ?? activeEl, damage: f.damage }
     }
-    const el = snapped === 'physical' ? 'physical' : activeEl
+    const canPhysical = !catalystIds?.has(active.id)
+    const el = snapped === 'physical' && canPhysical ? 'physical' : activeEl
     return { time: t, id: active.id, element: el, damage: f.damage }
   })
 
@@ -350,12 +441,13 @@ export function rescueCrossActorMatches(
       if (s.damage <= 0) continue
       const dt = Math.abs(lh.time - s.frame / 60)
       if (dt > 1.1) continue
+      if (!isElementCompatible(fh.element_est, s.element)) continue
       const lr = hitLogRatio(lh.damage, s)
       if (!lr) continue
       if (dt > 0.5 && lr.gap > 0.08) continue
       if (lr.gap > 0.25) continue
       cands.push({
-        cost: dt * 0.5 + lr.gap + elementPenalty(fh.element_est, s.element),
+        cost: dt * 0.5 + lr.gap + elementPenalty(fh.element_est, s.element) + stylePenalty(fh.style_est, s.ability),
         li,
         si,
         ratio: lr.ratio,

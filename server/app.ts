@@ -2,6 +2,7 @@ import { createRoutes, defaultHeaders, fail, localPageOnly } from './http.ts'
 import { jobRoutes } from './jobs.ts'
 import { isWasmOnly, type ServerOptions } from './options.ts'
 import { catalogRoutes } from './routes/catalog.ts'
+import { combatRoutes } from './routes/combat.ts'
 import { enkaRoutes } from './routes/enka.ts'
 import { recordingRoutes } from './routes/recordings.ts'
 import { runtimeRoutes } from './routes/runtime.ts'
@@ -18,6 +19,7 @@ export function createApp(options: ServerOptions = {}, host = defaultHost) {
   app.route('/', enkaRoutes())
   app.route('/', validationRoutes())
   app.route('/', recordingRoutes(options))
+  app.route('/', combatRoutes(options))
   app.route('/', catalogRoutes())
   if (!isWasmOnly(options)) app.route('/', jobRoutes(options))
   // Last: any other file name is looked up in public/.

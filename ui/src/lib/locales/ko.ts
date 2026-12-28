@@ -7,6 +7,7 @@ export const ko: Messages = {
   'page.title.video': '실전 검증 · 원축',
   'page.title.recording': '원본 영상 검증 · 원축',
   'page.title.review': '영상 검토 · 원축',
+  'page.title.combat': '실전 검증 보고서 · 원축',
 
   // Language switcher & theme
   'lang.label': '언어',
@@ -60,6 +61,7 @@ export const ko: Messages = {
   'nav.videoAudit': '실전 검증',
   'nav.recordingAudit': '원본 영상',
   'nav.recordingReview': '영상 검토',
+  'nav.combatReport': '실전 보고서',
   'nav.help': '계산 안내',
 
   // Party controls

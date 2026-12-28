@@ -1,4 +1,5 @@
 import {
+  Activity,
   BookOpen,
   ClipboardCheck,
   Cpu,
@@ -157,6 +158,12 @@ export function CalculatorHeader({
                 <a href="/review.html">
                   <ClipboardCheck />
                   {t('nav.recordingReview')}
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <a href="/combat.html">
+                  <Activity />
+                  {t('nav.combatReport')}
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={onHelp}>

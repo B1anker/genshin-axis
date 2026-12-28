@@ -57,6 +57,9 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 - `field.tsv`、`casts.tsv`、`attacks.tsv`、`skills.tsv`：与 `bun run read:log` 同构的站场、施放、反推普攻与逐击归属表
 - `reconstructed.txt`：可直接交给 `axis-rust` 复跑的回放脚本
 - `report.md`：汇总各角色「实测 / Rust 引擎中位比值」、偏差 ≥ 5% 的已配对命中及高置信度未匹配飘字（附精确录像帧号，便于快速定位引擎机制或倍率差异）
+- `combat.json`：结构化实战核验报告数据，供本机可视化页面读取
+
+分析完成后，可在[实战核验报告](http://127.0.0.1:4371/combat.html)页面可视化浏览全部结果（也兼容旧版仅含 TSV 与 `report.md` 的输出目录）：包含全队核验概览、各角色实测/Rust 中位比值与偏移条、多轨交互时间轴（站场切换 / E·Q 施放 / 伤害散点 / 比值基线 / 分段 DPS）、误差分布直方图、逐击筛选表以及本地录像跳帧联动。
 
 ## 模型权重与实测表现
 

@@ -7,6 +7,7 @@ export const ja: Messages = {
   'page.title.video': '実機検証 · 原軸',
   'page.title.recording': '元動画検証 · 原軸',
   'page.title.review': '録画チェック · 原軸',
+  'page.title.combat': '実戦検証レポート · 原軸',
 
   // Language switcher & theme
   'lang.label': '言語',
@@ -60,6 +61,7 @@ export const ja: Messages = {
   'nav.videoAudit': '実機検証',
   'nav.recordingAudit': '元動画検証',
   'nav.recordingReview': '録画チェック',
+  'nav.combatReport': '実戦レポート',
   'nav.help': '計算説明',
 
   // Party controls

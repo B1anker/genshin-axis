@@ -7,6 +7,7 @@ export const en: Messages = {
   'page.title.video': 'Video Audit · Yuanzhou',
   'page.title.recording': 'Recording Audit · Yuanzhou',
   'page.title.review': 'Recording Review · Yuanzhou',
+  'page.title.combat': 'Combat Report · Yuanzhou',
 
   // Language switcher & theme
   'lang.label': 'Language',
@@ -60,6 +61,7 @@ export const en: Messages = {
   'nav.videoAudit': 'Video Audit',
   'nav.recordingAudit': 'Recording Audit',
   'nav.recordingReview': 'Recording Review',
+  'nav.combatReport': 'Combat Report',
   'nav.help': 'Methodology',
 
   // Party controls

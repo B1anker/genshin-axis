@@ -26,10 +26,7 @@ export function TimelineToolbar({
   skippedBurst,
   hoverFollow,
   showSeals,
-  playing,
-  speed,
-  onTogglePlay,
-  onSpeed,
+  playback,
   onZoom,
   onPan,
   onInspectFrame,
@@ -49,10 +46,13 @@ export function TimelineToolbar({
   skippedBurst: { frame: number; name: string } | null
   hoverFollow: boolean
   showSeals: boolean
-  playing: boolean
-  speed: number
-  onTogglePlay: () => void
-  onSpeed: (speed: number) => void
+  /** Combat reports use the recording's own player. */
+  playback?: {
+    playing: boolean
+    speed: number
+    onTogglePlay: () => void
+    onSpeed: (speed: number) => void
+  }
   onZoom: (span: number) => void
   onPan: (direction: number) => void
   onInspectFrame: (frame: number) => void
@@ -143,25 +143,32 @@ export function TimelineToolbar({
 
       <span className="hidden h-4 w-px bg-border sm:inline-block" />
 
-      <div className="flex items-center gap-1">
-        <HintTooltip content={t(playing ? 'timeline.pauseTip' : 'timeline.playTip')}>
-          <button type="button" onClick={onTogglePlay} data-playing={playing || undefined} className="hud-play">
-            <i aria-hidden="true">{playing ? <Pause /> : <Play />}</i>
-            {t(playing ? 'timeline.pause' : 'timeline.play')}
-          </button>
-        </HintTooltip>
-        <HintTooltip content={t('timeline.speedTip')}>
-          <Button
-            variant="outline"
-            size="xs"
-            aria-label={t('timeline.speedAria', { speed })}
-            onClick={() => onSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
-            className="h-7 w-11 bg-card px-0 text-xs tabular-nums"
-          >
-            {speed}×
-          </Button>
-        </HintTooltip>
-      </div>
+      {playback && (
+        <div className="flex items-center gap-1">
+          <HintTooltip content={t(playback.playing ? 'timeline.pauseTip' : 'timeline.playTip')}>
+            <button
+              type="button"
+              onClick={playback.onTogglePlay}
+              data-playing={playback.playing || undefined}
+              className="hud-play"
+            >
+              <i aria-hidden="true">{playback.playing ? <Pause /> : <Play />}</i>
+              {t(playback.playing ? 'timeline.pause' : 'timeline.play')}
+            </button>
+          </HintTooltip>
+          <HintTooltip content={t('timeline.speedTip')}>
+            <Button
+              variant="outline"
+              size="xs"
+              aria-label={t('timeline.speedAria', { speed: playback.speed })}
+              onClick={() => playback.onSpeed(SPEEDS[(SPEEDS.indexOf(playback.speed) + 1) % SPEEDS.length])}
+              className="h-7 w-11 bg-card px-0 text-xs tabular-nums"
+            >
+              {playback.speed}×
+            </Button>
+          </HintTooltip>
+        </div>
+      )}
 
       {/* Integrated Frame Scrubber */}
       <div className="flex min-w-[12.5rem] flex-1 items-center gap-1.5">
