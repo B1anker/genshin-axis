@@ -1,7 +1,6 @@
 import { afterAll, describe, test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
@@ -16,7 +15,7 @@ import {
   type Log,
   type ReadHit,
 } from '../lib/recording/review.ts'
-import { createAppServer } from '../server.ts'
+import { startAppServer } from '../server/app.ts'
 import { buildRows, moments } from '../ui/src/components/review/rows.ts'
 
 const seen = (pts: number, row = 1) => ({ frame: Math.round(pts * 30), pts, row })
@@ -247,11 +246,10 @@ describe('the server', async () => {
   mkdirSync(join(root, 'recordings', 'empty'))
   writeFileSync(join(dir, 'log.json'), JSON.stringify(log))
   writeFileSync(join(root, 'log.json'), JSON.stringify(log))
-  const server = createAppServer({ wasmOnly: true, engineRoot: root })
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-  const origin = 'http://127.0.0.1:' + (server.address() as AddressInfo).port
+  const server = startAppServer({ wasmOnly: true, engineRoot: root }, 0)
+  const { origin } = server.url
   afterAll(() => {
-    server.close()
+    void server.stop()
     rmSync(root, { recursive: true })
   })
   const name = '?name=' + encodeURIComponent('录像 1')

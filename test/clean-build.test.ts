@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { initial } from '../shared/team/settings.ts'
-import { createAppServer } from '../server.ts'
+import { startAppServer } from '../server/app.ts'
 import { verifyRuntime } from '../lib/node/axis.ts'
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -31,10 +31,8 @@ test('isolated build creates one native program and serves saved builds', async 
   assert.equal(verified.buildId, stamp.binary)
   assert.equal(verified.version, stamp.version)
 
-  const server = createAppServer({ engineRoot: isolatedEngineDir })
-  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
-  const port = (server.address() as any).port
-  const baseUrl = `http://127.0.0.1:${port}`
+  const server = startAppServer({ engineRoot: isolatedEngineDir }, 0)
+  const baseUrl = server.url.origin
   try {
     const savedState = {
       ...initial(catalog, '丝柯克冻结'),
@@ -64,6 +62,6 @@ test('isolated build creates one native program and serves saved builds', async 
     assert.equal(sim.sample.trace.warning, undefined)
     assert.ok(sim.best.dps > 10000)
   } finally {
-    await new Promise<void>((r) => server.close(() => r()))
+    await server.stop()
   }
 }, 120000)

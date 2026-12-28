@@ -165,6 +165,16 @@ export const ja: Messages = {
   'notice.legacyEngine': '旧エンジン',
   'boot.wasmUnavailable': 'WASM エンジンが利用できません。`bun run build:wasm` を実行して再読み込みしてください。',
   'boot.runtimeError': 'エンジンバージョンを取得できません。ローカルサーバーを確認してください。',
+  'toast.unreadableTeam': '編成データを読み取れないため、現在の編成を維持しました',
+  'notice.unreadableCurrent':
+    '前回の編成または戦闘設定を読み取れないため、既定の内容を使用しています。保存済みの編成とキャラ庫に影響はありません。',
+  'boot.loadFailed': 'ページの読み込みに失敗しました。ローカルサーバーを確認して再読み込みしてください。',
+  'crash.title': 'ページでエラーが発生しました',
+  'crash.body': 'ページを再読み込みしてください。再発する場合は、以下のエラー内容を報告してください。',
+  'crash.bodyReset':
+    'まず再読み込みしてください。再発する場合は、現在の編成と比較対象を消去してやり直せます。保存済みの編成とキャラ庫は残ります。',
+  'crash.reload': '再読み込み',
+  'crash.reset': '現在の編成を消去してやり直す',
   'baseline.name': '{driver} 表 · {party}',
 
   // Footer

@@ -1,6 +1,5 @@
-import { createServer } from 'node:http'
-import { createExchange, respond, type Route } from './http.ts'
-import { createJobs } from './jobs.ts'
+import { createRoutes, defaultHeaders, fail, localPageOnly } from './http.ts'
+import { jobRoutes } from './jobs.ts'
 import { isWasmOnly, type ServerOptions } from './options.ts'
 import { catalogRoutes } from './routes/catalog.ts'
 import { enkaRoutes } from './routes/enka.ts'
@@ -12,31 +11,35 @@ import { validationRoutes } from './routes/validation.ts'
 export const defaultHost = '127.0.0.1'
 export const defaultPort = Number(process.env.PORT || 4371)
 
-export function createAppServer(options: ServerOptions = {}, host = defaultHost, fallbackPort = defaultPort) {
-  const recordings = recordingRoutes(options)
-  const pages: Route[] = [
-    ...runtimeRoutes(options),
-    ...enkaRoutes(),
-    ...validationRoutes,
-    ...recordings.pages,
-    ...catalogRoutes(),
-    // Last: any other file name is looked up in public/.
-    ...staticRoutes,
-  ]
-  const runJob: Route = isWasmOnly(options) ? () => false : createJobs(options)
+export function createApp(options: ServerOptions = {}, host = defaultHost) {
+  const app = createRoutes()
+  app.use(defaultHeaders, localPageOnly(host))
+  app.route('/', runtimeRoutes(options))
+  app.route('/', enkaRoutes())
+  app.route('/', validationRoutes())
+  app.route('/', recordingRoutes(options))
+  app.route('/', catalogRoutes())
+  if (!isWasmOnly(options)) app.route('/', jobRoutes(options))
+  // Last: any other file name is looked up in public/.
+  app.route('/', staticRoutes())
 
-  const server = createServer(async (req, res) => {
-    const addr = server.address()
-    const port = typeof addr === 'object' && addr?.port ? addr.port : fallbackPort
-    const authority = host + ':' + port
-    // Other sites, and names that merely resolve to this machine, stay out.
-    if (req.headers.host !== authority || (req.headers.origin && req.headers.origin !== 'http://' + authority))
-      return respond(res, 403, { error: '仅允许从本机页面访问' })
-    const exchange = createExchange(req, res, new URL(req.url!, 'http://' + authority))
-    for (const route of req.method === 'GET' ? pages : [recordings.save, runJob]) {
-      if ((await route(exchange)) !== false) return
-    }
-    exchange.respond(404, { error: '地址无效' })
+  app.notFound((c) => fail(c, 404, '地址无效'))
+  // A failure ends its own request, never the server.
+  app.onError((e, c) => {
+    // The client has left, so nobody is waiting and nothing went wrong here.
+    if (c.req.raw.signal.aborted) return c.body(null, 400)
+    console.error(c.req.method, c.req.path, e)
+    return fail(c, 500, '服务内部错误，详情见启动服务的终端。')
   })
-  return server
+  return app
 }
+
+/** Port 0 picks a free one; read it from the result. */
+export const startAppServer = (options?: ServerOptions, port = defaultPort, hostname = defaultHost) =>
+  Bun.serve({
+    hostname,
+    port,
+    // By default Bun drops a response that stays silent for 10 seconds, as a long simulation can.
+    idleTimeout: 0,
+    fetch: createApp(options, hostname).fetch,
+  })

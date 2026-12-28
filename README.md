@@ -12,7 +12,7 @@ bun run setup
 bun start
 ```
 
-打开 [本机计算器](http://127.0.0.1:4371/)。服务只监听本机，可用环境变量 PORT 指定其他端口。按 Ctrl+C 停止。setup 编译仓库内的 Rust 原生程序、浏览器 WASM 模块和前端。首次安装需要获取锁定的依赖。角色、技能、命座、武器和套装图标从[仓库素材](data/README.md)加载。服务端按计算目录的标识匹配本地素材，更新数据后需重启服务。当前配置和存档保留在该地址的浏览器本地存储里。
+打开 [本机计算器](http://127.0.0.1:4371/)。服务只监听本机，可用环境变量 PORT 指定其他端口。按 Ctrl+C 停止。setup 编译仓库内的 Rust 原生程序、浏览器 WASM 模块和前端。首次安装需要获取锁定的依赖。角色、技能、命座、武器和套装图标从[仓库素材](data/README.md)加载。服务端按计算目录的标识匹配本地素材，更新数据后需重启服务。当前配置和存档保留在该地址的浏览器本地存储里。存储的队伍如果读不出来，页面会改用默认队伍并给出提示。如果页面仍然无法显示，可以在错误提示里清除当前队伍和对照组，存档和角色库会保留。
 
 引擎更新后运行 `bun run setup` 并重启服务。仅更新原生程序可用 `bun run build:rust`，生成 `.engine/axis-rust` 和 `.engine/rust-build.json`（已安装 `wasm32-unknown-unknown` 目标时会一并生成 `.engine/axis-rust.wasm` 与 `.engine/rust-wasm.json`，也可用 `bun run build:wasm` 要求必须产出 WASM）。可用 TEYVAT_ENGINE_DIR 更改构建目录。升级或回滚时请整体切换对应版本的服务、前端与引擎。详见 [Rust 引擎说明](rust/README.md) 与[历史迁移记录](docs/engine/README.md)。
 

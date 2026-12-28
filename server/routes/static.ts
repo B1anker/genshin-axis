@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { immutable, securityHeaders, type Route } from '../http.ts'
+import { contentPolicy, createRoutes, fail, immutable, sendFile } from '../http.ts'
 
 const directory = new URL('../../public/', import.meta.url)
 const mime = {
@@ -13,37 +13,36 @@ const mime = {
   woff2: 'font/woff2',
 }
 
-const fileName = (path: string) => (path === '/' ? 'index.html' : path.slice(1))
-
-/** Only the engine worker may compile WebAssembly. */
-const engineWorker: Route = async ({ path, res, respond }) => {
-  const file = fileName(path)
-  if (!/^ui-asset-axis-worker-[a-zA-Z0-9_-]+\.mjs$/.test(file)) return false
-  try {
-    const data = await readFile(new URL(file, directory))
-    res.writeHead(200, {
-      ...securityHeaders,
-      'Content-Type': 'text/javascript',
-      'Cache-Control': immutable,
-      'Content-Security-Policy': securityHeaders['Content-Security-Policy'] + "; script-src 'self' 'wasm-unsafe-eval'",
-    })
-    res.end(data)
-  } catch {
-    respond(404, { error: '请重新构建前端。' })
-  }
-}
-
-const publicFile: Route = async ({ path, respond }) => {
-  const file = fileName(path)
-  if (!/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp|woff2)$/.test(file)) return false
-  let data: Buffer
-  try {
-    data = await readFile(new URL(file, directory))
-  } catch {
-    return false
-  }
-  respond(200, data, mime[file.split('.')[1]])
-}
+const read = (file: string) => readFile(new URL(file, directory))
 
 /** Pages, bundles and data in public/. There is no directory listing. */
-export const staticRoutes: Route[] = [engineWorker, publicFile]
+export function staticRoutes() {
+  const app = createRoutes()
+
+  app.get('/:file{ui-asset-axis-worker-[a-zA-Z0-9_-]+\\.mjs}', async (c) => {
+    let bytes: Buffer
+    try {
+      bytes = await read(c.req.param('file'))
+    } catch {
+      return fail(c, 404, '请重新构建前端。')
+    }
+    // Only the engine worker may compile WebAssembly.
+    c.header('Content-Security-Policy', contentPolicy + "; script-src 'self' 'wasm-unsafe-eval'")
+    c.header('Cache-Control', immutable)
+    return sendFile(c, bytes, mime.mjs)
+  })
+
+  app.get('/:file?', async (c, next) => {
+    const file = c.req.param('file') ?? 'index.html'
+    if (!/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp|woff2)$/.test(file)) return next()
+    let bytes: Buffer
+    try {
+      bytes = await read(file)
+    } catch {
+      return next()
+    }
+    return sendFile(c, bytes, mime[file.split('.')[1]])
+  })
+
+  return app
+}

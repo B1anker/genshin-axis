@@ -166,6 +166,16 @@ export const en: Messages = {
   'notice.legacyEngine': 'legacy engine',
   'boot.wasmUnavailable': 'WASM engine unavailable. Run `bun run build:wasm` and refresh.',
   'boot.runtimeError': 'Unable to read engine version. Check the local server and refresh.',
+  'toast.unreadableTeam': "That team's data could not be read. Your current team was kept.",
+  'notice.unreadableCurrent':
+    'Your last team or battle settings could not be read, so defaults are used instead. Saved teams and your roster are not affected.',
+  'boot.loadFailed': 'The page failed to load. Check the local server and refresh.',
+  'crash.title': 'Something went wrong on this page',
+  'crash.body': 'Reload the page. If it fails again, please report the error below.',
+  'crash.bodyReset':
+    'Try reloading first. If it fails again, clear the current team and baseline to start over. Saved teams and your roster are kept.',
+  'crash.reload': 'Reload',
+  'crash.reset': 'Clear current team and start over',
   'baseline.name': '{driver} On-Field · {party}',
 
   // Footer

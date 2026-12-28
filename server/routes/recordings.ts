@@ -3,11 +3,11 @@ import { readdir, readFile, rename, stat, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { doubts, parseReview, type Log } from '../../lib/recording/review.ts'
 import { engineDir } from '../../lib/node/axis.ts'
-import { readBody, type Route } from '../http.ts'
+import { createRoutes, fail, jsonBody } from '../http.ts'
 import type { ServerOptions } from '../options.ts'
 
 /** Recordings read by `bun run read:log`, and the corrections made on the review page. */
-export function recordingRoutes(options: ServerOptions): { pages: Route[]; save: Route } {
+export function recordingRoutes(options: ServerOptions) {
   const root = join(engineDir(options.engineRoot), 'recordings')
 
   /** Folders with a log. A name from a request must be one of these. */
@@ -15,12 +15,13 @@ export function recordingRoutes(options: ServerOptions): { pages: Route[]; save:
     const entries = await readdir(root, { withFileTypes: true }).catch(() => [])
     return entries.filter((e) => e.isDirectory() && existsSync(join(root, e.name, 'log.json'))).map((e) => e.name)
   }
-  const folder = async (name: string | null) => ((await names()).includes(name) ? join(root, name) : undefined)
+  const folder = async (name: string | undefined) => ((await names()).includes(name) ? join(root, name) : undefined)
   const json = async (file: string) => JSON.parse(await readFile(file, 'utf8'))
   const readReview = async (dir: string) => parseReview(await json(join(dir, 'review.json')).catch(() => null))
 
-  const list: Route = async ({ path, respond }) => {
-    if (path !== '/recordings.json') return false
+  const app = createRoutes()
+
+  app.get('/recordings.json', async (c) => {
     const found = await Promise.all(
       (await names()).map(async (name) => {
         const dir = join(root, name)
@@ -40,51 +41,44 @@ export function recordingRoutes(options: ServerOptions): { pages: Route[]; save:
         }
       }),
     )
-    respond(
-      200,
-      found.filter((r) => r).sort((a, b) => b.modified - a.modified),
-    )
-  }
+    return c.json(found.filter((r) => r).sort((a, b) => b.modified - a.modified))
+  })
 
-  const open: Route = async ({ path, url, respond }) => {
-    if (path !== '/recordings/log.json') return false
-    const dir = await folder(url.searchParams.get('name'))
-    if (!dir) return respond(404, { error: '没有找到这段录像的读取结果。' })
+  app.get('/recordings/log.json', async (c) => {
+    const dir = await folder(c.req.query('name'))
+    if (!dir) return fail(c, 404, '没有找到这段录像的读取结果。')
     try {
       const log = await json(join(dir, 'log.json'))
       const review = await readReview(dir)
       // What to type to make the tables again.
       const path = relative(process.cwd(), dir)
-      respond(200, { log, path, edits: review?.run === log.run ? review.edits : [] })
+      return c.json({ log, path, edits: review?.run === log.run ? review.edits : [] })
     } catch {
-      respond(500, { error: '读取结果已损坏，请重新运行 bun run read:log。' })
+      return fail(c, 500, '读取结果已损坏，请重新运行 bun run read:log。')
     }
-  }
+  })
 
-  const save: Route = async ({ req, path, url, respond }) => {
-    if (req.method !== 'POST' || path !== '/recordings/review') return false
-    if (req.headers['content-type']?.split(';')[0] !== 'application/json') return respond(415, { error: '请提交 JSON' })
-    const dir = await folder(url.searchParams.get('name'))
-    if (!dir) return respond(404, { error: '没有找到这段录像的读取结果。' })
-    const body = await readBody(req, 2_000_000)
-    if (body === undefined) return respond(413, { error: '更正内容过大' })
+  app.post('/recordings/review', ...jsonBody(2_000_000, '更正内容过大'), async (c) => {
+    const dir = await folder(c.req.query('name'))
+    if (!dir) return fail(c, 404, '没有找到这段录像的读取结果。')
+    const body = await c.req.text()
     let review: ReturnType<typeof parseReview>
     try {
       review = parseReview(JSON.parse(body))
     } catch {
       review = null
     }
-    if (!review) return respond(400, { error: '更正内容格式不对' })
+    if (!review) return fail(c, 400, '更正内容格式不对')
     // Never leave half a file behind.
     const file = join(dir, 'review.json')
     try {
       await writeFile(file + '.tmp', JSON.stringify(review, null, 1) + '\n')
       await rename(file + '.tmp', file)
     } catch {
-      return respond(500, { error: '无法写入 review.json' })
+      return fail(c, 500, '无法写入 review.json')
     }
-    respond(200, { saved: review.edits.length })
-  }
+    return c.json({ saved: review.edits.length })
+  })
 
-  return { pages: [list, open], save }
+  return app
 }

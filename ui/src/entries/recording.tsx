@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { createRoot } from 'react-dom/client'
+import { mountPage } from '@/components/common/ErrorBoundary'
 import { RecordingApp } from '@/components/recording/RecordingApp'
 import { Alert } from '@/components/ui/alert'
 import { useT } from '@/lib/i18n'
@@ -65,4 +65,4 @@ function RecordingRoot() {
   )
 }
 
-createRoot(document.getElementById('root')).render(<RecordingRoot />)
+mountPage(<RecordingRoot />)

@@ -1,15 +1,11 @@
 import { afterAll, test } from 'bun:test'
 import assert from 'node:assert/strict'
-import type { AddressInfo } from 'node:net'
-import { createAppServer } from '../server.ts'
+import { startAppServer } from '../server/app.ts'
 import { isWasmOnly, optionsFromFlags } from '../server/options.ts'
 
-const server = createAppServer({ wasmOnly: true })
-await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-const origin = 'http://127.0.0.1:' + (server.address() as AddressInfo).port
-afterAll(() => {
-  server.close()
-})
+const server = startAppServer({ wasmOnly: true }, 0)
+const { origin } = server.url
+afterAll(() => server.stop())
 const get = (path: string, init?: RequestInit) => fetch(origin + path, init)
 
 test('validation files are served from their own folder and scripts download under their page name', async () => {
@@ -27,6 +23,17 @@ test('validation files are served from their own folder and scripts download und
   // Not a validation file, so the static route answers from public/.
   assert.equal((await get('/recording-team.json')).status, 200)
   assert.equal((await get('/recording-image.jpg')).status, 404)
+})
+
+test('only images and fonts from public/ may be cached', async () => {
+  const headers = async (path: string) => {
+    const res = await get(path)
+    assert.equal(res.status, 200, path)
+    return [res.headers.get('content-type'), res.headers.get('cache-control')]
+  }
+  const day = 'private, max-age=86400'
+  assert.deepEqual(await headers('/ui-asset-alegreya-sans-latin-800-normal.woff2'), ['font/woff2', day])
+  assert.deepEqual(await headers('/index.html'), ['text/html; charset=utf-8', 'no-store'])
 })
 
 test('unknown paths, inherited object keys and traversal all end in the same 404', async () => {

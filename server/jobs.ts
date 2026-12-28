@@ -1,8 +1,9 @@
+import { streamSSE } from 'hono/streaming'
 import { Invalid, prepare } from '../lib/config.ts'
 import type { ScriptRequest } from '../lib/simulation/fixed-script.ts'
 import { evaluateScript, search } from '../lib/node/engine.ts'
 import { createPanelCache } from '../lib/node/panel.ts'
-import { readBody, securityHeaders, type Exchange } from './http.ts'
+import { createRoutes, fail, jsonBody } from './http.ts'
 import type { ServerOptions } from './options.ts'
 
 interface Job {
@@ -12,31 +13,12 @@ interface Job {
   active: number
   /** Report progress as server-sent events when the client asks for them. */
   streams?: boolean
-  /** Characters accepted in the body. */
+  /** Bytes accepted in the body. */
   maxBody?: number
 }
 
-async function stream(job: Job, input: any, { res }: Exchange, signal: AbortSignal) {
-  // Reject an invalid team with a plain 400 before the stream starts.
-  prepare(input)
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    'Cache-Control': 'no-cache',
-    ...securityHeaders,
-  })
-  const send = (event: string, data: any) => {
-    if (!signal.aborted && !res.writableEnded) res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
-  }
-  try {
-    send('done', await job.run(input, signal, (progress) => send('progress', progress)))
-  } catch (e) {
-    send('error', { error: e.message })
-  }
-  if (!res.writableEnded) res.end()
-}
-
 /** Simulations on the native engine: POST a team as JSON. */
-export function createJobs(options: ServerOptions) {
+export function jobRoutes(options: ServerOptions) {
   const jobs = new Map<string, Job>([
     [
       '/simulate',
@@ -63,28 +45,40 @@ export function createJobs(options: ServerOptions) {
     ['/panel', { run: createPanelCache(options), max: 4, active: 0 }],
   ])
 
-  return async function runJob(exchange: Exchange) {
-    const { req, path, respond, clientSignal } = exchange
-    const job = jobs.get(path)
-    if (req.method !== 'POST' || !job) return false
-    if (req.headers['content-type']?.split(';')[0] !== 'application/json') return respond(415, { error: '请提交 JSON' })
-    if (job.active >= job.max) return respond(429, { error: '计算繁忙，请稍后重试。' })
-    job.active++
-    const signal = clientSignal()
-    try {
-      const body = await readBody(req, job.maxBody)
-      if (body === undefined) return respond(413, { error: '提交配置过大' })
-      const input = JSON.parse(body)
-      if (job.streams && (req.headers.accept || '').includes('text/event-stream')) {
-        await stream(job, input, exchange, signal)
-      } else {
-        respond(200, await job.run(input, signal))
+  const app = createRoutes()
+  for (const [path, job] of jobs) {
+    app.post(path, ...jsonBody(job.maxBody ?? 48000, '提交配置过大'), async (c) => {
+      if (job.active >= job.max) return fail(c, 429, '计算繁忙，请稍后重试。')
+      job.active++
+      const { signal } = c.req.raw
+      // A stream outlives this handler and gives its slot back when it ends.
+      let streaming = false
+      try {
+        const input = await c.req.json()
+        if (!job.streams || !c.req.header('accept')?.includes('text/event-stream'))
+          return c.json(await job.run(input, signal))
+        // Reject an invalid team with a plain 400 before the stream starts.
+        prepare(input)
+        streaming = true
+        return streamSSE(c, async (stream) => {
+          const send = async (event: string, data: any) => {
+            if (!signal.aborted) await stream.writeSSE({ event, data: JSON.stringify(data) })
+          }
+          try {
+            await send('done', await job.run(input, signal, (progress) => void send('progress', progress)))
+          } catch (e) {
+            await send('error', { error: e.message })
+          } finally {
+            job.active--
+          }
+        })
+      } catch (e) {
+        if (signal.aborted) throw e
+        return fail(c, e instanceof Invalid || e instanceof SyntaxError ? 400 : 422, e.message)
+      } finally {
+        if (!streaming) job.active--
       }
-    } catch (e) {
-      if (signal.aborted || exchange.res.writableEnded) return
-      respond(e instanceof Invalid || e instanceof SyntaxError ? 400 : 422, { error: e.message })
-    } finally {
-      job.active--
-    }
+    })
   }
+  return app
 }

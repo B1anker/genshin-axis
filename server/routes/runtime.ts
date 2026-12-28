@@ -1,11 +1,11 @@
 import { getPublicRuntimeInfo } from '../../lib/node/axis.ts'
 import { wasmAsset, wasmRuntime } from '../../lib/node/wasm.ts'
 import type { WasmRuntime } from '../../lib/simulation/runtime.ts'
-import { immutable, type Route } from '../http.ts'
+import { acceptEncoding, createRoutes, fail, immutable, sendEncoded } from '../http.ts'
 import { isWasmOnly, type ServerOptions } from '../options.ts'
 
 /** Which engine the page should use, and the engine files themselves. */
-export function runtimeRoutes(options: ServerOptions): Route[] {
+export function runtimeRoutes(options: ServerOptions) {
   function readWasmRuntime(): WasmRuntime | undefined {
     try {
       return wasmRuntime(options)
@@ -14,15 +14,13 @@ export function runtimeRoutes(options: ServerOptions): Route[] {
     }
   }
 
-  const runtimeInfo: Route = ({ path, respond }) => {
-    if (path !== '/runtime.json') return false
+  const app = createRoutes()
+
+  app.get('/runtime.json', (c) => {
     const wasm = readWasmRuntime()
     if (isWasmOnly(options)) {
-      if (!wasm)
-        return respond(503, {
-          error: '请运行 bun run build:wasm 并重启服务。',
-        })
-      return respond(200, {
+      if (!wasm) return fail(c, 503, '请运行 bun run build:wasm 并重启服务。')
+      return c.json({
         mode: 'wasm',
         defaultEngineId: 'axis',
         buildId: wasm.buildId,
@@ -34,22 +32,18 @@ export function runtimeRoutes(options: ServerOptions): Route[] {
     try {
       info = getPublicRuntimeInfo(options)
     } catch {
-      return respond(503, {
-        error: 'Axis 引擎校验失败，请运行 bun run build:rust 并重启服务。',
-      })
+      return fail(c, 503, 'Axis 引擎校验失败，请运行 bun run build:rust 并重启服务。')
     }
-    respond(200, { ...info, wasm })
-  }
+    return c.json({ ...info, wasm })
+  })
 
-  const engineFiles: Route = async ({ path, acceptEncoding, respond, sendEncoded }) => {
-    if (!/^\/axis-rust-[a-f0-9]{64}\.wasm$/.test(path)) return false
+  app.get('/:file{axis-rust-[a-f0-9]+\\.wasm}', async (c) => {
     try {
-      const asset = await wasmAsset(options, path, acceptEncoding)
-      sendEncoded(asset, immutable)
+      return sendEncoded(c, await wasmAsset(options, c.req.path, acceptEncoding(c)), immutable)
     } catch {
-      respond(404, { error: 'WASM 文件缺失或版本已变化，请重新构建并刷新页面。' })
+      return fail(c, 404, 'WASM 文件缺失或版本已变化，请重新构建并刷新页面。')
     }
-  }
+  })
 
-  return [runtimeInfo, engineFiles]
+  return app
 }
