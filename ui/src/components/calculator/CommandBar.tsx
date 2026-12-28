@@ -72,7 +72,7 @@ export function CommandBar({
   const element = useMemo(() => (result ? dominantDamageElement(result.best, members) : ''), [result, members])
   // While running, the figure is the best rotation found so far and climbs from zero.
   const figure: number | null = (running ? progress?.bestDps : result?.best.dps) ?? null
-  const dps = useCountUp(figure ?? 0)
+  const dps = useCountUp(figure)
   const hasBaseline = phase != null
   const unchanged = phase === 'unchanged'
   const optimized = hasBaseline && result?.fixed && !result.fixed.sameAsBest
