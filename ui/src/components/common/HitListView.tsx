@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react'
 import { ArrowDownWideNarrow, ChevronDown, Crosshair, RotateCcw, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { useIntro } from '@/components/common/Motion'
+import { nth, useIntro } from '@/components/common/Motion'
+import { DamageNumber, PartyFilter, ReactionTag } from '@/components/common/Hud'
 import { Who } from '@/components/common/Themed'
+import { Avatar, portraitSrc } from '@/components/common/GenshinMedia'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -29,13 +31,64 @@ const reactionName = (r) => {
   return r ? translate(locale, 'analysis.otherReaction') : '—'
 }
 
+function hitAbility(hit, char) {
+  const locale = getLocale()
+  const type = hit.tag >= 1 && hit.tag <= 8 ? translate(locale, `hit.attack.${hit.tag}`) : ''
+  const title = reactions[hit.ability]
+    ? localizeReaction(hit.ability, locale)
+    : abilityName(char?.id, hit.ability, hit.tag)
+  const plain = !type || title.startsWith(type) || title === translate(locale, 'hit.elemPrefix') + type
+  return plain ? title : `${type} · ${title}`
+}
+
+/** The three hardest hits of the fight. */
+function TopHits({ hits, chars, names, onSelect }) {
+  const t = useT()
+  const top = useMemo(() => [...hits].sort((a, b) => b.damage - a.damage).slice(0, 3), [hits])
+  if (top.length < 3 || !(top[2].damage > 0)) return null
+  return (
+    <section aria-label={t('hit.top')} className="space-y-2.5">
+      <h3 className="lab-title">{t('hit.top')}</h3>
+      <div className="hud-top">
+        {top.map((hit, i) => {
+          const char = hit.shared ? null : chars?.[hit.index]
+          return (
+            <button
+              key={`${hit.frame}-${i}`}
+              type="button"
+              disabled={!onSelect}
+              title={onSelect ? t('hit.jumpOnTimeline') : undefined}
+              onClick={() => onSelect?.(hit.frame, hit)}
+              style={nth(i)}
+              className={cn(hit.element, 'hud-top-hit', i === 0 && 'is-first')}
+            >
+              {char && <img src={portraitSrc(char)} alt="" />}
+              <em>{i + 1}</em>
+              <span>
+                <DamageNumber hit={hit} />
+                <strong>{hitAbility(hit, char)}</strong>
+                <span className="hud-top-note">
+                  {hit.shared ? t('analysis.shared') : names[hit.index]} · {secondsAt(hit).toFixed(2)}s
+                </span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export function HitDetailRow({
+  best = 0,
   hit,
   names,
   char,
   defaultOpen = false,
   onJumpToFrame = undefined,
 }: {
+  /** The hardest hit of the list, which the bar behind the row is measured against. */
+  best?: number
   hit: any
   names: any
   char?: any
@@ -50,11 +103,7 @@ export function HitDetailRow({
 
   const time = t('hit.timeSec', { sec: secondsAt(hit).toFixed(2) })
   const element = elementNames[hit.element] ? localizeElement(hit.element, locale) : t('analysis.other')
-  const type = hit.tag >= 1 && hit.tag <= 8 ? t(`hit.attack.${hit.tag}`) : ''
-  const title = reactions[hit.ability]
-    ? localizeReaction(hit.ability, locale)
-    : abilityName(char?.id, hit.ability, hit.tag)
-  const ability = type && !title.startsWith(type) && title !== t('hit.elemPrefix') + type ? `${type} · ${title}` : title
+  const ability = hitAbility(hit, char)
 
   const buffCount = useMemo(() => countHitBuffs(hit), [hit])
 
@@ -122,7 +171,12 @@ export function HitDetailRow({
   }, [open, hit, names, c, t])
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="relative border-b border-border/70 transition-colors">
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      className={cn(hit.element, 'hud-hit relative', hit.crit && 'is-crit')}
+      style={{ '--power': best > 0 ? Math.sqrt(hit.damage / best) : 0 } as React.CSSProperties}
+    >
       <CollapsibleTrigger
         onMouseEnter={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
@@ -139,19 +193,17 @@ export function HitDetailRow({
         }}
         onBlur={() => setHovered(false)}
         className={cn(
-          'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[0.8125rem] transition-colors',
-          'grid-cols-[4rem_minmax(0,1fr)_2.75rem_auto_1.125rem] md:grid-cols-[3.75rem_9rem_minmax(0,1fr)_5rem_8.5rem_7.5rem_1.125rem]',
-          'hover:bg-accent/40',
-          open && 'bg-accent/45',
+          'grid w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[0.8125rem]',
+          'grid-cols-[3rem_minmax(0,1fr)_auto_auto_1.125rem] md:grid-cols-[3.75rem_9rem_minmax(0,1fr)_5rem_8.5rem_7.5rem_1.125rem]',
         )}
       >
         <time className="text-xs text-muted-foreground">{time}</time>
         <span className="hidden min-w-0 md:block">
-          {char ? <Who char={char} className="max-w-full" /> : names[hit.index]}
+          {char && !hit.shared ? <Who char={char} className="max-w-full" /> : names[hit.index]}
         </span>
-        <span className="min-w-0 truncate text-xs text-muted-foreground">
-          <span className="mr-1.5 font-medium text-foreground md:hidden">{names[hit.index]} ·</span>
-          {ability}
+        <span className="flex min-w-0 items-center gap-2 text-foreground/85">
+          {char && <Avatar char={char} className="size-7 shrink-0 text-xs md:!hidden" />}
+          <span className="truncate">{ability}</span>
         </span>
         <span
           className={cn(
@@ -160,25 +212,19 @@ export function HitDetailRow({
           )}
         >
           <ElementIcon element={hit.element} className="size-3" />
-          {element}
+          <span className="max-md:sr-only">{element}</span>
         </span>
-        <span
-          className={cn(
-            'hidden md:inline text-xs',
-            hit.reaction ? 'font-semibold text-primary' : 'text-muted-foreground/60',
+        <span className="hidden min-w-0 md:block">
+          {hit.reaction ? (
+            <ReactionTag element={hit.element}>{reactionName(hit.reaction)}</ReactionTag>
+          ) : (
+            <span className="text-muted-foreground/50">—</span>
           )}
-        >
-          {reactionName(hit.reaction)}
         </span>
-        <strong className="text-right font-semibold text-foreground">
-          {hit.shared && (
-            <span className="mr-1.5 text-[0.6875rem] font-medium text-primary">{t('hit.sharedBadge')}</span>
-          )}
-          {hit.crit && (
-            <span className="mr-1.5 text-[0.6875rem] font-medium text-[var(--warning)]">{t('analysis.crit')}</span>
-          )}
-          {Math.round(hit.damage).toLocaleString('zh-CN')}
-        </strong>
+        <span className="flex items-center justify-end gap-1.5">
+          {hit.shared && <span className="text-[0.6875rem] font-medium text-primary">{t('hit.sharedBadge')}</span>}
+          <DamageNumber hit={hit} />
+        </span>
         <ChevronDown
           className={cn(
             'size-4 justify-self-center text-muted-foreground transition-transform duration-150',
@@ -295,6 +341,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
   const hiVal = toStr === '' ? Infinity : Number(toStr)
   const totalDamage = filtered.reduce((sum, h) => sum + h.damage, 0)
   const shown = filtered.slice(0, limit)
+  const best = hits.reduce((max, h) => Math.max(max, h.damage), 0)
 
   function handleReset() {
     setActor('')
@@ -311,7 +358,17 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
   return (
     <section className="space-y-4">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6 items-end">
+      <TopHits hits={hits} chars={chars} names={names} onSelect={onJumpToFrame} />
+      <PartyFilter
+        chars={chars}
+        value={actor}
+        label={t('hit.filter.actor')}
+        onChange={(v) => {
+          setActor(v)
+          setLimit(60)
+        }}
+      />
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-9 items-end">
         <div className="col-span-2 space-y-1">
           <Label htmlFor="hit-skill-q">{t('hit.filter.search')}</Label>
           <div className="relative">
@@ -328,29 +385,6 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               className="h-9 pl-8 text-xs"
             />
           </div>
-        </div>
-
-        <div className="space-y-1">
-          <Label>{t('hit.filter.actor')}</Label>
-          <Select
-            value={actor}
-            onValueChange={(v) => {
-              setActor(v)
-              setLimit(60)
-            }}
-          >
-            <SelectTrigger aria-label={t('hit.filter.actor')}>
-              <SelectValue placeholder={t('analysis.allChars')} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">{t('analysis.allChars')}</SelectItem>
-              {names.map((name, i) => (
-                <SelectItem key={i} value={String(i)}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
 
         <div className="space-y-1">
@@ -492,7 +526,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         </Button>
       </div>
 
-      <div className="text-sm font-semibold text-primary" aria-live="polite">
+      <div className="text-[0.8125rem] font-semibold text-muted-foreground" aria-live="polite">
         {loVal > hiVal
           ? t('hit.rangeError')
           : filtered.length
@@ -503,8 +537,8 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
             : t('hit.noMatch')}
       </div>
 
-      <div className="rounded-xl border border-border bg-card overflow-visible">
-        <div className="hidden md:grid grid-cols-[3.75rem_9rem_minmax(0,1fr)_5rem_8.5rem_7.5rem_1.125rem] gap-2.5 rounded-t-xl bg-muted/80 px-3 py-2 text-xs font-medium text-muted-foreground">
+      <div className="hud-sheet">
+        <div className="hidden md:grid grid-cols-[3.75rem_9rem_minmax(0,1fr)_5rem_8.5rem_7.5rem_1.125rem] gap-2.5 hud-sheet-head">
           <span>{t('hit.col.time')}</span>
           <span>{t('hit.col.char')}</span>
           <span>{t('hit.col.source')}</span>
@@ -513,11 +547,12 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
           <span className="text-right">{t('hit.col.damage')}</span>
           <span />
         </div>
-        <div className={cn(intro && 'mo-cascade')}>
+        <div className={cn('hud-log', intro && 'mo-cascade')}>
           {shown.map((hit, i) => (
             <HitDetailRow
               key={`${hit.frame}-${hit.index}-${hit.target}-${i}`}
               hit={hit}
+              best={best}
               names={names}
               char={chars?.[hit.index]}
               onJumpToFrame={onJumpToFrame}

@@ -1,20 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
-  BookOpen,
   ChevronDown,
   ChevronRight,
   CircleHelp,
-  Flower2,
   ListChecks,
   Loader2,
   Minus,
   Play,
   Plus,
   RotateCcw,
-  SlidersHorizontal,
-  Swords,
-  UserRound,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -38,7 +33,15 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Avatar, GearImage, RarityStars, SlotIcon, StatGrid, compactName } from '@/components/common/GenshinMedia'
+import {
+  Avatar,
+  GearImage,
+  RarityStars,
+  SlotIcon,
+  StatGrid,
+  compactName,
+  rarityOf,
+} from '@/components/common/GenshinMedia'
 import { ElementIcon } from './PartyArt'
 import { DiscardPrompt } from './DiscardPrompt'
 import { GearPickerDialog } from './GearPickerDialog'
@@ -84,8 +87,9 @@ function GearButton({ item, caption, label, invalid = false, onClick }) {
       aria-invalid={invalid || undefined}
       onClick={onClick}
       className={cn(
-        'flex w-full min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-3 text-left transition-colors hover:border-primary/60 hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring',
-        invalid ? 'border-destructive' : 'border-input',
+        item && `rarity-${rarityOf(item)}`,
+        'hud-gear focus-visible:ring-2 focus-visible:ring-ring',
+        invalid && 'is-invalid',
       )}
     >
       <GearImage key={item?.id} item={item} />
@@ -98,15 +102,6 @@ function GearButton({ item, caption, label, invalid = false, onClick }) {
       </span>
       <ChevronRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
     </button>
-  )
-}
-
-function SectionTitle({ icon: Icon, children }) {
-  return (
-    <h3 className="flex items-center gap-2 text-[0.9375rem] font-semibold whitespace-nowrap">
-      <Icon className="size-4.5 text-primary" />
-      {children}
-    </h3>
   )
 }
 
@@ -497,7 +492,7 @@ export function CharacterEditDialog({
           <div
             aria-label={t('edit.previewAria')}
             aria-busy={!previewError && previewState.status === 'loading'}
-            className="relative flex min-h-24 shrink-0 items-center gap-3 border-b border-border bg-muted/50 px-2 py-1.5 sm:min-h-16 sm:px-6"
+            className="hud-plate relative flex min-h-24 shrink-0 items-center gap-3 px-2 py-1.5 sm:min-h-16 sm:px-6"
           >
             <strong className="border-r border-border pr-5 text-[0.8125rem] font-semibold text-muted-foreground max-md:sr-only">
               {t('edit.previewLabel')}
@@ -534,7 +529,7 @@ export function CharacterEditDialog({
                   className="min-w-0 space-y-3 py-4 min-[840px]:py-0 min-[840px]:pr-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                    <SectionTitle icon={UserRound}>{t('edit.charSection')}</SectionTitle>
+                    <h3 className="lab-title">{t('edit.charSection')}</h3>
                     {unlocks.length > 0 && (
                       <div className="flex flex-wrap gap-x-3 gap-y-1.5">
                         {unlocks.map(([k, label]) => (
@@ -655,13 +650,7 @@ export function CharacterEditDialog({
                                       <img
                                         src={r.image}
                                         alt=""
-                                        className={cn(
-                                          'size-6 rounded-full object-contain p-0.5 transition-colors',
-                                          active
-                                            ? 'bg-[var(--tone)]'
-                                            : 'bg-muted-foreground/40 group-hover:bg-muted-foreground',
-                                          pressed && 'ring-1 ring-[var(--tone)] ring-offset-1 ring-offset-card',
-                                        )}
+                                        className={cn('hud-star', active && 'is-lit', pressed && 'is-last')}
                                       />
                                     </button>
                                   </TooltipTrigger>
@@ -690,7 +679,7 @@ export function CharacterEditDialog({
                 <section aria-label={t('edit.talents')} className="min-w-0 py-4 min-[840px]:py-0 min-[840px]:pl-6">
                   <div className={cn(talentRow, 'mb-1 text-center text-xs text-muted-foreground')}>
                     <div className="flex items-center gap-1 max-[350px]:gap-0">
-                      <SectionTitle icon={BookOpen}>{t('edit.talents')}</SectionTitle>
+                      <h3 className="lab-title text-foreground">{t('edit.talents')}</h3>
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <button
@@ -714,11 +703,7 @@ export function CharacterEditDialog({
                       <div key={s.kind} className="border-b border-border/60 py-2 last:border-0 last:pb-0">
                         <div className={talentRow}>
                           <label htmlFor={`ed-talent-${i}`} className="flex min-w-0 items-center gap-2.5">
-                            <img
-                              src={s.image}
-                              alt=""
-                              className="size-8 shrink-0 rounded-full bg-[var(--tone)] object-contain p-1 dark:bg-[color-mix(in_srgb,var(--tone)_55%,var(--card))]"
-                            />
+                            <img src={s.image} alt="" className="hud-skill" />
                             <span className="grid min-w-0">
                               <span className="text-[0.8125rem] font-medium">{skillLabels[i]}</span>
                               <span className="truncate text-xs text-muted-foreground" title={s.name}>
@@ -779,7 +764,7 @@ export function CharacterEditDialog({
               </div>
 
               <section aria-label={t('edit.weapon')} className="space-y-3 py-4">
-                <SectionTitle icon={Swords}>{t('edit.weapon')}</SectionTitle>
+                <h3 className="lab-title">{t('edit.weapon')}</h3>
                 <div className={gearRow}>
                   <GearButton
                     item={equipped}
@@ -857,7 +842,7 @@ export function CharacterEditDialog({
 
               <section aria-label={t('edit.setSection')} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                  <SectionTitle icon={Flower2}>{t('edit.setSection')}</SectionTitle>
+                  <h3 className="lab-title">{t('edit.setSection')}</h3>
                   <Tabs
                     value={setState.mode}
                     onValueChange={(next) => updateSetState((prev) => switchSetMode(prev, next as SetMode))}
@@ -955,7 +940,7 @@ export function CharacterEditDialog({
 
               <section aria-label={t('edit.artifactStats')} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                  <SectionTitle icon={SlidersHorizontal}>{t('edit.artifactStats')}</SectionTitle>
+                  <h3 className="lab-title">{t('edit.artifactStats')}</h3>
                   <Tabs value={artifactMode} onValueChange={setArtifactMode}>
                     <TabsList aria-label={t('edit.artifactModeAria')}>
                       <TabsTrigger value="pieces" className={modeTab}>
@@ -1096,7 +1081,7 @@ export function CharacterEditDialog({
                       const pm = pieceMetrics(p)
                       const usedNonzero = new Set(p.subs.filter(([, sv]) => Number(sv) > 0).map(([sk]) => sk))
                       return (
-                        <div key={i} className="min-w-0 space-y-1.5 rounded-xl bg-muted/70 p-2.5">
+                        <div key={i} className="hud-piece min-w-0 space-y-1.5 p-2.5">
                           <div className="flex items-center justify-between px-0.5">
                             <strong className="flex items-center gap-1.5 text-[0.8125rem] font-semibold">
                               <SlotIcon index={i} />

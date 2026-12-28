@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Alert } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
 import { localizeReaction, useLocale, useT } from '@/lib/i18n'
+import { cn } from '@/lib/utils'
 import { dec } from '@shared/format.ts'
 import { coverage } from '@shared/team/mechanics.ts'
 
@@ -38,9 +38,9 @@ export function TeamMechanics({
           {labels.map((label, idx) => {
             const inactive = label.includes('未') || label.includes('缺少')
             return (
-              <Badge key={idx} variant={inactive ? 'muted' : 'default'}>
+              <span key={idx} className={cn('hud-trait', inactive && 'is-off')}>
                 {label}
-              </Badge>
+              </span>
             )
           })}
           {reactions.map(({ key, mean }) => {
@@ -50,9 +50,9 @@ export function TeamMechanics({
                 ? t('party.reactionAvg', { val: mean < 0.05 ? t('party.reactionLt01') : dec(mean) })
                 : t('party.reactionNone')
             return (
-              <Badge key={key} variant={mean === 0 ? 'muted' : 'default'}>
+              <span key={key} className={cn('hud-trait', mean === 0 && 'is-off')}>
                 {localizeReaction(key, locale)} · {countText}
-              </Badge>
+              </span>
             )
           })}
         </div>

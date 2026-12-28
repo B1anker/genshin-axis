@@ -135,7 +135,7 @@ function DetailChip({
   }
 
   return (
-    <span className="inline-flex flex-wrap items-center gap-1 rounded-md border border-border/80 bg-muted/45 px-2 py-0.5 text-[0.75rem] text-foreground/90">
+    <span className="hud-note">
       <strong className="font-medium text-foreground">{title}</strong>
       <span className="text-muted-foreground">{text}</span>
     </span>
@@ -158,7 +158,7 @@ function FactorRow({ factor, maxAbs, index }: { factor: AttributionFactor; maxAb
         aria-expanded={expandable ? expanded : undefined}
         disabled={!expandable}
         onClick={() => setExpanded(!expanded)}
-        className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-md py-2.5 text-left text-[0.8125rem] enabled:hover:bg-muted/50 sm:grid-cols-[10rem_minmax(0,1fr)_8.75rem]"
+        className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-md py-2.5 text-left text-[0.8125rem] enabled:hover:bg-muted/50 sm:grid-cols-[10rem_minmax(0,1fr)_10rem]"
       >
         <span className={cn('flex items-center gap-1 font-medium', muted && 'text-muted-foreground')}>
           {label}
@@ -170,13 +170,13 @@ function FactorRow({ factor, maxAbs, index }: { factor: AttributionFactor; maxAb
         </span>
         <span
           aria-hidden="true"
-          className="relative col-span-2 row-start-2 h-1.5 rounded-full bg-muted sm:col-span-1 sm:row-start-auto"
+          className="hud-tug relative col-span-2 row-start-2 h-2.5 sm:col-span-1 sm:row-start-auto"
         >
           <span className="absolute left-1/2 -inset-y-0.5 border-l border-border" />
           <span
             className={cn(
               'mo-grow absolute inset-y-0',
-              positive ? 'left-1/2 rounded-r-full' : 'is-left right-1/2 rounded-l-full',
+              positive ? 'left-1/2' : 'is-left right-1/2',
               muted ? 'bg-muted-foreground/40' : positive ? 'bg-[var(--positive)]' : 'bg-[var(--danger)]',
             )}
             style={{ ...nth(index), width: `${(50 * Math.abs(factor.deltaDps)) / maxAbs}%` }}
@@ -266,34 +266,40 @@ function SimulationInfo({ label, snapshot }: { label: string; snapshot: CompareS
   )
 }
 
-function TeamDpsBars({ a, b }: { a: number; b: number }) {
+/** The two teams facing each other, each with a bar that grows from the middle like a versus screen's. */
+function Versus({ a, b, charMetaMap }: { a: CompareSnapshot; b: CompareSnapshot; charMetaMap: Map<string, any> }) {
   const t = useT()
-  const max = Math.max(1, a, b)
+  const max = Math.max(1, a.dps, b.dps)
   return (
-    <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 text-sm tabular-nums">
-      {[
-        { label: t('compare.baselineLabel'), dps: a, current: false },
-        { label: t('compare.currentLabel'), dps: b, current: true },
-      ].map(({ label, dps, current }) => (
-        <React.Fragment key={label}>
-          <span className={cn('font-medium', current ? 'text-primary' : 'text-muted-foreground')}>{label}</span>
-          <div aria-hidden="true" className="h-2.5 rounded-full bg-muted">
-            <div
-              className={cn('mo-grow h-full rounded-full', current ? 'bg-primary' : 'bg-muted-foreground/55')}
-              style={{ width: `${(100 * dps) / max}%` }}
-            />
-          </div>
-          <strong className={cn('text-right text-base', current && 'text-primary')}>
-            <CountUp value={dps} ms={1000} /> <span className="text-xs font-medium">DPS</span>
+    <div className="hud-versus">
+      {[a, b].map((side, i) => (
+        <section
+          key={i}
+          aria-label={t(i ? 'compare.currentLabel' : 'compare.baselineLabel')}
+          className={cn(i > 0 && 'is-current', side.dps === max && a.dps !== b.dps && 'is-ahead')}
+        >
+          <h3>{t(i ? 'compare.currentLabel' : 'compare.baselineLabel')}</h3>
+          <span aria-hidden="true" className="hud-versus-party">
+            {side.characters.map((c) => (
+              <Avatar key={c.id} char={charMetaMap.get(c.id) ?? c} />
+            ))}
+          </span>
+          <strong>
+            <CountUp value={side.dps} ms={1000} /> <small>DPS</small>
           </strong>
-        </React.Fragment>
+          <i aria-hidden="true">
+            <i style={{ width: `${(100 * side.dps) / max}%` }} />
+          </i>
+        </section>
       ))}
+      <em aria-hidden="true">VS</em>
     </div>
   )
 }
 
 export function CompareView({
   chars,
+  catalog = chars,
   baseline,
   currentSnapshot,
   fixedSnapshot = null,
@@ -304,6 +310,8 @@ export function CompareView({
   fixedChart,
 }: {
   chars: any[]
+  /** Every known character, to show those only the other team has. */
+  catalog?: any[]
   baseline: CompareSnapshot
   currentSnapshot: CompareSnapshot
   fixedSnapshot?: CompareSnapshot | null
@@ -327,7 +335,7 @@ export function CompareView({
   const report = effectiveView === 'fixed' && dual.fixedReport ? dual.fixedReport : dual.bestReport
   const activeChart = effectiveView === 'fixed' && fixedChart ? fixedChart : chart
 
-  const charMetaMap = useMemo(() => new Map(chars.map((c) => [c.id, c])), [chars])
+  const charMetaMap = useMemo(() => new Map([...catalog, ...chars].map((c) => [c.id, c])), [catalog, chars])
   const sig = report.significance
   const sanitizedHolders = dual.sanitized?.removedFavonius ?? report.b.sanitized?.removedFavonius ?? []
   const sanitizedNames = sanitizedHolders
@@ -400,7 +408,7 @@ export function CompareView({
                 <h2 className="text-sm font-medium text-muted-foreground">{t('report.teamDpsDelta')}</h2>
                 <span
                   className={cn(
-                    'mo-stamp rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold',
+                    'mo-stamp hud-verdict border-0 text-[0.75rem] font-bold',
                     significanceBadgeStyle(sig.status),
                   )}
                 >
@@ -469,7 +477,7 @@ export function CompareView({
                 <ChevronDown className={cn('size-3.5 transition-transform', showStats && 'rotate-180')} />
               </button>
             </div>
-            <TeamDpsBars a={report.a.dps} b={report.b.dps} />
+            <Versus a={report.a} b={report.b} charMetaMap={charMetaMap} />
           </div>
         </div>
         {sanitizedHolders.length > 0 && (

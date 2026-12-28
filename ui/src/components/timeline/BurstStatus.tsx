@@ -84,12 +84,8 @@ export function BurstStatus({
                     <span className="tabular-nums">
                       {qCurrent(q)}/{q.max}
                     </span>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div className={cn(c.element, 'hud-charge', q.value >= q.need && 'is-ready')}>
                       <div
-                        className={cn(
-                          'h-full rounded-full transition-[width]',
-                          q.value >= q.need ? 'bg-[var(--positive)]' : 'bg-primary/45',
-                        )}
                         style={{
                           width: `${Math.min(100, Math.max(0, (q.value / (q.max || 1)) * 100))}%`,
                         }}

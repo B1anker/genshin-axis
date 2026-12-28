@@ -1105,11 +1105,7 @@ export function TimelineView({
         <div className="rotation-details space-y-3.5">
           {/* Merged Hit Readout & Damage Formula Bar */}
           {hitFrames.length > 0 && (
-            <div
-              id="hitFocus"
-              onKeyDown={keyboardInteraction.onKeyDown}
-              className="rounded-2xl border border-border bg-card px-4 py-2.5 text-xs shadow-[0_0.0625rem_0.125rem_rgba(27,46,64,0.04)]"
-            >
+            <div id="hitFocus" onKeyDown={keyboardInteraction.onKeyDown} className="hud-sheet px-4 py-3 text-xs">
               {!latestHits || !selectedHitObj ? (
                 <div className="flex min-h-[4.75rem] items-center justify-center gap-2 text-muted-foreground">
                   <span>{t('timeline.focus.prompt')}</span>
@@ -1208,7 +1204,7 @@ export function TimelineView({
               </div>
 
               <div ref={auraSectionRef} className="mt-5 space-y-3 border-t border-border pt-5">
-                <h3 className="text-base font-semibold">{t('timeline.auraSection.title')}</h3>
+                <h3 className="lab-title">{t('timeline.auraSection.title')}</h3>
                 <AuraLogView
                   hits={sample.hits}
                   chars={chars}

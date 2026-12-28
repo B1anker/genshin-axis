@@ -16,12 +16,15 @@ export function FrameHitsDialog({ open, onOpenChange, frame, hits, selectedHit =
           <DialogTitle>{t('frameDialog.title', { clock, frame })}</DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-3">
-          {note && <p className="rounded-lg bg-[#fff6e9] px-3 py-2 text-xs text-[#9d5316]">{note}</p>}
-          <div className="rounded-xl border border-border bg-white overflow-hidden">
+          {note && (
+            <p className="rounded-lg bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)]">{note}</p>
+          )}
+          <div className="hud-sheet hud-log">
             {hits.map((hit, i) => (
               <HitDetailRow
                 key={`${hit.frame}-${hit.index}-${hit.target}-${i}`}
                 hit={hit}
+                best={Math.max(...hits.map((h) => h.damage))}
                 names={names}
                 char={chars?.[hit.index]}
                 defaultOpen={i === selectedHit}

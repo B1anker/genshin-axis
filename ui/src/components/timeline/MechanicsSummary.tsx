@@ -41,12 +41,7 @@ export function MechanicsSummary({
           <>
             <span>{t('timeline.summary.label')}</span>
             {summary.map((r, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => onSummary(r.frame)}
-                className="cursor-pointer rounded-md bg-accent px-2 py-1 text-xs font-medium text-accent-foreground transition-colors hover:brightness-95"
-              >
+              <button key={i} type="button" onClick={() => onSummary(r.frame)} className="hud-chip">
                 {r.label}
               </button>
             ))}
@@ -54,7 +49,7 @@ export function MechanicsSummary({
         )}
         {recovery.length > 0 && (
           <Collapsible open={recoveryOpen} onOpenChange={setRecoveryOpen}>
-            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-primary hover:bg-accent/50">
+            <CollapsibleTrigger className="hud-chip">
               <ChevronDown className={cn('size-3.5 transition-transform duration-150', recoveryOpen && 'rotate-180')} />
               {t('timeline.recovery.title', { count: recovery.length })}
             </CollapsibleTrigger>

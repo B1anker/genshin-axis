@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { GearImage, RarityStars, SlotIcon } from '@/components/common/GenshinMedia'
+import { GearImage, RarityStars, SlotIcon, rarityOf } from '@/components/common/GenshinMedia'
 import { matchingGear, maxRefine, orderedGear, weaponInfo } from '@shared/team/gear.ts'
 
 const noRecommendations: string[] = []
@@ -147,12 +147,7 @@ export function GearPickerDialog({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setStarFilter(id)}
-                    className={cn(
-                      'cursor-pointer rounded-lg px-3 py-1 text-xs font-medium transition-colors',
-                      active
-                        ? 'bg-[var(--info-soft)] text-primary font-semibold'
-                        : 'text-muted-foreground hover:bg-muted',
-                    )}
+                    className="hud-switch"
                   >
                     {label}
                   </button>
@@ -169,7 +164,7 @@ export function GearPickerDialog({
               ref={gridRef}
               role="group"
               aria-label={t('gear.listAria', { kind })}
-              className="mo-cascade grid flex-1 content-start grid-cols-3 gap-2 overflow-y-auto pb-4 pr-1 sm:grid-cols-4 thin-scrollbar"
+              className="mo-cascade -mx-1 grid flex-1 auto-rows-max content-start grid-cols-3 gap-2.5 overflow-y-auto p-1 pb-4 sm:grid-cols-4 thin-scrollbar"
             >
               {search.status ? (
                 <div className="col-span-full text-xs">{search.status}</div>
@@ -190,21 +185,11 @@ export function GearPickerDialog({
                       aria-pressed={pressed}
                       onClick={() => setCurrentId(item.id)}
                       onDoubleClick={() => confirmSelection(item)}
-                      className={cn(
-                        'relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl border p-1.5 pb-2 text-center transition-all duration-150',
-                        pressed
-                          ? 'border-primary bg-[var(--info-soft)] text-primary shadow-[0_0_0_0.0625rem_var(--primary)]'
-                          : 'border-border bg-card hover:border-primary/45 hover:bg-accent/35',
-                        'active:scale-[0.98]',
-                      )}
+                      className={cn(`rarity-${rarityOf(item)}`, 'hud-item')}
                     >
                       <div className={cn('relative w-full', !isWeapons && 'grid [&_img]:min-h-0')}>
-                        <GearImage item={item} className="!h-[4.75rem] !w-full !aspect-auto rounded-lg p-1.5" />
-                        {suggested && (
-                          <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[0.6875rem] font-semibold text-primary-foreground">
-                            {t('gear.recommended')}
-                          </span>
-                        )}
+                        <GearImage item={item} className="!h-[5.25rem] !w-full !aspect-auto !rounded-none p-1.5" />
+                        {suggested && <span className="hud-ribbon">{t('gear.recommended')}</span>}
                         {item.id === selected && (
                           <span
                             className={cn(
@@ -221,8 +206,10 @@ export function GearPickerDialog({
                           </span>
                         )}
                       </div>
-                      <strong className="w-full truncate text-xs font-semibold leading-tight">{item.name}</strong>
-                      <small className="w-full truncate text-[0.6875rem] font-normal text-muted-foreground">
+                      <strong className="w-full truncate px-1.5 text-xs font-semibold leading-tight">
+                        {item.name}
+                      </strong>
+                      <small className="w-full truncate px-1.5 text-[0.6875rem] font-normal text-muted-foreground">
                         {summary || t('gear.noSubstat')}
                       </small>
                     </button>
@@ -285,8 +272,8 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
     const rank = Math.min(refine, maxR)
     return (
       <div className="mo-rise space-y-4">
-        <div className="flex items-center gap-3.5 border-b border-border pb-4">
-          <GearImage item={item} className="mo-gleam !w-20 rounded-xl" />
+        <div className={cn(`rarity-${rarityOf(item)}`, 'hud-loot')}>
+          <GearImage item={item} className="mo-gleam !w-24 rounded-xl" />
           <div className="min-w-0">
             <small className="text-xs text-muted-foreground">
               {item.weaponTypeName} · Lv.{level}
@@ -299,12 +286,12 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
         <div className="grid grid-cols-2 gap-2">
           <div className="grid gap-0.5 text-xs text-muted-foreground">
             <span>{t('gear.baseAtk')}</span>
-            <b className="text-lg font-bold text-foreground">{atk}</b>
+            <b className="font-figure text-2xl leading-tight font-extrabold text-foreground">{atk}</b>
           </div>
           {stat && (
             <div className="grid gap-0.5 text-xs text-muted-foreground">
               <span>{stat}</span>
-              <b className="text-lg font-bold text-foreground">{value}</b>
+              <b className="font-figure text-2xl leading-tight font-extrabold text-foreground">{value}</b>
             </div>
           )}
         </div>
@@ -326,10 +313,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
                   aria-label={t('gear.refineAria', { r })}
                   aria-pressed={pressed}
                   onClick={() => onRefineChange(r)}
-                  className={cn(
-                    'w-7 cursor-pointer rounded-md py-1 text-center font-medium transition-colors',
-                    pressed ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-accent',
-                  )}
+                  className={cn('hud-rank')}
                 >
                   {r}
                 </button>
@@ -357,8 +341,8 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
 
   return (
     <div className="mo-rise space-y-4">
-      <div className="flex items-center gap-3.5 border-b border-border pb-4">
-        <GearImage item={item} className="mo-gleam !w-20 rounded-xl" />
+      <div className={cn(`rarity-${rarityOf(item)}`, 'hud-loot')}>
+        <GearImage item={item} className="mo-gleam !w-24 rounded-xl" />
         <div className="min-w-0">
           <small className="text-xs text-muted-foreground">{t('gear.kindSet')}</small>
           <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">{item.name}</h2>

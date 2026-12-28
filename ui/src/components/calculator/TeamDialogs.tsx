@@ -523,7 +523,7 @@ export function CharacterPickerDialog({
               </label>
             )}
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-0.5">
             {filterTabs.map(([k, n]) => {
               const active = filter === k
               return (
@@ -532,15 +532,9 @@ export function CharacterPickerDialog({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(k)}
-                  className={cn(
-                    k,
-                    'inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-all duration-150',
-                    active
-                      ? 'bg-[var(--tone,var(--primary))] text-white shadow-xs'
-                      : 'bg-muted text-[var(--tone,var(--foreground))] hover:bg-accent',
-                  )}
+                  className={cn(k, 'hud-element')}
                 >
-                  {elementNames[k] && <ElementIcon element={k} className="size-3.5 fill-current" />}
+                  {elementNames[k] && <ElementIcon element={k} />}
                   {n}
                 </button>
               )
@@ -1106,9 +1100,9 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
 
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {keys.map((k) => (
-                  <div key={k} className="space-y-1">
-                    <Label htmlFor={`bs-res-${k}`} className={cn(k, 'flex items-center gap-1')}>
-                      <ElementIcon element={k} className="size-3.5 fill-[var(--tone,currentColor)]" />
+                  <div key={k} className={cn(k, 'hud-resist space-y-1')}>
+                    <Label htmlFor={`bs-res-${k}`} className="flex items-center gap-1.5">
+                      <ElementIcon element={k} />
                       {t('bs.resLabel', { elem: localizeElement(k, locale) })}
                     </Label>
                     <Input

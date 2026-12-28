@@ -85,7 +85,7 @@ export function TimelineToolbar({
     }
   }
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border bg-muted/55 px-2.5 py-1.5 text-xs">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 hud-deck border-b border-border px-2.5 py-1.5 text-xs">
       <div className="w-28 shrink-0">
         <Select
           value={matchedZoomStep != null ? String(matchedZoomStep) : '__custom__'}
@@ -145,10 +145,10 @@ export function TimelineToolbar({
 
       <div className="flex items-center gap-1">
         <HintTooltip content={t(playing ? 'timeline.pauseTip' : 'timeline.playTip')}>
-          <Button size="xs" onClick={onTogglePlay} className="h-7 min-w-[4.25rem] px-2 text-xs">
-            {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          <button type="button" onClick={onTogglePlay} data-playing={playing || undefined} className="hud-play">
+            <i aria-hidden="true">{playing ? <Pause /> : <Play />}</i>
             {t(playing ? 'timeline.pause' : 'timeline.play')}
-          </Button>
+          </button>
         </HintTooltip>
         <HintTooltip content={t('timeline.speedTip')}>
           <Button
@@ -165,7 +165,7 @@ export function TimelineToolbar({
 
       {/* Integrated Frame Scrubber */}
       <div className="flex min-w-[12.5rem] flex-1 items-center gap-1.5">
-        <span className="shrink-0 font-semibold tabular-nums text-primary">
+        <span className="hud-clock shrink-0">
           {clock(f)}{' '}
           <small className="font-normal text-muted-foreground">{t('analysis.frameCompact', { frame: f })}</small>
         </span>

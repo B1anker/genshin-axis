@@ -1,3 +1,4 @@
+import type React from 'react'
 import { Pin, X } from 'lucide-react'
 import { compactName } from '@/components/common/GenshinMedia'
 import { useT } from '@/lib/i18n'
@@ -8,7 +9,7 @@ import { HintTooltip, ScopeDetail } from './HintTooltip'
 import { clamp, clock } from './format'
 import type { HitEffectMatch } from './hit-effects'
 import { rowKeyOf } from './rows'
-import { elementSlot, fxElementBorder, fxElementTint, typeKeys } from './tones'
+import { elementSlot, fxElementTint, typeKeys } from './tones'
 import '@/lib/locales/analysis'
 
 /** One running effect: who has it, since when and for how much longer. */
@@ -57,7 +58,7 @@ function EffectCard({
   const isInstant = e.end - e.start <= 1
   const timeStr = isInstant ? t('timeline.live.instant') : `${clock(e.start)} – ${clock(e.end)}`
   const remainingSec = isInstant ? null : Math.max(0, (e.end - f) / 60).toFixed(2)
-  const progressPct = isInstant ? 100 : clamp(((f - e.start) / Math.max(1, e.end - e.start)) * 100, 0, 100)
+  const progressPct = isInstant ? 0 : clamp(((f - e.start) / Math.max(1, e.end - e.start)) * 100, 0, 100)
   const detailText = e.detail ? formatEffectDetail(e, energyEvents) : ''
   return (
     <button
@@ -66,24 +67,10 @@ function EffectCard({
       onMouseEnter={() => onHover(true)}
       onMouseLeave={() => onHover(false)}
       onClick={onFocus}
-      className={cn(
-        'group relative flex w-full cursor-pointer flex-col justify-between gap-1.5 overflow-hidden rounded-lg border px-2.5 pt-2 pb-2.5 text-left leading-snug transition-all',
-        focused
-          ? 'border-primary bg-[var(--info-soft)]/80 ring-1 ring-primary/35'
-          : hovered
-            ? 'border-primary/60 bg-accent/55'
-            : matched
-              ? 'border-[var(--warning-border)] bg-[var(--warning-soft)]/55 hover:border-primary/50'
-              : 'border-border/85 bg-background/65 hover:border-primary/45 hover:bg-card',
-      )}
+      className={cn(tintKey, 'hud-buff', matched && 'is-matched', (focused || hovered) && 'is-marked')}
     >
       <div className="flex items-start gap-2">
-        <span
-          className={cn(
-            'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[0.6875rem] font-semibold',
-            fxElementTint[tintKey],
-          )}
-        >
+        <span className="hud-buff-badge" style={{ '--fill': (100 - progressPct) / 100 } as React.CSSProperties}>
           {t(
             ['skill', 'set', 'weapon', 'team', 'energy', 'aura'].includes(e.kind)
               ? `timeline.badge.${e.kind}`
@@ -103,7 +90,7 @@ function EffectCard({
           {detailText && <div className="mt-0.5 truncate text-[0.71875rem] font-medium text-primary">{detailText}</div>}
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pl-7 text-[0.6875rem] tabular-nums text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pl-10 text-[0.6875rem] tabular-nums text-muted-foreground">
         <span className="truncate">{who}</span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
           <span>{timeStr}</span>
@@ -114,14 +101,6 @@ function EffectCard({
           )}
         </span>
       </div>
-      {!isInstant && (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[0.1875rem] bg-muted/80">
-          <span
-            className={cn('block h-full opacity-70 transition-[width]', fxElementBorder[tintKey])}
-            style={{ width: `${100 - progressPct}%` }}
-          />
-        </span>
-      )}
     </button>
   )
 }
@@ -195,13 +174,13 @@ export function ActiveEffects({
   const visibleAlwaysEffects = alwaysEffects.filter((list) => matchesPanelChar(list) && matchesKind(list))
   const totalVisibleEffects = visibleDynamicEffects.length + visibleAlwaysEffects.length
   return (
-    <section className="flex min-w-0 flex-col space-y-3 rounded-xl border border-border bg-card p-4 text-xs shadow-[0_1px_2px_rgba(48,57,84,0.04)]">
+    <section className="hud-sheet flex min-w-0 flex-col space-y-3 p-4 text-xs">
       {available && <EnemyStatus trace={trace} f={f} hits={hitsAtFrame} />}
 
       {/* Current Frame Active Effects */}
       <div className="flex flex-1 flex-col space-y-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <strong className="text-[0.875rem] font-semibold text-foreground">{t('timeline.live.activeEffects')}</strong>
+          <h3 className="lab-title">{t('timeline.live.activeEffects')}</h3>
           <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold tabular-nums text-muted-foreground">
             {totalVisibleEffects}
             {focusedChar != null && totalVisibleEffects !== total ? ` / ${total}` : ''}
@@ -220,7 +199,7 @@ export function ActiveEffects({
             </button>
           )}
           {kindEntries.length > 0 && (
-            <span className="ml-auto flex flex-wrap items-center gap-1">
+            <span className="hud-mini ml-auto flex flex-wrap items-center gap-0.5">
               {kindEntries.length > 1 && (
                 <button
                   type="button"

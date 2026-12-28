@@ -435,6 +435,7 @@ export function CalculatorApp(props: CalculatorProps) {
                 openTab={openReport}
                 data={result}
                 chars={simulation.members}
+                catalog={db.characters}
                 stale={isStale}
                 baseline={phase === 'ready' ? baseline : null}
                 currentSnapshot={currentSnapshot}

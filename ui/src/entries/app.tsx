@@ -9,6 +9,7 @@ import '@/styles/lab.css'
 import '@/styles/rotation.css'
 import '@/styles/motion.css'
 import '@/styles/theme.css'
+import '@/styles/hud.css'
 
 /** The team behind one of the video page's scripts, or null to start normally. */
 async function loadVideoTeam(id: string, db: any): Promise<TeamState | null> {

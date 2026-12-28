@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, Sparkle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { DamageNumber } from '@/components/common/Hud'
+import { Avatar } from '@/components/common/GenshinMedia'
 import { nth } from '@/components/common/Motion'
 import { ElementIcon } from './PartyArt'
 import { hitActionLabel } from '@/components/timeline/hit-effects'
@@ -213,7 +215,8 @@ export function HitBreakdownCard({
           ) : hitElement ? (
             <ElementIcon element={hitElement} className="size-3.5 shrink-0" />
           ) : null}
-          <span className="truncate text-[0.84375rem] font-semibold text-foreground">
+          {!hit.shared && chars[hit.index] && <Avatar char={chars[hit.index]} className="size-7 shrink-0 text-xs" />}
+          <span className="truncate text-[0.875rem] font-semibold text-foreground">
             {actorName} · {sourceTitle}
           </span>
         </div>
@@ -221,11 +224,6 @@ export function HitBreakdownCard({
         <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
           {t('analysis.target', { id: hit.target })}
         </span>
-        {hit.crit && (
-          <span className="shrink-0 rounded-md border border-[var(--warning-border)] bg-[var(--warning-soft)] px-1.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--warning)]">
-            {t('analysis.crit')}
-          </span>
-        )}
         {kind !== 'ordinary' && (
           <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground">
             {t('hitCard.noDmgBonus')}
@@ -237,12 +235,10 @@ export function HitBreakdownCard({
             type="button"
             onClick={onDetail}
             title={t('hitCard.openFormulaTitle')}
-            className={cn(
-              hitElement,
-              'cursor-pointer font-figure text-xl font-extrabold leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline',
-            )}
+            key={steps}
+            className={cn('cursor-pointer', bump)}
           >
-            {fmt(hit.damage)}
+            <DamageNumber hit={hit} />
           </button>
           <button
             type="button"
@@ -274,7 +270,7 @@ export function HitBreakdownCard({
               }
             }}
             title={t('hitCard.openFormulaTitle')}
-            className="group cursor-pointer overflow-x-auto overflow-y-hidden rounded-xl border border-border/70 bg-muted/45 px-3 py-2 transition-colors hover:border-primary/40 hover:bg-muted/70 thin-scrollbar"
+            className="hud-formula group cursor-pointer overflow-x-auto overflow-y-hidden thin-scrollbar"
           >
             <div key={steps} className="mx-auto flex w-fit items-center gap-1.5 sm:gap-2">
               {formula.stages.map((stage: any, idx: number) => (
@@ -284,35 +280,16 @@ export function HitBreakdownCard({
                       {stage.op}
                     </span>
                   )}
-                  <div
-                    title={stageTooltip(stage, idx, hit)}
-                    style={nth(idx)}
-                    className={cn(
-                      bump,
-                      'min-w-[4rem] shrink-0 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(15,23,42,0.03)] transition-colors group-hover:border-border',
-                    )}
-                  >
-                    <div className="text-[0.65625rem] leading-tight text-muted-foreground">{stage.label}</div>
-                    <div className="mt-0.5 text-[0.8125rem] font-semibold leading-tight tabular-nums text-foreground">
-                      {formatStageValue(stage.operand?.value, idx === 0, stage.op)}
-                    </div>
+                  <div title={stageTooltip(stage, idx, hit)} style={nth(idx)} className={cn(bump, 'hud-factor')}>
+                    <small>{stage.label}</small>
+                    <b>{formatStageValue(stage.operand?.value, idx === 0, stage.op)}</b>
                   </div>
                 </React.Fragment>
               ))}
               <span className="shrink-0 select-none px-0.5 text-sm font-semibold text-muted-foreground">=</span>
-              <div
-                style={nth(formula.stages.length + 1)}
-                className={cn(
-                  bump,
-                  'min-w-[5.25rem] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_0.0625rem_0.125rem_rgba(8,126,121,0.06)]',
-                )}
-              >
-                <div className="text-[0.625rem] font-medium leading-tight text-accent-foreground/80">
-                  {t('hitCard.finalDamage')}
-                </div>
-                <div className="mt-0.5 text-sm font-bold leading-tight tabular-nums text-accent-foreground">
-                  {fmt(hit.damage)}
-                </div>
+              <div style={nth(formula.stages.length + 1)} className={cn(bump, hitElement, 'hud-factor is-final')}>
+                <small>{t('hitCard.finalDamage')}</small>
+                <b>{fmt(hit.damage)}</b>
               </div>
             </div>
           </div>

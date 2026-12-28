@@ -1,22 +1,23 @@
 import React, { useMemo, useState } from 'react'
 import {
   ArrowLeft,
+  ArrowLeftRight,
+  ChartNoAxesColumn,
+  ChartPie,
   Check,
   ChevronDown,
   ChevronRight,
   Copy,
+  Crown,
   Download,
-  Pin,
-  ChartNoAxesColumn,
-  ArrowLeftRight,
-  Gem,
-  GanttChart,
-  Zap,
-  Swords,
-  ListOrdered,
-  ChartPie,
   Droplets,
+  GanttChart,
+  Gem,
+  ListOrdered,
   PanelsTopLeft,
+  Pin,
+  Swords,
+  Zap,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CountUp, nth } from '@/components/common/Motion'
@@ -769,6 +770,8 @@ function RankingTab({ data, chars }) {
 interface ReportProps {
   data: any
   chars: any[]
+  /** Every known character, for teams other than the current one. */
+  catalog?: any[]
   /** Present only when a distinct, up-to-date B can be compared. */
   baseline: any
   currentSnapshot?: any
@@ -895,6 +898,7 @@ export function ReportView(props: ReportProps) {
 function ReportPanels({
   data,
   chars,
+  catalog = chars,
   baseline,
   currentSnapshot,
   fixedSnapshot,
@@ -980,6 +984,7 @@ function ReportPanels({
         {baseline ? (
           <CompareView
             chars={chars}
+            catalog={catalog}
             baseline={baseline}
             currentSnapshot={resolvedCurrentSnapshot}
             fixedSnapshot={fixedSnapshot}
@@ -1068,7 +1073,7 @@ function ReportPanels({
               </div>
 
               {/* Team elemental share bar */}
-              <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-xs">
+              <div aria-hidden="true" className="hud-meter is-team mt-3 flex h-3.5 w-full gap-0.5">
                 {ranked.map((c, i) => {
                   const pct = b.dps > 0 ? (100 * c.dps) / b.dps : 0
                   if (pct <= 0) return null
@@ -1101,11 +1106,18 @@ function ReportPanels({
                         key={c.id}
                         className={cn(
                           c.meta.element,
-                          'lab-share-row min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
+                          'lab-share-row hud-share min-h-[3.25rem] px-1.5 py-1.5 text-[0.8125rem]',
+                          i === 0 && 'is-first',
                         )}
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          <Avatar char={c.meta} className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs" />
+                          <span className="relative shrink-0">
+                            <Avatar
+                              char={c.meta}
+                              className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs"
+                            />
+                            {i === 0 && <Crown aria-hidden="true" className="hud-crown" />}
+                          </span>
                           <div className="min-w-0 flex items-center gap-1.5">
                             <ElementIcon element={c.meta.element} className="size-3.5" />
                             <strong className="truncate font-semibold leading-snug text-foreground">
@@ -1129,7 +1141,7 @@ function ReportPanels({
                         </span>
                         <div className="flex items-center gap-2.5">
                           <span className="sr-only">{t('report.share')}</span>
-                          <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
+                          <div className="hud-meter h-2.5 flex-1">
                             <i className="lab-share-fill block h-full" style={{ ...nth(i + 2), width: share }} />
                           </div>
                           <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">

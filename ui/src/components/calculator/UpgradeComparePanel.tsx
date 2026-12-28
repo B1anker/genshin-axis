@@ -678,6 +678,7 @@ export function UpgradeComparePanel({
             baseline={baseRow.snapshot}
             currentSnapshot={detail.snapshot}
             chars={members}
+            catalog={db.characters}
             chart={<DpsAreaChart best={detail.snapshot} baseline={baseRow.snapshot} element={charMeta.element} />}
           />
         </div>
