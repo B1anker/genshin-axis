@@ -1,3 +1,5 @@
+use std::rc::Rc;
+
 use axis_gcsl::attr::*;
 
 use crate::combat::*;
@@ -39,7 +41,7 @@ impl Sim {
         };
         snap.trace_stats("base-stats", "base", &base_stats);
         // Evaluate active stat mods without holding a borrow across log writes.
-        let results: Vec<(String, i32, Option<Stats>, bool, Option<usize>)> = {
+        let results: Vec<(String, i32, Option<Stats>, Option<Rc<dyn Fn(&mut Sim)>>, Option<usize>)> = {
             let mods = &self.chars[idx].mods;
             let mut out = Vec::new();
             for m in mods.iter() {
@@ -48,7 +50,7 @@ impl Sim {
                 }
                 if let ModKind::Stat { amount, .. } = &m.kind {
                     let vals = amount(self, idx);
-                    out.push((m.key.clone(), m.exp(), vals, m.key == "engulfing-lightning", m.trace_owner));
+                    out.push((m.key.clone(), m.exp(), vals, m.hooks.on_snapshot.clone(), m.trace_owner));
                 }
             }
             out
@@ -56,11 +58,9 @@ impl Sim {
         // Mirror Go SnapshotStats pruning expired StatMods in-place.
         self.chars[idx].mods.retain(|m| !matches!(m.kind, ModKind::Stat { .. }) || m.active(f));
         let mut debug_pairs: Vec<(String, serde_json::Value)> = Vec::new();
-        for (key, exp, vals, is_engulf, owner) in results {
-            if is_engulf && self.debug {
-                let er = (self.non_extra_stat(idx, ER) - 1.0).max(0.0);
-                let we = self.log_new("weapon", idx as i32, "engulfing lightning snapshot");
-                self.log_w(we, "er", er);
+        for (key, exp, vals, on_snapshot, owner) in results {
+            if let Some(f) = on_snapshot {
+                f(self);
             }
             let status: Vec<String> = match &vals {
                 Some(st) => {
@@ -557,13 +557,13 @@ impl Sim {
             return debug;
         }
         ae.info.snapshot_frame = ae.snapshot.source_frame;
-        let active: Vec<(String, i32, Option<Stats>, Option<usize>)> = {
+        let active: Vec<(String, i32, Option<Stats>, Option<usize>, ModHooks)> = {
             let mods = &self.chars[actor].mods;
             let mut out = Vec::new();
             for m in mods.iter() {
                 if let ModKind::Attack(f) = &m.kind {
                     if m.active(self.f) {
-                        out.push((m.key.clone(), m.exp(), f(self, actor, &ae.info, enemy_key, enemy_is_enemy), m.trace_owner));
+                        out.push((m.key.clone(), m.exp(), f(self, actor, &ae.info, enemy_key, enemy_is_enemy), m.trace_owner, m.hooks.clone()));
                     }
                 }
             }
@@ -575,12 +575,9 @@ impl Sim {
         for f in self.after_mods.take() {
             f(self);
         }
-        for (key, exp, vals, owner) in active {
-            // The one attack mod that adds flat damage instead of stats.
-            if key == "xilonen-c6" && matches!(ae.info.attack_tag, tag::NORMAL | tag::PLUNGE) && ae.info.is_nightsoul() {
-                let actor = ae.info.actor_index;
-                let def = self.char_total_def(actor);
-                ae.info.flat_dmg += ae.info.trace_scale(self.tracing, &key, "attack", actor, "def", def, 3.0, None);
+        for (key, exp, vals, owner, hooks) in active {
+            if let Some(f) = &hooks.on_attack {
+                f(self, &mut ae.info);
             }
             let status = match &vals {
                 Some(st) => {
@@ -607,20 +604,8 @@ impl Sim {
                             let mut src = TraceSource::base(&key, "attack", amount);
                             src.column = column;
                             src.source = owner;
-                            if key == "mavuika-a4-buff" && column == DMG_P {
-                                if let Some(mav) = owner {
-                                    src.stacks = self.var(mav, "mav_burst_stacks");
-                                    src.rate = 0.002;
-                                    src.extra = if self.chars[mav].cons >= 4 { 0.1 } else { 0.0 };
-                                    src.factor = self.ivar(mav, "mav_a4_stacks") as f64 / 20.0;
-                                }
-                            } else if key == "starcallerswatch-buff" && column == DMG_P {
-                                if let Some(holder) = owner {
-                                    src.stacks = self.chars[holder].weapon_refine as f64;
-                                    src.rate = 0.07;
-                                    src.extra = 0.21;
-                                    src.factor = 1.0;
-                                }
+                            if let Some(f) = &hooks.trace {
+                                f(self, &mut src);
                             }
                             list.push(src);
                         }

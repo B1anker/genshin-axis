@@ -46,7 +46,7 @@ pub fn init(sim: &mut Sim, idx: usize) {
                 pressurized_collapse(sim, idx, sim.enemies[h.enemy].pos);
             }
         });
-        sim.events.subscribe_special_contrib(
+        sim.events.special_contrib.subscribe(
             "faruzan-c6-on-stellar-swirl-anemo",
             Rc::new(move |s, _, ae| {
                 if ae.info.element == Element::Anemo && s.mod_active(ae.info.actor_index, "faruzan-c6") {

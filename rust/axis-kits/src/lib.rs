@@ -8,6 +8,7 @@ pub mod clorinde;
 pub mod nicole;
 pub mod sigewinne;
 pub mod skirk;
+pub mod start_delay;
 pub mod tartaglia;
 pub mod wriothesley;
 pub mod traveler;

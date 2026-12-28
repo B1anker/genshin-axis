@@ -10,10 +10,9 @@ use axis_core::sim::*;
 use axis_data::talents::fischl as T;
 use axis_gcsl::attr::*;
 
-use axis_core::start_delay::StartDelay;
-
 use crate::common::*;
 use crate::kit::Watcher;
+use crate::start_delay::StartDelay;
 
 pub struct FischlKit {
     oz_snap: RefCell<Option<Snapshot>>,

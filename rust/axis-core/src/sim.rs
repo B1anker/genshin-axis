@@ -93,6 +93,17 @@ pub enum ModKind {
     HealBonus(HealFn),
 }
 
+/// What a modifier does beyond the stats it returns; see `Sim::set_mod_hooks`.
+#[derive(Clone, Default)]
+pub struct ModHooks {
+    /// Stat modifier: runs whenever the holder's stats are snapshotted for an attack.
+    pub on_snapshot: Option<Rc<dyn Fn(&mut Sim)>>,
+    /// Attack modifier: changes the attack itself, just before the modifier's stats are added.
+    pub on_attack: Option<Rc<dyn Fn(&Sim, &mut AttackInfo)>>,
+    /// Attack modifier: fills in how a traced bonus was calculated.
+    pub trace: Option<Rc<dyn Fn(&Sim, &mut TraceSource)>>,
+}
+
 pub struct Mod {
     pub key: String,
     pub dur: i32,
@@ -102,6 +113,7 @@ pub struct Mod {
     pub event_idx: usize,
     pub trace_owner: Option<usize>,
     pub kind: ModKind,
+    pub hooks: ModHooks,
 }
 
 impl Mod {
@@ -177,6 +189,20 @@ pub trait CharacterKit {
     fn lunar_extra_hit_chance(&self, _sim: &Sim, _idx: usize, _reaction: &str) -> f64 {
         0.0
     }
+    /// Whether casting `Action::Skill` with these parameters counts as using the skill (`Event::Skill`).
+    fn counts_as_skill_use(&self, _params: &HashMap<String, i32>) -> bool {
+        true
+    }
+    /// Keep the normal attack combo when anyone uses something other than a normal attack.
+    fn keeps_normal_combo(&self, _sim: &Sim, _idx: usize) -> bool {
+        false
+    }
+    /// An action this character has to take on field before `next` may be swapped in.
+    fn action_before_swap(&self, _sim: &Sim, _idx: usize, _next: usize) -> Option<(Action, HashMap<String, i32>)> {
+        None
+    }
+    /// Describe a burst that is not paid for with a full energy bar. `burst` starts as the energy bar.
+    fn trace_burst(&self, _sim: &Sim, _idx: usize, _burst: &mut BurstState) {}
     fn can_receive_heal(&self, _idx: usize, _caller: usize, _message: &str) -> bool { true }
     fn intercept_heal(&mut self, _sim: &mut Sim, _idx: usize, _caller: usize, _message: &str, _amount: f64) -> bool { false }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
@@ -482,6 +508,9 @@ pub struct StatusEntry {
     pub expiry: i32,
     event_idx: usize,
 }
+
+/// Status that turns its holder's next jump into a `AirborneSource::Xianyun` one.
+pub const XIANYUN_AIRBORNE_KEY: &str = "xianyun-airborne-buff";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AirborneSource {
@@ -929,23 +958,23 @@ impl Sim {
     }
 
     // ---- events ----
-    pub fn subscribe<F: FnMut(&mut Sim, &Event) + 'static>(&mut self, ev: usize, key: &str, f: F) {
+    pub fn subscribe<F: FnMut(&mut Sim, &Event) + 'static>(&mut self, ev: EventKind, key: &str, f: F) {
         let f = RefCell::new(f);
         self.events.subscribe(ev, key, Rc::new(move |s, e| (f.borrow_mut())(s, e)));
     }
     /// Re-entrant subscription: `f` keeps its state in cells.
-    pub fn on<F: Fn(&mut Sim, &Event) + 'static>(&mut self, ev: usize, key: &str, f: F) {
+    pub fn on<F: Fn(&mut Sim, &Event) + 'static>(&mut self, ev: EventKind, key: &str, f: F) {
         self.events.subscribe(ev, key, Rc::new(f));
     }
-    pub fn unsubscribe(&mut self, ev: usize, key: &str) {
+    pub fn unsubscribe(&mut self, ev: EventKind, key: &str) {
         self.events.unsubscribe(ev, key);
     }
     pub fn subscribe_apply_attack<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
         let f = RefCell::new(f);
-        self.events.subscribe_apply_attack(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
+        self.events.apply_attack.subscribe(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
     }
     pub fn unsubscribe_apply_attack(&mut self, key: &str) {
-        self.events.unsubscribe_apply_attack(key);
+        self.events.apply_attack.unsubscribe(key);
     }
     fn trace_hook_around<F: FnOnce(&mut Sim, &mut AttackEvent)>(&mut self, key: &str, stage: &'static str, ae: &mut AttackEvent, f: F) {
         if !self.tracing {
@@ -991,58 +1020,36 @@ impl Sim {
             push_b(CD, ae.snapshot.stats[CD] - b_cd);
         }
     }
-    pub fn emit_apply_attack(&mut self, enemy: usize, ae: &mut AttackEvent) {
-        let hooks: Vec<(String, AttackHook)> = self
-            .events
-            .apply_attack_hooks
-            .iter()
-            .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
-            .collect();
-        for (k, h) in hooks {
-            self.trace_hook_around(&k, "event", ae, |sim, ae| {
-                h(sim, enemy, ae);
-            });
+    fn run_attack_hooks(&mut self, hooks: Vec<(String, AttackHook)>, enemy: usize, ae: &mut AttackEvent) {
+        for (key, hook) in hooks {
+            self.trace_hook_around(&key, "event", ae, |sim, ae| hook(sim, enemy, ae));
         }
+    }
+    pub fn emit_apply_attack(&mut self, enemy: usize, ae: &mut AttackEvent) {
+        let hooks = self.events.apply_attack.active().map(|(k, h)| (k.to_string(), h.clone())).collect();
+        self.run_attack_hooks(hooks, enemy, ae);
     }
     pub fn subscribe_special_contrib<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
         let f = RefCell::new(f);
-        self.events.subscribe_special_contrib(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
+        self.events.special_contrib.subscribe(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
     }
     pub fn unsubscribe_special_contrib(&mut self, key: &str) {
-        self.events.unsubscribe_special_contrib(key);
+        self.events.special_contrib.unsubscribe(key);
     }
     pub fn emit_special_contrib(&mut self, enemy: usize, ae: &mut AttackEvent) {
-        let hooks: Vec<(String, AttackHook)> = self
-            .events
-            .special_contrib_hooks
-            .iter()
-            .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
-            .collect();
-        for (k, h) in hooks {
-            self.trace_hook_around(&k, "event", ae, |sim, ae| {
-                h(sim, enemy, ae);
-            });
-        }
+        let hooks = self.events.special_contrib.active().map(|(k, h)| (k.to_string(), h.clone())).collect();
+        self.run_attack_hooks(hooks, enemy, ae);
     }
     pub fn subscribe_enemy_hit<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
         let f = RefCell::new(f);
-        self.events.subscribe_enemy_hit(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
+        self.events.enemy_hit.subscribe(key, Rc::new(move |s, e, a| (f.borrow_mut())(s, e, a)));
     }
     pub fn unsubscribe_enemy_hit(&mut self, key: &str) {
-        self.events.unsubscribe_enemy_hit(key);
+        self.events.enemy_hit.unsubscribe(key);
     }
     pub fn emit_enemy_hit_mut(&mut self, enemy: usize, ae: &mut AttackEvent) {
-        let hooks: Vec<(String, AttackHook)> = self
-            .events
-            .enemy_hit_hooks
-            .iter()
-            .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
-            .collect();
-        for (k, h) in hooks {
-            self.trace_hook_around(&k, "event", ae, |sim, ae| {
-                h(sim, enemy, ae);
-            });
-        }
+        let hooks = self.events.enemy_hit.active().map(|(k, h)| (k.to_string(), h.clone())).collect();
+        self.run_attack_hooks(hooks, enemy, ae);
     }
 
     // ---- moonsign & verdant dew ----
@@ -1656,11 +1663,9 @@ impl Sim {
                 return;
             }
         }
-        let ev_idx = ev.kind();
         // stats/state updates that mirror Go's stats collector subscriptions
-        self.on_event_record(ev_idx, &ev);
-        let hooks = self.events.emit_hooks(ev_idx);
-        for h in hooks {
+        self.on_event_record(&ev);
+        for h in self.events.hooks(ev.kind()) {
             h(self, &ev);
         }
     }
@@ -1863,7 +1868,7 @@ impl Sim {
                     self.log_w(eidx, "expiry", expiry);
                     self.log_set_ended(old_event, expiry);
                     event_idx = old_event;
-                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
+                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: ModHooks::default() };
                     self.chars[idx].mods[pos] = m;
                 } else {
                     let eidx = self.log_new("status", idx as i32, format!("{prefix} mod added"));
@@ -1872,7 +1877,7 @@ impl Sim {
                     self.log_w(eidx, "expiry", expiry);
                     self.log_set_ended(eidx, expiry);
                     event_idx = eidx;
-                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
+                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: ModHooks::default() };
                     self.chars[idx].mods[pos] = m;
                 }
             }
@@ -1883,9 +1888,15 @@ impl Sim {
                 self.log_w(eidx, "expiry", expiry);
                 self.log_set_ended(eidx, expiry);
                 event_idx = eidx;
-                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
+                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind, hooks: ModHooks::default() };
                 self.chars[idx].mods.push(m);
             }
+        }
+    }
+    /// Attach hooks to the modifier just added under `key`. Adding it again clears them.
+    pub fn set_mod_hooks(&mut self, idx: usize, key: &str, hooks: ModHooks) {
+        if let Some(m) = self.chars[idx].mods.iter_mut().find(|m| m.key == key) {
+            m.hooks = hooks;
         }
     }
     pub fn delete_mod(&mut self, idx: usize, key: &str) {
@@ -2863,10 +2874,7 @@ impl Sim {
         }
         if action != Action::Attack {
             for i in 0..self.chars.len() {
-                if self.chars[i].key == "zibai"
-                    && self.chars[i].cons >= 4
-                    && self.mod_active(i, "zibai-skill")
-                {
+                if self.chars[i].kit.as_ref().is_some_and(|k| k.keeps_normal_combo(self, i)) {
                     continue;
                 }
                 let c = &mut self.chars[i];
@@ -2905,8 +2913,7 @@ impl Sim {
     fn use_ability(&mut self, action: Action, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
         match action {
-            // Mitya's core switch is a recast that is not a skill use.
-            Action::Skill if self.chars[idx].key == "mitya" && params.get("recast").copied().unwrap_or(0) != 0 => {}
+            Action::Skill if self.chars[idx].kit.as_ref().is_some_and(|k| !k.counts_as_skill_use(params)) => {}
             Action::Skill => self.emit(Event::Skill { char_idx: idx }),
             Action::Burst => self.emit(Event::Burst { char_idx: idx }),
             Action::Attack => self.emit(Event::Attack { char_idx: idx }),
@@ -3607,7 +3614,7 @@ impl Sim {
             fr[HIGH_PLUNGE] = high_plunge;
             ActionInfo::abil(fr, low_plunge, AnimState::Jump)
         };
-        if self.mod_active(idx, "xianyun-airborne-buff") {
+        if self.mod_active(idx, XIANYUN_AIRBORNE_KEY) {
             self.airborne = AirborneSource::Xianyun;
             return boosted();
         }

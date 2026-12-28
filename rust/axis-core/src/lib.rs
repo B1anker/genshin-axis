@@ -11,7 +11,6 @@ pub mod rng;
 pub mod runner;
 pub mod setup;
 pub mod sim;
-pub mod start_delay;
 pub mod stats;
 pub mod stellar;
 pub mod trace;

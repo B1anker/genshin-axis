@@ -159,7 +159,7 @@ impl CharacterKit for SayuKit {
             });
         }
         let (absorb, end) = (self.absorb.clone(), self.roll_end.clone());
-        s.events.subscribe_enemy_hit(
+        s.events.enemy_hit.subscribe(
             "sayu-absorb-check",
             Rc::new(move |s, e, ae| {
                 let Some(ele) = absorb.get() else { return };

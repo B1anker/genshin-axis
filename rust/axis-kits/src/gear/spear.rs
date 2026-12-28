@@ -41,7 +41,7 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
         }
         "crimsonmoonssemblance" => {
             // any character's Charged Attack counts while the holder is on field
-            s.events.subscribe_enemy_hit(
+            s.events.enemy_hit.subscribe(
                 &g.key("crimsonmoonssemblance-hit"),
                 Rc::new(move |s, _, ae| {
                     if ae.info.attack_tag == tag::EXTRA && g.active(s) && icd(s, i, "crimsonmoonssemblance-icd", 840) {
@@ -86,6 +86,14 @@ pub fn init(s: &mut Sim, g: G, key: &str) -> bool {
                 Box::new(move |s, _| amount(s)),
                 Some(Box::new(move |s, _| amount(s))),
             );
+            let log = move |s: &mut Sim| {
+                if s.debug {
+                    let er = (s.non_extra_stat(i, ER) - 1.0).max(0.0);
+                    let event = s.log_new("weapon", i as i32, "engulfing lightning snapshot");
+                    s.log_w(event, "er", er);
+                }
+            };
+            s.set_mod_hooks(i, "engulfing-lightning", ModHooks { on_snapshot: Some(Rc::new(log)), ..Default::default() });
             on_own(s, g, EV_BURST, &g.key("engulfing"), move |s| {
                 stat(s, i, "engulfing-er", 720, &[(ER, 0.25 + 0.05 * r)]);
             });

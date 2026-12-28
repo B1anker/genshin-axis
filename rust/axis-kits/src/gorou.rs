@@ -115,7 +115,7 @@ impl CharacterKit for GorouKit {
             });
         }
         if cons >= 6 {
-            s.events.subscribe_special_contrib(
+            s.events.special_contrib.subscribe(
                 "gorou-c6-on-lunar-crystallize",
                 Rc::new(|s, _, ae| {
                     if ae.info.element == Element::Geo && on(s, ae.info.actor_index, C6_KEY) {

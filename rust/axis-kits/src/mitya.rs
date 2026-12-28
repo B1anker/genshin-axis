@@ -608,6 +608,11 @@ fn burst(sim: &mut Sim, idx: usize) -> ActionInfo {
 }
 
 impl CharacterKit for MityaKit {
+    // Switching the core is a recast that is not a skill use.
+    fn counts_as_skill_use(&self, params: &HashMap<String, i32>) -> bool {
+        params.get("recast").copied().unwrap_or(0) == 0
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         // prismInit: every Stellar Conduct (any actor) feeds the prism gain window.
         sim.set_var(idx, "prism_src", -1.0);

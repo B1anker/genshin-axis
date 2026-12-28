@@ -8,6 +8,7 @@ use axis_core::events::*;
 use axis_core::geometry::*;
 use axis_core::reaction::{LC_KEY, LUNAR_CHARGE_ENABLE_KEY};
 use axis_core::sim::*;
+use axis_core::trace::BurstState;
 use axis_data::talents::flins as T;
 use axis_gcsl::attr::*;
 
@@ -151,6 +152,13 @@ fn c2_make_atk_cb(sim: &mut Sim, idx: usize) -> Option<AttackCallback> {
 }
 
 impl CharacterKit for FlinsKit {
+    fn trace_burst(&self, sim: &Sim, idx: usize, burst: &mut BurstState) {
+        if sim.mod_active(idx, THUNDEROUS_SYMPHONY_KEY) {
+            burst.mode = "symphony";
+            burst.need = 30.0;
+        }
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         // Exit field
         sim.subscribe(EV_CHARACTER_SWAP, "flins-exit", move |sim, ev| {

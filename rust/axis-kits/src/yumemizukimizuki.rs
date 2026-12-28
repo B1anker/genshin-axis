@@ -117,7 +117,7 @@ impl State {
                 }
             });
         });
-        s.events.subscribe_enemy_hit("mizuki-on-skill-hit", Rc::new(move |s, e, ae| {
+        s.events.enemy_hit.subscribe("mizuki-on-skill-hit", Rc::new(move |s, e, ae| {
             if ae.info.abil != CLOUD || ae.info.actor_index != i || !on(s, i, DREAM) || !on(s, i, DREAM_BUFF) {
                 return;
             }
@@ -154,7 +154,7 @@ impl State {
         if s.chars[i].ascension < 4 {
             return;
         }
-        s.events.subscribe_enemy_hit("mizuki-a4", Rc::new(move |s, _, ae| {
+        s.events.enemy_hit.subscribe("mizuki-a4", Rc::new(move |s, _, ae| {
             if ae.info.actor_index == i || !on(s, i, DREAM) || !icd(s, i, "mizuki-a4-icd", 18) {
                 return;
             }
@@ -170,7 +170,7 @@ impl State {
             return;
         }
         let st = self.clone();
-        s.events.subscribe_enemy_hit(C1, Rc::new(move |s, e, ae| {
+        s.events.enemy_hit.subscribe(C1, Rc::new(move |s, e, ae| {
             if !s.enemy_status_active(e, C1) {
                 return;
             }
@@ -252,7 +252,7 @@ impl State {
         if s.chars[i].cons < 6 {
             return;
         }
-        s.events.subscribe_enemy_hit("mizuki-c6", Rc::new(move |s, _, ae| {
+        s.events.enemy_hit.subscribe("mizuki-c6", Rc::new(move |s, _, ae| {
             if on(s, i, DREAM)
                 && matches!(ae.info.attack_tag, tag::SWIRL_PYRO | tag::SWIRL_CRYO | tag::SWIRL_HYDRO | tag::SWIRL_ELECTRO)
             {
@@ -260,7 +260,7 @@ impl State {
                 ae.snapshot.stats[CD] = 1.0;
             }
         }));
-        s.events.subscribe_special_contrib("mizuki-c6-stellarswirl", Rc::new(move |s, _, ae| {
+        s.events.special_contrib.subscribe("mizuki-c6-stellarswirl", Rc::new(move |s, _, ae| {
             if ae.info.attack_tag == tag::REACTION_STELLAR_SWIRL && on(s, i, DREAM) {
                 ae.snapshot.stats[CR] += 0.1;
                 ae.snapshot.stats[CD] += 0.2;

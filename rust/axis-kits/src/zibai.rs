@@ -180,6 +180,10 @@ fn a1_stride_bonus_dmg(sim: &Sim, idx: usize) -> f64 {
 }
 
 impl CharacterKit for ZibaiKit {
+    fn keeps_normal_combo(&self, sim: &Sim, idx: usize) -> bool {
+        sim.chars[idx].cons >= 4 && sim.mod_active(idx, SKILL_KEY)
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         // Exit field
         sim.subscribe(EV_CHARACTER_SWAP, "zibai-exit", move |sim, ev| {

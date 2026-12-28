@@ -1,5 +1,6 @@
 use axis_data::talents::varesa as T;
 
+use axis_core::trace::BurstState;
 use crate::kit::*;
 
 pub struct VaresaKit;
@@ -280,6 +281,13 @@ fn plunge(sim: &mut Sim, idx: usize, action: Action, params: &Params) -> Acted {
 }
 
 impl CharacterKit for VaresaKit {
+    fn trace_burst(&self, sim: &Sim, idx: usize, burst: &mut BurstState) {
+        if sim.mod_active(idx, APEX_STATE) {
+            burst.mode = "apex";
+            burst.need = 30.0;
+        }
+    }
+
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.chars[idx].nightsoul_max = 40.0;
         sim.set_num_charges(idx, Action::Skill, 2);
