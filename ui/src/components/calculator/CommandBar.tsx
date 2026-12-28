@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Play, Settings, Square } from 'lucide-react'
+import { ArrowDown, Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
@@ -91,7 +91,7 @@ export function CommandBar({
           <p className="lab-lead">
             {hasBaseline
               ? t(unchanged ? 'cmd.compareUnchanged' : 'cmd.compareLead')
-              : t('cmd.lead', { count: state.iterations })}
+              : t(isStale ? 'cmd.staleHint' : 'cmd.lead')}
           </p>
         </div>
         <div className={cn(!running && 'is-away')} aria-live="polite">
@@ -113,6 +113,11 @@ export function CommandBar({
         <span className="lab-dps-label">
           {t(running ? 'cmd.bestSoFar' : isStale ? 'cmd.lastDps' : optimized ? 'cmd.optimizedDps' : 'cmd.avgDps')}
           {!running && result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
+          {!running && result && (
+            <span className="lab-view-result">
+              {t('cmd.overview')} <ArrowDown />
+            </span>
+          )}
         </span>
         {/* Remounted by each new best, which replays its flash. */}
         <strong key={running ? figure : 'result'} className={cn(figure == null && 'is-empty')}>
@@ -155,7 +160,7 @@ export function CommandBar({
         >
           <Settings />
           <b>{t('cmd.battleSettings')}</b>
-          <span>{conditions.join(' / ')}</span>
+          <span>{conditions.join(' · ')}</span>
         </button>
       </div>
     </section>

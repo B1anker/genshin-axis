@@ -92,6 +92,7 @@ export const ja: Messages = {
   // Team cards
   'card.sectionAria': '4人ビルドと初期ステータス',
   'card.noSet': 'セットなし',
+  'card.more': '{name}のその他の操作',
   'card.configAria': '{name}を設定',
   'card.consShort': '{cons}凸',
   'card.driverBadge': '表',
@@ -116,8 +117,9 @@ export const ja: Messages = {
   // Command bar & simulation
   'cmd.consoleAria': 'シミュレーションと戦闘設定',
   'cmd.headline': 'この編成で最もダメージが出るローテを探す',
-  'cmd.lead':
-    'キャラを押して装備変更や入れ替えをしてから計算を始めます。ローテごとに {count} 回戦って平均を取り、最も高いものを残します。',
+  'cmd.lead': 'キャラを選んで装備や編成を変更できます。',
+  'cmd.overview': '結果を見る',
+  'cmd.staleHint': '編成や戦闘設定を変更しました。再計算で結果を更新できます。',
   'cmd.compareLead': '装備やメンバーの変更は B にだけ反映されます。比較を終了しても現在の編成は維持されます。',
   'cmd.compareUnchanged': 'B は A と同じです。キャラカードで装備やメンバーを変更してから比較できます。',
   'cmd.battleSettings': '戦闘設定',
@@ -204,6 +206,7 @@ export const ja: Messages = {
 
   // Report view
   'report.chartAria': '秒間平均ダメージ、最大 {max}',
+  'report.trend': 'ダメージ推移',
   'report.chartHeader': '秒間平均ダメージ · 最大 {max}',
   'report.currentLegend': '現在',
   'report.baselineLegend': '元の編成 A',
@@ -310,6 +313,11 @@ export const ja: Messages = {
 
   // Report remaining
   'report.tabsAria': '計算結果',
+  'report.rotationDetails': 'ローテの詳細',
+  'report.replayGroup': '戦闘リプレイ',
+  'report.resultsGroup': '複数回の集計',
+  'report.upgradeOptions': '武器選択と計算設定',
+  'report.compareDetails': '行動・元素反応・ダメージ推移',
   'report.moreAnalysis': 'その他の分析',
   'report.snapshotNote':
     '採用されたローテの先頭キャラ基準です。上段カードは1番目基準で、動的バフはダメージ明細で確認できます。',

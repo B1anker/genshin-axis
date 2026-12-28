@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronDown, Loader2, RefreshCw, AlertTriangle } from 'lucide-react'
+import { Activity, ChevronDown, Loader2, RefreshCw, AlertTriangle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CountUp, nth, Sparks } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
@@ -383,7 +383,7 @@ export function CompareView({
         </Alert>
       )}
 
-      <Card>
+      <Card className="lab-verdict">
         <div className="grid items-center gap-5 px-4 py-5 sm:px-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
           <div className="min-w-0 space-y-3">
             <BuildChanges diffs={report.configDiffs} charMetaMap={charMetaMap} />
@@ -595,92 +595,102 @@ export function CompareView({
             </>
           )}
         </Card>
-
-        <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
-          <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.actionsTitle')}</h3>
-          <div className="overflow-x-auto">
-            <Table className="max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:text-xs">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t('compare.colChar')}</TableHead>
-                  <TableHead className="text-right">{t('compare.colField')}</TableHead>
-                  <TableHead className="text-right">{t('compare.colSkill')}</TableHead>
-                  <TableHead className="text-right">{t('compare.colBurst')}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody className="mo-cascade">
-                {report.characters.map((row) => {
-                  const qDiff = row.burstB - row.burstA
-                  return (
-                    <TableRow key={row.id}>
-                      {memberCell(row)}
-                      <TableCell className="text-right tabular-nums text-xs">
-                        {row.status === 'shared'
-                          ? `${row.fieldA.toFixed(1)} → ${row.fieldB.toFixed(1)}`
-                          : (row.status === 'added' ? row.fieldB : row.fieldA).toFixed(1)}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums text-xs">
-                        {row.status === 'shared'
-                          ? `${dec(row.skillA)} → ${dec(row.skillB)}`
-                          : dec(row.status === 'added' ? row.skillB : row.skillA)}
-                      </TableCell>
-                      <TableCell
-                        className={cn(
-                          'text-right tabular-nums text-xs',
-                          row.status === 'shared' &&
-                            Math.abs(qDiff) >= 0.15 &&
-                            (qDiff > 0 ? 'text-[var(--positive)] font-semibold' : 'text-[var(--danger)] font-semibold'),
-                        )}
-                      >
-                        {row.status === 'shared'
-                          ? `${dec(row.burstA)} → ${dec(row.burstB)}`
-                          : dec(row.status === 'added' ? row.burstB : row.burstA)}
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
-          </div>
-
-          {report.reactions.length > 0 && (
-            <div className="space-y-1.5 border-t border-border pt-3">
-              <div className="text-xs font-semibold text-muted-foreground">{t('compare.reactionDiffTitle')}</div>
-              <div className="flex flex-wrap gap-1.5">
-                {report.reactions.map((r) => (
-                  <span
-                    key={r.key}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs tabular-nums"
-                  >
-                    <strong className="font-medium">{localizeReaction(r.key, locale)}</strong>
-                    <span className="text-muted-foreground">
-                      {dec(r.countA)} → {dec(r.countB)}
-                    </span>
-                    {Math.abs(r.deltaCount) >= 0.1 && (
-                      <span
-                        className={cn(
-                          'font-semibold',
-                          r.deltaCount > 0 ? 'text-[var(--positive)]' : 'text-[var(--danger)]',
-                        )}
-                      >
-                        ({r.deltaCount > 0 ? '+' : ''}
-                        {dec(r.deltaCount)})
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </Card>
-
-        {activeChart && (
-          <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-2">
-            <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.curveTitle')}</h3>
-            {activeChart}
-          </Card>
-        )}
       </div>
+      <details className="lab-fold">
+        <summary>
+          <Activity />
+          {t('report.compareDetails')}
+          <ChevronDown className="lab-caret" />
+        </summary>
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-3">
+            <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.actionsTitle')}</h3>
+            <div className="overflow-x-auto">
+              <Table className="max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5 max-sm:text-xs">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('compare.colChar')}</TableHead>
+                    <TableHead className="text-right">{t('compare.colField')}</TableHead>
+                    <TableHead className="text-right">{t('compare.colSkill')}</TableHead>
+                    <TableHead className="text-right">{t('compare.colBurst')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className="mo-cascade">
+                  {report.characters.map((row) => {
+                    const qDiff = row.burstB - row.burstA
+                    return (
+                      <TableRow key={row.id}>
+                        {memberCell(row)}
+                        <TableCell className="text-right tabular-nums text-xs">
+                          {row.status === 'shared'
+                            ? `${row.fieldA.toFixed(1)} → ${row.fieldB.toFixed(1)}`
+                            : (row.status === 'added' ? row.fieldB : row.fieldA).toFixed(1)}
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums text-xs">
+                          {row.status === 'shared'
+                            ? `${dec(row.skillA)} → ${dec(row.skillB)}`
+                            : dec(row.status === 'added' ? row.skillB : row.skillA)}
+                        </TableCell>
+                        <TableCell
+                          className={cn(
+                            'text-right tabular-nums text-xs',
+                            row.status === 'shared' &&
+                              Math.abs(qDiff) >= 0.15 &&
+                              (qDiff > 0
+                                ? 'text-[var(--positive)] font-semibold'
+                                : 'text-[var(--danger)] font-semibold'),
+                          )}
+                        >
+                          {row.status === 'shared'
+                            ? `${dec(row.burstA)} → ${dec(row.burstB)}`
+                            : dec(row.status === 'added' ? row.burstB : row.burstA)}
+                        </TableCell>
+                      </TableRow>
+                    )
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+
+            {report.reactions.length > 0 && (
+              <div className="space-y-1.5 border-t border-border pt-3">
+                <div className="text-xs font-semibold text-muted-foreground">{t('compare.reactionDiffTitle')}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {report.reactions.map((r) => (
+                    <span
+                      key={r.key}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs tabular-nums"
+                    >
+                      <strong className="font-medium">{localizeReaction(r.key, locale)}</strong>
+                      <span className="text-muted-foreground">
+                        {dec(r.countA)} → {dec(r.countB)}
+                      </span>
+                      {Math.abs(r.deltaCount) >= 0.1 && (
+                        <span
+                          className={cn(
+                            'font-semibold',
+                            r.deltaCount > 0 ? 'text-[var(--positive)]' : 'text-[var(--danger)]',
+                          )}
+                        >
+                          ({r.deltaCount > 0 ? '+' : ''}
+                          {dec(r.deltaCount)})
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </Card>
+
+          {activeChart && (
+            <Card className="min-w-0 px-4 sm:px-5 py-4.5 space-y-2">
+              <h3 className="lab-overview-title text-[1.0625rem] text-foreground">{t('compare.curveTitle')}</h3>
+              {activeChart}
+            </Card>
+          )}
+        </div>
+      </details>
     </div>
   )
 }

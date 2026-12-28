@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { ArrowLeftRight, Pencil, Play, RotateCcw, X, Zap } from 'lucide-react'
+import { ArrowLeftRight, ChevronDown, Pencil, Play, RotateCcw, X, Zap } from 'lucide-react'
 import type { CompareBuildSummary, CompareSnapshot, ConfigDiffItem } from '@lib/compare.ts'
+import { cn } from '@/lib/utils'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -69,7 +70,7 @@ export function CompareBar({
   return (
     <Container className={ready ? 'border-t border-border' : 'overflow-hidden'}>
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex min-w-[min(100%,10rem)] flex-1 flex-wrap items-center gap-x-3 gap-y-1">
           {ready ? (
             <Button size="sm" aria-expanded={editing} onClick={() => setEditing(!editing)}>
               <Pencil className="size-3.5" />
@@ -77,7 +78,9 @@ export function CompareBar({
             </Button>
           ) : (
             <>
-              <h2 className="font-semibold">{t('compare.editB')}</h2>
+              <h2 className="font-semibold">
+                {t('compare.currentLabel')} · {t('compare.liveTeam')}
+              </h2>
               <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
                 {t(unchanged ? 'compare.noChangesYet' : 'compare.pendingDiff')}
               </p>
@@ -134,20 +137,21 @@ export function CompareBar({
               </Button>
             </div>
           )}
-          <div className="grid border-t border-border md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <section className="min-w-0 bg-muted/50 px-4 py-3 sm:px-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-1">
-                <h3 className="text-sm font-semibold">{t('compare.baselineLabel')}</h3>
-                <strong className="text-base tabular-nums">{fmt(baseline.dps)} DPS</strong>
-              </div>
+          <div className="border-t border-border px-4 pb-4 sm:px-5">
+            <details className="lab-fold">
+              <summary>
+                {t('compare.baselineLabel')}
+                <strong className="text-sm tabular-nums text-foreground">{fmt(baseline.dps)} DPS</strong>
+                <ChevronDown className="lab-caret" />
+              </summary>
               {baseline.builds?.length ? (
-                <div className="mt-2 grid grid-cols-2 gap-x-3 md:grid-cols-1">
+                <div className="lab-roster pb-2">
                   {baseline.builds.map((build) => {
                     const char = findChar(build.id)
                     return (
-                      <div key={build.id} className="flex min-w-0 items-center gap-2 py-1.5 md:min-h-13">
+                      <div key={build.id} className="flex min-w-0 items-center gap-2 py-1.5">
                         {char && <Avatar char={char} className="size-8 shrink-0" />}
-                        <div className="min-w-0 text-xs md:text-[0.8125rem] md:flex md:flex-wrap md:items-center md:gap-x-3">
+                        <div className="min-w-0 text-xs">
                           <b className="block truncate">{build.name}</b>
                           <span className="block truncate text-muted-foreground" title={gear(build)}>
                             {gear(build)}
@@ -160,43 +164,41 @@ export function CompareBar({
               ) : (
                 <p className="mt-2 text-xs text-muted-foreground">{baseline.names}</p>
               )}
-            </section>
-            <section className="min-w-0 border-t border-border px-4 py-3 sm:px-5 md:border-t-0 md:border-l">
-              <h3 className="text-sm font-semibold leading-6 text-primary">
-                {t('compare.currentLabel')} · {t('compare.liveTeam')}
-              </h3>
-              <div className="mt-2 divide-y divide-border/60">
-                {builds.map((build, slot) => (
-                  <div key={build.id} className="flex min-h-13 items-center gap-2 py-1.5">
-                    <Avatar char={findChar(build.id)} className="size-8 shrink-0" />
-                    <div className="min-w-0 flex-1 text-xs md:text-[0.8125rem] sm:flex sm:flex-wrap sm:items-center sm:gap-x-3">
-                      <b className="block truncate">{build.name}</b>
-                      <span className="block truncate text-muted-foreground" title={gear(build)}>
-                        {gear(build)}
-                      </span>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="secondary"
+            </details>
+
+            <div className="lab-roster">
+              {builds.map((build, slot) => {
+                const char = findChar(build.id)
+                return (
+                  <div key={build.id} className={cn('lab-roster-slot lab-variant', char.element)}>
+                    <button
+                      type="button"
                       aria-label={t('compare.editMember', { name: build.name })}
                       onClick={() => onEdit(slot)}
                     >
-                      <Pencil className="hidden size-3.5 sm:block" />
-                      {t('card.build')}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
+                      <Avatar char={char} className="size-9 shrink-0" />
+                      <span className="min-w-0 text-left text-xs">
+                        <b className="flex items-center gap-1.5 text-[0.875rem]">
+                          <span className="truncate">{build.name}</span>
+                          <Pencil className="size-3.5 shrink-0 text-primary" />
+                        </b>
+                        <span className="block truncate text-muted-foreground" title={gear(build)}>
+                          {gear(build)}
+                        </span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
                       aria-label={t('compare.swapMember', { name: build.name })}
                       onClick={() => onSwap(slot)}
                     >
-                      <ArrowLeftRight className="hidden size-3.5 sm:block" />
+                      <ArrowLeftRight className="size-3.5" />
                       {t('card.swap')}
-                    </Button>
+                    </button>
                   </div>
-                ))}
-              </div>
-            </section>
+                )
+              })}
+            </div>
           </div>
         </>
       )}

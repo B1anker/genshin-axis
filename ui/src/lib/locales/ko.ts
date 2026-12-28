@@ -92,6 +92,7 @@ export const ko: Messages = {
   // Team cards
   'card.sectionAria': '4인 세팅 및 초기 스탯',
   'card.noSet': '세트 없음',
+  'card.more': '{name} 추가 작업',
   'card.configAria': '{name} 설정',
   'card.consShort': '{cons}돌',
   'card.driverBadge': '온필드',
@@ -116,8 +117,9 @@ export const ko: Messages = {
   // Command bar & simulation
   'cmd.consoleAria': '시뮬레이션과 전투 설정',
   'cmd.headline': '이 파티의 최고 대미지 사이클 찾기',
-  'cmd.lead':
-    '캐릭터를 눌러 세팅을 바꾸거나 교체한 뒤 시뮬레이션을 시작하세요. 사이클마다 {count}회 전투를 평균 내어 가장 높은 것을 남깁니다.',
+  'cmd.lead': '캐릭터를 선택해 세팅을 바꾸거나 파티원을 교체하세요.',
+  'cmd.overview': '결과 보기',
+  'cmd.staleHint': '파티 또는 전투 설정이 바뀌었습니다. 다시 실행해 결과를 갱신하세요.',
   'cmd.compareLead': '장비나 파티원을 바꾸면 B에만 적용됩니다. 비교를 종료해도 현재 파티는 유지됩니다.',
   'cmd.compareUnchanged': 'B와 A가 같습니다. 캐릭터 카드에서 장비나 파티원을 바꾼 후 비교하세요.',
   'cmd.battleSettings': '전투 설정',
@@ -205,6 +207,7 @@ export const ko: Messages = {
 
   // Report view
   'report.chartAria': '초당 평균 피해, 최고 {max}',
+  'report.trend': '피해 추이',
   'report.chartHeader': '초당 평균 피해 · 최고 {max}',
   'report.currentLegend': '현재',
   'report.baselineLegend': '기준 A',
@@ -312,6 +315,11 @@ export const ko: Messages = {
 
   // Report remaining
   'report.tabsAria': '시뮬레이션 결과',
+  'report.rotationDetails': '사이클 상세',
+  'report.replayGroup': '전투 리플레이',
+  'report.resultsGroup': '다회 통계',
+  'report.upgradeOptions': '무기 선택 및 시뮬레이션 설정',
+  'report.compareDetails': '행동, 원소 반응 및 피해 추이',
   'report.moreAnalysis': '더 보기',
   'report.snapshotNote':
     '선택된 로테이션 시작 캐릭터 기준입니다. 상단 카드는 1번 슬롯 기준이며 동적 버프는 피해 상세에서 확인하세요.',

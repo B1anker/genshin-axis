@@ -21,10 +21,9 @@ const zhCN = {
   'compare.reoptCompare': '模拟 B 并对比',
   'compare.loadA': '将 B 重置为 A',
   'compare.swapAB': '交换 A / B',
-  'compare.cardUpgrade': '升金',
   'compare.cardUpgradeAria': '一键对比{name}的命座、专武与精炼收益',
   'compare.pendingDiff': 'B 是当前队伍。改好后模拟 B，查看相对 A 的 DPS 变化。',
-  'compare.noChangesYet': 'B 和 A 现在相同。选一名角色改配装或换人，原方案 A 会自动保留。',
+  'compare.noChangesYet': '点角色改配装或换人，原方案 A 会自动保留。',
 
   // Significance verdicts
   'compare.verdict.significant_up': '显著提升',
@@ -170,7 +169,7 @@ const zhCN = {
 }
 
 const en: Record<keyof typeof zhCN, string> = {
-  'report.tabCompare': 'Compare teams',
+  'report.tabCompare': 'Compare',
   'compare.liveTeam': 'Current team',
   'compare.editB': 'Edit team B',
   'compare.applyRun': 'Apply & compare',
@@ -190,7 +189,6 @@ const en: Record<keyof typeof zhCN, string> = {
   'compare.reoptCompare': 'Run B & compare',
   'compare.loadA': 'Reset B to A',
   'compare.swapAB': 'Swap A / B',
-  'compare.cardUpgrade': 'Gains',
   'compare.cardUpgradeAria': 'Compare constellations, signature weapon and refinements for {name}',
   'compare.pendingDiff': 'B is your current team. Run B to see how its DPS differs from A.',
   'compare.noChangesYet': 'B starts as a copy of A. Edit a build or swap a teammate below. A is kept automatically.',
@@ -360,7 +358,6 @@ const ko: Record<keyof typeof zhCN, string> = {
   'compare.reoptCompare': 'B 실행 및 비교',
   'compare.loadA': 'B를 A로 초기화',
   'compare.swapAB': 'A / B 맞바꾸기',
-  'compare.cardUpgrade': '효율',
   'compare.cardUpgradeAria': '{name}의 돌파·전무·재련 효율 한 번에 비교',
   'compare.pendingDiff': '현재 파티가 B입니다. B를 실행해 A와의 DPS 차이를 확인하세요.',
   'compare.noChangesYet': '현재 B는 A와 같습니다. 아래에서 세팅이나 파티원을 바꾸면 A가 자동으로 보관됩니다.',
@@ -523,7 +520,6 @@ const ja: Record<keyof typeof zhCN, string> = {
   'compare.reoptCompare': 'B を計算して比較',
   'compare.loadA': 'B を A に戻す',
   'compare.swapAB': 'A / B を入替',
-  'compare.cardUpgrade': '伸び',
   'compare.cardUpgradeAria': '{name}の命ノ星座・モチーフ武器・精錬の伸びを一括比較',
   'compare.pendingDiff': 'B が現在の編成です。B を計算すると A との DPS 差が分かります。',
   'compare.noChangesYet': '今は A と B が同じです。下の装備やメンバーを変更すると、元の編成 A は自動で保存されます。',

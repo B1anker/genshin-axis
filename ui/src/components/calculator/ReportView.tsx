@@ -1,5 +1,22 @@
-import React, { useMemo, useState, useLayoutEffect, useRef } from 'react'
-import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin } from 'lucide-react'
+import React, { useMemo, useState } from 'react'
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  Copy,
+  Download,
+  Pin,
+  ChartNoAxesColumn,
+  ArrowLeftRight,
+  Gem,
+  GanttChart,
+  Zap,
+  Swords,
+  ListOrdered,
+  ChartPie,
+  Droplets,
+  PanelsTopLeft,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CountUp, nth } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
@@ -8,7 +25,14 @@ import { Card } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitListView } from '@/components/common/HitListView'
 import { ElementIcon } from './PartyArt'
@@ -96,6 +120,17 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
 }
 
 /** What each tab answers. */
+const tabIcons = {
+  overview: ChartNoAxesColumn,
+  compare: ArrowLeftRight,
+  upgrades: Gem,
+  timeline: GanttChart,
+  energy: Zap,
+  hits: Swords,
+  ranking: ListOrdered,
+  stats: ChartPie,
+  aura: Droplets,
+}
 const tabNotes = {
   compare: 'report.note.compare',
   upgrades: 'report.note.upgrades',
@@ -138,7 +173,11 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
       preserveAspectRatio="none"
       role="img"
       aria-label={t('report.chartAria', { max: fmt(max) })}
-      className={cn(element, 'mo-draw', compact ? 'lab-spark' : 'block h-[5.375rem] w-full overflow-visible')}
+      className={cn(
+        element,
+        'lab-damage-graph',
+        compact ? 'lab-spark' : 'block h-[var(--plot-height)] w-full overflow-visible',
+      )}
     >
       {!compact &&
         [8, 55, 102].map((y, idx) => (
@@ -177,6 +216,11 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
   if (compact) return chart
   const peakPoint = points[peakIdx]
   const activePoint = hoverIdx != null ? points[hoverIdx] : null
+  const secondAt = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { left, width } = e.currentTarget.getBoundingClientRect()
+    const fraction = Math.min(1, Math.max(0, (e.clientX - left) / width))
+    return Math.round(fraction * (points.length - 1))
+  }
   return (
     <div className={cn(element, 'lab-chart-frame mt-3 pt-1')}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] text-muted-foreground">
@@ -197,21 +241,24 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
               </span>
             </>
           )}
-          {onJumpSecond && <span className="opacity-80">{t('report.clickToTimeline')}</span>}
+          {onJumpSecond && (
+            <button
+              type="button"
+              className="lab-timeline-link"
+              title={t('report.clickToTimeline')}
+              onClick={() => onJumpSecond(0)}
+            >
+              <GanttChart />
+              {t('report.tabTimeline')}
+            </button>
+          )}
         </span>
       </div>
       <div
-        className={cn('relative mt-1.5 h-[6.5rem] select-none', onJumpSecond && 'cursor-pointer')}
-        onPointerMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect()
-          const x = (e.clientX - rect.left) / rect.width
-          const idx = Math.max(0, Math.min(points.length - 1, Math.round(x * (points.length - 1))))
-          setHoverIdx(idx)
-        }}
+        className={cn('relative mt-1.5 select-none', onJumpSecond && 'cursor-pointer')}
+        onPointerMove={(e) => setHoverIdx(secondAt(e))}
         onPointerLeave={() => setHoverIdx(null)}
-        onClick={() => {
-          if (hoverIdx != null && onJumpSecond) onJumpSecond(hoverIdx)
-        }}
+        onClick={(e) => onJumpSecond?.(secondAt(e))}
       >
         {chart}
         <span aria-hidden="true" className="mo-scan" />
@@ -221,7 +268,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
             className="mo-peak pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-card bg-[var(--chart-line,var(--primary))] shadow-2xs"
             style={{
               left: `${peakPoint[0] / 6}%`,
-              top: `${(peakPoint[1] / 108) * 5.375}rem`,
+              top: `calc(var(--plot-height) * ${peakPoint[1] / 108})`,
             }}
           />
         )}
@@ -233,7 +280,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
         {hoverIdx != null && activePoint && (
           <>
             <div
-              className="pointer-events-none absolute top-0 h-[5.375rem] border-r border-dashed border-[var(--chart-line,var(--primary))]/75"
+              className="pointer-events-none absolute top-0 h-[var(--plot-height)] border-r border-dashed border-[var(--chart-line,var(--primary))]/75"
               style={{ left: activePoint[0] / 6 + '%' }}
             />
             <span
@@ -241,7 +288,7 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
               className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-[var(--chart-line,var(--primary))] shadow-xs"
               style={{
                 left: `${activePoint[0] / 6}%`,
-                top: `${(activePoint[1] / 108) * 5.375}rem`,
+                top: `calc(var(--plot-height) * ${activePoint[1] / 108})`,
               }}
             />
             <div
@@ -692,24 +739,6 @@ interface ReportProps {
   setTab: (tab: string) => void
 }
 
-/** The marker under the open tab. It slides to the next one. */
-function TabInk({ active }: { active: string }) {
-  const ref = useRef<HTMLElement>(null)
-  useLayoutEffect(() => {
-    const ink = ref.current
-    const list = ink.parentElement
-    const place = () => {
-      const tab = list.querySelector<HTMLElement>('[data-state=active]')
-      ink.style.transform = `translateX(${tab?.offsetLeft ?? 0}px) scaleX(${tab?.offsetWidth ?? 0})`
-    }
-    place()
-    const seen = new ResizeObserver(place)
-    for (const tab of list.children) if (tab !== ink) seen.observe(tab)
-    return () => seen.disconnect()
-  }, [active])
-  return <i ref={ref} className="lab-tab-ink" aria-hidden="true" />
-}
-
 export function ReportView(props: ReportProps) {
   const { data, tab = 'overview', setTab, editor, upgrades } = props
   const t = useT()
@@ -728,56 +757,65 @@ export function ReportView(props: ReportProps) {
   }
 
   const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'overview' : tab
-  const primaryTabs = [
-    ...(data ? ['overview'] : []),
-    ...(editor || data ? ['compare'] : []),
-    'upgrades',
-    ...(data ? ['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'] : []),
+  const primaryTabs = [...(data ? ['overview'] : []), ...(editor || data ? ['compare'] : []), 'upgrades']
+  const groups = [
+    { title: t('report.replayGroup'), views: ['timeline', 'hits', ...(traceAvailable ? ['energy', 'aura'] : [])] },
+    { title: t('report.resultsGroup'), views: ['ranking', 'stats'] },
   ]
-  const otherTabs = ['ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
+  // Keep the active analysis in the tab list so its panel and keyboard navigation stay linked.
+  if (data && groups.some(({ views }) => views.includes(activeTab))) primaryTabs.push(activeTab)
   // Panels come in from the side their tab is on.
   const [trail, setTrail] = useState({ tab: activeTab, back: false })
   if (trail.tab !== activeTab) {
-    const place = (key: string) => [...primaryTabs, ...otherTabs].indexOf(key)
+    const place = (key: string) =>
+      ['overview', 'compare', 'upgrades', ...groups.flatMap(({ views }) => views)].indexOf(key)
     setTrail({ tab: activeTab, back: place(activeTab) < place(trail.tab) })
   }
+
   return (
     <section className="lab-report">
       <Tabs value={activeTab} onValueChange={setTab} data-back={trail.back || undefined} className="gap-0">
         <div className="lab-reports-wrap">
           <div className="lab-reports-bar">
             <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
-              {primaryTabs.map((key) => (
-                <TabsTrigger key={key} value={key}>
-                  <span>{tabLabels[key]}</span>
-                  <small>{t(tabNotes[key])}</small>
-                </TabsTrigger>
-              ))}
-              {otherTabs.includes(activeTab) && (
-                <TabsTrigger value={activeTab}>
-                  <span>{tabLabels[activeTab]}</span>
-                  <small>{t(tabNotes[activeTab])}</small>
-                </TabsTrigger>
-              )}
-              <TabInk active={activeTab} />
+              {primaryTabs.map((key) => {
+                const Icon = tabIcons[key]
+                return (
+                  <TabsTrigger key={key} value={key} title={t(tabNotes[key])}>
+                    <Icon aria-hidden="true" />
+                    <span>{tabLabels[key]}</span>
+                  </TabsTrigger>
+                )
+              })}
             </TabsList>
             {data && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className="lab-more"
-                    aria-label={t('report.moreAnalysis')}
-                    title={t('report.moreAnalysis')}
-                  >
-                    <Ellipsis />
+                  <button type="button" className="lab-more">
+                    <PanelsTopLeft />
+                    {t('report.moreAnalysis')}
+                    <ChevronDown className="lab-caret" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  {otherTabs.map((key) => (
-                    <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
-                      {tabLabels[key]}
-                    </DropdownMenuItem>
+                <DropdownMenuContent align="end" className="lab-menu lab-analysis-menu" collisionPadding={10}>
+                  {groups.map(({ title, views }, index) => (
+                    <React.Fragment key={title}>
+                      {index > 0 && <DropdownMenuSeparator />}
+                      <DropdownMenuLabel>{title}</DropdownMenuLabel>
+                      {views.map((key) => {
+                        const Icon = tabIcons[key]
+                        return (
+                          <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
+                            <Icon />
+                            <div className="flex flex-1 flex-wrap items-center justify-between gap-x-3">
+                              <b className="font-semibold">{tabLabels[key]}</b>
+                              <div className="text-xs text-muted-foreground">{t(tabNotes[key])}</div>
+                            </div>
+                            {activeTab === key && <Check />}
+                          </DropdownMenuItem>
+                        )
+                      })}
+                    </React.Fragment>
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -910,11 +948,12 @@ function ReportPanels({
       <React.Fragment key={replay.key}>
         <TabsContent value="overview" className="space-y-3">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
-            <Card className="lab-overview-card flex flex-col px-5 py-4">
+            <Card className={cn(primaryElement, 'lab-overview-card lab-score flex flex-col px-4 py-4 sm:px-5')}>
+              <span aria-hidden="true">
+                <ElementIcon element={primaryElement} className="lab-seal" />
+              </span>
               <div className="flex items-center gap-2">
-                <h2 className="lab-overview-title text-[1.0625rem] text-foreground">
-                  {t(stale ? 'cmd.lastDps' : 'cmd.avgDps')}
-                </h2>
+                <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.trend')}</h2>
                 <div className="ml-auto inline-flex items-baseline gap-1.5 text-xs text-muted-foreground">
                   <span>{t('report.totalDamage')}</span>
                   <b className="font-semibold text-foreground">
@@ -922,8 +961,15 @@ function ReportPanels({
                   </b>
                 </div>
               </div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <strong className="lab-overview-dps text-foreground">
+              <DpsAreaChart
+                best={b}
+                baseline={baseline}
+                element={primaryElement}
+                onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', null)}
+              />
+              <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 text-xs text-muted-foreground">
+                <span>{t(stale ? 'cmd.lastDps' : 'cmd.avgDps')}</span>
+                <strong className="text-base tabular-nums text-foreground">
                   <CountUp value={b.dps} ms={1000} />
                 </strong>
                 {diff !== null && (
@@ -957,23 +1003,11 @@ function ReportPanels({
                   {t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
                 </div>
               )}
-              <DpsAreaChart
-                best={b}
-                baseline={baseline}
-                element={primaryElement}
-                onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', null)}
-              />
             </Card>
 
-            <Card className="lab-overview-card flex flex-col px-5 py-4">
+            <Card className="lab-overview-card flex flex-col px-4 py-4 sm:px-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h2>
-                <span
-                  title={`${t('cmd.driverMode', { name: driver.meta.name })} · ${b.title}`}
-                  className="ml-auto max-w-[min(100%,24rem)] truncate text-xs text-muted-foreground"
-                >
-                  {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
-                </span>
               </div>
 
               {/* Team elemental share bar */}
@@ -992,100 +1026,106 @@ function ReportPanels({
                 })}
               </div>
 
-              <div className="mt-2.5 overflow-x-auto">
-                <div className="min-w-[20.625rem]">
-                  <div className="grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 border-b border-border/75 px-1.5 pb-1.5 text-[0.6875rem] font-medium text-muted-foreground">
-                    <span>{t('report.colChar')}</span>
-                    <span className="text-right">{t('report.fieldTime')}</span>
-                    <span>{t('report.share')}</span>
-                    <span className="text-right">{t('report.charDps')}</span>
-                  </div>
-                  <div className="mo-cascade divide-y divide-border/50">
-                    {ranked.map((c, i) => {
-                      const share = percentage(c.dps, b.dps)
-                      const baseChar = baselineCharMap.get(c.id)
-                      const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
-                      const isRowDriver = c.id === b.driver
-                      return (
-                        <div
-                          key={c.id}
-                          className={cn(
-                            c.meta.element,
-                            'grid grid-cols-[1.35fr_.65fr_1.55fr_.85fr] items-center gap-3.5 min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
-                          )}
-                        >
-                          <div className="flex min-w-0 items-center gap-2">
-                            <Avatar
-                              char={c.meta}
-                              className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs"
-                            />
-                            <div className="min-w-0 flex items-center gap-1.5">
-                              <ElementIcon element={c.meta.element} className="size-3.5" />
-                              <strong className="truncate font-semibold leading-snug text-foreground">
-                                {c.meta.name}
-                              </strong>
-                              {isRowDriver && (
-                                <span className="shrink-0 rounded bg-[var(--pastel)] px-1.5 py-0.5 text-[0.625rem] font-semibold leading-none text-[var(--chart-ink,var(--tone))]">
-                                  {t('card.driverBadge')}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <span className="text-right text-xs sm:text-[0.8125rem] text-muted-foreground">
-                            <b className="font-medium text-foreground/90">{c.field.toFixed(1)}s</b>
-                            {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
-                              <small className="block text-[0.625rem] text-muted-foreground">
-                                {c.field - baseChar.field > 0 ? '+' : ''}
-                                {(c.field - baseChar.field).toFixed(1)}s
-                              </small>
+              <div className="lab-shares mt-2.5">
+                <div className="lab-share-row lab-share-head border-b border-border/75 px-1.5 pb-1.5 text-[0.6875rem] font-medium text-muted-foreground">
+                  <span>{t('report.colChar')}</span>
+                  <span className="text-right">{t('report.fieldTime')}</span>
+                  <span>{t('report.share')}</span>
+                  <span className="text-right">{t('report.charDps')}</span>
+                </div>
+                <div className="mo-cascade divide-y divide-border/50">
+                  {ranked.map((c, i) => {
+                    const share = percentage(c.dps, b.dps)
+                    const baseChar = baselineCharMap.get(c.id)
+                    const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
+                    const isRowDriver = c.id === b.driver
+                    return (
+                      <div
+                        key={c.id}
+                        className={cn(
+                          c.meta.element,
+                          'lab-share-row min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
+                        )}
+                      >
+                        <div className="flex min-w-0 items-center gap-2">
+                          <Avatar char={c.meta} className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs" />
+                          <div className="min-w-0 flex items-center gap-1.5">
+                            <ElementIcon element={c.meta.element} className="size-3.5" />
+                            <strong className="truncate font-semibold leading-snug text-foreground">
+                              {c.meta.name}
+                            </strong>
+                            {isRowDriver && (
+                              <span className="shrink-0 rounded bg-[var(--pastel)] px-1.5 py-0.5 text-[0.625rem] font-semibold leading-none text-[var(--chart-ink,var(--tone))]">
+                                {t('card.driverBadge')}
+                              </span>
                             )}
-                          </span>
-                          <div className="flex items-center gap-2.5">
-                            <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
-                              <i className="lab-share-fill block h-full" style={{ ...nth(i + 2), width: share }} />
-                            </div>
-                            <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
-                              {share}
-                            </b>
                           </div>
-                          <strong className="text-right font-bold leading-tight text-foreground">
-                            <CountUp value={c.dps} ms={900} />
-                            {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
-                              <small
-                                className={cn(
-                                  'block text-[0.625rem] font-semibold',
-                                  charDiff < 0 ? 'text-[var(--danger)]' : 'text-[var(--positive)]',
-                                )}
-                              >
-                                {charDiff > 0 ? '+' : ''}
-                                {(charDiff * 100).toFixed(1)}%
-                              </small>
-                            )}
-                          </strong>
                         </div>
-                      )
-                    })}
-                  </div>
+                        <span className="text-right text-xs sm:text-[0.8125rem] text-muted-foreground">
+                          <b className="font-medium text-foreground/90">{c.field.toFixed(1)}s</b>
+                          {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
+                            <small className="block text-[0.625rem] text-muted-foreground">
+                              {c.field - baseChar.field > 0 ? '+' : ''}
+                              {(c.field - baseChar.field).toFixed(1)}s
+                            </small>
+                          )}
+                        </span>
+                        <div className="flex items-center gap-2.5">
+                          <span className="sr-only">{t('report.share')}</span>
+                          <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
+                            <i className="lab-share-fill block h-full" style={{ ...nth(i + 2), width: share }} />
+                          </div>
+                          <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
+                            {share}
+                          </b>
+                        </div>
+                        <strong className="text-right font-bold leading-tight text-foreground">
+                          <CountUp value={c.dps} ms={900} />
+                          {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
+                            <small
+                              className={cn(
+                                'block text-[0.625rem] font-semibold',
+                                charDiff < 0 ? 'text-[var(--danger)]' : 'text-[var(--positive)]',
+                              )}
+                            >
+                              {charDiff > 0 ? '+' : ''}
+                              {(charDiff * 100).toFixed(1)}%
+                            </small>
+                          )}
+                        </strong>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             </Card>
           </div>
-          <div className="space-y-1.5">
-            <SearchNoteBanner data={data} />
-            {(comparison || focus || warns.length > 0) && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-1 text-xs text-muted-foreground">
-                {(comparison || focus) && (
-                  <span>
-                    {comparison}
-                    {focus}
-                  </span>
-                )}
-                {warns.length > 0 && (
-                  <span>{t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}</span>
-                )}
-              </div>
-            )}
-          </div>
+          <details className="lab-fold">
+            <summary>
+              <GanttChart />
+              {t('report.rotationDetails')}
+              <ChevronDown className="lab-caret" />
+            </summary>
+            <div className="space-y-1.5">
+              <p className="text-sm font-medium">
+                {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
+              </p>
+              <SearchNoteBanner data={data} />
+              {(comparison || focus || warns.length > 0) && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-1 text-xs text-muted-foreground">
+                  {(comparison || focus) && (
+                    <span>
+                      {comparison}
+                      {focus}
+                    </span>
+                  )}
+                  {warns.length > 0 && (
+                    <span>{t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}</span>
+                  )}
+                </div>
+              )}
+            </div>
+          </details>
         </TabsContent>
         <TabsContent
           value="timeline"
