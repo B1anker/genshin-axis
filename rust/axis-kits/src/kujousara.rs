@@ -63,7 +63,7 @@ impl CharacterKit for KujouSaraKit {
     as_any!();
     fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {
         if s.chars[i].cons >= 6 {
-            s.events.subscribe_special_contrib(
+            s.events.special_contrib.subscribe(
                 "sara-c6-lunarcharged",
                 Rc::new(|s, _, ae| {
                     if ae.info.attack_tag == tag::REACTION_LUNAR_CHARGE && on(s, ae.info.actor_index, C6_KEY) {

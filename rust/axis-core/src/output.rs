@@ -357,10 +357,6 @@ impl BatchAccum {
         }
     }
 
-    pub fn add(&mut self, sim: &Sim, stats: &IterStats) {
-        self.add_iter(sim.f, sim.total_damage, stats);
-    }
-
     pub fn add_iter(&mut self, frames: i32, total_damage: f64, stats: &IterStats) {
         let i = self.iterations;
         let duration = frames as f64;
@@ -517,9 +513,6 @@ impl BatchAccum {
             .seeded_dps
             .iter()
             .map(|(seed, dps)| {
-                let mut sorted: Vec<(u64, f64)> = self.seeded_dps.clone();
-                sorted.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
-                let _ = sorted;
                 json!({"seed": seed.to_string(), "dps": dps})
             })
             .collect();

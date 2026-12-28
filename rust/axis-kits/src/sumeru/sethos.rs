@@ -85,7 +85,7 @@ fn refund_reaction(sim: &mut Sim, idx: usize, actor: usize, abil: &str, source_f
     c2_stack(sim, idx, C2_KEYS[1]);
 }
 
-fn subscribe_refund(sim: &mut Sim, idx: usize, ev: usize) {
+fn subscribe_refund(sim: &mut Sim, idx: usize, ev: EventKind) {
     sim.subscribe(ev, "sethos-e-refund", move |sim, event| {
         let (actor, abil, sf) = match event {
             Event::Overload {

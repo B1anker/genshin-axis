@@ -186,7 +186,7 @@ impl CharacterKit for FreminetKit {
         }
         if sim.chars[idx].cons >= 4 {
             for event in [EV_FROZEN, EV_SUPERCONDUCT] {
-                sim.subscribe(event, &format!("freminet-c4-{event}"), move |sim, ev| {
+                sim.subscribe(event, &format!("freminet-c4-{event:?}"), move |sim, ev| {
                     let actor = match ev {
                         Event::Frozen { actor, .. } | Event::Superconduct { actor, .. } => *actor,
                         _ => return,

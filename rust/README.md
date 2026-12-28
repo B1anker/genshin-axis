@@ -154,7 +154,7 @@ the recordings, such as C4 refunds and Nascent Gleam.
 | `axis-gcsl` | Config lexer/parser and the synchronous `gcsl` interpreter (host trait) |
 | `axis-data` | `build.rs` static tables from `data/` (`gen_catalog.py`, `gen_monsters.py`) + checked-in talent multipliers and common plunge sets |
 | `axis-core` | Frame loop, tasks/events/modifiers, damage, reactions, hitlag/ICD, energy, stats, UI log streams and trace output |
-| `axis-kits` | All 136 catalog characters, 255 weapons and 57 artifact sets, plus shared `run_mode` / multi-threaded `run_batch` API. `roster.rs` has one row per non-Traveler character: burst energy, attack hits, C3/C5 talents, and kit constructor |
+| `axis-kits` | All 136 catalog characters, 255 weapons and 57 artifact sets, plus the `api` module both front ends run: `run(Mode, config, seed)`, multi-threaded for batches, and `simulate` for one seed. `roster.rs` has one row per non-Traveler character: burst energy, attack hits, C3/C5 talents, and kit constructor |
 | `axis-cli` | `axis-rust` binary: `version`, `panel`, `batch`, `sample`, `replay` |
 | `axis-wasm` | Dependency-free WASM ABI (`axis_alloc`, `axis_free`, `axis_run`, result buffer accessors) |
 
@@ -163,6 +163,29 @@ read/write via character indices and `kit_vars`), tasks ordered deterministicall
 by `(frame, sequence)`, typed modifier structs, pure-Rust `fma_f64` rounding
 parity across native and `wasm32-unknown-unknown`, and bit-exact deterministic
 PRNG seeding per iteration.
+
+### Where code goes
+
+`axis-core` holds the rules every team shares and never names a character or
+weapon. `axis-kits/tests/architecture.rs` fails when it does. `Sim` is defined in
+`axis-core/src/sim/mod.rs`, and each sibling file adds one part of its behavior
+(`actions`, `modifiers`, `cooldowns`, `shields`, `health`, ...).
+
+A kit that needs more than the shared rules has these ways in:
+
+| To do this | Use |
+|---|---|
+| React to something that happened | `sim.on(EV_..., key, hook)`. Events are declared once, in `events.rs` |
+| Change an attack before its damage is calculated | `subscribe_apply_attack`, `subscribe_enemy_hit` or `subscribe_special_contrib` |
+| Do more than add stats with a modifier (flat damage, trace details) | `set_mod_hooks` with `ModHooks` |
+| Bend a rule for this character (cooldowns, readiness, swaps, burst panel) | A `CharacterKit` method. Its default is the shared rule |
+
+`CharacterKit` methods are skipped while the same character's kit is executing an
+action, because the kit is borrowed. State that must stay readable then belongs
+on `Char`, as `on_snapshot` does.
+
+To add a character, write the module, then add its row in `roster.rs` and its
+start delay in `start_delay.rs`.
 
 ## Commands
 

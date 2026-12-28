@@ -1,5 +1,6 @@
 use std::collections::VecDeque;
 
+use axis_core::trace::BurstState;
 use crate::kit::*;
 use axis_data::talents::skirk as t;
 
@@ -409,6 +410,12 @@ impl SkirkKit {
 }
 
 impl CharacterKit for SkirkKit {
+    fn trace_burst(&self, s: &Sim, i: usize, burst: &mut BurstState) {
+        burst.value = s.var(i, SS);
+        burst.max = 100.0;
+        (burst.need, burst.mode) = if on(s, i, FLASH) { (0.0, "flash") } else { (50.0, "subtlety") };
+    }
+
     as_any!();
 
     fn init(&mut self, s: &mut Sim, i: usize) -> Result<(), String> {

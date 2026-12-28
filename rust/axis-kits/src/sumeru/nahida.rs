@@ -173,7 +173,7 @@ fn subscribe_reactions(sim: &mut Sim, idx: usize) {
         }
         _ => {}
     };
-    let sub = |sim: &mut Sim, ev: usize, key: &str| {
+    let sub = |sim: &mut Sim, ev: EventKind, key: &str| {
         let h = hook.clone();
         sim.subscribe(ev, key, move |sim, e| h(sim, e));
     };
@@ -230,7 +230,7 @@ const C6: &str = "nahida-c6";
 const C6_ICD: &str = "nahida-c6-icd";
 
 fn c2(sim: &mut Sim) {
-    sim.events.subscribe_enemy_hit(
+    sim.events.enemy_hit.subscribe(
         "nahida-c2-reaction-dmg-buff",
         Rc::new(|s, e, ae| {
             let tags = [tag::BURNING_DAMAGE, tag::BLOOM, tag::HYPERBLOOM, tag::BURGEON, tag::BOUNTIFUL_CORE];

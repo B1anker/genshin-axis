@@ -191,7 +191,7 @@ fn bolt(sim: &Sim, idx: usize, stellar: bool, c6: bool) -> AttackInfo {
 }
 
 fn c2_init(sim: &mut Sim, idx: usize) {
-    sim.events.subscribe_enemy_hit(
+    sim.events.enemy_hit.subscribe(
         "cyno-c2-revelation",
         Rc::new(move |s, _, ae| {
             let a = ae.info.actor_index;

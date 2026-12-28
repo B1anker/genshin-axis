@@ -436,18 +436,11 @@ impl Sim {
                         phase = self.advance_frames(1, Phase::ActionReadyCheck)?;
                         continue;
                     }
-                    // Go run.go: swapping away from Anastasya while the target carries her
-                    // doom-ready status first casts her skill to unseal that ally.
-                    if q.action == Action::Swap && self.chars[active].key == "anastasya"
-                        && self.chars[active].hp_ratio > 0.0 && self.mod_duration(actor, "anastasya-doom-ready") > 0
-                    {
-                        let mut params = HashMap::new();
-                        params.insert("unseal".to_string(), actor as i32 + 1);
-                        let cast = EvalAction {
-                            char_key: self.chars[active].key.clone(),
-                            action: Action::Skill,
-                            params,
-                        };
+                    let before = (q.action == Action::Swap)
+                        .then(|| self.chars[active].kit.as_ref()?.action_before_swap(self, active, actor))
+                        .flatten();
+                    if let Some((action, params)) = before {
+                        let cast = EvalAction { char_key: self.chars[active].key.clone(), action, params };
                         self.queue.insert(0, cast);
                         continue;
                     }
