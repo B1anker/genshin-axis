@@ -19,16 +19,22 @@
 
 ## 安装
 
-需要 Python 3.9 或更新版本，已在 macOS 的 3.9 和 Linux 的 3.13 上跑过。依赖装在 `.engine/ocr`，命令会自动使用这里的 Python，也可以用环境变量 `PYTHON` 另行指定。
+录像识别依赖（`rapidocr-onnxruntime`、`onnxruntime` 等）支持 **Python 3.9–3.13（推荐 3.12；暂不支持 3.14+/3.15）**，统一装在 `.engine/ocr`。直接运行一键安装脚本即可：
 
 ```sh
-python3 -m venv .engine/ocr
+bun run setup:ocr
+```
+
+脚本会优先使用 `uv`（若已安装）自动准备独立的 Python 3.12 虚拟环境，否则自动在常见路径中查找兼容的 Python 3.9–3.13 并安装依赖；若已有 `.engine/ocr` 使用了不兼容的 Python 版本会自动重建。macOS、Linux 和 Windows 下都会自动识别 `.engine/ocr` 内的 Python，也可以用环境变量 `PYTHON` 覆盖。
+
+如需手动安装，请确认所用的 `python` 版本在 3.9–3.13 之间：
+
+```sh
+python3.12 -m venv .engine/ocr
 .engine/ocr/bin/pip install -r scripts/recording/requirements.txt
 ```
 
 macOS 上可能出现 `Class AVFFrameReceiver is implemented in both …` 警告。两个依赖各带一份 FFmpeg 的屏幕采集组件，这里只读文件，用不到它，可以忽略。
-
-Windows 下 Python 位于 `.engine\ocr\Scripts\python.exe`，需要用 `PYTHON` 指定。
 
 ## 使用
 

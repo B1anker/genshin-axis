@@ -9,6 +9,7 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
     "setup": "bun run build:wasm && bun run build",
+    "setup:ocr": "bun scripts/setup-ocr.ts",
     "build:rust": "bun scripts/build-rust.ts",
     "build:rust:wasm": "bun scripts/build-rust.ts --require-wasm",
     "build:wasm": "bun scripts/build-rust.ts --require-wasm",

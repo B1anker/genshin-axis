@@ -65,7 +65,7 @@ bun start
 
 运行 `bun run build:rust` 后用 `bun run validate:field` 检查 Rust 与实机逐击记录（默认写入 `.engine/validation/field/`，也可用 `--out <目录>` 单独保存）。[12 月 24 日三段原轴](examples/validation/field/dec24/README.md)共 1,087 笔记录。CI 拦截输入漂移和新增退步，`--strict` 还会在已知差异未解决时失败。见[验收范围、首个偏差与达妮卡的独立实验](examples/validation/field/README.md)。
 
-有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4` 读出每一击的时间、角色和伤害，并与画面上每名角色的累计伤害核对，同时列出每名角色的站场时间和战技、爆发的施放时间。加上 `--team 配装文件`（计算器导出的 `axis-team.txt`，或全角色的面板文本）还能推算每次普攻和重击，以及每一击来自哪个技能。需要另装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
+有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4` 读出每一击的时间、角色和伤害，并与画面上每名角色的累计伤害核对，同时列出每名角色的站场时间和战技、爆发的施放时间。加上 `--team 配装文件`（计算器导出的 `axis-team.txt`，或全角色的面板文本）还能推算每次普攻和重击，以及每一击来自哪个技能。首次使用前运行 `bun run setup:ocr` 一键安装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
 
 没有左侧木桩战报的普通 16:9 键鼠实战/深渊录像，可用 `bun run read:combat 录像.mp4 --team 配装文件` 直接识别画面飘字与 HUD 施放（默认自动启用 OBS 9 键悬浮窗融合或内置 HUD v3 时空模型，也可用 `--hud-mode rules` 回退旧规则）并回放核对 Rust 引擎，详见[无战报实战识别与核验](docs/recording-combat.md)。
 
