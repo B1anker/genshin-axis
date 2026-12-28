@@ -90,6 +90,7 @@ export const zhCN = {
   // Team cards
   'card.sectionAria': '四人配装与初始面板',
   'card.noSet': '无套装',
+  'card.more': '{name}的更多操作',
   'card.configAria': '配置{name}',
   'card.consShort': '{cons}命',
   'card.driverBadge': '站场',
@@ -114,7 +115,9 @@ export const zhCN = {
   // Command bar & simulation
   'cmd.consoleAria': '模拟与战斗设置',
   'cmd.headline': '找出这队伤害最高的循环',
-  'cmd.lead': '点角色改配装或换人，再开始模拟。每套出手顺序打 {count} 场取平均，留下最高的一套。',
+  'cmd.lead': '点角色调整配装，或换人后再模拟。',
+  'cmd.overview': '查看总览',
+  'cmd.staleHint': '队伍或战斗设置已改动，重新模拟即可更新结果。',
   'cmd.compareLead': '改动只影响 B，退出后保留当前队伍。',
   'cmd.compareUnchanged': 'B 和 A 相同。先点角色卡改配装或换人，再模拟对比。',
   'cmd.battleSettings': '战斗设置',
@@ -199,6 +202,7 @@ export const zhCN = {
 
   // Report view
   'report.chartAria': '逐秒平均伤害，峰值 {max}',
+  'report.trend': '伤害走势',
   'report.chartHeader': '逐秒平均伤害 · 峰值 {max}',
   'report.currentLegend': '当前',
   'report.baselineLegend': '原方案 A',
@@ -306,6 +310,11 @@ export const zhCN = {
 
   // Report remaining
   'report.tabsAria': '模拟结果',
+  'report.rotationDetails': '排轴详情',
+  'report.replayGroup': '战斗回放',
+  'report.resultsGroup': '多场统计',
+  'report.upgradeOptions': '自选武器与模拟设置',
+  'report.compareDetails': '出招、反应与伤害曲线',
   'report.moreAnalysis': '更多分析',
   'report.snapshotNote':
     '这里按入选手法的起手角色计算。上方角色卡按队伍首位在前台计算。命中时的动态加成可在逐击详情中查看。',

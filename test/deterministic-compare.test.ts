@@ -309,7 +309,7 @@ test('default search and evaluateScript are reproducible without firstSeed, and 
       }),
     )
   const start = editor('unchanged')
-  assert.match(start, /原方案 A/)
+  assert.match(start, /<details class="lab-fold"><summary>原方案 A[\s\S]*DPS[\s\S]*<\/details>[\s\S]*修改方案 B/)
   assert.match(start, /方案 B · 当前队伍/)
   assert.match(start, /修改方案 B 中雷电将军的配装/)
   assert.match(start, /替换方案 B 中的行秋/)
