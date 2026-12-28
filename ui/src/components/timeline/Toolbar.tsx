@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ChevronLeft, ChevronRight, Crosshair, MousePointer } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Crosshair, MousePointer, Pause, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -10,6 +10,7 @@ import { fmt } from '@shared/format.ts'
 import { HintTooltip } from './HintTooltip'
 import { LegendPopover } from './Legend'
 import { clock } from './format'
+import { SPEEDS } from './playback'
 import { MIN_SPAN_FRAMES, defaultWindow } from './viewport'
 import '@/lib/locales/analysis'
 
@@ -25,6 +26,10 @@ export function TimelineToolbar({
   skippedBurst,
   hoverFollow,
   showSeals,
+  playing,
+  speed,
+  onTogglePlay,
+  onSpeed,
   onZoom,
   onPan,
   onInspectFrame,
@@ -44,6 +49,10 @@ export function TimelineToolbar({
   skippedBurst: { frame: number; name: string } | null
   hoverFollow: boolean
   showSeals: boolean
+  playing: boolean
+  speed: number
+  onTogglePlay: () => void
+  onSpeed: (speed: number) => void
   onZoom: (span: number) => void
   onPan: (direction: number) => void
   onInspectFrame: (frame: number) => void
@@ -133,6 +142,26 @@ export function TimelineToolbar({
       </div>
 
       <span className="hidden h-4 w-px bg-border sm:inline-block" />
+
+      <div className="flex items-center gap-1">
+        <HintTooltip content={t(playing ? 'timeline.pauseTip' : 'timeline.playTip')}>
+          <Button size="xs" onClick={onTogglePlay} className="h-7 min-w-[4.25rem] px-2 text-xs">
+            {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+            {t(playing ? 'timeline.pause' : 'timeline.play')}
+          </Button>
+        </HintTooltip>
+        <HintTooltip content={t('timeline.speedTip')}>
+          <Button
+            variant="outline"
+            size="xs"
+            aria-label={t('timeline.speedAria', { speed })}
+            onClick={() => onSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
+            className="h-7 w-11 bg-card px-0 text-xs tabular-nums"
+          >
+            {speed}×
+          </Button>
+        </HintTooltip>
+      </div>
 
       {/* Integrated Frame Scrubber */}
       <div className="flex min-w-[12.5rem] flex-1 items-center gap-1.5">
