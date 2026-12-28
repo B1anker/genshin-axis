@@ -151,7 +151,9 @@ export function useSimulation(options: Options) {
     const payload = baselineRotation ? { ...target, baselineRotation } : target
     const result = await only((signal) =>
       client.simulate(payload, signal, (ev) => {
-        if (!signal.aborted) setProgress(ev)
+        if (signal.aborted) return
+        // Events can share a render, so every measured rotation is collected here.
+        setProgress((prev) => ({ ...ev, trials: ev.trial ? [...(prev?.trials ?? []), ev.trial] : prev?.trials }))
       }),
     )
     if (!result) return

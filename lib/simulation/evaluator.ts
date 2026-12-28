@@ -8,6 +8,8 @@ export type SearchProgress = {
   total: number
   bestDps: number | null
   elapsedMs: number
+  /** The rotation that was just measured, if this event reports one. */
+  trial?: { driver: string; dps: number }
 }
 
 type EvaluatorOptions = {
@@ -37,8 +39,8 @@ export function createEvaluator(options: EvaluatorOptions) {
   const failed: { driver: string; title: string; error: string }[] = []
   let bestDps: number | null = null
 
-  function emit(stage: string, label: string, done: number, total: number) {
-    onProgress?.({ stage, label, done, total, bestDps, elapsedMs: Date.now() - started })
+  function emit(stage: string, label: string, done: number, total: number, trial?: SearchProgress['trial']) {
+    onProgress?.({ stage, label, done, total, bestDps, elapsedMs: Date.now() - started, ...(trial ? { trial } : {}) })
   }
 
   /** Queue the scripts that were never proposed before and return them. */
@@ -70,16 +72,18 @@ export function createEvaluator(options: EvaluatorOptions) {
       while (queue.length) {
         signal?.throwIfAborted()
         const candidate = queue.shift()
+        let trial: SearchProgress['trial']
         try {
           const result = await measure(run, candidate)
           ranked.push(result)
+          trial = { driver: result.driver, dps: result.dps }
           if (bestDps === null || result.dps > bestDps) bestDps = result.dps
         } catch (e) {
           if (signal?.aborted) throw signal.reason
           failed.push({ driver: candidate.driver, title: candidate.title, error: e.message })
         } finally {
           done++
-          emit(stage, label, done, total)
+          emit(stage, label, done, total, trial)
         }
       }
     }

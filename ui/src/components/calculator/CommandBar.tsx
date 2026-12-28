@@ -3,6 +3,7 @@ import { ArrowDown, Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
+import { stageHint, stageLabel } from '@/lib/progress'
 import type { comparisonPhase } from '@/lib/results'
 import '@/lib/locales/compare'
 import { cn } from '@/lib/utils'
@@ -11,7 +12,6 @@ import { enablesStellarConduct } from '@shared/team/mechanics.ts'
 import type { TeamState } from '@shared/team/settings.ts'
 import { EndComparisonButton } from './CompareBar'
 import { DpsAreaChart, dominantDamageElement } from './ReportView'
-import { SimulationProgress } from './SimulationStatus'
 import { StudioArt } from './StudioArt'
 
 function DpsDiff({ diff }: { diff: number }) {
@@ -39,7 +39,7 @@ export function CommandBar({
   onCancel,
 }: {
   state: TeamState
-  simulation: Pick<Simulation, 'result' | 'members' | 'status' | 'isStale' | 'retesting' | 'progress'>
+  simulation: Pick<Simulation, 'result' | 'members' | 'status' | 'progress' | 'isStale' | 'retesting'>
   /** Element of the first member, which colours the panel. */
   leadElement: string
   phase: ReturnType<typeof comparisonPhase>
@@ -53,7 +53,8 @@ export function CommandBar({
   onCancel: () => void
 }) {
   const t = useT()
-  const { result, members, status, isStale } = simulation
+  const { result, members, status, progress, isStale } = simulation
+  const running = status === 'running'
   const conditions = [
     ['', t('cmd.target1'), t('cmd.target2'), t('cmd.target3')][state.enemy.count] +
       (state.enemy.count > 1 ? t('cmd.spacing', { spacing: state.enemy.spacing ?? 1.5 }) : ''),
@@ -69,50 +70,74 @@ export function CommandBar({
         : t('cmd.autoMode'),
   ]
   const element = useMemo(() => (result ? dominantDamageElement(result.best, members) : ''), [result, members])
-  const dps = useCountUp(result?.best.dps ?? 0)
+  // While running, the figure is the best rotation found so far and climbs from zero.
+  const figure: number | null = (running ? progress?.bestDps : result?.best.dps) ?? null
+  const dps = useCountUp(figure)
   const hasBaseline = phase != null
   const unchanged = phase === 'unchanged'
   const optimized = hasBaseline && result?.fixed && !result.fixed.sameAsBest
   return (
-    <section
-      className={cn('lab-console', leadElement, status === 'running' && 'is-running')}
-      aria-label={t('cmd.consoleAria')}
-    >
-      <StudioArt element={leadElement} quiet running={status === 'running'} />
+    <section className={cn('lab-console', leadElement, running && 'is-running')} aria-label={t('cmd.consoleAria')}>
+      <StudioArt element={leadElement} quiet running={running} />
+      {/* Both texts share one place, so the panel keeps its height when they swap. */}
       <div className="lab-console-intro">
-        <div className="lab-console-heading">
-          <p className="lab-headline">{t(hasBaseline ? 'compare.editB' : 'cmd.headline')}</p>
-          {hasBaseline && (
-            <EndComparisonButton disabled={status === 'running' || simulation.retesting} onClick={onEndComparison} />
-          )}
-        </div>
-        {status !== 'running' && (
+        <div className={cn(running && 'is-away')}>
+          <div className="lab-console-heading">
+            <p className="lab-headline">{t(hasBaseline ? 'compare.editB' : 'cmd.headline')}</p>
+            {hasBaseline && (
+              <EndComparisonButton disabled={running || simulation.retesting} onClick={onEndComparison} />
+            )}
+          </div>
           <p className="lab-lead">
             {hasBaseline
               ? t(unchanged ? 'cmd.compareUnchanged' : 'cmd.compareLead')
               : t(isStale ? 'cmd.staleHint' : 'cmd.lead')}
           </p>
-        )}
+        </div>
+        <div className={cn(!running && 'is-away')} aria-live="polite">
+          {running && (
+            <div key={progress?.stage} className="lab-now">
+              <p className="lab-headline">{stageLabel(progress, t)}</p>
+              <p className="lab-lead">{stageHint(progress, t)}</p>
+            </div>
+          )}
+        </div>
       </div>
-      {status === 'running' && !hasBaseline ? (
-        <SimulationProgress progress={simulation.progress} iterations={state.iterations} duration={state.duration} />
-      ) : (
-        <button type="button" className="lab-dps" disabled={!result} title={t('cmd.viewContrib')} onClick={onReport}>
-          <span className="lab-dps-label">
-            {t(isStale ? 'cmd.lastDps' : optimized ? 'cmd.optimizedDps' : 'cmd.avgDps')}
-            {result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
-            {result && (
-              <span className="lab-view-result">
-                {t('cmd.overview')} <ArrowDown />
-              </span>
+      <button
+        type="button"
+        className="lab-dps"
+        disabled={!result || running}
+        title={t('cmd.viewContrib')}
+        onClick={onReport}
+      >
+        <span className="lab-dps-label">
+          {t(running ? 'cmd.bestSoFar' : isStale ? 'cmd.lastDps' : optimized ? 'cmd.optimizedDps' : 'cmd.avgDps')}
+          {!running && result && baselineDps > 0 && <DpsDiff diff={result.best.dps / baselineDps - 1} />}
+          {!running && result && (
+            <span className="lab-view-result">
+              {t('cmd.overview')} <ArrowDown />
+            </span>
+          )}
+        </span>
+        {/* Remounted by each new best, which replays its flash. */}
+        <strong key={running ? figure : 'result'} className={cn(figure == null && 'is-empty')}>
+          {figure == null ? '—' : fmt(dps)}
+        </strong>
+        {!running && result && <DpsAreaChart best={result.best} element={element} compact />}
+        {/* Takes the chart's place at the same height, so nothing below it moves. */}
+        {(running || !result) && (
+          <span className="lab-step">
+            {running && (
+              <>
+                {progress?.total > 0 && `${progress.done} / ${progress.total} · `}
+                {((progress?.elapsedMs ?? 0) / 1000).toFixed(1)}s
+              </>
             )}
           </span>
-          <strong className={cn(!result && 'is-empty')}>{result ? fmt(dps) : '—'}</strong>
-          {result && <DpsAreaChart best={result.best} element={element} compact />}
-        </button>
-      )}
+        )}
+      </button>
       <div className="lab-run">
-        {status === 'running' ? (
+        {running ? (
           <button type="button" className="lab-start" onClick={onCancel}>
             <i aria-hidden="true">
               <Square />

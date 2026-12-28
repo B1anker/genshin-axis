@@ -124,9 +124,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-dps-diff.is-up { color: #0f5a40; background: #b9efd2; }
 .lab-dps-diff.is-down { color: #862415; background: #ffd0c5; }
 .lab-spark { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; }
-.lab-console .lab-progress { margin-block: auto; }
-.lab-console .lab-progress [role=progressbar] { background: var(--stage-tint); height: 0.5rem; }
-.lab-console .lab-progress [role=progressbar] > div { background: linear-gradient(to right, var(--art-dark), var(--art), var(--art-light)); }
+.is-running .lab-dps strong:not(.is-empty) { animation: lab-flash 900ms ease-out; }
+.lab-step { display: flex; align-items: center; height: 2.25rem; margin-top: 0.5rem; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--stage-ink-soft); }
 .lab-run { display: grid; gap: 0.75rem; }
 /* A capsule with a ringed icon at its head, after the game's own confirm button. */
 .lab-start {
@@ -198,6 +197,69 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-conditions:hover { background: color-mix(in srgb, var(--art) 24%, var(--stage-paper)); }
 .lab-conditions svg { width: 1rem; height: 1rem; }
 .lab-conditions span { text-align: right; color: var(--stage-ink-soft); font-size: 0.75rem; text-wrap: balance; }
+
+/* Running: ink floods the panel from its button, then the panel opens across the party. It folds back the other way. */
+.lab-console-intro { display: grid; }
+.lab-console-intro > * { grid-area: 1 / 1; }
+.lab-console-intro > .is-away { visibility: hidden; }
+.lab-now { animation: lab-now 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* Not on the panel itself: its art keeps the colours it is first drawn with. */
+.lab-stage.is-covered .lab-console > :not(.studio-art), .lab-theatre {
+  --stage-paper: #10141f;
+  --stage-tint: #232a3b;
+  --stage-ink: #f3f6fc;
+  --stage-ink-soft: #a9b3c7;
+  color: var(--stage-ink);
+}
+.lab-stage.is-covered .lab-lead { color: #c6cede; }
+.lab-console > * { transition: color 260ms; }
+.lab-console::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #10141f;
+  clip-path: circle(0 at 50% calc(100% - 7.5rem));
+  transition: clip-path 340ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+.is-covered .lab-console::after { clip-path: circle(150% at 50% calc(100% - 7.5rem)); transition: clip-path 520ms cubic-bezier(0.3, 0, 0.2, 1); }
+.lab-stage > .lab-team, .lab-theatre { grid-column: 1; grid-row: 1; }
+.lab-stage > .lab-team { position: relative; z-index: 0; }
+/* Its near edge is tucked under the control panel, so no seam shows between them. */
+.lab-theatre { position: relative; z-index: 1; margin-right: -4px; pointer-events: none; }
+.lab-stage > .lab-console { z-index: 2; }
+/* Nothing of the party needs painting once it is covered. */
+.is-covered .lab-team { visibility: hidden; transition: visibility 0s 1.3s; }
+.lab-theatre > * {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(calc(100% + 16rem) 0, 100% 0, 100% 100%, 100% 100%);
+  transition: clip-path 620ms calc(var(--n, 0) * 55ms) cubic-bezier(0.7, 0, 0.3, 1);
+}
+/* The members' colours lead the edge, the first one furthest ahead. */
+.lab-theatre > i { background: linear-gradient(270deg, var(--art-dark), var(--art)); }
+.is-covered .lab-theatre > * {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, -16rem 100%);
+  transition: clip-path 760ms calc(180ms + var(--n, 4) * 70ms) cubic-bezier(0.7, 0, 0.2, 1);
+}
+.lab-theatre-room { background: #10141f; }
+.lab-theatre-view { position: relative; height: 100%; background: radial-gradient(circle, #5b8cff40, #5b8cff14 14rem, #5b8cff00 27rem); }
+.lab-theatre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Fades the drawing out towards the controls. */
+.lab-theatre-view::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 5rem; background: linear-gradient(270deg, #10141f, #10141f00); }
+.lab-theatre strong {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-figure);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 5.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.lab-theatre strong small { align-self: center; margin: 0.9rem 0 0 0.1em; font-size: 0.36em; color: var(--stage-ink-soft); }
 
 /* Party banners. The colour layer leans; the controls above it stay upright. */
 .lab-team {
@@ -372,6 +434,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 @keyframes lab-sheet { from { translate: 0 2.5rem; } }
 @keyframes lab-rise { from { opacity: 0; translate: 0 0.625rem; } }
 @keyframes lab-fill { from { scale: 0 1; } }
+@keyframes lab-now { from { opacity: 0; translate: -1.25rem 0; } }
+@keyframes lab-flash { from { color: var(--art); text-shadow: 0 0 1.75rem var(--art-light); } }
 /* Report panels settle in when a tab opens, and their bars grow from the left. */
 .lab-tab-body > [data-slot=tabs-content]:not(.lab-timeline) { animation: lab-rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
 .lab-share-fill { transform-origin: 0 50%; animation: lab-fill 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
@@ -387,17 +451,12 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   transform: translateX(-115%);
 }
 .lab-member:has(.lab-profile:is(:hover, :focus-visible)) .lab-band::after { animation: lab-sweep 760ms ease-out; }
-.lab-stage:has(.is-running) .lab-vision { animation: lab-pulse 1.55s ease-out infinite; }
-.lab-stage:has(.is-running) .lab-member:nth-child(2) .lab-vision { animation-delay: 130ms; }
-.lab-stage:has(.is-running) .lab-member:nth-child(3) .lab-vision { animation-delay: 260ms; }
-.lab-stage:has(.is-running) .lab-member:nth-child(4) .lab-vision { animation-delay: 390ms; }
 .lab-damage-graph { animation: lab-trace 680ms cubic-bezier(.22,.7,.23,1) backwards; }
 .lab-stats, .lab-team-options:not([hidden]), .lab-mechanics, .lab-fold[open] > :not(summary) { animation: lab-rise 240ms ease-out; }
 .lab-caret { transition: rotate 200ms; }
 [aria-expanded=true] > .lab-caret, details[open] > summary > .lab-caret { rotate: 180deg; }
 @keyframes lab-trace { from { clip-path: inset(-10% 100% -10% -1%); } to { clip-path: inset(-10% -1%); } }
 @keyframes lab-sweep { to { transform: translateX(115%); } }
-@keyframes lab-pulse { from { box-shadow: 0 0 0 0 var(--art-light); } 72%, to { box-shadow: 0 0 0 0.9rem transparent; } }
 @media (prefers-reduced-motion: reduce) {
   .lab-page *, .lab-page *::before, .lab-page *::after, .lab-menu {
     animation: none !important;
@@ -644,11 +703,20 @@ button.lab-roster-slot[aria-pressed=true] { box-shadow: inset 0.25rem 0 var(--ar
 
 @media (max-width: 1180px) {
   .lab-stage { grid-template-columns: minmax(0, 1fr); }
+  .lab-stage > .lab-team, .lab-theatre { grid-column: 1; grid-row: 2; }
+  /* The panel sits above the party here, so it opens downwards. */
+  .lab-theatre { margin: -4px 0 0; }
+  .lab-theatre-view::after { inset: 0 0 auto; width: auto; height: 1.5rem; background: linear-gradient(#10141f, #10141f00); }
+  .lab-theatre > * { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  .is-covered .lab-theatre > * { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% + 6rem)); }
   .lab-console { grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); gap: 1rem 2rem; padding: 1.5rem var(--lab-gutter); }
   .lab-console-intro { grid-column: 1 / -1; }
   .lab-dps { margin-top: 0; }
   .lab-run { align-self: end; }
   .lab-spark { display: none; }
+  /* With no chart to stand in for, the count sits beside the figure. */
+  .lab-dps { position: relative; }
+  .lab-step { position: absolute; right: 0; bottom: 0.375rem; height: auto; margin: 0; }
   .lab-team { --art-height: clamp(11rem, 25vw, 17rem); }
   .lab-tabs [data-slot=tabs-trigger] { padding-inline: 0.875rem; }
 
@@ -662,6 +730,8 @@ button.lab-roster-slot[aria-pressed=true] { box-shadow: inset 0.25rem 0 var(--ar
   .lab-header .lab-preset { font-size: 0.875rem; padding-inline: 0.625rem; }
   .lab-console { grid-template-columns: minmax(0, 1fr); gap: 0.875rem; padding-block: 1.25rem; }
   .lab-dps strong { font-size: 3.5rem; }
+  .lab-theatre-view { height: min(100%, 26rem); }
+  .lab-theatre strong { font-size: 3.5rem; }
   .lab-team { --lean: 1.25rem; --art-height: 11rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-member { padding: 0 0.625rem 0.625rem 0.75rem; }
   .lab-member:nth-child(even) .lab-band { right: calc(var(--lean) * -1); }

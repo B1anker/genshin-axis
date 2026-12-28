@@ -19,7 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { compactName, GearImage, StatGrid } from '@/components/common/GenshinMedia'
+import { compactName, GearImage, portraitSrc, StatGrid } from '@/components/common/GenshinMedia'
 import { ElementIcon } from './PartyArt'
 import { StudioArt } from './StudioArt'
 import { cn } from '@/lib/utils'
@@ -29,8 +29,7 @@ import '@/lib/locales/compare'
 function MemberPortraitImg({ char }) {
   const [hidden, setHidden] = useState(false)
   if (hidden) return null
-  const src = char.image || `/icons/characters/${char.icon}.png`
-  return <img className="face" alt="" src={src} onError={() => setHidden(true)} />
+  return <img className="face" alt="" src={portraitSrc(char)} onError={() => setHidden(true)} />
 }
 
 export function TeamCards({
@@ -55,7 +54,7 @@ export function TeamCards({
   starts: boolean[]
   panelsState: any
   panelsExpanded?: boolean
-  /** A simulation is under way: the art speeds up. */
+  /** A simulation is under way: the panel covers the party, which cannot be used meanwhile. */
   running?: boolean
   /** Each new result plays a burst across the lineup. */
   result?: unknown
@@ -85,7 +84,7 @@ export function TeamCards({
   }
 
   return (
-    <section aria-label={t('card.sectionAria')} className="lab-team">
+    <section aria-label={t('card.sectionAria')} className="lab-team" inert={running}>
       {state.team.map((b, i) => {
         const c = members[i]
         const w = db.weapons.find((x) => x.id === b.weapon)
@@ -113,7 +112,7 @@ export function TeamCards({
             className={cn(c.element, 'lab-member group', dragIdx === i && 'opacity-60')}
           >
             <span className="lab-band" aria-hidden="true">
-              <StudioArt element={c.element} running={running} burst={result} burstDelay={i * 0.14}>
+              <StudioArt element={c.element} running={running} burst={result} burstDelay={1.1 + i * 0.14}>
                 <MemberPortraitImg key={c.id} char={c} />
                 <span className="lab-sheet" />
               </StudioArt>

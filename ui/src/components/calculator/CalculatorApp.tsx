@@ -16,6 +16,7 @@ import '@/lib/locales/dialogs'
 import { comparisonPhase, makeBaselineSnapshot } from '@/lib/results'
 import { historyShortcut } from '@/lib/shortcuts'
 import { readLocal } from '@/lib/storage'
+import { cn } from '@/lib/utils'
 import { applyTeamTier, teamTierPresets } from '@shared/team/quick-build.ts'
 import { isTeamState, restoreTeam } from '@shared/team/schema.ts'
 import { initial, presets, startFlags, type TeamState } from '@shared/team/settings.ts'
@@ -27,6 +28,7 @@ import { CompareBar } from './CompareBar'
 import { ImportDialog } from './ImportDialog'
 import { PanelDetailDialog } from './PanelDetailDialog'
 import { ReportView } from './ReportView'
+import { SearchTheatre, useCurtain } from './SearchTheatre'
 import { SimulationStatus } from './SimulationStatus'
 import { TeamCards } from './TeamCards'
 import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog, SaveTeamDialog } from './TeamDialogs'
@@ -115,6 +117,7 @@ export function CalculatorApp(props: CalculatorProps) {
     startLabel: wasm ? t('app.prepWasm') : t('app.prepSim'),
     onLoad: wasm ? 'wait' : state.deep && !videoTeam ? 'outdated' : 'run',
   })
+  const curtain = useCurtain(simulation)
   const { result, resultState, isStale } = simulation
   const freshResult = isStale ? null : result
 
@@ -321,7 +324,7 @@ export function CalculatorApp(props: CalculatorProps) {
           onHelp={() => setHelpOpen(true)}
         />
         <main>
-          <div className="lab-stage">
+          <div className={cn('lab-stage', curtain.shown && 'is-covered')}>
             <TeamCards
               db={db}
               state={state}
@@ -362,6 +365,7 @@ export function CalculatorApp(props: CalculatorProps) {
                 if (simulation.cancel()) toast.show(t('app.cancelled'))
               }}
             />
+            <SearchTheatre members={members} {...curtain} />
           </div>
           <section className="lab-details" aria-labelledby="party-title">
             <TeamToolbar
@@ -408,7 +412,6 @@ export function CalculatorApp(props: CalculatorProps) {
             </p>
           )}
           <SimulationStatus
-            showProgress={!!phase}
             simulation={simulation}
             storageNotice={
               library.notice ||
@@ -416,8 +419,6 @@ export function CalculatorApp(props: CalculatorProps) {
             }
             baseline={baseline}
             conditionsKey={conditionsKey}
-            iterations={state.iterations}
-            duration={state.duration}
             findChar={findChar}
           />
 

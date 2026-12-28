@@ -3,6 +3,8 @@ import { cn } from '@/lib/utils'
 import { dec, fmt } from '@shared/format.ts'
 import { localizeElement, useLocale, useT } from '@/lib/i18n'
 
+export const portraitSrc = (char: any): string => char.image || `/icons/characters/${char.icon}.png`
+
 export const compactName = (name) => (name ?? '').replace(' (', '（').replace('元素)', '）')
 
 export const rarityOf = (item) => item?.rarity ?? (item?.rarities ? Math.max(...item.rarities) : 5)

@@ -99,6 +99,7 @@ export class StudioScene {
   private aim = { x: 0, y: 0, over: false }
   private lean = { x: 0, y: 0 }
   running = false
+  private covered = 0
 
   constructor(
     back: HTMLCanvasElement,
@@ -231,6 +232,9 @@ export class StudioScene {
 
   step(now: number, dt: number) {
     if (!this.width || !this.height) return
+    // The opened panel hides the party during a run, so stop painting once it has.
+    this.covered = this.running ? this.covered + dt : 0
+    if (this.covered > 1.4) return
     if (this.born < 0) this.born = now
     this.speed += ((this.running ? 4.5 : this.aim.over ? 2.4 : 1) - this.speed) * Math.min(1, dt * 4)
     this.clock += dt

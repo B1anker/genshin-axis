@@ -29,7 +29,9 @@ import { UpgradeComparePanel } from '../ui/src/components/calculator/UpgradeComp
 import { comparisonPhase } from '../ui/src/lib/results.ts'
 import { ElementIcon } from '../ui/src/components/calculator/PartyArt.tsx'
 import { ReportView, dominantDamageElement } from '../ui/src/components/calculator/ReportView.tsx'
-import { SimulationStatus } from '../ui/src/components/calculator/SimulationStatus.tsx'
+import { SearchTheatre } from '../ui/src/components/calculator/SearchTheatre.tsx'
+import { setLocale } from '../ui/src/lib/i18n/index.ts'
+import { overallPercent } from '../ui/src/lib/progress.ts'
 import { StudioArt } from '../ui/src/components/calculator/StudioArt.tsx'
 import { MOTIFS } from '../ui/src/lib/studio-art.ts'
 import { ActionToast } from '../ui/src/components/common/ActionToast.tsx'
@@ -170,7 +172,7 @@ function commandBar(phase: ReturnType<typeof comparisonPhase>, status: 'idle' | 
   return renderToStaticMarkup(
     createElement(CommandBar, {
       state: initial(catalog, '冰神双冰双雷'),
-      simulation: { members: party, result: null, progress: null, status, retesting, isStale: false },
+      simulation: { members: party, result: null, status, progress: null, retesting, isStale: false },
       leadElement: party[0].element,
       phase,
       findChar: character,
@@ -1267,14 +1269,39 @@ test('styles load artwork from files, since the content policy refuses data URLs
   }
 })
 
-test('the running simulation announces its progress', () => {
-  const simulation = { status: 'running', progress: { done: 6, total: 24, label: '首轮评估' }, result: null }
-  const html = renderToStaticMarkup(
-    createElement(SimulationStatus, { simulation, iterations: 48, duration: 60 } as any),
+test('the running simulation announces its progress in the page language', () => {
+  const shown = { stage: 'timing', done: 10, total: 20, label: '反应与循环时机优化' }
+  const members = [{ id: 'ayaka', element: 'cryo' }]
+  const theatre = () => renderToStaticMarkup(createElement(SearchTheatre, { members, shown, finished: false }))
+  assert.match(theatre(), /role="progressbar" aria-label="反应与循环时机优化"[^>]*aria-valuenow="49"/)
+  setLocale('en', false)
+  try {
+    assert.match(theatre(), /aria-label="Tuning reaction timing"/)
+  } finally {
+    setLocale('zh-CN', false)
+  }
+})
+
+test('overall progress never moves back from one search stage to the next', () => {
+  // Every stage the search reports, in the order it reports them
+  const source = readFileSync(resolve(import.meta.dir, '../lib/simulation/search.ts'), 'utf8')
+  const calls = [...source.matchAll(/(?:emit|evaluate)\(([^,\n]+),/g)].flatMap(([, stage]) =>
+    [...stage.matchAll(/'(\w+)'/g)].map((m) => m[1]),
   )
-  assert.match(commandBar(null, 'running'), /role="progressbar"/)
-  assert.doesNotMatch(commandBar('pending', 'running'), /role="progressbar"/)
-  const quiet = renderToStaticMarkup(createElement(SimulationStatus, { simulation, showProgress: false } as any))
-  assert.doesNotMatch(quiet, /role="progressbar"/)
-  assert.match(html, /role="progressbar" aria-label="首轮评估"[^>]*aria-valuenow="25"/)
+  assert.ok(calls.length >= 8)
+  for (const stage of calls) assert.ok(overallPercent({ stage, done: 1, total: 1 }) <= 100, stage)
+  const order = ['start', 'initial', 'refine', 'observe', 'timing', 'adaptive', 'policy', 'combine', 'retest', 'sample']
+  assert.deepEqual(
+    [...new Set(calls)].filter((stage) => !order.includes(stage)),
+    [],
+  )
+  let last = 0
+  for (const stage of order) {
+    for (const done of stage === 'start' ? [0] : [0, 1, 2]) {
+      const percent = overallPercent({ stage, done, total: 2 })
+      assert.ok(percent >= last, `${stage} ${done}`)
+      last = percent
+    }
+  }
+  assert.equal(last, 100)
 })
