@@ -116,6 +116,29 @@ const second = (frame: number) => `${(frame / 60).toFixed(2)}s`
  * When everyone's burst was used. Each cast is an emblem with its cooldown trailing behind it, each skipped
  * one a hollow mark.
  */
+/** What the marks on the burst lanes stand for. */
+export function BurstLegend({ element }: { element: string }) {
+  const t = useT()
+  return (
+    <ul className={cn(element, 'hud-lanes-legend')}>
+      <li>
+        <i className="hud-lane-mark">
+          <ElementIcon element={element} />
+        </i>
+        {t('energy.lanes.cast')}
+      </li>
+      <li>
+        <i className="hud-lane-cd" />
+        {t('energy.lanes.cooldown')}
+      </li>
+      <li>
+        <i className="hud-lane-mark is-skip">!</i>
+        {t('energy.lanes.skipped')}
+      </li>
+    </ul>
+  )
+}
+
 export function BurstLanes({
   players,
   chars,
@@ -154,18 +177,22 @@ export function BurstLanes({
             {ticks.map((frame) => (
               <i key={frame} aria-hidden="true" className="hud-lane-tick" style={{ left: at(frame) }} />
             ))}
-            {player.casts.map((q: any, n: number) => (
-              <i
-                key={n}
-                aria-hidden="true"
-                className="hud-lane-cd"
-                style={{
-                  ...nth(n),
-                  left: at(q.frame),
-                  width: `${(100 * Math.max(0, Math.min(q.cdEnd ?? q.until ?? q.frame, frames) - q.frame)) / frames}%`,
-                }}
-              />
-            ))}
+            {player.casts.map(
+              (q: any, n: number) =>
+                // Without a start there is no cooldown to draw; without an end it outlasts the fight.
+                q.cdStart != null && (
+                  <i
+                    key={n}
+                    aria-hidden="true"
+                    className={cn('hud-lane-cd', q.cdEnd == null && 'is-open')}
+                    style={{
+                      ...nth(n),
+                      left: at(q.frame),
+                      width: `${(100 * Math.max(0, (q.cdEnd ?? frames) - q.frame)) / frames}%`,
+                    }}
+                  />
+                ),
+            )}
             {[...player.skips, ...player.casts].map((q: any, n: number) => {
               const label = `${chars[i].name} · ${second(q.frame)} · ${labelOf(q)}`
               return (

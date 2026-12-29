@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { ChevronDown, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { nth } from '@/components/common/Motion'
-import { BurstLanes, BurstOrb, PartyFilter } from '@/components/common/Hud'
+import { BurstLanes, BurstLegend, BurstOrb, PartyFilter } from '@/components/common/Hud'
 import { Hint, Who } from '@/components/common/Themed'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { ElementIcon } from './PartyArt'
@@ -562,7 +562,10 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         })}
       </div>
 
-      <h3 className="lab-title pt-2">{t('energy.lanes')}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2">
+        <h3 className="lab-title">{t('energy.lanes')}</h3>
+        <BurstLegend element={chars[0].element} />
+      </div>
       <BurstLanes
         players={players}
         chars={chars}

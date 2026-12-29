@@ -30,9 +30,13 @@ test('the portrait filter marks one character, or everyone', () => {
   expect(pressed('0')).toEqual(['false', 'true', 'false'])
 })
 
-test('burst lanes place casts by time and keep cooldowns inside the fight', () => {
+test('burst lanes place casts by time and draw cooldowns that outlast the fight to its end', () => {
   const player = {
-    casts: [{ cast: true, frame: 900, cdEnd: 2400 }],
+    casts: [
+      { cast: true, frame: 180, cdStart: 180, cdEnd: 720 },
+      { cast: true, frame: 900, cdStart: 960, cdEnd: null },
+      { cast: true, frame: 1764, cdStart: null, cdEnd: null },
+    ],
     skips: [{ cast: false, frame: 450 }],
   }
   const html = renderToStaticMarkup(
@@ -44,8 +48,12 @@ test('burst lanes place casts by time and keep cooldowns inside the fight', () =
       onJump: () => undefined,
     }),
   )
-  // The cooldown would end at 40s, but the fight does at 30s.
-  expect(html).toMatch(/left:50%;width:50%/)
+  const bars = [...html.matchAll(/class="(hud-lane-cd[^"]*)" style="[^"]*left:([^;]*);width:([^"]*)"/g)]
+  expect(bars.map((m) => m.slice(1))).toEqual([
+    ['hud-lane-cd', '10%', '30%'],
+    // The replay ends before this cooldown does, so it has no end to report.
+    ['hud-lane-cd is-open', '50%', '50%'],
+  ])
   expect(html).toContain('甲 · 15.00s · cast')
   expect(html).toContain('甲 · 7.50s · skip')
   expect(html).toMatch(/is-skip[^>]*left:25%/)
