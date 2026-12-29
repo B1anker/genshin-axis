@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/recording/ml'))
+from train_v6 import KINDS, prepare, sample
 from export_v4 import export
 from scan_v4 import candidate, frame_boxes
 from floating import Observation, Track
@@ -76,3 +77,33 @@ with tempfile.TemporaryDirectory() as tmp:
         assert manifest["samples"] == [] and len(manifest["detectionFrames"]) == 2
         assert archive.read(f"yolo/labels/val/obs_{val}_8.txt") == b""
         assert len(archive.read(f"yolo/labels/train/obs_{train}_8.txt").splitlines()) == 2
+
+# Rebuild a tiny v6 detector subset without importing training dependencies.
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    def build_test_zip(val_clip, background):
+        with ZipFile(root / "v5.zip", "w") as z:
+            frames = [dict(clip="a" * 20, split="train", frame=1), dict(clip=val_clip, split="val", frame=2)]
+            z.writestr("manifest.json", json.dumps(dict(detectionFrames=frames)))
+            mixes = [dict(stem=f"mix5_{i}", background=background, kind=k) for i, k in enumerate(KINDS)]
+            z.writestr("review/synthetic_v5.jsonl", "".join(json.dumps(r) + "\n" for r in mixes))
+            names = [("train", "train_1")] + [("train", r["stem"]) for r in mixes]
+            names += [(r["split"], f"obs_{r['clip']}_{r['frame']}") for r in frames]
+            for split, stem in names:
+                z.writestr(f"yolo/images/{split}/{stem}.jpg", b"sample")
+                z.writestr(f"yolo/labels/{split}/{stem}.txt", b"0 .5 .5 .1 .1")
+    build_test_zip("b" * 20, "a" * 20)
+    with ZipFile(root / "v5.zip") as z:
+        data = prepare(z, root, old_count=1, per_kind=1).parent
+        assert len((data / "train.txt").read_text().splitlines()) == 6
+        assert (data / "val.txt").read_text().strip() == "./images/val/obs_" + "b" * 20 + "_2.jpg"
+        assert len(list((data / "labels/train").glob("*.txt"))) == 6
+    for val_clip, background in [("a" * 20, "c" * 20), ("b" * 20, "b" * 20)]:
+        build_test_zip(val_clip, background)
+        with ZipFile(root / "v5.zip") as z:
+            try:
+                sample(z, old_count=1, per_kind=1)
+            except ValueError as err:
+                assert "video" in str(err)
+            else:
+                raise AssertionError("Validation clip leaked into detector training")

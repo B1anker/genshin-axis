@@ -1,4 +1,4 @@
-# 实战视觉识别模型（飘字 v2–v4 与 HUD v3）训练说明
+# 实战视觉识别模型（飘字 v2–v4、v6 实验与 HUD v3）训练说明
 
 本目录保存用于训练 [seavey/genshin-combat-vision](https://huggingface.co/seavey/genshin-combat-vision)（清单见 `scripts/recording/models.json`，本地缓存在 `.engine/models/`）轻量 ONNX 权重的完整离线脚本。
 
@@ -40,6 +40,59 @@ bun run dev
 - `ocr/labels_{train,val}.tsv` 记录切片、数字或 X、元素、样式、拒识标记、录像 ID。`yolo/` 为两类检测数据，0 是伤害，1 是非伤害。`manifest.json` 列出新增标注的来源帧、框和拆分。新切片的上下文边距与线上推理一致。
 - 基础集去除了 v3 的 OBS 负例切片，保留原有打桩切片和合成检测图。原有合成图可能含 OBS 背景和干扰。实战验证指标仅用于开发，不能代替独立盲测。
 - 将 ZIP 放到 Google Drive 的 `MyDrive/genshin-combat-ml/`。在 Colab 打开 [colab_train_v4.ipynb](colab_train_v4.ipynb)，选择 GPU，依次运行。根据新增训练样本分别开启 OCR 和 YOLO 训练。只标整帧可以单独训练 YOLO，只标切片可以单独训练 OCR。每次运行在 `weights_v4/<UTC 时间>/` 下保存日志、最优权重、ONNX 和清单。OCR 日志单列新增验证正例中数字与元素同时正确的比例。
+
+## v6 飘字检测实验
+
+使用已有的 `dataset_v5.zip` 对比不同的预训练检测器，保持两类标签、960 输入和现有 ONNX 推理接口。先将本地官方权重和训练数据放到下面指定的位置。训练使用独立的 Python 环境，需 PyTorch、Ultralytics、onnx、onnxslim、onnxruntime 和 NumPy。本次实验使用 Ultralytics 8.4.264。仅生成训练清单与对应图片、标签时加 `--prepare-only`，无需安装训练依赖或提供权重。
+
+```sh
+# 每次实验使用一个新目录。CUDA 设备可用 --device 0
+python scripts/recording/ml/train_v6.py \
+  --dataset .engine/ml/v5/dataset_v5.zip \
+  --base .engine/ml/v6/yolo11s.pt --device mps \
+  --out .engine/ml/v6/run-11s
+```
+
+- 同样的命令可换成 `yolo11n.pt` 或 `yolo26s.pt`，并指定不同的输出目录。三个底座都从各自的 COCO 权重开始微调。训练脚本固定保留 OBS 训练帧，抽取 192 张旧合成图，再从同色、同值、异色和大小差异四类重叠场景各抽 45 张。验证集只使用留出的 OBS 整帧。抽样和训练分别使用固定种子。
+- `train/weights/best.pt` 通过 ONNX Runtime 有限值、输入与输出形状检查后，导出为实验目录下的 `floating_dmg_yolo_v6.onnx`。YOLO26 保留外部 NMS 分支。免 NMS 分支的输出格式不同，不能直接传给当前读取器。
+- 用 `bun run read:combat 录像.mp4 --yolo 检测器.onnx --ocr 主模型.onnx --out 输出目录` 单独试用。若有第二套数字识别权重，可额外加 `--verify-ocr 复核模型.onnx`，对最终数字只有一票的轨迹复读。单帧轨迹若有冲突会被排除，其余冲突仅记录，见[复核参数](../../../docs/recording-combat.md#使用)。脚本不会替换默认权重。
+- 比较时保持视频、时间窗、抽帧步长、OCR 和识别阈值一致。先统计真实整帧的漏框、多框，再逐击检查视频中的数值、元素和重复计数。检测 mAP 不包含 OCR、轨迹合并和最终去重。
+
+## v6 大型数字识别与跨帧模型
+
+这两套权重都可单独替换。数字模型沿用 48×224 的 BGR 切片、CTC 字符表、元素和字形输出，给原有卷积与双向 GRU 加了四层列注意力。跨帧模型用另一个双向 GRU 对逐帧观测打分，分别估计当前数字与元素是否可信、此处是否开始了另一击。
+
+### 训练与验证
+
+训练环境需要 Python 3.12、PyTorch、NumPy、OpenCV、ONNX 和 ONNX Runtime。回放和构建录像窗口使用 `bun run setup:ocr` 创建的环境。以下命令从解压后的训练包开始，其中 `ocr/` 含 `labels_train_mix.tsv`、`labels_val.tsv` 及引用的图片，`windows/` 含逐录像的时序数据，`reviewed.json` 是可选的连击复核记录。重新训练时使用新的输出目录。用与训练包对应的 v4 数字模型作为起点。
+
+```sh
+data=.engine/ml/v6/sequence
+out=.engine/ml/v6/retrain
+python scripts/recording/ml/train_digit_transformer.py \
+  --data "$data/ocr" --base "$data/floating_dmg_ocr_v4.pt" --out "$out/reader"
+python scripts/recording/ml/train_temporal.py \
+  --data "$data/windows" --review "$data/reviewed.json" --out "$out/temporal"
+```
+
+数字训练默认跑 16 轮，按验证分数保留最佳权重。时序训练默认跑 22 轮，传入 `--review` 时再用复核连击和原数据混合微调 5 轮。省略该选项可训练基础版。两个脚本各导出一套 ONNX 并核对 PyTorch 输出。模型对照应复用相同的检测器、片段、抽帧间隔、阈值与复核设置。
+
+### 从 OBS 录像重新提取时序数据
+
+训练包中的窗口已包含提取时所用数字模型和检测器的散列值。更换数字识别权重后，可从原片重新提取与之对应的窗口。下面的 `--hud` 指向已有的完整 OBS 录像识别结果目录，其中每个 `vision.json` 需要保留原视频文件名和 `hud_nn`。请使用同一批视频的结果，每段录像一份。缺失时先运行 `bun run read:combat`。如果只从 v5 开始训练，先把 v5 数据包的 `ocr/` 解压到数据目录，再训练数字模型。
+
+```sh
+.engine/ocr/bin/python scripts/recording/ml/build_temporal.py \
+  --archive .engine/ml/v5/dataset_v5.zip --videos "$HOME/Downloads/OBS录像" \
+  --hud .engine/ml/first_review/reactions .engine/ml/first_review/dendro --out "$out/windows" \
+  --yolo .engine/ml/v6/candidate/floating_dmg_yolo_v4.onnx \
+  --ocr "$out/reader/floating_dmg_ocr_v6.onnx"
+```
+
+- 按原片内容标识继承训练与验证划分，在每个已确认伤害框前后各取 12 帧，每隔两帧重新检测。只按同帧位置匹配标注。单帧轨迹、位置不明或标签冲突的记录列在 `excluded.json`。其他未标注飘字不作为负样本。
+- 角色信息来自 HUD 的队伍姓名、当前槽位、最近 E/Q 和 OBS 按键。名字缺失时保留可用特征。训练会随机移除这部分信息，也使用从真实轨迹拼接的重复命中样本。角色和技能提示不会自动生成伤害。
+- `reviewed.json` 以训练录像 ID 为键，每组按时间排列各击的人工确认数字、元素及其原始观测。每条观测依次为原帧号、原片秒数、战斗区域内的框、OCR 数字、元素、字形、识别分数、检测分数。只纳入可确认的段落。若数字可读但次数不确定，为该组中的相应记录加上 `count_unknown: true`，训练时整组只监督读数，忽略分段损失。更换识别模型后重新核对复核数据。
+- `results.json` 中的单轨准确率只评估已匹配的轨迹，无法衡量漏框和重复计数。另用留出的完整片段对照 `floating-hits.tsv`，对同值连击做一对一匹配。模型试用方式见[实战识别参数](../../../docs/recording-combat.md#使用)。
 
 ## 一、飘字检测与数字识别模型（v2）
 

@@ -39,9 +39,20 @@ export interface Replay {
 }
 export type Simulate = (script: string, seconds: number) => Promise<Replay>
 
+export type ObservedCast = Cast & { hold?: boolean; plunge?: boolean }
+
 export type Step =
   | { kind: 'swap'; frame: number; id: string }
-  | { kind: 'E'; frame: number; id: string; icon: number | null; hold: boolean; cast?: number; tried?: boolean } // cast: index in the observed casts, tried: a tap only the replay confirms
+  | {
+      kind: 'E'
+      frame: number
+      id: string
+      icon: number | null
+      hold: boolean
+      plunge?: boolean
+      cast?: number
+      tried?: boolean
+    } // cast: index in the observed casts, tried: a tap only the replay confirms
   | { kind: 'Q'; frame: number; id: string; cast?: number }
   | { kind: 'attack'; frame: number; id: string; hit: number; cut?: number; charge?: boolean } // placed for this log hit, stopped after `cut` contacts
 
@@ -60,7 +71,8 @@ export function script(steps: Step[], first: string) {
       lines.push(`${wait}${s.id} ${s.charge ? 'charge' : 'attack'}${s.cut ? `[cut=${s.cut}]` : ''};`)
     else {
       const ready = `.${s.id}.${s.kind === 'E' ? 'skill' : 'burst'}.ready`
-      const cast = s.kind === 'Q' ? 'burst' : s.hold ? 'skill[hold=1]' : 'skill'
+      // Keep the plunge inside the readiness check so a skipped E can't trigger it on its own.
+      const cast = s.kind === 'Q' ? 'burst' : `skill${s.hold ? '[hold=1]' : ''}${s.plunge ? ', high_plunge' : ''}`
       lines.push(`${wait}while !${ready} && f() < ${at + patience} { wait(1); } if ${ready} { ${s.id} ${cast}; }`)
     }
   }
@@ -157,18 +169,8 @@ export interface Fit {
 
 const at60 = (seconds: number) => Math.round(seconds * 60)
 
-export async function fit(
-  log: LogHit[],
-  stretches: Stretch[],
-  casts: Cast[],
-  start: number,
-  duration: number,
-  simulate: Simulate,
-  progress: (seconds: number) => void = () => {},
-  taps: Tap[] = [],
-): Promise<Fit> {
-  const first = stretches[0].id
-  const observed: Step[] = [
+export function observedSteps(stretches: Stretch[], casts: ObservedCast[], start: number): Step[] {
+  return [
     ...stretches.slice(1).map((s): Step => ({ kind: 'swap', frame: at60(s.pts - start), id: s.id })),
     ...casts
       .map((c, cast) => ({ ...c, cast }))
@@ -177,9 +179,23 @@ export async function fit(
         const frame = at60(c.pts - start)
         return c.action === 'Q'
           ? { kind: 'Q', frame, id: c.id, cast: c.cast }
-          : { kind: 'E', frame, id: c.id, icon: c.icon, hold: false, cast: c.cast }
+          : { kind: 'E', frame, id: c.id, icon: c.icon, hold: Boolean(c.hold), plunge: c.plunge, cast: c.cast }
       }),
   ]
+}
+
+export async function fit(
+  log: LogHit[],
+  stretches: Stretch[],
+  casts: ObservedCast[],
+  start: number,
+  duration: number,
+  simulate: Simulate,
+  progress: (seconds: number) => void = () => {},
+  taps: Tap[] = [],
+): Promise<Fit> {
+  const first = stretches[0].id
+  const observed = observedSteps(stretches, casts, start)
   // E pressed again during a skill shows no cooldown of its own. These are the
   // moments at which that may have happened.
   const maybe: Extract<Step, { kind: 'E' }>[] = [
@@ -326,6 +342,8 @@ export async function fit(
   for (const cast of observed.filter((s) => s.kind === 'E').sort((a, b) => a.frame - b.frame)) {
     if (cast.kind !== 'E') continue
     await fill(cast.frame / 60)
+    // The observed landing window already distinguishes the tap and hold variants.
+    if (cast.plunge) continue
     const key = cast.id + '/' + cast.icon
     const withHold = (hold: boolean) => steps.map((s) => (s === cast ? { ...cast, hold } : s))
     if (!holds.has(key)) {

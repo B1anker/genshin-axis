@@ -26,6 +26,7 @@ from floating import (  # noqa: E402
     ROI_Y0,
     ROI_Y1,
     DamageTracker,
+    DigitReader,
     FloatingDamageV2,
     Observation,
     classify_element_from_crop,
@@ -33,6 +34,49 @@ from floating import (  # noqa: E402
 )
 from hud_nn import DEFAULT_HUD_ENCODER_ONNX, DEFAULT_HUD_TEMPORAL_ONNX, NeuralHudExtractor  # noqa: E402
 from obs_keys import extract_obs_hud_and_keys, has_obs_key_overlay  # noqa: E402
+
+
+def damage_crop(roi, bbox):
+    bx0, by0, bx1, by1 = bbox
+    bw, bh = bx1 - bx0, by1 - by0
+    px, py = max(6, int(bw * 0.09)), max(4, int(bh * 0.11))
+    cx0, cy0 = max(0, bx0 - px), max(0, by0 - py)
+    cx1, cy1 = min(roi.shape[1], bx1 + px), min(roi.shape[0], by1 + py)
+    return roi[cy0:cy1, cx0:cx1]
+
+
+def verify_digits(tracks, frames, reader: DigitReader) -> tuple[list[dict], list[dict]]:
+    """Check single-vote readings. A conflict on a longer track is advisory only."""
+    pending = {}
+    for i, hit in enumerate(tracks):
+        if hit["match_votes"] == 1:
+            pending.setdefault(hit["peak_frame"], []).append(i)
+    rejected = set()
+    conflicts = []
+    if not pending:
+        return tracks, conflicts
+    for fidx, frame in frames:
+        if fidx not in pending:
+            continue
+        img = frame.to_ndarray(format="bgr24")
+        h, w = img.shape[:2]
+        roi = img[round(h * ROI_Y0):round(h * ROI_Y1), round(w * ROI_X0):round(w * ROI_X1)]
+        for i in pending.pop(fidx):
+            hit = tracks[i]
+            text, _, reject = reader.read_digits(damage_crop(roi, hit["peak_bbox"]))
+            if reject or text != hit["text"]:
+                drop = hit["track_len"] == 1
+                conflicts.append({
+                    "tid": hit["tid"], "frame": fidx, "pts": hit["peak_pts"], "bbox": hit["peak_bbox"],
+                    "primary": hit["text"], "second": text, "rejected_by_reader": reject, "dropped": drop,
+                })
+                if drop:
+                    rejected.add(i)
+        if not pending:
+            break
+    if pending:
+        raise ValueError("录像提前结束，无法复核所有待确认飘字")
+    return [hit for i, hit in enumerate(tracks) if i not in rejected], conflicts
 
 
 def extract_vision(
@@ -47,14 +91,18 @@ def extract_vision(
     hud_mode: str = "auto",
     hud_encoder_path: Path = DEFAULT_HUD_ENCODER_ONNX,
     hud_temporal_path: Path = DEFAULT_HUD_TEMPORAL_ONNX,
+    verify_ocr: Path | None = None,
+    temporal_path: Path | None = None,
 ) -> dict:
     if not yolo_path.exists():
         raise SystemExit(f"找不到 YOLO 权重：{yolo_path}（请先运行 bun run setup:ocr 自动从 Hugging Face 下载）")
     if not ocr_path.exists():
         raise SystemExit(f"找不到 OCR 权重：{ocr_path}（请先运行 bun run setup:ocr 自动从 Hugging Face 下载）")
 
+    verifier = DigitReader(verify_ocr) if verify_ocr is not None else None
     models = FloatingDamageV2(yolo_path, ocr_path)
     hud_nn_result: dict | None = None
+    e_presses = []
     hud = None
     party_shift = 0
 
@@ -77,7 +125,8 @@ def extract_vision(
                 video_path, hud_ext=nn_ext, start_sec=start_sec, end_sec=end_sec
             )
             # Keep vision.json compact (input_actions already retains attacks/charges/dashes/jumps).
-            hud_nn_result.pop("raw_key_events", None)
+            e_presses = [event["press_pts"] for event in hud_nn_result.pop("raw_key_events", [])
+                         if event["key"] == "E"]
         else:
             hud_nn_result = nn_ext.extract_video(video_path, start_sec=start_sec, end_sec=end_sec)
         party_shift = int(hud_nn_result["meta"]["partyShift"])
@@ -134,12 +183,7 @@ def extract_vision(
                 yolo_non_dmg += len(non_dets)
                 obs_list: list[Observation] = []
                 for d in dmg_dets:
-                    bx0, by0, bx1, by1 = d["bbox"]
-                    bw, bh = bx1 - bx0, by1 - by0
-                    px, py = max(6, int(bw * 0.09)), max(4, int(bh * 0.11))
-                    cx0, cy0 = max(0, bx0 - px), max(0, by0 - py)
-                    cx1, cy1 = min(roi.shape[1], bx1 + px), min(roi.shape[0], by1 + py)
-                    crop = roi[cy0:cy1, cx0:cx1]
+                    crop = damage_crop(roi, d["bbox"])
                     text, ocr_conf, rejected, element, style = models.read_crop(crop)
                     if rejected:
                         ocr_x_rejected += 1
@@ -166,8 +210,27 @@ def extract_vision(
                     flush=True,
                 )
 
-    raw_tracks = tracker.finish(min_len=2)
-    tracks = merge_fragmented_tracks(raw_tracks, max_frame_gap=18, max_span=38)
+    temporal = None
+    if temporal_path is not None:
+        from temporal import TemporalReader
+        temporal = TemporalReader(temporal_path, hud_nn_result, e_presses)
+    raw_tracks = tracker.finish(min_len=2, temporal=temporal)
+    filtered, overlaps = temporal.filter_overlaps(raw_tracks) if temporal else (raw_tracks, [])
+    tracks = merge_fragmented_tracks(filtered, max_frame_gap=18, max_span=38)
+
+    verification = {}
+    conflicts = []
+    if verifier is not None:
+        total = len(tracks)
+        checked = sum(t["match_votes"] == 1 for t in tracks)
+        if checked:
+            # Decode in the original order for exact frame indices even with variable FPS.
+            # This avoids keeping every detection crop in memory until the tracks are final.
+            with av.open(str(video_path)) as container:
+                stream = container.streams.video[0]
+                stream.codec_context.thread_type = "AUTO"
+                tracks, conflicts = verify_digits(tracks, enumerate(container.decode(stream)), verifier)
+        verification = {"single_vote_checks": checked, "singletons_rejected": total - len(tracks)}
 
     payload = {
         "meta": {
@@ -183,12 +246,19 @@ def extract_vision(
             "yolo_suppressed_non_damage": yolo_non_dmg,
             "ocr_x_rejected": ocr_x_rejected,
             "raw_tracks": len(raw_tracks),
+            **verification,
             "floating_hits": len(tracks),
         },
         "hud": hud_frames,
         "hud_nn": hud_nn_result,
         "floating_hits": tracks,
     }
+    if temporal is not None:
+        payload["meta"].update(temporal_splits=temporal.splits, temporal_changes=temporal.changes,
+                               temporal_filtered=len(overlaps))
+        payload["temporal_conflicts"] = overlaps
+    if verifier is not None:
+        payload["ocr_conflicts"] = conflicts
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     print(f"[combat-vision] 完成：{json.dumps(payload['meta'], ensure_ascii=False)}", file=sys.stderr, flush=True)
@@ -201,6 +271,8 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--yolo", type=Path, default=DEFAULT_YOLO_ONNX)
     parser.add_argument("--ocr", type=Path, default=DEFAULT_OCR_ONNX)
+    parser.add_argument("--temporal", type=Path, help="指定跨帧飘字时序模型")
+    parser.add_argument("--verify-ocr", type=Path, help="用第二个 OCR 模型复核只有一票的数字")
     parser.add_argument(
         "--hud-mode",
         choices=["auto", "obs", "nn", "rules"],
@@ -227,6 +299,8 @@ def main() -> None:
         hud_mode=args.hud_mode,
         hud_encoder_path=args.hud_encoder,
         hud_temporal_path=args.hud_temporal,
+        verify_ocr=args.verify_ocr,
+        temporal_path=args.temporal,
     )
 
 

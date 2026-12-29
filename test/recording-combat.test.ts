@@ -1,16 +1,27 @@
 import { describe, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
+import { ocrPythonPath } from '../scripts/recording/python.ts'
 import {
   attributeFloatingHits,
   deduplicateFragments,
   detectCombatWindow,
   formatCombatReport,
   formatObsKeysTsv,
+  inferSkillPlunges,
   readNeuralHud,
   rescueCrossActorMatches,
   type FloatingHit,
   type NeuralHudPayload,
 } from '../scripts/recording/combat.ts'
-import type { Explained, LogHit, SimHit, Simulate } from '../scripts/recording/fit.ts'
+import {
+  align,
+  explain,
+  fit,
+  type Explained,
+  type LogHit,
+  type SimHit,
+  type Simulate,
+} from '../scripts/recording/fit.ts'
 import type { Cast, Stretch } from '../scripts/recording/hud.ts'
 
 function mkFloat(
@@ -24,6 +35,9 @@ function mkFloat(
     peak_frame: overrides.peak_frame ?? overrides.first_frame + 3,
     first_pts: overrides.first_pts,
     peak_pts: overrides.peak_pts ?? overrides.first_pts + 0.1,
+    first_bbox: overrides.first_bbox,
+    last_bbox: overrides.last_bbox,
+    peak_bbox: overrides.peak_bbox,
     damage: overrides.damage,
     text,
     element_est: overrides.element_est ?? 'hydro',
@@ -35,6 +49,233 @@ function mkFloat(
     confidence: overrides.confidence ?? 0.8,
   }
 }
+
+describe('飘字轨迹清理', () => {
+  test.skipIf(!existsSync(ocrPythonPath()))('逐帧投票拆分连续命中，保留可见的完整数字', () => {
+    const result = Bun.spawnSync([ocrPythonPath(), 'test/floating_tracks.py'])
+    if (result.exitCode !== 0) throw new Error(result.stderr.toString())
+  })
+
+  const hit = (damage: number, frame: number, extra: Partial<FloatingHit> = {}) =>
+    mkFloat({ damage, first_frame: frame, first_pts: frame / 60, ...extra })
+
+  test('时序模型确认新一击后，去重保留相邻同值飘字', () => {
+    const first = hit(60837, 3436, { last_frame: 3440, element_est: 'anemo' })
+    const second = hit(60837, 3444, { element_est: 'anemo' })
+    expect(deduplicateFragments([first, second]).kept).toHaveLength(1)
+    expect(deduplicateFragments([first, { ...second, temporal_start: true }]).kept).toHaveLength(2)
+  })
+
+  test('连续读到的短数字优先于低票拼接结果，互不重叠的独立命中都保留', () => {
+    const ice = hit(8131, 108, { confidence: 0.77, match_votes: 12, track_len: 12, peak_bbox: [150, 100, 225, 132] })
+    const glued = hit(248131, 100, {
+      confidence: 0.59,
+      vote_share: 0.27,
+      match_votes: 5,
+      track_len: 19,
+      peak_bbox: [105, 87, 256, 133],
+    })
+    const far = { ...glued, peak_bbox: [600, 400, 751, 446] }
+    expect(deduplicateFragments([ice, glued])).toEqual({ kept: [ice], dropped: 1 })
+    expect(deduplicateFragments([far, ice]).kept).toEqual([far, ice])
+    expect(
+      deduplicateFragments([ice, { ...glued, confidence: 0.9, vote_share: 0.95, match_votes: 18 }]).kept.map(
+        (h) => h.damage,
+      ),
+    ).toEqual([248131])
+  })
+
+  test('过滤重叠小数字拼成的长串，保留有连续证据的高伤害和低置信度真值', () => {
+    const burn = hit(877, 204, { match_votes: 10, track_len: 12, confidence: 0.74, peak_bbox: [230, 10, 294, 42] })
+    const overlap = hit(977877, 202, {
+      confidence: 0.45,
+      vote_share: 0.58,
+      match_votes: 1,
+      track_len: 2,
+      peak_bbox: [213, 0, 333, 28],
+    })
+    const weak = hit(664371, 300, { confidence: 0.51, vote_share: 0.2, match_votes: 3, track_len: 14 })
+    const large = hit(1405883, 340, { confidence: 0.59, vote_share: 0.22, match_votes: 6, track_len: 27 })
+    const real = hit(73383, 420, { confidence: 0.505, vote_share: 0.117, match_votes: 2, track_len: 21 })
+    const result = deduplicateFragments([overlap, burn, weak, large, real])
+    expect(result).toEqual({ kept: [burn, large, real], dropped: 2 })
+  })
+
+  test('短时静止的计时器和边缘闪现的残片不入账，保留移动的物理伤害', () => {
+    const box = [320, 20, 451, 52]
+    const timer = hit(200, 100, { element_est: 'physical', first_bbox: box, last_bbox: box, peak_bbox: box })
+    const moving = { ...timer, last_bbox: [250, 30, 380, 62] }
+    const edge = hit(7053, 200, {
+      element_est: 'dendro',
+      peak_bbox: [1, 412, 97, 451],
+      track_len: 1,
+      match_votes: 1,
+      confidence: 0.74,
+    })
+    const centre = { ...edge, peak_bbox: [330, 412, 426, 451] }
+    expect(deduplicateFragments([timer, edge]).kept).toEqual([])
+    expect(deduplicateFragments([moving, centre]).kept).toEqual([moving, centre])
+  })
+
+  test('下落时镜头快速纵移，缩小的旧飘字只计一次，重新放大的命中另计', () => {
+    const first = hit(2160, 516, {
+      first_bbox: [350, 500, 590, 600],
+      last_bbox: [413, 649, 561, 697],
+      last_frame: 526,
+    })
+    const flash = hit(2160, 556, {
+      first_bbox: [496, 770, 594, 799],
+      last_bbox: [502, 557, 587, 591],
+      last_frame: 558,
+      match_votes: 2,
+    })
+    const tail = hit(2160, 560, { first_bbox: [490, 386, 573, 419], last_bbox: [471, 385, 557, 420], last_frame: 566 })
+    const next = hit(2160, 570, { first_bbox: [347, 460, 509, 543] })
+    expect(deduplicateFragments([first, flash, tail, next]).kept.map((h) => [h.first_frame, h.last_frame])).toEqual([
+      [516, 566],
+      [570, 580],
+    ])
+  })
+
+  test('同值残片不能越过新一击向前拼接，分离的轨迹也不合并', () => {
+    const small = [20, 20, 120, 60]
+    const big = [20, 20, 270, 120]
+    const first = hit(17190, 100, { first_bbox: big, last_bbox: small })
+    const second = hit(17190, 114, { first_bbox: big, last_bbox: small, last_frame: 145 })
+    const third = hit(17190, 130, { first_bbox: small, last_bbox: small, last_frame: 154 })
+    const distant = hit(17190, 156, { first_bbox: [500, 20, 600, 60] })
+    expect(deduplicateFragments([first, second, third, distant]).kept).toEqual([first, second, third, distant])
+  })
+})
+
+describe('万叶连续两次 E 下落', () => {
+  const id = 'kaedeharakazuha'
+  const start = 2.15
+  const field: Stretch[] = [{ slot: 3, name: '枫原万叶', id, frame: 466, pts: 7.767, end: 17.767 }]
+  const casts: Cast[] = [498, 590].map((frame) => ({
+    action: 'E',
+    slot: 3,
+    name: '枫原万叶',
+    id,
+    frame,
+    pts: frame / 60,
+    icon: 1,
+    cooldown: null,
+    status: 'observed',
+    reason: 'cooldown',
+  }))
+  const inputs = [524, 612].map((frame) => ({
+    kind: 'attack' as const,
+    key: 'LMB',
+    slot: 3,
+    frame,
+    pts: frame / 60,
+    duration: 0.12,
+  }))
+  const number = (first_frame: number, damage: number, element_est: string) =>
+    mkFloat({ first_frame, first_pts: first_frame / 60, damage, element_est })
+  const floats = [
+    number(566, 4650, 'pyro'),
+    number(568, 1533, 'anemo'),
+    number(574, 7114, 'pyro'),
+    number(658, 1738, 'hydro'),
+    number(664, 7114, 'pyro'),
+    number(664, 7165, 'pyro'),
+  ]
+
+  test('初次归属和最终回放都保留两次下落，附加火伤和同帧火扩散各计一次', async () => {
+    const observed = inferSkillPlunges(casts, field, floats, inputs)
+    const simulate: Simulate = async (text) => {
+      const hits: SimHit[] = []
+      const actions = []
+      for (const frame of [369, 461]) {
+        if (!text.split('\n').some((l) => l.startsWith(`wait(${frame} `) && l.includes('skill, high_plunge; }')))
+          continue
+        actions.push({ frame, id, action: 'skill' }, { frame: frame + 24, id, action: 'high_plunge' })
+        const actor = { id, sourceFrame: frame + 24, crit: false, calc: { cr: 0.2, cd: 0.5 } }
+        hits.push(
+          {
+            ...actor,
+            frame: frame + 59,
+            element: 'pyro',
+            damage: frame === 369 ? 4650 : 7165,
+            ability: 'Soumon Swordsmanship (A1)',
+          },
+          { ...actor, frame: frame + 60, element: 'anemo', damage: 2760, ability: 'High Plunge' },
+          { frame: frame + 61, id: 'reaction', element: 'pyro', damage: 7125, ability: 'swirl-pyro' },
+        )
+      }
+      return { hits, actions }
+    }
+    const { log, matchedBase } = await attributeFloatingHits(
+      floats,
+      field,
+      observed,
+      start,
+      10,
+      simulate,
+      new Map([[id, 'anemo']]),
+    )
+    expect(matchedBase).toBe(4)
+    const result = await fit(log, field, observed, start, 10, simulate)
+    const { hits, attacks } = explain(log, result)
+    rescueCrossActorMatches(floats, log, hits, result.replay.hits, result.pairs, result.sources)
+    expect(attacks).toHaveLength(0)
+    expect(hits.map((hit, i) => [log[i].damage, hit.skill, hit.source?.cast, hit.status])).toEqual([
+      [4650, 'Soumon Swordsmanship (A1)', 0, 'matched'],
+      [1533, 'High Plunge', 0, 'damage'],
+      [7114, 'swirl-pyro', undefined, 'matched'],
+      [1738, 'High Plunge', 1, 'damage'],
+      [7114, 'swirl-pyro', undefined, 'matched'],
+      [7165, 'Soumon Swordsmanship (A1)', 1, 'matched'],
+    ])
+  })
+
+  test('逐次检查按键、离场和落地飘字，跳过没有证据的下落', () => {
+    expect(inferSkillPlunges(casts, field, floats, inputs.slice(0, 1)).map((c) => !!c.plunge)).toEqual([true, false])
+    expect(inferSkillPlunges(casts, [{ ...field[0], end: 9 }], floats, inputs).some((c) => c.plunge)).toBe(false)
+    expect(inferSkillPlunges(casts, field, [], inputs).some((c) => c.plunge)).toBe(false)
+    expect(inferSkillPlunges(casts, field, floats).map((c) => !!c.plunge)).toEqual([true, false])
+    expect(
+      inferSkillPlunges([{ ...casts[0], hold: true }], field, [number(604, 1533, 'anemo')], inputs)[0].plunge,
+    ).toBe(true)
+  })
+
+  test('先按时间错配的火扩散与后台血偿勒令按终轮伤害重新配对', () => {
+    const log: LogHit[] = [
+      { time: 11.05, id: 'arlecchino', element: 'pyro', damage: 7114 },
+      { time: 11.32, id: 'reaction', element: 'pyro', damage: 11456 },
+    ]
+    const replay: SimHit[] = [
+      { frame: 654, id: 'reaction', element: 'pyro', ability: 'swirl-pyro', damage: 7125 },
+      {
+        frame: 668,
+        id: 'arlecchino',
+        element: 'pyro',
+        ability: 'Blood Debt Directive',
+        damage: 10863,
+        crit: true,
+        calc: { cr: 0.5, cd: 1.85 },
+      },
+    ]
+    const source = { kind: 'E' as const, frame: 9, cast: 0 }
+    const hits: Explained[] = [
+      { status: 'damage', source, skill: replay[1].ability, crit: null, ratio: 0.655 },
+      { status: 'matched', source: null, skill: replay[0].ability, crit: null, ratio: null },
+    ]
+    rescueCrossActorMatches(
+      [number(792, 7114, 'pyro'), number(808, 11456, 'pyro')],
+      log,
+      hits,
+      replay,
+      align(log, replay).pairs,
+      [null, source],
+    )
+    expect(log.map((h) => h.id)).toEqual(['reaction', 'arlecchino'])
+    expect(hits[0]).toMatchObject({ status: 'matched', skill: 'swirl-pyro', source: null })
+    expect(hits[1]).toMatchObject({ status: 'matched', skill: 'Blood Debt Directive', source, crit: true })
+  })
+})
 
 describe('recording-combat helpers', () => {
   test('deduplicateFragments drops truncated substring within frame window and keeps distinct hits', () => {
@@ -116,6 +357,41 @@ describe('recording-combat helpers', () => {
       element_est: 'geo',
       track_len: 28,
     })
+  })
+
+  test('同值飘字再次放大时保留新的一击，横幅后变色的小字仍拼回原轨迹', () => {
+    const track = (
+      damage: number,
+      element_est: string,
+      first_frame: number,
+      last_frame: number,
+      head: number,
+      tail: number,
+    ) =>
+      mkFloat({
+        damage,
+        element_est,
+        first_frame,
+        last_frame,
+        first_pts: first_frame / 60,
+        first_bbox: [0, 0, 100, head],
+        last_bbox: [0, 0, 100, tail],
+      })
+    const { kept } = deduplicateFragments([
+      track(2160, 'anemo', 518, 526, 82, 47),
+      track(2160, 'hydro', 556, 566, 29, 36),
+      track(7114, 'pyro', 574, 618, 69, 31),
+      track(7114, 'pyro', 614, 620, 73, 32),
+      track(7114, 'pyro', 652, 660, 32, 33),
+      track(7114, 'pyro', 664, 700, 74, 31),
+      track(7114, 'pyro', 702, 712, 35, 32),
+    ])
+    expect(kept.map((h) => [h.first_frame, h.last_frame])).toEqual([
+      [518, 566],
+      [574, 618],
+      [614, 660],
+      [664, 712],
+    ])
   })
 
   test('deduplicateFragments drops static UI countdown timers and low-confidence glued 8-digit outliers', () => {
