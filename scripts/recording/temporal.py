@@ -101,6 +101,13 @@ def choose(obs, scores, baseline):
     return top
 
 
+def track_scores(scores):
+    """Optional third head: discount observations belonging to a neighbouring hit."""
+    if scores.shape[1] == 2:
+        return scores
+    return scores[:, :2] * scores[:, 2:3]
+
+
 def segments(obs, starts):
     """Require an actual new pop and sustained evidence on each side of a split."""
     start = 0
@@ -126,7 +133,7 @@ class TemporalReader:
 
     def predict(self, group):
         x = features(group, self.context)
-        return self.session.run(None, {"sequence": x[None]})[0][0]
+        return track_scores(self.session.run(None, {"sequence": x[None]})[0][0])
 
     def split(self, group):
         if len(group) < 5:

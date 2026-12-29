@@ -4,11 +4,12 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/recording/ml"))
-from train_temporal import reviewed_rows, tensors, temporal_loss
+from train_temporal import collect, reviewed_rows, tensors, temporal_loss
 
 
 class ReviewedHits(unittest.TestCase):
@@ -36,6 +37,25 @@ class ReviewedHits(unittest.TestCase):
             self.assertTrue(torch.all(pred.grad[:, 1] == 0))
             _, known = tensors(self.groups(root, unknown=False)[0])
             self.assertEqual(known.tolist(), [[1., 0.], [1., 1.]])
+            _, masked = tensors(self.groups(root)[0], neighbors={})
+            self.assertEqual(masked.tolist(), [[1., -1., -1.], [1., -1., -1.]])
+
+    def test_same_value_distractor_only_trains_membership(self):
+        box = [0, 0, 100, 40]
+        anchor = dict(frame=0, box=box, text="69002", element="dendro", image="gold")
+        reads = [[b, "69002", "dendro", "normal", .99, .95] for b in (box, [220, 0, 320, 40])]
+        doc = dict(hud={}, keys=[], anchors=[anchor], frames=[[i, i / 30, reads] for i in range(4)])
+        neighbors = {}
+        row, = collect(doc, [], neighbors)
+        with patch("train_temporal.random.random", side_effect=[.1, .8, .8]):
+            _, y = tensors(row, training=True, neighbors=neighbors)
+        self.assertEqual(y.tolist().count([1., 0., 1.]), 3)
+        self.assertEqual(y.tolist().count([-1., -1., 0.]), 1)
+        pred = torch.zeros_like(y, requires_grad=True)
+        temporal_loss(pred, y).backward()
+        grad = pred.grad[y[:, 2] == 0][0]
+        self.assertTrue(torch.all(grad[:2] == 0))
+        self.assertGreater(grad[2], 0)
 
     def test_review_must_be_ordered_and_from_training_video(self):
         with TemporaryDirectory() as directory:

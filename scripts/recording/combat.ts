@@ -27,6 +27,7 @@ export interface FloatingHit {
   last_bbox?: number[]
   peak_bbox?: number[]
   temporal_start?: boolean
+  parallel_tids?: number[]
   damage: number
   text: string
   element_est: string
@@ -209,7 +210,11 @@ function isUnreliableTrack(h: FloatingHit): boolean {
   return h.text.length >= 5 && fewVotes && h.vote_share < 0.3 && h.confidence < 0.65
 }
 
-/** A new hit pops up large. One that starts small beside or right after a shrunken one is its tail. */
+function areParallel(a: FloatingHit, b: FloatingHit): boolean {
+  return Boolean(a.parallel_tids?.includes(b.tid) || b.parallel_tids?.includes(a.tid))
+}
+
+/** A tracker hand-off should stay near the shrinking end of the old track. */
 function isShrunkenTail(prev: FloatingHit, cur: FloatingHit): boolean {
   const head = boxHeight(cur.first_bbox)
   const gap = cur.first_frame - prev.last_frame
@@ -221,8 +226,9 @@ function isShrunkenTail(prev: FloatingHit, cur: FloatingHit): boolean {
     const handover = gap >= -10 && cur.first_frame - prev.first_frame >= 8
     return handover && boxDistance(prev.last_bbox, cur.first_bbox) <= 2.5
   }
-  // The camera can throw a number far across the screen between two samples.
-  return head <= boxHeight(prev.last_bbox) * 1.2 && boxDistance(prev.last_bbox, cur.first_bbox) <= 10
+  // Allow more displacement when a camera turn spans several samples.
+  const maxDistance = Math.min(10, Math.max(1, gap) * 2.5)
+  return head <= boxHeight(prev.last_bbox) * 1.2 && boxDistance(prev.last_bbox, cur.first_bbox) <= maxDistance
 }
 
 /** Same length with a single digit read differently. */
@@ -237,7 +243,7 @@ function findTailOwner(earlier: FloatingHit[], cur: FloatingHit): FloatingHit | 
   if (cur.temporal_start) return
   return earlier.findLast((prev) => {
     const gap = cur.first_frame - prev.last_frame
-    if (gap < 0 || gap > 36 || cur.last_frame - prev.first_frame > 75) return false
+    if (gap < 0 || gap > 36 || cur.last_frame - prev.first_frame > 75 || areParallel(prev, cur)) return false
     if (prev.text === cur.text) return isShrunkenTail(prev, cur)
     if (!isMisread(prev.text, cur.text) || cur.match_votes > prev.match_votes) return false
     if (!prev.last_bbox || !cur.first_bbox) return false
@@ -248,7 +254,7 @@ function findTailOwner(earlier: FloatingHit[], cur: FloatingHit): FloatingHit | 
 }
 
 function isContinuation(prev: FloatingHit, cur: FloatingHit): boolean {
-  if (cur.temporal_start) return false
+  if (cur.temporal_start || areParallel(prev, cur)) return false
   if (isShrunkenTail(prev, cur)) return true
   const span = cur.last_frame - prev.first_frame
   const gap = cur.first_frame - prev.last_frame
@@ -366,6 +372,7 @@ export function deduplicateFragments(
     const prev = same && isContinuation(same, cur) ? same : findTailOwner(stitched, cur)
     if (prev) {
       tails.push(cur)
+      if (cur.parallel_tids) prev.parallel_tids = [...new Set([...(prev.parallel_tids ?? []), ...cur.parallel_tids])]
       if (cur.last_frame >= prev.last_frame) prev.last_bbox = cur.last_bbox
       prev.last_frame = Math.max(prev.last_frame, cur.last_frame)
       prev.track_len += cur.track_len

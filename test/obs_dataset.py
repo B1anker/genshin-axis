@@ -15,6 +15,30 @@ from train_v6 import KINDS, prepare, sample
 from export_v4 import export
 from scan_v4 import candidate, frame_boxes
 from floating import Observation, Track
+from mine_obs_cases import CHALLENGE_CLIP, bursts, select, training_frames
+
+manifest = dict(samples=[dict(clip="a", frame=8, split="train"), dict(clip="b", frame=0, split="val")],
+                detectionFrames=[dict(clip="a", frame=16, split="train"),
+                                 dict(clip=CHALLENGE_CLIP, frame=8, split="train")])
+assert training_frames(manifest) == {"a": {8, 16}}
+manifest["samples"].append(dict(clip="a", frame=32, split="val"))
+try:
+    training_frames(manifest)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Mixed splits must be rejected")
+
+samples = [dict(frame=i * 8, text="117318", element="pyro", box=[0, 0, 160, h])
+           for i, h in enumerate([48, 46, 148, 77])]
+meta = dict(id="a", stride=8, times=[0, .13, .27, .4],
+            tracks=[dict(text="117318", element="pyro", samples=part) for part in (samples[:2], samples[2:])])
+burst, = bursts(meta, set())
+assert burst["frame"] == 16 and burst["frames"] == [0, 8, 16, 24]
+assert not list(bursts(meta, {8}))
+near = dict(burst, kind="edge", time=.5)
+far = dict(near, time=2.)
+assert select([near, far, burst], dict(burst=1, edge=2)) == [burst, far]
 
 box = [20, 10, 60, 30]
 track = Track(1, [Observation(i*8, i/8, tuple(box), el, .93, "1738", .99)

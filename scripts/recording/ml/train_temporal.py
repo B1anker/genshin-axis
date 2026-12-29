@@ -15,15 +15,15 @@ from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence, pad_se
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floating import DamageTracker, Observation, Track, _height, _hit_groups, box_iou
-from temporal import Context, choose, features, segments
+from temporal import Context, choose, features, segments, track_scores
 
 
 class TemporalNet(nn.Module):
-    def __init__(self, width):
+    def __init__(self, width, association=False):
         super().__init__()
         self.proj = nn.Sequential(nn.Linear(width, 48), nn.SiLU(), nn.Dropout(.12))
         self.gru = nn.GRU(48, 40, bidirectional=True, batch_first=True)
-        self.head = nn.Linear(80, 2)
+        self.head = nn.Linear(80, 3 if association else 2)
 
     def forward(self, x, lengths=None):
         seq = self.proj(x)
@@ -35,7 +35,7 @@ class TemporalNet(nn.Module):
         return self.head(seq)
 
 
-def collect(doc, excluded):
+def collect(doc, excluded, neighbors=None):
     # Link only by box overlap on the annotated frame, independently of OCR.
     tracker = DamageTracker(max_gap=12)
     labels = defaultdict(list)
@@ -51,6 +51,13 @@ def collect(doc, excluded):
     for i, t, readings in doc["frames"]:
         obs = [Observation(i, t, b, e, d, n, c, s) for b, n, e, s, c, d in readings]
         tracker.update(i, obs)
+        if neighbors is not None:
+            # A simultaneous, spatially separate box cannot belong to this
+            # observation, even when its OCR text and element are identical.
+            for o in obs:
+                peers = [p for p in obs if box_iou(o.bbox, p.bbox) < .1]
+                if peers:
+                    neighbors[ctx, i, tuple(o.bbox)] = peers
         pending = defaultdict(list)
         for a in by_frame[i]:
             candidates = sorted(((box_iou(a["box"], o.bbox), j) for j, o in enumerate(obs)), reverse=True)
@@ -134,16 +141,28 @@ def augment(obs):
     return group, [a]
 
 
-def tensors(row, training=False):
+def tensors(row, training=False, neighbors=None):
     obs, ctx, target, starts = row
     if isinstance(target, list):
         ctx = Context() if training and random.random() < .27 else ctx
         y = [[(o.text, o.element) == label, -1 if starts is None else i in starts]
              for i, (o, label) in enumerate(zip(obs, target, strict=True))]
+        if neighbors is not None:
+            for label in y:
+                label.append(-1 if starts is None else 1)
         return torch.from_numpy(features(obs, ctx)), torch.tensor(y, dtype=torch.float32)
+    foreign = None
     if training:
         if len(obs) >= 5 and not starts and random.random() < .38 and sum(o.text == target[0] for o in obs) >= 4:
             obs, starts = augment(obs)
+        elif neighbors is not None and len(obs) >= 4 and not starts and random.random() < .6:
+            choices = [(i, peers) for i, o in enumerate(obs[1:-1], 1)
+                       if (o.text, o.element) == target and
+                       (peers := neighbors.get((ctx, o.frame, tuple(o.bbox))))]
+            if choices:
+                foreign, peers = random.choice(choices)
+                obs = list(obs)
+                obs[foreign] = random.choice(peers)
         if random.random() < .27:
             ctx = Context()
         if random.random() < .32 and len(obs) >= 4:
@@ -154,10 +173,17 @@ def tensors(row, training=False):
             j = min(len(obs), i + random.randint(1, len(obs) - 2))
             obs = [replace(o, text=bad) if i <= k < j and o.text == t else o for k, o in enumerate(obs)]
     y = [[(o.text, o.element) == target, i in starts] for i, o in enumerate(obs)]
+    if neighbors is not None:
+        for i, label in enumerate(y):
+            # Unknown ownership must not become a negative training example.
+            if i == foreign:
+                y[i] = [-1, -1, 0]
+            else:
+                label.append(1 if label[0] else -1)
     return torch.from_numpy(features(obs, ctx)), torch.tensor(y, dtype=torch.float32)
 
 
-def load(data):
+def load(data, neighbors=None):
     rows = {"train": [], "val": []}
     sources = defaultdict(set)
     excluded = []
@@ -172,7 +198,7 @@ def load(data):
         sources[split].add(doc["clip"])
         stats[split + "_frames"] += len(doc["frames"])
         stats[split + "_labels"] += len(doc["anchors"])
-        rows[split].extend(collect(doc, excluded))
+        rows[split].extend(collect(doc, excluded, neighbors if split == "train" else None))
     if len(versions) != 1 or sources["train"] & sources["val"] or not all(rows.values()):
         raise ValueError("Missing data, mixed models or overlapping recording splits")
     for split, part in rows.items():
@@ -190,7 +216,7 @@ def evaluate(net, rows):
     for row in rows:
         obs, _, target, _ = row
         x, _ = tensors(row)
-        result = net(x[None]).sigmoid()[0].numpy()
+        result = track_scores(net(x[None]).sigmoid()[0].numpy())
         base = Track(0, obs).finalize()
         if base is None:
             continue
@@ -224,17 +250,17 @@ def temporal_loss(pred, truth):
     # hit count supplies gradients to the reading head only.
     valid = truth >= 0
     loss = nn.functional.binary_cross_entropy_with_logits(
-        pred, truth.clamp_min(0), reduction="none", pos_weight=pred.new_tensor([.24, 12.]))
+        pred, truth.clamp_min(0), reduction="none", pos_weight=pred.new_tensor([.24, 12., .05][:pred.shape[-1]]))
     return loss[valid].mean()
 
 
-def train_epoch(net, opt, train):
+def train_epoch(net, opt, train, neighbors=None):
     net.train()
     random.shuffle(train)
     total = []
     for i in range(0, len(train), 48):
         batch = train[i:i + 48]
-        xs, ys = zip(*(tensors(row, True) for row in batch))
+        xs, ys = zip(*(tensors(row, True, neighbors) for row in batch))
         lengths = torch.tensor([len(x) for x in xs])
         pred = net(pad_sequence(xs, batch_first=True), lengths)
         truth = pad_sequence(ys, batch_first=True, padding_value=-1.)
@@ -252,23 +278,27 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--review", type=Path, help="Extra manually reviewed training sequences")
+    parser.add_argument("--association", action="store_true", help="Train a third head on same-frame distractors")
     parser.add_argument("--epochs", type=int, default=22)
     args = parser.parse_args()
     torch.set_num_threads(3)
     random.seed(20261229)
     torch.manual_seed(20261229)
-    data, stats, excluded = load(args.data)
+    neighbors = {} if args.association else None
+    data, stats, excluded = load(args.data, neighbors)
     out = args.out
     out.mkdir(parents=True, exist_ok=False)
     (out / "excluded.json").write_text(json.dumps(excluded, ensure_ascii=False, indent=2))
     train = data["train"]
-    net = TemporalNet(tensors(train[0])[0].shape[1])
+    net = TemporalNet(tensors(train[0])[0].shape[1], args.association)
+    if neighbors is not None:
+        stats["observations_with_neighbors"] = len(neighbors)
     stats["parameters"] = sum(p.numel() for p in net.parameters())
     print(stats, Counter(a["reason"] for a in excluded), flush=True)
     opt = torch.optim.AdamW(net.parameters(), lr=.003)
     losses = []
     for epoch in range(args.epochs):
-        losses.append(train_epoch(net, opt, train))
+        losses.append(train_epoch(net, opt, train, neighbors))
         print(epoch + 1, losses[-1], flush=True)
     if args.review:
         reviewed = list(reviewed_rows(args.review, args.data))
@@ -283,7 +313,7 @@ def main():
         for _ in range(5):
             mixed = random.sample(train, min(320, len(train))) + reviewed * 6
             random.shuffle(mixed)
-            losses.append(train_epoch(net, opt, mixed))
+            losses.append(train_epoch(net, opt, mixed, neighbors))
         print("review", stats, flush=True)
     result = dict(dataset=stats, loss=losses, validation=evaluate(net, data["val"]))
     print(result["validation"], flush=True)
