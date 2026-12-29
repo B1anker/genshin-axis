@@ -411,15 +411,15 @@ const resourceName = (id) => {
 const qLabel = (mode) => translate(getLocale(), `timeline.q.${mode}`)
 const independentQ = (mode) => mode === 'symphony' || mode === 'apex'
 const cdOf = (q) => Math.max(0, q.until - q.frame)
+const isCooling = (q) => q.charges < 1 && !independentQ(q.mode)
 const shortfall = (q) =>
   q.value < q.need
     ? translate(getLocale(), 'timeline.q.shortfall', { amount: Math.ceil((q.need - q.value) * 100) / 100 })
     : ''
 const reasonOf = (q) => {
   const locale = getLocale()
-  const waiting = q.charges < 1 && !independentQ(q.mode)
   return (
-    [shortfall(q), waiting ? translate(locale, 'energy.cdLabel', { time: seconds(cdOf(q)) }) : '']
+    [shortfall(q), isCooling(q) ? translate(locale, 'energy.cdLabel', { time: seconds(cdOf(q)) }) : '']
       .filter(Boolean)
       .join(' · ') || translate(locale, 'energy.condNotMet')
   )
@@ -522,7 +522,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
           const first = Math.min(p.windows[0]?.start ?? Infinity, p.casts[0]?.frame ?? Infinity)
           return (
             <section key={c.id} aria-label={c.name} style={nth(i)} className={cn(c.element, 'hud-gauge')}>
-              <BurstOrb element={c.element} fill={q.max > 0 ? q.value / q.max : 1} index={i} />
+              <BurstOrb char={c} fill={q.max > 0 ? q.value / q.max : 1} index={i} />
               <div className="min-w-0">
                 <header>
                   <Avatar char={c} />
@@ -564,18 +564,33 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2">
         <h3 className="lab-title">{t('energy.lanes')}</h3>
-        <BurstLegend element={chars[0].element} />
+        <BurstLegend char={chars[0]} />
       </div>
       <BurstLanes
         players={players}
+        bursts={trace.bursts}
         chars={chars}
         frames={trace.frames}
         onJump={onJump}
-        labelOf={(q) =>
-          q.cast
-            ? t('energy.burst.cast', { label: qLabel(q.mode) })
-            : t('energy.burst.skip', { label: qLabel(q.mode), reason: reasonOf(q) })
-        }
+        describe={(q) => {
+          if (q.cast)
+            return { title: t('energy.burst.cast', { label: qLabel(q.mode) }), note: `${(q.frame / 60).toFixed(1)}s` }
+          const wait = isCooling(q) ? (cdOf(q) / 60).toFixed(1) : undefined
+          return {
+            title: t('energy.burst.skip', { label: qLabel(q.mode), reason: reasonOf(q) }),
+            wait,
+            note:
+              q.value < q.need ? (
+                <>
+                  {/* Rounded down, so that 59.9 of 60 does not read as full. */}
+                  <span>{resourceName(chars[q.index].id)} </span>
+                  {Math.floor(q.value)}/{q.need}
+                </>
+              ) : (
+                t(wait ? 'energy.lanes.cooling' : 'timeline.q.notReady')
+              ),
+          }
+        }}
       />
 
       {notes.map((s, i) => (

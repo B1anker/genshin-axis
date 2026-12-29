@@ -111,7 +111,13 @@ export function splitEquipment(catalog: ReturnType<typeof loadEquipment>['catalo
   }
   const characters = catalog.characters.map(({ skills, constellations, ...item }) => {
     add('char-' + item.id, { skills, constellations })
-    return { ...item, skills: skills.map(({ kind, skillId }) => ({ kind, skillId })) }
+    return {
+      ...item,
+      // The burst icon marks bursts in the results, where no detail part has been fetched.
+      skills: skills.map(({ kind, skillId, image }) =>
+        kind === 'burst' ? { kind, skillId, image } : { kind, skillId },
+      ),
+    }
   })
   const weapons = catalog.weapons.map((w) => {
     const { statsByLevel, passive, effects, ...item } = w

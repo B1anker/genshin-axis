@@ -78,11 +78,12 @@
 
 /* Burst buttons */
 .hud-burst { position: relative; isolation: isolate; display: grid; place-items: center; width: 4.75rem; height: 4.75rem; flex: none; overflow: hidden; border-radius: 50%; color: #fff; background: var(--ink); box-shadow: 0 0 0 0.1875rem var(--card), 0 0 0 0.3125rem color-mix(in srgb, var(--art) 55%, var(--border)); }
-.hud-burst > svg { width: 2.25rem; height: 2.25rem; fill: #ffffffd9; filter: drop-shadow(0 1px 0.25rem #0006); }
+.hud-burst > :is(img, svg) { width: 3.375rem; height: 3.375rem; fill: #fff; filter: drop-shadow(0 1px 0.25rem #0006); }
 .hud-burst > i { position: absolute; inset: 0; z-index: -1; translate: 0 calc((1 - var(--fill)) * 100%); background: linear-gradient(var(--art), var(--art-dark)); }
 /* The surface of the liquid: a large rounded square that turns */
 .hud-burst > i::before { content: ''; position: absolute; left: 50%; top: 0; width: 9rem; height: 9rem; margin: -8.625rem 0 0 -4.5rem; border-radius: 42%; background: #1f2942; }
 .hud-burst.is-full > i::before { display: none; }
+.hud-burst.is-full > i { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--art-light) 45%, var(--art)), var(--art) 48%, var(--art-dark)); }
 .hud-burst.is-full { box-shadow: 0 0 0 0.1875rem var(--card), 0 0 0 0.3125rem var(--art), 0 0 1.25rem color-mix(in srgb, var(--art) 65%, transparent); }
 .hud-burst.is-full::after { content: ''; position: absolute; inset: 0.3125rem; border: 2px solid #ffffffb3; border-right-color: transparent; border-radius: 50%; }
 
@@ -106,37 +107,50 @@
   .hud-gauge dl { width: 100%; grid-template-columns: minmax(0, 1fr); text-align: left; }
 }
 
-/* Bursts through the fight */
-.hud-lanes { --who: 9.5rem; overflow: hidden; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); }
+/* Bursts through the fight. A second is at least 1rem wide; narrower screens scroll sideways. */
+.hud-lanes { --who: 9.5rem; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); }
+.hud-lanes > div { min-width: calc(var(--who) + var(--seconds) * 1rem); }
 .hud-lanes-scale { padding-left: var(--who); height: 1.625rem; font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground); background: var(--muted); border-bottom: 2px solid color-mix(in srgb, var(--gold) 65%, var(--border)); }
-.hud-lanes-scale > span { position: relative; display: block; height: 100%; margin-inline: 1.25rem; }
+.hud-lanes-scale > span { position: relative; display: block; height: 100%; margin-inline: 1.75rem; }
 .hud-lanes-scale i { position: absolute; top: 50%; translate: -50% -50%; font-style: normal; }
-.hud-lane { display: grid; grid-template-columns: var(--who) minmax(0, 1fr); align-items: center; height: 3rem; border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--art) 16%, transparent), transparent 16rem); }
-.hud-lane-who { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding-inline: 0.75rem 0.5rem; font-size: 0.8125rem; }
-.hud-lane-who .avatar { width: 2.125rem; height: 2.125rem; flex: none; font-size: 0.75rem; }
+.hud-lane { display: grid; grid-template-columns: var(--who) minmax(0, 1fr); height: 5.25rem; border-top: 1px solid var(--border); }
+.hud-lane-who { position: sticky; left: 0; z-index: 3; display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding-inline: 0.75rem 0.5rem; font-size: 0.8125rem; background: linear-gradient(100deg, color-mix(in srgb, var(--art) 30%, var(--card)), color-mix(in srgb, var(--art) 8%, var(--card))); }
+.hud-lane-who .avatar { width: 2.5rem; height: 2.5rem; flex: none; font-size: 0.75rem; }
 .hud-lane-who b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.hud-lane-track { position: relative; height: 100%; margin-inline: 1.25rem; }
+.hud-lane-track { position: relative; margin-inline: 1.75rem; }
 .hud-lane-tick { position: absolute; inset-block: 0; border-left: 1px dashed color-mix(in srgb, var(--border) 80%, transparent); }
-.hud-lane-cd { position: absolute; top: calc(50% - 0.25rem); height: 0.5rem; background: linear-gradient(90deg, var(--art), color-mix(in srgb, var(--art) 18%, transparent)); clip-path: polygon(0 0, 100% 0, calc(100% - 0.25rem) 100%, 0 100%); }
+.hud-lane-charge { position: absolute; inset: 0.5rem 0 0; width: 100%; height: calc(100% - 0.5rem); overflow: visible; }
+.hud-lane-charge path { fill: color-mix(in srgb, var(--art) 15%, transparent); stroke: color-mix(in srgb, var(--art) 45%, transparent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.hud-lane-cd { position: absolute; top: calc(50% - 0.25rem); height: 0.5rem; background: linear-gradient(90deg, var(--art), color-mix(in srgb, var(--art) 30%, var(--card))); clip-path: polygon(0 0, 100% 0, calc(100% - 0.25rem) 100%, 0 100%); }
 /* Still cooling when the fight ends: no fade, no slanted tip */
-.hud-lane-cd.is-open { background: linear-gradient(90deg, var(--art), color-mix(in srgb, var(--art) 55%, transparent)); clip-path: none; }
-.hud-lane-mark { position: absolute; top: 50%; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; margin: -0.9375rem 0 0 -0.9375rem; border-radius: 50%; color: #fff; background: linear-gradient(150deg, var(--art), var(--art-dark)); box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--art); transition: scale 220ms cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 200ms; }
-.hud-lane-mark svg { width: 1rem; height: 1rem; fill: #fff; }
-.hud-lane-mark:hover, .hud-lane-mark:focus-visible { z-index: 2; scale: 1.25; box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--art), 0 0 0.875rem var(--art); }
-.hud-lane-mark.is-skip { width: 1.25rem; height: 1.25rem; margin: -0.625rem 0 0 -0.625rem; font-size: 0.75rem; font-weight: 800; color: var(--warning); background: var(--card); box-shadow: 0 0 0 1.5px var(--warning); }
-@media (max-width: 640px) {
-  .hud-lanes { --who: 3.25rem; }
-  .hud-lane-who b { display: none; }
-  .hud-lane-track, .hud-lanes-scale > span { margin-inline: 0.875rem; }
-  .hud-lane-mark { width: 1.375rem; height: 1.375rem; margin: -0.6875rem 0 0 -0.6875rem; }
-  .hud-lane-mark svg { width: 0.75rem; height: 0.75rem; }
-}
-.hud-lanes-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.75rem; color: var(--muted-foreground); }
+.hud-lane-cd.is-open { background: linear-gradient(90deg, var(--art), color-mix(in srgb, var(--art) 65%, var(--card))); clip-path: none; }
+.hud-lane-mark { position: absolute; top: 50%; width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border-radius: 50%; }
+.hud-lane-mark:hover, .hud-lane-mark:focus-visible { z-index: 2; }
+.hud-lane-mark small { position: absolute; top: calc(100% + 0.0625rem); left: 50%; translate: -50% 0; font-size: 0.6875rem; font-weight: 600; line-height: 1.125rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--tone, var(--foreground)); text-shadow: 0 0 2px var(--card), 0 0 3px var(--card), 0 0 4px var(--card), 0 0 5px var(--card); }
+.hud-lane-mark small.is-skip { color: var(--foreground); }
+.hud-lane-mark.is-raised small { top: auto; bottom: calc(100% + 0.0625rem); }
+
+/* The burst button: lit in its element, or dim and as full as it was */
+.hud-lane-burst { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; font-style: normal; color: #fff; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--art-light) 45%, var(--art)), var(--art) 48%, var(--art-dark)); box-shadow: inset 0 0 0 1.5px var(--art-light), 0 0 0 2px var(--card), 0 0 0 3.5px var(--art), 0 0 0.875rem color-mix(in srgb, var(--art) 70%, transparent); transition: scale 220ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.hud-lane-mark:is(:hover, :focus-visible) .hud-lane-burst { scale: 1.15; }
+.hud-lane-burst > :is(img, svg) { width: 80%; height: 80%; fill: #fff; filter: drop-shadow(0 1px 0.125rem color-mix(in srgb, var(--art-dark) 80%, transparent)); }
+.hud-lane-burst.is-skip { background: #2a344c; box-shadow: inset 0 0 0 1.5px #ffffff40, 0 0 0 2px var(--card), 0 0 0 3px color-mix(in srgb, #7f8aa3 70%, var(--card)); }
+.hud-lane-burst.is-skip::before { content: ''; position: absolute; inset: 0; z-index: -1; translate: 0 calc((1 - var(--fill)) * 100%); background: color-mix(in srgb, var(--art-dark) 48%, #2a344c); border-top: 1.5px solid var(--art); }
+.hud-lane-burst.is-skip > :is(img, svg) { opacity: 0.45; filter: none; }
+.hud-lane-burst.is-waiting > :is(img, svg) { opacity: 0.2; }
+.hud-lane-burst > b { position: absolute; font-family: var(--font-figure); font-size: 0.9375rem; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+
+.hud-lanes-legend { display: flex; flex-wrap: wrap; gap: 0.375rem 1.125rem; font-size: 0.75rem; color: var(--muted-foreground); }
 .hud-lanes-legend li { display: flex; align-items: center; gap: 0.5rem; }
-.hud-lanes-legend i { position: static; flex: none; margin: 0; font-style: normal; animation: none; }
-.hud-lanes-legend .hud-lane-mark { width: 1.125rem; height: 1.125rem; margin: 0; pointer-events: none; }
-.hud-lanes-legend .hud-lane-mark svg { width: 0.625rem; height: 0.625rem; }
-.hud-lanes-legend .hud-lane-cd { width: 1.75rem; }
+.hud-lanes-legend .hud-lane-burst { width: 1.375rem; height: 1.375rem; flex: none; }
+.hud-lanes-legend .hud-lane-cd { position: static; width: 1.75rem; animation: none; }
+.hud-lane-charge-key { width: 1.5rem; height: 0.875rem; background: color-mix(in srgb, var(--art) 22%, transparent); border-top: 1.5px solid var(--art); clip-path: polygon(0 55%, 50% 55%, 50% 0, 100% 0, 100% 100%, 0 100%); }
+@media (max-width: 1180px) { .hud-lane-mark small > span { display: none; } }
+@media (max-width: 640px) {
+  .hud-lanes { --who: 3.5rem; }
+  .hud-lane-who { padding-inline: 0.5rem; }
+  .hud-lane-who b { display: none; }
+}
 
 /* What a check decided */
 .hud-stamp { display: inline-block; padding: 0.125rem 0.625rem; clip-path: polygon(0.3125rem 0, 100% 0, calc(100% - 0.3125rem) 100%, 0 100%); font-weight: 700; color: var(--positive); background: var(--positive-soft); }
@@ -156,8 +170,10 @@
   .hud-burst.is-full::after { animation: lab-spin 8s linear infinite; }
   .hud-lane-cd { transform-origin: 0 50%; animation: lab-fill 620ms calc(200ms + var(--i, 0) * 90ms) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   .hud-lane-mark { animation: mo-pop 380ms calc(120ms + var(--i, 0) * 90ms) cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+  .hud-lane-charge { animation: hud-reveal 1100ms calc(var(--i, 0) * 90ms) cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
   .hud-party > button[aria-pressed=true] .avatar { animation: mo-bump 320ms ease-out; }
 }
+@keyframes hud-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-2px 0 0 0); } }
 @keyframes hud-pour { from { translate: 0 100%; } }
 
 /* Timeline controls */

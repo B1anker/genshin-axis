@@ -15,6 +15,8 @@ test('the split calculator index preserves presets, import IDs and refinements w
   const read = (key) => JSON.parse(parts.get(key + '.json').raw.toString())
   assert.ok(index.raw.length < Buffer.byteLength(JSON.stringify(catalog)) / 5)
   assert.ok(db.characters.every((c) => !c.constellations && c.skills.every((s) => !s.name)))
+  // Results mark bursts with these before any detail part is fetched.
+  assert.ok(db.characters.every((c) => images.has(c.skills.find((s) => s.kind === 'burst').image)))
   assert.ok(db.weapons.every((w) => !w.effects && !w.statsByLevel))
   assert.ok(db.sets.every((s) => !s.bonuses && !s.pieces))
   for (const name of Object.keys(presets)) assert.deepEqual(initial(db, name), initial(catalog, name))

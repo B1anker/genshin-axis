@@ -1,4 +1,4 @@
-import type React from 'react'
+import React, { useState } from 'react'
 import { ElementIcon } from '@/components/calculator/PartyArt'
 import { Avatar, compactName } from '@/components/common/GenshinMedia'
 import { gameText, useT } from '@/lib/i18n'
@@ -99,65 +99,102 @@ export function AuraOrbs({ entries }: { entries: string[] | null | undefined }) 
   )
 }
 
+/** The character's own burst icon, or their element where the picture is missing. */
+function BurstIcon({ char }: { char: any }) {
+  const [failed, setFailed] = useState(false)
+  const src = char.skills?.find((skill: any) => skill.kind === 'burst')?.image
+  if (!src || failed) return <ElementIcon element={char.element} />
+  return <img alt="" decoding="async" src={src} onError={() => setFailed(true)} />
+}
+
 /** A burst button as in the game's corner of the screen: its element fills it like a liquid. */
-export function BurstOrb({ element, fill, index = 0 }: { element: string; fill: number; index?: number }) {
+export function BurstOrb({ char, fill, index = 0 }: { char: any; fill: number; index?: number }) {
   const full = fill >= 1
   return (
-    <span aria-hidden="true" className={cn(element, 'hud-burst', full && 'is-full')} style={nth(index)}>
+    <span aria-hidden="true" className={cn(char.element, 'hud-burst', full && 'is-full')} style={nth(index)}>
       <i style={{ '--fill': Math.max(0, Math.min(1, fill)) } as React.CSSProperties} />
-      <ElementIcon element={element} />
+      <BurstIcon char={char} />
     </span>
+  )
+}
+
+/** The game's burst button in small: lit when used, otherwise dim, as full as it was, with the cooldown left on it. */
+function BurstButton({ char, used, fill = 1, wait }: { char: any; used: boolean; fill?: number; wait?: string }) {
+  return (
+    <i
+      className={cn('hud-lane-burst', !used && 'is-skip', wait && 'is-waiting')}
+      style={{ '--fill': Math.max(0, Math.min(1, fill)) } as React.CSSProperties}
+    >
+      <BurstIcon char={char} />
+      {wait && <b>{wait}</b>}
+    </i>
   )
 }
 
 const second = (frame: number) => `${(frame / 60).toFixed(2)}s`
 
-/**
- * When everyone's burst was used. Each cast is an emblem with its cooldown trailing behind it, each skipped
- * one a hollow mark.
- */
 /** What the marks on the burst lanes stand for. */
-export function BurstLegend({ element }: { element: string }) {
+export function BurstLegend({ char }: { char: any }) {
   const t = useT()
   return (
-    <ul className={cn(element, 'hud-lanes-legend')}>
+    <ul className={cn(char.element, 'hud-lanes-legend')}>
       <li>
-        <i className="hud-lane-mark">
-          <ElementIcon element={element} />
-        </i>
+        <BurstButton char={char} used />
         {t('energy.lanes.cast')}
+      </li>
+      <li>
+        <BurstButton char={char} used={false} fill={0.5} />
+        {t('energy.lanes.skipped')}
       </li>
       <li>
         <i className="hud-lane-cd" />
         {t('energy.lanes.cooldown')}
       </li>
       <li>
-        <i className="hud-lane-mark is-skip">!</i>
-        {t('energy.lanes.skipped')}
+        <i className="hud-lane-charge-key" />
+        {t('energy.lanes.energy')}
       </li>
     </ul>
   )
 }
 
+/** Stored energy as steps in a box as wide as the fight and 1 high. */
+function chargePath(series: any[], frames: number) {
+  const steps = series
+    .filter((row) => row.frame <= frames)
+    .map(({ frame, data }) => `H${frame}V${data.max > 0 ? +(1 - Math.min(1, data.value / data.max)).toFixed(4) : 0}`)
+  return `M0 1${steps.join('')}H${frames}V1Z`
+}
+
+/** Marks closer than this many frames put their captions on opposite sides. */
+const CROWDED = 210
+
+/**
+ * Everyone's burst through the fight: energy charging up behind, each use as the lit burst button with its
+ * cooldown trailing, each skipped use as the dim button with what was missing written below.
+ */
 export function BurstLanes({
   players,
+  bursts,
   chars,
   frames,
-  labelOf,
+  describe,
   onJump,
 }: {
   players: any[]
+  /** Each character's stored energy over time. */
+  bursts: any[][]
   chars: any[]
   frames: number
-  /** Describes a decision for its tooltip. */
-  labelOf: (decision: any) => string
+  /** A decision in words: `title` in full, `note` under the mark, `wait` the cooldown left. */
+  describe: (decision: any) => { title: string; note: React.ReactNode; wait?: string }
   onJump: (frame: number) => void
 }) {
   const at = (frame: number) => `${(100 * Math.max(0, Math.min(frame, frames))) / frames}%`
   const step = frames > 5400 ? 1200 : frames > 1800 ? 600 : 300
   const ticks = Array.from({ length: Math.floor(frames / step) + 1 }, (_, i) => i * step)
   return (
-    <div className="hud-lanes">
+    <div className="hud-lanes" style={{ '--seconds': frames / 60 } as React.CSSProperties}>
       <div className="hud-lanes-scale" aria-hidden="true">
         <span>
           {ticks.map((frame) => (
@@ -167,51 +204,66 @@ export function BurstLanes({
           ))}
         </span>
       </div>
-      {players.map((player, i) => (
-        <div key={chars[i].id} className={cn(chars[i].element, 'hud-lane')}>
-          <span className="hud-lane-who">
-            <Avatar char={chars[i]} />
-            <b>{compactName(chars[i].name)}</b>
-          </span>
-          <span className="hud-lane-track">
-            {ticks.map((frame) => (
-              <i key={frame} aria-hidden="true" className="hud-lane-tick" style={{ left: at(frame) }} />
-            ))}
-            {player.casts.map(
-              (q: any, n: number) =>
-                // Without a start there is no cooldown to draw; without an end it outlasts the fight.
-                q.cdStart != null && (
-                  <i
+      {players.map((player, i) => {
+        const marks = [...player.skips, ...player.casts].sort((a, b) => a.frame - b.frame)
+        let raised = false
+        return (
+          <div key={chars[i].id} className={cn(chars[i].element, 'hud-lane')} style={nth(i)}>
+            <span className="hud-lane-who">
+              <Avatar char={chars[i]} />
+              <b>{compactName(chars[i].name)}</b>
+            </span>
+            <span className="hud-lane-track">
+              <svg
+                aria-hidden="true"
+                className="hud-lane-charge"
+                viewBox={`0 0 ${frames} 1`}
+                preserveAspectRatio="none"
+              >
+                <path d={chargePath(bursts[i], frames)} />
+              </svg>
+              {ticks.map((frame) => (
+                <i key={frame} aria-hidden="true" className="hud-lane-tick" style={{ left: at(frame) }} />
+              ))}
+              {player.casts.map(
+                (q: any, n: number) =>
+                  // Without a start there is no cooldown to draw; without an end it outlasts the fight.
+                  q.cdStart != null && (
+                    <i
+                      key={n}
+                      aria-hidden="true"
+                      className={cn('hud-lane-cd', q.cdEnd == null && 'is-open')}
+                      style={{
+                        ...nth(n),
+                        left: at(q.frame),
+                        width: `${(100 * Math.max(0, (q.cdEnd ?? frames) - q.frame)) / frames}%`,
+                      }}
+                    />
+                  ),
+              )}
+              {marks.map((q: any, n: number) => {
+                const { title, note, wait } = describe(q)
+                const label = `${chars[i].name} · ${second(q.frame)} · ${title}`
+                raised = n > 0 && q.frame - marks[n - 1].frame < CROWDED && !raised
+                return (
+                  <button
                     key={n}
-                    aria-hidden="true"
-                    className={cn('hud-lane-cd', q.cdEnd == null && 'is-open')}
-                    style={{
-                      ...nth(n),
-                      left: at(q.frame),
-                      width: `${(100 * Math.max(0, (q.cdEnd ?? frames) - q.frame)) / frames}%`,
-                    }}
-                  />
-                ),
-            )}
-            {[...player.skips, ...player.casts].map((q: any, n: number) => {
-              const label = `${chars[i].name} · ${second(q.frame)} · ${labelOf(q)}`
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  title={label}
-                  aria-label={label}
-                  onClick={() => onJump(q.frame)}
-                  className={cn('hud-lane-mark', !q.cast && 'is-skip')}
-                  style={{ ...nth(n), left: at(q.frame) }}
-                >
-                  {q.cast ? <ElementIcon element={chars[i].element} /> : '!'}
-                </button>
-              )
-            })}
-          </span>
-        </div>
-      ))}
+                    type="button"
+                    title={label}
+                    aria-label={label}
+                    onClick={() => onJump(q.frame)}
+                    className={cn('hud-lane-mark', raised && 'is-raised')}
+                    style={{ ...nth(n), left: at(q.frame) }}
+                  >
+                    <BurstButton char={chars[i]} used={q.cast} fill={q.max > 0 ? q.value / q.max : 1} wait={wait} />
+                    <small className={q.cast ? undefined : 'is-skip'}>{note}</small>
+                  </button>
+                )
+              })}
+            </span>
+          </div>
+        )
+      })}
     </div>
   )
 }
