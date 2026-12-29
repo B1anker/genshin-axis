@@ -26,6 +26,7 @@
     "catalog": "bun scripts/catalog.ts",
     "compare:engines": "bun scripts/compare-engines.ts",
     "benchmark:planner": "bun scripts/benchmark-planner.ts",
+    "label:obs": "bun scripts/label-obs.ts",
     "read:log": "bun scripts/read-log.ts",
     "read:combat": "bun scripts/read-combat.ts",
     "validate:field": "bun scripts/validate-field.ts"

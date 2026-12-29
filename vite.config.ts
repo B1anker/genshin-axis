@@ -49,6 +49,7 @@ export default defineConfig({
         'app-ui': resolve(root, 'ui/src/entries/app.tsx'),
         'video-ui': resolve(root, 'ui/src/entries/video.tsx'),
         'recording-ui': resolve(root, 'ui/src/entries/recording.tsx'),
+        'label-ui': resolve(root, 'ui/src/entries/label.tsx'),
         'review-ui': resolve(root, 'ui/src/entries/review.tsx'),
         'combat-ui': resolve(root, 'ui/src/entries/combat.tsx'),
       },
