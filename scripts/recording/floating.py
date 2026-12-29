@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 import os
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -134,64 +135,15 @@ def classify_element_from_crop(crop_bgr: np.ndarray) -> str:
     return "unknown"
 
 
-class FloatingDamageV2:
-    def __init__(
-        self,
-        yolo_onnx: Path = DEFAULT_YOLO_ONNX,
-        ocr_onnx: Path = DEFAULT_OCR_ONNX,
-        imgsz: int = 960,
-        threads: int = 4,
-    ):
+class DigitReader:
+    """OCR only, so a second reader can share detections without loading another YOLO."""
+
+    def __init__(self, ocr_onnx: Path, threads: int = 4):
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
-        providers = ["CPUExecutionProvider"]
-        self.yolo = ort.InferenceSession(str(yolo_onnx), sess_options=opts, providers=providers)
-        self.ocr = ort.InferenceSession(str(ocr_onnx), sess_options=opts, providers=providers)
-        self.yolo_in = self.yolo.get_inputs()[0].name
+        self.ocr = ort.InferenceSession(str(ocr_onnx), sess_options=opts, providers=["CPUExecutionProvider"])
         self.ocr_in = self.ocr.get_inputs()[0].name
         self.ocr_has_attrs = len(self.ocr.get_outputs()) >= 3
-        self.imgsz = imgsz
-
-    def detect(
-        self, roi_bgr: np.ndarray, conf_thresh: float = 0.35, iou_thresh: float = 0.55
-    ) -> tuple[list[dict], list[dict]]:
-        """Run class-agnostic NMS over (damage, non_damage) and return (damage_dets, non_damage_dets)."""
-        img_lb, r, (pad_x, pad_y) = letterbox(roi_bgr, self.imgsz)
-        rgb = cv2.cvtColor(img_lb, cv2.COLOR_BGR2RGB)
-        blob = (rgb.astype(np.float32) / 255.0).transpose(2, 0, 1)[None, ...]
-        out = self.yolo.run(None, {self.yolo_in: blob})[0][0]  # [6, N]
-        preds = out.T  # [N, 6]: cx, cy, w, h, p_damage, p_non_damage
-        class_scores = preds[:, 4:]
-        cls_ids = class_scores.argmax(axis=1)
-        confs = class_scores[np.arange(len(preds)), cls_ids]
-        mask = confs >= conf_thresh
-        if not np.any(mask):
-            return [], []
-
-        preds, cls_ids, confs = preds[mask], cls_ids[mask], confs[mask]
-        cx, cy, bw, bh = preds[:, 0], preds[:, 1], preds[:, 2], preds[:, 3]
-        x0 = (cx - bw / 2 - pad_x) / r
-        y0 = (cy - bh / 2 - pad_y) / r
-        x1 = (cx + bw / 2 - pad_x) / r
-        y1 = (cy + bh / 2 - pad_y) / r
-        boxes = np.stack([x0, y0, x1, y1], axis=1)
-
-        keep = nms_boxes(boxes, confs, iou_thresh=iou_thresh)
-        rh, rw = roi_bgr.shape[:2]
-        dmg_dets, non_dets = [], []
-        for idx in keep:
-            bx0 = max(0, int(math.floor(boxes[idx, 0])))
-            by0 = max(0, int(math.floor(boxes[idx, 1])))
-            bx1 = min(rw, int(math.ceil(boxes[idx, 2])))
-            by1 = min(rh, int(math.ceil(boxes[idx, 3])))
-            if bx1 - bx0 < 14 or by1 - by0 < 12:
-                continue
-            item = {"bbox": (bx0, by0, bx1, by1), "cls": int(cls_ids[idx]), "det_conf": float(confs[idx])}
-            if item["cls"] == 0:
-                dmg_dets.append(item)
-            else:
-                non_dets.append(item)
-        return dmg_dets, non_dets
 
     def read_crop(self, crop_bgr: np.ndarray) -> tuple[str, float, bool, str, str]:
         """Run DigitCRNN (v2 or v3). Returns (text, conf, rejected, element, style)."""
@@ -242,6 +194,64 @@ class FloatingDamageV2:
         return text, conf, rejected
 
 
+class FloatingDamageV2(DigitReader):
+    def __init__(
+        self,
+        yolo_onnx: Path = DEFAULT_YOLO_ONNX,
+        ocr_onnx: Path = DEFAULT_OCR_ONNX,
+        imgsz: int = 960,
+        threads: int = 4,
+    ):
+        super().__init__(ocr_onnx, threads)
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = threads
+        providers = ["CPUExecutionProvider"]
+        self.yolo = ort.InferenceSession(str(yolo_onnx), sess_options=opts, providers=providers)
+        self.yolo_in = self.yolo.get_inputs()[0].name
+        self.imgsz = imgsz
+
+    def detect(
+        self, roi_bgr: np.ndarray, conf_thresh: float = 0.35, iou_thresh: float = 0.55
+    ) -> tuple[list[dict], list[dict]]:
+        """Run class-agnostic NMS over (damage, non_damage) and return (damage_dets, non_damage_dets)."""
+        img_lb, r, (pad_x, pad_y) = letterbox(roi_bgr, self.imgsz)
+        rgb = cv2.cvtColor(img_lb, cv2.COLOR_BGR2RGB)
+        blob = (rgb.astype(np.float32) / 255.0).transpose(2, 0, 1)[None, ...]
+        out = self.yolo.run(None, {self.yolo_in: blob})[0][0]  # [6, N]
+        preds = out.T  # [N, 6]: cx, cy, w, h, p_damage, p_non_damage
+        class_scores = preds[:, 4:]
+        cls_ids = class_scores.argmax(axis=1)
+        confs = class_scores[np.arange(len(preds)), cls_ids]
+        mask = confs >= conf_thresh
+        if not np.any(mask):
+            return [], []
+
+        preds, cls_ids, confs = preds[mask], cls_ids[mask], confs[mask]
+        cx, cy, bw, bh = preds[:, 0], preds[:, 1], preds[:, 2], preds[:, 3]
+        x0 = (cx - bw / 2 - pad_x) / r
+        y0 = (cy - bh / 2 - pad_y) / r
+        x1 = (cx + bw / 2 - pad_x) / r
+        y1 = (cy + bh / 2 - pad_y) / r
+        boxes = np.stack([x0, y0, x1, y1], axis=1)
+
+        keep = nms_boxes(boxes, confs, iou_thresh=iou_thresh)
+        rh, rw = roi_bgr.shape[:2]
+        dmg_dets, non_dets = [], []
+        for idx in keep:
+            bx0 = max(0, int(math.floor(boxes[idx, 0])))
+            by0 = max(0, int(math.floor(boxes[idx, 1])))
+            bx1 = min(rw, int(math.ceil(boxes[idx, 2])))
+            by1 = min(rh, int(math.ceil(boxes[idx, 3])))
+            if bx1 - bx0 < 14 or by1 - by0 < 12:
+                continue
+            item = {"bbox": (bx0, by0, bx1, by1), "cls": int(cls_ids[idx]), "det_conf": float(confs[idx])}
+            if item["cls"] == 0:
+                dmg_dets.append(item)
+            else:
+                non_dets.append(item)
+        return dmg_dets, non_dets
+
+
 @dataclass
 class Observation:
     frame: int
@@ -254,6 +264,91 @@ class Observation:
     style: str = "normal"
 
 
+def _height(o: Observation) -> int:
+    return o.bbox[3] - o.bbox[1]
+
+
+def _hit_groups(obs: list[Observation]) -> Iterator[list[Observation]]:
+    """A moving box can follow successive hits. Split only at corroborated changes."""
+    start = 0
+    stable = None
+    last_stable = 0
+    for i, current in enumerate(obs):
+        text = current.text
+        if len(text) < 3 or sum(o.text == text for o in obs[i:i + 5]) < 4:
+            continue
+        # A clipped leading digit can prevent a stable string even when several
+        # frames agree on the old element, followed by a different-colour hit.
+        if stable is None and i - start >= 4 and current.element != "unknown":
+            prior = obs[i - 4:i]
+            if (
+                prior[0].element not in ("unknown", current.element)
+                and all(o.element == prior[0].element for o in prior)
+                and all(o.element == current.element for o in obs[i:i + 4])
+            ):
+                candidate, count = Counter(o.text for o in obs[start:i]).most_common(1)[0]
+                if count >= 2 and len(candidate) >= 3:
+                    stable = candidate
+                    last_stable = i - 1
+        if stable is not None:
+            # A new pop grows sharply and stays large for more than one sample.
+            tail = _height(obs[i - 1])
+            pop = (
+                _height(current) > 1.6 * tail
+                and _height(obs[i + 1]) > 1.3 * tail
+                and i - start >= 3
+            )
+            # Partial digits entering/leaving the crop and one-digit OCR changes
+            # are alternatives for the same hit, not independent votes for a hit.
+            changed = (
+                text not in stable
+                and stable not in text
+                and edit_distance(text, stable) > 1
+                and sum(o.text == text for o in obs[i:i + 8]) >= 5
+            )
+            if pop or changed:
+                split = i
+                if changed and not pop:
+                    # Include the initial enlarged, often blurry frames of the new hit.
+                    for j in range(i, last_stable + 2, -1):
+                        if _height(obs[j]) > 1.5 * _height(obs[j - 1]) or obs[j].frame - obs[j - 1].frame >= 6:
+                            split = j
+                            break
+                yield obs[start:split]
+                start = split
+        stable = text
+        last_stable = i
+    yield obs[start:]
+
+
+def _choose_digits(valid: list[Observation], votes: dict[str, float]) -> str:
+    """Prefer observed complete readings over border truncation or glued neighbours."""
+    best = max(votes, key=votes.get)
+    if len(votes) == 1:
+        return best
+    counts = Counter(o.text for o in valid)
+    # At the left boundary a leading digit can disappear for most of a track.
+    if sum(o.text == best and o.bbox[0] <= 0.05 * _height(o) for o in valid) > counts[best] / 2:
+        complete = [
+            s for s in votes
+            if s != best and s.endswith(best) and counts[s] >= 2 and votes[s] >= votes[best] * 0.45
+        ]
+        if complete:
+            return max(complete, key=votes.get)
+    # A repeatedly observed number with extra digits on *both* sides in
+    # different frames is stronger evidence than any single glued variant.
+    if len(best) >= 6 and counts[best] <= len(valid) / 3:
+        for s in sorted(votes, key=votes.get, reverse=True):
+            if s == best or len(s) < 3 or counts[s] < 3 or s not in best:
+                continue
+            left = sum(n for t, n in counts.items() if t != s and t.endswith(s))
+            right = sum(n for t, n in counts.items() if t != s and t.startswith(s))
+            support = sum(n for t, n in counts.items() if t.endswith(s) or t.startswith(s))
+            if min(left, right) >= 2 and support >= 0.7 * len(valid):
+                return s
+    return best
+
+
 @dataclass
 class Track:
     tid: int
@@ -263,22 +358,27 @@ class Track:
     def last(self) -> Observation:
         return self.obs[-1]
 
-    def finalize(self) -> dict | None:
+    def finalize(self, temporal=None) -> dict | None:
         valid = [o for o in self.obs if len(o.text) >= 2 and o.text.isdigit()]
         if not valid:
             return None
         votes: dict[str, float] = defaultdict(float)
         for o in valid:
             votes[o.text] += o.det_conf * (o.ocr_conf**2)
-        best_text, best_weight = max(votes.items(), key=lambda kv: kv[1])
-        vote_share = best_weight / max(1e-6, sum(votes.values()))
-
+        best_text = _choose_digits(valid, votes)
         matching = [o for o in valid if o.text == best_text]
-        peak = max(matching, key=lambda o: o.det_conf * o.ocr_conf)
         element = Counter(o.element for o in matching).most_common(1)[0][0]
+        if temporal is not None:
+            best_text, element, support = temporal.select(valid, best_text, element)
+            matching = [o for o in valid if o.text == best_text]
+        vote_share = votes[best_text] / max(1e-6, sum(votes.values()))
+
+        candidates = [o for o in matching if o.element == element] if temporal is not None else matching
+        peak = max(candidates, key=lambda o: o.det_conf * o.ocr_conf)
         style = Counter(o.style for o in matching).most_common(1)[0][0]
         return {
             "tid": self.tid,
+            **({"temporal_support": round(support, 4)} if temporal is not None else {}),
             "first_frame": self.obs[0].frame,
             "last_frame": self.obs[-1].frame,
             "peak_frame": peak.frame,
@@ -354,16 +454,24 @@ class DamageTracker:
                 self.active.append(Track(tid=self.next_id, obs=[ob]))
                 self.next_id += 1
 
-    def finish(self, min_len: int = 2) -> list[dict]:
+    def finish(self, min_len: int = 2, temporal=None) -> list[dict]:
         out = []
+        next_id = self.next_id
         for tr in self.closed + self.active:
-            fin = tr.finalize()
-            if fin is None:
-                continue
-            if fin["track_len"] >= min_len or (
-                fin["det_conf"] >= 0.68 and fin["ocr_conf"] >= 0.90 and len(fin["text"]) >= 3
-            ):
-                out.append(fin)
+            groups = ((part, j) for g in _hit_groups(tr.obs)
+                      for j, part in enumerate(temporal.split(g) if temporal is not None else [g]))
+            for i, (group, boundary) in enumerate(groups):
+                fin = Track(tr.tid if not i else next_id, group).finalize(temporal)
+                if i:
+                    next_id += 1
+                if fin is None:
+                    continue
+                if fin["track_len"] >= min_len or (
+                    fin["det_conf"] >= 0.68 and fin["ocr_conf"] >= 0.90 and len(fin["text"]) >= 3
+                ):
+                    if boundary:
+                        fin["temporal_start"] = True
+                    out.append(fin)
         out.sort(key=lambda r: (r["first_frame"], r["tid"]))
         return out
 
@@ -376,6 +484,8 @@ def merge_fragmented_tracks(tracks: list[dict], max_frame_gap: int = 18, max_spa
         cx0, cy0, cx1, cy1 = cur["first_bbox"]
         ccx, ccy, ch = (cx0 + cx1) * 0.5, (cy0 + cy1) * 0.5, max(16.0, cy1 - cy0)
         for prev in reversed(merged):
+            if cur.get("temporal_start"):
+                break
             if cur["first_frame"] - prev["last_frame"] > max_frame_gap:
                 continue
             if cur["first_frame"] <= prev["last_frame"]:
@@ -388,6 +498,8 @@ def merge_fragmented_tracks(tracks: list[dict], max_frame_gap: int = 18, max_spa
                 continue
             px0, py0, px1, py1 = prev["last_bbox"]
             pcx, pcy, ph = (px0 + px1) * 0.5, (py0 + py1) * 0.5, max(16.0, py1 - py0)
+            if ch > 1.6 * ph:
+                continue
             if math.hypot(ccx - pcx, ccy - pcy) / max(ch, ph) <= 2.4:
                 matched_prev = prev
                 break
@@ -397,8 +509,13 @@ def merge_fragmented_tracks(tracks: list[dict], max_frame_gap: int = 18, max_spa
             matched_prev["last_frame"] = max(matched_prev["last_frame"], cur["last_frame"])
             matched_prev["last_bbox"] = cur["last_bbox"]
             matched_prev["track_len"] += cur["track_len"]
-            matched_prev["match_votes"] += cur["match_votes"]
+            same = matched_prev["text"] == cur["text"]
+            if same:
+                matched_prev["match_votes"] += cur["match_votes"]
             if cur["confidence"] > matched_prev["confidence"]:
-                for k in ("damage", "text", "peak_frame", "peak_pts", "peak_bbox", "det_conf", "ocr_conf", "confidence"):
+                if not same:
+                    matched_prev["match_votes"] = cur["match_votes"]
+                for k in ("damage", "text", "peak_frame", "peak_pts", "peak_bbox", "det_conf", "ocr_conf",
+                          "element_est", "style_est", "vote_share", "confidence"):
                     matched_prev[k] = cur[k]
     return merged

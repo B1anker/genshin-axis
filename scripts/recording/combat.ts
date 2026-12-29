@@ -7,12 +7,13 @@ import {
   type Explained,
   gearCheck,
   type LogHit,
+  type ObservedCast,
+  observedSteps,
   type Pair,
   script,
   type SimHit,
   type Simulate,
   type Source,
-  type Step,
 } from './fit.ts'
 
 export interface FloatingHit {
@@ -22,6 +23,10 @@ export interface FloatingHit {
   peak_frame: number
   first_pts: number
   peak_pts: number
+  first_bbox?: number[]
+  last_bbox?: number[]
+  peak_bbox?: number[]
+  temporal_start?: boolean
   damage: number
   text: string
   element_est: string
@@ -34,7 +39,7 @@ export interface FloatingHit {
   confidence: number
 }
 
-export type ObservedCast = Cast & { hold?: boolean }
+export type { ObservedCast } from './fit.ts'
 
 export interface InputAction {
   kind: 'attack' | 'charge' | 'dash' | 'jump'
@@ -142,8 +147,6 @@ export const CLOSE_ELEMENTS = new Set([
   'pyro/geo',
 ])
 
-const at60 = (sec: number) => Math.round(sec * 60)
-
 export function isElementCompatible(est: string, simEl: string): boolean {
   if (!est || est === 'unknown' || est === simEl) return true
   return CLOSE_ELEMENTS.has(`${est}/${simEl}`)
@@ -176,86 +179,207 @@ export function hitLogRatio(
   return { gap, crit: null, ratio: observed / sim.damage }
 }
 
-/**
- * Clean up floating-number tracks:
- * 0. Drop static UI/timer false positives (continuous lifetime > 130 frames / ~2.17s)
- *    and low-confidence glued 8-digit OCR outliers (>= 10M with conf < 0.75).
- * 1. Stitch broken continuations of the exact same damage text (e.g. camera pan/flash splits one
- *    floating number into two adjacent tracks within a few frames of the previous track's end).
- * 2. Drop truncated OCR fragments (e.g. "709" near "7098") within the same floating-number window.
- */
+const boxHeight = (box?: number[]) => (box ? box[3] - box[1] : 0)
+
+function boxDistance(a: number[], b: number[]): number {
+  const dx = (a[0] + a[2] - b[0] - b[2]) / 2
+  const dy = (a[1] + a[3] - b[1] - b[3]) / 2
+  return Math.hypot(dx, dy) / Math.max(1, boxHeight(a), boxHeight(b))
+}
+
+function isUnreliableTrack(h: FloatingHit): boolean {
+  if (h.last_frame - h.first_frame > 130 || (h.damage >= 10_000_000 && h.confidence < 0.75)) return true
+
+  // A timer can change digits before the lifetime cutoff. Its white box
+  // stays fixed and includes room for a clock icon, colon and leading zero.
+  const { first_bbox: first, peak_bbox: peak, last_bbox: last } = h
+  if (first && peak && last && h.element_est === 'physical' && h.text.length <= 4 && h.track_len >= 4) {
+    const height = boxHeight(peak)
+    const wide = peak[2] - peak[0] > height * h.text.length
+    if (wide && [first, last].every((box) => box.every((x, i) => Math.abs(x - peak[i]) < height * 0.15))) {
+      return true
+    }
+  }
+  // At the crop boundary a single frame can lose a leading digit or a healing '+'.
+  if (peak && h.match_votes === 1 && (peak[0] <= 1 || peak[1] <= 1) && h.confidence < 0.8) return true
+  if (h.track_len > 1 && h.match_votes === 1 && h.confidence < 0.5) return true
+  // Long OCR strings made up of inconsistent readings of overlapping hits.
+  // Require both weak agreement and few votes, even for a very large value.
+  const fewVotes = h.text.length >= 6 ? h.match_votes <= 3 : h.match_votes === 1
+  return h.text.length >= 5 && fewVotes && h.vote_share < 0.3 && h.confidence < 0.65
+}
+
+function isContinuation(prev: FloatingHit, cur: FloatingHit): boolean {
+  if (cur.temporal_start) return false
+  const span = cur.last_frame - prev.first_frame
+  const gap = cur.first_frame - prev.last_frame
+  if (cur.first_frame <= prev.first_frame || gap < -4 || gap > 36) return false
+
+  // Damage numbers shrink over time. A second full-size pop is a separate hit.
+  const tail = boxHeight(prev.last_bbox)
+  const head = boxHeight(cur.first_bbox)
+  if (tail > 0 && head > tail * 1.6) return false
+  if (gap <= 6) {
+    // A plunge pans vertically by several text heights in a couple of frames.
+    // The old number stays small as it crosses the screen, even after a gap.
+    if (
+      gap >= 0 &&
+      span <= 60 &&
+      prev.last_bbox &&
+      cur.first_bbox &&
+      head > 0 &&
+      head <= tail * 1.2 &&
+      head * 1.6 < boxHeight(prev.first_bbox) &&
+      Math.abs(prev.last_bbox[0] + prev.last_bbox[2] - cur.first_bbox[0] - cur.first_bbox[2]) <= 3 * tail
+    )
+      return true
+    // Short flashes and camera cuts can displace a singleton by a large amount.
+    if (
+      prev.last_bbox &&
+      cur.first_bbox &&
+      Math.min(prev.match_votes, cur.match_votes) >= 3 &&
+      boxDistance(prev.last_bbox, cur.first_bbox) > (gap < 0 ? 1.5 : 3)
+    )
+      return false
+    return span <= 75
+  }
+  // The shrinking tail of a hit hidden behind a banner can lose its hue.
+  if (span <= 75 && head > 0 && head <= tail && head * 1.6 < boxHeight(prev.first_bbox)) return true
+  if (span > 60) return false
+  return Boolean(prev.element_est) && prev.element_est !== 'unknown' && prev.element_est === cur.element_est
+}
+
+/** Resolve a partial reading against a longer alternative in the same part of the screen. */
+function fragmentToDrop(short: FloatingHit, long: FloatingHit, maxGap: number): FloatingHit | undefined {
+  if (!long.text.includes(short.text)) return
+  const delay = Math.abs(short.first_frame - long.first_frame)
+  const overlap = Math.min(short.last_frame, long.last_frame) - Math.max(short.first_frame, long.first_frame)
+  const near = short.peak_bbox && long.peak_bbox && boxDistance(short.peak_bbox, long.peak_bbox) <= 2.5
+  if (delay > maxGap && !near) return
+  if (near === false && short.match_votes >= 3 && long.match_votes >= 3) return
+
+  // A spurious prefix or suffix from an adjacent number must not displace
+  // the consistent shorter reading (e.g. two burning ticks in a single box).
+  const wide =
+    long.peak_bbox && long.peak_bbox[2] - long.peak_bbox[0] > 0.85 * long.text.length * boxHeight(long.peak_bbox)
+  if (short.match_votes >= 3 && short.match_votes > long.match_votes) {
+    if (
+      (overlap >= 0 || delay <= maxGap) &&
+      long.confidence < 0.65 &&
+      short.confidence > long.confidence &&
+      (long.match_votes <= 2 || long.vote_share < 0.35)
+    )
+      return long
+    if (near && overlap >= 0 && wide && long.confidence < 0.7 && long.match_votes <= 3) return long
+    // A brief wider box inside a sustained run of small ticks, with no
+    // enlargement of its own, can read digits from two neighbouring ticks.
+    if (
+      near &&
+      overlap >= 0 &&
+      long.text.length >= short.text.length + 2 &&
+      short.element_est === long.element_est &&
+      short.confidence > long.confidence &&
+      long.last_frame - long.first_frame <= maxGap &&
+      long.confidence < 0.75 &&
+      long.first_bbox &&
+      boxHeight(long.first_bbox) <= 1.3 * boxHeight(long.peak_bbox)
+    )
+      return long
+  }
+  if (
+    delay > maxGap &&
+    (overlap < -maxGap || short.match_votes >= 3 || boxHeight(short.first_bbox) > 1.6 * boxHeight(long.last_bbox))
+  )
+    return
+  if (short.confidence <= long.confidence + 0.25) return short
+}
+
+/** Remove UI noise, stitch occluded tracks, then resolve competing OCR fragments. */
 export function deduplicateFragments(
   floats: FloatingHit[],
   maxFrameGap = 15,
 ): { kept: FloatingHit[]; dropped: number } {
-  // Pass 0: drop static UI counters (e.g. countdown timer "01:39" -> "139" lasting >2s) and glued 8-digit outliers.
-  let filteredOut = 0
-  const clean: FloatingHit[] = []
-  for (const h of floats) {
-    const span = h.last_frame - h.first_frame
-    if (span > 130 || (h.damage >= 10_000_000 && h.confidence < 0.75)) {
-      filteredOut++
-      continue
-    }
-    clean.push(h)
-  }
-
-  // Pass 1: stitch broken continuation tracks with identical text within a single floating-number lifetime.
-  // Allow a wider gap (up to 36 frames within 60-frame total span) when element_est also matches,
-  // which catches floating numbers briefly hidden behind top UI banners (e.g. Xilonen 2929 geo).
-  const byTime = [...clean].sort((a, b) => a.first_frame - b.first_frame || b.track_len - a.track_len)
+  // Never stitch through an intervening new hit of the same value.
+  const byTime = floats
+    .filter((h) => !isUnreliableTrack(h))
+    .sort((a, b) => a.first_frame - b.first_frame || b.track_len - a.track_len)
   const stitched: FloatingHit[] = []
-  let mergedCount = 0
+  const latest = new Map<string, FloatingHit>()
   for (const cur of byTime) {
-    const prev = stitched.find((p) => {
-      if (p.text !== cur.text || cur.first_frame <= p.first_frame) return false
-      const span = cur.last_frame - p.first_frame
-      const gap = cur.first_frame - p.last_frame
-      if (gap >= -4 && gap <= 6 && span <= 75) return true
-      if (
-        p.element_est &&
-        p.element_est !== 'unknown' &&
-        p.element_est === cur.element_est &&
-        gap > 6 &&
-        gap <= 36 &&
-        span <= 60
-      ) {
-        return true
-      }
-      return false
-    })
-    if (prev) {
-      mergedCount++
+    const prev = latest.get(cur.text)
+    if (prev && isContinuation(prev, cur)) {
+      if (cur.last_frame >= prev.last_frame) prev.last_bbox = cur.last_bbox
       prev.last_frame = Math.max(prev.last_frame, cur.last_frame)
       prev.track_len += cur.track_len
+      prev.match_votes += cur.match_votes
       if (cur.confidence > prev.confidence) {
         prev.confidence = cur.confidence
         if (cur.element_est && cur.element_est !== 'unknown') prev.element_est = cur.element_est
       }
       continue
     }
-    stitched.push({ ...cur })
+    const next = { ...cur }
+    stitched.push(next)
+    latest.set(next.text, next)
   }
 
-  // Pass 2: drop truncated substring fragments within the same window.
-  const sorted = [...stitched].sort((a, b) => a.first_frame - b.first_frame || b.text.length - a.text.length)
-  const droppedIdx = new Set<number>()
-  for (let i = 0; i < sorted.length; i++) {
-    const a = sorted[i]
-    for (let j = 0; j < sorted.length; j++) {
-      if (i === j || droppedIdx.has(j)) continue
-      const b = sorted[j]
-      if (Math.abs(a.first_frame - b.first_frame) > maxFrameGap) continue
-      if (b.text.length > a.text.length && b.text.includes(a.text) && a.confidence <= b.confidence + 0.25) {
-        droppedIdx.add(i)
-        break
-      }
+  // Compare each pair once. The first frames are ordered, even after stitching.
+  const dropped = new Set<FloatingHit>()
+  for (let i = 0; i < stitched.length; i++) {
+    const a = stitched[i]
+    if (dropped.has(a)) continue
+    for (let j = i + 1; j < stitched.length; j++) {
+      const b = stitched[j]
+      if (b.first_frame - a.first_frame > Math.max(maxFrameGap, 60)) break
+      if (dropped.has(b) || a.text.length === b.text.length) continue
+      const fragment =
+        a.text.length < b.text.length ? fragmentToDrop(a, b, maxFrameGap) : fragmentToDrop(b, a, maxFrameGap)
+      if (fragment) dropped.add(fragment)
+      if (fragment === a) break
     }
   }
-  return {
-    kept: sorted.filter((_, i) => !droppedIdx.has(i)).sort((a, b) => a.first_pts - b.first_pts),
-    dropped: filteredOut + mergedCount + droppedIdx.size,
-  }
+  const kept = stitched
+    .filter((h) => !dropped.has(h))
+    .sort((a, b) => a.first_pts - b.first_pts || b.text.length - a.text.length)
+  return { kept, dropped: floats.length - kept.length }
+}
+
+/** Infer Kazuha's mid-air attack per cast, including both presses after a cooldown reset. */
+export function inferSkillPlunges(
+  casts: ObservedCast[],
+  stretches: Stretch[],
+  floats: FloatingHit[],
+  inputs?: InputAction[],
+): ObservedCast[] {
+  return casts.map((cast) => {
+    if (cast.status !== 'observed' || cast.action !== 'E' || cast.id !== 'kaedeharakazuha') return cast
+    const field = stretches.find((s) => s.slot === cast.slot && s.pts <= cast.pts && cast.pts < s.end)
+    if (!field) return cast
+    const next = casts.find((c) => c.status === 'observed' && c.pts > cast.pts)
+    const stop = Math.min(field.end, next?.pts ?? Infinity)
+    // Skill -> high plunge in the kit takes 24+36 frames on tap and 58+41 on hold.
+    // Allow for HUD sampling and the time until the number becomes legible.
+    const landing = cast.pts + (cast.hold ? 99 : 60) / 60
+    const pressed = inputs?.some(
+      (a) =>
+        a.slot === cast.slot &&
+        (a.kind === 'attack' || a.kind === 'charge') &&
+        a.pts >= cast.pts &&
+        a.pts <= Math.min(stop, landing - 0.25),
+    )
+    if (pressed === false) return cast
+    const impact = floats.some((h) => {
+      if (h.first_pts >= stop || h.first_pts < landing - 0.15 || h.first_pts > landing + 0.4) return false
+      // Anemo can read as Hydro in bright effects. Without a key overlay require
+      // a distinct Anemo number rather than a continuation of the ascending hit.
+      if (pressed) return ['anemo', 'cryo', 'dendro', 'hydro'].includes(h.element_est)
+      return (
+        h.element_est === 'anemo' &&
+        !floats.some((f) => f.first_pts >= cast.pts && f.first_pts < landing - 0.15 && f.damage === h.damage)
+      )
+    })
+    return impact ? { ...cast, plunge: true } : cast
+  })
 }
 
 /** Infer combat [start, end] window solely from HUD casts and floating hits (no dummy clock needed). */
@@ -292,18 +416,7 @@ export async function attributeFloatingHits(
   options?: { inputActions?: InputAction[]; catalystIds?: Set<string> },
 ): Promise<{ log: LogHit[]; matchedBase: number; activeFallback: number }> {
   const first = stretches[0].id
-  const baseSteps: Step[] = [
-    ...stretches.slice(1).map((s): Step => ({ kind: 'swap', frame: at60(s.pts - start), id: s.id })),
-    ...casts
-      .map((c, idx) => ({ ...c, idx }))
-      .filter((c) => c.status === 'observed')
-      .map(
-        (c): Step =>
-          c.action === 'Q'
-            ? { kind: 'Q', frame: at60(c.pts - start), id: c.id, cast: c.idx }
-            : { kind: 'E', frame: at60(c.pts - start), id: c.id, icon: c.icon, hold: Boolean(c.hold), cast: c.idx },
-      ),
-  ]
+  const baseSteps = observedSteps(stretches, casts, start)
 
   const baseReplay = await simulate(script(baseSteps, first), Math.ceil(duration) + 2)
   const simHits = baseReplay.hits.filter((h) => h.damage > 0)
@@ -414,8 +527,8 @@ export async function attributeFloatingHits(
 }
 
 /**
- * Second-pass global verification after fit(): rescue any unmatched floating hit that
- * matches an unpaired replay hit (e.g., off-field or reaction procs triggered by NAs).
+ * Second-pass global verification after fit(). Recheck ambiguous Swirls against the
+ * final aura changes, then match remaining observations to unused replay hits.
  */
 export function rescueCrossActorMatches(
   floats: FloatingHit[],
@@ -426,8 +539,45 @@ export function rescueCrossActorMatches(
   sources: (Source | null)[] = [],
 ): number {
   const usedSim = new Set<number>()
+  const openSwirls: SimHit[] = []
+  const release = (li: number) => {
+    explainedHits[li] = { skill: null, source: null, crit: null, ratio: null, status: 'unmatched' }
+  }
   for (const p of pairs) {
-    if (p.log !== null && p.sim !== null) usedSim.add(p.sim)
+    if (p.sim === null) continue
+    const sim = replayHits[p.sim]
+    // fit() treats the owner in a battle log as authoritative and aligns reactions
+    // by time alone. Here "reaction" is also a fallback for ambiguous same-color hits.
+    if (sim.id === 'reaction' && sim.ability.startsWith('swirl-')) {
+      const match = p.log === null ? null : hitLogRatio(log[p.log].damage, sim)
+      if (!match || match.gap > 0.2) {
+        openSwirls.push(sim)
+        if (p.log !== null) release(p.log)
+        continue
+      }
+      explainedHits[p.log].ratio = match.ratio
+    }
+    if (p.log !== null) usedSim.add(p.sim)
+  }
+  // A nearby DoT may have taken the Swirl's number in the preliminary replay.
+  // Reopen only a mismatched skill when the number fits an available Swirl closely.
+  for (const p of pairs) {
+    if (p.log === null || p.sim === null || explainedHits[p.log].status !== 'damage') continue
+    const kind = explainedHits[p.log].source?.kind
+    if (kind !== 'E' && kind !== 'Q') continue
+    const hit = log[p.log]
+    if (
+      openSwirls.some(
+        (s) =>
+          s.element === hit.element &&
+          isElementCompatible(floats[p.log].element_est, s.element) &&
+          Math.abs(hit.time - s.frame / 60) <= 0.4 &&
+          hitLogRatio(hit.damage, s)?.gap <= 0.02,
+      )
+    ) {
+      release(p.log)
+      usedSim.delete(p.sim)
+    }
   }
 
   const cands: { cost: number; li: number; si: number; ratio: number; gap: number; crit: boolean | null }[] = []
