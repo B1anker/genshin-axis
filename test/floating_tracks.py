@@ -8,7 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/recording"))
 from combat_vision import damage_crop, verify_digits
-from temporal import Context, TemporalReader, choose, features, segments
+from temporal import Context, TemporalReader, choose, features, segments, track_scores
 from floating import DamageTracker, Observation, Track, merge_fragmented_tracks
 
 
@@ -21,6 +21,32 @@ def observations(values, heights=None, x=10, element="cryo"):
 
 
 class FloatingTracks(unittest.TestCase):
+    def test_optional_membership_discounts_both_scores(self):
+        scores = np.array([[.8, .1], [.4, .9]])
+        np.testing.assert_array_equal(track_scores(scores), scores)
+        np.testing.assert_allclose(track_scores(np.c_[scores, [1., .25]]), [[.8, .1], [.1, .225]])
+
+    def test_three_simultaneous_blooms_keep_separate_ids(self):
+        tracker = DamageTracker()
+        for frame, boxes in [
+            (2256, [(250, 47, 373, 81), (231, 129, 384, 170), (290, 89, 466, 139)]),
+            (2266, [(201, 53, 313, 84), (213, 146, 323, 176), (245, 100, 456, 155)]),
+        ]:
+            tracker.update(frame, [Observation(frame, frame / 30, box, "dendro", .9, "69002", .99)
+                                   for box in boxes])
+        hits = tracker.finish()
+        self.assertEqual(len(hits), 3)
+        for hit in hits:
+            self.assertEqual(set(hit["parallel_tids"]), {h["tid"] for h in hits} - {hit["tid"]})
+
+    def test_simultaneous_ids_survive_two_hand_offs(self):
+        first, second, a, b = [Track(i, observations([69002] * 2, x=x)).finalize()
+                               for i, x in enumerate([10, 300, 10, 300], 1)]
+        a.update(first_frame=6, last_frame=8, parallel_tids=[4])
+        b.update(first_frame=6, last_frame=8, parallel_tids=[3])
+        hits = merge_fragmented_tracks([first, second, a, b])
+        self.assertEqual([(h["tid"], h["parallel_tids"]) for h in hits], [(1, [2]), (2, [1])])
+
     def test_temporal_requires_a_visible_pop_and_cannot_invent_numbers(self):
         obs = observations([60837] * 7, [180, 166, 142, 180, 172, 147, 124], element="anemo")
         tracker = DamageTracker()
@@ -161,6 +187,9 @@ class FloatingTracks(unittest.TestCase):
         self.assertEqual(read([79953] * 2 + [7995] * 3), 7995)
         # A neighbour's digit can equal the first or last one, as in 2026-12-28 19-16-40.mp4.
         self.assertEqual(read([8877] * 2 + [877] * 3), 877)
+        # OBS 2026-12-28 19-16-40, frames 2654–2690. A duplicate
+        # first or last digit also satisfies the old matching-ends test.
+        self.assertEqual(read([877] * 5 + [8877] * 8 + [8817, 8177, 8977, 3877] + [877] * 7), 877)
         self.assertEqual(read([8777] * 2 + [877] * 3), 877)
 
     def test_single_scale_spike_and_one_digit_flicker_do_not_split(self):

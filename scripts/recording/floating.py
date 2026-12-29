@@ -499,6 +499,7 @@ class DamageTracker:
 
     def finish(self, min_len: int = 2, temporal=None) -> list[dict]:
         out = []
+        simultaneous = defaultdict(list)
         next_id = self.next_id
         for tr in self._settled():
             groups = ((part, j) for g in _hit_groups(tr.obs, self.tick)
@@ -515,6 +516,25 @@ class DamageTracker:
                     if boundary:
                         fin["temporal_start"] = True
                     out.append(fin)
+                    for o in group:
+                        if o.text == fin["text"]:
+                            simultaneous[o.frame, o.text].append((fin["tid"], o.bbox))
+        # Compare positions at the same instant. The last box of a long track
+        # can pass through the initial position of a different number.
+        apart = Counter()
+        for boxes in simultaneous.values():
+            for j, (tid, box) in enumerate(boxes):
+                for other, bbox in boxes[:j]:
+                    if box_iou(box, bbox) < .1:
+                        apart[min(tid, other), max(tid, other)] += 1
+        parallel = defaultdict(list)
+        for (a, b), count in apart.items():
+            if count >= 2:
+                parallel[a].append(b)
+                parallel[b].append(a)
+        for hit in out:
+            if hit["tid"] in parallel:
+                hit["parallel_tids"] = sorted(parallel[hit["tid"]])
         out.sort(key=lambda r: (r["first_frame"], r["tid"]))
         return out
 
@@ -528,6 +548,7 @@ def merge_fragmented_tracks(
     """
     tick = round(60.0 / fps, 2)
     merged: list[dict] = []
+    aliases = {}
     for cur in sorted(tracks, key=lambda r: (r["first_frame"], r["tid"])):
         matched_prev = None
         cx0, cy0, cx1, cy1 = cur["first_bbox"]
@@ -562,6 +583,9 @@ def merge_fragmented_tracks(
         if matched_prev is None:
             merged.append(cur)
         else:
+            aliases[cur["tid"]] = matched_prev["tid"]
+            if "parallel_tids" in cur:
+                matched_prev["parallel_tids"] = [*matched_prev.get("parallel_tids", ()), *cur["parallel_tids"]]
             matched_prev["last_frame"] = max(matched_prev["last_frame"], cur["last_frame"])
             matched_prev["last_bbox"] = cur["last_bbox"]
             matched_prev["track_len"] += cur["track_len"]
@@ -574,4 +598,8 @@ def merge_fragmented_tracks(
                 for k in ("damage", "text", "peak_frame", "peak_pts", "peak_bbox", "det_conf", "ocr_conf",
                           "element_est", "style_est", "vote_share", "confidence"):
                     matched_prev[k] = cur[k]
+    # Both sides of a simultaneous pair may have been stitched to earlier fragments.
+    for hit in merged:
+        if "parallel_tids" in hit:
+            hit["parallel_tids"] = sorted({aliases.get(t, t) for t in hit["parallel_tids"]})
     return merged

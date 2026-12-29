@@ -147,7 +147,38 @@ describe('飘字轨迹清理', () => {
     expect(deduplicateFragments([first, second, third, distant]).kept).toEqual([first, second, third, distant])
   })
 
-  test('新一击总是先放大再缩小，缩小后才出现的同值轨迹算残影', () => {
+  test('同帧多次分开的两个同值数字即使端点重合也不拼接', () => {
+    const small = [110, 80, 190, 110]
+    const first = hit(69002, 100, { tid: 1, last_frame: 108, first_bbox: [10, 15, 310, 140], last_bbox: small })
+    const next = hit(69002, 104, { tid: 2, first_bbox: small })
+    expect(deduplicateFragments([first, next]).kept).toHaveLength(1)
+    expect(deduplicateFragments([{ ...first, parallel_tids: [2] }, next]).kept).toHaveLength(2)
+    expect(deduplicateFragments([first, { ...next, parallel_tids: [1] }], { fps: 30 }).kept).toHaveLength(2)
+  })
+
+  test('旧识别结果没有同帧位置时也保留三次月绽放和远处相邻的同值命中', () => {
+    const bloom = (from: number, to: number, first: number[], last: number[], votes: number) =>
+      hit(69002, from, {
+        last_frame: to,
+        first_bbox: first,
+        last_bbox: last,
+        match_votes: votes,
+        element_est: 'dendro',
+      })
+    const hits = [
+      bloom(2250, 2284, [4, 71, 401, 197], [241, 85, 353, 115], 8),
+      bloom(2252, 2268, [261, 14, 383, 73], [192, 57, 300, 88], 7),
+      bloom(2256, 2274, [231, 129, 384, 170], [175, 129, 260, 159], 5),
+    ]
+    expect(deduplicateFragments(hits).kept.map((h) => h.first_frame)).toEqual([2250, 2252, 2256])
+    const distant = [
+      hit(301377, 1844, { last_frame: 1866, first_bbox: [193, 137, 536, 252], last_bbox: [400, 168, 483, 198] }),
+      hit(301377, 1868, { last_frame: 1878, first_bbox: [468, 13, 600, 47], last_bbox: [436, 49, 563, 79] }),
+    ]
+    expect(deduplicateFragments(distant).kept).toHaveLength(2)
+  })
+
+  test('缩小后的同值轨迹在跟踪交接和镜头急转时仍能接回前一击', () => {
     // 2026-12-27 16-04-08.mp4，逐帧截图核对过
     const frames = (tracks: FloatingHit[]) =>
       deduplicateFragments(tracks).kept.map((h) => [h.text, h.first_frame, h.last_frame])
