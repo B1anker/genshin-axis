@@ -107,11 +107,12 @@ def main() -> None:
     models = FloatingDamageV2(args.yolo, args.ocr)
     truth = load_truth(args.truth)
     min_f, max_f = min(t["video_frame"] for t in truth) - 15, max(t["video_frame"] for t in truth) + 30
-    tracker = DamageTracker(max_gap=max(10, args.stride * 6))
 
     with av.open(str(args.video)) as container:
         stream = container.streams.video[0]
         stream.codec_context.thread_type = "AUTO"
+        fps = float(stream.average_rate or 60)
+        tracker = DamageTracker(max_gap=max(10, round(args.stride * 360 / fps)), fps=fps)
         w, h = stream.codec_context.width, stream.codec_context.height
         rx0, ry0, rx1, ry1 = round(w * ROI_X0), round(h * ROI_Y0), round(w * ROI_X1), round(h * ROI_Y1)
         for fidx, frame in enumerate(container.decode(stream)):
@@ -132,7 +133,7 @@ def main() -> None:
                     obs.append(Observation(fidx, pts, d["bbox"], classify_element_from_crop(crop), d["det_conf"], text, ocr_conf))
             tracker.update(fidx, obs)
 
-    tracks = merge_fragmented_tracks(tracker.finish(min_len=2))
+    tracks = merge_fragmented_tracks(tracker.finish(min_len=2), fps=fps)
     out = {"overall": eval_subset(tracks, truth)}
     if args.cutoff_frame > 0:
         out["unseen_tail"] = eval_subset(

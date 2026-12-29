@@ -20,7 +20,7 @@ bun run setup:ocr
 ## 使用
 
 ```sh
-bun run read:combat 实战录像.mp4 --team ~/Downloads/my.txt --enemy-level 110 --stride 2
+bun run read:combat 实战录像.mp4 --team ~/Downloads/my.txt --enemy-level 110
 ```
 
 | 选项 | 默认值 | 说明 |
@@ -28,7 +28,7 @@ bun run read:combat 实战录像.mp4 --team ~/Downloads/my.txt --enemy-level 110
 | `--team 文件` | 无 | 队伍配装（计算器导出的 `axis-team.txt`、预设 JSON，或含多角色面板的导入文本）。省略时仅导出 `floating-hits.tsv`、`field.tsv`、`casts.tsv`（以及 OBS 模式下的 `obs_keys.tsv`） |
 | `--hud-mode` | `auto` | HUD 识别模式：`auto`（检测到左下角 OBS 9 键悬浮窗时自动走 `obs`，否则走 `nn` HUD v3）、`obs`、`nn` 或 `rules`（旧版 `ocr.py` + `hud.ts` 规则） |
 | `--enemy-level` | `110` | 敌人等级（对面板文本/GOOD JSON 导入生效） |
-| `--stride` | `2` | 飘字检测抽帧步长：`1` 为逐帧最准，`2` 约 2 倍速（HUD 固定按约 30 fps 读取；`obs` 模式按原生帧率读按键） |
+| `--stride` | 按帧率 | 飘字检测抽帧步长。默认每秒约取 30 帧，即 60 帧录像隔帧读取，30 帧录像逐帧读取。`1` 为逐帧（HUD 固定按约 30 fps 读取；`obs` 模式按原生帧率读按键） |
 | `--conf` | `0.35` | YOLO 检测阈值 |
 | `--min-conf` | `0.42` | 进入 Rust 回放核验的轨迹综合置信度下限 |
 | `--start-sec` / `--end-sec` | 全片 | 截取长录像的战斗时间段（秒） |
@@ -71,7 +71,7 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 
 每次 E 单独判断，包括祭礼剑重置后的第二次。程序在切人或下一次施放前查找落地飘字，有 OBS 按键记录时还会核对万叶在空中是否按过攻击。判断为下落时，回放脚本会在该次 E 后接 `high_plunge`。万叶一行分别列出下落风伤（`High Plunge`）和染色附加伤（`Soumon Swordsmanship (A1)`）。扩散在「剧变反应」一行，和同色后台伤害按最终回放的时间和数值分别配对。
 
-时间轴取飘字首次识别时间。同值数字缩小后再次放大弹出时，程序会保留新的一击。默认时间轴包含已配对但数值偏离的命中，点「显示未匹配飘字」还可以查看回放没能解释的数字。
+时间轴取飘字首次识别时间。同值数字缩小后再次放大弹出时，程序会保留新的一击。一出现就已缩小的同值数字，若紧跟着前一击，或在前一击缩小后与其短暂重叠，会并入前一击，避免镜头转动或轨迹交接时重复计数。残影只错读一位数字时也会并入。这些间隔都按时间计算，帧率记录在 `vision.json` 的 `meta.fps`；旧文件没有这一项，会按 60 帧处理，30 帧录像需要从原视频重新识别。默认时间轴包含已配对但数值偏离的命中，点「显示未匹配飘字」还可以查看回放没能解释的数字。
 
 ## 模型权重与实测表现
 

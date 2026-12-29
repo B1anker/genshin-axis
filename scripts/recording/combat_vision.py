@@ -84,7 +84,7 @@ def extract_vision(
     out_json: Path,
     yolo_path: Path = DEFAULT_YOLO_ONNX,
     ocr_path: Path = DEFAULT_OCR_ONNX,
-    stride: int = 2,
+    stride: int | None = None,
     conf: float = 0.35,
     start_sec: float = 0.0,
     end_sec: float = 1e9,
@@ -143,7 +143,12 @@ def extract_vision(
     rx0, ry0 = round(w * ROI_X0), round(h * ROI_Y0)
     rx1, ry1 = round(w * ROI_X1), round(h * ROI_Y1)
 
-    tracker = DamageTracker(max_gap=max(10, stride * 6))
+    with av.open(str(video_path)) as container:
+        fps = float(container.streams.video[0].average_rate or 60)
+    if stride is None:
+        # About 30 samples a second: every other frame at 60 fps, every frame at 30 fps.
+        stride = max(1, round(fps / 30))
+    tracker = DamageTracker(max_gap=max(10, round(stride * 360 / fps)), fps=fps)
     hud_frames: list[dict] = []
     last_hud_pts: float | None = None
     processed = 0
@@ -216,7 +221,7 @@ def extract_vision(
         temporal = TemporalReader(temporal_path, hud_nn_result, e_presses)
     raw_tracks = tracker.finish(min_len=2, temporal=temporal)
     filtered, overlaps = temporal.filter_overlaps(raw_tracks) if temporal else (raw_tracks, [])
-    tracks = merge_fragmented_tracks(filtered, max_frame_gap=18, max_span=38)
+    tracks = merge_fragmented_tracks(filtered, max_frame_gap=18, max_span=38, fps=fps)
 
     verification = {}
     conflicts = []
@@ -239,6 +244,7 @@ def extract_vision(
             "height": h,
             "hud_mode": resolved_hud_mode,
             "partyShift": party_shift,
+            "fps": round(fps, 3),
             "stride": stride,
             "conf": conf,
             "processed_dmg_frames": processed,
@@ -281,7 +287,7 @@ def main() -> None:
     )
     parser.add_argument("--hud-encoder", type=Path, default=DEFAULT_HUD_ENCODER_ONNX)
     parser.add_argument("--hud-temporal", type=Path, default=DEFAULT_HUD_TEMPORAL_ONNX)
-    parser.add_argument("--stride", type=int, default=2, help="飘字抽帧步长（1=逐帧最准，2=约2倍速）")
+    parser.add_argument("--stride", type=int, help="飘字抽帧步长（1=逐帧），默认按录像帧率取每秒约 30 帧")
     parser.add_argument("--conf", type=float, default=0.35, help="YOLO 检测置信度阈值")
     parser.add_argument("--start-sec", type=float, default=0.0)
     parser.add_argument("--end-sec", type=float, default=1e9)

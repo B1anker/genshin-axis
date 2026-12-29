@@ -146,6 +146,103 @@ describe('飘字轨迹清理', () => {
     const distant = hit(17190, 156, { first_bbox: [500, 20, 600, 60] })
     expect(deduplicateFragments([first, second, third, distant]).kept).toEqual([first, second, third, distant])
   })
+
+  test('新一击总是先放大再缩小，缩小后才出现的同值轨迹算残影', () => {
+    // 2026-12-27 16-04-08.mp4，逐帧截图核对过
+    const frames = (tracks: FloatingHit[]) =>
+      deduplicateFragments(tracks).kept.map((h) => [h.text, h.first_frame, h.last_frame])
+    const track = (damage: number, from: number, to: number, first: number[], last: number[], votes: number) =>
+      hit(damage, from, { last_frame: to, first_bbox: first, last_bbox: last, peak_bbox: first, match_votes: votes })
+
+    // 两条轨迹短暂跟住同一个数字
+    expect(
+      frames([
+        track(206498, 5970, 5984, [33, 343, 741, 507], [341, 384, 491, 452], 6),
+        track(206498, 5982, 6018, [445, 379, 620, 454], [481, 442, 644, 490], 12),
+      ]),
+    ).toEqual([['206498', 5970, 6018]])
+    // 镜头急转把数字甩到别处，随后右边界截掉末位
+    expect(
+      frames([
+        track(1533, 2364, 2406, [306, 383, 513, 465], [850, 636, 933, 671], 5),
+        track(153, 2408, 2408, [973, 455, 1031, 491], [973, 455, 1031, 491], 1),
+        track(1533, 2410, 2418, [929, 342, 1011, 376], [784, 196, 862, 228], 4),
+      ]),
+    ).toEqual([['1533', 2364, 2418]])
+    // 再次放大弹出的是新一击，同时出现在远处的也可能是另一个目标
+    const pop = track(7114, 5184, 5194, [665, 387, 838, 459], [643, 517, 717, 548], 4)
+    expect(frames([pop, track(7114, 5192, 5214, [826, 497, 996, 569], [759, 643, 835, 680], 12)])).toHaveLength(2)
+    expect(frames([pop, track(7114, 5188, 5200, [60, 80, 134, 114], [62, 78, 136, 110], 6)])).toHaveLength(2)
+  })
+
+  test('几个目标同时受到同值伤害时分别保留', () => {
+    // 60帧纯绿，月绽放n6冰棺112s 的 73 至 77 秒，30 帧录像，人工核对有三次 69002
+    const track = (damage: number, from: number, to: number, first: number[], last: number[], votes: number) =>
+      hit(damage, from, { last_frame: to, first_bbox: first, last_bbox: last, peak_bbox: first, match_votes: votes })
+    const together = [
+      track(69002, 2250, 2284, [5, 71, 365, 197], [241, 85, 337, 115], 8),
+      track(69002, 2252, 2268, [261, 14, 432, 73], [192, 57, 290, 88], 6),
+      track(69002, 2256, 2272, [231, 129, 353, 170], [180, 135, 277, 166], 5),
+    ]
+    expect(deduplicateFragments(together).kept).toHaveLength(3)
+    // 前一击刚弹出两帧，还来不及缩小
+    const pair = [
+      track(9006, 2294, 2306, [33, 124, 333, 243], [160, 155, 243, 188], 5),
+      track(9006, 2296, 2314, [102, 183, 190, 218], [147, 157, 208, 181], 5),
+    ]
+    expect(deduplicateFragments(pair).kept).toHaveLength(2)
+  })
+})
+
+describe('按时间而不是帧号去重', () => {
+  const box = (height: number, x = 100) => [x, 100, x + 3 * height, 100 + height]
+  const hit = (damage: number, frame: number, fps: number, extra: Partial<FloatingHit> = {}) =>
+    mkFloat({ damage, first_frame: frame, first_pts: frame / fps, ...extra })
+
+  test('30 帧录像里间隔一秒的同值伤害不再合并，返回的仍是原片帧号', () => {
+    const at = (fps: number) => {
+      const pair = [0, 0.95].map((t) =>
+        hit(399, Math.round((10 + t) * fps), fps, {
+          last_frame: Math.round((10.3 + t) * fps),
+          first_bbox: box(30),
+          last_bbox: box(24),
+          element_est: 'cryo',
+        }),
+      )
+      return deduplicateFragments(pair, { fps }).kept.map((h) => [h.first_frame, h.last_frame])
+    }
+    expect(at(60)).toHaveLength(2)
+    expect(at(30)).toEqual([
+      [300, 309],
+      [329, 338],
+    ])
+  })
+
+  test('旧飘字的残影夹在几次同值伤害之间时，归回它自己的那一击', () => {
+    // 2026-12-28 19-16-40.mp4 第 738 至 788 帧
+    const tracks = [
+      hit(6114, 740, 60, { last_frame: 782, first_bbox: box(199), last_bbox: box(39, 460), match_votes: 17 }),
+      hit(6114, 770, 60, { last_frame: 826, first_bbox: box(175, 424), last_bbox: box(52, 351), match_votes: 29 }),
+      hit(6114, 784, 60, { last_frame: 788, first_bbox: box(44, 659), last_bbox: box(43, 636), match_votes: 3 }),
+    ]
+    expect(deduplicateFragments(tracks).kept.map((h) => [h.first_frame, h.last_frame])).toEqual([
+      [740, 788],
+      [770, 826],
+    ])
+  })
+
+  test('缩小后错读一位的残影不另计，重新放大的相近数字仍是新一击', () => {
+    const first = hit(7203, 100, 60, { last_frame: 120, first_bbox: box(102), last_bbox: box(30), match_votes: 5 })
+    const tail = hit(7200, 124, 60, {
+      last_frame: 126,
+      first_bbox: box(30, 120),
+      last_bbox: box(30, 120),
+      match_votes: 1,
+    })
+    const pop = { ...tail, first_bbox: box(90, 120) }
+    expect(deduplicateFragments([first, tail]).kept.map((h) => h.damage)).toEqual([7203])
+    expect(deduplicateFragments([first, pop]).kept.map((h) => h.damage)).toEqual([7203, 7200])
+  })
 })
 
 describe('万叶连续两次 E 下落', () => {

@@ -1,7 +1,7 @@
 // Read a general 16:9 combat video (without requiring a dummy-stage damage log):
 // runs v2 ONNX floating-damage extraction + HUD switches/E/Q, then bridges into
 // the Rust engine replay and fit() to verify damage ratios and skill timings.
-//   bun run read:combat <video.mp4 | vision.json> --team <file> [--enemy-level 110] [--stride 2] [--out dir]
+//   bun run read:combat <video.mp4 | vision.json> --team <file> [--enemy-level 110] [--stride N] [--out dir]
 // Setup and limits: docs/recording-combat.md
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -65,7 +65,7 @@ async function main() {
       out: { type: 'string' },
       'enemy-level': { type: 'string', default: '110' },
       'min-conf': { type: 'string', default: '0.42' },
-      stride: { type: 'string', default: '2' },
+      stride: { type: 'string' },
       conf: { type: 'string', default: '0.35' },
       'hud-mode': { type: 'string', default: 'auto' },
       'hud-encoder': { type: 'string' },
@@ -82,7 +82,7 @@ async function main() {
 
   if (positionals.length !== 1) {
     throw Error(
-      '用法：bun run read:combat <录像.mp4 或 vision.json> --team <配装文件> [--enemy-level 110] [--stride 2] [--hud-mode auto|obs|nn|rules]',
+      '用法：bun run read:combat <录像.mp4 或 vision.json> --team <配装文件> [--enemy-level 110] [--stride N] [--hud-mode auto|obs|nn|rules]',
     )
   }
   const input = resolve(positionals[0])
@@ -127,12 +127,11 @@ async function main() {
     const hudTemporalPath = values['hud-temporal'] ?? (hudMode !== 'rules' ? cached?.hudTemporal : undefined)
 
     await extractVision(input, visionPath, [
-      '--stride',
-      values.stride,
       '--conf',
       values.conf,
       '--hud-mode',
       hudMode,
+      ...(values.stride ? ['--stride', values.stride] : []),
       ...(hudEncoderPath ? ['--hud-encoder', hudEncoderPath] : []),
       ...(hudTemporalPath ? ['--hud-temporal', hudTemporalPath] : []),
       ...(yoloPath ? ['--yolo', yoloPath] : []),
@@ -145,10 +144,12 @@ async function main() {
   }
 
   const vision: VisionPayload = JSON.parse(readFileSync(visionPath, 'utf8'))
+  // 旧版 vision.json 没有记录帧率，按 60 帧处理
+  const fps = typeof vision.meta.fps === 'number' && vision.meta.fps > 0 ? vision.meta.fps : 60
   const rawFloats = vision.floating_hits
     .filter((h) => h.confidence >= minConf && h.damage >= 100)
     .sort((a, b) => a.first_pts - b.first_pts)
-  const { kept: floatsAll, dropped: droppedFrags } = deduplicateFragments(rawFloats)
+  const { kept: floatsAll, dropped: droppedFrags } = deduplicateFragments(rawFloats, { fps })
   if (!floatsAll.length) throw Error('过滤后没有可用的飘字命中，请检查 --min-conf 或画面内容')
 
   const getHud = (from = -Infinity, to = Infinity) =>

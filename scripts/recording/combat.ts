@@ -209,8 +209,47 @@ function isUnreliableTrack(h: FloatingHit): boolean {
   return h.text.length >= 5 && fewVotes && h.vote_share < 0.3 && h.confidence < 0.65
 }
 
+/** A new hit pops up large. One that starts small beside or right after a shrunken one is its tail. */
+function isShrunkenTail(prev: FloatingHit, cur: FloatingHit): boolean {
+  const head = boxHeight(cur.first_bbox)
+  const gap = cur.first_frame - prev.last_frame
+  if (!prev.last_bbox || !cur.first_bbox || head <= 0 || head * 1.6 >= boxHeight(prev.first_bbox)) return false
+  if (cur.first_frame <= prev.first_frame || gap > 6 || cur.last_frame - prev.first_frame > 75) return false
+  // Two trackers can share one number for a moment as it shrinks. Enemies hit together show equal
+  // numbers side by side for longer, or a small one before the first has had time to shrink.
+  if (gap < 0) {
+    const handover = gap >= -10 && cur.first_frame - prev.first_frame >= 8
+    return handover && boxDistance(prev.last_bbox, cur.first_bbox) <= 2.5
+  }
+  // The camera can throw a number far across the screen between two samples.
+  return head <= boxHeight(prev.last_bbox) * 1.2 && boxDistance(prev.last_bbox, cur.first_bbox) <= 10
+}
+
+/** Same length with a single digit read differently. */
+const isMisread = (a: string, b: string) =>
+  a.length === b.length && a.length >= 3 && [...a].filter((c, i) => c !== b[i]).length === 1
+
+/**
+ * Several equal hits can overlap, so a tail may belong to an older one than the latest.
+ * Its small, fading digits are also the easiest to misread.
+ */
+function findTailOwner(earlier: FloatingHit[], cur: FloatingHit): FloatingHit | undefined {
+  if (cur.temporal_start) return
+  return earlier.findLast((prev) => {
+    const gap = cur.first_frame - prev.last_frame
+    if (gap < 0 || gap > 36 || cur.last_frame - prev.first_frame > 75) return false
+    if (prev.text === cur.text) return isShrunkenTail(prev, cur)
+    if (!isMisread(prev.text, cur.text) || cur.match_votes > prev.match_votes) return false
+    if (!prev.last_bbox || !cur.first_bbox) return false
+    const head = boxHeight(cur.first_bbox)
+    const shrunken = head <= boxHeight(prev.last_bbox) * 1.2 && head * 1.6 < boxHeight(prev.first_bbox)
+    return shrunken && boxDistance(prev.last_bbox, cur.first_bbox) <= 4
+  })
+}
+
 function isContinuation(prev: FloatingHit, cur: FloatingHit): boolean {
   if (cur.temporal_start) return false
+  if (isShrunkenTail(prev, cur)) return true
   const span = cur.last_frame - prev.first_frame
   const gap = cur.first_frame - prev.last_frame
   if (cur.first_frame <= prev.first_frame || gap < -4 || gap > 36) return false
@@ -294,20 +333,39 @@ function fragmentToDrop(short: FloatingHit, long: FloatingHit, maxGap: number): 
   if (short.confidence <= long.confidence + 0.25) return short
 }
 
-/** Remove UI noise, stitch occluded tracks, then resolve competing OCR fragments. */
+function scaleFrames(h: FloatingHit, by: number): FloatingHit {
+  const at = (frame: number) => Math.round(frame * by)
+  return { ...h, first_frame: at(h.first_frame), last_frame: at(h.last_frame), peak_frame: at(h.peak_frame) }
+}
+
+/**
+ * Remove UI noise, stitch occluded tracks, then resolve competing OCR fragments.
+ * Every frame limit here counts 1/60 s, so other frame rates are converted first.
+ */
 export function deduplicateFragments(
   floats: FloatingHit[],
-  maxFrameGap = 15,
+  { maxFrameGap = 15, fps = 60 }: { maxFrameGap?: number; fps?: number } = {},
 ): { kept: FloatingHit[]; dropped: number } {
+  const scale = 60 / fps
+  if (Math.abs(scale - 1) > 0.01) {
+    const { kept, dropped } = deduplicateFragments(
+      floats.map((h) => scaleFrames(h, scale)),
+      { maxFrameGap },
+    )
+    return { kept: kept.map((h) => scaleFrames(h, 1 / scale)), dropped }
+  }
   // Never stitch through an intervening new hit of the same value.
   const byTime = floats
     .filter((h) => !isUnreliableTrack(h))
     .sort((a, b) => a.first_frame - b.first_frame || b.track_len - a.track_len)
   const stitched: FloatingHit[] = []
+  const tails: FloatingHit[] = []
   const latest = new Map<string, FloatingHit>()
   for (const cur of byTime) {
-    const prev = latest.get(cur.text)
-    if (prev && isContinuation(prev, cur)) {
+    const same = latest.get(cur.text)
+    const prev = same && isContinuation(same, cur) ? same : findTailOwner(stitched, cur)
+    if (prev) {
+      tails.push(cur)
       if (cur.last_frame >= prev.last_frame) prev.last_bbox = cur.last_bbox
       prev.last_frame = Math.max(prev.last_frame, cur.last_frame)
       prev.track_len += cur.track_len
@@ -337,6 +395,11 @@ export function deduplicateFragments(
       if (fragment) dropped.add(fragment)
       if (fragment === a) break
     }
+  }
+  // A tail has moved away from its peak, but can still be cut short by the border or another number.
+  for (const h of stitched) {
+    if (!dropped.has(h) && tails.some((t) => t.text.length > h.text.length && fragmentToDrop(h, t, maxFrameGap) === h))
+      dropped.add(h)
   }
   const kept = stitched
     .filter((h) => !dropped.has(h))
