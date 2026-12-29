@@ -2,7 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { useT } from '@/lib/i18n'
+import { getLocale, loadGameText, useT } from '@/lib/i18n'
 
 /** Shown in place of a page that could not be drawn. `onReset` forgets stored data that may be the cause. */
 export function CrashNotice({ error, onReset }: { error: Error; onReset?: () => void }) {
@@ -52,7 +52,22 @@ export class ErrorBoundary extends Component<{ children: ReactNode; onReset?: ()
   }
 }
 
+/** Focus rings are for the keyboard: after a click the styles keep them off buttons, tabs and links. */
+function watchInput() {
+  const { dataset } = document.documentElement
+  document.addEventListener('pointerdown', () => (dataset.input = 'pointer'), true)
+  document.addEventListener(
+    'keydown',
+    ({ key }) => {
+      if (!['Shift', 'Control', 'Alt', 'Meta'].includes(key)) delete dataset.input
+    },
+    true,
+  )
+}
+
 /** Every page starts here, so none of them can fail into an empty screen. */
-export function mountPage(page: ReactNode, onReset?: () => void) {
+export async function mountPage(page: ReactNode, onReset?: () => void) {
+  watchInput()
+  await loadGameText(getLocale())
   createRoot(document.getElementById('root')).render(<ErrorBoundary onReset={onReset}>{page}</ErrorBoundary>)
 }

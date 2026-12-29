@@ -28,6 +28,8 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 }
 .lab-page :is(button, a):not(:disabled) { cursor: pointer; }
 .lab-page button:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+/* These tabs are slanted, so they draw a slanted ring of their own. */
+.lab-page .lab-tabs [data-slot=tabs-trigger]:focus-visible { outline: none; box-shadow: none; }
 
 /* Header */
 .lab-mast { background: var(--card); }
@@ -496,9 +498,18 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
 .lab-fold .lab-caret, .lab-more .lab-caret, .lab-team-tools .lab-caret { width: 0.875rem; height: 0.875rem; }
 
 /* The slanted tab follows the cut of the party banners. */
-.lab-reports-wrap { border-block: 1px solid var(--border); background: var(--card); }
+.lab-dock-line { display: block; height: 1px; margin-bottom: -1px; }
+.lab-reports-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-block: 1px solid var(--border);
+  background: var(--card);
+  transition: box-shadow 240ms;
+}
+.lab-reports-wrap[data-docked] { box-shadow: 0 0.5rem 1.5rem -0.75rem #1b233366; }
 .lab-reports-bar { display: flex; align-items: center; gap: 0.5rem; max-width: var(--lab-max); margin-inline: auto; padding-inline: var(--lab-gutter); }
-.lab-tabs { min-width: 0; height: auto; padding: 0; gap: 0; background: transparent; color: inherit; flex-wrap: wrap; border-radius: 0; }
+.lab-tabs { --slant: 0.625rem; position: relative; min-width: 0; height: auto; padding: 0; gap: 0; background: transparent; color: inherit; border-radius: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
 .lab-tabs [data-slot=tabs-trigger] {
   position: relative;
   isolation: isolate;
@@ -512,25 +523,62 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 1.0625rem; heigh
   color: var(--muted-foreground);
   background: none;
   box-shadow: none;
+  outline: none;
+  transition: color 200ms;
 }
-.lab-tabs [data-slot=tabs-trigger] svg { width: 1.125rem; height: 1.125rem; }
+.lab-tabs [data-slot=tabs-trigger] svg { width: 1.125rem; height: 1.125rem; transition: color 200ms, translate 200ms; }
+.lab-tabs [data-slot=tabs-trigger]:hover svg { translate: 0 -0.125rem; }
 .lab-tabs [data-slot=tabs-trigger]::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transition: background-color 200ms;
 }
-.lab-tabs [data-slot=tabs-trigger]:hover::before { background: var(--muted); }
+.lab-tabs [data-slot=tabs-trigger]:not([data-state=active]):hover { color: var(--foreground); }
+.lab-tabs [data-slot=tabs-trigger]:not([data-state=active]):hover::before { background: var(--muted); }
 .lab-tabs [data-slot=tabs-trigger][data-state=active] { color: #fff; }
-.lab-tabs [data-slot=tabs-trigger][data-state=active]::before {
+.lab-tabs [data-state=active] svg { color: #ffda91; }
+/* The focus ring is drawn with the tab's own slant. */
+.lab-tabs [data-slot=tabs-trigger]:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0.25rem 0.375rem 0.375rem;
+  background: var(--ring);
+  clip-path: polygon(
+    evenodd,
+    var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%, var(--slant) 0,
+    calc(var(--slant) + 1px) 2px, calc(100% - 3px) 2px, calc(100% - var(--slant) - 1px) calc(100% - 2px), 3px calc(100% - 2px), calc(var(--slant) + 1px) 2px
+  );
+}
+.lab-tabs [data-slot=tabs-trigger][data-state=active]:focus-visible::after { background: #ffda91; }
+
+.lab-tab-mark {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
   background: linear-gradient(110deg, #202a44, #36476a);
   border-bottom: 3px solid #dfba77;
-  animation: lab-trace 210ms ease-out;
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transition: translate 380ms cubic-bezier(0.3, 1.2, 0.4, 1), width 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.lab-tabs [data-state=active] svg { color: #ffda91; }
-.lab-tabs [data-slot=tabs-trigger]:focus-visible { outline-color: var(--ring); }
-.lab-tabs [data-slot=tabs-trigger][data-state=active]:focus-visible { outline-offset: -5px; outline-color: #ffda91; }
+/* Halftone and a passing light, as on the banners. */
+.lab-tab-mark::before { content: ""; position: absolute; inset: 0; background: radial-gradient(#ffffff40 1px, transparent 1.25px) 0 0 / 5px 5px; mask-image: linear-gradient(100deg, transparent 45%, #000); }
+.lab-tab-mark > i { position: absolute; inset: 0; background: linear-gradient(105deg, #fff0 35%, #ffffff59 50%, #fff0 65%); translate: 110%; animation: mo-gleam 700ms 160ms ease-out backwards; }
+
+/* Which team this is, once its banners have scrolled away. */
+.lab-dock-team { display: flex; align-items: baseline; gap: 0.375rem; margin-left: auto; padding: 0.25rem 0.75rem; border-radius: 2rem; opacity: 0; visibility: hidden; translate: 0 -0.75rem; transition: opacity 200ms, translate 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 200ms; }
+[data-docked] .lab-dock-team { opacity: 1; visibility: visible; translate: 0; }
+.lab-dock-team:hover { background: var(--accent); }
+.lab-dock-team > span { display: flex; align-self: center; margin-right: 0.25rem; }
+.lab-dock-team .lab-dock-face { width: 2rem; height: 2rem; margin-left: -0.5rem; background: var(--art-light); box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--art); transition: translate 260ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.lab-dock-team:hover .lab-dock-face { translate: 0 -0.125rem; }
+.lab-dock-team b { font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.lab-dock-team small { font-size: 0.6875rem; font-weight: 600; color: var(--muted-foreground); }
+.lab-dock-team + .lab-more { margin-left: 0; }
+@media (max-width: 980px) { .lab-dock-team { display: none; } .lab-dock-team + .lab-more { margin-left: auto; } }
+
 .lab-more { margin-left: auto; flex: none; padding: 0.375rem 0.75rem; border-radius: 2rem; }
 .lab-more:is(:hover, [data-state=open]) { color: var(--primary); background: var(--accent); }
 
@@ -564,7 +612,6 @@ button.lab-roster-slot[aria-pressed=true] { box-shadow: inset 0.25rem 0 var(--ar
 .lab-chart-frame { --plot-height: 5.375rem; }
 .lab-score .lab-chart-frame { --plot-height: 7.25rem; margin-top: 0.375rem; }
 .lab-score .lab-seal { position: absolute; right: 0; top: 0; width: 10rem; height: 10rem; opacity: 0.085; z-index: -1; pointer-events: none; }
-.lab-overview-title { font-weight: 700; }
 .lab-overview-dps { font-family: var(--font-figure); font-variant-numeric: lining-nums tabular-nums; font-size: 3.25rem; font-weight: 800; line-height: 1; }
 /* Stack the share under the name and figures when the card is narrow. */
 .lab-shares { container-type: inline-size; }
@@ -752,8 +799,12 @@ button.lab-roster-slot[aria-pressed=true] { box-shadow: inset 0.25rem 0 var(--ar
   .lab-tabs [data-slot=tabs-trigger] { padding-inline: 0.5rem; }
   .lab-tabs:lang(en) [data-slot=tabs-trigger] { font-size: 0.8125rem; padding-inline: 0.375rem; }
   .lab-more:lang(en) { padding-inline: 0; font-size: 0.75rem; }
-  .lab-tabs [data-slot=tabs-trigger]::before { clip-path: polygon(0.375rem 0, 100% 0, calc(100% - 0.375rem) 100%, 0 100%); }
+  .lab-tabs { --slant: 0.375rem; }
   .lab-team-tools h2 button > svg:first-child { display: none; }
 
   .lab-page .rotation-zoom span { display: none; }
 }
+
+/* After a click, focus moves without a ring; keys bring the rings back. */
+[data-input=pointer] :is(button, a, summary, [role=tab]):focus-visible { outline: none !important; --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000; }
+[data-input=pointer] .lab-tabs [data-slot=tabs-trigger]:focus-visible::after { content: none; }

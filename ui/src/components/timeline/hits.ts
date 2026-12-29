@@ -1,6 +1,6 @@
 import { hitKind, hitSourceLabel } from '@shared/combat/hit-labels.ts'
 import { fmt } from '@shared/format.ts'
-import { getLocale, localizeElement, translate } from '@/lib/i18n'
+import { gameText, getLocale, localizeElement, translate } from '@/lib/i18n'
 import '@/lib/locales/analysis'
 
 // The legend and the Pixi plot use the same outlines, centred on (0, 0) in a 16-unit box.
@@ -187,7 +187,10 @@ function sharedHitNote(hit: Hit) {
 export function timelineHitLabel(hit: Hit, char: { id: string }) {
   const locale = getLocale()
   const element = hitKind(hit) === 'stellar' && hit.element ? localizeElement(hit.element, locale) : ''
-  const label = (element ?? '') + hitSourceLabel(hit, char)
+  const label = gameText(
+    element + (locale === 'en' || locale === 'ko' ? ' ' : '') + hitSourceLabel(hit, char),
+    locale,
+  ).trim()
   const state = critState(hit)
   const crit =
     state === 'neutral' ? sharedHitNote(hit) : translate(locale, state ? 'analysis.crit' : 'analysis.nonCrit')

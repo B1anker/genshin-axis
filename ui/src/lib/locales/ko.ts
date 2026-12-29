@@ -33,6 +33,8 @@ export const ko: Messages = {
   'common.import': '가져오기',
   'common.copy': '복사',
   'common.copied': '복사됨',
+  'common.showMore': '{count}개 더 보기',
+  'common.showLess': '접기',
   'common.details': '상세',
   'common.none': '없음',
   'common.all': '전체',
@@ -184,9 +186,6 @@ export const ko: Messages = {
   'notice.failedCandidates': '후보 {count}개 실행 실패로 순위에서 제외됨. {details}',
   'notice.incompleteChars': '{names}의 일부 메커니즘이 아직 구현되지 않았습니다.',
   'notice.diffConditions': '전투 조건 또는 로테이션 설정이 대조군과 달라 DPS에 영향을 줄 수 있습니다.',
-  'notice.engineMismatch':
-    '대조군은 {base}, 현재는 {current}을(를) 사용 중이며 엔진 차이가 결과에 영향을 줄 수 있습니다.',
-  'notice.legacyEngine': '구버전 엔진',
   'boot.wasmUnavailable': 'WASM 엔진을 사용할 수 없습니다. `bun run build:wasm` 실행 후 새로고침하세요.',
   'boot.runtimeError': '엔진 버전을 읽을 수 없습니다. 로컬 서버를 확인하고 새로고침하세요.',
   'toast.unreadableTeam': '파티 데이터를 읽을 수 없어 현재 파티를 유지했습니다',
@@ -236,8 +235,7 @@ export const ko: Messages = {
   'report.tabAura': '부착',
   'report.tabRanking': '후보 목록',
   'report.reactions': '원소 반응',
-  'report.reactionsDesc': '{duration}초 동안 각 캐릭터의 평균 발동 횟수입니다. 개화와 후속 폭발은 별도 집계됩니다.',
-  'report.reactionHeader': '반응 / 합계',
+  'report.reactionsDesc': '{duration}초 동안의 평균 발동 횟수',
   'report.otherReaction': '기타 반응',
   'report.noReactions': '이 로테이션에서는 원소 반응이 발동되지 않았습니다.',
   'report.skillsAndPanels': '스킬 및 초기 스탯',
@@ -314,6 +312,7 @@ export const ko: Messages = {
   'panel.weaponInfo': '{name} Lv.{lvl} · {refine}재련',
 
   // Report remaining
+  'report.backToTeam': '파티로 돌아가기',
   'report.tabsAria': '시뮬레이션 결과',
   'report.rotationDetails': '사이클 상세',
   'report.replayGroup': '전투 리플레이',
@@ -326,8 +325,7 @@ export const ko: Messages = {
   'report.damageSources': '피해 출처 · DPS',
   'report.rankingTitle': '로테이션 비교',
   'report.waitNote': '엔진이 대기/제한을 기록했습니다 ({warns}). 소요 시간이 포함되었습니다.',
-  'report.timelineReplayNote':
-    '{reason} 타임라인은 단일 시뮬레이션 결과이며 실제 시전은 에너지와 쿨타임에 따라 달라집니다.',
+  'report.timelineReplayNote': '타임라인은 단일 시뮬레이션 결과이며 실제 시전은 에너지와 쿨타임에 따라 달라집니다.',
   'report.baselineSummary': '기준 A · {names} · {dps} DPS',
   'report.iterSummary': '{count}회 평균 · 중앙 50% {q1} – {q3}',
   'report.rivalCompare': '{name} 온필드 최고 후보보다 파티 평균 DPS가 {diff} 높습니다.{similar}',

@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Fresh } from './Motion'
 import { dec, fmt } from '@shared/format.ts'
-import { localizeElement, useLocale, useT } from '@/lib/i18n'
+import { gameText, localizeElement, useLocale, useT } from '@/lib/i18n'
 
 export const portraitSrc = (char: any): string => char.image || `/icons/characters/${char.icon}.png`
 
-export const compactName = (name) => (name ?? '').replace(' (', '（').replace('元素)', '）')
+export const compactName = (name) => (name ?? '').replace(/ \((.)元素\)/, '（$1）')
 
 export const rarityOf = (item) => item?.rarity ?? (item?.rarities ? Math.max(...item.rarities) : 5)
 
@@ -43,7 +43,7 @@ export function Avatar({ char, className, lazy = false }: { char: any; className
   const src = char.image || `/icons/characters/${char.icon}.png`
   return (
     <span className={cn('avatar', char.element, className)}>
-      <span>{char.name?.[0] ?? '?'}</span>
+      <span>{gameText(char.name)?.[0] ?? '?'}</span>
       {!hidden && (
         <img className="face" alt="" loading={lazy ? 'lazy' : undefined} src={src} onError={() => setHidden(true)} />
       )}

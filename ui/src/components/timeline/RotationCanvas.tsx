@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { FillGradient, GraphicsPath } from 'pixi.js'
-import { getLocale, translate } from '@/lib/i18n'
+import { gameText, getLocale, translate } from '@/lib/i18n'
 import { uiScale } from '@/lib/ui-scale'
 import { collapseActions, turnLabel } from '@shared/combat/timeline.ts'
 import { fmt } from '@shared/format.ts'
@@ -759,9 +759,24 @@ export function PixiRotationCanvas({
         const accentColor = pal.bar
         const textColor = dark ? turnTone : mixColor(accentColor, turnTone, 0.45)
 
-        barsGfx.roundRect(x0, barY, w, barH, Math.min(w / 2, barRadius)).fill(turnFill)
+        const lean = Math.min(w / 3, barRadius)
+        const plate = [x0 + lean, barY, x0 + w, barY, x0 + w - lean, barY + barH, x0, barY + barH]
+        barsGfx.poly(plate).fill(turnFill)
+        // A darker foot, like the edge under the party banners.
+        barsGfx
+          .poly([
+            x0 + lean / 6,
+            barY + barH - 2.5 * k,
+            x0 + w - lean * 0.85,
+            barY + barH - 2.5 * k,
+            x0 + w - lean,
+            barY + barH,
+            x0,
+            barY + barH,
+          ])
+          .fill({ color: turnTone, alpha: 0.55 })
         if (isHov || isLit) {
-          barsGfx.roundRect(x0, barY, w, barH, Math.min(w / 2, barRadius)).stroke({
+          barsGfx.poly(plate).stroke({
             width: isHov ? 1.8 : 1.3,
             color: isHov ? accentColor : dark ? pal.tone : pal.bar,
             alpha: 0.95,
@@ -787,7 +802,7 @@ export function PixiRotationCanvas({
         const token = (text: string, idx: number) => {
           const tier = tokenTier(text)
           const isBurst = tier === 'burst'
-          const txt = acquireText(text, {
+          const txt = acquireText(gameText(text), {
             family: SANS_FONT,
             size: barFontSize,
             color: textColor,

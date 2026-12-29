@@ -78,12 +78,10 @@ export function CompareBar({
             </Button>
           ) : (
             <>
-              <h2 className="font-semibold">
+              <h2 className="lab-title">
                 {t('compare.currentLabel')} · {t('compare.liveTeam')}
               </h2>
-              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
-                {t(unchanged ? 'compare.noChangesYet' : 'compare.pendingDiff')}
-              </p>
+              {!unchanged && <p className="text-[0.8125rem] text-muted-foreground">{t('compare.pendingDiff')}</p>}
             </>
           )}
           {ready && onSwapAB && (
@@ -100,7 +98,8 @@ export function CompareBar({
               {t('compare.loadA')}
             </Button>
           )}
-          <EndComparisonButton disabled={busy} onClick={onUnpin} />
+          {/* Until there is a result, the control panel's own button is right above. */}
+          {ready && <EndComparisonButton disabled={busy} onClick={onUnpin} />}
         </div>
       </div>
       {(!ready || editing) && (

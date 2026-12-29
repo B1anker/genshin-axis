@@ -1,29 +1,31 @@
 import React, { useMemo, useState } from 'react'
 import {
   ArrowLeft,
+  ArrowLeftRight,
+  ChartNoAxesColumn,
+  ChartPie,
   Check,
   ChevronDown,
+  ChevronRight,
   Copy,
+  Crown,
   Download,
-  Pin,
-  ChartNoAxesColumn,
-  ArrowLeftRight,
-  Gem,
-  GanttChart,
-  Zap,
-  Swords,
-  ListOrdered,
-  ChartPie,
   Droplets,
+  GanttChart,
+  Gem,
+  ListOrdered,
   PanelsTopLeft,
+  Pin,
+  Swords,
+  Zap,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CountUp, nth } from '@/components/common/Motion'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { Tabs, TabsContent } from '@/components/ui/tabs'
+import { ReportBar, useSteadyTabs } from './ReportBar'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import {
   DropdownMenu,
@@ -34,6 +36,7 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/common/GenshinMedia'
+import { Empty, Hint, Who } from '@/components/common/Themed'
 import { HitListView } from '@/components/common/HitListView'
 import { ElementIcon } from './PartyArt'
 import { TimelineView } from '@/components/timeline/TimelineView'
@@ -42,7 +45,7 @@ import { AuraLogView } from './AuraLogView'
 import { CompareView } from './CompareView'
 import { abilityName } from '@shared/combat/ability-names.ts'
 import { dec, fmt } from '@shared/format.ts'
-import { localizeReaction, useLocale, useT } from '@/lib/i18n'
+import { gameText, localizeReaction, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
 import '@/lib/locales/compare'
 import { buildCompareSnapshot } from '@lib/compare.ts'
@@ -316,210 +319,218 @@ export function DpsAreaChart({ best, baseline = null, element = '', onJumpSecond
   )
 }
 
-function SearchNoteBanner({ data, className = '' }) {
+function SearchNote({ data }) {
   const t = useT()
   const { optimization: o, firstPass, best: b } = data
   const gain = b.dps - firstPass
   const close = gain < (2 * Math.hypot(o.initial.sd, b.sd)) / Math.sqrt(b.iterations)
-  const score =
-    gain > 0
-      ? t('report.searchImproved', {
-          first: fmt(firstPass),
-          best: fmt(b.dps),
-          close: close ? t('report.searchClose') : '',
-        })
-      : t('report.searchKept')
   return (
-    <div
-      className={cn(
-        'mo-rise flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-lg bg-muted px-3.5 py-2 text-[0.8125rem] text-foreground',
-        className,
-      )}
-    >
-      <span className="font-semibold">{t('report.searchCount', { count: data.ranking.length })}</span>
-      {o.reserveGuard && (
-        <span className="rounded-md bg-card/80 px-1.5 py-0.5 text-xs font-medium text-primary border border-border/70">
-          {t('report.reserveGuard')}
-        </span>
-      )}
-      <span className="font-medium text-foreground/90">{score}</span>
+    <div className="lab-search mo-rise">
+      <b>{t('report.searchCount', { count: data.ranking.length })}</b>
+      <span className="font-medium">
+        {gain > 0
+          ? t('report.searchImproved', {
+              first: fmt(firstPass),
+              best: fmt(b.dps),
+              close: close ? t('report.searchClose') : '',
+            })
+          : t('report.searchKept')}
+      </span>
+      {o.reserveGuard && <Badge variant="secondary">{t('report.reserveGuard')}</Badge>}
     </div>
+  )
+}
+
+/** A figure for one character, with a bar that places it among the team's. */
+function Figure({ value, all, element, format }) {
+  const max = Math.max(...all)
+  return (
+    <span className={cn(element, 'lab-figure', value > 0 && value === max && 'is-top')}>
+      {format(value)}
+      <i aria-hidden="true">
+        <i style={{ width: percentage(value, max) }} />
+      </i>
+    </span>
   )
 }
 
 function StatsTab({ best, chars }) {
   const [locale] = useLocale()
   const t = useT()
-  const totals = {}
+  const totals: Record<string, number> = {}
   for (const c of best.characters) {
-    for (const [key, v] of Object.entries(c.reactions)) {
-      totals[key] = (totals[key] ?? 0) + v
-    }
+    for (const [key, v] of Object.entries(c.reactions)) totals[key] = (totals[key] ?? 0) + Number(v)
   }
-  const fields: [string, number, boolean?][] = [
-    [t('stat.atk'), 5],
-    [t('stat.hp'), 3],
-    [t('stat.def'), 2],
-    [t('stat.em'), 8],
-    [t('stat.cr'), 9, true],
-    [t('stat.cd'), 10, true],
-    [t('stat.er'), 7, true],
+  const special = { mavuika: t('report.usesFightingSpirit'), skirk: t('report.usesSerpentsSubtlety') }
+  const rate = (v: number) => dec(v * 100) + '%'
+  const rows: [string, (c: any) => number, (v: number) => React.ReactNode][] = [
+    [t('report.skillUses'), (c) => c.actions.skill, dec],
+    [t('report.burstUses'), (c) => c.actions.burst, dec],
+    [t('report.endEnergy'), (c) => (special[c.id] ? 0 : c.energy), dec],
+    [t('stat.atk'), (c) => c.snapshot[5], fmt],
+    [t('stat.hp'), (c) => c.snapshot[3], fmt],
+    [t('stat.def'), (c) => c.snapshot[2], fmt],
+    [t('stat.em'), (c) => c.snapshot[8], fmt],
+    [t('stat.cr'), (c) => c.snapshot[9], rate],
+    [t('stat.cd'), (c) => c.snapshot[10], rate],
+    [t('stat.er'), (c) => c.snapshot[7], rate],
   ]
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <h3 className="text-[0.9375rem] font-semibold">{t('report.reactions')}</h3>
-        <p className="text-xs text-muted-foreground">{t('report.reactionsDesc', { duration: best.duration })}</p>
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <h3 className="lab-title">
+          {t('report.reactions')}
+          <small>{t('report.reactionsDesc', { duration: best.duration })}</small>
+        </h3>
         {Object.keys(totals).length ? (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('report.reactionHeader')}</TableHead>
-                {chars.map((c) => (
-                  <TableHead key={c.id}>{c.name}</TableHead>
-                ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {Object.entries(totals)
-                .sort(sortDesc)
-                .map(([key, v]) => (
-                  <TableRow key={key}>
-                    <TableCell>
-                      {localizeReaction(key, locale) === key
-                        ? t('report.otherReaction')
-                        : localizeReaction(key, locale)}{' '}
-                      · {dec(v)}
-                    </TableCell>
-                    {best.characters.map((c) => (
-                      <TableCell key={c.id}>{c.reactions[key] ? dec(c.reactions[key]) : '—'}</TableCell>
-                    ))}
-                  </TableRow>
-                ))}
-            </TableBody>
-          </Table>
+          <div className="lab-reactions">
+            {Object.entries(totals)
+              .sort(sortDesc)
+              .map(([key, total]) => {
+                const name = localizeReaction(key, locale)
+                const element = sourceElement(key, 'physical')
+                return (
+                  <div key={key} className={element}>
+                    <strong>
+                      <ElementIcon element={element} />
+                      {name === key ? t('report.otherReaction') : name}
+                    </strong>
+                    <em>{dec(total)}</em>
+                    <div className="lab-reaction-parts">
+                      {best.characters.map((c, i) =>
+                        c.reactions[key] ? (
+                          <span
+                            key={c.id}
+                            title={`${chars[i].name} · ${dec(c.reactions[key])}`}
+                            className={chars[i].element}
+                            style={{ ...nth(i), flexGrow: c.reactions[key] }}
+                          >
+                            <Avatar char={chars[i]} />
+                            {dec(c.reactions[key])}
+                          </span>
+                        ) : null,
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+          </div>
         ) : (
-          <p className="text-sm text-muted-foreground">{t('report.noReactions')}</p>
+          <Empty icon={Droplets}>{t('report.noReactions')}</Empty>
         )}
-      </div>
+      </section>
 
-      <div className="space-y-2">
-        <h3 className="text-[0.9375rem] font-semibold">{t('report.skillsAndPanels')}</h3>
+      <section className="space-y-3">
+        <h3 className="lab-title">
+          {t('report.skillsAndPanels')}
+          <Hint label={t('common.details')}>{t('report.snapshotNote')}</Hint>
+        </h3>
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{t('report.statItem')}</TableHead>
               {chars.map((c) => (
-                <TableHead key={c.id}>{c.name}</TableHead>
+                <TableHead key={c.id}>
+                  <Who char={c} />
+                </TableHead>
               ))}
             </TableRow>
           </TableHeader>
           <TableBody>
-            <TableRow>
-              <TableCell>{t('report.skillUses')}</TableCell>
-              {best.characters.map((c) => (
-                <TableCell key={c.id}>{dec(c.actions.skill)}</TableCell>
-              ))}
-            </TableRow>
-            <TableRow>
-              <TableCell>{t('report.burstUses')}</TableCell>
-              {best.characters.map((c) => (
-                <TableCell key={c.id}>{dec(c.actions.burst)}</TableCell>
-              ))}
-            </TableRow>
-            <TableRow>
-              <TableCell>{t('report.endEnergy')}</TableCell>
-              {best.characters.map((c) => (
-                <TableCell key={c.id}>
-                  {c.id === 'mavuika'
-                    ? t('report.usesFightingSpirit')
-                    : c.id === 'skirk'
-                      ? t('report.usesSerpentsSubtlety')
-                      : dec(c.energy)}
-                </TableCell>
-              ))}
-            </TableRow>
-            {fields.map(([label, idx, isPct]) => (
-              <TableRow key={label}>
-                <TableCell>{label}</TableCell>
-                {best.characters.map((c) => (
-                  <TableCell key={c.id}>{isPct ? dec(c.snapshot[idx] * 100) + '%' : fmt(c.snapshot[idx])}</TableCell>
-                ))}
-              </TableRow>
-            ))}
+            {rows.map(([label, valueOf, format], row) => {
+              const all = best.characters.map(valueOf)
+              return (
+                <TableRow key={label} style={nth(row)}>
+                  <TableCell>{label}</TableCell>
+                  {best.characters.map((c, i) => (
+                    <TableCell key={c.id}>
+                      {row === 2 && special[c.id] ? (
+                        <span className="text-xs text-muted-foreground">{special[c.id]}</span>
+                      ) : (
+                        <Figure value={all[i]} all={all} element={chars[i].element} format={format} />
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              )
+            })}
           </TableBody>
         </Table>
-        <p className="text-xs text-muted-foreground">{t('report.snapshotNote')}</p>
-      </div>
+      </section>
 
-      <div className="space-y-2">
-        <h3 className="text-[0.9375rem] font-semibold">{t('report.damageSources')}</h3>
-        <div className="divide-y divide-border rounded-xl border border-border bg-white">
+      <section className="space-y-3">
+        <h3 className="lab-title">{t('report.damageSources')}</h3>
+        <div className="lab-sources">
           {best.characters.map((c, i) => (
-            <CharacterSourceBreakdown key={c.id} char={chars[i]} charStats={c} />
+            <CharacterSources key={c.id} char={chars[i]} charStats={c} />
           ))}
         </div>
-      </div>
+      </section>
     </div>
   )
 }
 
-function CharacterSourceBreakdown({ char, charStats }) {
+const shownSources = 4
+
+function CharacterSources({ char, charStats }) {
   const [locale] = useLocale()
+  const t = useT()
   const [open, setOpen] = useState(false)
+  const sources = Object.entries(charStats.sources).sort(sortDesc)
+  const hidden = sources.length - shownSources
   return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-sm font-medium transition-colors hover:bg-muted/50">
-        <span>
-          {char.name}　<b className="font-semibold text-primary">{fmt(charStats.dps)}</b>
-        </span>
-        <ChevronDown className={cn('size-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
-      </CollapsibleTrigger>
-      <CollapsibleContent className="bg-muted/30 px-4 pb-3 space-y-1.5">
-        {Object.entries(charStats.sources)
-          .sort(sortDesc)
-          .map(([k, v]) => {
-            const pct = charStats.dps > 0 ? (100 * Number(v)) / charStats.dps : 0
-            const elem = sourceElement(k, char.element || 'physical')
-            return (
-              <div
-                key={k}
-                className={cn(
-                  elem,
-                  'grid grid-cols-[minmax(0,1fr)_5rem_3rem_4rem] items-center gap-2 text-[0.8125rem] py-0.5',
-                )}
-              >
-                <span className="truncate">
-                  {localizeReaction(k, locale) !== k
-                    ? localizeReaction(k, locale)
-                    : abilityName(charStats.id, k, undefined)}
-                </span>
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <div className="lab-share-fill h-full" style={{ width: `${Math.min(100, pct)}%` }} />
-                </div>
-                <span className="text-right text-xs text-muted-foreground">{pct.toFixed(1)}%</span>
-                <strong className="text-right">{fmt(v)}</strong>
-              </div>
-            )
-          })}
-      </CollapsibleContent>
-    </Collapsible>
+    <article className={cn(char.element, 'lab-source')}>
+      <header>
+        <Who char={char} />
+        <strong>
+          <CountUp value={charStats.dps} />
+        </strong>
+      </header>
+      {(open ? sources : sources.slice(0, shownSources)).map(([key, dps], i) => {
+        const share = percentage(dps, charStats.dps)
+        const reaction = localizeReaction(key, locale)
+        const name = reaction !== key ? reaction : gameText(abilityName(charStats.id, key, undefined), locale)
+        return (
+          <div key={key} className={cn(sourceElement(key, char.element || 'physical'), 'lab-source-row')}>
+            <span className="truncate" title={name}>
+              {name}
+            </span>
+            <span>
+              <i className="lab-share-fill block h-full" style={{ ...nth(i % shownSources), width: share }} />
+            </span>
+            <small>{share}</small>
+            <b>{fmt(dps)}</b>
+          </div>
+        )
+      })}
+      {hidden > 0 && (
+        <button type="button" className="lab-more-rows" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? t('common.showLess') : t('common.showMore', { count: hidden })}
+          <ChevronDown className="lab-caret" />
+        </button>
+      )}
+    </article>
   )
 }
+
+const shownRanks = 12
 
 function RankingTab({ data, chars }) {
   const [locale] = useLocale()
   const t = useT()
   const [copied, setCopied] = useState(false)
+  const [open, setOpen] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
-  const nameOf = (id) => chars.find((c) => c.id === id)?.name ?? id
+  const charOf = (id) => chars.find((c) => c.id === id)
   const missing = o.traced < o.leaders ? t('rank.missingTrace', { count: o.leaders - o.traced }) : ''
   const refined = data.refined - o.timed
   const strategy = refined ? t('rank.refinedExtra', { count: refined }) : ''
   const recovery = rows.find((r) => r.kind === 'adaptive')
   const original = rows.find((r) => r.kind !== 'adaptive' && r.kind !== 'policy')
   const prior = rows.find((r) => r.kind !== 'policy')
+  const drivers = new Set(rows.map((r) => r.driver)).size
+  const lowest = Math.min(...rows.map((r) => r.dps))
 
   const pair = (a, c) =>
     dec(a) === dec(c) ? (
@@ -549,135 +560,176 @@ function RankingTab({ data, chars }) {
   }
 
   return (
-    <div className="space-y-4">
-      <h3 className="text-[0.9375rem] font-semibold">{t('rank.title')}</h3>
-      <SearchNoteBanner data={data} />
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        {t('rank.summary1', {
-          initial: o.initialCount,
-          strategy,
-          timed: o.timed - (o.policy ?? 0),
-          missing,
-          iters: o.searchIterations ?? b.iterations,
-          duration: b.duration,
-        })}
-        {o.retested && (
-          <>
-            {' '}
-            {t('rank.retestSummary', {
-              count: o.retestCount ?? rows.filter((r) => r.retested).length,
-              iters: o.retestIterations ?? b.iterations,
-            })}
-          </>
-        )}
-      </p>
-      {recovery && (
-        <p className="text-sm">
-          {t('rank.adaptiveSummary', {
-            count: o.adaptive,
-            adaptiveDps: fmt(recovery.dps),
-            origDps: fmt(original.dps),
-          })}
-        </p>
-      )}
-      {o.policy > 0 && prior && (
-        <p className="text-sm">
-          {t('rank.policySummary', { count: o.policy })}
-          {b.dps > prior.dps
-            ? t('rank.policyImproved', { from: fmt(prior.dps), to: fmt(b.dps) })
-            : t('rank.policyKept')}
-        </p>
-      )}
-
-      {b.dps !== data.firstPass && (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('rank.diffHeader')}</TableHead>
-              <TableHead>{t('rank.eCount')}</TableHead>
-              <TableHead>{t('rank.qCount')}</TableHead>
-              <TableHead className="text-left whitespace-normal">{t('rank.avgTriggers')}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {b.characters.map((c, i) => {
-              const prev = o.initial.characters[i]
-              const keys = [...new Set([...Object.keys(prev.reactions), ...Object.keys(c.reactions)])]
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <h3 className="lab-title">
+          {t('rank.rankingHeading')}
+          <Hint label={t('common.details')}>
+            {data.close ? t('rank.closeWarning') : ''}
+            {o.retested ? t('rank.retestNote') + ' ' : ''}
+            {t('rank.rankingNote')}
+            {chars.some((c) => c.id === 'danica') && t('rank.danicaNote')}
+          </Hint>
+        </h3>
+        <SearchNote data={data} />
+        <div className="lab-ranks">
+          <div className="lab-rank is-head">
+            <span />
+            <span>{t('rank.colStrategy')}</span>
+            <span>{t('rank.colOrder')}</span>
+            <span>{t('rank.colAvgDps')}</span>
+            <span>{t('rank.colGap')}</span>
+            <span>{t('rank.colSd')}</span>
+          </div>
+          <ol className="mo-cascade">
+            {(open ? rows : rows.slice(0, shownRanks)).map((r, i) => {
+              const [plan, ...tweaks] = gameText(r.title, locale).split(' · ')
+              const order = drivers > 1 ? [r.driver, ...r.order] : r.order
               return (
-                <TableRow key={c.id}>
-                  <TableCell>{chars[i].name}</TableCell>
-                  <TableCell>{pair(prev.actions.skill, c.actions.skill)}</TableCell>
-                  <TableCell>{pair(prev.actions.burst, c.actions.burst)}</TableCell>
-                  <TableCell className="text-left whitespace-normal">
-                    {keys.length
-                      ? keys.map((k) => (
-                          <span key={k} className="mr-3.5 inline-block whitespace-nowrap">
-                            {localizeReaction(k, locale)} {pair(prev.reactions[k], c.reactions[k])}
-                          </span>
-                        ))
-                      : '—'}
-                  </TableCell>
-                </TableRow>
+                <li
+                  key={i}
+                  className={cn('lab-rank', i < 3 && 'is-podium', i === 0 && 'is-best', i === 2 && 'is-third')}
+                >
+                  <em>{i + 1}</em>
+                  <div className="lab-rank-plan">
+                    <b>{plan}</b>
+                    {tweaks.map((tweak, j) => (
+                      <span key={j}>{tweak}</span>
+                    ))}
+                    {r.retested && (
+                      <span className="is-checked">
+                        <Check aria-hidden="true" />
+                        {t('rank.retestedBadge')}
+                      </span>
+                    )}
+                  </div>
+                  <div className="lab-rank-order" title={order.map((id) => charOf(id)?.name ?? id).join(' → ')}>
+                    {order.map((id, j) => (
+                      <React.Fragment key={id}>
+                        {j > 0 && <ChevronRight aria-hidden="true" />}
+                        <Avatar char={charOf(id)} />
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  <div className="lab-rank-dps">
+                    <span>
+                      <b>{fmt(r.dps)}</b>
+                      {r.retested && r.searchDps != null && Math.abs(r.searchDps - r.dps) >= 0.5 && (
+                        <small>{t('rank.searchDpsHint', { dps: fmt(r.searchDps) })}</small>
+                      )}
+                    </span>
+                    {/* From just under the lowest result: from zero, every bar would look the same. */}
+                    <i aria-hidden="true">
+                      <i style={{ ...nth(i), width: percentage(r.dps - lowest * 0.97, b.dps - lowest * 0.97) }} />
+                    </i>
+                  </div>
+                  <span>
+                    {r.dps <= b.dps ? percentage(b.dps - r.dps, b.dps) : '+' + percentage(r.dps - b.dps, b.dps)}
+                  </span>
+                  <span className="text-muted-foreground">{fmt(r.sd)}</span>
+                </li>
               )
             })}
-          </TableBody>
-        </Table>
+          </ol>
+          {rows.length > shownRanks && (
+            <button type="button" className="lab-more-rows" aria-expanded={open} onClick={() => setOpen(!open)}>
+              {open ? t('common.showLess') : t('common.showMore', { count: rows.length - shownRanks })}
+              <ChevronDown className="lab-caret" />
+            </button>
+          )}
+        </div>
+      </section>
+
+      {b.dps !== data.firstPass && (
+        <section className="space-y-3">
+          <h3 className="lab-title">{t('rank.diffHeader')}</h3>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('report.colChar')}</TableHead>
+                <TableHead>{t('rank.eCount')}</TableHead>
+                <TableHead>{t('rank.qCount')}</TableHead>
+                <TableHead className="text-left whitespace-normal">{t('rank.avgTriggers')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {b.characters.map((c, i) => {
+                const prev = o.initial.characters[i]
+                const keys = [...new Set([...Object.keys(prev.reactions), ...Object.keys(c.reactions)])]
+                return (
+                  <TableRow key={c.id}>
+                    <TableCell>
+                      <Who char={chars[i]} />
+                    </TableCell>
+                    <TableCell>{pair(prev.actions.skill, c.actions.skill)}</TableCell>
+                    <TableCell>{pair(prev.actions.burst, c.actions.burst)}</TableCell>
+                    <TableCell className="text-left whitespace-normal">
+                      {keys.length
+                        ? keys.map((k) => (
+                            <span key={k} className="mr-3.5 inline-block whitespace-nowrap">
+                              {localizeReaction(k, locale)} {pair(prev.reactions[k], c.reactions[k])}
+                            </span>
+                          ))
+                        : '—'}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </section>
       )}
 
-      <div className="space-y-2">
-        <h3 className="text-[0.9375rem] font-semibold">{t('rank.rankingHeading')}</h3>
-        <p className="text-xs text-muted-foreground">
-          {data.close ? t('rank.closeWarning') : ''}
-          {o.retested ? t('rank.retestNote') + ' ' : ''}
-          {t('rank.rankingNote')}
-          {chars.some((c) => c.id === 'danica') && t('rank.danicaNote')}
-        </p>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('rank.colDriver')}</TableHead>
-              <TableHead>{t('rank.colStrategy')}</TableHead>
-              <TableHead>{t('rank.colOrder')}</TableHead>
-              <TableHead>{t('rank.colAvgDps')}</TableHead>
-              <TableHead>{t('rank.colGap')}</TableHead>
-              <TableHead>{t('rank.colSd')}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody className="mo-cascade">
-            {rows.map((r, i) => (
-              <TableRow key={i}>
-                <TableCell>{nameOf(r.driver)}</TableCell>
-                <TableCell>
-                  <span>{r.title}</span>
-                  {r.retested && (
-                    <Badge variant="secondary" className="ml-1.5 text-[0.625rem]">
-                      {t('rank.retestedBadge')}
-                    </Badge>
-                  )}
-                </TableCell>
-                <TableCell>{r.order.map(nameOf).join(' → ')}</TableCell>
-                <TableCell>
-                  <b>{fmt(r.dps)}</b>
-                  {r.retested && r.searchDps != null && Math.abs(r.searchDps - r.dps) >= 0.5 && (
-                    <small className="block text-[0.6875rem] text-muted-foreground">
-                      {t('rank.searchDpsHint', { dps: fmt(r.searchDps) })}
-                    </small>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {r.dps <= b.dps ? percentage(b.dps - r.dps, b.dps) : '+' + percentage(r.dps - b.dps, b.dps)}
-                </TableCell>
-                <TableCell>{fmt(r.sd)}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <details className="lab-fold">
+        <summary>
+          <ListOrdered />
+          {t('rank.howSearched')}
+          <ChevronDown className="lab-caret" />
+        </summary>
+        <div className="max-w-4xl space-y-2 pb-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
+          <p>
+            {t('rank.summary1', {
+              initial: o.initialCount,
+              strategy,
+              timed: o.timed - (o.policy ?? 0),
+              missing,
+              iters: o.searchIterations ?? b.iterations,
+              duration: b.duration,
+            })}{' '}
+            {o.retested &&
+              t('rank.retestSummary', {
+                count: o.retestCount ?? rows.filter((r) => r.retested).length,
+                iters: o.retestIterations ?? b.iterations,
+              })}
+          </p>
+          {recovery && (
+            <p>
+              {t('rank.adaptiveSummary', {
+                count: o.adaptive,
+                adaptiveDps: fmt(recovery.dps),
+                origDps: fmt(original.dps),
+              })}
+            </p>
+          )}
+          {o.policy > 0 && prior && (
+            <p>
+              {t('rank.policySummary', { count: o.policy })}
+              {b.dps > prior.dps
+                ? t('rank.policyImproved', { from: fmt(prior.dps), to: fmt(b.dps) })
+                : t('rank.policyKept')}
+            </p>
+          )}
+        </div>
+      </details>
 
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[0.9375rem] font-semibold">{t('rank.configHeading')}</h3>
-          <div className="ml-auto flex items-center gap-2">
+      <details className="lab-fold">
+        <summary>
+          <Download />
+          {t('rank.configHeading')}
+          <ChevronDown className="lab-caret" />
+        </summary>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleCopy}>
               {copied ? <Check className="mo-pop size-3.5 text-primary" /> : <Copy className="size-3.5" />}
               {copied ? t('common.copied') : t('rank.copyConfig')}
@@ -686,39 +738,31 @@ function RankingTab({ data, chars }) {
               <Download className="size-3.5" />
               {t('rank.exportConfig')}
             </Button>
-          </div>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          {data.engine} · {t('rank.version')} <code title={data.version}>{data.version?.slice(0, 12)}</code>
-          {' · '}
-          {t('rank.firstSeed')} {data.optimization?.firstSeed}
-          {data.optimization?.evalSeed != null && (
-            <>
+            <p className="ml-auto text-xs text-muted-foreground">
+              {data.engine} · {t('rank.version')} <code title={data.version}>{data.version?.slice(0, 12)}</code>
               {' · '}
-              {t('rank.evalSeed')} {data.optimization.evalSeed}
-            </>
-          )}
-          {' · '}
-          {t('rank.sampleSeed')} {data.sample?.seed}
-        </p>
-        {data.optimization?.diagnostics?.length > 0 && (
-          <details className="text-xs text-muted-foreground">
-            <summary className="cursor-pointer">{t('rank.diagSummary')}</summary>
-            <ul className="mt-1 space-y-1">
+              {t('rank.firstSeed')} {data.optimization?.firstSeed}
+              {data.optimization?.evalSeed != null && ` · ${t('rank.evalSeed')} ${data.optimization.evalSeed}`}
+              {' · '}
+              {t('rank.sampleSeed')} {data.sample?.seed}
+            </p>
+          </div>
+          {data.optimization?.diagnostics?.length > 0 && (
+            <ul className="space-y-1 text-xs text-muted-foreground">
               {data.optimization.diagnostics.map((d) => (
                 <li key={d.driver}>
-                  {chars.find((c) => c.id === d.driver)?.name ?? d.driver} · {d.seed}
+                  {charOf(d.driver)?.name ?? d.driver} · {d.seed}
                   {d.failed ? t('rank.diagFailed') : !d.traced ? t('rank.diagNoTrace') : ''}
                 </li>
               ))}
               <li>{t('rank.diagSample', { dps: fmt(data.sample.dps), total: fmt(data.sample.totalDamage) })}</li>
             </ul>
-          </details>
-        )}
-        <pre className="overflow-auto rounded-xl border border-border bg-muted/60 p-4 text-xs leading-relaxed">
-          {data.config}
-        </pre>
-      </div>
+          )}
+          <pre className="max-h-[32rem] overflow-auto rounded-xl border border-border bg-card p-4 text-xs leading-relaxed thin-scrollbar">
+            {data.config}
+          </pre>
+        </div>
+      </details>
     </div>
   )
 }
@@ -726,6 +770,8 @@ function RankingTab({ data, chars }) {
 interface ReportProps {
   data: any
   chars: any[]
+  /** Every known character, for teams other than the current one. */
+  catalog?: any[]
   /** Present only when a distinct, up-to-date B can be compared. */
   baseline: any
   currentSnapshot?: any
@@ -736,7 +782,10 @@ interface ReportProps {
   onReverify?: (() => void) | null
   reverifying?: boolean
   tab?: string
+  /** Changes the tab where it is. */
   setTab: (tab: string) => void
+  /** Changes the tab and brings it into view. */
+  openTab?: (tab: string) => void
 }
 
 export function ReportView(props: ReportProps) {
@@ -772,65 +821,75 @@ export function ReportView(props: ReportProps) {
     setTrail({ tab: activeTab, back: place(activeTab) < place(trail.tab) })
   }
 
+  const { report, hold } = useSteadyTabs(activeTab)
+
   return (
-    <section className="lab-report">
-      <Tabs value={activeTab} onValueChange={setTab} data-back={trail.back || undefined} className="gap-0">
-        <div className="lab-reports-wrap">
-          <div className="lab-reports-bar">
-            <TabsList aria-label={t('report.tabsAria')} className="lab-tabs">
-              {primaryTabs.map((key) => {
-                const Icon = tabIcons[key]
-                return (
-                  <TabsTrigger key={key} value={key} title={t(tabNotes[key])}>
-                    <Icon aria-hidden="true" />
-                    <span>{tabLabels[key]}</span>
-                  </TabsTrigger>
-                )
-              })}
-            </TabsList>
-            {data && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button type="button" className="lab-more">
-                    <PanelsTopLeft />
-                    {t('report.moreAnalysis')}
-                    <ChevronDown className="lab-caret" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="lab-menu lab-analysis-menu" collisionPadding={10}>
-                  {groups.map(({ title, views }, index) => (
-                    <React.Fragment key={title}>
-                      {index > 0 && <DropdownMenuSeparator />}
-                      <DropdownMenuLabel>{title}</DropdownMenuLabel>
-                      {views.map((key) => {
-                        const Icon = tabIcons[key]
-                        return (
-                          <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
-                            <Icon />
-                            <div className="flex flex-1 flex-wrap items-center justify-between gap-x-3">
-                              <b className="font-semibold">{tabLabels[key]}</b>
-                              <div className="text-xs text-muted-foreground">{t(tabNotes[key])}</div>
-                            </div>
-                            {activeTab === key && <Check />}
-                          </DropdownMenuItem>
-                        )
-                      })}
-                    </React.Fragment>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
+    <section ref={report} className="lab-report">
+      <Tabs
+        value={activeTab}
+        onValueChange={(key) => {
+          hold()
+          setTab(key)
+        }}
+        data-back={trail.back || undefined}
+        className="gap-0"
+      >
+        <ReportBar
+          tabs={primaryTabs.map((key) => ({ key, label: tabLabels[key], note: t(tabNotes[key]), icon: tabIcons[key] }))}
+          active={activeTab}
+          chars={props.chars}
+          dps={data?.best.dps}
+        >
+          {data && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button type="button" className="lab-more">
+                  <PanelsTopLeft />
+                  {t('report.moreAnalysis')}
+                  <ChevronDown className="lab-caret" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="lab-menu lab-analysis-menu" collisionPadding={10}>
+                {groups.map(({ title, views }, index) => (
+                  <React.Fragment key={title}>
+                    {index > 0 && <DropdownMenuSeparator />}
+                    <DropdownMenuLabel>{title}</DropdownMenuLabel>
+                    {views.map((key) => {
+                      const Icon = tabIcons[key]
+                      return (
+                        <DropdownMenuItem
+                          key={key}
+                          onSelect={() => {
+                            hold()
+                            setTab(key)
+                          }}
+                        >
+                          <Icon />
+                          <div className="flex flex-1 flex-wrap items-center justify-between gap-x-3">
+                            <b className="font-semibold">{tabLabels[key]}</b>
+                            <div className="text-xs text-muted-foreground">{t(tabNotes[key])}</div>
+                          </div>
+                          {activeTab === key && <Check />}
+                        </DropdownMenuItem>
+                      )
+                    })}
+                  </React.Fragment>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </ReportBar>
+        <div className="lab-panels">
+          <div className="lab-tab-body">
+            <TabsContent value="upgrades" forceMount hidden={activeTab !== 'upgrades'}>
+              {upgrades}
+            </TabsContent>
+            {!data && <TabsContent value="compare">{editor}</TabsContent>}
           </div>
+          {data && (
+            <ReportPanels {...props} activeTab={activeTab} tabLabels={tabLabels} traceAvailable={traceAvailable} />
+          )}
         </div>
-        <div className="lab-tab-body">
-          <TabsContent value="upgrades" forceMount hidden={activeTab !== 'upgrades'}>
-            {upgrades}
-          </TabsContent>
-          {!data && <TabsContent value="compare">{editor}</TabsContent>}
-        </div>
-        {data && (
-          <ReportPanels {...props} activeTab={activeTab} tabLabels={tabLabels} traceAvailable={traceAvailable} />
-        )}
       </Tabs>
     </section>
   )
@@ -839,6 +898,7 @@ export function ReportView(props: ReportProps) {
 function ReportPanels({
   data,
   chars,
+  catalog = chars,
   baseline,
   currentSnapshot,
   fixedSnapshot,
@@ -848,6 +908,7 @@ function ReportPanels({
   reverifying,
   tab,
   setTab,
+  openTab = setTab,
   activeTab,
   tabLabels,
   traceAvailable,
@@ -913,7 +974,7 @@ function ReportPanels({
 
   function jumpToTimeline(frame, filter = 'all', fromTab = tab, hit = null) {
     setJumpReq({ frame, filter, hit, fromTab: fromTab !== 'timeline' ? fromTab : null, nonce: Date.now() })
-    setTab('timeline')
+    openTab('timeline')
   }
 
   return (
@@ -923,6 +984,7 @@ function ReportPanels({
         {baseline ? (
           <CompareView
             chars={chars}
+            catalog={catalog}
             baseline={baseline}
             currentSnapshot={resolvedCurrentSnapshot}
             fixedSnapshot={fixedSnapshot}
@@ -953,7 +1015,7 @@ function ReportPanels({
                 <ElementIcon element={primaryElement} className="lab-seal" />
               </span>
               <div className="flex items-center gap-2">
-                <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.trend')}</h2>
+                <h2 className="lab-title">{t('report.trend')}</h2>
                 <div className="ml-auto inline-flex items-baseline gap-1.5 text-xs text-muted-foreground">
                   <span>{t('report.totalDamage')}</span>
                   <b className="font-semibold text-foreground">
@@ -1007,11 +1069,11 @@ function ReportPanels({
 
             <Card className="lab-overview-card flex flex-col px-4 py-4 sm:px-5">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="lab-overview-title text-[1.0625rem] text-foreground">{t('report.contribution')}</h2>
+                <h2 className="lab-title">{t('report.contribution')}</h2>
               </div>
 
               {/* Team elemental share bar */}
-              <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-xs">
+              <div aria-hidden="true" className="hud-meter is-team mt-3 flex h-3.5 w-full gap-0.5">
                 {ranked.map((c, i) => {
                   const pct = b.dps > 0 ? (100 * c.dps) / b.dps : 0
                   if (pct <= 0) return null
@@ -1044,11 +1106,18 @@ function ReportPanels({
                         key={c.id}
                         className={cn(
                           c.meta.element,
-                          'lab-share-row min-h-[2.875rem] px-1.5 py-1.5 text-[0.8125rem] transition-colors hover:bg-muted/45',
+                          'lab-share-row hud-share min-h-[3.25rem] px-1.5 py-1.5 text-[0.8125rem]',
+                          i === 0 && 'is-first',
                         )}
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          <Avatar char={c.meta} className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs" />
+                          <span className="relative shrink-0">
+                            <Avatar
+                              char={c.meta}
+                              className="ring-1 ring-[var(--chart-bar-a,var(--bar))]/65 shadow-2xs"
+                            />
+                            {i === 0 && <Crown aria-hidden="true" className="hud-crown" />}
+                          </span>
                           <div className="min-w-0 flex items-center gap-1.5">
                             <ElementIcon element={c.meta.element} className="size-3.5" />
                             <strong className="truncate font-semibold leading-snug text-foreground">
@@ -1072,7 +1141,7 @@ function ReportPanels({
                         </span>
                         <div className="flex items-center gap-2.5">
                           <span className="sr-only">{t('report.share')}</span>
-                          <div className="h-2 flex-1 overflow-hidden rounded-xs bg-muted">
+                          <div className="hud-meter h-2.5 flex-1">
                             <i className="lab-share-fill block h-full" style={{ ...nth(i + 2), width: share }} />
                           </div>
                           <b className="min-w-10 text-right text-xs font-semibold text-[var(--chart-ink,var(--tone))]">
@@ -1110,7 +1179,7 @@ function ReportPanels({
               <p className="text-sm font-medium">
                 {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
               </p>
-              <SearchNoteBanner data={data} />
+              <SearchNote data={data} />
               {(comparison || focus || warns.length > 0) && (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-1 text-xs text-muted-foreground">
                   {(comparison || focus) && (
@@ -1140,12 +1209,12 @@ function ReportPanels({
             seconds={b.duration}
             embedLedgers={false}
             jumpRequest={jumpReq}
-            onOpenLedgerTab={(targetTab) => setTab(targetTab)}
+            onOpenLedgerTab={(targetTab) => openTab(targetTab)}
           />
           <div className="rotation-details space-y-3">
             <div className="flex flex-wrap items-start gap-2">
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-semibold">
+                <h3 className="lab-title">
                   {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
                 </h3>
                 {(comparison || focus) && (
@@ -1154,9 +1223,7 @@ function ReportPanels({
                     {focus}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {t('report.timelineReplayNote', { reason: b.reason })}
-                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">{t('report.timelineReplayNote')}</p>
               </div>
               {jumpReq?.fromTab && (
                 <Button
@@ -1165,7 +1232,7 @@ function ReportPanels({
                   onClick={() => {
                     const prev = jumpReq.fromTab
                     setJumpReq(null)
-                    setTab(prev)
+                    openTab(prev)
                   }}
                 >
                   <ArrowLeft className="size-3.5" />
@@ -1173,7 +1240,6 @@ function ReportPanels({
                 </Button>
               )}
             </div>
-            <SearchNoteBanner data={data} />
             {warns.length > 0 && (
               <p className="text-xs text-muted-foreground">
                 {t('report.waitNote', { warns: warns.join(locale === 'en' ? ', ' : '、') })}
@@ -1195,7 +1261,6 @@ function ReportPanels({
 
         {traceAvailable && (
           <TabsContent value="aura" className="space-y-3">
-            <h3 className="text-base font-semibold">{t('report.tabAura')}</h3>
             <AuraLogView
               hits={data.sample.hits}
               chars={chars}

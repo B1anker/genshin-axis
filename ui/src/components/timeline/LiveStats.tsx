@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { compactName } from '@/components/common/GenshinMedia'
+import { Avatar, compactName } from '@/components/common/GenshinMedia'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { getLocale, localizeElement, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -199,9 +199,9 @@ export function LiveStats({
     [available, trace, f],
   )
   return (
-    <aside className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-4 text-xs shadow-[0_1px_2px_rgba(48,57,84,0.04)]">
+    <aside className="hud-sheet flex min-w-0 flex-col p-4 text-xs">
       <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-border/70 pb-2.5">
-        <strong className="text-[0.9375rem] font-semibold text-foreground">{t('timeline.live.title')}</strong>
+        <h3 className="lab-title">{t('timeline.live.title')}</h3>
         <div className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-muted/55 px-1.5 py-0.5">
           <button
             type="button"
@@ -245,7 +245,7 @@ export function LiveStats({
 
       {available ? (
         <div className="flex flex-1 flex-col space-y-0.5">
-          <div className="grid grid-cols-[7.2em_repeat(4,minmax(0,1fr))] items-center gap-1 rounded-lg bg-muted/80 px-2 py-1.5 text-center font-semibold">
+          <div className="grid grid-cols-[7.2em_repeat(4,minmax(0,1fr))] items-center gap-1 px-2 text-center font-semibold">
             <span className="text-left text-[0.71875rem] font-medium text-muted-foreground">
               {t('timeline.live.charCol')}
             </span>
@@ -262,16 +262,13 @@ export function LiveStats({
                   onClick={() => onFocusChar(focusedChar === i ? null : i)}
                   className={cn(
                     c.element,
-                    'inline-flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-md px-1.5 py-1 leading-tight transition-all',
-                    isOnField
-                      ? 'bg-[var(--pastel)] text-[var(--tone)] ring-1 ring-[var(--bar)]/75'
-                      : 'text-[var(--tone)] hover:bg-card/80',
-                    isColFiltered && 'ring-2 ring-primary ring-offset-1 ring-offset-card',
-                    !isColFiltered && isOwnerLit && 'ring-1 ring-primary/70',
+                    'hud-fighter',
+                    isOnField && 'is-on-field',
+                    (isColFiltered || isOwnerLit) && 'is-marked',
                   )}
                 >
-                  {isOnField && <i className="size-1.5 shrink-0 rounded-full bg-[var(--tone)]" aria-hidden="true" />}
-                  <span className="truncate">{compactName(c.name)}</span>
+                  <Avatar char={c} />
+                  <span>{compactName(c.name)}</span>
                 </button>
               )
             })}

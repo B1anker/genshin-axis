@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { ChevronRight, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Avatar } from '@/components/common/GenshinMedia'
+import { AuraOrbs, DamageNumber, PartyFilter, ReactionTag } from '@/components/common/Hud'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -181,6 +183,15 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
   return (
     <div className="space-y-3 text-[0.8125rem]">
+      <PartyFilter
+        chars={chars}
+        value={actor}
+        label={t('aura.filter.actor')}
+        onChange={(v) => {
+          setActor(v)
+          setLimit(36)
+        }}
+      />
       <div className="flex flex-wrap items-end gap-2.5">
         <div className="min-w-[7.1875rem] max-w-[11.5rem] flex-1 space-y-1">
           <Label>{t('aura.filter.target')}</Label>
@@ -199,29 +210,6 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
               {targets.map((i) => (
                 <SelectItem key={i} value={String(i)}>
                   {t('analysis.target', { id: i })}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="min-w-[7.1875rem] max-w-[11.5rem] flex-1 space-y-1">
-          <Label>{t('aura.filter.actor')}</Label>
-          <Select
-            value={actor}
-            onValueChange={(v) => {
-              setActor(v)
-              setLimit(36)
-            }}
-          >
-            <SelectTrigger size="sm" aria-label={t('aura.filter.actor')}>
-              <SelectValue placeholder={t('analysis.allChars')} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">{t('analysis.allChars')}</SelectItem>
-              {chars.map((c, i) => (
-                <SelectItem key={i} value={String(i)}>
-                  {c.name}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -391,8 +379,8 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       </div>
 
       {filtered.length > 0 && (
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
-          <div className="hidden md:grid grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] gap-2.5 bg-muted px-3 py-2 text-xs font-medium text-muted-foreground">
+        <div className="hud-sheet mo-cascade">
+          <div className="hud-sheet-head hidden grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,.8fr)_7.5rem] gap-2.5 md:grid">
             <span>{t('aura.col.time')}</span>
             <span>{t('aura.col.actor')}</span>
             <span>{t('aura.col.aura')}</span>
@@ -419,36 +407,55 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 type="button"
                 title={t('aura.jumpTitle', { frame: h.frame, ability })}
                 onClick={() => onJump(h.frame, h)}
-                className="grid w-full cursor-pointer grid-cols-[3.4375rem_minmax(0,1fr)_minmax(4.375rem,30%)] md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_5.125rem] items-center gap-2.5 border-b border-border/70 px-3 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-accent/45"
+                className={cn(
+                  h.element,
+                  'hud-hit grid w-full cursor-pointer grid-cols-[3.4375rem_minmax(0,1fr)_auto] items-center gap-2.5 px-3 py-2 text-left text-[0.8125rem] md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,.8fr)_7.5rem]',
+                )}
               >
-                <span className="font-medium text-primary">
+                <span className="font-medium tabular-nums">
                   {(h.frame / 60).toFixed(2)}s
                   <small className="block text-[0.6875rem] font-normal text-muted-foreground">
                     {t('analysis.frame', { frame: h.frame })}
                   </small>
                 </span>
-                <span className="min-w-0">
-                  {name} · {t('analysis.target', { id: h.target })}
-                  <small className="block text-xs text-muted-foreground">
-                    {series ? t('aura.series', { series }) : ''}
-                    {ability}
-                  </small>
-                  {gap != null && (
-                    <small className="block text-xs text-primary">
-                      {t(`aura.scope.${scopeKey}`)} {t('analysis.frame', { frame: gap })}
-                      {dash ? t('aura.duringDash') : ''}
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Avatar char={h.shared ? null : chars[h.index]} className="size-8 shrink-0 text-xs" />
+                  <span className="min-w-0">
+                    <b className="font-semibold">{name}</b> · {t('analysis.target', { id: h.target })}
+                    <small className="block text-xs text-muted-foreground">
+                      {series ? t('aura.series', { series }) : ''}
+                      {ability}
                     </small>
-                  )}
+                    {gap != null && (
+                      <small className="block text-xs text-primary">
+                        {t(`aura.scope.${scopeKey}`)} {t('analysis.frame', { frame: gap })}
+                        {dash ? t('aura.duringDash') : ''}
+                      </small>
+                    )}
+                  </span>
                 </span>
-                <span className="col-span-2 md:col-span-1 min-w-0">
-                  {h.aura ? `${auraText(h.aura.before)} → ${auraText(h.aura.after)}` : t('aura.unrecordedAura')}
+                <span className="order-1 col-span-2 col-start-2 min-w-0 md:order-none md:col-span-1 md:col-start-auto">
+                  {h.aura ? (
+                    <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                      <AuraOrbs entries={h.aura.before} />
+                      <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+                      <AuraOrbs entries={h.aura.after} />
+                    </span>
+                  ) : (
+                    t('aura.unrecordedAura')
+                  )}
                   <small className={cn('block text-xs', app.isIcd ? 'text-[var(--warning)]' : 'text-muted-foreground')}>
                     {elementNames[h.element] ? localizeElement(h.element, locale) : t('analysis.otherElement')} ·{' '}
                     {app.text}
                   </small>
                 </span>
-                <span className={text ? 'font-semibold text-primary' : 'text-muted-foreground'}>
-                  {text || damageTag || '—'}
+                <span
+                  className={cn(
+                    'order-2 col-span-2 col-start-2 md:order-none md:col-span-1 md:col-start-auto',
+                    !text && !damageTag && 'hidden text-muted-foreground/50 md:block',
+                  )}
+                >
+                  {text || damageTag ? <ReactionTag element={h.element}>{text || damageTag}</ReactionTag> : '—'}
                   {text && damageTag && (
                     <small className="block text-xs font-normal text-muted-foreground">{damageTag}</small>
                   )}
@@ -461,14 +468,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                     </small>
                   )}
                 </span>
-                <strong className="text-right font-semibold">
-                  {fmt(h.damage)}
-                  {h.crit && (
-                    <small className="block text-[0.6875rem] font-normal text-[var(--warning)]">
-                      {t('analysis.crit')}
-                    </small>
-                  )}
-                </strong>
+                <DamageNumber hit={h} className="justify-self-end" />
               </button>
             )
           })}

@@ -2,6 +2,10 @@ import React, { useMemo, useState } from 'react'
 import { ChevronDown, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { nth } from '@/components/common/Motion'
+import { BurstLanes, BurstLegend, BurstOrb, PartyFilter } from '@/components/common/Hud'
+import { Hint, Who } from '@/components/common/Themed'
+import { Avatar } from '@/components/common/GenshinMedia'
+import { ElementIcon } from './PartyArt'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -109,8 +113,8 @@ function EnergyLogEntry({ entry: e, chars, total, onJump }) {
       open={open}
       onOpenChange={setOpen}
       className={cn(
-        'grid grid-cols-[4.625rem_minmax(0,1fr)] md:grid-cols-[9.125rem_minmax(0,1fr)] items-center gap-x-2 border-b border-border/70 px-2 transition-colors',
-        open ? 'bg-accent/45' : 'hover:bg-accent/35',
+        isElement && e.element,
+        'hud-hit grid grid-cols-[4.625rem_minmax(0,1fr)] items-center gap-x-2 px-2 md:grid-cols-[9.125rem_minmax(0,1fr)]',
       )}
     >
       <div className="flex flex-wrap items-center gap-0.5 py-2">
@@ -285,7 +289,16 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
 
   return (
     <div className="space-y-3 text-[0.8125rem]">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,11.5625rem))_auto_auto] items-end">
+      <PartyFilter
+        chars={chars}
+        value={actor}
+        label={t('energy.filter.actor')}
+        onChange={(v) => {
+          setActor(v)
+          setLimit(24)
+        }}
+      />
+      <div className="grid grid-cols-2 items-end gap-2.5 sm:grid-cols-[repeat(2,minmax(0,11.5625rem))_auto_auto] sm:justify-start">
         <div className="space-y-1">
           <Label>{t('energy.filter.source')}</Label>
           <Select
@@ -303,29 +316,6 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
               {sourceKeys.map((v) => (
                 <SelectItem key={v} value={v}>
                   {t(`energy.source.${v}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="space-y-1">
-          <Label>{t('energy.filter.actor')}</Label>
-          <Select
-            value={actor}
-            onValueChange={(v) => {
-              setActor(v)
-              setLimit(24)
-            }}
-          >
-            <SelectTrigger size="sm" aria-label={t('energy.filter.actor')}>
-              <SelectValue placeholder={t('analysis.allChars')} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">{t('analysis.allChars')}</SelectItem>
-              {chars.map((c, i) => (
-                <SelectItem key={i} value={String(i)}>
-                  {c.name}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -382,8 +372,8 @@ export function EnergyLogView({ events, chars, totalFrames, onJump }) {
       </div>
 
       {filtered.length > 0 && (
-        <div className="mo-cascade rounded-xl border border-border bg-card overflow-hidden">
-          <div className="hidden md:grid grid-cols-[9.125rem_minmax(0,1fr)_minmax(5.875rem,.55fr)_4.875rem_4.125rem_0.875rem] gap-2.5 bg-muted px-3 py-2 text-right text-xs font-medium text-muted-foreground">
+        <div className="hud-sheet mo-cascade">
+          <div className="hidden md:grid grid-cols-[9.125rem_minmax(0,1fr)_minmax(5.875rem,.55fr)_4.875rem_4.125rem_0.875rem] gap-2.5 hud-sheet-head text-right">
             <span className="text-left">{t('energy.col.time')}</span>
             <span className="text-left">{t('energy.col.source')}</span>
             <span className="text-left">{t('energy.filter.actor')}</span>
@@ -421,15 +411,15 @@ const resourceName = (id) => {
 const qLabel = (mode) => translate(getLocale(), `timeline.q.${mode}`)
 const independentQ = (mode) => mode === 'symphony' || mode === 'apex'
 const cdOf = (q) => Math.max(0, q.until - q.frame)
+const isCooling = (q) => q.charges < 1 && !independentQ(q.mode)
 const shortfall = (q) =>
   q.value < q.need
     ? translate(getLocale(), 'timeline.q.shortfall', { amount: Math.ceil((q.need - q.value) * 100) / 100 })
     : ''
 const reasonOf = (q) => {
   const locale = getLocale()
-  const waiting = q.charges < 1 && !independentQ(q.mode)
   return (
-    [shortfall(q), waiting ? translate(locale, 'energy.cdLabel', { time: seconds(cdOf(q)) }) : '']
+    [shortfall(q), isCooling(q) ? translate(locale, 'energy.cdLabel', { time: seconds(cdOf(q)) }) : '']
       .filter(Boolean)
       .join(' · ') || translate(locale, 'energy.condNotMet')
   )
@@ -500,8 +490,11 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
       id="energyPanel"
     >
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <h3 className="text-base font-semibold text-foreground">{t('energy.panel.title')}</h3>
-        <span>{t('energy.panel.mode', { mode })}</span>
+        <h3 className="lab-title text-foreground">
+          {t('energy.panel.title')}
+          <Hint label={t('common.details')}>{t('energy.panel.note')}</Hint>
+          <small>{t('energy.panel.mode', { mode })}</small>
+        </h3>
         <span
           className={cn('ml-auto font-medium', warnings.length ? 'text-[var(--warning)]' : 'text-[var(--positive)]')}
         >
@@ -522,98 +515,104 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         </div>
       ))}
 
-      <div className="overflow-x-auto rounded-xl border border-border bg-card">
-        <div className="min-w-[28.75rem]">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center bg-muted px-2.5 py-2 text-center text-xs text-muted-foreground">
-            <span className="text-left">{t('energy.col.char')}</span>
-            <span>{t('energy.panel.col.opening')}</span>
-            <span>{t('energy.panel.col.produced')}</span>
-            <span>{t('energy.panel.col.firstFull')}</span>
-            <span>{t('energy.panel.col.firstReady')}</span>
-            <span>{t('energy.panel.col.casts')}</span>
-          </div>
-          {players.map((p, i) => {
-            const q = opening[i]
-            const c = chars[i]
-            const first = Math.min(p.windows[0]?.start ?? Infinity, p.casts[0]?.frame ?? Infinity)
-            return (
-              <div
-                key={c.id}
-                className={cn(
-                  c.element,
-                  'grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-border/70 px-2.5 py-2 text-center text-xs',
-                )}
-              >
-                <b className="text-left text-[var(--tone)]">{c.name}</b>
-                <span title={resourceName(c.id)}>
-                  {amount(q.value)}/{q.max}
-                  {q.max > 0 && (
-                    <span className="mx-auto mt-1 block h-1 w-14 overflow-hidden rounded-full bg-muted">
-                      <span
-                        className="lab-share-fill block h-full"
-                        style={{ ...nth(i), width: `${Math.min(100, (100 * q.value) / q.max)}%` }}
-                      />
-                    </span>
-                  )}
-                </span>
-                <span>{dec(p.particles)}</span>
-                <div>
-                  <QJumpBtn frame={p.full[0]} onJump={onJump} />
-                </div>
-                <div>
-                  <QJumpBtn frame={Number.isFinite(first) ? first : null} onJump={onJump} />
-                </div>
-                <span>{p.casts.length}</span>
+      <div className="hud-gauges">
+        {players.map((p, i) => {
+          const q = opening[i]
+          const c = chars[i]
+          const first = Math.min(p.windows[0]?.start ?? Infinity, p.casts[0]?.frame ?? Infinity)
+          return (
+            <section key={c.id} aria-label={c.name} style={nth(i)} className={cn(c.element, 'hud-gauge')}>
+              <BurstOrb char={c} fill={q.max > 0 ? q.value / q.max : 1} index={i} />
+              <div className="min-w-0">
+                <header>
+                  <Avatar char={c} />
+                  <b>{c.name}</b>
+                </header>
+                <p title={resourceName(c.id)}>
+                  <strong>
+                    {amount(q.value)}/{q.max}
+                  </strong>{' '}
+                  {t('energy.panel.col.opening')}
+                </p>
               </div>
-            )
-          })}
-        </div>
+              <dl>
+                <div>
+                  <dt>{t('energy.panel.col.casts')}</dt>
+                  <dd>{p.casts.length}</dd>
+                </div>
+                <div>
+                  <dt>{t('energy.panel.col.produced')}</dt>
+                  <dd>{dec(p.particles)}</dd>
+                </div>
+                <div>
+                  <dt>{t('energy.panel.col.firstFull')}</dt>
+                  <dd>
+                    <QJumpBtn frame={p.full[0]} onJump={onJump} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t('energy.panel.col.firstReady')}</dt>
+                  <dd>
+                    <QJumpBtn frame={Number.isFinite(first) ? first : null} onJump={onJump} />
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          )
+        })}
       </div>
 
-      <p className="text-xs text-muted-foreground">{t('energy.panel.note')}</p>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2">
+        <h3 className="lab-title">{t('energy.lanes')}</h3>
+        <BurstLegend char={chars[0]} />
+      </div>
+      <BurstLanes
+        players={players}
+        bursts={trace.bursts}
+        chars={chars}
+        frames={trace.frames}
+        onJump={onJump}
+        describe={(q) => {
+          if (q.cast)
+            return { title: t('energy.burst.cast', { label: qLabel(q.mode) }), note: `${(q.frame / 60).toFixed(1)}s` }
+          const wait = isCooling(q) ? (cdOf(q) / 60).toFixed(1) : undefined
+          return {
+            title: t('energy.burst.skip', { label: qLabel(q.mode), reason: reasonOf(q) }),
+            wait,
+            note:
+              q.value < q.need ? (
+                <>
+                  {/* Rounded down, so that 59.9 of 60 does not read as full. */}
+                  <span>{resourceName(chars[q.index].id)} </span>
+                  {Math.floor(q.value)}/{q.need}
+                </>
+              ) : (
+                t(wait ? 'energy.lanes.cooling' : 'timeline.q.notReady')
+              ),
+          }
+        }}
+      />
+
       {notes.map((s, i) => (
         <p key={i} className="text-xs text-muted-foreground">
           {s}
         </p>
       ))}
 
-      <div className="flex flex-wrap items-center gap-1.5 pt-2">
+      <div className="lab-segments flex flex-wrap items-center pt-2">
         {[
           ['burst', t('energy.tab.burst')],
           ['produce', t('energy.tab.produce')],
           ['energy', t('energy.tab.energy')],
         ].map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={subTab === id}
-            onClick={() => setSubTab(id)}
-            className={cn(
-              'cursor-pointer rounded-lg px-3 py-1.5 text-[0.8125rem] font-medium transition-colors',
-              subTab === id
-                ? 'bg-[var(--info-soft)] text-primary font-semibold'
-                : 'text-muted-foreground hover:bg-muted',
-            )}
-          >
+          <button key={id} type="button" aria-pressed={subTab === id} onClick={() => setSubTab(id)}>
             {label}
           </button>
         ))}
 
         {subTab === 'burst' && (
-          <div className="ml-auto w-36">
-            <Select value={who} onValueChange={setWho}>
-              <SelectTrigger size="sm" aria-label={t('energy.burst.filterAria')}>
-                <SelectValue placeholder={t('analysis.allChars')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="">{t('analysis.allChars')}</SelectItem>
-                {chars.map((c, i) => (
-                  <SelectItem key={i} value={String(i)}>
-                    {c.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="ml-auto">
+            <PartyFilter chars={chars} value={who} onChange={setWho} label={t('energy.burst.filterAria')} />
           </div>
         )}
       </div>
@@ -644,7 +643,7 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
             </div>
           )}
 
-          <div className="mo-cascade max-h-[21.5625rem] divide-y divide-border/70 overflow-y-auto rounded-xl border border-border bg-card px-2.5 thin-scrollbar">
+          <div className="hud-sheet mo-cascade max-h-[26rem] overflow-y-auto thin-scrollbar">
             {burstRows.length ? (
               burstRows.map((q, idx) => {
                 const c = chars[q.index]
@@ -660,21 +659,23 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
                     key={`${q.frame}-${q.index}-${idx}`}
                     className={cn(
                       c.element,
-                      'grid grid-cols-[3.375rem_4.75rem_1fr] sm:grid-cols-[4rem_6.5rem_1fr] items-baseline gap-2 py-2 text-xs',
+                      'hud-hit lab-row grid grid-cols-[3.375rem_6.5rem_1fr] items-center gap-2 px-2.5 py-2 text-xs sm:grid-cols-[4rem_9rem_1fr]',
                     )}
                   >
                     <div>
                       <QJumpBtn frame={q.frame} onJump={onJump} />
                     </div>
-                    <b className="text-[var(--tone)]">{c.name}</b>
+                    <Who char={c} className="max-w-full" />
                     <div>
-                      <strong className={cn('mr-2.5', q.cast ? 'text-[var(--positive)]' : 'text-[var(--warning)]')}>
+                      <strong className={cn('hud-stamp mr-2.5', !q.cast && 'is-warning')}>
                         {q.cast
                           ? t('energy.burst.cast', { label })
                           : t('energy.burst.skip', { label, reason: reasonOf(q) })}
                       </strong>
                       <span className="text-muted-foreground">
-                        {meter}（{cost}）{q.cast ? ` · ${actual}` : ''}
+                        {meter}
+                        {locale === 'en' || locale === 'ko' ? ` (${cost})` : `（${cost}）`}
+                        {q.cast ? ` · ${actual}` : ''}
                       </span>
                       {q.cast && (
                         <div className="mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1.5 text-muted-foreground">
@@ -733,9 +734,10 @@ export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
         <div className="space-y-2">
           <div className="text-xs text-muted-foreground">{t('energy.produce.note')}</div>
           {groups.length ? (
-            <div className="mo-cascade divide-y divide-border/70">
+            <div className="mo-cascade grid gap-3 lg:grid-cols-2">
               {groups.map((g, idx) => (
-                <div key={idx} className="py-2.5 text-[0.8125rem] text-foreground/85">
+                <div key={idx} className={cn(g.element, 'hud-supply text-[0.8125rem] text-foreground/85')}>
+                  <ElementIcon element={g.element} />
                   <b>{g.label}</b> ·{' '}
                   {t('energy.produce.group', {
                     elem: elementNames[g.element] ? localizeElement(g.element, locale) : t('analysis.clear'),

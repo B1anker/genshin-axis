@@ -6,6 +6,7 @@ import { Input, Textarea } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Alert } from '@/components/ui/alert'
+import { Empty } from '@/components/common/Themed'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useT } from '@/lib/i18n'
 import '@/lib/locales/dialogs'
@@ -500,9 +501,7 @@ export function ImportDialog({
                   })}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-border py-12 text-center text-xs text-muted-foreground">
-                  {t('import.emptyRosterFull')}
-                </div>
+                <Empty icon={Users}>{t('import.emptyRosterFull')}</Empty>
               )}
             </TabsContent>
           </DialogBody>

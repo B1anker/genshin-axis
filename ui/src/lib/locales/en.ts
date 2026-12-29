@@ -33,6 +33,8 @@ export const en: Messages = {
   'common.import': 'Import',
   'common.copy': 'Copy',
   'common.copied': 'Copied',
+  'common.showMore': 'Show {count} more',
+  'common.showLess': 'Show less',
   'common.details': 'Details',
   'common.none': 'None',
   'common.all': 'All',
@@ -184,9 +186,6 @@ export const en: Messages = {
   'notice.failedCandidates': '{count} candidate(s) failed and were excluded from ranking. {details}',
   'notice.incompleteChars': 'Some mechanics for {names} are not yet implemented.',
   'notice.diffConditions': 'Battle conditions or rotation settings differ from baseline and may affect DPS.',
-  'notice.engineMismatch':
-    'Baseline used {base}, current uses {current}. Engine or build differences may affect results.',
-  'notice.legacyEngine': 'legacy engine',
   'boot.wasmUnavailable': 'WASM engine unavailable. Run `bun run build:wasm` and refresh.',
   'boot.runtimeError': 'Unable to read engine version. Check the local server and refresh.',
   'toast.unreadableTeam': "That team's data could not be read. Your current team was kept.",
@@ -236,9 +235,7 @@ export const en: Messages = {
   'report.tabAura': 'Aura',
   'report.tabRanking': 'Candidates',
   'report.reactions': 'Elemental Reactions',
-  'report.reactionsDesc':
-    'Average triggers per character over {duration}s. Bloom cores and detonations are counted separately.',
-  'report.reactionHeader': 'Reaction / Total',
+  'report.reactionsDesc': 'Average triggers in {duration}s',
   'report.otherReaction': 'Other',
   'report.noReactions': 'No elemental reactions triggered in this rotation.',
   'report.skillsAndPanels': 'Skills & Initial Stats',
@@ -315,6 +312,7 @@ export const en: Messages = {
   'panel.weaponInfo': '{name} Lv.{lvl} · R{refine}',
 
   // Report remaining
+  'report.backToTeam': 'Back to the team',
   'report.tabsAria': 'Simulation results',
   'report.rotationDetails': 'Rotation details',
   'report.replayGroup': 'Battle replay',
@@ -327,7 +325,7 @@ export const en: Messages = {
   'report.damageSources': 'Damage Sources · DPS',
   'report.rankingTitle': 'Rotation Comparison',
   'report.waitNote': 'Engine recorded waits/limits ({warns}); time is included in total duration.',
-  'report.timelineReplayNote': '{reason} Timeline is from a single run; actual casts vary with energy and cooldowns.',
+  'report.timelineReplayNote': 'Timeline is from a single run; actual casts vary with energy and cooldowns.',
   'report.baselineSummary': 'Original A · {names} · {dps} DPS',
   'report.iterSummary': '{count}-run mean · IQR {q1} – {q3}',
   'report.rivalCompare': '{diff} DPS higher than best {name} on-field candidate.{similar}',

@@ -1,6 +1,6 @@
 import { CalculatorApp } from '@/components/calculator/CalculatorApp'
 import { mountPage } from '@/components/common/ErrorBoundary'
-import { getLocale, translate } from '@/lib/i18n'
+import { getLocale, loadGameText, translate } from '@/lib/i18n'
 import { resetCalculator } from '@/lib/storage'
 import { parseImport } from '@shared/team/importer.ts'
 import { initial, type TeamState } from '@shared/team/settings.ts'
@@ -8,6 +8,8 @@ import '@/styles/shadcn.css'
 import '@/styles/lab.css'
 import '@/styles/rotation.css'
 import '@/styles/motion.css'
+import '@/styles/theme.css'
+import '@/styles/hud.css'
 
 /** The team behind one of the video page's scripts, or null to start normally. */
 async function loadVideoTeam(id: string, db: any): Promise<TeamState | null> {
@@ -36,6 +38,7 @@ async function boot() {
     json('/catalog.json?calculator'),
     json('/recording-team.json'),
     json('/runtime.json').catch(() => null),
+    loadGameText(getLocale()),
   ])
   const query = new URLSearchParams(location.search)
   const wasm = runtime?.mode === 'wasm' || query.get('engine') === 'wasm'

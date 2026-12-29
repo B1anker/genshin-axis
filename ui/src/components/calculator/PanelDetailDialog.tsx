@@ -4,7 +4,8 @@ import { cn } from '@/lib/utils'
 import { useCatalogPart } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Avatar, GearImage, compactName } from '@/components/common/GenshinMedia'
+import { Avatar, GearImage, compactName, portraitSrc } from '@/components/common/GenshinMedia'
+import { ElementIcon } from './PartyArt'
 import { coverage } from '@shared/team/mechanics.ts'
 import { bonusText, combatSkills } from '@shared/team/talents.ts'
 import { talentBonuses } from '@shared/team/talents.ts'
@@ -101,7 +102,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
           <DialogTitle>{t('panel.title', { name: c.name })}</DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-4 pt-4">
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="hud-party is-even">
             {members.map((m, i) => {
               const pressed = i === index
               return (
@@ -111,13 +112,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
                   aria-label={t('card.viewPanelAria', { name: m.name })}
                   aria-pressed={pressed}
                   onClick={() => setIndex(i)}
-                  className={cn(
-                    m.element,
-                    'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs transition-all sm:flex-row sm:text-[0.8125rem]',
-                    pressed
-                      ? 'bg-[color-mix(in_srgb,var(--pastel),white_28%)] font-semibold text-[var(--tone)] shadow-2xs'
-                      : 'text-foreground/80 hover:bg-muted',
-                  )}
+                  className={m.element}
                 >
                   <Avatar char={m} />
                   <span className="truncate">{compactName(m.name)}</span>
@@ -126,10 +121,15 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem] text-muted-foreground">
-            <strong className="text-foreground">
-              Lv.{c.level} · {t('card.consShort', { cons: c.cons })}
-            </strong>
+          <section key={c.id} className={cn(c.element, 'hud-banner')}>
+            <img src={portraitSrc(c)} alt="" />
+            <h3>
+              <ElementIcon element={c.element} />
+              {c.name}
+              <small>
+                Lv.{c.level} · {t('card.consShort', { cons: c.cons })}
+              </small>
+            </h3>
             <span className="flex items-center gap-1.5">
               <GearImage item={weapon} className="!w-6.5 rounded-md" />
               {t('panel.weaponInfo', { name: weapon?.name ?? '', lvl: c.weaponLevel, refine: c.refine })}
@@ -144,11 +144,11 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
             ) : (
               <span>{t('panel.noSetBonus')}</span>
             )}
-          </div>
+          </section>
 
-          <div className="rounded-xl bg-muted/85 px-4 py-3.5">
+          <div className="hud-sheet px-4 py-3.5">
             <div className="flex items-center">
-              <h3 className="text-[0.9375rem] font-semibold">{t('panel.baseStats')}</h3>
+              <h3 className="lab-title">{t('panel.baseStats')}</h3>
               <span className="ml-auto text-xs text-muted-foreground">
                 {t('panel.baseLabel')} <i className="not-italic text-primary">{t('panel.bonusLabel')}</i>
               </span>
@@ -172,12 +172,7 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
           >
             {talentTypes.map((label, i) => (
               <div key={label} className="px-2">
-                <img
-                  src={skills[i].image}
-                  title={skills[i].name}
-                  alt=""
-                  className="mx-auto mb-1 size-7 rounded-full bg-[var(--tone)] p-0.5 object-contain"
-                />
+                <img src={skills[i].image} title={skills[i].name} alt="" className="hud-skill mx-auto mb-1.5" />
                 {label} <b className="text-foreground">Lv.{p.levels[i]}</b>
                 {bonuses[i].length > 0 && (
                   <small className="mt-0.5 block text-[0.6875rem] text-primary">
@@ -191,12 +186,12 @@ export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, pane
           <p className="text-xs text-muted-foreground">{t('panel.talentNote')}</p>
 
           <div>
-            <h3 className="text-[0.9375rem] font-semibold mb-1">{t('panel.dmgAndSpeed')}</h3>
+            <h3 className="lab-title mb-1">{t('panel.dmgAndSpeed')}</h3>
             {renderFields(dmgFields)}
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-[0.9375rem] font-semibold">{t('panel.sourcesTitle')}</h3>
+            <h3 className="lab-title">{t('panel.sourcesTitle')}</h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
               {t('panel.sourcesNote', { name: members[0].name })}
             </p>

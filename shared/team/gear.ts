@@ -51,18 +51,20 @@ const traits = {
   剧团套: '黄金剧团',
   黑曜套: '黑曜秘典',
 }
+/** `keywords` holds the original name and stat when the catalog is shown in another language. */
+const names = (item) => [item.name, item.id, ...(item.keywords ?? [])].join(' ')
 export function gearSearchText(item) {
   const info = item.rarity
     ? [weaponInfo(item).stat, item.passive, ...item.effects]
     : item.bonuses.map((b) => b.description)
-  return normalize([item.name, item.id, ...info].join(' '))
+  return normalize([names(item), ...info].join(' '))
 }
 export function matchingGear(items, query, filter, searchIndex?: Record<string, string>) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   return items.filter((item) => {
     if (filter && (filter === 'low' ? rarity(item) > 2 : rarity(item) !== Number(filter))) return false
     if (!terms.length) return true
-    const text = searchIndex?.[item.id] ?? gearSearchText(item)
+    const text = searchIndex?.[item.id] ? normalize(names(item)) + searchIndex[item.id] : gearSearchText(item)
     return terms.every(
       (t) =>
         text.includes(normalize(t)) ||

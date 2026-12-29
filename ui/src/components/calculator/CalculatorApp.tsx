@@ -10,7 +10,7 @@ import { usePanels } from '@/hooks/usePanels'
 import { useSimulation } from '@/hooks/useSimulation'
 import { useToast } from '@/hooks/useToast'
 import { commit, redo, startHistory, undo } from '@/lib/history'
-import { localizePreset, localizeTier, useDocumentTitle, useLocale, useT } from '@/lib/i18n'
+import { gameText, localizeCatalog, localizePreset, localizeTier, useDocumentTitle, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
 import '@/lib/locales/dialogs'
 import { comparisonPhase, makeBaselineSnapshot } from '@/lib/results'
@@ -32,6 +32,7 @@ import { SearchTheatre, useCurtain } from './SearchTheatre'
 import { SimulationStatus } from './SimulationStatus'
 import { TeamCards } from './TeamCards'
 import { ArchiveDialog, BattleSettingsDialog, CharacterPickerDialog, HelpDialog, SaveTeamDialog } from './TeamDialogs'
+import { glideTo, topOf } from './ReportBar'
 import { TeamMechanics } from './TeamMechanics'
 import { TeamToolbar } from './TeamToolbar'
 import { TechniquePicker } from './TechniquePicker'
@@ -73,6 +74,8 @@ function forgetSharedExample() {
 export function CalculatorApp(props: CalculatorProps) {
   const { db, recording, videoTeam, runtime, wasm } = props
   const [locale] = useLocale()
+  // The pages show the translated catalog. Saved teams, imports and the engine keep the original.
+  const shownDb = useMemo(() => localizeCatalog(db, locale), [db, locale])
   const t = useT()
   useDocumentTitle('page.title.app')
   const [client] = useState<EngineClient>(() => (wasm ? createWasmClient(runtime.wasm) : httpClient))
@@ -226,23 +229,25 @@ export function CalculatorApp(props: CalculatorProps) {
 
   // The editor can be taller than a phone screen. Show the change and verdict together
   // after running B, without interrupting a retest or someone reading another tab.
+  const showReport = () => reportRef.current && glideTo(topOf(reportRef.current))
   const runningComparison = useRef(false)
   useEffect(() => {
     const comparing = reportTab === 'compare'
     if (runningComparison.current && comparing && simulation.status === 'idle' && phase === 'ready') {
-      reportRef.current?.scrollIntoView({ block: 'start' })
+      showReport()
     }
     runningComparison.current = comparing && simulation.status === 'running'
   }, [reportTab, simulation.status, phase])
 
-  function openReport(tab: string) {
+  function selectTab(tab: string) {
     if (tab === 'upgrades') setUpgradeSlot((slot) => slot ?? 0)
     setReportTab(tab)
-    requestAnimationFrame(() => {
-      const report = reportRef.current
-      report?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true })
-      report?.scrollIntoView({ block: 'start' })
-    })
+  }
+
+  /** For links from elsewhere on the page: opens the tab and brings the results into view. */
+  function openReport(tab: string) {
+    selectTab(tab)
+    requestAnimationFrame(showReport)
   }
 
   // Visiting the tab is just a preview. Keep the original before committing an edit or running B.
@@ -326,7 +331,7 @@ export function CalculatorApp(props: CalculatorProps) {
         <main>
           <div className={cn('lab-stage', curtain.shown && 'is-covered')}>
             <TeamCards
-              db={db}
+              db={shownDb}
               state={state}
               members={members}
               starts={starts}
@@ -426,9 +431,11 @@ export function CalculatorApp(props: CalculatorProps) {
             {(result || reportTab === 'upgrades' || (reference && reportTab === 'compare')) && (
               <ReportView
                 tab={reportTab}
-                setTab={openReport}
+                setTab={selectTab}
+                openTab={openReport}
                 data={result}
                 chars={simulation.members}
+                catalog={db.characters}
                 stale={isStale}
                 baseline={phase === 'ready' ? baseline : null}
                 currentSnapshot={currentSnapshot}
@@ -469,7 +476,7 @@ export function CalculatorApp(props: CalculatorProps) {
                       slot={upgradeSlot}
                       onSlotChange={setUpgradeSlot}
                       state={state}
-                      db={db}
+                      db={shownDb}
                       busy={busy}
                       currentResult={freshResult}
                       conditionsKey={conditionsKey}
@@ -510,7 +517,9 @@ export function CalculatorApp(props: CalculatorProps) {
         <SaveTeamDialog
           open={saveOpen}
           onOpenChange={setSaveOpen}
-          defaultName={presetName || partyLabel}
+          team={state.team}
+          db={shownDb}
+          defaultName={presetName ? localizePreset(presetName, locale) : gameText(partyLabel, locale)}
           result={freshResult}
           existingNames={library.saved.map((x) => x.name)}
           onSave={saveTeam}
@@ -520,6 +529,7 @@ export function CalculatorApp(props: CalculatorProps) {
           open={archiveOpen}
           onOpenChange={setArchiveOpen}
           list={library.saved}
+          db={shownDb}
           onSaveCurrent={() => {
             setArchiveOpen(false)
             setSaveOpen(true)
@@ -568,14 +578,14 @@ export function CalculatorApp(props: CalculatorProps) {
           }}
         />
 
-        <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={db} />
+        <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={shownDb} />
 
         <BattleSettingsDialog
           comparing={!!reference}
           open={settingsOpen}
           onOpenChange={setSettingsOpen}
           state={state}
-          db={db}
+          db={shownDb}
           onApply={(patch, andRun) => change({ ...state, ...patch }, andRun, t('toast.updatedSettings'))}
         />
 
@@ -585,7 +595,7 @@ export function CalculatorApp(props: CalculatorProps) {
           onOpenChange={(isOpen) => !isOpen && setSwapSlot(null)}
           team={state.team}
           slotIndex={swapSlot ?? 0}
-          db={db}
+          db={shownDb}
           roster={library.roster}
           onPick={(build) => {
             const swapped = build.id !== state.team[swapSlot].id
@@ -601,7 +611,7 @@ export function CalculatorApp(props: CalculatorProps) {
           initialSlot={editSlot ?? 0}
           loadPanel={client.panel}
           state={state}
-          db={db}
+          db={shownDb}
           onApplyTeam={(team, andRun) => {
             // Auto-save edited characters to local roster for future swaps
             const edited = team
@@ -618,7 +628,7 @@ export function CalculatorApp(props: CalculatorProps) {
           initialIndex={panelSlot}
           team={state.team}
           panels={panels.panels}
-          db={db}
+          db={shownDb}
           onEditMember={setEditSlot}
         />
 

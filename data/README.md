@@ -27,6 +27,7 @@ data/
 ├── weapon-skins.json        # 26 个武器幻形（外观）元数据
 ├── artifacts.json           # 65 套圣遗物套装与五件套详情
 ├── curves.json              # 角色/武器成长曲线及中文属性名映射
+├── i18n/<en|ko|ja>.json     # 界面用的外文名称、武器与套装效果、命座描述（来自 genshin-db）
 └── icons/                   # 1,921 张本地 PNG 图标（已校验 PNG 文件头，0 缺失）
     ├── characters/          # 128 张（空/荧各形态共用头像）
     ├── skills/              # 275 张（战斗技能图标）
@@ -57,6 +58,17 @@ python3 scripts/fetch_gamedata.py --offline
 # 仅下载/补齐 data/ 中引用的图标
 python3 scripts/fetch_gamedata.py --icons-only
 ```
+
+### 外文文本
+
+`i18n/` 由 `scripts/game-text.ts` 从 [genshin-db](https://www.npmjs.com/package/genshin-db)（MIT，当前使用 5.2.18）生成，按中文原文和目录 ID 索引。目录更新后重新生成：
+
+```sh
+npm pack genshin-db && tar xzf genshin-db-*.tgz
+bun scripts/game-text.ts package/src/min/data.min.json
+```
+
+genshin-db 没有的说法（手法名、增益标签、报错等）写在 [game-phrases.ts](../ui/src/lib/locales/game-phrases.ts)，每行依次是中文、英语、韩语、日语。
 
 原轴的七种元素图标单独存放在 `public/lab-*.png`。来源为 `https://gi.yatta.moe/assets/UI/UI_Buff_Element_{Ice,Electric,Wind,Rock,Grass,Water,Fire}.png`，分别对应冰、雷、风、岩、草、水、火。
 

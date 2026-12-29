@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Alert } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
+import { Hint } from '@/components/common/Themed'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Avatar } from '@/components/common/GenshinMedia'
@@ -244,42 +245,34 @@ export function UpgradeComparePanel({
   return (
     <div className="space-y-4">
       <Card className="space-y-4 px-4 py-4 sm:px-5">
-        <div className="space-y-1">
-          <h2 className="flex items-center gap-2 font-semibold">
-            <CircleArrowUp className="size-4.5 text-primary" />
-            {t('upgrade.title')}
-          </h2>
-          <p className="text-xs text-muted-foreground">{t('upgrade.subtitle')}</p>
-        </div>
+        <h2 className="lab-title">
+          {t('upgrade.title')}
+          <Hint label={t('common.details')}>{t('upgrade.subtitle')}</Hint>
+        </h2>
 
-        {/* Character switcher */}
-        <div className="space-y-1.5">
-          <div className="text-xs font-semibold text-foreground">{t('upgrade.targetChar')}</div>
-          <div className="lab-roster">
-            {members.map((c: any, idx: number) => {
-              const m = state.team[idx]
-              const w = db.weapons.find((x: any) => x.id === m.weapon)
-              const active = idx === slot
-              return (
-                <button
-                  key={`${c.id}-${idx}`}
-                  type="button"
-                  disabled={running}
-                  aria-pressed={active}
-                  onClick={() => onSlotChange(idx)}
-                  className={cn('lab-roster-slot flex items-center gap-2 text-left text-xs', c.element)}
-                >
-                  <Avatar char={c} className="size-8 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <div className="font-semibold truncate">{c.name}</div>
-                    <div className="text-[0.6875rem] text-muted-foreground truncate">
-                      {t('card.consShort', { cons: m.cons })} · {w?.name} {t('card.refineShort', { refine: m.refine })}
-                    </div>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
+        <div role="group" aria-label={t('upgrade.targetChar')} className="lab-roster">
+          {members.map((c: any, idx: number) => {
+            const m = state.team[idx]
+            const w = db.weapons.find((x: any) => x.id === m.weapon)
+            return (
+              <button
+                key={`${c.id}-${idx}`}
+                type="button"
+                disabled={running}
+                aria-pressed={idx === slot}
+                onClick={() => onSlotChange(idx)}
+                className={cn('lab-roster-slot lab-pick flex items-center gap-3 text-left', c.element)}
+              >
+                <Avatar char={c} className="shrink-0" />
+                <span className="min-w-0 flex-1">
+                  <b className="block truncate text-[0.9375rem]">{c.name}</b>
+                  <small className="block truncate">
+                    {t('card.consShort', { cons: m.cons })} · {w?.name} {t('card.refineShort', { refine: m.refine })}
+                  </small>
+                </span>
+              </button>
+            )
+          })}
         </div>
 
         {/* Options Panel */}
@@ -449,31 +442,36 @@ export function UpgradeComparePanel({
                 <span>{t('upgrade.rebalanceLabel')}</span>
               </label>
             </details>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+              <span className="mr-auto text-xs text-muted-foreground">
                 {[
-                  t(effectiveMode === 'fixed' ? 'upgrade.modeFixed' : 'upgrade.modeReopt'),
+                  effectiveMode === 'reopt' && t('upgrade.modeReopt'),
                   customWeaponObj && customWeaponObj.name + ' ' + t('card.refineShort', { refine: customRefine }),
                   rebalanceCrit && t('upgrade.rebalancedTag'),
+                  effectiveMode === 'fixed' && hasRotationSensitive && t('upgrade.rotationHint'),
                 ]
                   .filter(Boolean)
                   .join(' · ')}
               </span>
               {running ? (
-                <Button size="sm" variant="destructive" onClick={stopRun}>
+                <Button variant="destructive" onClick={stopRun}>
                   <Square className="size-3.5" />
                   {t('upgrade.cancelBtn')}
                 </Button>
               ) : (
-                <Button size="sm" disabled={busy || variants.length < 2} onClick={handleRun}>
-                  <Play className="size-3.5" />
+                <button
+                  type="button"
+                  className={cn('lab-start lab-go', charMeta.element)}
+                  disabled={busy || variants.length < 2}
+                  onClick={handleRun}
+                >
+                  <i aria-hidden="true">
+                    <Play />
+                  </i>
                   {t('upgrade.runBtn', { count: variants.length })}
-                </Button>
+                </button>
               )}
             </div>
-            {effectiveMode === 'fixed' && hasRotationSensitive && (
-              <p className="text-[0.6875rem] text-muted-foreground">{t('upgrade.rotationHint')}</p>
-            )}
           </div>
         )}
 
@@ -680,6 +678,7 @@ export function UpgradeComparePanel({
             baseline={baseRow.snapshot}
             currentSnapshot={detail.snapshot}
             chars={members}
+            catalog={db.characters}
             chart={<DpsAreaChart best={detail.snapshot} baseline={baseRow.snapshot} element={charMeta.element} />}
           />
         </div>

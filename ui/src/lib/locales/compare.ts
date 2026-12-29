@@ -23,7 +23,6 @@ const zhCN = {
   'compare.swapAB': '交换 A / B',
   'compare.cardUpgradeAria': '一键对比{name}的命座、专武与精炼收益',
   'compare.pendingDiff': 'B 是当前队伍。改好后模拟 B，查看相对 A 的 DPS 变化。',
-  'compare.noChangesYet': '点角色改配装或换人，原方案 A 会自动保留。',
 
   // Significance verdicts
   'compare.verdict.significant_up': '显著提升',
@@ -191,7 +190,6 @@ const en: Record<keyof typeof zhCN, string> = {
   'compare.swapAB': 'Swap A / B',
   'compare.cardUpgradeAria': 'Compare constellations, signature weapon and refinements for {name}',
   'compare.pendingDiff': 'B is your current team. Run B to see how its DPS differs from A.',
-  'compare.noChangesYet': 'B starts as a copy of A. Edit a build or swap a teammate below. A is kept automatically.',
 
   'compare.verdict.significant_up': 'Significant Gain',
   'compare.verdict.significant_down': 'Significant Drop',
@@ -319,10 +317,10 @@ const en: Record<keyof typeof zhCN, string> = {
   'upgrade.colDrivers': 'Top Attribution',
   'upgrade.colActions': 'Actions',
   'upgrade.goldBase': 'Base',
-  'upgrade.goldPlus': '+{n}★5',
-  'upgrade.goldMinus': '{n}★5',
-  'upgrade.goldFree': '0★5',
-  'upgrade.perGoldVal': '{pct}/★5',
+  'upgrade.goldPlus': '+{n} × 5★',
+  'upgrade.goldMinus': '{n} × 5★',
+  'upgrade.goldFree': '0 × 5★',
+  'upgrade.perGoldVal': '{pct} / 5★',
   'upgrade.inspectDetail': 'Inspect Diff',
   'upgrade.applyVariant': 'Apply',
   'upgrade.toastApplied': 'Applied "{label}" to current lineup',
@@ -360,7 +358,6 @@ const ko: Record<keyof typeof zhCN, string> = {
   'compare.swapAB': 'A / B 맞바꾸기',
   'compare.cardUpgradeAria': '{name}의 돌파·전무·재련 효율 한 번에 비교',
   'compare.pendingDiff': '현재 파티가 B입니다. B를 실행해 A와의 DPS 차이를 확인하세요.',
-  'compare.noChangesYet': '현재 B는 A와 같습니다. 아래에서 세팅이나 파티원을 바꾸면 A가 자동으로 보관됩니다.',
 
   'compare.verdict.significant_up': '유의미한 상승',
   'compare.verdict.significant_down': '유의미한 하락',
@@ -522,7 +519,6 @@ const ja: Record<keyof typeof zhCN, string> = {
   'compare.swapAB': 'A / B を入替',
   'compare.cardUpgradeAria': '{name}の命ノ星座・モチーフ武器・精錬の伸びを一括比較',
   'compare.pendingDiff': 'B が現在の編成です。B を計算すると A との DPS 差が分かります。',
-  'compare.noChangesYet': '今は A と B が同じです。下の装備やメンバーを変更すると、元の編成 A は自動で保存されます。',
 
   'compare.verdict.significant_up': '有意な上昇',
   'compare.verdict.significant_down': '有意な低下',

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Download, Pencil, Pin, Play, Trash2, Upload } from 'lucide-react'
+import { Check, Download, Layers, Pencil, Pin, Play, Trash2, Upload, UserRoundSearch } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -10,6 +10,8 @@ import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
+import { Empty, Hint } from '@/components/common/Themed'
+import { ElementIcon } from './PartyArt'
 import { elementNames } from '@shared/labels.ts'
 import { fmt } from '@shared/format.ts'
 import { aliases, recentCharacters } from '@shared/team/roster.ts'
@@ -18,7 +20,18 @@ import { startFlags, startSettings } from '@shared/team/settings.ts'
 import { build } from '@shared/team/builds.ts'
 import { DiscardPrompt } from './DiscardPrompt'
 
-export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existingNames = [], onSave }) {
+/** The team's portraits, in slot order. */
+function Party({ team, db, className }: { team: { id: string }[]; db: any; className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn('lab-party', className)}>
+      {team.map(({ id }) => (
+        <Avatar key={id} char={db.characters.find((c) => c.id === id)} />
+      ))}
+    </span>
+  )
+}
+
+export function SaveTeamDialog({ open, onOpenChange, team, db, defaultName, result, existingNames = [], onSave }) {
   const t = useT()
   const [name, setName] = useState(defaultName)
   const inputRef = useRef(null)
@@ -50,6 +63,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <DialogBody className="space-y-3">
+            <Party team={team} db={db} className="is-large" />
             <div className="space-y-1.5">
               <Label htmlFor="save-team-name">{t('save.nameLabel')}</Label>
               <Input
@@ -63,7 +77,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
               {t('save.browserHint')}
-              {result ? t('save.dpsHint', { dps: fmt(result.best.dps) }) : ''}
+              {result ? ' ' + t('save.dpsHint', { dps: fmt(result.best.dps) }) : ''}
             </p>
             {duplicateIndex >= 0 && (
               <p className="rounded-lg bg-accent/50 px-2.5 py-1.5 text-xs text-primary">
@@ -92,6 +106,7 @@ export function ArchiveDialog({
   open,
   onOpenChange,
   list,
+  db,
   onSaveCurrent,
   onLoad,
   onDelete,
@@ -173,9 +188,13 @@ export function ArchiveDialog({
           )}
           {importMsg && <div className="text-xs font-medium text-primary">{importMsg}</div>}
           {indexed.length ? (
-            <div className="divide-y divide-border">
+            <div className="mo-cascade space-y-2">
               {indexed.map(({ item, idx }) => (
-                <div key={idx} className="flex flex-wrap items-center gap-2 py-3">
+                <div
+                  key={idx}
+                  className={cn('lab-saved', db.characters.find((c) => c.id === item.state?.team?.[0]?.id)?.element)}
+                >
+                  <Party team={item.state?.team ?? []} db={db} />
                   <div className="min-w-0 flex-1">
                     {editingIdx === idx ? (
                       <form
@@ -276,9 +295,7 @@ export function ArchiveDialog({
               ))}
             </div>
           ) : (
-            <p className="py-6 text-center text-sm text-muted-foreground">
-              {list.length ? t('archive.noMatch') : t('archive.empty')}
-            </p>
+            <Empty icon={Layers}>{list.length ? t('archive.noMatch') : t('archive.empty')}</Empty>
           )}
         </DialogBody>
         <DialogFooter className="justify-between">
@@ -321,43 +338,43 @@ export function HelpDialog({ open, onOpenChange, db }) {
         </DialogHeader>
         <DialogBody className="space-y-4 text-sm leading-7 text-foreground/85">
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s1.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s1.title')}</h3>
             <p>{t('help.s1.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s2.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s2.title')}</h3>
             <p>{t('help.s2.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s3.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s3.title')}</h3>
             <p>{t('help.s3.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s4.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s4.title')}</h3>
             <p>{t('help.s4.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s5.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s5.title')}</h3>
             <p>{t('help.s5.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s6.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s6.title')}</h3>
             <p>{t('help.s6.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s7.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s7.title')}</h3>
             <p>{t('help.s7.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s8.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s8.title')}</h3>
             <p>{t('help.s8.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s9.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s9.title')}</h3>
             <p>{t('help.s9.body')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s10.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s10.title')}</h3>
             <p>
               {t('help.s10.body1', {
                 chars: db.characters.length,
@@ -368,7 +385,7 @@ export function HelpDialog({ open, onOpenChange, db }) {
             <p className="mt-2">{t('help.s10.body2')}</p>
           </section>
           <section>
-            <h3 className="text-[0.9375rem] font-semibold text-foreground mb-1">{t('help.s11.title')}</h3>
+            <h3 className="lab-title mb-1 text-foreground">{t('help.s11.title')}</h3>
             <p>{t('help.s11.body')}</p>
           </section>
         </DialogBody>
@@ -447,7 +464,8 @@ export function CharacterPickerDialog({
       if (mechFilter === 'moonsign' && !moonsignIds.has(c.id)) return false
       if (mechFilter === 'hexerei' && !switches(c.id).hexerei) return false
       if (mechFilter === 'stellar' && !enablesStellarConduct([c]) && !enablesStellarSwirl([c])) return false
-      return c.name.replaceAll(' ', '').includes(q) || c.id.includes(q) || aliases[c.id]?.includes(q)
+      const names = [c.name, c.id, ...(c.keywords ?? [])].join('\n').toLowerCase().replaceAll(' ', '')
+      return names.includes(q) || aliases[c.id]?.includes(q)
     })
     if (filter === 'recent') {
       items.sort((a, b) => recentCharacters.indexOf(a.id) - recentCharacters.indexOf(b.id))
@@ -505,7 +523,7 @@ export function CharacterPickerDialog({
               </label>
             )}
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-0.5">
             {filterTabs.map(([k, n]) => {
               const active = filter === k
               return (
@@ -514,21 +532,16 @@ export function CharacterPickerDialog({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(k)}
-                  className={cn(
-                    k,
-                    'cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150',
-                    active
-                      ? 'bg-[var(--tone,var(--primary))] text-white shadow-xs'
-                      : 'bg-muted text-[var(--tone,var(--foreground))] hover:bg-accent',
-                  )}
+                  className={cn(k, 'hud-element')}
                 >
+                  {elementNames[k] && <ElementIcon element={k} />}
                   {n}
                 </button>
               )
             })}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="w-28">
+            <div className="w-36">
               <Select value={weaponFilter} onValueChange={setWeaponFilter}>
                 <SelectTrigger size="sm" aria-label={t('picker.weaponFilterAria')} className="h-7 text-xs">
                   <SelectValue placeholder={t('dlg.picker.allWeapons')} />
@@ -543,7 +556,7 @@ export function CharacterPickerDialog({
                 </SelectContent>
               </Select>
             </div>
-            <div className="w-24">
+            <div className="w-32">
               <Select value={rarityFilter} onValueChange={setRarityFilter}>
                 <SelectTrigger size="sm" aria-label={t('picker.rarityFilterAria')} className="h-7 text-xs">
                   <SelectValue placeholder={t('picker.allRarities')} />
@@ -555,7 +568,7 @@ export function CharacterPickerDialog({
                 </SelectContent>
               </Select>
             </div>
-            <div className="w-28">
+            <div className="w-40">
               <Select value={mechFilter} onValueChange={setMechFilter}>
                 <SelectTrigger size="sm" aria-label={t('picker.mechFilterAria')} className="h-7 text-xs">
                   <SelectValue placeholder={t('picker.allMechs')} />
@@ -586,13 +599,7 @@ export function CharacterPickerDialog({
                     disabled={disabled}
                     aria-label={c.name}
                     onClick={() => chooseChar(c)}
-                    className={cn(
-                      'relative flex flex-col items-center gap-1 rounded-xl border border-transparent py-2 px-1 text-xs transition-all duration-150',
-                      disabled
-                        ? 'cursor-not-allowed opacity-40'
-                        : 'cursor-pointer hover:border-primary/30 hover:bg-accent/50 active:scale-[0.97]',
-                      isCurrent && 'border-primary/40 bg-accent font-medium text-primary',
-                    )}
+                    className={cn(c.element, 'lab-tile', isCurrent && 'is-current')}
                   >
                     {hasSaved && (
                       <span
@@ -602,13 +609,15 @@ export function CharacterPickerDialog({
                         {t('picker.savedBadge')}
                       </span>
                     )}
-                    <Avatar char={c} lazy className="size-14 text-base" />
-                    <span className="max-w-full truncate px-0.5">{c.name}</span>
+                    <Avatar char={c} lazy />
+                    <span className="line-clamp-2 max-w-full">{c.name}</span>
                   </button>
                 )
               })
             ) : (
-              <p className="col-span-full py-12 text-center text-sm text-muted-foreground">{t('picker.empty')}</p>
+              <div className="col-span-full">
+                <Empty icon={UserRoundSearch}>{t('picker.empty')}</Empty>
+              </div>
             )}
           </div>
         </DialogBody>
@@ -796,6 +805,11 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
           e.preventDefault()
           setDiscardConfirm(true)
         }}
+        // Not on the first button: that is a hint, which would open.
+        onOpenAutoFocus={(e) => {
+          e.preventDefault()
+          if (e.currentTarget instanceof HTMLElement) e.currentTarget.focus()
+        }}
         className="w-[min(94vw,40rem)]"
       >
         <DialogHeader>
@@ -805,8 +819,15 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
           </DialogTitle>
         </DialogHeader>
         <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-          <DialogBody className="space-y-4">
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <DialogBody className="space-y-5">
+            <h3 className="lab-title">
+              {t('bs.rotationSection')}
+              <Hint label={t('common.details')}>
+                {t('bs.depthDesc')}
+                {teamMembers.some((c) => c.id === 'danica') && !form.driver && ' ' + t('bs.depthDanicaHint')}
+              </Hint>
+            </h3>
+            <div className="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-3">
               <div className="flex flex-col gap-1.5">
                 <Label>{t('bs.driverLabel')}</Label>
                 <Select value={form.driver} onValueChange={(v) => updateForm((f) => ({ ...f, driver: v }))}>
@@ -850,12 +871,15 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
                   </SelectContent>
                 </Select>
               </div>
+            </div>
 
-              <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">
-                {t('bs.depthDesc')}
-                {teamMembers.some((c) => c.id === 'danica') && !form.driver && t('bs.depthDanicaHint')}
-              </p>
-
+            <h3 className="lab-title">
+              {t('bs.fightSection')}
+              <Hint label={t('common.details')}>
+                {t('bs.particleNote1')} {t('bs.particleNote2')}
+              </Hint>
+            </h3>
+            <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-6 sm:[&>:nth-child(-n+3)]:col-span-2 sm:[&>:nth-child(n+4)]:col-span-3">
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="bs-duration">{t('bs.durationLabel')}</Label>
                 <Input
@@ -978,13 +1002,11 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
               </div>
             )}
 
-            <div className="space-y-1 text-xs leading-relaxed text-muted-foreground">
-              <p>{t('bs.particleNote1')}</p>
-              <p>{t('bs.particleNote2')}</p>
-            </div>
-
-            <div className="border-t border-border pt-3">
-              <h3 className="mb-3 text-[0.9375rem] font-semibold text-foreground">{t('bs.enemySection')}</h3>
+            <div>
+              <h3 className="lab-title mb-3">
+                {t('bs.enemySection')}
+                <Hint label={t('common.details')}>{t('bs.enemyNote')}</Hint>
+              </h3>
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <Label>{t('bs.enemyPresetLabel')}</Label>
@@ -1078,8 +1100,11 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
 
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {keys.map((k) => (
-                  <div key={k} className="space-y-1">
-                    <Label htmlFor={`bs-res-${k}`}>{t('bs.resLabel', { elem: localizeElement(k, locale) })}</Label>
+                  <div key={k} className={cn(k, 'hud-resist space-y-1')}>
+                    <Label htmlFor={`bs-res-${k}`} className="flex items-center gap-1.5">
+                      <ElementIcon element={k} />
+                      {t('bs.resLabel', { elem: localizeElement(k, locale) })}
+                    </Label>
                     <Input
                       id={`bs-res-${k}`}
                       type="number"
@@ -1104,7 +1129,6 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
                 ))}
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t('bs.enemyNote')}</p>
               {(submitError || validation.firstError) && (
                 <p role="alert" className="mt-3 text-xs font-medium text-destructive">
                   {submitError || validation.firstError}
