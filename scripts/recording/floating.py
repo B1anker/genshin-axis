@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""ONNX floating-damage detection (YOLO11n v2), digit+reject OCR (CRNN v2), and multi-frame tracker.
+"""ONNX floating-damage detection (YOLO11n v7), digit+reject OCR (CRNN v8), and multi-frame tracker.
 
 Models are downloaded from Hugging Face (`seavey/genshin-combat-vision`) into `.engine/models/`
 by `bun run setup:ocr` / `bun run read:combat` (or overridden via `GENSHIN_AXIS_MODELS_DIR`):
-- floating_dmg_yolo_v2.onnx: 2-class detector (0=damage, 1=non_damage reaction words & +healing)
-- floating_dmg_ocr_v2.onnx: 48x224 BGR CRNN with 8px left pad, chars='0123456789X' ('X'=reject)
+- floating_dmg_yolo_v7.onnx: 2-class detector (0=damage, 1=non_damage reaction words & +healing)
+- floating_dmg_ocr_v8_overlap.onnx: 48x224 BGR CRNN with 8px left pad, chars='0123456789X' ('X'=reject)
 """
 
 from __future__ import annotations
@@ -46,8 +46,8 @@ def default_models_dir() -> Path:
 
 
 DEFAULT_MODELS_DIR = default_models_dir()
-DEFAULT_YOLO_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_yolo_v2.onnx"
-DEFAULT_OCR_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_ocr_v2.onnx"
+DEFAULT_YOLO_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_yolo_v7.onnx"
+DEFAULT_OCR_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_ocr_v8_overlap.onnx"
 
 
 def letterbox(img: np.ndarray, new_size: int = 960) -> tuple[np.ndarray, float, tuple[int, int]]:

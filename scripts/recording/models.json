@@ -1,16 +1,16 @@
 {
   "repo": "seavey/genshin-combat-vision",
-  "revision": "1c467a7024bc270fc5a478f4e3a44277bb732a0f",
+  "revision": "8438c21d9c6b6a4f43c5eb51b46320cdb15c79f4",
   "files": {
     "yolo": {
-      "filename": "floating_dmg_yolo_v2.onnx",
-      "size": 10874298,
-      "sha256": "f0234e9b6cc754ddaad090b594f8319cb7941eee99390c7cc3ad129deee919dc"
+      "filename": "floating_dmg_yolo_v7.onnx",
+      "size": 10702090,
+      "sha256": "d1bbfe5bf78845400cd6b436585c4a385f67be902f57567c7b90a89c34c019a7"
     },
     "ocr": {
-      "filename": "floating_dmg_ocr_v2.onnx",
-      "size": 5418993,
-      "sha256": "3cb593021c24640b3b02db81aa521c54be55ca7e222b2c7bce1177a53acbe7d4"
+      "filename": "floating_dmg_ocr_v8_overlap.onnx",
+      "size": 6415988,
+      "sha256": "d706f39d56d5733a2b276532432d2254d63e1206b7d01ac8d6613c4d4b7c5db1"
     },
     "hudEncoder": {
       "filename": "hud_encoder_v3.onnx",

@@ -77,14 +77,26 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 
 模型权重统一托管在 [seavey/genshin-combat-vision](https://huggingface.co/seavey/genshin-combat-vision)，版本与 SHA-256 锁定在 [scripts/recording/models.json](../scripts/recording/models.json)；训练与评测脚本见 [scripts/recording/ml/README.md](../scripts/recording/ml/README.md)。
 
-### 1. 飘字检测与数字识别（v2，15.6 MB）
+### 1. 飘字检测与数字识别（检测 v7、数字 v8，16.3 MB）
 
-由 10 段 2K 实机录像（覆盖火/水/冰/雷/草/岩/风/物理全 8 元素、7 位数大数字、月结晶/月绽放/月感电/星超导/星扩散斜体特效，以及 2,000+ 真实中文反应词与 `+治疗` 负样本）零手标挖掘并合成训练：
+- `floating_dmg_yolo_v7.onnx`（10.2 MB）：YOLO11n 2 类检测（`damage` vs `non_damage`），用合成图加 395 张实战标注帧训练。
+- `floating_dmg_ocr_v8_overlap.onnx`（6.1 MB）：`48×224` 轻量 CRNN（`0–9` + `X` 拒识符，8px 左侧留白），训练时加入了相互重叠的数字。
+
+在两段全新的 30 帧 B 站深渊录像（文件名不在训练和回测清单里）上各取 5 段、每段 2.5 秒，先看画面标出 105 击，再运行模型。除权重外，两组的追踪代码和参数相同：
+
+| 权重 | 读对 | 错读或多报 |
+| :--- | :---: | :---: |
+| 检测 v2 + 数字 v2（原默认） | 64（61%） | 37 |
+| 检测 v7 + 数字 v8（现默认） | 75（71%） | 17 |
+
+v2 会把深渊倒计时读成伤害（如 `09:37` 读成 60937），37 条里有 15 条因此而来，v7 没有出现。两组都漏掉的 29 击多为叠在一起的大数字，或有一部分超出识别区域。60 帧录像还没有用全新素材测过，训练与对照细节见 [ml/README.md](../scripts/recording/ml/README.md#v8-飘字数字识别叠字读数)。
+
+原默认的 v2 权重仍保留在 Hugging Face，可下载后用 `--yolo`、`--ocr` 指定。它由 10 段 2K 实机录像（覆盖火/水/冰/雷/草/岩/风/物理全 8 元素、7 位数大数字、月结晶/月绽放/月感电/星超导/星扩散斜体特效，以及 2,000+ 真实中文反应词与 `+治疗` 负样本）零手标挖掘并合成训练：
 
 - `floating_dmg_yolo_v2.onnx`（10.4 MB）：YOLO11n 2 类检测（`damage` vs `non_damage`），验证集 `damage` mAP50 `98.9%`、`non_damage` mAP50 `98.6%`。
 - `floating_dmg_ocr_v2.onnx`（5.2 MB）：`48×224` 轻量 CRNN（`0–9` + `X` 拒识符，8px 左侧留白），验证集单帧整串完全匹配 `96.44%`（1,274/1,321），干扰拒识 `96.74%`。
 
-在 `dec24` 三段录像完全遮蔽左侧战报（且后 20% 严格未参与训练）的盲测结果（`stride=1`）：
+v2 在 `dec24` 三段录像完全遮蔽左侧战报（且后 20% 严格未参与训练）的盲测结果（`stride=1`）：
 
 | 录像（队伍） | 全片精确率 / 召回率 | 未见后 20% 精确率 / 召回率 | 无战报回放中位比值示例 |
 | :--- | :---: | :---: | :--- |
