@@ -114,6 +114,55 @@ class FloatingTracks(unittest.TestCase):
         hits = merge_fragmented_tracks(tracker.finish())
         self.assertEqual([h["first_frame"] for h in hits], [0, 10])
 
+    def test_new_pop_over_an_old_number_starts_its_own_track(self):
+        # The new hit is read twice before a neighbour covers it, too briefly to split afterwards.
+        tracker = DamageTracker(max_gap=12)
+        for o in observations([877] * 7, [72, 50, 38, 34, 34, 78, 64]):
+            tracker.update(o.frame, [o])
+        self.assertEqual([(h["damage"], h["first_frame"]) for h in tracker.finish()], [(877, 0), (877, 10)])
+
+    def test_gap_limits_follow_time_not_frame_numbers(self):
+        # Hidden for 0.27 s: too long for one track, whatever the frame rate.
+        for fps, step in ((60, 2), (30, 1)):
+            tracker = DamageTracker(max_gap=12, fps=fps)
+            for i, o in enumerate(observations([2743] * 10)):
+                o.frame = (i + (7 if i >= 5 else 0)) * step
+                tracker.update(o.frame, [o])
+            self.assertEqual(len(tracker.active) + len(tracker.closed), 2)
+            self.assertEqual(len(merge_fragmented_tracks(tracker.finish(), fps=fps)), 1)
+
+    def test_reviewed_same_value_burst_keeps_every_hit(self):
+        # Clip 6c09c615d7b205c5d74d, frames 596-634: four hand-reviewed 79795 hits.
+        burst = [
+            (596, (192, 365, 565, 506), "7795", .894, .352), (598, (3, 375, 519, 524), "79795", .999, .882),
+            (600, (35, 388, 457, 505), "79795", .931, .890), (602, (80, 392, 433, 500), "7995", .998, .846),
+            (604, (117, 405, 405, 495), "7995", .997, .872),
+            (606, (269, 298, 835, 485), "9795", .980, .789), (608, (182, 293, 769, 478), "79795", .950, .563),
+            (610, (167, 307, 730, 467), "79795", 1., .792), (612, (259, 323, 674, 446), "79705", .902, .830),
+            (614, (0, 235, 458, 434), "7979", .919, .804), (616, (0, 255, 431, 419), "7979", 1., .755),
+            (618, (47, 261, 543, 400), "79795", .927, .827), (620, (92, 277, 473, 395), "79795", .996, .885),
+            (622, (119, 288, 447, 385), "79795", .946, .857),
+            (628, (92, 315, 651, 473), "79795", .997, .879), (630, (145, 319, 612, 480), "79795", .982, .890),
+            (632, (178, 342, 567, 459), "79795", .906, .893), (634, (200, 350, 556, 450), "79795", .872, .873),
+        ]
+        tracker = DamageTracker(max_gap=12)
+        for frame, box, text, ocr, det in burst:
+            tracker.update(frame, [Observation(frame, frame / 60, box, "anemo", det, text, ocr)])
+        hits = merge_fragmented_tracks(tracker.finish())
+        self.assertEqual([(h["damage"], h["first_frame"], h["last_frame"]) for h in hits],
+                         [(79795, 596, 604), (79795, 606, 612), (79795, 614, 622), (79795, 628, 634)])
+
+    def test_dropped_inner_digit_needs_repeated_complete_readings(self):
+        read = lambda values: Track(1, observations(values)).finalize()["damage"]
+        self.assertEqual(read([79795] * 2 + [7995] * 3), 79795)
+        self.assertEqual(read([79795] + [7995] * 3), 7995)
+        self.assertEqual(read([79795] * 2 + [7995] * 6), 7995)
+        self.assertEqual(read([17995] * 2 + [7995] * 3), 7995)
+        self.assertEqual(read([79953] * 2 + [7995] * 3), 7995)
+        # A neighbour's digit can equal the first or last one, as in 2026-12-28 19-16-40.mp4.
+        self.assertEqual(read([8877] * 2 + [877] * 3), 877)
+        self.assertEqual(read([8777] * 2 + [877] * 3), 877)
+
     def test_single_scale_spike_and_one_digit_flicker_do_not_split(self):
         tracker = DamageTracker()
         for o in observations([2743] * 9 + [2748] * 5, [40] * 4 + [85] + [40] * 9):

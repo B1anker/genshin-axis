@@ -268,7 +268,7 @@ def _height(o: Observation) -> int:
     return o.bbox[3] - o.bbox[1]
 
 
-def _hit_groups(obs: list[Observation]) -> Iterator[list[Observation]]:
+def _hit_groups(obs: list[Observation], tick: float = 1.0) -> Iterator[list[Observation]]:
     """A moving box can follow successive hits. Split only at corroborated changes."""
     start = 0
     stable = None
@@ -311,7 +311,7 @@ def _hit_groups(obs: list[Observation]) -> Iterator[list[Observation]]:
                 if changed and not pop:
                     # Include the initial enlarged, often blurry frames of the new hit.
                     for j in range(i, last_stable + 2, -1):
-                        if _height(obs[j]) > 1.5 * _height(obs[j - 1]) or obs[j].frame - obs[j - 1].frame >= 6:
+                        if _height(obs[j]) > 1.5 * _height(obs[j - 1]) or (obs[j].frame - obs[j - 1].frame) * tick >= 6:
                             split = j
                             break
                 yield obs[start:split]
@@ -346,6 +346,18 @@ def _choose_digits(valid: list[Observation], votes: dict[str, float]) -> str:
             support = sum(n for t, n in counts.items() if t.endswith(s) or t.startswith(s))
             if min(left, right) >= 2 and support >= 0.7 * len(valid):
                 return s
+    # CTC can drop a digit inside a shrinking or blurred number. Neighbouring
+    # numbers only add digits at the ends, so matching ends point to a dropped one.
+    # 8877 over 877 still counts as a digit added at the end.
+    # Readings of six digits or more may be glued, where this does not hold.
+    complete = [
+        s for s in votes
+        if len(best) < 6 and len(s) == len(best) + 1 and s[0] == best[0] and s[-1] == best[-1] and best not in (s[1:], s[:-1])
+        and edit_distance(s, best) == 1
+        and counts[s] >= 2 and votes[s] >= votes[best] * 0.45
+    ]
+    if complete:
+        return max(complete, key=votes.get)
     return best
 
 
@@ -353,6 +365,7 @@ def _choose_digits(valid: list[Observation], votes: dict[str, float]) -> str:
 class Track:
     tid: int
     obs: list[Observation] = field(default_factory=list)
+    covers: Track | None = None  # the shrunken number this one popped up over
 
     @property
     def last(self) -> Observation:
@@ -401,8 +414,12 @@ class Track:
 
 
 class DamageTracker:
-    def __init__(self, max_gap: int = 10):
+    """Gaps are in 1/60 s, so a number may stay hidden equally long at any frame rate."""
+
+    def __init__(self, max_gap: int = 10, fps: float = 60.0, split_pops: bool = True):
         self.max_gap = max_gap
+        self.split_pops = split_pops
+        self.tick = round(60.0 / fps, 2)
         self.next_id = 1
         self.active: list[Track] = []
         self.closed: list[Track] = []
@@ -410,13 +427,14 @@ class DamageTracker:
     def update(self, frame: int, observations: list[Observation]) -> None:
         still_active = []
         for tr in self.active:
-            if frame - tr.last.frame > self.max_gap:
+            if (frame - tr.last.frame) * self.tick > self.max_gap:
                 self.closed.append(tr)
             else:
                 still_active.append(tr)
         self.active = still_active
 
         pairs: list[tuple[float, int, int]] = []
+        covered: dict[int, tuple[float, Track]] = {}
         for oi, ob in enumerate(observations):
             ox, oy = (ob.bbox[0] + ob.bbox[2]) * 0.5, (ob.bbox[1] + ob.bbox[3]) * 0.5
             oh = max(16.0, ob.bbox[3] - ob.bbox[1])
@@ -437,7 +455,12 @@ class DamageTracker:
                     or (dist <= 0.85 and size_ratio >= 0.65)
                 ):
                     score = iou * 2.0 + max(0.0, 2.0 - dist) + (1.8 if same_text else 0.7 if near_text else 0.0)
-                    pairs.append((score, ti, oi))
+                    # Numbers pop up large and only shrink. A much larger box is a new hit
+                    # covering an old one, even when both show the same value.
+                    if self.split_pops and oh > 1.6 * lh:
+                        covered[oi] = max(covered.get(oi, (0.0, tr)), (score, tr), key=lambda c: c[0])
+                    else:
+                        pairs.append((score, ti, oi))
 
         pairs.sort(reverse=True)
         used_t: set[int] = set()
@@ -451,14 +474,34 @@ class DamageTracker:
 
         for oi, ob in enumerate(observations):
             if oi not in used_o:
-                self.active.append(Track(tid=self.next_id, obs=[ob]))
+                self.active.append(Track(self.next_id, [ob], covered[oi][1] if oi in covered else None))
                 self.next_id += 1
+
+    def _settled(self) -> Iterator[Track]:
+        """One oversized sample in place of a number is a detector spike: return it to that number."""
+        spikes: dict[int, list[Observation]] = defaultdict(list)
+        tracks = []
+        for tr in self.closed + self.active:
+            old = tr.covers
+            if (
+                old is not None
+                and len(tr.obs) == 1
+                and old.last.frame > tr.last.frame
+                and all(o.frame != tr.last.frame for o in old.obs)
+                and any(edit_distance(o.text, tr.last.text) <= 1 for o in old.obs)
+            ):
+                spikes[id(old)] += tr.obs
+            else:
+                tracks.append(tr)
+        for tr in tracks:
+            extra = spikes.get(id(tr))
+            yield Track(tr.tid, sorted(tr.obs + extra, key=lambda o: o.frame)) if extra else tr
 
     def finish(self, min_len: int = 2, temporal=None) -> list[dict]:
         out = []
         next_id = self.next_id
-        for tr in self.closed + self.active:
-            groups = ((part, j) for g in _hit_groups(tr.obs)
+        for tr in self._settled():
+            groups = ((part, j) for g in _hit_groups(tr.obs, self.tick)
                       for j, part in enumerate(temporal.split(g) if temporal is not None else [g]))
             for i, (group, boundary) in enumerate(groups):
                 fin = Track(tr.tid if not i else next_id, group).finalize(temporal)
@@ -476,21 +519,28 @@ class DamageTracker:
         return out
 
 
-def merge_fragmented_tracks(tracks: list[dict], max_frame_gap: int = 18, max_span: int = 38) -> list[dict]:
-    """Merge sequential track fragments caused by brief occlusion of the same floating number."""
+def merge_fragmented_tracks(
+    tracks: list[dict], max_frame_gap: int = 18, max_span: int = 38, fps: float = 60.0
+) -> list[dict]:
+    """Merge sequential track fragments caused by brief occlusion of the same floating number.
+
+    Both limits are in 1/60 s.
+    """
+    tick = round(60.0 / fps, 2)
     merged: list[dict] = []
     for cur in sorted(tracks, key=lambda r: (r["first_frame"], r["tid"])):
         matched_prev = None
         cx0, cy0, cx1, cy1 = cur["first_bbox"]
         ccx, ccy, ch = (cx0 + cx1) * 0.5, (cy0 + cy1) * 0.5, max(16.0, cy1 - cy0)
+        separated_at = None
         for prev in reversed(merged):
             if cur.get("temporal_start"):
                 break
-            if cur["first_frame"] - prev["last_frame"] > max_frame_gap:
+            if (cur["first_frame"] - prev["last_frame"]) * tick > max_frame_gap:
                 continue
             if cur["first_frame"] <= prev["last_frame"]:
                 continue
-            if cur["last_frame"] - prev["first_frame"] > max_span:
+            if (cur["last_frame"] - prev["first_frame"]) * tick > max_span:
                 continue
             if prev["text"] != cur["text"] and not (
                 len(prev["text"]) >= 4 and len(cur["text"]) >= 4 and edit_distance(prev["text"], cur["text"]) <= 1
@@ -498,11 +548,17 @@ def merge_fragmented_tracks(tracks: list[dict], max_frame_gap: int = 18, max_spa
                 continue
             px0, py0, px1, py1 = prev["last_bbox"]
             pcx, pcy, ph = (px0 + px1) * 0.5, (py0 + py1) * 0.5, max(16.0, py1 - py0)
-            if ch > 1.6 * ph:
+            if math.hypot(ccx - pcx, ccy - pcy) / max(ch, ph) > 2.4:
                 continue
-            if math.hypot(ccx - pcx, ccy - pcy) / max(ch, ph) <= 2.4:
-                matched_prev = prev
-                break
+            if ch > 1.6 * ph:
+                # A new hit of the same value. Do not stitch it to anything
+                # that had already ended when the hit before it appeared.
+                separated_at = prev["first_frame"]
+                continue
+            if separated_at is not None and prev["last_frame"] < separated_at:
+                continue
+            matched_prev = prev
+            break
         if matched_prev is None:
             merged.append(cur)
         else:

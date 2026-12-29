@@ -92,7 +92,8 @@ def scan(video: Path, root: Path, stride: int) -> None:
                                       for part in ("yolo", "ocr")), threads=3)
     print(f"扫描 {video.name}", flush=True)
     folder.mkdir(exist_ok=True, parents=True)
-    tracker = DamageTracker(max_gap=2 * stride)
+    # Saved labels refer to track numbers, so keep the association rules they were made with.
+    tracker = DamageTracker(max_gap=2 * stride, split_pops=False)
     times = []
     predictions = []
     with av.open(str(video)) as container:
