@@ -28,6 +28,7 @@ import {
   detectCombatWindow,
   formatCombatReport,
   formatObsKeysTsv,
+  inferSkillPlunges,
   readNeuralHud,
   rescueCrossActorMatches,
   type VisionPayload,
@@ -71,6 +72,8 @@ async function main() {
       'hud-temporal': { type: 'string' },
       yolo: { type: 'string' },
       ocr: { type: 'string' },
+      'verify-ocr': { type: 'string' },
+      temporal: { type: 'string' },
       'start-sec': { type: 'string' },
       'end-sec': { type: 'string' },
       name: { type: 'string', multiple: true },
@@ -84,6 +87,13 @@ async function main() {
   }
   const input = resolve(positionals[0])
   if (!existsSync(input)) throw Error('找不到文件 ' + input)
+
+  if (values.temporal && extname(input) === '.json') {
+    throw Error('--temporal 需要原始录像文件，请用视频重新提取')
+  }
+  if (values['verify-ocr'] && extname(input) === '.json') {
+    throw Error('--verify-ocr 需要原始录像文件，请用视频重新提取')
+  }
 
   const enemyLevel = Number(values['enemy-level'])
   const minConf = Number(values['min-conf'])
@@ -127,6 +137,8 @@ async function main() {
       ...(hudTemporalPath ? ['--hud-temporal', hudTemporalPath] : []),
       ...(yoloPath ? ['--yolo', yoloPath] : []),
       ...(ocrPath ? ['--ocr', ocrPath] : []),
+      ...(values.temporal ? ['--temporal', values.temporal] : []),
+      ...(values['verify-ocr'] ? ['--verify-ocr', values['verify-ocr']] : []),
       ...(values['start-sec'] ? ['--start-sec', values['start-sec']] : []),
       ...(values['end-sec'] ? ['--end-sec', values['end-sec']] : []),
     ])
@@ -187,10 +199,11 @@ async function main() {
   for (const note of notes) console.log('配装 ' + note)
 
   console.log('\n[1/3] 运行 Rust 基础回放（切人 + E/Q）归属后台与技能飘字…')
+  const observed = inferSkillPlunges(field.casts, field.stretches, floats, vision.hud_nn?.input_actions)
   const { log, matchedBase, activeFallback } = await attributeFloatingHits(
     floats,
     field.stretches,
-    field.casts,
+    observed,
     start,
     duration,
     simulate,
@@ -200,7 +213,7 @@ async function main() {
   console.log(`  基础回放直接归属 ${matchedBase} 击，余下 ${activeFallback} 击送入 fit()`)
 
   console.log('[2/3] 运行 fit() 反推普攻、重击、E 点/长按与技能来源…')
-  const fitRes = await fit(log, field.stretches, field.casts, start, duration, simulate, undefined, field.taps)
+  const fitRes = await fit(log, field.stretches, observed, start, duration, simulate, undefined, field.taps)
   const explained = explain(log, fitRes)
 
   console.log('[3/3] 执行终轮跨角色核验与误差归因…')

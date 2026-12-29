@@ -33,15 +33,21 @@ bun run read:combat 实战录像.mp4 --team ~/Downloads/my.txt --enemy-level 110
 | `--min-conf` | `0.42` | 进入 Rust 回放核验的轨迹综合置信度下限 |
 | `--start-sec` / `--end-sec` | 全片 | 截取长录像的战斗时间段（秒） |
 | `--yolo` / `--ocr` | `.engine/models/*.onnx`（自动从 HF 下载） | 覆盖自定义飘字 ONNX 权重路径 |
+| `--temporal` | 关闭 | 使用飘字时序模型的 ONNX 文件。仅适用于原始录像，可与 `--ocr` 和 `--verify-ocr` 组合。根据轨迹中已出现的数字和元素、尺寸变化、位置以及可用的队伍和技能线索选读、拆分和过滤。模型标记的新一击会保留到去重阶段。与读取站场及技能的 `--hud-temporal` 独立。 |
+| `--verify-ocr` | 关闭 | 指定第二套 OCR 的 ONNX 文件，用原录像复核只有一帧支持最终数字的轨迹。若复核拒读或数字不一致，只丢弃整条轨迹仅一帧的飘字，较长轨迹保留主模型读数。所有冲突记录到 `vision.json` 的 `ocr_conflicts`，含原片帧号、时间、位置、两次读数与是否排除。`meta` 中的 `single_vote_checks` 和 `singletons_rejected` 分别为复核数和排除数。需要额外解码到最后一个待复核帧，仍可能误删短暂伤害。 |
 | `--hud-encoder` / `--hud-temporal` | `.engine/models/hud_*_v3*.onnx`（自动从 HF 下载） | 覆盖自定义 HUD ONNX 权重路径 |
 | `--out 目录` | `.engine/recordings/<录像名>-combat/` | 指定输出目录 |
 | `--name 昵称=角色标识` | 无 | 为旅行者等自定义昵称指定角色 ID |
 
-已提取过一次录像后，可直接传入生成的 `vision.json` 跳过视频识别、秒级重跑 Rust 核验：
+使用 `--temporal` 后，`vision.json` 的 `meta` 会记录时序模型拆分次数 `temporal_splits`、改读次数 `temporal_changes` 和重叠过滤数 `temporal_filtered`。可在 `temporal_conflicts` 检查被过滤的轨迹及相邻轨迹编号。模型只从可见候选中选择，不按预期技能段数填补没有图像证据的伤害。
+
+已提取过一次录像后，可用原来的 `vision.json` 和配装重新核验，跳过视频识别。下面的命令会把新报告写入单独的目录，保留原报告。
 
 ```sh
-bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/Downloads/my.txt
+bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/Downloads/my.txt --out .engine/recordings/实战录像-复核-combat
 ```
+
+旧版 `vision.json` 只保存汇总后的飘字轨迹。复用它可以重新过滤、去重和核验已有轨迹。要重新拆分同一位置先后出现的伤害，或用多帧投票纠正重叠数字，请用原视频重新提取。拆分时会检查连续多帧的读数和飘字大小变化，去重时还会比较位置、时间和各数字获得的票数。若多笔伤害始终互相遮挡，仍可能漏读或重复计数。
 
 ## HUD 识别模式与 OBS 按键悬浮窗
 
@@ -60,6 +66,12 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 - `combat.json`：结构化实战核验报告数据，供本机可视化页面读取
 
 分析完成后，可在[实战核验报告](http://127.0.0.1:4371/combat.html)页面可视化浏览全部结果（也兼容旧版仅含 TSV 与 `report.md` 的输出目录）：包含全队核验概览、各角色实测/Rust 中位比值与偏移条、多轨交互时间轴（站场切换 / E·Q 施放 / 伤害散点 / 比值基线 / 分段 DPS）、误差分布直方图、逐击筛选表以及本地录像跳帧联动。
+
+### 核对万叶 E 后的伤害
+
+每次 E 单独判断，包括祭礼剑重置后的第二次。程序在切人或下一次施放前查找落地飘字，有 OBS 按键记录时还会核对万叶在空中是否按过攻击。判断为下落时，回放脚本会在该次 E 后接 `high_plunge`。万叶一行分别列出下落风伤（`High Plunge`）和染色附加伤（`Soumon Swordsmanship (A1)`）。扩散在「剧变反应」一行，和同色后台伤害按最终回放的时间和数值分别配对。
+
+时间轴取飘字首次识别时间。同值数字缩小后再次放大弹出时，程序会保留新的一击。默认时间轴包含已配对但数值偏离的命中，点「显示未匹配飘字」还可以查看回放没能解释的数字。
 
 ## 模型权重与实测表现
 
