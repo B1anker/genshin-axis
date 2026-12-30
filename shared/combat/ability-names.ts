@@ -240,7 +240,8 @@ export function abilityName(id: any, ability: any, tag?: number) {
     if (name) return [name, ...suffix].join(' · ')
     const match = /^(.*) \(([^()]+)\)$/.exec(raw)
     if (!match) break
-    const label = get(suffixes, match[2]) ?? get(elementNames, match[2].toLowerCase())
+    const lower = match[2].toLowerCase()
+    const label = get(suffixes, match[2]) ?? get(elementNames, lower) ?? get(reactions, lower.replaceAll(' ', '-'))
     if (!label) break
     suffix.unshift(label)
     raw = match[1]
