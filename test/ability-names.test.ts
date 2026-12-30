@@ -50,6 +50,12 @@ test('dynamic names preserve the action, hit number, infusion and reaction varia
   assert.equal(abilityName('chasca', 'Shining Shadowhunt Shell (hydro)'), '焕光追影弹 · 水')
   assert.equal(abilityName('kaedeharakazuha', 'swirl-electro (aoe)'), '雷扩散 · 范围')
   assert.equal(abilityName('anastasya', '长 E 命中'), '长按战技命中')
+  // Reaction-modified source keys emitted by batch stats in output.rs must not fall back to 未分类伤害.
+  assert.equal(abilityName('mavuika', 'Flamestrider Charged Attack (Cyclic) (melt)'), '驰轮车重击·循环 · 融化')
+  assert.equal(abilityName('mavuika', 'Sunfell Slice (melt)'), '坠日斩 · 融化')
+  assert.equal(abilityName('hutao', 'Charge Attack (vaporize)'), '重击 · 蒸发')
+  assert.equal(abilityName('nahida', 'Tri-Karma Purification (spread)'), '灭净三业 · 蔓激化')
+  assert.equal(abilityName('keqing', 'Normal 0 (aggravate)'), '第 1 段 · 超激化')
 })
 
 test('fallback uses the category without exposing IDs, changing the source or guessing an ability', () => {
