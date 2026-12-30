@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { EyeOff } from 'lucide-react'
 import { portraitSrc } from '@/components/common/GenshinMedia'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
@@ -11,22 +12,46 @@ type Progress = Simulation['progress']
 /** How long a finished run stays open, for its last flourish. */
 const FINALE_MS = 650
 
-/** Progress to show in the opened panel, or null once it should close. A cancelled or failed run closes at once. */
-export function useCurtain({ status, progress }: Simulation) {
+/** Progress to show in the opened panel, or null once it should close. Auto-runs on load stay uncovered. */
+export function useCurtain({ status, progress, autoRun }: Simulation) {
   const running = status === 'running'
-  const [shown, setShown] = useState<Progress>(running ? progress : null)
-  if (running && progress && progress !== shown) setShown(progress)
-  const finished = !running && status === 'idle' && shown?.stage === 'sample'
+  const [wasRunning, setWasRunning] = useState(running)
+  const [dismissed, setDismissed] = useState(false)
+  if (running !== wasRunning) {
+    setWasRunning(running)
+    if (running) setDismissed(false)
+  }
+  const active = running && !autoRun && !dismissed
+  const [shown, setShown] = useState<Progress>(active ? progress : null)
+  if (active && progress && progress !== shown) setShown(progress)
+  if ((dismissed || autoRun) && shown) setShown(null)
+  const finished = !running && !autoRun && !dismissed && status === 'idle' && shown?.stage === 'sample'
   useEffect(() => {
-    if (running || !shown) return
+    if (active || !shown) return
     const timer = setTimeout(() => setShown(null), finished ? FINALE_MS : 0)
     return () => clearTimeout(timer)
-  }, [running, shown, finished])
-  return { shown, finished }
+  }, [active, shown, finished])
+  return {
+    shown,
+    finished,
+    dismissed: running && !autoRun && dismissed,
+    dismiss: () => setDismissed(true),
+    restore: () => setDismissed(false),
+  }
 }
 
 /** The control panel opened across the party: what the search is doing right now, and how far it is. */
-export function SearchTheatre({ members, shown, finished }: { members: any[]; shown: Progress; finished: boolean }) {
+export function SearchTheatre({
+  members,
+  shown,
+  finished,
+  onDismiss,
+}: {
+  members: any[]
+  shown: Progress
+  finished: boolean
+  onDismiss?: () => void
+}) {
   const t = useT()
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -76,6 +101,12 @@ export function SearchTheatre({ members, shown, finished }: { members: any[]; sh
             {percent}
             <small>%</small>
           </strong>
+          {open && !finished && onDismiss && (
+            <button type="button" className="lab-theatre-hide" onClick={onDismiss}>
+              <EyeOff aria-hidden="true" />
+              {t('cmd.hideProgress')}
+            </button>
+          )}
         </div>
       </div>
     </div>

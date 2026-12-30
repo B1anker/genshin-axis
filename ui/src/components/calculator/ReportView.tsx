@@ -559,11 +559,15 @@ function RankingTab({ data, chars }) {
     }
   }
 
+  const visibleRows = open ? rows : rows.slice(0, shownRanks)
+  const hasRetestedRows = visibleRows.some((r) => r.retested)
+  const firstUnretestedIdx = hasRetestedRows ? visibleRows.findIndex((r) => !r.retested) : -1
+
   return (
     <div className="space-y-6">
       <section className="space-y-3">
         <h3 className="lab-title">
-          {t('rank.rankingHeading')}
+          {t(o.retested ? 'rank.rankingHeadingRetested' : 'rank.rankingHeading')}
           <Hint label={t('common.details')}>
             {data.close ? t('rank.closeWarning') : ''}
             {o.retested ? t('rank.retestNote') + ' ' : ''}
@@ -582,52 +586,56 @@ function RankingTab({ data, chars }) {
             <span>{t('rank.colSd')}</span>
           </div>
           <ol className="mo-cascade">
-            {(open ? rows : rows.slice(0, shownRanks)).map((r, i) => {
+            {visibleRows.map((r, i) => {
               const [plan, ...tweaks] = gameText(r.title, locale).split(' · ')
               const order = drivers > 1 ? [r.driver, ...r.order] : r.order
               return (
-                <li
-                  key={i}
-                  className={cn('lab-rank', i < 3 && 'is-podium', i === 0 && 'is-best', i === 2 && 'is-third')}
-                >
-                  <em>{i + 1}</em>
-                  <div className="lab-rank-plan">
-                    <b>{plan}</b>
-                    {tweaks.map((tweak, j) => (
-                      <span key={j}>{tweak}</span>
-                    ))}
-                    {r.retested && (
-                      <span className="is-checked">
-                        <Check aria-hidden="true" />
-                        {t('rank.retestedBadge')}
-                      </span>
-                    )}
-                  </div>
-                  <div className="lab-rank-order" title={order.map((id) => charOf(id)?.name ?? id).join(' → ')}>
-                    {order.map((id, j) => (
-                      <React.Fragment key={id}>
-                        {j > 0 && <ChevronRight aria-hidden="true" />}
-                        <Avatar char={charOf(id)} />
-                      </React.Fragment>
-                    ))}
-                  </div>
-                  <div className="lab-rank-dps">
-                    <span>
-                      <b>{fmt(r.dps)}</b>
-                      {r.retested && r.searchDps != null && Math.abs(r.searchDps - r.dps) >= 0.5 && (
-                        <small>{t('rank.searchDpsHint', { dps: fmt(r.searchDps) })}</small>
+                <React.Fragment key={i}>
+                  {i === firstUnretestedIdx && (
+                    <li role="presentation" className="lab-rank-divider">
+                      {t('rank.unretestedDivider')}
+                    </li>
+                  )}
+                  <li className={cn('lab-rank', i < 3 && 'is-podium', i === 0 && 'is-best', i === 2 && 'is-third')}>
+                    <em>{i + 1}</em>
+                    <div className="lab-rank-plan">
+                      <b>{plan}</b>
+                      {tweaks.map((tweak, j) => (
+                        <span key={j}>{tweak}</span>
+                      ))}
+                      {r.retested && (
+                        <span className="is-checked">
+                          <Check aria-hidden="true" />
+                          {t('rank.retestedBadge')}
+                        </span>
                       )}
+                    </div>
+                    <div className="lab-rank-order" title={order.map((id) => charOf(id)?.name ?? id).join(' → ')}>
+                      {order.map((id, j) => (
+                        <React.Fragment key={id}>
+                          {j > 0 && <ChevronRight aria-hidden="true" />}
+                          <Avatar char={charOf(id)} />
+                        </React.Fragment>
+                      ))}
+                    </div>
+                    <div className="lab-rank-dps">
+                      <span>
+                        <b>{fmt(r.dps)}</b>
+                        {r.retested && r.searchDps != null && Math.abs(r.searchDps - r.dps) >= 0.5 && (
+                          <small>{t('rank.searchDpsHint', { dps: fmt(r.searchDps) })}</small>
+                        )}
+                      </span>
+                      {/* From just under the lowest result: from zero, every bar would look the same. */}
+                      <i aria-hidden="true">
+                        <i style={{ ...nth(i), width: percentage(r.dps - lowest * 0.97, b.dps - lowest * 0.97) }} />
+                      </i>
+                    </div>
+                    <span>
+                      {r.dps <= b.dps ? percentage(b.dps - r.dps, b.dps) : '+' + percentage(r.dps - b.dps, b.dps)}
                     </span>
-                    {/* From just under the lowest result: from zero, every bar would look the same. */}
-                    <i aria-hidden="true">
-                      <i style={{ ...nth(i), width: percentage(r.dps - lowest * 0.97, b.dps - lowest * 0.97) }} />
-                    </i>
-                  </div>
-                  <span>
-                    {r.dps <= b.dps ? percentage(b.dps - r.dps, b.dps) : '+' + percentage(r.dps - b.dps, b.dps)}
-                  </span>
-                  <span className="text-muted-foreground">{fmt(r.sd)}</span>
-                </li>
+                    <span className="text-muted-foreground">{fmt(r.sd)}</span>
+                  </li>
+                </React.Fragment>
               )
             })}
           </ol>

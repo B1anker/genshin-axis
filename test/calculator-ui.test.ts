@@ -10,7 +10,8 @@ import { coverage } from '../shared/team/mechanics.ts'
 import { initial, presets, startFlags } from '../shared/team/settings.ts'
 import { isValidCharacterLevel, prepare } from '../lib/config.ts'
 import { makeSlotDraft, toMemberBuild, validateSlotDraft } from '../ui/src/components/calculator/member-draft.ts'
-import { validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
+import { buildPickerEntries, validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
+import { CalculatorHeader } from '../ui/src/components/calculator/CalculatorHeader.tsx'
 import { InputNumber } from '../ui/src/components/ui/input-number.tsx'
 import {
   CS_BURST_SPARKS,
@@ -1304,4 +1305,221 @@ test('overall progress never moves back from one search stage to the next', () =
     }
   }
   assert.equal(last, 100)
+})
+
+test('TeamCards keeps artifact set counts outside truncation for 4pc, 2pc, and 2+2 builds', () => {
+  const state = initial(catalog, '火神融化')
+  // Slot 0: 4pc, Slot 1: 2+2, Slot 2: 2pc only, Slot 3: no set
+  state.team[1].sets = ['scrolloftheheroofcindercity', 'noblesseoblige']
+  state.team[2].sets = ['noblesseoblige']
+  state.team[3].sets = []
+  const html = teamCards(state)
+  assert.match(html, /class="lab-gear-count">×4<\/span>/)
+  assert.match(html, /class="lab-gear-pair"/)
+  assert.match(html, /class="lab-gear-count">2\+2<\/span>/)
+  assert.match(html, /class="lab-gear-count">×2<\/span>/)
+  assert.match(html, />无套装<\/span>/)
+})
+
+test('ActionToast centers at bottom on desktop so it does not cover the right-aligned More Analysis button', () => {
+  const html = renderToStaticMarkup(
+    createElement(ActionToast, { toast: { id: 1, text: '已取消当前模拟' }, onDismiss() {} }),
+  )
+  assert.match(html, /justify-center/)
+  assert.doesNotMatch(html, /sm:right-5|sm:justify-end/)
+})
+
+test('RankingTab labels retested-first ordering and divides retested from search-stage rows', () => {
+  const data = {
+    engine: 'Genshin Axis',
+    version: 'test',
+    config: '',
+    firstPass: 95000,
+    refined: 2,
+    close: false,
+    optimization: {
+      initialCount: 4,
+      timed: 2,
+      leaders: 1,
+      traced: 1,
+      retested: true,
+      retestCount: 2,
+      initial: { sd: 500, characters: party.map(() => ({ actions: { skill: 4, burst: 3 }, reactions: {} })) },
+    },
+    ranking: [
+      { driver: party[0].id, title: '主轴', order: party.map((c) => c.id), dps: 111927, sd: 500, retested: true },
+      { driver: party[0].id, title: '次轴', order: party.map((c) => c.id), dps: 93679, sd: 500, retested: true },
+      { driver: party[0].id, title: '搜索轴', order: party.map((c) => c.id), dps: 111828, sd: 500, retested: false },
+    ],
+    best: {
+      driver: party[0].id,
+      title: '主轴',
+      reason: '测试',
+      dps: 111927,
+      total: 6715620,
+      q1: 110000,
+      q3: 113000,
+      sd: 500,
+      iterations: 48,
+      duration: 60,
+      bucketFrames: 60,
+      damage: Array(60).fill(111927),
+      warnings: {},
+      characters: party.map((c, idx) => ({
+        id: c.id,
+        dps: idx === 0 ? 90000 : 7309,
+        field: idx === 0 ? 30 : 10,
+        actions: { skill: 4, burst: 3 },
+        reactions: {},
+        sources: {},
+        snapshot: Array(12).fill(0),
+        energy: 0,
+      })),
+    },
+    sample: { seed: 1, dps: 111927, totalDamage: 6715620, trace: { frames: 3600 }, effects: [], actions: [], hits: [] },
+  }
+  const html = renderToStaticMarkup(
+    createElement(ReportView, { data, chars: party, baseline: null, tab: 'ranking', setTab() {} }),
+  )
+  assert.match(html, /已复测候选在前，按平均 DPS 排名/)
+  assert.match(html, /class="lab-rank-divider">以下为搜索阶段均值，未独立复测<\/li>/)
+  assert.ok(html.indexOf('93,679') < html.indexOf('lab-rank-divider'))
+  assert.ok(html.indexOf('lab-rank-divider') < html.indexOf('111,828'))
+})
+
+test('CalculatorHeader splits validation into its own menu and keeps mobile nav & undo labeled', () => {
+  const headerHtml = renderToStaticMarkup(
+    createElement(CalculatorHeader, {
+      presetName: '火神融化',
+      element: 'pyro',
+      runtime: { mode: 'native', wasm: { buildId: 'test' } },
+      wasm: false,
+      onPreset() {},
+      onImport() {},
+      onArchive() {},
+      onHelp() {},
+    }),
+  )
+  assert.match(headerHtml, /aria-label="核验"[\s\S]*>核验<\/span>/)
+  assert.match(headerHtml, /class="lab-nav-mobile"[^>]*aria-label="菜单"[\s\S]*>菜单<\/span>/)
+  assert.doesNotMatch(headerHtml, /保存队伍|导入配装/)
+
+  const toolbarHtml = renderToStaticMarkup(
+    createElement(TeamToolbar, {
+      expanded: false,
+      starts: [false, false, false, false],
+      canUndo: true,
+      panelsExpanded: false,
+      onToggle() {},
+      onTier() {},
+      onEmpty() {},
+      onTogglePanels() {},
+      onUndo() {},
+      onSave() {},
+    }),
+  )
+  assert.match(toolbarHtml, /aria-label="撤销"[\s\S]*<span>撤销<\/span>/)
+  assert.doesNotMatch(toolbarHtml, /hidden sm:inline[^>]*>撤销/)
+})
+
+test('UpgradeComparePanel button count matches selected options while noting total with current build', () => {
+  const team = initial(catalog, '火神融化')
+  const html = renderToStaticMarkup(
+    createElement(UpgradeComparePanel, {
+      state: team,
+      db: catalog,
+      slot: 0,
+      onSlotChange() {},
+      busy: false,
+      conditionsKey: '',
+      currentResult: null,
+      async runEvaluate() {},
+      async runSimulate() {},
+      onApplyVariant() {},
+    }),
+  )
+  // Default Mavuika (C0, Signature R1): C1, C2, 4★ ref -> 3 selected options, 4 total incl. current build
+  assert.match(html, /含当前配装共 4 组/)
+  assert.match(html, /开始对比（3 档）/)
+})
+
+test('buildPickerEntries collapses multiple Travelers into one entry except in the saved roster tab', () => {
+  const allEntries = buildPickerEntries(catalog.characters, '', 'mavuika')
+  const travelerEntries = allEntries.filter((e) => e.kind === 'traveler')
+  assert.equal(travelerEntries.length, 1)
+  assert.equal(travelerEntries[0].variants.length, 14)
+  assert.equal(allEntries.length, catalog.characters.length - 13)
+
+  // Selecting a specific traveler keeps them as primary portrait
+  const activeEntries = buildPickerEntries(catalog.characters, '', 'luminecryo')
+  assert.equal(activeEntries.find((e) => e.kind === 'traveler')?.primary.id, 'luminecryo')
+
+  // Roster tab keeps saved Traveler forms directly visible
+  const savedTravelers = catalog.characters.filter((c) => c.id === 'aethercryo' || c.id === 'luminepyro')
+  assert.equal(
+    buildPickerEntries(savedTravelers, 'roster', 'mavuika').every((e) => e.kind === 'char'),
+    true,
+  )
+
+  // Single matching Traveler (e.g. exact search) stays a direct pick
+  const single = catalog.characters.filter((c) => c.id === 'aethercryo')
+  assert.equal(buildPickerEntries(single, '', 'mavuika')[0]?.kind, 'char')
+})
+
+test('SearchTheatre can be dismissed while running and uncovered runs keep TeamCards interactive', () => {
+  const shown = { stage: 'timing', done: 10, total: 20, label: '反应与循环时机优化', elapsedMs: 3200, bestDps: 98000 }
+  const theatreHtml = renderToStaticMarkup(
+    createElement(SearchTheatre, {
+      members: [{ id: 'mavuika', element: 'pyro' }],
+      shown,
+      finished: false,
+      onDismiss() {},
+    }),
+  )
+  assert.match(theatreHtml, /class="lab-theatre-hide"[^>]*>[\s\S]*?收起进度<\/button>/)
+
+  const state = initial(catalog, '火神融化')
+  const uncoveredConsole = renderToStaticMarkup(
+    createElement(CommandBar, {
+      state,
+      simulation: {
+        members: state.team.map((c) => character(c.id)),
+        result: null,
+        status: 'running',
+        progress: shown,
+        retesting: false,
+        isStale: false,
+      },
+      leadElement: 'pyro',
+      phase: null,
+      findChar: character,
+      onEndComparison() {},
+      onSettings() {},
+      onReport() {},
+      onRun() {},
+      onCancel() {},
+      covered: false,
+      onShowProgress() {},
+    }),
+  )
+  assert.match(uncoveredConsole, /49% · 10 \/ 20 · 3\.2s/)
+  assert.match(uncoveredConsole, /class="lab-show-progress"[^>]*>[\s\S]*?展开进度<\/button>/)
+
+  const uncoveredCards = renderToStaticMarkup(
+    createElement(TeamCards, {
+      db: catalog,
+      state,
+      members: state.team.map((c) => character(c.id)),
+      starts: startFlags(state),
+      panelsState: { status: 'idle', panels: [] },
+      running: true,
+      covered: false,
+      onMove() {},
+      onEdit() {},
+      onSwap() {},
+      onPanel() {},
+      onRetry() {},
+    }),
+  )
+  assert.doesNotMatch(uncoveredCards, /<section[^>]*inert/)
 })

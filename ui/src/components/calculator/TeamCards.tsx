@@ -42,6 +42,7 @@ export function TeamCards({
   panelsState,
   panelsExpanded = false,
   running = false,
+  covered = running,
   result = undefined,
   onEdit,
   onSwap,
@@ -56,8 +57,10 @@ export function TeamCards({
   starts: boolean[]
   panelsState: any
   panelsExpanded?: boolean
-  /** A simulation is under way: the panel covers the party, which cannot be used meanwhile. */
+  /** A simulation is under way. */
   running?: boolean
+  /** Whether the progress panel currently covers the party cards. */
+  covered?: boolean
   /** Each new result plays a burst across the lineup. */
   result?: unknown
   onEdit: (slot: number) => void
@@ -76,25 +79,36 @@ export function TeamCards({
   useGlide(ref, keys.join())
   const findSet = (id) => db.sets.find((s) => s.id === id)
 
-  function setSummaryText(sets) {
+  function setSummary(sets) {
     const [a, b] = (sets ?? []).filter(Boolean)
-    if (!a) return { text: t('card.noSet'), icons: [] }
+    if (!a)
+      return { kind: 'none' as const, names: [] as string[], suffix: '', text: t('card.noSet'), icons: [] as any[] }
     const sA = findSet(a)
-    if (a === b) return { text: `${sA?.name ?? a} ×4`, icons: sA ? [sA] : [] }
+    const nameA = sA?.name ?? a
+    if (a === b) {
+      return { kind: 'four' as const, names: [nameA], suffix: '×4', text: `${nameA} ×4`, icons: sA ? [sA] : [] }
+    }
     if (b) {
       const sB = findSet(b)
-      return { text: `${sA?.name ?? a} + ${sB?.name ?? b}`, icons: [sA, sB].filter(Boolean) }
+      const nameB = sB?.name ?? b
+      return {
+        kind: 'twoPlusTwo' as const,
+        names: [nameA, nameB],
+        suffix: '2+2',
+        text: `${nameA} + ${nameB}`,
+        icons: [sA, sB].filter(Boolean),
+      }
     }
-    return { text: `${sA?.name ?? a} ×2`, icons: sA ? [sA] : [] }
+    return { kind: 'two' as const, names: [nameA], suffix: '×2', text: `${nameA} ×2`, icons: sA ? [sA] : [] }
   }
 
   return (
-    <section aria-label={t('card.sectionAria')} ref={ref} className="lab-team" inert={running}>
+    <section aria-label={t('card.sectionAria')} ref={ref} className="lab-team" inert={covered}>
       {state.team.map((b, i) => {
         const c = members[i]
         const w = db.weapons.find((x) => x.id === b.weapon)
         const panel = panelsState.panels?.[i]
-        const setInfo = setSummaryText(b.sets)
+        const setInfo = setSummary(b.sets)
         const loading = panelsState.status === 'loading' && !panel
         const retry = panelsState.status === 'error'
         const viewPanel = () => {
@@ -154,8 +168,29 @@ export function TeamCards({
                 title={t('card.setTitle', { set: setInfo.text, talents: b.talents.join('/') })}
                 className="lab-gear"
               >
-                {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} />}
-                <span className="truncate">{setInfo.text}</span>
+                {setInfo.icons.length === 2 ? (
+                  <span className="lab-gear-pair" aria-hidden="true">
+                    <GearImage item={setInfo.icons[0]} />
+                    <GearImage item={setInfo.icons[1]} />
+                  </span>
+                ) : (
+                  setInfo.icons[0] && <GearImage item={setInfo.icons[0]} />
+                )}
+                {setInfo.kind === 'none' ? (
+                  <span className="min-w-0 flex-1 truncate">{setInfo.text}</span>
+                ) : setInfo.kind === 'twoPlusTwo' ? (
+                  <span className="lab-gear-set">
+                    <span className="min-w-0 truncate">{setInfo.names[0]}</span>
+                    <span className="shrink-0 text-[var(--stage-ink-soft)]">+</span>
+                    <span className="min-w-0 truncate">{setInfo.names[1]}</span>
+                    <span className="lab-gear-count">{setInfo.suffix}</span>
+                  </span>
+                ) : (
+                  <span className="lab-gear-set">
+                    <span className="min-w-0 truncate">{setInfo.names[0]}</span>
+                    <span className="lab-gear-count">{setInfo.suffix}</span>
+                  </span>
+                )}
                 <b>{b.talents.join('/')}</b>
               </Fresh>
             </button>

@@ -445,6 +445,7 @@ export function UpgradeComparePanel({
             <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
               <span className="mr-auto text-xs text-muted-foreground">
                 {[
+                  variants.length >= 2 && t('upgrade.includeBaseNote', { total: variants.length }),
                   effectiveMode === 'reopt' && t('upgrade.modeReopt'),
                   customWeaponObj && customWeaponObj.name + ' ' + t('card.refineShort', { refine: customRefine }),
                   rebalanceCrit && t('upgrade.rebalancedTag'),
@@ -468,7 +469,7 @@ export function UpgradeComparePanel({
                   <i aria-hidden="true">
                     <Play />
                   </i>
-                  {t('upgrade.runBtn', { count: variants.length })}
+                  {t('upgrade.runBtn', { count: Math.max(0, variants.length - 1) })}
                 </button>
               )}
             </div>

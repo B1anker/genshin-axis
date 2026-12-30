@@ -75,7 +75,7 @@ export function TeamToolbar({
               onClick={onUndo}
             >
               <RotateCcw className="size-3.5" />
-              <span className="hidden sm:inline">{t('common.undo')}</span>
+              <span>{t('common.undo')}</span>
             </Button>
           )}
           <Button variant="ghost" size="sm" onClick={onSave}>

@@ -17,6 +17,7 @@ function getInitialDark() {
 }
 
 export function applyTheme(dark) {
+  if (typeof document === 'undefined') return
   document.documentElement.classList.toggle('dark', Boolean(dark))
 }
 

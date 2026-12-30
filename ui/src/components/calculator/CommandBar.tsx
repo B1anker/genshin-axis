@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import { ArrowDown, Play, Settings, Square } from 'lucide-react'
+import { ArrowDown, Eye, Play, Settings, Square } from 'lucide-react'
 import { useCountUp } from '@/hooks/useCountUp'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
-import { stageHint, stageLabel } from '@/lib/progress'
+import { overallPercent, stageHint, stageLabel } from '@/lib/progress'
 import type { comparisonPhase } from '@/lib/results'
 import '@/lib/locales/compare'
 import { cn } from '@/lib/utils'
@@ -37,6 +37,8 @@ export function CommandBar({
   onReport,
   onRun,
   onCancel,
+  covered = false,
+  onShowProgress,
 }: {
   state: TeamState
   simulation: Pick<Simulation, 'result' | 'members' | 'status' | 'progress' | 'isStale' | 'retesting'>
@@ -51,6 +53,10 @@ export function CommandBar({
   onReport: () => void
   onRun: () => void
   onCancel: () => void
+  /** Whether the progress theatre currently covers the party cards. */
+  covered?: boolean
+  /** Reopens the progress theatre after the user collapsed it. */
+  onShowProgress?: () => void
 }) {
   const t = useT()
   const { result, members, status, progress, isStale } = simulation
@@ -97,7 +103,15 @@ export function CommandBar({
         <div className={cn(!running && 'is-away')} aria-live="polite">
           {running && (
             <div key={progress?.stage} className="lab-now">
-              <p className="lab-headline">{stageLabel(progress, t)}</p>
+              <div className="lab-console-heading">
+                <p className="lab-headline">{stageLabel(progress, t)}</p>
+                {!covered && onShowProgress && (
+                  <button type="button" className="lab-show-progress" onClick={onShowProgress}>
+                    <Eye aria-hidden="true" />
+                    {t('cmd.showProgress')}
+                  </button>
+                )}
+              </div>
               <p className="lab-lead">{stageHint(progress, t)}</p>
             </div>
           )}
@@ -129,6 +143,7 @@ export function CommandBar({
           <span className="lab-step">
             {running && (
               <>
+                {!covered && `${overallPercent(progress)}% · `}
                 {progress?.total > 0 && `${progress.done} / ${progress.total} · `}
                 {((progress?.elapsedMs ?? 0) / 1000).toFixed(1)}s
               </>

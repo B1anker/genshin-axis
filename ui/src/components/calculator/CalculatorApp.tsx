@@ -317,15 +317,12 @@ export function CalculatorApp(props: CalculatorProps) {
           element={members[0].element}
           runtime={runtime}
           wasm={wasm}
-          canUndo={teams.past.length > 0}
           onPreset={loadPreset}
           onImport={(tab) => {
             setImportTab(tab)
             setImportOpen(true)
           }}
           onArchive={() => setArchiveOpen(true)}
-          onSave={() => setSaveOpen(true)}
-          onUndo={handleUndo}
           onHelp={() => setHelpOpen(true)}
         />
         <main>
@@ -338,6 +335,7 @@ export function CalculatorApp(props: CalculatorProps) {
               panelsState={panels}
               panelsExpanded={panelsExpanded}
               running={simulation.status === 'running'}
+              covered={Boolean(curtain.shown)}
               result={simulation.result}
               onEdit={setEditSlot}
               onSwap={setSwapSlot}
@@ -369,8 +367,15 @@ export function CalculatorApp(props: CalculatorProps) {
               onCancel={() => {
                 if (simulation.cancel()) toast.show(t('app.cancelled'))
               }}
+              covered={Boolean(curtain.shown)}
+              onShowProgress={curtain.dismissed ? curtain.restore : undefined}
             />
-            <SearchTheatre members={members} {...curtain} />
+            <SearchTheatre
+              members={members}
+              shown={curtain.shown}
+              finished={curtain.finished}
+              onDismiss={curtain.dismiss}
+            />
           </div>
           <section className="lab-details" aria-labelledby="party-title">
             <TeamToolbar
@@ -381,7 +386,13 @@ export function CalculatorApp(props: CalculatorProps) {
               panelsExpanded={panelsExpanded}
               canUndo={teams.past.length > 0}
               onTier={applyTier}
-              onEmpty={(empty) => change({ ...state, empty, emptyById: {} }, true)}
+              onEmpty={(empty) =>
+                change(
+                  { ...state, empty, emptyById: {} },
+                  false,
+                  t(empty ? 'toast.zeroEnergyOn' : 'toast.zeroEnergyOff'),
+                )
+              }
               onTogglePanels={() => {
                 setPanelsExpanded(!panelsExpanded)
                 if (!panelsExpanded) panels.request()
@@ -403,7 +414,11 @@ export function CalculatorApp(props: CalculatorProps) {
                 findChar={findChar}
                 onChange={(id, technique) => {
                   const team = state.team.map((c) => (c.id === id ? { ...c, technique } : c))
-                  change({ ...state, team, driver: technique !== 'standard' ? id : state.driver }, true)
+                  change(
+                    { ...state, team, driver: technique !== 'standard' ? id : state.driver },
+                    false,
+                    t('toast.updatedTechnique', { name: findChar(id).name }),
+                  )
                 }}
               />
             )}

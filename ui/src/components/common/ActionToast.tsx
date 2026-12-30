@@ -34,7 +34,7 @@ export function ActionToast({
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:justify-end sm:px-0"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3 sm:bottom-5"
     >
       {toast && (
         <div
