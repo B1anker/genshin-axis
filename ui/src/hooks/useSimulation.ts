@@ -90,6 +90,7 @@ export function useSimulation(options: Options) {
   const { client, state, baseline = null, membersOf, buildId, startLabel, onLoad } = options
   const [pack, setPack] = useState<{ result: any; members: any[]; stateKey: string; state: any } | null>(null)
   const [status, setStatus] = useState<Status>('idle')
+  const [autoRun, setAutoRun] = useState(false)
   const [error, setError] = useState('')
   const [progress, setProgress] = useState<any>(null)
   const [retesting, setRetesting] = useState(false)
@@ -144,7 +145,8 @@ export function useSimulation(options: Options) {
     setProgress({ stage, label, done: 0, total: 1, bestDps: null, elapsedMs: 0 })
   }
 
-  async function run(target: any, baselineOverride?: CompareSnapshot | null) {
+  async function run(target: any, baselineOverride?: CompareSnapshot | null, opts?: { auto?: boolean }) {
+    setAutoRun(Boolean(opts?.auto))
     begin('start', startLabel)
     const activeBaseline = baselineOverride !== undefined ? baselineOverride : baseline
     const baselineRotation = buildBaselineRotationRequest(activeBaseline, target, buildId)
@@ -162,6 +164,7 @@ export function useSimulation(options: Options) {
 
   /** Runs `target` with the baseline's own script and seed, so only the builds differ. Returns whether it finished. */
   async function runScriptOf(baseline: CompareSnapshot, target: any, label: string) {
+    setAutoRun(false)
     begin('evaluate', label)
     const { script, driver, order, rotationTitle: title } = baseline
     const sharedSeed = baseline.evalSeed ?? baseline.firstSeed
@@ -233,7 +236,7 @@ export function useSimulation(options: Options) {
     const cached = readSession('lastSim', null)
     if (isLastSimCompatible(cached, stateKey, buildId)) show(cached.result, state, true)
     else if (onLoad === 'outdated') setStatus('dirty')
-    else if (onLoad === 'run') run(state)
+    else if (onLoad === 'run') run(state, undefined, { auto: true })
     return () => current.current?.abort()
   }, [])
 
@@ -242,6 +245,7 @@ export function useSimulation(options: Options) {
     resultState: pack?.state ?? null,
     members: pack?.members ?? membersOf(state),
     status,
+    autoRun,
     error,
     progress,
     retesting,

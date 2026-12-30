@@ -32,7 +32,7 @@ import { hitsMatchingEffect, resolveHitEffects } from './hit-effects'
 import { type CritState, timelineHitLabel } from './hits'
 import { useLaneMetrics } from './hooks'
 import { createHoverBus } from './hover-bus'
-import { runningDamage, usePlayback } from './playback'
+import { playbackStartFrame, runningDamage, usePlayback } from './playback'
 import {
   type RowMeta,
   auraTracks,
@@ -212,7 +212,7 @@ export function TimelineView({
       setF(playback.stop())
       return
     }
-    const from = !explored.current || f >= limit ? 0 : f
+    const from = playbackStartFrame(f, limit, explored.current)
     explored.current = true
     setHoverFollow(false)
     // The rows of a single hit would change with every hit that passes.
@@ -485,10 +485,10 @@ export function TimelineView({
     return selectedCharFilter
   }, [projectedRow, selectedCharFilter])
 
-  function inspectFrame(next: number, focusKey: string | null = null, centerView = false) {
+  function inspectFrame(next: number, focusKey: string | null = null, centerView = false, deliberate = true) {
     const clamped = clamp(Math.round(next), 0, limit)
     playback.stop()
-    explored.current = true
+    if (deliberate) explored.current = true
     setF(clamped)
     setFocusedRowKey(focusKey)
     if (centerView || clamped < start || clamped >= end) {
@@ -507,7 +507,7 @@ export function TimelineView({
 
   function selectHit(hit: any, viaHover = false, center = false) {
     setChosenHit(hit)
-    inspectFrame(hit.frame, null, center)
+    inspectFrame(hit.frame, null, center, !viaHover)
     if (viaHover) return
     setHoverFollow(false)
     if (!isLedgerLens) showScope(true)

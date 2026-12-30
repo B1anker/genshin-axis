@@ -23,6 +23,8 @@ const zhCN = {
   'compare.swapAB': '交换 A / B',
   'compare.cardUpgradeAria': '一键对比{name}的命座、专武与精炼收益',
   'compare.pendingDiff': 'B 是当前队伍。改好后模拟 B，查看相对 A 的 DPS 变化。',
+  'compare.unchangedHint': '点下方角色改配装或换人，再模拟 B 与 A 对比。',
+  'compare.unchangedReason': 'B 与 A 相同，改动配装、换人或战斗设置后即可对比。',
 
   // Significance verdicts
   'compare.verdict.significant_up': '显著提升',
@@ -134,6 +136,7 @@ const zhCN = {
   'upgrade.rebalancedTag': '已配平双暴',
   'upgrade.rotationHint': '命座或武器可能改变充能和技能循环，建议再用「为每档优化手法」复核。',
   'upgrade.runBtn': '开始对比（{count} 档）',
+  'upgrade.includeBaseNote': '含当前配装共 {total} 组',
   'upgrade.cancelBtn': '停止计算',
   'upgrade.runningProgress': '正在计算 {done} / {total}：{label}',
   'upgrade.raceTitle': '相对当前配装的 DPS 变化',
@@ -190,6 +193,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'compare.swapAB': 'Swap A / B',
   'compare.cardUpgradeAria': 'Compare constellations, signature weapon and refinements for {name}',
   'compare.pendingDiff': 'B is your current team. Run B to see how its DPS differs from A.',
+  'compare.unchangedHint': 'Edit or swap a member below, then run B to compare with A.',
+  'compare.unchangedReason': 'B matches A — change a build, member, or setting to enable comparison.',
 
   'compare.verdict.significant_up': 'Significant Gain',
   'compare.verdict.significant_down': 'Significant Drop',
@@ -302,6 +307,7 @@ const en: Record<keyof typeof zhCN, string> = {
   'upgrade.rebalancedTag': 'CRIT Balanced',
   'upgrade.rotationHint': 'If upgrades affect energy or skill timing, check again with Optimize each variant.',
   'upgrade.runBtn': 'Run Comparison ({count})',
+  'upgrade.includeBaseNote': '{total} total incl. current build',
   'upgrade.cancelBtn': 'Stop',
   'upgrade.runningProgress': 'Running {done} / {total}: {label}',
   'upgrade.raceTitle': 'DPS change against the current build',
@@ -358,6 +364,8 @@ const ko: Record<keyof typeof zhCN, string> = {
   'compare.swapAB': 'A / B 맞바꾸기',
   'compare.cardUpgradeAria': '{name}의 돌파·전무·재련 효율 한 번에 비교',
   'compare.pendingDiff': '현재 파티가 B입니다. B를 실행해 A와의 DPS 차이를 확인하세요.',
+  'compare.unchangedHint': '아래 캐릭터의 세팅을 바꾸거나 교체한 뒤 B를 실행해 비교하세요.',
+  'compare.unchangedReason': 'B와 A가 같습니다. 세팅, 파티원 또는 전투 설정을 변경하면 비교할 수 있습니다.',
 
   'compare.verdict.significant_up': '유의미한 상승',
   'compare.verdict.significant_down': '유의미한 하락',
@@ -464,6 +472,7 @@ const ko: Record<keyof typeof zhCN, string> = {
   'upgrade.rebalancedTag': '치명 재배분',
   'upgrade.rotationHint': '돌파나 무기가 충전과 스킬 순서에 영향을 준다면 항목별 최적화로 다시 확인하세요.',
   'upgrade.runBtn': '비교 시작 ({count}개)',
+  'upgrade.includeBaseNote': '현재 세팅 포함 총 {total}개',
   'upgrade.cancelBtn': '중지',
   'upgrade.runningProgress': '계산 중 {done} / {total}: {label}',
   'upgrade.raceTitle': '현재 세팅 대비 DPS 변화',
@@ -519,6 +528,8 @@ const ja: Record<keyof typeof zhCN, string> = {
   'compare.swapAB': 'A / B を入替',
   'compare.cardUpgradeAria': '{name}の命ノ星座・モチーフ武器・精錬の伸びを一括比較',
   'compare.pendingDiff': 'B が現在の編成です。B を計算すると A との DPS 差が分かります。',
+  'compare.unchangedHint': '下のキャラの装備変更や入替後、B を計算して A と比較します。',
+  'compare.unchangedReason': 'B は A と同じです。装備・編成・戦闘設定を変更すると比較できます。',
 
   'compare.verdict.significant_up': '有意な上昇',
   'compare.verdict.significant_down': '有意な低下',
@@ -625,6 +636,7 @@ const ja: Record<keyof typeof zhCN, string> = {
   'upgrade.rebalancedTag': '会心調整済',
   'upgrade.rotationHint': '凸や武器でチャージやスキル回しが変わる場合は、候補ごとに最適化して再確認してください。',
   'upgrade.runBtn': '比較開始（{count} 案）',
+  'upgrade.includeBaseNote': '現在構成を含め計 {total} 組',
   'upgrade.cancelBtn': '中止',
   'upgrade.runningProgress': '計算中 {done} / {total}：{label}',
   'upgrade.raceTitle': '現在の構成に対するDPS変化',

@@ -81,7 +81,9 @@ export function CompareBar({
               <h2 className="lab-title">
                 {t('compare.currentLabel')} · {t('compare.liveTeam')}
               </h2>
-              {!unchanged && <p className="text-[0.8125rem] text-muted-foreground">{t('compare.pendingDiff')}</p>}
+              <p className="text-[0.8125rem] text-muted-foreground">
+                {t(unchanged ? 'compare.unchangedHint' : 'compare.pendingDiff')}
+              </p>
             </>
           )}
           {ready && onSwapAB && (
@@ -104,38 +106,6 @@ export function CompareBar({
       </div>
       {(!ready || editing) && (
         <>
-          {!unchanged && (
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border px-4 py-3 sm:px-5">
-              {!ready && changes.length > 0 && (
-                <div className="mr-auto flex flex-wrap gap-1.5 text-xs" aria-live="polite">
-                  {changes.flatMap((item) =>
-                    item.changes.map((change, idx) => (
-                      <span
-                        key={item.charId + idx}
-                        className="mo-pop rounded-md bg-[var(--info-soft)] px-2 py-1 text-primary"
-                      >
-                        <b>{item.charName}</b> {formatConfigChange(change, t)}
-                      </span>
-                    )),
-                  )}
-                </div>
-              )}
-              {onFixedCompare && (
-                <details className="text-xs text-muted-foreground">
-                  <summary className="cursor-pointer py-2">{t('compare.fixedOption')}</summary>
-                  <p className="max-w-sm leading-relaxed">{t('compare.fixedCompareTitle')}</p>
-                  <Button className="mt-2" size="sm" variant="outline" disabled={busy} onClick={onFixedCompare}>
-                    <Zap className="size-3.5" />
-                    {t('compare.fixedCompare')}
-                  </Button>
-                </details>
-              )}
-              <Button disabled={busy} onClick={onRun}>
-                <Play className="size-4" />
-                {t('compare.reoptCompare')}
-              </Button>
-            </div>
-          )}
           <div className="border-t border-border px-4 pb-4 sm:px-5">
             <details className="lab-fold">
               <summary>
@@ -198,6 +168,41 @@ export function CompareBar({
                 )
               })}
             </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border px-4 py-3 sm:px-5">
+            {unchanged ? (
+              <p className="mr-auto text-xs text-muted-foreground">{t('compare.unchangedReason')}</p>
+            ) : (
+              !ready &&
+              changes.length > 0 && (
+                <div className="mr-auto flex flex-wrap gap-1.5 text-xs" aria-live="polite">
+                  {changes.flatMap((item) =>
+                    item.changes.map((change, idx) => (
+                      <span
+                        key={item.charId + idx}
+                        className="mo-pop rounded-md bg-[var(--info-soft)] px-2 py-1 text-primary"
+                      >
+                        <b>{item.charName}</b> {formatConfigChange(change, t)}
+                      </span>
+                    )),
+                  )}
+                </div>
+              )
+            )}
+            {!unchanged && onFixedCompare && (
+              <details className="text-xs text-muted-foreground">
+                <summary className="cursor-pointer py-2">{t('compare.fixedOption')}</summary>
+                <p className="max-w-sm leading-relaxed">{t('compare.fixedCompareTitle')}</p>
+                <Button className="mt-2" size="sm" variant="outline" disabled={busy} onClick={onFixedCompare}>
+                  <Zap className="size-3.5" />
+                  {t('compare.fixedCompare')}
+                </Button>
+              </details>
+            )}
+            <Button disabled={busy || unchanged} onClick={onRun}>
+              <Play className="size-4" />
+              {t('compare.reoptCompare')}
+            </Button>
           </div>
         </>
       )}

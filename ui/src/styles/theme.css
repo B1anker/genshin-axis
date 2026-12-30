@@ -162,6 +162,7 @@ body:has(.lab-page) [data-slot=action-toast] button:hover { background: #ffffff3
 .lab-rank { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 9.5rem minmax(9rem, 15rem) 3.5rem 4rem; align-items: center; gap: 0.875rem; padding: 0.5rem 1rem 0.5rem 0.75rem; border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent); transition: background-color 140ms; }
 .lab-rank:hover { background: color-mix(in srgb, var(--muted) 60%, transparent); }
 .lab-rank.is-head { padding-block: 0.625rem; border-bottom: 2px solid color-mix(in srgb, var(--gold) 65%, var(--border)); font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); background: var(--muted); }
+.lab-rank-divider { padding: 0.4375rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent); font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); background: color-mix(in srgb, var(--muted) 72%, transparent); }
 .lab-rank.is-best { background: linear-gradient(100deg, color-mix(in srgb, var(--gold) 24%, var(--card)), var(--card) 55%); }
 .lab-rank > em { position: relative; isolation: isolate; display: grid; place-items: center; height: 1.5rem; font-family: var(--font-figure); font-size: 0.9375rem; font-style: normal; font-weight: 800; color: var(--muted-foreground); }
 .lab-rank.is-podium > em { color: #fff; }

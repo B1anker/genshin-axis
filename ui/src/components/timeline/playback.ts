@@ -17,6 +17,11 @@ export interface PlaybackView {
   total: number
 }
 
+/** Starts from the beginning on an untouched timeline or at the end; otherwise continues from the user's position. */
+export function playbackStartFrame(frame: number, limit: number, explored: boolean): number {
+  return !explored || frame >= limit ? 0 : frame
+}
+
 /** Turns the page as the playhead leaves the window on the right. A window panned elsewhere stays where it is. */
 export function turnPage(from: number, to: number, { start, span, total }: PlaybackView) {
   const end = start + span

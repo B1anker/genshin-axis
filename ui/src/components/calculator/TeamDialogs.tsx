@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Download, Layers, Pencil, Pin, Play, Trash2, Upload, UserRoundSearch } from 'lucide-react'
+import { Check, Download, Layers, Pencil, Pin, Play, Trash2, Upload, UserRoundSearch, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -396,6 +396,31 @@ export function HelpDialog({ open, onOpenChange, db }) {
 
 const weaponTypeKeys = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
+const isTravelerId = (id: string) => /^(aether|lumine)/.test(id)
+const travelerTwinOf = (id: string): 'aether' | 'lumine' => (id.startsWith('lumine') ? 'lumine' : 'aether')
+
+export type PickerEntry = { kind: 'char'; char: any } | { kind: 'traveler'; variants: any[]; primary: any }
+
+/** Collapses multiple Traveler elemental forms into a single picker entry (except in the saved roster tab). */
+export function buildPickerEntries(list: any[], filter: string, currentId?: string): PickerEntry[] {
+  if (filter === 'roster') return list.map((char) => ({ kind: 'char', char }))
+  const travelers = list.filter((c) => isTravelerId(c.id))
+  if (travelers.length <= 1) return list.map((char) => ({ kind: 'char', char }))
+  const primary = travelers.find((c) => c.id === currentId) ?? travelers[0]
+  const entries: PickerEntry[] = []
+  let inserted = false
+  for (const c of list) {
+    if (isTravelerId(c.id)) {
+      if (!inserted) {
+        entries.push({ kind: 'traveler', variants: travelers, primary })
+        inserted = true
+      }
+      continue
+    }
+    entries.push({ kind: 'char', char: c })
+  }
+  return entries
+}
 
 export function CharacterPickerDialog({
   comparing = false,
@@ -415,8 +440,14 @@ export function CharacterPickerDialog({
   const [rarityFilter, setRarityFilter] = useState('')
   const [mechFilter, setMechFilter] = useState('')
   const [preferRoster, setPreferRoster] = useState(true)
+  const [travelerOpen, setTravelerOpen] = useState(false)
+  const [travelerTwin, setTravelerTwin] = useState<'aether' | 'lumine'>('aether')
   const inputRef = useRef(null)
   const gridRef = useRef(null)
+
+  const groupOf = (id) => (isTravelerId(id) ? 'traveler' : id)
+  const currentId = team[slotIndex]?.id
+  const used = useMemo(() => team.map((b, j) => (j === slotIndex ? '' : groupOf(b.id))), [team, slotIndex])
 
   useEffect(() => {
     if (open) {
@@ -425,13 +456,11 @@ export function CharacterPickerDialog({
       setWeaponFilter('')
       setRarityFilter('')
       setMechFilter('')
+      setTravelerOpen(false)
+      if (currentId && isTravelerId(currentId)) setTravelerTwin(travelerTwinOf(currentId))
       setTimeout(() => inputRef.current?.focus(), 40)
     }
-  }, [open, slotIndex])
-
-  const groupOf = (id) => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
-  const currentId = team[slotIndex]?.id
-  const used = useMemo(() => team.map((b, j) => (j === slotIndex ? '' : groupOf(b.id))), [team, slotIndex])
+  }, [open, slotIndex, currentId])
 
   const rosterCount = Object.keys(roster).length
   const filterTabs = useMemo(
@@ -473,8 +502,15 @@ export function CharacterPickerDialog({
     return items
   }, [db.characters, filter, weaponFilter, rarityFilter, mechFilter, query, roster])
 
+  const entries = useMemo(() => buildPickerEntries(list, filter, currentId), [list, filter, currentId])
+  const travelerEntry = useMemo(
+    () => entries.find((e): e is Extract<PickerEntry, { kind: 'traveler' }> => e.kind === 'traveler') ?? null,
+    [entries],
+  )
+
   useEffect(() => {
     if (gridRef.current) gridRef.current.scrollTop = 0
+    setTravelerOpen(false)
   }, [filter, weaponFilter, rarityFilter, mechFilter, query])
 
   function chooseChar(c) {
@@ -484,6 +520,18 @@ export function CharacterPickerDialog({
     const saved = preferRoster && roster[c.id]?.build ? structuredClone(roster[c.id].build) : build(c, db)
     onPick(saved)
   }
+
+  const travelerTwins = useMemo(() => {
+    if (!travelerEntry) return [] as ('aether' | 'lumine')[]
+    const hasAether = travelerEntry.variants.some((c) => travelerTwinOf(c.id) === 'aether')
+    const hasLumine = travelerEntry.variants.some((c) => travelerTwinOf(c.id) === 'lumine')
+    return [...(hasAether ? (['aether'] as const) : []), ...(hasLumine ? (['lumine'] as const) : [])]
+  }, [travelerEntry])
+  const activeTwin = travelerTwins.includes(travelerTwin) ? travelerTwin : (travelerTwins[0] ?? 'aether')
+  const activeTwinVariants = useMemo(
+    () => (travelerEntry ? travelerEntry.variants.filter((c) => travelerTwinOf(c.id) === activeTwin) : []),
+    [travelerEntry, activeTwin],
+  )
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -581,14 +629,129 @@ export function CharacterPickerDialog({
                 </SelectContent>
               </Select>
             </div>
-            <span className="ml-auto text-xs text-muted-foreground">{t('picker.count', { count: list.length })}</span>
+            <span className="ml-auto text-xs text-muted-foreground">
+              {t('picker.count', { count: entries.length })}
+            </span>
           </div>
+          {travelerOpen && travelerEntry && (
+            <div className="rounded-xl border border-primary/35 bg-muted/55 p-3 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-foreground">{t('picker.travelerChoose')}</span>
+                {travelerEntry.variants.length > 2 && travelerTwins.length > 1 && (
+                  <div className="inline-flex rounded-lg border border-border bg-card p-0.5 text-xs">
+                    {travelerTwins.map((twin) => (
+                      <button
+                        key={twin}
+                        type="button"
+                        aria-pressed={activeTwin === twin}
+                        onClick={() => setTravelerTwin(twin)}
+                        className={cn(
+                          'rounded-md px-2.5 py-0.5 font-medium transition-colors',
+                          activeTwin === twin
+                            ? 'bg-primary text-primary-foreground'
+                            : 'text-muted-foreground hover:text-foreground',
+                        )}
+                      >
+                        {t(twin === 'aether' ? 'picker.twinAether' : 'picker.twinLumine')}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-label={t('common.close')}
+                  onClick={() => setTravelerOpen(false)}
+                  className="ml-auto inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(travelerEntry.variants.length <= 2 ? travelerEntry.variants : activeTwinVariants).map((c) => {
+                  const isCurrent = currentId === c.id
+                  const hasSaved = Boolean(roster[c.id])
+                  const twinName = t(travelerTwinOf(c.id) === 'aether' ? 'picker.twinAether' : 'picker.twinLumine')
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => chooseChar(c)}
+                      className={cn(
+                        c.element,
+                        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
+                        isCurrent
+                          ? 'border-primary bg-primary/15 text-primary'
+                          : 'border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent/50',
+                      )}
+                    >
+                      <ElementIcon element={c.element} className="size-3.5" />
+                      <span>
+                        {travelerEntry.variants.length <= 2
+                          ? `${twinName} · ${localizeElement(c.element, locale)}`
+                          : localizeElement(c.element, locale)}
+                      </span>
+                      {isCurrent && (
+                        <span className="rounded bg-foreground px-1 text-[0.5625rem] text-background">
+                          {t('picker.currentBadge')}
+                        </span>
+                      )}
+                      {!isCurrent && hasSaved && (
+                        <span className="rounded bg-primary/90 px-1 text-[0.5625rem] text-primary-foreground">
+                          {t('picker.savedBadge')}
+                        </span>
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
           <div
             ref={gridRef}
             className="grid h-[min(26.25rem,48dvh)] grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-6 thin-scrollbar"
           >
-            {list.length ? (
-              list.map((c) => {
+            {entries.length ? (
+              entries.map((entry) => {
+                if (entry.kind === 'traveler') {
+                  const disabled = used.includes('traveler')
+                  const isCurrent = Boolean(currentId && isTravelerId(currentId))
+                  const hasSaved = entry.variants.some((v) => Boolean(roster[v.id]))
+                  const elemFilter = elementNames[filter] ? localizeElement(filter, locale) : ''
+                  const label = elemFilter
+                    ? t('picker.travelerElementLabel', { elem: elemFilter })
+                    : t('picker.travelerLabel')
+                  return (
+                    <button
+                      key="traveler-group"
+                      type="button"
+                      disabled={disabled}
+                      aria-expanded={travelerOpen}
+                      aria-label={label}
+                      onClick={() => setTravelerOpen((v) => !v)}
+                      className={cn(entry.primary.element, 'lab-tile', (isCurrent || travelerOpen) && 'is-current')}
+                    >
+                      {isCurrent ? (
+                        <span className="absolute top-1 right-1 rounded bg-foreground px-1 text-[0.5625rem] font-medium text-background">
+                          {t('picker.currentBadge')}
+                        </span>
+                      ) : disabled ? (
+                        <span className="absolute top-1 right-1 rounded bg-muted-foreground/85 px-1 text-[0.5625rem] font-medium text-background">
+                          {t('picker.inTeamBadge')}
+                        </span>
+                      ) : hasSaved ? (
+                        <span
+                          title={t('picker.savedTitle')}
+                          className="absolute top-1 right-1 rounded bg-primary/90 px-1 text-[0.5625rem] font-medium text-primary-foreground"
+                        >
+                          {t('picker.savedBadge')}
+                        </span>
+                      ) : null}
+                      <Avatar char={entry.primary} lazy />
+                      <span className="line-clamp-2 max-w-full">{label}</span>
+                    </button>
+                  )
+                }
+                const c = entry.char
                 const disabled = used.includes(groupOf(c.id))
                 const isCurrent = currentId === c.id
                 const hasSaved = Boolean(roster[c.id])
@@ -601,14 +764,22 @@ export function CharacterPickerDialog({
                     onClick={() => chooseChar(c)}
                     className={cn(c.element, 'lab-tile', isCurrent && 'is-current')}
                   >
-                    {hasSaved && (
+                    {isCurrent ? (
+                      <span className="absolute top-1 right-1 rounded bg-foreground px-1 text-[0.5625rem] font-medium text-background">
+                        {t('picker.currentBadge')}
+                      </span>
+                    ) : disabled ? (
+                      <span className="absolute top-1 right-1 rounded bg-muted-foreground/85 px-1 text-[0.5625rem] font-medium text-background">
+                        {t('picker.inTeamBadge')}
+                      </span>
+                    ) : hasSaved ? (
                       <span
                         title={t('picker.savedTitle')}
                         className="absolute top-1 right-1 rounded bg-primary/90 px-1 text-[0.5625rem] font-medium text-primary-foreground"
                       >
                         {t('picker.savedBadge')}
                       </span>
-                    )}
+                    ) : null}
                     <Avatar char={c} lazy />
                     <span className="line-clamp-2 max-w-full">{c.name}</span>
                   </button>
@@ -965,8 +1136,10 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
                     updateForm((f) => ({ ...f, particles: e.target.value }))
                   }}
                 />
-                {validation.errors.particles && (
+                {validation.errors.particles ? (
                   <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particles}</p>
+                ) : (
+                  <p className="text-[0.6875rem] leading-tight text-muted-foreground">{t('bs.particlesHint')}</p>
                 )}
               </div>
             </div>

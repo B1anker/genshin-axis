@@ -171,7 +171,7 @@ export function TimelineToolbar({
       )}
 
       {/* Integrated Frame Scrubber */}
-      <div className="flex min-w-[12.5rem] flex-1 items-center gap-1.5">
+      <div className="flex min-w-[14rem] flex-1 items-center gap-1.5 md:min-w-[20.5rem]">
         <span className="hud-clock shrink-0">
           {clock(f)}{' '}
           <small className="font-normal text-muted-foreground">{t('analysis.frameCompact', { frame: f })}</small>
@@ -182,7 +182,7 @@ export function TimelineToolbar({
           aria-label={t('timeline.prevFrameAria')}
           disabled={f === 0}
           onClick={() => onInspectFrame(f - 1)}
-          className="size-6 bg-card"
+          className="size-6 shrink-0 bg-card"
         >
           <ChevronLeft className="size-3.5" />
         </Button>
@@ -193,7 +193,7 @@ export function TimelineToolbar({
           step={1}
           value={[f]}
           onValueChange={([val]) => onInspectFrame(val)}
-          className="min-w-[5.25rem] flex-1"
+          className="min-w-[4.5rem] flex-1"
         />
         <Button
           variant="outline"
@@ -201,17 +201,17 @@ export function TimelineToolbar({
           aria-label={t('timeline.nextFrameAria')}
           disabled={f === limit}
           onClick={() => onInspectFrame(f + 1)}
-          className="size-6 bg-card"
+          className="size-6 shrink-0 bg-card"
         >
           <ChevronRight className="size-3.5" />
         </Button>
-        <form onSubmit={handleJumpSubmit} className="hidden items-center gap-1 md:flex">
+        <form onSubmit={handleJumpSubmit} className="hidden shrink-0 items-center gap-1 md:flex">
           <Input
             value={jumpInput}
             onChange={(e) => setJumpInput(e.target.value)}
             placeholder={t('timeline.jumpPlaceholder')}
             aria-label={t('timeline.jumpAria')}
-            className="h-7 w-18 bg-card px-2 text-xs"
+            className="h-7 w-20 bg-card px-2 text-xs"
           />
         </form>
       </div>

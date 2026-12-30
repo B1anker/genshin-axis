@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { atFrame } from '../shared/combat/timeline.ts'
 import { TimelineView } from '../ui/src/components/timeline/TimelineView.tsx'
 import { layoutHitRows, stackHitRow } from '../ui/src/components/timeline/hits.ts'
-import { hitFlashes, runningDamage, turnPage } from '../ui/src/components/timeline/playback.ts'
+import { hitFlashes, playbackStartFrame, runningDamage, turnPage } from '../ui/src/components/timeline/playback.ts'
 
 const hit = (index: number, damage: number, extra = {}) => ({
   index,
@@ -25,6 +25,12 @@ test('playback turns the page when the pointer leaves the window, and only then'
   // A window panned to another part of the fight is not dragged back.
   assert.equal(turnPage(1199, 1201, { ...view, start: 2000 }), null)
   assert.equal(turnPage(1201, 1210, view), null)
+})
+
+test('playback starts from 0 only when untouched or at the end, and resumes from user-located frames', () => {
+  assert.equal(playbackStartFrame(496, 3599, false), 0)
+  assert.equal(playbackStartFrame(496, 3599, true), 496)
+  assert.equal(playbackStartFrame(3599, 3599, true), 0)
 })
 
 test('damage so far adds up to the fight, with shared reactions only in the team total', () => {
