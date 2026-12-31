@@ -5,10 +5,13 @@ import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Alert } from '@/components/ui/alert'
 import { Empty } from '@/components/common/Themed'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { useT } from '@/lib/i18n'
+import { useLocale, useT } from '@/lib/i18n'
+import { pickerGroup } from '@/lib/party-picker'
+import { matchesRosterQuery, rosterTarget } from '@/lib/roster-filter'
 import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -17,7 +20,95 @@ import { parseImport } from '@shared/team/importer.ts'
 import { buildMetrics } from '@shared/team/quick-build.ts'
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024
-const travelerGroup = (id) => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
+
+type ImportMode = 'roster' | 'sync' | 'team'
+type ImportSource = 'local' | 'uid'
+
+export function ImportSourcePicker({
+  source,
+  onChange,
+}: {
+  source: ImportSource
+  onChange: (source: ImportSource) => void
+}) {
+  const t = useT()
+  return (
+    <RadioGroup
+      aria-label={t('import.sourceLabel')}
+      value={source}
+      onValueChange={onChange}
+      className="grid-cols-1 sm:grid-cols-2"
+    >
+      {(['local', 'uid'] as const).map((value) => (
+        <label
+          key={value}
+          className={cn(
+            'flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium',
+            value === source ? 'border-primary bg-accent text-accent-foreground' : 'border-border hover:bg-muted',
+          )}
+        >
+          <RadioGroupItem value={value} className="shrink-0" />
+          {value === 'local' ? t('import.localSource') : t('import.uidSource')}
+        </label>
+      ))}
+    </RadioGroup>
+  )
+}
+
+export function ImportActions({
+  selectedIds,
+  teamMatchedCount,
+  onAction,
+}: {
+  selectedIds: string[]
+  teamMatchedCount: number
+  onAction: (mode: ImportMode) => void
+}) {
+  const t = useT()
+  const statusId = React.useId()
+  const count = selectedIds.length
+  const groups = selectedIds.map(pickerGroup)
+  const duplicate = new Set(groups).size < count
+  const canLoad = count === 4 && !duplicate
+  const selectionHint = () => {
+    if (groups.filter((group) => group === 'traveler').length > 1) return t('import.teamTraveler')
+    if (duplicate) return t('import.teamDuplicate')
+    if (count < 4) return t('import.teamNeedMore', { count: 4 - count })
+    if (count > 4) return t('import.teamNeedFewer', { count: count - 4 })
+    return t('import.teamReady')
+  }
+
+  return (
+    <DialogFooter className="block max-h-[42dvh] space-y-2 overflow-y-auto px-3 py-3 sm:px-5">
+      <div className="space-y-1">
+        <p role="status" id={statusId} className="text-sm font-semibold">
+          {t('import.selectedCount', { count })} · {selectionHint()}
+        </p>
+        <p className="text-xs text-muted-foreground">{t('import.saveNotice')}</p>
+      </div>
+      <div className="flex flex-wrap gap-2 max-sm:[&_button]:min-h-10 max-sm:[&_button]:flex-auto max-sm:[&_button]:px-2">
+        <Button size="sm" variant="outline" disabled={!count} onClick={() => onAction('roster')}>
+          <Check className="size-3.5" />
+          {t('import.saveRosterCount', { count })}
+        </Button>
+        {teamMatchedCount > 0 && (
+          <Button size="sm" variant="secondary" onClick={() => onAction('sync')}>
+            {t('import.syncTeam', { count: teamMatchedCount })}
+          </Button>
+        )}
+        <Button
+          size="sm"
+          disabled={!canLoad}
+          aria-describedby={statusId}
+          onClick={() => onAction('team')}
+          className="sm:ml-auto"
+        >
+          {t('import.loadAsTeam')}
+        </Button>
+      </div>
+    </DialogFooter>
+  )
+}
 
 export function ImportDialog({
   open,
@@ -32,28 +123,50 @@ export function ImportDialog({
   onApplyToTeam,
   onAssignSlot,
 }) {
+  const [locale] = useLocale()
   const t = useT()
-  const [tab, setTab] = useState(initialTab)
-  const [rawText, setRawText] = useState('')
+  const [activeTab, setTab] = useState<string | null>(null)
+  const tab = activeTab ?? initialTab
+  const [source, setSource] = useState<ImportSource>('local')
+  const [{ rawText, preview }, setLocalInput] = useState({ rawText: '', preview: '' })
   const [uid, setUid] = useState('')
   const [fetchingUid, setFetchingUid] = useState(false)
   const [parseError, setParseError] = useState('')
   const [parsed, setParsed] = useState(null)
-  const [selectedIds, setSelectedIds] = useState([])
+  const [selectedRows, setSelectedRows] = useState<number[]>([])
   const [dragOver, setDragOver] = useState(false)
   const [rosterQuery, setRosterQuery] = useState('')
   const fileRef = useRef(null)
+  const pending = useRef<AbortController | null>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (open) {
-      setTab(initialTab)
-      setParseError('')
-    }
-  }, [open, initialTab])
+    if (!parsed) return
+    previewRef.current?.focus({ preventScroll: true })
+    previewRef.current?.scrollIntoView({ block: 'start' })
+  }, [parsed])
 
-  const findChar = (id) => db.characters.find((c) => c.id === id)
+  function handleOpenChange(next: boolean) {
+    if (!next) {
+      pending.current?.abort()
+      setFetchingUid(false)
+      setTab(null)
+      setParseError('')
+      setRosterQuery('')
+    }
+    onOpenChange(next)
+  }
+
+  const findChar = React.useCallback((id) => db.characters.find((c) => c.id === id), [db.characters])
   const findWeapon = (id) => db.weapons.find((w) => w.id === id)
   const findSet = (id) => db.sets.find((s) => s.id === id)
+
+  function resetPreview() {
+    pending.current?.abort()
+    setFetchingUid(false)
+    setParsed(null)
+    setParseError('')
+  }
 
   function runParse(content) {
     setParseError('')
@@ -63,100 +176,103 @@ export function ImportDialog({
         throw new Error(t('import.err.noChars'))
       }
       setParsed(res)
-      setSelectedIds(res.characters.map((c) => c.id))
+      setSelectedRows(res.characters.map((_, index) => index))
     } catch (e) {
       setParsed(null)
-      setSelectedIds([])
+      setSelectedRows([])
       setParseError(e.message || t('import.err.parseFailed'))
     }
   }
 
-  function handleFile(file) {
+  async function handleFile(file: File) {
     if (!file) return
+    resetPreview()
     if (file.size > MAX_IMPORT_BYTES) {
       setParseError(t('import.err.tooLarge'))
       return
     }
-    const reader = new FileReader()
-    reader.onload = () => {
-      const text = String(reader.result ?? '')
-      setRawText(text.length > 60000 ? text.slice(0, 60000) + t('import.truncated') : text)
+    pending.current = new AbortController()
+    const { signal } = pending.current
+    try {
+      const text = await file.text()
+      if (signal.aborted) return
+      // Switching back from UID must allow parsing the original file, even when the textarea is shortened.
+      setLocalInput({ rawText: text, preview: text.length > 60000 ? text.slice(0, 60000) + t('import.truncated') : '' })
       runParse(text)
+    } catch {
+      if (!signal.aborted) setParseError(t('import.err.readFailed'))
     }
-    reader.onerror = () => setParseError(t('import.err.readFailed'))
-    reader.readAsText(file)
   }
 
   async function handleFetchEnka() {
+    if (fetchingUid) return
+    resetPreview()
     const clean = uid.trim()
     if (!/^\d{9,10}$/.test(clean)) {
       setParseError(t('import.err.invalidUid'))
       return
     }
+    pending.current = new AbortController()
+    const { signal } = pending.current
     setFetchingUid(true)
-    setParseError('')
     try {
-      const res = await fetch(`/import/enka?uid=${encodeURIComponent(clean)}`)
+      const res = await fetch(`/import/enka?uid=${encodeURIComponent(clean)}`, { signal })
       const data = await res.json()
+      if (signal.aborted) return
       if (!res.ok) throw new Error(data.error || t('import.err.fetchFailed'))
-      setRawText('')
       runParse(data)
     } catch (e) {
-      setParseError(e.message || t('import.err.enkaOffline'))
+      if (!signal.aborted) setParseError(e.message || t('import.err.enkaOffline'))
     } finally {
-      setFetchingUid(false)
+      if (!signal.aborted) setFetchingUid(false)
     }
   }
 
   const chosenEntries = useMemo(
-    () => (parsed?.characters ?? []).filter((c) => selectedIds.includes(c.id)),
-    [parsed, selectedIds],
+    () => (parsed?.characters ?? []).filter((_, index) => selectedRows.includes(index)),
+    [parsed, selectedRows],
   )
 
-  const canLoadAsTeam = useMemo(() => {
-    if (chosenEntries.length !== 4) return false
-    const groups = new Set(chosenEntries.map((c) => travelerGroup(c.id)))
-    return groups.size === 4
-  }, [chosenEntries])
-
   const teamMatchedCount = useMemo(
-    () => chosenEntries.filter((c) => team.some((m) => m.id === c.id)).length,
+    () => team.filter((m) => chosenEntries.some((c) => c.id === m.id)).length,
     [chosenEntries, team],
   )
 
-  function toggleSelect(id) {
-    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+  function toggleSelect(index: number) {
+    setSelectedRows((prev) => (prev.includes(index) ? prev.filter((x) => x !== index) : [...prev, index]))
   }
 
-  function handleImportAction(mode) {
+  function handleImportAction(mode: ImportMode) {
     if (!chosenEntries.length) return
     const sourceLabel = parsed.label
-    onSaveRoster(chosenEntries.map((e) => ({ id: e.id, build: e.build, source: sourceLabel })))
-    if (mode === 'team' && canLoadAsTeam) {
+    const saved = onSaveRoster(chosenEntries.map((e) => ({ id: e.id, build: e.build, source: sourceLabel })))
+    if (!saved && mode === 'roster') return
+    if (mode === 'team') {
       onApplyToTeam(
         chosenEntries.map((e) => e.build),
         parsed.options,
+        saved,
       )
-      onOpenChange(false)
+      handleOpenChange(false)
     } else if (mode === 'sync' && teamMatchedCount > 0) {
       const map = new Map<string, any>(chosenEntries.map((e) => [e.id, e.build]))
       onApplyToTeam(
         team.map((m) => (map.has(m.id) ? { ...map.get(m.id), ...(m.technique ? { technique: m.technique } : {}) } : m)),
+        undefined,
+        saved,
       )
-      onOpenChange(false)
+      handleOpenChange(false)
     } else {
       setTab('roster')
     }
   }
 
   const rosterEntries = useMemo(() => {
-    const q = rosterQuery.trim().toLowerCase()
     return Object.entries((roster ?? {}) as Record<string, any>)
       .map(([id, entry]) => ({ id, ...entry, char: findChar(id) }))
-      .filter((e) => e.char)
-      .filter((e) => !q || e.char.name.toLowerCase().includes(q) || e.id.includes(q))
+      .filter((e) => e.char && matchesRosterQuery(e.char, rosterQuery, locale))
       .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
-  }, [roster, rosterQuery, db.characters])
+  }, [roster, rosterQuery, findChar, locale])
 
   function setLabel(sets) {
     const [a, b] = (sets ?? []).filter(Boolean)
@@ -167,15 +283,15 @@ export function ImportDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="w-[min(96vw,48.75rem)]">
         <DialogHeader>
           <DialogTitle>{t('import.title')}</DialogTitle>
         </DialogHeader>
 
         <Tabs value={tab} onValueChange={setTab} className="flex min-h-0 flex-1 flex-col gap-0">
-          <div className="border-b border-border bg-muted/30 px-5 py-2">
-            <TabsList>
+          <div className="border-b border-border bg-muted/30 px-3 py-2 sm:px-5">
+            <TabsList className="max-sm:[&_button]:px-2 max-sm:[&_button]:text-xs">
               <TabsTrigger value="import">
                 <Upload className="size-3.5" />
                 {t('import.tabImport')}
@@ -187,105 +303,121 @@ export function ImportDialog({
             </TabsList>
           </div>
 
-          <DialogBody className="space-y-4 pt-4">
+          <DialogBody className="space-y-4 px-3 pt-4 sm:px-6">
             <TabsContent value="import" className="m-0 space-y-4">
-              {/* Dropzone & file upload */}
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault()
-                  setDragOver(true)
+              <ImportSourcePicker
+                source={source}
+                onChange={(value) => {
+                  resetPreview()
+                  setSource(value)
                 }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={(e) => {
-                  e.preventDefault()
-                  setDragOver(false)
-                  handleFile(e.dataTransfer.files?.[0])
-                }}
-                className={cn(
-                  'rounded-xl border-2 border-dashed p-4 transition-colors',
-                  dragOver ? 'border-primary bg-accent/50' : 'border-border bg-muted/40',
-                )}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="text-sm font-semibold text-foreground">{t('import.dropTitle')}</div>
-                    <p className="text-xs text-muted-foreground">{t('import.dropDesc')}</p>
+              />
+              {source === 'local' ? (
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault()
+                    setDragOver(true)
+                  }}
+                  onDragLeave={() => setDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    setDragOver(false)
+                    handleFile(e.dataTransfer.files?.[0])
+                  }}
+                  className={cn(
+                    'rounded-xl border-2 border-dashed p-4 transition-colors',
+                    dragOver ? 'border-primary bg-accent/50' : 'border-border bg-muted/40',
+                  )}
+                >
+                  <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="text-sm font-semibold text-foreground">{t('import.dropTitle')}</div>
+                      <p className="text-xs text-muted-foreground">{t('import.dropDesc')}</p>
+                    </div>
+                    <input
+                      ref={fileRef}
+                      type="file"
+                      accept=".json,.txt,application/json,text/plain"
+                      className="hidden"
+                      onChange={(e) => {
+                        handleFile(e.target.files?.[0])
+                        e.target.value = ''
+                      }}
+                    />
+                    <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
+                      <Upload className="size-3.5" />
+                      {t('import.chooseFile')}
+                    </Button>
                   </div>
-                  <input
-                    ref={fileRef}
-                    type="file"
-                    accept=".json,.txt,application/json,text/plain"
-                    className="hidden"
-                    onChange={(e) => {
-                      handleFile(e.target.files?.[0])
-                      e.target.value = ''
-                    }}
-                  />
-                  <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-                    <Upload className="size-3.5" />
-                    {t('import.chooseFile')}
-                  </Button>
-                </div>
 
-                <div className="mt-3 flex gap-2">
-                  <Textarea
-                    rows={3}
-                    placeholder={t('import.pastePlaceholder')}
-                    value={rawText}
-                    onChange={(e) => setRawText(e.target.value)}
-                    className="min-h-[4.5rem] flex-1"
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-end gap-2">
-                  {rawText && (
+                  <div className="mt-3 flex gap-2">
+                    <Textarea
+                      rows={3}
+                      placeholder={t('import.pastePlaceholder')}
+                      value={preview || rawText}
+                      aria-label={t('import.pasteLabel')}
+                      onChange={(e) => {
+                        setLocalInput({ rawText: e.target.value, preview: '' })
+                        resetPreview()
+                      }}
+                      className="min-h-[4.5rem] flex-1"
+                    />
+                  </div>
+                  <div className="mt-2 flex items-center justify-end gap-2">
+                    {rawText && (
+                      <Button
+                        variant="ghost"
+                        size="xs"
+                        onClick={() => {
+                          setLocalInput({ rawText: '', preview: '' })
+                          resetPreview()
+                        }}
+                      >
+                        {t('import.clear')}
+                      </Button>
+                    )}
                     <Button
-                      variant="ghost"
-                      size="xs"
+                      size="sm"
+                      disabled={!rawText.trim()}
                       onClick={() => {
-                        setRawText('')
-                        setParsed(null)
-                        setParseError('')
+                        resetPreview()
+                        runParse(rawText)
                       }}
                     >
-                      {t('import.clear')}
+                      {t('import.parseText')}
                     </Button>
-                  )}
-                  <Button size="sm" disabled={!rawText.trim()} onClick={() => runParse(rawText)}>
-                    {t('import.parseText')}
-                  </Button>
+                  </div>
                 </div>
-              </div>
-
-              {/* Optional Enka UID fetch */}
-              <div className="rounded-xl border border-border bg-card p-3.5 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Globe className="size-4 text-primary" />
-                  <strong className="text-xs font-semibold text-foreground">{t('import.enkaTitle')}</strong>
-                  <Badge variant="secondary" className="text-[0.6875rem]">
-                    {t('import.enkaBadge')}
-                  </Badge>
+              ) : (
+                <div className="rounded-xl border border-border bg-card p-3.5 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Globe className="size-4 text-primary" />
+                    <strong className="text-xs font-semibold text-foreground">{t('import.enkaTitle')}</strong>
+                    <Badge variant="secondary" className="text-[0.6875rem]">
+                      {t('import.enkaBadge')}
+                    </Badge>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Input
+                      value={uid}
+                      onChange={(e) => {
+                        setUid(e.target.value.replace(/[^\d]/g, '').slice(0, 10))
+                        resetPreview()
+                      }}
+                      inputMode="numeric"
+                      onKeyDown={(e) => e.key === 'Enter' && handleFetchEnka()}
+                      placeholder={t('import.uidInputPlaceholder')}
+                      aria-label={t('import.uidAria')}
+                      className="h-8 w-48"
+                    />
+                    <Button size="sm" disabled={fetchingUid || uid.length < 9} onClick={handleFetchEnka}>
+                      {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+                      {fetchingUid ? t('import.fetching') : t('import.fetchShowcase')}
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{t('import.enkaNote')}</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Input
-                    value={uid}
-                    onChange={(e) => setUid(e.target.value.replace(/[^\d]/g, '').slice(0, 10))}
-                    onKeyDown={(e) => e.key === 'Enter' && handleFetchEnka()}
-                    placeholder={t('import.uidInputPlaceholder')}
-                    aria-label={t('import.uidAria')}
-                    className="h-8 w-48"
-                  />
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={fetchingUid || uid.length < 9}
-                    onClick={handleFetchEnka}
-                  >
-                    {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-                    {fetchingUid ? t('import.fetching') : t('import.fetchShowcase')}
-                  </Button>
-                  <span className="text-[0.6875rem] text-muted-foreground">{t('import.enkaNote')}</span>
-                </div>
-              </div>
+              )}
 
               {parseError && (
                 <Alert variant="destructive" className="text-xs">
@@ -295,7 +427,11 @@ export function ImportDialog({
 
               {/* Preview List */}
               {parsed && (
-                <div className="space-y-3 rounded-xl border border-border bg-card p-3.5">
+                <div
+                  ref={previewRef}
+                  tabIndex={-1}
+                  className="scroll-mt-3 space-y-3 rounded-xl border border-border bg-card p-3.5 outline-none"
+                >
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge>{parsed.label}</Badge>
                     <strong className="text-sm">{t('import.recognized', { count: parsed.characters.length })}</strong>
@@ -310,14 +446,14 @@ export function ImportDialog({
                     <div className="ml-auto flex items-center gap-2 text-xs">
                       <button
                         type="button"
-                        onClick={() => setSelectedIds(parsed.characters.map((c) => c.id))}
+                        onClick={() => setSelectedRows(parsed.characters.map((_, index) => index))}
                         className="text-primary hover:underline"
                       >
                         {t('import.selectAll')}
                       </button>
                       <button
                         type="button"
-                        onClick={() => setSelectedIds([])}
+                        onClick={() => setSelectedRows([])}
                         className="text-muted-foreground hover:underline"
                       >
                         {t('import.deselectAll')}
@@ -331,20 +467,20 @@ export function ImportDialog({
                     </div>
                   ))}
 
-                  <div className="max-h-64 divide-y divide-border overflow-y-auto rounded-lg border border-border thin-scrollbar">
-                    {parsed.characters.map((entry) => {
+                  <div className="divide-y divide-border rounded-lg border border-border">
+                    {parsed.characters.map((entry, index) => {
                       const c = findChar(entry.id)
-                      const checked = selectedIds.includes(entry.id)
+                      const checked = selectedRows.includes(index)
                       const metrics = buildMetrics(entry.build.pieces)
                       return (
                         <label
-                          key={entry.id}
+                          key={index}
                           className={cn(
                             'flex cursor-pointer items-start gap-3 px-3 py-2.5 text-xs transition-colors hover:bg-muted/50',
                             checked && 'bg-accent/35',
                           )}
                         >
-                          <Checkbox checked={checked} onCheckedChange={() => toggleSelect(entry.id)} className="mt-1" />
+                          <Checkbox checked={checked} onCheckedChange={() => toggleSelect(index)} className="mt-1" />
                           <Avatar char={c} className="size-9" />
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -371,28 +507,6 @@ export function ImportDialog({
                         </label>
                       )
                     })}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={!chosenEntries.length}
-                      onClick={() => handleImportAction('roster')}
-                    >
-                      <Check className="size-3.5" />
-                      {t('import.saveRosterCount', { count: chosenEntries.length })}
-                    </Button>
-                    {teamMatchedCount > 0 && (
-                      <Button size="sm" variant="secondary" onClick={() => handleImportAction('sync')}>
-                        {t('import.syncTeam', { count: teamMatchedCount })}
-                      </Button>
-                    )}
-                    {canLoadAsTeam && (
-                      <Button size="sm" onClick={() => handleImportAction('team')} className="ml-auto">
-                        {t('import.loadAsTeam')}
-                      </Button>
-                    )}
                   </div>
                 </div>
               )}
@@ -425,7 +539,7 @@ export function ImportDialog({
                   {rosterEntries.map((entry) => {
                     const w = findWeapon(entry.build.weapon)
                     const metrics = buildMetrics(entry.build.pieces)
-                    const inTeamIdx = team.findIndex((m) => m.id === entry.id)
+                    const target = rosterTarget(team, entry.id)
                     return (
                       <div key={entry.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-xs">
                         <Avatar char={entry.char} className="size-9" />
@@ -435,9 +549,9 @@ export function ImportDialog({
                             <Badge variant="muted" className="text-[0.625rem]">
                               {entry.source || t('import.customSource')}
                             </Badge>
-                            {inTeamIdx >= 0 && (
+                            {target?.current && (
                               <Badge className="text-[0.625rem]">
-                                {t('import.inTeamSlot', { slot: inTeamIdx + 1 })}
+                                {t('import.inTeamSlot', { slot: target.slot + 1 })}
                               </Badge>
                             )}
                           </div>
@@ -454,16 +568,22 @@ export function ImportDialog({
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          {inTeamIdx >= 0 ? (
+                          {target ? (
                             <Button
                               size="xs"
                               variant="outline"
+                              className="h-auto min-h-7 whitespace-normal"
                               onClick={() => {
-                                onAssignSlot(inTeamIdx, entry.build)
-                                onOpenChange(false)
+                                onAssignSlot(target.slot, entry.build)
+                                handleOpenChange(false)
                               }}
                             >
-                              {t('import.applyToTeam')}
+                              {target.current
+                                ? t('import.applyToTeam')
+                                : t('import.replaceSlot', {
+                                    slot: target.slot + 1,
+                                    name: findChar(team[target.slot].id)?.name,
+                                  })}
                             </Button>
                           ) : (
                             <Select
@@ -471,7 +591,7 @@ export function ImportDialog({
                               onValueChange={(slotStr) => {
                                 if (!slotStr) return
                                 onAssignSlot(Number(slotStr), entry.build)
-                                onOpenChange(false)
+                                handleOpenChange(false)
                               }}
                             >
                               <SelectTrigger size="sm" className="h-7 w-28 text-xs">
@@ -501,16 +621,24 @@ export function ImportDialog({
                   })}
                 </div>
               ) : (
-                <Empty icon={Users}>{t('import.emptyRosterFull')}</Empty>
+                <Empty icon={Users}>{rosterQuery.trim() ? t('import.noMatch') : t('import.emptyRosterFull')}</Empty>
               )}
             </TabsContent>
           </DialogBody>
 
-          <DialogFooter>
-            <Button variant="outline" onClick={() => onOpenChange(false)}>
-              {t('common.close')}
-            </Button>
-          </DialogFooter>
+          {tab === 'import' && parsed ? (
+            <ImportActions
+              selectedIds={chosenEntries.map((entry) => entry.id)}
+              teamMatchedCount={teamMatchedCount}
+              onAction={handleImportAction}
+            />
+          ) : (
+            <DialogFooter>
+              <Button variant="outline" onClick={() => handleOpenChange(false)}>
+                {t('common.close')}
+              </Button>
+            </DialogFooter>
+          )}
         </Tabs>
       </DialogContent>
     </Dialog>

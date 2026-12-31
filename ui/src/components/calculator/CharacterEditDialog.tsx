@@ -68,7 +68,13 @@ import {
   subCap,
   suggestedRollsForChar,
 } from '@shared/team/quick-build.ts'
-import { makeSlotDraft, toMemberBuild, validateSlotDraft } from './member-draft'
+import {
+  describeDraftChanges,
+  makeSlotDraft,
+  matchingBuildSource,
+  resolveTeamDraft,
+  validateSlotDraft,
+} from './member-draft'
 
 const gearRow = 'grid items-start gap-3 sm:grid-cols-[minmax(15.9375rem,32%)_minmax(0,1fr)] sm:gap-5'
 const talentRow =
@@ -76,6 +82,39 @@ const talentRow =
 const modeTab = 'px-3 py-1 text-xs hover:bg-card data-[state=active]:bg-card max-[360px]:px-2'
 
 const setModeKeys = ['four', 'mixed', 'two', 'none'] as const
+type EditorMode = 'character' | 'quick' | 'pieces'
+
+const emptyValidation: ReturnType<typeof validateSlotDraft> = {
+  fields: { talents: [undefined, undefined, undefined], setIdx: -1 },
+  hasCharacterError: false,
+  pieceMainErrors: new Map(),
+  pieceSubErrors: new Map(),
+  firstError: '',
+}
+
+export function BuildEditorModes({ mode, onChange }: { mode: EditorMode; onChange: (mode: EditorMode) => void }) {
+  const t = useT()
+  return (
+    <div
+      role="group"
+      aria-label={t('edit.headerTitle')}
+      className="flex min-w-0 items-stretch gap-1 rounded-lg bg-muted p-1"
+    >
+      {(['character', 'quick', 'pieces'] as const).map((id) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={mode === id}
+          onClick={() => onChange(id)}
+          className="flex min-h-8 flex-1 cursor-pointer items-center justify-center gap-1 rounded-md px-1 py-1 text-xs font-medium text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-primary aria-pressed:shadow-xs sm:flex-none sm:px-3"
+        >
+          {id === 'quick' && <ListChecks className="hidden size-3.5 sm:block" />}
+          {t(id === 'character' ? 'edit.characterGear' : id === 'quick' ? 'edit.estimate' : 'edit.byPiece')}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 function GearButton({ item, caption, label, invalid = false, onClick }) {
   const t = useT()
@@ -107,6 +146,8 @@ function GearButton({ item, caption, label, invalid = false, onClick }) {
 
 export function CharacterEditDialog({
   comparing = false,
+  roster = {},
+  example = false,
   open,
   onOpenChange,
   initialSlot = 0,
@@ -118,7 +159,8 @@ export function CharacterEditDialog({
   const t = useT()
   const [slotIndex, setSlotIndex] = useState(initialSlot ?? 0)
   const [slots, setSlots] = useState([])
-  const [artifactMode, setArtifactMode] = useState('pieces') // 'pieces' | 'quick'
+  const [approvedIds, setApprovedIds] = useState<string[]>([])
+  const [mode, setMode] = useState<EditorMode>('character')
   const [gearPicker, setGearPicker] = useState(null)
   const [passiveOpen, setPassiveOpen] = useState(false)
   const [discardConfirm, setDiscardConfirm] = useState(false)
@@ -130,6 +172,8 @@ export function CharacterEditDialog({
     if (open && state?.team?.length === 4) {
       setSlotIndex(initialSlot ?? 0)
       setSlots(state.team.map((m) => makeSlotDraft(m, m.id)))
+      setApprovedIds([])
+      setMode('character')
       setPassiveOpen(false)
       setDiscardConfirm(false)
       setPreviewState({ status: 'loading', panels: null, error: '' })
@@ -165,33 +209,26 @@ export function CharacterEditDialog({
   ]
   const equipped = weaponDetail.data ? { ...weapon, ...weaponDetail.data } : weapon
 
-  const parsedTeam = useMemo(() => {
-    if (!slots.length || !state?.team?.length) return null
-    return state.team.map((m, i) => toMemberBuild(slots[i], m, db))
-  }, [slots, state?.team, db])
+  const team = state?.team
+  const {
+    team: parsedTeam,
+    dirtySlots,
+    rosterBuilds,
+  } = useMemo(() => {
+    if (!slots.length || !team?.length) return { team: null, dirtySlots: [], rosterBuilds: [] }
+    return resolveTeamDraft(team, slots, db, approvedIds)
+  }, [slots, team, db, approvedIds])
 
-  const dirtySlots = useMemo(() => {
-    if (!parsedTeam || !state?.team) return [false, false, false, false]
-    return parsedTeam.map((b, i) => {
-      const orig = state.team[i]
-      const cleanOrig = toMemberBuild(makeSlotDraft(orig, orig.id), orig, db)
-      return JSON.stringify(b) !== JSON.stringify(cleanOrig)
-    })
-  }, [parsedTeam, state?.team, db])
-
-  const hasUnsaved = dirtySlots.some(Boolean)
+  const editedMembers = teamMembers.filter((_, i) => dirtySlots[i])
+  const hasUnsaved = editedMembers.length > 0
+  // A change to the list of affected characters invalidates the previous approval.
+  if (approvedIds.length && !rosterBuilds.length) setApprovedIds([])
 
   const slotValidations = useMemo(() => {
     if (!slots.length || !teamMembers.length) return []
     return slots.map((s, i) => {
       const m = teamMembers[i]
-      if (!m)
-        return {
-          fields: { talents: [undefined, undefined, undefined], setIdx: -1 },
-          pieceMainErrors: new Map<number, string>(),
-          pieceSubErrors: new Map<string, string>(),
-          firstError: '',
-        }
+      if (!m) return emptyValidation
       const mWeapons = db.weapons.filter((w) => w.weaponType === m.weaponType)
       const mWeapon = mWeapons.find((w) => w.id === s.draft.weapon) ?? mWeapons[0]
       const resolvedWeapon =
@@ -280,12 +317,7 @@ export function CharacterEditDialog({
   }))
   const totals = aggregate(numericPieces)
   const metrics = buildMetrics(numericPieces)
-  const liveValidation = activeValidation ?? {
-    fields: { talents: [undefined, undefined, undefined], setIdx: -1 },
-    pieceMainErrors: new Map<number, string>(),
-    pieceSubErrors: new Map<string, string>(),
-    firstError: '',
-  }
+  const liveValidation = activeValidation ?? emptyValidation
   const activeConsInfo = validCons > 0 ? consList?.find((r) => r.level === validCons) : null
   const quickRolls = extractSubstatRolls(numericPieces)
 
@@ -360,15 +392,16 @@ export function CharacterEditDialog({
     if (invalidIndex !== -1) {
       selectMember(invalidIndex)
       const invalid = slotValidations[invalidIndex]
-      if (invalid.pieceMainErrors.size || invalid.pieceSubErrors.size) setArtifactMode('pieces')
+      setMode(invalid.hasCharacterError ? 'character' : 'pieces')
       // Wait for the relevant member's fields to be rendered before focusing.
       requestAnimationFrame(() => {
-        formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]:not([role="combobox"])')?.focus()
+        formRef.current
+          ?.querySelector<HTMLElement>('[aria-invalid="true"]:not([role="combobox"]):not([hidden] *)')
+          ?.focus()
       })
       return
     }
-    // An untouched draft may still be normalized, which is no change of the team.
-    if (hasUnsaved || andRun) onApplyTeam(hasUnsaved ? parsedTeam : state.team, andRun)
+    if (hasUnsaved || andRun) onApplyTeam(parsedTeam, andRun, rosterBuilds)
     setDiscardConfirm(false)
     onOpenChange(false)
   }
@@ -384,6 +417,14 @@ export function CharacterEditDialog({
       : liveValidation.firstError || `${teamMembers[invalidIndex].name}：${slotValidations[invalidIndex].firstError}`
   const previewSources = !previewError && previewState.status === 'ready' ? previewPanel?.sources : undefined
   const totalEffectiveRolls = quickSubKeys.reduce((sum, k) => sum + (quickRolls[k] ?? 0), 0)
+  const edited = parsedTeam[slotIndex]
+  const source = matchingBuildSource(edited, roster)
+  const sourceLabel = source
+    ? t('edit.rosterSource', { source })
+    : example && !dirtySlots[slotIndex]
+      ? t('edit.exampleSource')
+      : t('app.customBuildSource')
+  const changes = liveValidation.firstError ? '' : describeDraftChanges(memberBuild, edited, db).join(' · ')
 
   return (
     <>
@@ -522,8 +563,24 @@ export function CharacterEditDialog({
           </div>
 
           <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-            <DialogBody className="divide-y divide-border px-4 py-0 sm:px-6">
-              <div className="grid divide-y divide-border min-[840px]:grid-cols-2 min-[840px]:divide-x min-[840px]:divide-y-0 min-[840px]:py-5">
+            <div className="flex shrink-0 flex-col gap-1.5 border-b border-border px-4 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+              <BuildEditorModes mode={mode} onChange={setMode} />
+              <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-muted-foreground sm:flex-col sm:items-end sm:gap-1">
+                <span
+                  className="max-w-full truncate font-medium text-foreground"
+                  title={changes || sourceLabel}
+                  aria-live="polite"
+                >
+                  {changes || sourceLabel}
+                </span>
+                {!rosterBuilds.length && <span className="shrink-0">{t('edit.teamOnly')}</span>}
+              </div>
+            </div>
+            <DialogBody key={mode} className="flex flex-col divide-y divide-border px-4 py-0 sm:px-6 [&>*]:shrink-0">
+              <div
+                hidden={mode !== 'character'}
+                className="grid divide-y divide-border min-[840px]:grid-cols-2 min-[840px]:divide-x min-[840px]:divide-y-0 min-[840px]:py-5"
+              >
                 <section
                   aria-label={t('edit.charSection')}
                   className="min-w-0 space-y-3 py-4 min-[840px]:py-0 min-[840px]:pr-6"
@@ -763,7 +820,7 @@ export function CharacterEditDialog({
                 </section>
               </div>
 
-              <section aria-label={t('edit.weapon')} className="space-y-3 py-4">
+              <section hidden={mode !== 'character'} aria-label={t('edit.weapon')} className="space-y-3 py-4">
                 <h3 className="lab-title">{t('edit.weapon')}</h3>
                 <div className={gearRow}>
                   <GearButton
@@ -840,7 +897,11 @@ export function CharacterEditDialog({
                 </div>
               </section>
 
-              <section aria-label={t('edit.setSection')} className="space-y-3 py-4">
+              <section
+                hidden={mode === 'character'}
+                aria-label={t('edit.setSection')}
+                className={cn('space-y-3 py-4', mode === 'quick' && 'order-last border-t border-b-0')}
+              >
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                   <h3 className="lab-title">{t('edit.setSection')}</h3>
                   <Tabs
@@ -938,29 +999,40 @@ export function CharacterEditDialog({
                 )}
               </section>
 
-              <section aria-label={t('edit.artifactStats')} className="space-y-3 py-4">
+              <section hidden={mode === 'character'} aria-label={t('edit.artifactStats')} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                   <h3 className="lab-title">{t('edit.artifactStats')}</h3>
-                  <Tabs value={artifactMode} onValueChange={setArtifactMode}>
-                    <TabsList aria-label={t('edit.artifactModeAria')}>
-                      <TabsTrigger value="pieces" className={modeTab}>
-                        {t('edit.modePieces')}
-                      </TabsTrigger>
-                      <TabsTrigger value="quick" className={modeTab}>
-                        <ListChecks className="size-3.5" />
-                        {t('edit.modeQuick')}
-                      </TabsTrigger>
-                    </TabsList>
-                  </Tabs>
                   <span className="text-xs text-muted-foreground sm:ml-auto">
                     {t('edit.subCvLabel')} <b className="text-primary">{t('edit.subCvVal', { cv: metrics.subCv })}</b> ·{' '}
                     {t('edit.subRollsVal', { rolls: metrics.totalRolls })}
                   </span>
                 </div>
 
-                {artifactMode === 'quick' ? (
+                {mode === 'quick' ? (
                   /* Quick Standard Roll Mode */
                   <div className="space-y-3 rounded-xl bg-muted/50 p-3">
+                    <p className="text-xs leading-relaxed text-muted-foreground">{t('edit.estimateHint')}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {artifactRollTiers.map((tier) => (
+                        <Button
+                          key={tier.id}
+                          size="sm"
+                          variant="outline"
+                          title={tier.desc}
+                          onClick={() => {
+                            const mains = draft.pieces.map((p) => p.main)
+                            const rolls = suggestedRollsForChar(char, mains, tier.rolls, db)
+                            applyQuickRolls(mains, rolls)
+                          }}
+                        >
+                          {tier.label}
+                        </Button>
+                      ))}
+                      <span className="ml-auto text-xs text-primary font-semibold">
+                        {t('edit.totalRolls', { count: totalEffectiveRolls })}
+                      </span>
+                    </div>
+
                     {/* Main stats selector for Sands / Goblet / Circlet */}
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       {[2, 3, 4].map((slotIdx) => {
@@ -997,29 +1069,6 @@ export function CharacterEditDialog({
                           </div>
                         )
                       })}
-                    </div>
-
-                    {/* Quick Tier Presets */}
-                    <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-                      <span className="text-xs font-medium text-foreground">{t('edit.quickTierLabel')}</span>
-                      {artifactRollTiers.map((tier) => (
-                        <Button
-                          key={tier.id}
-                          size="xs"
-                          variant="outline"
-                          title={tier.desc}
-                          onClick={() => {
-                            const mains = draft.pieces.map((p) => p.main)
-                            const rolls = suggestedRollsForChar(char, mains, tier.rolls, db)
-                            applyQuickRolls(mains, rolls)
-                          }}
-                        >
-                          {tier.label}
-                        </Button>
-                      ))}
-                      <span className="ml-auto text-xs text-primary font-semibold">
-                        {t('edit.totalRolls', { count: totalEffectiveRolls })}
-                      </span>
                     </div>
 
                     {/* Per-stat Roll Steppers */}
@@ -1073,7 +1122,7 @@ export function CharacterEditDialog({
                       })}
                     </div>
                   </div>
-                ) : (
+                ) : mode === 'pieces' ? (
                   /* 5 Artifact Pieces Exact Editor */
                   <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 min-[700px]:grid-cols-3 min-[980px]:grid-cols-5">
                     {draft.pieces.map((p, i) => {
@@ -1200,7 +1249,7 @@ export function CharacterEditDialog({
                       )
                     })}
                   </div>
-                )}
+                ) : null}
 
                 {/* Totals */}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
@@ -1233,7 +1282,7 @@ export function CharacterEditDialog({
               </DiscardPrompt>
             )}
 
-            <DialogFooter className="justify-between gap-1 px-3 py-3 max-sm:[&_button]:px-2 max-sm:[&_button]:text-xs sm:px-6">
+            <DialogFooter className="justify-between gap-1 px-3 py-3 max-sm:[&_button[data-slot=button]]:px-2 max-sm:[&_button]:text-xs sm:px-6">
               <Button
                 variant="ghost"
                 className="text-muted-foreground"
@@ -1246,7 +1295,23 @@ export function CharacterEditDialog({
                 <RotateCcw className="hidden size-3.5 sm:block" />
                 {t('edit.resetDefault')}
               </Button>
-              <div className="flex items-center gap-1 sm:gap-2">
+              {hasUnsaved && (
+                <label className="flex min-h-10 cursor-pointer items-center gap-2 text-xs select-none max-sm:order-first max-sm:w-full sm:flex-1 sm:px-2">
+                  <Checkbox
+                    checked={rosterBuilds.length > 0}
+                    onCheckedChange={(checked) =>
+                      setApprovedIds(checked === true ? editedMembers.map((m) => m.id) : [])
+                    }
+                  />
+                  <span className="grid gap-0.5">
+                    {t('edit.saveToRoster', { count: editedMembers.length })}
+                    <span className="text-muted-foreground">
+                      {editedMembers.map((m) => compactName(m.name)).join(' · ')}
+                    </span>
+                  </span>
+                </label>
+              )}
+              <div className="ml-auto flex items-center gap-1 sm:gap-2">
                 <Button variant="outline" onClick={requestClose}>
                   {t('common.cancel')}
                 </Button>

@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { getLocale, localizeElement, translate, useLocale, useT } from '@/lib/i18n'
+import { fillPartySlot, isTravelerId, pickerGroup } from '@/lib/party-picker'
+import '@/styles/party-picker.css'
 import '@/lib/locales/dialogs'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -396,7 +398,6 @@ export function HelpDialog({ open, onOpenChange, db }) {
 
 const weaponTypeKeys = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
-const isTravelerId = (id: string) => /^(aether|lumine)/.test(id)
 const travelerTwinOf = (id: string): 'aether' | 'lumine' => (id.startsWith('lumine') ? 'lumine' : 'aether')
 
 export type PickerEntry = { kind: 'char'; char: any } | { kind: 'traveler'; variants: any[]; primary: any }
@@ -424,6 +425,9 @@ export function buildPickerEntries(list: any[], filter: string, currentId?: stri
 
 export function CharacterPickerDialog({
   comparing = false,
+  composing = false,
+  onCompose,
+  onPickTeam,
   open,
   onOpenChange,
   team,
@@ -440,17 +444,20 @@ export function CharacterPickerDialog({
   const [rarityFilter, setRarityFilter] = useState('')
   const [mechFilter, setMechFilter] = useState('')
   const [preferRoster, setPreferRoster] = useState(true)
+  const [picks, setPicks] = useState<string[]>(['', '', '', ''])
   const [travelerOpen, setTravelerOpen] = useState(false)
   const [travelerTwin, setTravelerTwin] = useState<'aether' | 'lumine'>('aether')
   const inputRef = useRef(null)
   const gridRef = useRef(null)
 
-  const groupOf = (id) => (isTravelerId(id) ? 'traveler' : id)
-  const currentId = team[slotIndex]?.id
-  const used = useMemo(() => team.map((b, j) => (j === slotIndex ? '' : groupOf(b.id))), [team, slotIndex])
+  const currentId = composing ? undefined : team[slotIndex]?.id
+  const used = composing ? picks.map(pickerGroup) : team.map((b, j) => (j === slotIndex ? '' : pickerGroup(b.id)))
+  const nextSlot = picks.indexOf('')
+  const complete = nextSlot < 0
 
   useEffect(() => {
     if (open) {
+      setPicks(['', '', '', ''])
       setQuery('')
       setFilter('')
       setWeaponFilter('')
@@ -458,9 +465,12 @@ export function CharacterPickerDialog({
       setMechFilter('')
       setTravelerOpen(false)
       if (currentId && isTravelerId(currentId)) setTravelerTwin(travelerTwinOf(currentId))
-      setTimeout(() => inputRef.current?.focus(), 40)
+      if (!composing || matchMedia('(pointer: fine)').matches) {
+        const focus = setTimeout(() => inputRef.current?.focus(), 40)
+        return () => clearTimeout(focus)
+      }
     }
-  }, [open, slotIndex, currentId])
+  }, [open, slotIndex, currentId, composing])
 
   const rosterCount = Object.keys(roster).length
   const filterTabs = useMemo(
@@ -514,7 +524,15 @@ export function CharacterPickerDialog({
   }, [filter, weaponFilter, rarityFilter, mechFilter, query])
 
   function chooseChar(c) {
-    if (used.includes(groupOf(c.id))) return
+    if (used.includes(pickerGroup(c.id))) return
+    if (composing) {
+      if (complete) return
+      setPicks((slots) => fillPartySlot(slots, c.id))
+      setQuery('')
+      setTravelerOpen(false)
+      if (query && matchMedia('(pointer: fine)').matches) inputRef.current?.focus()
+      return
+    }
     onOpenChange(false)
     if (c.id === currentId) return
     const saved = preferRoster && roster[c.id]?.build ? structuredClone(roster[c.id].build) : build(c, db)
@@ -535,13 +553,52 @@ export function CharacterPickerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(94vw,45rem)]">
+      <DialogContent className={cn('w-[min(94vw,45rem)]', composing && 'lab-assemble')}>
         <DialogHeader>
           <DialogTitle>
             {comparing && t('compare.currentLabel') + ' · '}
-            {t('dlg.picker.title', { slot: slotIndex + 1 })}
+            {composing ? t('compose.title') : t('dlg.picker.title', { slot: slotIndex + 1 })}
           </DialogTitle>
+          {!composing && onCompose && (
+            <Button variant="outline" size="sm" className="ml-auto" onClick={onCompose}>
+              {t('compose.title')}
+            </Button>
+          )}
         </DialogHeader>
+        {composing && (
+          <div className="lab-picks">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span role="status" className="font-semibold">
+                {t(complete ? 'compose.ready' : 'compose.progress', { count: picks.filter(Boolean).length })}
+              </span>
+              <button type="button" disabled={!picks.some(Boolean)} onClick={() => setPicks(['', '', '', ''])}>
+                {t('compose.clear')}
+              </button>
+            </div>
+            <ol>
+              {picks.map((id, index) => {
+                const char = id && db.characters.find((c) => c.id === id)
+                return (
+                  <li key={index} className={cn(char?.element, nextSlot === index && 'is-next')}>
+                    {char ? (
+                      <button
+                        type="button"
+                        aria-label={t('compose.remove', { slot: index + 1, name: char.name })}
+                        onClick={() => setPicks((slots) => slots.with(index, ''))}
+                      >
+                        <Avatar char={char} />
+                        <span>{char.name}</span>
+                        <X aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <span>{t('compose.slot', { slot: index + 1 })}</span>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        )}
         <DialogBody className="space-y-3 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <Input
@@ -554,7 +611,7 @@ export function CharacterPickerDialog({
               onKeyDown={(e) => {
                 if (e.nativeEvent.isComposing) return
                 if (e.key === 'Enter') {
-                  const avail = list.filter((c) => !used.includes(groupOf(c.id)))
+                  const avail = list.filter((c) => !used.includes(pickerGroup(c.id)))
                   if (avail.length === 1) chooseChar(avail[0])
                 }
                 if (e.key === 'ArrowDown') {
@@ -567,7 +624,7 @@ export function CharacterPickerDialog({
             {rosterCount > 0 && (
               <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground select-none whitespace-nowrap">
                 <Checkbox checked={preferRoster} onCheckedChange={(v) => setPreferRoster(Boolean(v))} />
-                {t('picker.preferRoster')}
+                {t(composing ? 'compose.preferRoster' : 'picker.preferRoster')}
               </label>
             )}
           </div>
@@ -724,7 +781,7 @@ export function CharacterPickerDialog({
                     <button
                       key="traveler-group"
                       type="button"
-                      disabled={disabled}
+                      disabled={disabled || (composing && complete)}
                       aria-expanded={travelerOpen}
                       aria-label={label}
                       onClick={() => setTravelerOpen((v) => !v)}
@@ -752,14 +809,14 @@ export function CharacterPickerDialog({
                   )
                 }
                 const c = entry.char
-                const disabled = used.includes(groupOf(c.id))
+                const disabled = used.includes(pickerGroup(c.id))
                 const isCurrent = currentId === c.id
                 const hasSaved = Boolean(roster[c.id])
                 return (
                   <button
                     key={c.id}
                     type="button"
-                    disabled={disabled}
+                    disabled={disabled || (composing && complete)}
                     aria-label={c.name}
                     onClick={() => chooseChar(c)}
                     className={cn(c.element, 'lab-tile', isCurrent && 'is-current')}
@@ -792,6 +849,18 @@ export function CharacterPickerDialog({
             )}
           </div>
         </DialogBody>
+        {composing && (
+          <DialogFooter>
+            <span className="mr-auto text-xs text-muted-foreground max-sm:w-full">{t('compose.hint')}</span>
+            <Button variant="outline" disabled={!complete} onClick={() => onPickTeam(picks, preferRoster, false)}>
+              {t('bs.applyOnly')}
+            </Button>
+            <Button disabled={!complete} onClick={() => onPickTeam(picks, preferRoster, true)}>
+              <Play className="size-3.5 fill-current" />
+              {t(comparing ? 'compare.applyRun' : 'bs.applyAndRun')}
+            </Button>
+          </DialogFooter>
+        )}
       </DialogContent>
     </Dialog>
   )
@@ -878,20 +947,379 @@ export function battleSettingsForm(state, enemies) {
   }
 }
 
-export function BattleSettingsDialog({ comparing = false, open, onOpenChange, state, db, onApply }) {
+export function BattleSettingsFields({ form, updateForm, validation, teamMembers, db }) {
   const [locale] = useLocale()
   const t = useT()
   const keys = Object.keys(elementNames)
+  const driver = teamMembers.find((member) => member.id === form.driver)
+  const advancedSummary = [
+    driver ? t('cmd.driverMode', { name: driver.name }) : t('bs.driverAuto'),
+    t(form.depth === 'deep' ? 'cmd.deepMode' : 'cmd.autoMode'),
+    t('dlg.settings.perRotation', { count: form.iterations }),
+    t('dlg.settings.delays', { delay: form.delay || '—', particleDelay: form.particleDelay || '—' }),
+    Number(form.particles) > 0 && t('dlg.settings.drops', { damage: form.particles }),
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  const enemyName =
+    db.enemies.find((enemy) => enemy.id === form.enemyPreset)?.name ??
+    t(form.enemyPreset === 'default' ? 'bs.enemyDefault' : 'bs.enemyCustom')
+  const enemySummary =
+    [
+      enemyName,
+      t('dlg.settings.enemyLevel') + ' ' + (form.enemyLvl || '—'),
+      t(form.freeze === 'y' ? 'bs.freezeYes' : 'bs.freezeNo'),
+    ].join(' · ') + (form.count !== '1' ? t('cmd.spacing', { spacing: form.spacing || '—' }) : '')
+
+  function handleEnemyPreset(val) {
+    if (val === 'custom') {
+      updateForm((f) => ({ ...f, enemyPreset: 'custom' }))
+      return
+    }
+    const m = db.enemies.find((x) => x.id === val)
+    updateForm((f) => ({
+      ...f,
+      enemyPreset: val,
+      res: Object.fromEntries(keys.map((k) => [k, String(m?.res[k] ?? 10)])),
+    }))
+  }
+
+  return (
+    <DialogBody className="space-y-4 px-4 py-4 sm:px-6">
+      <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-3">
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('bs.enemyCountLabel')}</Label>
+          <Select value={form.count} onValueChange={(v) => updateForm((f) => ({ ...f, count: v }))}>
+            <SelectTrigger aria-label={t('bs.enemyCountLabel')}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1">{t('cmd.target1')}</SelectItem>
+              <SelectItem value="2">{t('cmd.target2')}</SelectItem>
+              <SelectItem value="3">{t('cmd.target3')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="bs-duration">{t('bs.durationLabel')}</Label>
+          <Input
+            id="bs-duration"
+            type="number"
+            min={20}
+            max={120}
+            aria-invalid={Boolean(validation.errors.duration) || undefined}
+            value={form.duration}
+            onChange={(e) => {
+              updateForm((f) => ({ ...f, duration: e.target.value }))
+            }}
+          />
+          {validation.errors.duration && (
+            <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.duration}</p>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('bs.energyModeLabel')}</Label>
+          <Select value={form.energyMode} onValueChange={(v) => updateForm((f) => ({ ...f, energyMode: v }))}>
+            <SelectTrigger aria-label={t('bs.energyModeLabel')}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="full">{t('bs.energyFull')}</SelectItem>
+              <SelectItem value="empty">{t('bs.energyEmpty')}</SelectItem>
+              <SelectItem value="mixed">{t('bs.energyMixed')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {form.energyMode === 'mixed' && (
+        <div className="grid grid-cols-1 gap-3 rounded-xl bg-muted/70 p-3 sm:grid-cols-2">
+          {teamMembers.map((c, i) => (
+            <div key={c.id} className="space-y-1.5">
+              <Label>
+                {c.name}
+                {c.id === 'mavuika' ? t('bs.mavuikaResource') : c.id === 'skirk' ? t('bs.skirkResource') : ''}
+              </Label>
+              <Select
+                value={form.starts[i]}
+                onValueChange={(v) =>
+                  updateForm((f) => {
+                    const next = [...f.starts]
+                    next[i] = v
+                    return { ...f, starts: next }
+                  })
+                }
+              >
+                <SelectTrigger aria-label={t('bs.charStartAria', { name: c.name })}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="full">{t('bs.resourceFull')}</SelectItem>
+                  <SelectItem value="empty">{t('bs.energyEmpty')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <details className="border-t border-border pt-2">
+        <summary className="cursor-pointer py-1.5 text-sm font-semibold hover:text-primary">
+          {t('dlg.settings.advanced')}
+          <span className="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground">
+            {advancedSummary}
+          </span>
+        </summary>
+        <div className="space-y-3 pt-3">
+          <h3 className="lab-title">
+            {t('bs.rotationSection')}
+            <Hint label={t('common.details')}>
+              {t('bs.depthDesc')}
+              {teamMembers.some((c) => c.id === 'danica') && !form.driver && ' ' + t('bs.depthDanicaHint')}
+            </Hint>
+          </h3>
+          <div className="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label>{t('bs.driverLabel')}</Label>
+              <Select value={form.driver} onValueChange={(v) => updateForm((f) => ({ ...f, driver: v }))}>
+                <SelectTrigger aria-label={t('bs.driverLabel')}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="">{t('bs.driverAuto')}</SelectItem>
+                  {teamMembers.map((c) => (
+                    <SelectItem key={c.id} value={c.id}>
+                      {c.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <Label>{t('bs.iterationsLabel')}</Label>
+              <Select value={form.iterations} onValueChange={(v) => updateForm((f) => ({ ...f, iterations: v }))}>
+                <SelectTrigger aria-label={t('bs.iterationsLabel')}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="16">{t('bs.iter16')}</SelectItem>
+                  <SelectItem value="48">{t('bs.iter48')}</SelectItem>
+                  <SelectItem value="128">{t('bs.iter128')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex flex-col gap-1.5 sm:col-span-2">
+              <Label>{t('bs.depthLabel')}</Label>
+              <Select value={form.depth} onValueChange={(v) => updateForm((f) => ({ ...f, depth: v }))}>
+                <SelectTrigger aria-label={t('bs.depthLabel')}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="quick">{t('bs.depthQuick')}</SelectItem>
+                  <SelectItem value="deep">{t('bs.depthDeep')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <h3 className="lab-title">
+            {t('bs.fightSection')}
+            <Hint label={t('common.details')}>
+              {t('bs.particleNote1')} {t('bs.particleNote2')}
+            </Hint>
+          </h3>
+          <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="bs-delay">{t('bs.delayLabel')}</Label>
+              <Input
+                id="bs-delay"
+                type="number"
+                min={1}
+                max={60}
+                aria-invalid={Boolean(validation.errors.delay) || undefined}
+                value={form.delay}
+                onChange={(e) => {
+                  updateForm((f) => ({ ...f, delay: e.target.value }))
+                }}
+              />
+              {validation.errors.delay && (
+                <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.delay}</p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="bs-pdelay">{t('bs.particleDelayLabel')}</Label>
+              <Input
+                id="bs-pdelay"
+                type="number"
+                min={1}
+                max={180}
+                aria-invalid={Boolean(validation.errors.particleDelay) || undefined}
+                value={form.particleDelay}
+                onChange={(e) => {
+                  updateForm((f) => ({ ...f, particleDelay: e.target.value }))
+                }}
+              />
+              {validation.errors.particleDelay && (
+                <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particleDelay}</p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-1.5 sm:col-span-2">
+              <Label htmlFor="bs-particles">{t('bs.particlesLabel')}</Label>
+              <Input
+                id="bs-particles"
+                type="number"
+                min={0}
+                max={5000000}
+                aria-invalid={Boolean(validation.errors.particles) || undefined}
+                value={form.particles}
+                onChange={(e) => {
+                  updateForm((f) => ({ ...f, particles: e.target.value }))
+                }}
+              />
+              {validation.errors.particles ? (
+                <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particles}</p>
+              ) : (
+                <p className="text-[0.6875rem] leading-tight text-muted-foreground">{t('bs.particlesHint')}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details className="border-t border-border pt-2">
+        <summary className="cursor-pointer py-1.5 text-sm font-semibold hover:text-primary">
+          {t('bs.enemySection')}
+          <span className="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground">{enemySummary}</span>
+        </summary>
+        <div className="grid grid-cols-1 gap-3.5 pt-3 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5 sm:col-span-2">
+            <div className="flex items-center gap-1.5">
+              <Label>{t('bs.enemyPresetLabel')}</Label>
+              <Hint label={t('common.details')}>{t('bs.enemyNote')}</Hint>
+            </div>
+            <Select value={form.enemyPreset} onValueChange={handleEnemyPreset}>
+              <SelectTrigger aria-label={t('bs.enemyPresetLabel')}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="custom">{t('bs.enemyCustom')}</SelectItem>
+                <SelectItem value="default">{t('bs.enemyDefault')}</SelectItem>
+                {db.enemies.map((m) => (
+                  <SelectItem key={m.id} value={m.id}>
+                    {m.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="bs-elvl">{t('dlg.settings.enemyLevel')}</Label>
+            <Input
+              id="bs-elvl"
+              type="number"
+              min={1}
+              max={200}
+              aria-invalid={Boolean(validation.errors.enemyLvl) || undefined}
+              value={form.enemyLvl}
+              onChange={(e) => {
+                updateForm((f) => ({ ...f, enemyLvl: e.target.value }))
+              }}
+            />
+            {validation.errors.enemyLvl && (
+              <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.enemyLvl}</p>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('bs.freezeLabel')}</Label>
+            <Select value={form.freeze} onValueChange={(v) => updateForm((f) => ({ ...f, freeze: v }))}>
+              <SelectTrigger aria-label={t('bs.freezeLabel')}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="y">{t('bs.freezeYes')}</SelectItem>
+                <SelectItem value="n">{t('bs.freezeNo')}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {form.count !== '1' && (
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 items-end">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="bs-spacing">{t('bs.spacingLabel')}</Label>
+              <Input
+                id="bs-spacing"
+                type="number"
+                min={1.5}
+                max={12}
+                step="any"
+                aria-invalid={Boolean(validation.errors.spacing) || undefined}
+                value={form.spacing}
+                onChange={(e) => {
+                  updateForm((f) => ({ ...f, spacing: e.target.value }))
+                }}
+              />
+              {validation.errors.spacing && (
+                <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.spacing}</p>
+              )}
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">{t('bs.spacingNote')}</p>
+          </div>
+        )}
+
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {keys.map((k) => (
+            <div key={k} className={cn(k, 'hud-resist space-y-1')}>
+              <Label htmlFor={`bs-res-${k}`} className="flex items-center gap-1.5">
+                <ElementIcon element={k} />
+                {t('bs.resLabel', { elem: localizeElement(k, locale) })}
+              </Label>
+              <Input
+                id={`bs-res-${k}`}
+                type="number"
+                min={-100}
+                max={300}
+                step="any"
+                aria-invalid={Boolean(validation.resErrors[k]) || undefined}
+                value={form.res[k]}
+                onChange={(e) => {
+                  updateForm((f) => ({
+                    ...f,
+                    enemyPreset: 'custom',
+                    res: { ...f.res, [k]: e.target.value },
+                  }))
+                }}
+              />
+              {validation.resErrors[k] && (
+                <p className="text-[0.6875rem] leading-tight text-destructive">{validation.resErrors[k]}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </details>
+    </DialogBody>
+  )
+}
+
+export function BattleSettingsDialog({ comparing = false, open, onOpenChange, state, db, onApply }) {
+  const t = useT()
+  const keys = Object.keys(elementNames)
   const [form, setForm] = useState(null)
-  const [submitError, setSubmitError] = useState('')
   const [discardConfirm, setDiscardConfirm] = useState(false)
-  const formRef = useRef(null)
+  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     if (!open || !state) return
     setForm(battleSettingsForm(state, db.enemies))
     setDiscardConfirm(false)
-    setSubmitError('')
   }, [open, state, db.enemies])
 
   if (!form) return null
@@ -911,25 +1339,14 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
     else onOpenChange(false)
   }
 
-  function handleEnemyPreset(val) {
-    if (val === 'custom') {
-      updateForm((f) => ({ ...f, enemyPreset: 'custom' }))
-      return
-    }
-    const m = db.enemies.find((x) => x.id === val)
-    updateForm((f) => ({
-      ...f,
-      enemyPreset: val,
-      res: Object.fromEntries(keys.map((k) => [k, String(m?.res[k] ?? 10)])),
-    }))
-  }
-
   function commitSettings(andRun) {
     if (validation.firstError) {
-      setSubmitError(validation.firstError)
+      const invalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      const section = invalid?.closest('details')
+      if (section) section.open = true
+      invalid?.focus()
       return
     }
-    setSubmitError('')
     // Older teams can hold a settlement period that this dialog resets.
     if (!hasUnsaved && (state.polestarMs ?? 4000) === 4000) {
       if (andRun) onApply({}, true)
@@ -976,7 +1393,6 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
           e.preventDefault()
           setDiscardConfirm(true)
         }}
-        // Not on the first button: that is a hint, which would open.
         onOpenAutoFocus={(e) => {
           e.preventDefault()
           if (e.currentTarget instanceof HTMLElement) e.currentTarget.focus()
@@ -990,331 +1406,24 @@ export function BattleSettingsDialog({ comparing = false, open, onOpenChange, st
           </DialogTitle>
         </DialogHeader>
         <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-          <DialogBody className="space-y-5">
-            <h3 className="lab-title">
-              {t('bs.rotationSection')}
-              <Hint label={t('common.details')}>
-                {t('bs.depthDesc')}
-                {teamMembers.some((c) => c.id === 'danica') && !form.driver && ' ' + t('bs.depthDanicaHint')}
-              </Hint>
-            </h3>
-            <div className="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-3">
-              <div className="flex flex-col gap-1.5">
-                <Label>{t('bs.driverLabel')}</Label>
-                <Select value={form.driver} onValueChange={(v) => updateForm((f) => ({ ...f, driver: v }))}>
-                  <SelectTrigger aria-label={t('bs.driverLabel')}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="">{t('bs.driverAuto')}</SelectItem>
-                    {teamMembers.map((c) => (
-                      <SelectItem key={c.id} value={c.id}>
-                        {c.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label>{t('bs.iterationsLabel')}</Label>
-                <Select value={form.iterations} onValueChange={(v) => updateForm((f) => ({ ...f, iterations: v }))}>
-                  <SelectTrigger aria-label={t('bs.iterationsLabel')}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="16">{t('bs.iter16')}</SelectItem>
-                    <SelectItem value="48">{t('bs.iter48')}</SelectItem>
-                    <SelectItem value="128">{t('bs.iter128')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label>{t('bs.depthLabel')}</Label>
-                <Select value={form.depth} onValueChange={(v) => updateForm((f) => ({ ...f, depth: v }))}>
-                  <SelectTrigger aria-label={t('bs.depthLabel')}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="quick">{t('bs.depthQuick')}</SelectItem>
-                    <SelectItem value="deep">{t('bs.depthDeep')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <h3 className="lab-title">
-              {t('bs.fightSection')}
-              <Hint label={t('common.details')}>
-                {t('bs.particleNote1')} {t('bs.particleNote2')}
-              </Hint>
-            </h3>
-            <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-6 sm:[&>:nth-child(-n+3)]:col-span-2 sm:[&>:nth-child(n+4)]:col-span-3">
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="bs-duration">{t('bs.durationLabel')}</Label>
-                <Input
-                  id="bs-duration"
-                  type="number"
-                  min={20}
-                  max={120}
-                  aria-invalid={Boolean(validation.errors.duration) || undefined}
-                  value={form.duration}
-                  onChange={(e) => {
-                    setSubmitError('')
-                    updateForm((f) => ({ ...f, duration: e.target.value }))
-                  }}
-                />
-                {validation.errors.duration && (
-                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.duration}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="bs-delay">{t('bs.delayLabel')}</Label>
-                <Input
-                  id="bs-delay"
-                  type="number"
-                  min={1}
-                  max={60}
-                  aria-invalid={Boolean(validation.errors.delay) || undefined}
-                  value={form.delay}
-                  onChange={(e) => {
-                    setSubmitError('')
-                    updateForm((f) => ({ ...f, delay: e.target.value }))
-                  }}
-                />
-                {validation.errors.delay && (
-                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.delay}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="bs-pdelay">{t('bs.particleDelayLabel')}</Label>
-                <Input
-                  id="bs-pdelay"
-                  type="number"
-                  min={1}
-                  max={180}
-                  aria-invalid={Boolean(validation.errors.particleDelay) || undefined}
-                  value={form.particleDelay}
-                  onChange={(e) => {
-                    setSubmitError('')
-                    updateForm((f) => ({ ...f, particleDelay: e.target.value }))
-                  }}
-                />
-                {validation.errors.particleDelay && (
-                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particleDelay}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label>{t('bs.energyModeLabel')}</Label>
-                <Select value={form.energyMode} onValueChange={(v) => updateForm((f) => ({ ...f, energyMode: v }))}>
-                  <SelectTrigger aria-label={t('bs.energyModeLabel')}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="full">{t('bs.energyFull')}</SelectItem>
-                    <SelectItem value="empty">{t('bs.energyEmpty')}</SelectItem>
-                    <SelectItem value="mixed">{t('bs.energyMixed')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="bs-particles">{t('bs.particlesLabel')}</Label>
-                <Input
-                  id="bs-particles"
-                  type="number"
-                  min={0}
-                  max={5000000}
-                  aria-invalid={Boolean(validation.errors.particles) || undefined}
-                  value={form.particles}
-                  onChange={(e) => {
-                    setSubmitError('')
-                    updateForm((f) => ({ ...f, particles: e.target.value }))
-                  }}
-                />
-                {validation.errors.particles ? (
-                  <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.particles}</p>
-                ) : (
-                  <p className="text-[0.6875rem] leading-tight text-muted-foreground">{t('bs.particlesHint')}</p>
-                )}
-              </div>
-            </div>
-
-            {form.energyMode === 'mixed' && (
-              <div className="grid grid-cols-1 gap-3 rounded-xl bg-muted/70 p-3 sm:grid-cols-2">
-                {teamMembers.map((c, i) => (
-                  <div key={c.id} className="space-y-1.5">
-                    <Label>
-                      {c.name}
-                      {c.id === 'mavuika' ? t('bs.mavuikaResource') : c.id === 'skirk' ? t('bs.skirkResource') : ''}
-                    </Label>
-                    <Select
-                      value={form.starts[i]}
-                      onValueChange={(v) =>
-                        updateForm((f) => {
-                          const next = [...f.starts]
-                          next[i] = v
-                          return { ...f, starts: next }
-                        })
-                      }
-                    >
-                      <SelectTrigger aria-label={t('bs.charStartAria', { name: c.name })}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="full">{t('bs.resourceFull')}</SelectItem>
-                        <SelectItem value="empty">{t('bs.energyEmpty')}</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div>
-              <h3 className="lab-title mb-3">
-                {t('bs.enemySection')}
-                <Hint label={t('common.details')}>{t('bs.enemyNote')}</Hint>
-              </h3>
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <Label>{t('bs.enemyPresetLabel')}</Label>
-                  <Select value={form.enemyPreset} onValueChange={handleEnemyPreset}>
-                    <SelectTrigger aria-label={t('bs.enemyPresetLabel')}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="custom">{t('bs.enemyCustom')}</SelectItem>
-                      <SelectItem value="default">{t('bs.enemyDefault')}</SelectItem>
-                      {db.enemies.map((m) => (
-                        <SelectItem key={m.id} value={m.id}>
-                          {m.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <Label>{t('bs.enemyCountLabel')}</Label>
-                  <Select value={form.count} onValueChange={(v) => updateForm((f) => ({ ...f, count: v }))}>
-                    <SelectTrigger aria-label={t('bs.enemyCountLabel')}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="1">{t('cmd.target1')}</SelectItem>
-                      <SelectItem value="2">{t('cmd.target2')}</SelectItem>
-                      <SelectItem value="3">{t('cmd.target3')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="bs-elvl">{t('dlg.settings.enemyLevel')}</Label>
-                  <Input
-                    id="bs-elvl"
-                    type="number"
-                    min={1}
-                    max={200}
-                    aria-invalid={Boolean(validation.errors.enemyLvl) || undefined}
-                    value={form.enemyLvl}
-                    onChange={(e) => {
-                      setSubmitError('')
-                      updateForm((f) => ({ ...f, enemyLvl: e.target.value }))
-                    }}
-                  />
-                  {validation.errors.enemyLvl && (
-                    <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.enemyLvl}</p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <Label>{t('bs.freezeLabel')}</Label>
-                  <Select value={form.freeze} onValueChange={(v) => updateForm((f) => ({ ...f, freeze: v }))}>
-                    <SelectTrigger aria-label={t('bs.freezeLabel')}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="y">{t('bs.freezeYes')}</SelectItem>
-                      <SelectItem value="n">{t('bs.freezeNo')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              {form.count !== '1' && (
-                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 items-end">
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="bs-spacing">{t('bs.spacingLabel')}</Label>
-                    <Input
-                      id="bs-spacing"
-                      type="number"
-                      min={1.5}
-                      max={12}
-                      step="any"
-                      aria-invalid={Boolean(validation.errors.spacing) || undefined}
-                      value={form.spacing}
-                      onChange={(e) => {
-                        setSubmitError('')
-                        updateForm((f) => ({ ...f, spacing: e.target.value }))
-                      }}
-                    />
-                    {validation.errors.spacing && (
-                      <p className="text-[0.6875rem] leading-tight text-destructive">{validation.errors.spacing}</p>
-                    )}
-                  </div>
-                  <p className="text-xs leading-relaxed text-muted-foreground">{t('bs.spacingNote')}</p>
-                </div>
-              )}
-
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {keys.map((k) => (
-                  <div key={k} className={cn(k, 'hud-resist space-y-1')}>
-                    <Label htmlFor={`bs-res-${k}`} className="flex items-center gap-1.5">
-                      <ElementIcon element={k} />
-                      {t('bs.resLabel', { elem: localizeElement(k, locale) })}
-                    </Label>
-                    <Input
-                      id={`bs-res-${k}`}
-                      type="number"
-                      min={-100}
-                      max={300}
-                      step="any"
-                      aria-invalid={Boolean(validation.resErrors[k]) || undefined}
-                      value={form.res[k]}
-                      onChange={(e) => {
-                        setSubmitError('')
-                        updateForm((f) => ({
-                          ...f,
-                          enemyPreset: 'custom',
-                          res: { ...f.res, [k]: e.target.value },
-                        }))
-                      }}
-                    />
-                    {validation.resErrors[k] && (
-                      <p className="text-[0.6875rem] leading-tight text-destructive">{validation.resErrors[k]}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {(submitError || validation.firstError) && (
-                <p role="alert" className="mt-3 text-xs font-medium text-destructive">
-                  {submitError || validation.firstError}
-                </p>
-              )}
-            </div>
-          </DialogBody>
+          <BattleSettingsFields
+            form={form}
+            updateForm={updateForm}
+            validation={validation}
+            teamMembers={teamMembers}
+            db={db}
+          />
           {discardConfirm && (
             <DiscardPrompt onKeep={() => setDiscardConfirm(false)} onDiscard={() => onOpenChange(false)}>
               {t('bs.discardPrompt')}
             </DiscardPrompt>
           )}
-          <DialogFooter>
+          <DialogFooter className="max-sm:gap-2 max-sm:px-3 max-sm:[&_button]:px-2">
+            {validation.firstError && (
+              <p role="alert" className="w-full text-xs font-medium text-destructive">
+                {validation.firstError}
+              </p>
+            )}
             <Button variant="outline" onClick={requestClose}>
               {t('common.cancel')}
             </Button>

@@ -1,0 +1,35 @@
+.lab-opening { container-type: inline-size; }
+.lab-opening button {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.6fr) 1rem;
+  grid-template-areas: "face name moves arrow" "face time moves arrow";
+  align-items: center;
+  column-gap: 0.5rem;
+  width: 100%;
+  padding-block: 0.3125rem;
+  border-radius: 0.5rem;
+  text-align: left;
+}
+.lab-opening button:is(:hover, :focus-visible) { background: var(--pastel, var(--muted)); }
+.lab-opening .avatar { grid-area: face; }
+.lab-opening strong { grid-area: name; }
+.lab-opening strong + span { grid-area: time; }
+.lab-opening svg { grid-area: arrow; }
+.lab-opening-moves { grid-area: moves; color: var(--chart-ink, var(--tone)); word-spacing: 0.125rem; }
+
+@container (min-width: 56rem) {
+  .lab-opening ol { display: flex; }
+  .lab-opening li { flex-basis: 20%; min-width: 0; }
+  .lab-opening button {
+    grid-template-columns: 2rem minmax(0, 1fr) auto 1rem;
+    grid-template-areas: "face name time arrow" "face moves moves arrow";
+    height: 100%;
+    padding-left: 0.375rem;
+  }
+  .lab-opening li:last-child button {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    grid-template-areas: "face name time" "face moves moves";
+    padding-right: 0.375rem;
+  }
+  .lab-opening li:last-child svg { display: none; }
+}

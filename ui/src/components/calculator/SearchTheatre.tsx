@@ -3,7 +3,7 @@ import { EyeOff } from 'lucide-react'
 import { portraitSrc } from '@/components/common/GenshinMedia'
 import type { Simulation } from '@/hooks/useSimulation'
 import { useT } from '@/lib/i18n'
-import { overallPercent, stageLabel } from '@/lib/progress'
+import { hasStageCount, overallPercent, stageCount, stageLabel } from '@/lib/progress'
 import { SearchScene } from '@/lib/search-art'
 import { EMBLEMS } from './PartyArt'
 
@@ -58,9 +58,14 @@ export function SearchTheatre({
   const scene = useRef<SearchScene | null>(null)
   const open = !!shown
   // The last figure stays up while the panel closes.
-  const [last, setLast] = useState<Progress>(shown)
-  if (shown && shown !== last) setLast(shown)
-  const percent = finished || (!open && last?.stage === 'sample') ? 100 : overallPercent(last)
+  const [last, setLast] = useState({ shown, finished })
+  if (shown && (shown !== last.shown || finished !== last.finished)) setLast({ shown, finished })
+  const percent = last.finished ? 100 : hasStageCount(last.shown) ? overallPercent(last.shown) : undefined
+  const count = !last.finished && stageCount(last.shown, t)
+  const value =
+    percent === undefined
+      ? t('cmd.progressPending')
+      : [t('cmd.overall', { percent }), count].filter(Boolean).join(' · ')
   const party = members.map((c) => `${c.id}:${c.element}`).join()
 
   useEffect(() => {
@@ -93,13 +98,21 @@ export function SearchTheatre({
           <canvas ref={canvas} aria-hidden="true" />
           <strong
             role="progressbar"
-            aria-label={stageLabel(last, t)}
+            aria-label={stageLabel(last.shown, t)}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={percent}
+            aria-valuetext={value}
           >
-            {percent}
-            <small>%</small>
+            {percent === undefined ? (
+              <span className="lab-progress-pending">{value}</span>
+            ) : (
+              <>
+                <span className="lab-progress-caption">{t('cmd.overallLabel')}</span>
+                {percent}
+                <small>%</small>
+              </>
+            )}
           </strong>
           {open && !finished && onDismiss && (
             <button type="button" className="lab-theatre-hide" onClick={onDismiss}>
