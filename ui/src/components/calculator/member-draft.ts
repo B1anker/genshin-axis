@@ -52,6 +52,62 @@ export function toMemberBuild(slotEntry, baseMember, db) {
   }
 }
 
+/** Compare normalized builds, but preserve untouched members exactly as they were imported or saved. */
+export function resolveTeamDraft(
+  team: any[],
+  slots: ReturnType<typeof makeSlotDraft>[],
+  db,
+  approvedIds: string[] = [],
+) {
+  const next = team.map((member, i) => {
+    const edited = toMemberBuild(slots[i], member, db)
+    const original = toMemberBuild(makeSlotDraft(member, member.id), member, db)
+    return JSON.stringify(edited) === JSON.stringify(original) ? member : edited
+  })
+  const dirtySlots = next.map((member, i) => member !== team[i])
+  const edited = next.filter((_, i) => dirtySlots[i])
+  const approved = edited.length === approvedIds.length && edited.every((member, i) => member.id === approvedIds[i])
+  return {
+    team: edited.length ? next : team,
+    dirtySlots,
+    rosterBuilds: approved ? edited : [],
+  }
+}
+
+/** Never attribute a modified build to an import just because the character is still in the roster. */
+export function matchingBuildSource(member, roster: Record<string, any>) {
+  const entry = roster[member.id]
+  return typeof entry?.source === 'string' && JSON.stringify(entry.build) === JSON.stringify(member)
+    ? entry.source.trim()
+    : ''
+}
+
+/** Only report real edits, not defaults added by opening an older saved build. */
+export function describeDraftChanges(member, edited, db, locale = getLocale()) {
+  if (member === edited) return []
+  const original = toMemberBuild(makeSlotDraft(member, member.id), member, db)
+  const changes: string[] = []
+  const label = (key: string) => translate(locale, key)
+  const change = (field: string, before, after) => {
+    if (before !== after) changes.push(`${label(field)} ${before} → ${after}`)
+  }
+  change('edit.cons', original.cons, edited.cons)
+  change('edit.level', original.level, edited.level)
+  change('edit.talents', original.talents.join('/'), edited.talents.join('/'))
+  if (original.weapon !== edited.weapon) {
+    const name = (id) => db.weapons.find((weapon) => weapon.id === id)?.name ?? id
+    change('edit.weapon', name(original.weapon), name(edited.weapon))
+  }
+  change('edit.weaponLevel', original.weaponLevel, edited.weaponLevel)
+  change('edit.refine', original.refine, edited.refine)
+  if (JSON.stringify(original.sets) !== JSON.stringify(edited.sets)) changes.push(label('edit.setBonus'))
+  const count = original.pieces.filter((piece, i) => JSON.stringify(piece) !== JSON.stringify(edited.pieces[i])).length
+  if (count) changes.push(translate(locale, 'edit.changedPieces', { count }))
+  change('edit.hpLabel', `${original.hp}%`, `${edited.hp}%`)
+  if (JSON.stringify(original.unlocks) !== JSON.stringify(edited.unlocks)) changes.push(label('edit.changedUnlocks'))
+  return changes
+}
+
 function parseStrictInt(raw: string | number): number | null {
   const s = String(raw ?? '').trim()
   if (s === '') return null
@@ -183,6 +239,7 @@ export function validateSlotDraft(slotEntry, char, equipped) {
     }
   }
 
+  const hasCharacterError = allErrors.length > 0
   const selSets = selectedSets(setState)
   const missingSet = selSets.indexOf('')
   if (missingSet >= 0) {
@@ -195,6 +252,7 @@ export function validateSlotDraft(slotEntry, char, equipped) {
 
   return {
     fields,
+    hasCharacterError,
     pieceMainErrors: piecesCheck.mainErrors,
     pieceSubErrors: piecesCheck.errors,
     firstError: allErrors[0] ?? '',

@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { ChevronDown, Cpu, PanelsTopLeft, RotateCcw, Save, SlidersHorizontal, UsersRound } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -6,8 +7,42 @@ import { Switch } from '@/components/ui/switch'
 import { localizeTier, useLocale, useT } from '@/lib/i18n'
 import { teamTierPresets } from '@shared/team/quick-build.ts'
 
+export function TeamTierPreview({
+  tier,
+  hasAloy,
+  onApply,
+  onCancel,
+}: {
+  tier: (typeof teamTierPresets)[number]
+  hasAloy?: boolean
+  onApply: () => void
+  onCancel: () => void
+}) {
+  const t = useT()
+  return (
+    <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3">
+      <div className="min-w-0 flex-1 basis-80 space-y-1 text-xs leading-relaxed" aria-live="polite">
+        <p className="font-medium text-foreground">
+          {t('party.tierPreview', { cons: tier.cons, talents: tier.talents.join('/'), rolls: tier.rolls })}
+          {hasAloy && tier.cons > 0 && ` · ${t('party.tierAloy')}`}
+        </p>
+        <p className="text-muted-foreground">{t('party.tierKeep')}</p>
+      </div>
+      <div className="ml-auto flex items-center gap-2">
+        <Button size="sm" variant="ghost" onClick={onCancel}>
+          {t('common.cancel')}
+        </Button>
+        <Button size="sm" onClick={onApply}>
+          {t('party.tierApply')}
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 export function TeamToolbar({
   engineLabel,
+  hasAloy,
   expanded,
   onToggle,
   starts,
@@ -21,6 +56,7 @@ export function TeamToolbar({
 }: {
   /** Named only while the browser runs the engine itself. */
   engineLabel?: string
+  hasAloy?: boolean
   expanded: boolean
   onToggle: () => void
   /** Which members start without energy. */
@@ -35,6 +71,13 @@ export function TeamToolbar({
 }) {
   const [locale] = useLocale()
   const t = useT()
+  const [tierId, setTierId] = useState('')
+  const tier = teamTierPresets.find((entry) => entry.id === tierId)
+  const tierTrigger = useRef<HTMLButtonElement>(null)
+  function closePreview() {
+    setTierId('')
+    tierTrigger.current?.focus()
+  }
   const emptyCount = starts.filter(Boolean).length
   const partlyEmpty = emptyCount > 0 && emptyCount < starts.length
   return (
@@ -86,21 +129,19 @@ export function TeamToolbar({
       </div>
       <div id="party-options" className="lab-team-options" hidden={!expanded}>
         {/* Team-wide standard tier preset */}
-        <div className="w-[9.6875rem] sm:w-[10.9375rem]">
-          <Select
-            value=""
-            onValueChange={(id) => {
-              if (id) onTier(id)
-            }}
-          >
-            <SelectTrigger size="sm" aria-label={t('party.tierAria')} className="text-xs">
+        <div className="max-w-full w-[15.5rem]">
+          <Select value={tierId} onValueChange={setTierId}>
+            <SelectTrigger ref={tierTrigger} size="sm" aria-label={t('party.tierAria')} className="text-xs">
               <UsersRound className="size-3.5 text-primary shrink-0" />
-              <SelectValue>{t('party.tierPlaceholder')}</SelectValue>
+              <SelectValue>{tier ? localizeTier(tier.id, tier.label, locale) : t('party.tierPlaceholder')}</SelectValue>
             </SelectTrigger>
-            <SelectContent>
-              {teamTierPresets.map((tier) => (
-                <SelectItem key={tier.id} value={tier.id}>
-                  {localizeTier(tier.id, tier.label, locale)}
+            <SelectContent className="max-w-[calc(100vw-1rem)]">
+              {teamTierPresets.map((option) => (
+                <SelectItem key={option.id} value={option.id} className="text-xs">
+                  <span className="block">{localizeTier(option.id, option.label, locale)}</span>
+                  <span className="block text-muted-foreground">
+                    {t('party.tierDetails', { talents: option.talents.join('/') })}
+                  </span>
                 </SelectItem>
               ))}
             </SelectContent>
@@ -119,6 +160,17 @@ export function TeamToolbar({
           />
           <span>{partlyEmpty ? t('party.zeroPartial', { count: emptyCount }) : t('party.zeroLabel')}</span>
         </label>
+        {tier && (
+          <TeamTierPreview
+            tier={tier}
+            hasAloy={hasAloy}
+            onApply={() => {
+              onTier(tier.id)
+              closePreview()
+            }}
+            onCancel={closePreview}
+          />
+        )}
       </div>
     </>
   )

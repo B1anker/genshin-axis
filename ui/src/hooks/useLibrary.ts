@@ -23,8 +23,9 @@ export function useLibrary(db: any) {
   }
 
   function updateRoster(next: Record<string, any>) {
-    setRoster(next)
-    persist('roster', next)
+    const saved = persist('roster', next)
+    if (saved) setRoster(next)
+    return saved
   }
 
   return {
@@ -57,7 +58,7 @@ export function useLibrary(db: any) {
         if (!id || !build) continue
         next[id] = { build: structuredClone(build), source: source || t('app.customSource'), updatedAt: now }
       }
-      updateRoster(next)
+      return updateRoster(next)
     },
     deleteBuild(id: string) {
       const { [id]: _removed, ...next } = roster

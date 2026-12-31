@@ -299,6 +299,7 @@ function Versus({ a, b, charMetaMap }: { a: CompareSnapshot; b: CompareSnapshot;
 
 export function CompareView({
   chars,
+  comparingPrevious = false,
   catalog = chars,
   baseline,
   currentSnapshot,
@@ -310,6 +311,7 @@ export function CompareView({
   fixedChart,
 }: {
   chars: any[]
+  comparingPrevious?: boolean
   /** Every known character, to show those only the other team has. */
   catalog?: any[]
   baseline: CompareSnapshot
@@ -405,7 +407,9 @@ export function CompareView({
             )}
             <div aria-live="polite" aria-atomic="true">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-sm font-medium text-muted-foreground">{t('report.teamDpsDelta')}</h2>
+                <h2 className="text-sm font-medium text-muted-foreground">
+                  {t(comparingPrevious ? 'report.previousDpsDelta' : 'report.teamDpsDelta')}
+                </h2>
                 <span
                   className={cn(
                     'mo-stamp hud-verdict border-0 text-[0.75rem] font-bold',

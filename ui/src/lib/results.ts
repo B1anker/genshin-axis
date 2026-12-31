@@ -1,5 +1,6 @@
 import { buildCompareSnapshot } from '@lib/compare.ts'
 import type { TeamState } from '@shared/team/settings.ts'
+import { conditionsOf } from '@shared/team/state.ts'
 import { getLocale, translate } from './i18n/core'
 
 // Planner changes can invalidate a cached winner even with the same Axis build.
@@ -49,6 +50,40 @@ export function comparisonPhase(reference: { state?: TeamState } | null, state: 
   if (!reference) return null
   if (reference.state && JSON.stringify(reference.state) === JSON.stringify(state)) return 'unchanged'
   return fresh ? 'ready' : 'pending'
+}
+
+/** Never suggest a DPS gain across different battle conditions or override an explicit A. */
+export function canComparePrevious(previous: TeamState | undefined, state: TeamState, pinned: boolean, fresh: boolean) {
+  return !!previous && fresh && !pinned && conditionsOf(previous) === conditionsOf(state)
+}
+
+/** Explain which result is still on screen without attributing unrelated changes to one character. */
+export function staleReason(
+  before: TeamState,
+  after: TeamState,
+  name: (id: string) => string,
+  t: (key: string, vars?: Record<string, string | number>) => string,
+) {
+  const changed = before.team.flatMap((member, i) =>
+    JSON.stringify(member) === JSON.stringify(after.team[i]) ? [] : [i],
+  )
+  if (changed.length === 1) {
+    const old = before.team[changed[0]]
+    const next = after.team[changed[0]]
+    if (old.id !== next.id) return t('cmd.staleSwap', { before: name(old.id), after: name(next.id) })
+    if (old.cons !== next.cons) return t('cmd.staleCons', { name: name(old.id), cons: old.cons })
+    return t('cmd.staleBuild', { name: name(old.id) })
+  }
+  return t(changed.length ? 'cmd.staleTeam' : 'cmd.staleSettings')
+}
+
+/** Imported empty artifact slots are zero-filled. Check the actual build so edits and undo stay accurate. */
+export function emptyArtifactSlots(team: TeamState['team']) {
+  return team.reduce(
+    (sum, member) =>
+      sum + member.pieces.filter((piece) => piece.value === 0 && piece.subs.every(([, value]) => value === 0)).length,
+    0,
+  )
 }
 
 /** The overview displays the final retest, which can use more trials than the search. */

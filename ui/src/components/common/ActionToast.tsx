@@ -54,7 +54,7 @@ export function ActionToast({
           <CheckCircle2 className="mo-pop size-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="min-w-0 flex-1 font-medium leading-snug">{toast.text}</span>
           {showUndo && (
-            <Button variant="outline" size="xs" onClick={onUndo} className="shrink-0">
+            <Button variant="outline" size="xs" onClick={onUndo} className="toast-undo shrink-0">
               <RotateCcw className="size-3" />
               {t('common.undo')}
             </Button>

@@ -43,6 +43,7 @@ import { TimelineView } from '@/components/timeline/TimelineView'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { CompareView } from './CompareView'
+import { OpeningRotation } from './OpeningRotation'
 import { abilityName } from '@shared/combat/ability-names.ts'
 import { dec, fmt } from '@shared/format.ts'
 import { gameText, localizeReaction, useLocale, useT } from '@/lib/i18n'
@@ -787,6 +788,10 @@ interface ReportProps {
   editor?: React.ReactNode
   upgrades?: React.ReactNode
   stale?: boolean
+  staleLabel?: string
+  comparingPrevious?: boolean
+  onRefresh?: () => void
+  refreshLabel?: string
   onReverify?: (() => void) | null
   reverifying?: boolean
   tab?: string
@@ -846,7 +851,21 @@ export function ReportView(props: ReportProps) {
           tabs={primaryTabs.map((key) => ({ key, label: tabLabels[key], note: t(tabNotes[key]), icon: tabIcons[key] }))}
           active={activeTab}
           chars={props.chars}
-          dps={data?.best.dps}
+          dps={props.stale ? undefined : data?.best.dps}
+          notice={
+            props.stale &&
+            activeTab !== 'compare' &&
+            activeTab !== 'upgrades' && (
+              <div className="lab-stale">
+                <span role="status">{props.staleLabel || t('cmd.staleHint')}</span>
+                {props.onRefresh && (
+                  <button type="button" onClick={props.onRefresh}>
+                    {props.refreshLabel || t('cmd.rerunSim')}
+                  </button>
+                )}
+              </div>
+            )
+          }
         >
           {data && (
             <DropdownMenu>
@@ -908,6 +927,7 @@ function ReportPanels({
   chars,
   catalog = chars,
   baseline,
+  comparingPrevious,
   currentSnapshot,
   fixedSnapshot,
   editor,
@@ -924,6 +944,8 @@ function ReportPanels({
   const [jumpReq, setJumpReq] = useState(null)
   const b = data.best
   const totalFrames = b.duration * 60
+  const searched = !data.fixedScript && b.kind !== 'fixed'
+  const searchRuns = searched && data.optimization?.retested && data.optimization.searchIterations
 
   const resolvedCurrentSnapshot = useMemo(
     () =>
@@ -953,6 +975,9 @@ function ReportPanels({
   const similar = rival && rivalDiff < (2 * Math.hypot(rival.sd, b.sd)) / Math.sqrt(b.iterations)
   const [locale] = useLocale()
   const t = useT()
+  const meanSummary = searchRuns
+    ? t('cmd.searchRuns', { count: searchRuns }) + ' · ' + t('report.retestMean', { count: b.iterations })
+    : t('report.iterSummary', { count: b.iterations })
   const comparison = rival
     ? t('report.rivalCompare', {
         name: chars.find((c) => c.id === rival.driver).name,
@@ -991,6 +1016,7 @@ function ReportPanels({
       <TabsContent value="compare" className="space-y-4">
         {baseline ? (
           <CompareView
+            comparingPrevious={comparingPrevious}
             chars={chars}
             catalog={catalog}
             baseline={baseline}
@@ -1017,6 +1043,12 @@ function ReportPanels({
       </TabsContent>
       <React.Fragment key={replay.key}>
         <TabsContent value="overview" className="space-y-3">
+          <OpeningRotation
+            chars={chars}
+            actions={data.sample?.actions ?? []}
+            totalFrames={totalFrames}
+            onJump={(frame) => jumpToTimeline(frame, 'all', 'overview')}
+          />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[44fr_56fr]">
             <Card className={cn(primaryElement, 'lab-overview-card lab-score flex flex-col px-4 py-4 sm:px-5')}>
               <span aria-hidden="true">
@@ -1058,7 +1090,11 @@ function ReportPanels({
                   </span>
                 )}
               </div>
-              {baseline ? (
+              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                <span>{meanSummary}</span>
+                {!baseline && <span>{t('report.middleHalf', { q1: fmt(b.q1), q3: fmt(b.q3) })}</span>}
+              </div>
+              {baseline && (
                 <div
                   title={t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
                   className="mt-2 flex items-center gap-2 rounded bg-muted px-2.5 py-1 text-xs text-foreground"
@@ -1067,10 +1103,6 @@ function ReportPanels({
                   <span className="min-w-0 truncate">
                     {t('report.baselineSummary', { names: baseline.names, dps: fmt(baseline.dps) })}
                   </span>
-                </div>
-              ) : (
-                <div className="mt-1.5 text-xs text-muted-foreground">
-                  {t('report.iterSummary', { count: b.iterations, q1: fmt(b.q1), q3: fmt(b.q3) })}
                 </div>
               )}
             </Card>
@@ -1148,7 +1180,9 @@ function ReportPanels({
                           )}
                         </span>
                         <div className="flex items-center gap-2.5">
-                          <span className="sr-only">{t('report.share')}</span>
+                          <span className="sr-only text-xs text-muted-foreground @max-[34rem]:not-sr-only">
+                            {t('report.share')}
+                          </span>
                           <div className="hud-meter h-2.5 flex-1">
                             <i className="lab-share-fill block h-full" style={{ ...nth(i + 2), width: share }} />
                           </div>
@@ -1187,7 +1221,7 @@ function ReportPanels({
               <p className="text-sm font-medium">
                 {t('cmd.driverMode', { name: driver.meta.name })} · {b.title}
               </p>
-              <SearchNote data={data} />
+              {searched && <SearchNote data={data} />}
               {(comparison || focus || warns.length > 0) && (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-1 text-xs text-muted-foreground">
                   {(comparison || focus) && (

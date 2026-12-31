@@ -53,11 +53,12 @@ interface ReportBarProps {
   active: string
   chars: any[]
   dps?: number
+  notice?: React.ReactNode
   children?: React.ReactNode
 }
 
 /** The tab bar. It stays at the top of the window while reading and then also shows which team this is. */
-export function ReportBar({ tabs, active, chars, dps, children }: ReportBarProps) {
+export function ReportBar({ tabs, active, chars, dps, children, notice }: ReportBarProps) {
   const t = useT()
   const bar = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -137,6 +138,7 @@ export function ReportBar({ tabs, active, chars, dps, children }: ReportBarProps
           )}
           {children}
         </div>
+        {notice}
       </div>
     </>
   )

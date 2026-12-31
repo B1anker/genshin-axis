@@ -1,0 +1,43 @@
+.lab-progress-stage summary {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  list-style: none;
+  cursor: pointer;
+}
+.lab-progress-stage summary::-webkit-details-marker { display: none; }
+.lab-progress-stage summary svg { width: 1rem; height: 1rem; flex: none; }
+.lab-progress-stage[open] summary svg { rotate: 180deg; }
+.lab-progress-stage p { color: var(--stage-ink); font-size: 0.75rem; }
+
+/* Keep counts in normal flow, even when a long translated label wraps below the DPS. */
+.lab-console.is-running .lab-step {
+  position: static;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.75rem;
+  height: auto;
+  min-height: 2.25rem;
+  font-size: 0.8125rem;
+  white-space: normal;
+}
+.lab-step .lab-overall { color: var(--stage-ink); }
+.lab-progress-caption, .lab-progress-pending {
+  color: var(--stage-ink-soft);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.lab-progress-caption { position: absolute; top: calc(50% - 3.75rem); }
+.lab-progress-pending { font-size: 1rem; }
+@media (min-width: 1181px) {
+  .is-covered .lab-step .lab-overall { display: none; }
+}
+@media (max-width: 1180px) {
+  .lab-console.is-running .lab-step { min-height: 0; margin-top: 0.25rem; }
+}
+@media (max-width: 760px) {
+  .lab-progress-caption { top: calc(50% - 2.625rem); font-size: 0.75rem; }
+}
+@container (max-width: 22rem) {
+  .lab-now .lab-headline:has(+ button) { font-size: 1.125rem; }
+}

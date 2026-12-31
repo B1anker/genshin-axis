@@ -1402,7 +1402,7 @@ test('CalculatorHeader splits validation into its own menu and keeps mobile nav 
   )
   assert.match(headerHtml, /aria-label="核验"[\s\S]*>核验<\/span>/)
   assert.match(headerHtml, /class="lab-nav-mobile"[^>]*aria-label="菜单"[\s\S]*>菜单<\/span>/)
-  assert.doesNotMatch(headerHtml, /保存队伍|导入配装/)
+  assert.doesNotMatch(headerHtml, /保存队伍/)
 
   const toolbarHtml = renderToStaticMarkup(
     createElement(TeamToolbar, {
@@ -1502,7 +1502,9 @@ test('SearchTheatre can be dismissed while running and uncovered runs keep TeamC
       onShowProgress() {},
     }),
   )
-  assert.match(uncoveredConsole, /49% · 10 \/ 20 · 3\.2s/)
+  assert.match(uncoveredConsole, /整体 49%/)
+  assert.match(uncoveredConsole, /本轮已尝试 10 \/ 20 套/)
+  assert.match(uncoveredConsole, /3\.2s/)
   assert.match(uncoveredConsole, /class="lab-show-progress"[^>]*>[\s\S]*?展开进度<\/button>/)
 
   const uncoveredCards = renderToStaticMarkup(

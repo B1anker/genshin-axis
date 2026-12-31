@@ -10,10 +10,17 @@ import { usePanels } from '@/hooks/usePanels'
 import { useSimulation } from '@/hooks/useSimulation'
 import { useToast } from '@/hooks/useToast'
 import { commit, redo, startHistory, undo } from '@/lib/history'
+import { assembleParty, withParty } from '@/lib/party-picker'
 import { gameText, localizeCatalog, localizePreset, localizeTier, useDocumentTitle, useLocale, useT } from '@/lib/i18n'
 import '@/lib/locales/compare'
 import '@/lib/locales/dialogs'
-import { comparisonPhase, makeBaselineSnapshot } from '@/lib/results'
+import {
+  canComparePrevious,
+  comparisonPhase,
+  emptyArtifactSlots,
+  makeBaselineSnapshot,
+  staleReason,
+} from '@/lib/results'
 import { historyShortcut } from '@/lib/shortcuts'
 import { readLocal } from '@/lib/storage'
 import { cn } from '@/lib/utils'
@@ -23,7 +30,7 @@ import { initial, presets, startFlags, type TeamState } from '@shared/team/setti
 import { conditionsOf, moveMember, presetNameOf, recordingName, replaceMember } from '@shared/team/state.ts'
 import { CalculatorHeader } from './CalculatorHeader'
 import { CharacterEditDialog } from './CharacterEditDialog'
-import { CommandBar } from './CommandBar'
+import { CommandBar, MobileRun } from './CommandBar'
 import { CompareBar } from './CompareBar'
 import { ImportDialog } from './ImportDialog'
 import { PanelDetailDialog } from './PanelDetailDialog'
@@ -91,6 +98,12 @@ export function CalculatorApp(props: CalculatorProps) {
   const members = useMemo(() => membersOf(state), [state, membersOf])
   const partyLabel = members.map((c) => c.name).join(' / ')
   const presetName = useMemo(() => presetNameOf(state, recording), [state, recording])
+  const example = useMemo(
+    () =>
+      presetName === recordingName ||
+      (!!presetName && JSON.stringify(state.team) === JSON.stringify(initial(db, presetName).team)),
+    [state.team, presetName, db],
+  )
   const conditionsKey = useMemo(() => conditionsOf(state), [state])
   const starts = startFlags(state)
 
@@ -98,13 +111,14 @@ export function CalculatorApp(props: CalculatorProps) {
   const [panelsExpanded, setPanelsExpanded] = useState(false)
   const [reportTab, setReportTab] = useState('overview')
   const reportRef = useRef<HTMLDivElement>(null)
+  const runRef = useRef<HTMLButtonElement>(null)
   const [saveOpen, setSaveOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [importOpen, setImportOpen] = useState(false)
   const [importTab, setImportTab] = useState('import')
-  const [swapSlot, setSwapSlot] = useState<number | null>(null)
+  const [swapSlot, setSwapSlot] = useState<number | 'team' | null>(null)
   const [editSlot, setEditSlot] = useState<number | null>(null)
   const [panelSlot, setPanelSlot] = useState<number | null>(null)
   const [upgradeSlot, setUpgradeSlot] = useState<number | null>(null)
@@ -121,8 +135,10 @@ export function CalculatorApp(props: CalculatorProps) {
     onLoad: wasm ? 'wait' : state.deep && !videoTeam ? 'outdated' : 'run',
   })
   const curtain = useCurtain(simulation)
-  const { result, resultState, isStale } = simulation
+  const { result, resultState, isStale, previous } = simulation
   const freshResult = isStale ? null : result
+  const staleLabel = isStale ? staleReason(resultState, state, (id) => findChar(id).name, t) : ''
+  const missingSlots = emptyArtifactSlots(state.team)
 
   /** Every change of team goes through here, so all of them are stored. */
   function show(
@@ -130,14 +146,13 @@ export function CalculatorApp(props: CalculatorProps) {
     andRun: boolean,
     message: string,
     action: 'undo' | 'redo',
-    baselineOverride?: typeof baseline,
+    original = retainReference(),
   ) {
     setTeams(next)
     if (library.persist('current', next.present)) forgetSharedExample()
     let cancelled = false
-    const original = baselineOverride ?? retainReference()
     if (andRun) runTeam(next.present, original)
-    else cancelled = simulation.invalidate(next.present)
+    else cancelled = simulation.invalidate(next.present, !original)
     const text = [message, cancelled && t('app.cancelled')].filter(Boolean).join(' · ')
     if (text) toast.show(text, action)
   }
@@ -145,23 +160,25 @@ export function CalculatorApp(props: CalculatorProps) {
     // Archives, baselines and stored builds can come from another version or an edited file.
     if (!isTeamState(next, db)) {
       toast.show(t('toast.unreadableTeam'))
-      return
+      return false
     }
     // Nothing to undo, and the result on screen still holds.
     if (JSON.stringify(next) === JSON.stringify(state)) {
       if (andRun) runTeam(state)
       else if (message) toast.show(message)
-      return
+      return true
     }
     show(commit(teams, next), andRun, message, 'undo')
+    return true
   }
   function handleUndo() {
     if (!teams.past.length) return
-    show(undo(teams), false, t('app.undone'), 'redo')
+    // Navigating history is not an edit to B. Keep a preview unpinned and allow a matching run to return.
+    show(undo(teams), false, t('app.undone'), 'redo', baseline)
   }
   function handleRedo() {
     if (!teams.future.length) return
-    show(redo(teams), false, t('app.redone'), 'undo')
+    show(redo(teams), false, t('app.redone'), 'undo', baseline)
   }
 
   // Global Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z keyboard shortcuts
@@ -195,22 +212,36 @@ export function CalculatorApp(props: CalculatorProps) {
     change({ ...state, team: applyTeamTier(state.team, id, db) }, false, t('toast.appliedTier', { label }))
   }
 
-  /** Even after edits, the last run can still serve as A with its own settings and builds. */
-  const currentSnapshot = useMemo(() => {
-    if (!result) return null
-    const party = simulation.members.map((c) => c.name).join(' / ')
-    return makeBaselineSnapshot(result, simulation.members, party, conditionsOf(resultState), findChar, {
-      state: resultState,
-      db,
-      verified: Boolean(result.verified || result.optimization?.retested),
-      fixedScript: Boolean(result.fixedScript),
-    })
-  }, [result, simulation.members, resultState, findChar, db])
+  /** Each run keeps its own party, builds and settings even after further edits. */
+  const snapshotOf = useCallback(
+    (result, members, state: TeamState) => {
+      if (!result) return null
+      const party = members.map((c) => c.name).join(' / ')
+      return makeBaselineSnapshot(result, members, party, conditionsOf(state), findChar, {
+        state,
+        db,
+        verified: Boolean(result.verified || result.optimization?.retested),
+        fixedScript: Boolean(result.fixedScript),
+      })
+    },
+    [findChar, db],
+  )
+  const currentSnapshot = useMemo(
+    () => snapshotOf(result, simulation.members, resultState),
+    [result, simulation.members, resultState, snapshotOf],
+  )
+
+  // A preview lasts only while viewing the comparison. A deliberate pin always wins.
+  const suggestion = useMemo(() => {
+    if (!canComparePrevious(previous?.state, state, !!baseline, !!freshResult)) return null
+    return snapshotOf(previous.result, previous.members, previous.state)
+  }, [previous, state, baseline, freshResult, snapshotOf])
+  const activeBaseline = baseline ?? (reportTab === 'compare' ? suggestion : null)
 
   /** Same-rotation snapshot paired against the active baseline when `result.fixed` matches it. */
   const fixedSnapshot = useMemo(() => {
-    if (!freshResult?.fixed || !baseline?.script) return null
-    if (result.fixed.baselineScript !== baseline.script.trim()) return null
+    if (!freshResult?.fixed || !activeBaseline?.script) return null
+    if (result.fixed.baselineScript !== activeBaseline.script.trim()) return null
     const party = simulation.members.map((c) => c.name).join(' / ')
     return makeBaselineSnapshot(result, simulation.members, party, conditionsOf(resultState), findChar, {
       state: resultState,
@@ -219,10 +250,10 @@ export function CalculatorApp(props: CalculatorProps) {
       verified: true,
       fixedScript: true,
     })
-  }, [result, baseline, simulation.members, resultState, findChar, freshResult, db])
+  }, [result, activeBaseline, simulation.members, resultState, findChar, freshResult, db])
 
-  const reference = baseline ?? (reportTab === 'compare' ? currentSnapshot : null)
-  const phase = useMemo(() => comparisonPhase(reference, state, !!freshResult), [reference, state, freshResult])
+  const reference = activeBaseline ?? (reportTab === 'compare' ? currentSnapshot : null)
+  const phase = isStale && reference ? 'pending' : comparisonPhase(reference, state, !!freshResult)
   const busy = simulation.status === 'running' || simulation.retesting
   const builds = useMemo(() => buildSummariesFromState(state.team, members, db), [state.team, members, db])
   const changes = useMemo(() => (reference?.builds ? diffBuilds(reference.builds, builds) : []), [reference, builds])
@@ -263,6 +294,7 @@ export function CalculatorApp(props: CalculatorProps) {
   }
 
   function unpinBaseline() {
+    simulation.dismissComparison()
     if (baseline) {
       updateBaseline(null)
       toast.show(t('toast.unpinnedBaseline'))
@@ -276,24 +308,24 @@ export function CalculatorApp(props: CalculatorProps) {
   function swapWithBaseline() {
     const nextBase = currentSnapshot
     updateBaseline(nextBase)
-    show(commit(teams, structuredClone(baseline.state)), true, t('compare.toastSwapped'), 'undo', nextBase)
+    show(commit(teams, structuredClone(activeBaseline.state)), true, t('compare.toastSwapped'), 'undo', nextBase)
   }
   async function compareWithSameScript() {
     if (!(await simulation.runScriptOf(retainReference(), state, t('compare.fixedCompare')))) return
     if (wasm) panels.request()
   }
   async function retestBoth() {
-    const before = await simulation.retest(baseline)
+    const before = await simulation.retest(activeBaseline)
     if (!before) return
-    const pinned = membersOf(baseline.state)
+    const pinned = membersOf(activeBaseline.state)
     updateBaseline(
-      makeBaselineSnapshot(before, pinned, pinned.map((c) => c.name).join(' / '), baseline.conditions, findChar, {
-        team: baseline.state.team,
+      makeBaselineSnapshot(before, pinned, pinned.map((c) => c.name).join(' / '), activeBaseline.conditions, findChar, {
+        team: activeBaseline.state.team,
         db,
-        state: baseline.state,
-        label: baseline.names,
+        state: activeBaseline.state,
+        label: activeBaseline.names,
         verified: true,
-        fixedScript: baseline.fixedScript,
+        fixedScript: activeBaseline.fixedScript,
       }),
     )
     toast.show(t('compare.toastReverified'))
@@ -309,19 +341,27 @@ export function CalculatorApp(props: CalculatorProps) {
     toast.show(t('toast.savedArchive', { name }))
   }
 
+  function openImport(tab: 'import' | 'roster') {
+    setImportTab(tab)
+    setImportOpen(true)
+  }
+
+  function runFromBelow() {
+    runTeam(state)
+    glideTo(0)
+  }
+
   return (
     <TooltipProvider>
       <div className="lab-page">
         <CalculatorHeader
-          presetName={presetName}
+          presetName={example ? presetName : ''}
           element={members[0].element}
           runtime={runtime}
           wasm={wasm}
           onPreset={loadPreset}
-          onImport={(tab) => {
-            setImportTab(tab)
-            setImportOpen(true)
-          }}
+          onCompose={() => setSwapSlot('team')}
+          onImport={openImport}
           onArchive={() => setArchiveOpen(true)}
           onHelp={() => setHelpOpen(true)}
         />
@@ -358,6 +398,14 @@ export function CalculatorApp(props: CalculatorProps) {
               simulation={simulation}
               leadElement={members[0].element}
               phase={phase}
+              runRef={runRef}
+              example={example}
+              staleLabel={staleLabel}
+              previousDps={suggestion?.dps}
+              onCompare={() => openReport('compare')}
+              onSwap={setSwapSlot}
+              missingSlots={missingSlots}
+              onImport={() => openImport('import')}
               baselineDps={phase === 'ready' && reportTab !== 'compare' ? reference.dps : undefined}
               onEndComparison={unpinBaseline}
               findChar={findChar}
@@ -377,8 +425,17 @@ export function CalculatorApp(props: CalculatorProps) {
               onDismiss={curtain.dismiss}
             />
           </div>
+          {!busy && (!result || isStale) && phase !== 'unchanged' && (
+            <MobileRun
+              runRef={runRef}
+              label={t(phase ? 'compare.reoptCompare' : isStale ? 'cmd.rerunSim' : 'cmd.startSim')}
+              onRun={runFromBelow}
+              onUndo={teams.past.length ? handleUndo : undefined}
+            />
+          )}
           <section className="lab-details" aria-labelledby="party-title">
             <TeamToolbar
+              hasAloy={state.team.some((m) => m.id === 'aloy')}
               expanded={teamOptionsOpen}
               onToggle={() => setTeamOptionsOpen(!teamOptionsOpen)}
               engineLabel={wasm ? (runtime.wasm.split ? t('party.wasmSplit') : t('party.wasm')) : ''}
@@ -452,11 +509,18 @@ export function CalculatorApp(props: CalculatorProps) {
                 chars={simulation.members}
                 catalog={db.characters}
                 stale={isStale}
-                baseline={phase === 'ready' ? baseline : null}
+                staleLabel={staleLabel}
+                onRefresh={busy ? undefined : runFromBelow}
+                refreshLabel={t(phase ? 'compare.reoptCompare' : 'cmd.rerunSim')}
+                baseline={phase === 'ready' ? activeBaseline : null}
+                comparingPrevious={!!suggestion}
                 currentSnapshot={currentSnapshot}
                 fixedSnapshot={fixedSnapshot}
                 onReverify={
-                  baseline?.script && baseline.state && freshResult?.best.script && simulation.status !== 'running'
+                  activeBaseline?.script &&
+                  activeBaseline.state &&
+                  freshResult?.best.script &&
+                  simulation.status !== 'running'
                     ? retestBoth
                     : null
                 }
@@ -472,7 +536,7 @@ export function CalculatorApp(props: CalculatorProps) {
                       busy={busy}
                       onEdit={setEditSlot}
                       onSwap={setSwapSlot}
-                      onSwapAB={baseline?.state && freshResult ? swapWithBaseline : null}
+                      onSwapAB={activeBaseline?.state && freshResult ? swapWithBaseline : null}
                       onRun={() => runTeam(state)}
                       onUnpin={unpinBaseline}
                       onLoad={reference.state ? loadBaseline : null}
@@ -575,17 +639,15 @@ export function CalculatorApp(props: CalculatorProps) {
           team={state.team}
           roster={library.roster}
           onSaveRoster={(entries) => {
-            library.saveBuilds(entries)
-            toast.show(t('toast.savedRoster', { count: entries.length }))
+            const saved = library.saveBuilds(entries)
+            toast.show(saved ? t('toast.savedRoster', { count: entries.length }) : t('app.storageUnavailable'))
+            return saved
           }}
           onDeleteRosterChar={library.deleteBuild}
           onClearRoster={library.clearRoster}
-          onApplyToTeam={(team, opts) => {
-            const next = { ...state, team, driver: '' }
-            if (opts?.duration) next.duration = opts.duration
-            if (opts?.empty != null) Object.assign(next, { empty: opts.empty, emptyById: {} })
-            if (opts?.enemyLevel) next.enemy = { ...state.enemy, level: opts.enemyLevel }
-            change(next, true, t('toast.importedTeam'))
+          onApplyToTeam={(team, opts, rosterSaved) => {
+            const next = withParty(state, team, opts)
+            change(next, true, t(rosterSaved ? 'toast.importedTeam' : 'toast.rosterFailed'))
           }}
           onAssignSlot={(slot, build) => {
             const name = findChar(build.id)?.name ?? build.id
@@ -609,10 +671,19 @@ export function CalculatorApp(props: CalculatorProps) {
           open={swapSlot !== null}
           onOpenChange={(isOpen) => !isOpen && setSwapSlot(null)}
           team={state.team}
-          slotIndex={swapSlot ?? 0}
+          slotIndex={typeof swapSlot === 'number' ? swapSlot : 0}
+          composing={swapSlot === 'team'}
+          onCompose={() => setSwapSlot('team')}
+          onPickTeam={(ids, preferRoster, andRun) => {
+            const next = assembleParty(state, ids, db, preferRoster ? library.roster : {})
+            if (!next || !change(next, andRun, t('compose.applied'))) return
+            setSwapSlot(null)
+            if (andRun) glideTo(0)
+          }}
           db={shownDb}
           roster={library.roster}
           onPick={(build) => {
+            if (typeof swapSlot !== 'number') return
             const swapped = build.id !== state.team[swapSlot].id
             const label = { slot: swapSlot + 1, name: findChar(build.id)?.name ?? '' }
             change(replaceMember(state, swapSlot, build), false, swapped ? t('app.replacedSlot', label) : '')
@@ -624,16 +695,24 @@ export function CalculatorApp(props: CalculatorProps) {
           open={editSlot !== null}
           onOpenChange={(isOpen) => !isOpen && setEditSlot(null)}
           initialSlot={editSlot ?? 0}
+          roster={library.roster}
+          example={example}
           loadPanel={client.panel}
           state={state}
           db={shownDb}
-          onApplyTeam={(team, andRun) => {
-            // Auto-save edited characters to local roster for future swaps
-            const edited = team
-              .filter((b, i) => JSON.stringify(b) !== JSON.stringify(state.team[i]))
-              .map((build) => ({ id: build.id, build, source: t('app.customBuildSource') }))
-            if (edited.length) library.saveBuilds(edited)
-            change({ ...state, team }, andRun, t('toast.updatedBuild'))
+          onApplyTeam={(team, andRun, rosterBuilds) => {
+            if (!change({ ...state, team }, andRun, t('toast.updatedBuild')) || !rosterBuilds.length) return
+            const saved = library.saveBuilds(
+              rosterBuilds.map((build) => ({
+                id: build.id,
+                build,
+                source: t('app.customBuildSource'),
+              })),
+            )
+            toast.show(
+              saved ? t('toast.rosterUpdated', { count: rosterBuilds.length }) : t('toast.rosterFailed'),
+              'undo',
+            )
           }}
         />
 

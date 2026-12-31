@@ -4,6 +4,7 @@ import { freshSeedAvoiding } from '@lib/simulation/seed.ts'
 import type { EngineClient } from '@/engine/client'
 import { isLastSimCompatible, simulationVersion } from '@/lib/results'
 import { readSession, writeSession } from '@/lib/storage'
+import type { TeamState } from '@shared/team/settings.ts'
 
 type Status = 'idle' | 'running' | 'dirty' | 'error'
 
@@ -21,6 +22,26 @@ interface Options {
 }
 
 const retestIterations = 160
+
+interface RunResult {
+  result: any
+  members: any[]
+  stateKey: string
+  state: TeamState
+}
+
+/** Only successful runs enter this pair. Repeating B shouldn't displace A. */
+export function rememberRun(current: RunResult | null, previous: RunResult | null, next: RunResult, buildId: string) {
+  const candidate = current?.stateKey === next.stateKey ? previous : current
+  const compatible =
+    candidate &&
+    buildId &&
+    candidate.result.buildId === buildId &&
+    next.result.buildId === buildId &&
+    candidate.result.engineId === 'axis' &&
+    next.result.engineId === 'axis'
+  return { pack: next, previous: compatible ? candidate : null }
+}
 
 /** Whether a result was computed for exactly this team and these settings. */
 export const isResultOf = (pack: { stateKey: string } | null, state: any) =>
@@ -88,7 +109,11 @@ export function buildPairedRetestRequests(baseline: CompareSnapshot, currentStat
 
 export function useSimulation(options: Options) {
   const { client, state, baseline = null, membersOf, buildId, startLabel, onLoad } = options
-  const [pack, setPack] = useState<{ result: any; members: any[]; stateKey: string; state: any } | null>(null)
+  const [{ pack, previous }, setRuns] = useState<{ pack: RunResult | null; previous: RunResult | null }>({
+    pack: null,
+    previous: null,
+  })
+  const [comparisonDismissed, setComparisonDismissed] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const [autoRun, setAutoRun] = useState(false)
   const [error, setError] = useState('')
@@ -124,7 +149,9 @@ export function useSimulation(options: Options) {
   /** Keep B in sync with the saved baseline after a fixed run or paired retest, including on reload. */
   function show(result: any, target: any, restored = false) {
     const targetKey = JSON.stringify(target)
-    setPack({ result, state: target, members: membersOf(target), stateKey: targetKey })
+    const next = { result, state: target, members: membersOf(target), stateKey: targetKey }
+    if (targetKey !== pack?.stateKey) setComparisonDismissed(false)
+    setRuns((runs) => rememberRun(runs.pack, runs.previous, next, buildId))
     setStatus('idle')
     setError('')
     setProgress(null)
@@ -241,6 +268,8 @@ export function useSimulation(options: Options) {
   }, [])
 
   return {
+    previous: comparisonDismissed ? null : previous,
+    dismissComparison: () => setComparisonDismissed(true),
     result: pack?.result ?? null,
     resultState: pack?.state ?? null,
     members: pack?.members ?? membersOf(state),
@@ -258,10 +287,11 @@ export function useSimulation(options: Options) {
      * date unless it is the result of that very team. Returns whether a
      * running task was cancelled.
      */
-    invalidate(next: any) {
+    invalidate(next: any, restorePrevious = false) {
       const cancelled = !!current.current
       abort()
-      setStatus(isResultOf(pack, next) ? 'idle' : 'dirty')
+      if (restorePrevious && isResultOf(previous, next)) show(previous.result, next)
+      else setStatus(isResultOf(pack, next) ? 'idle' : 'dirty')
       setError('')
       return cancelled
     },

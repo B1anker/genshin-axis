@@ -12,7 +12,9 @@ import {
   Moon,
   Settings,
   Sun,
+  Upload,
   UserRound,
+  UsersRound,
 } from 'lucide-react'
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import {
@@ -38,6 +40,7 @@ import { useTheme } from '@/lib/theme'
 import { presets } from '@shared/team/settings.ts'
 import { recordingName } from '@shared/team/state.ts'
 import { ElementIcon } from './PartyArt'
+import '@/styles/import.css'
 
 const custom = '__custom__'
 
@@ -86,6 +89,7 @@ export function CalculatorHeader({
   runtime,
   wasm,
   onPreset,
+  onCompose,
   onImport,
   onArchive,
   onHelp,
@@ -96,6 +100,7 @@ export function CalculatorHeader({
   runtime: any
   wasm: boolean
   onPreset: (name: string) => void
+  onCompose?: () => void
   onImport: (tab: 'import' | 'roster') => void
   onArchive: () => void
   onHelp: () => void
@@ -161,8 +166,14 @@ export function CalculatorHeader({
             if (name !== custom) onPreset(name)
           }}
         >
-          <SelectTrigger size="sm" aria-label={t('nav.presetAria')} className="lab-preset">
+          <SelectTrigger
+            size="sm"
+            aria-label={t('nav.presetAria')}
+            title={presetName ? localizePreset(presetName, locale) : t('nav.customTeam')}
+            className="lab-preset"
+          >
             <ElementIcon element={element} />
+            {presetName && <small>{t('nav.example')}</small>}
             <SelectValue data-slot="select-value" placeholder={t('nav.customTeam')} />
           </SelectTrigger>
           <SelectContent className="max-h-80">
@@ -187,6 +198,30 @@ export function CalculatorHeader({
           </SelectContent>
         </Select>
         <nav aria-label={t('nav.toolsAria')}>
+          {onCompose && (
+            <button
+              type="button"
+              className="lab-nav-compose"
+              aria-label={t('compose.title')}
+              title={t('compose.title')}
+              onClick={onCompose}
+            >
+              <UsersRound />
+              <span>{t('compose.title')}</span>
+              <span className="lab-import-short">{t('compose.short')}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="lab-nav-import"
+            aria-label={t('nav.importBuild')}
+            title={t('nav.importBuild')}
+            onClick={() => onImport('import')}
+          >
+            <Upload />
+            <span>{t('nav.importBuild')}</span>
+            <span className="lab-import-short">{t('nav.importShort')}</span>
+          </button>
           <button
             type="button"
             className="lab-nav-desktop"
@@ -224,7 +259,7 @@ export function CalculatorHeader({
               {renderValidationItems()}
             </DropdownMenuContent>
           </DropdownMenu>
-          <LanguageSwitcher variant="nav" />
+          <LanguageSwitcher variant="nav" className="lab-nav-language" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
