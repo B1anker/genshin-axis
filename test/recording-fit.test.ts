@@ -352,3 +352,147 @@ test('零命冰神录像前 26 秒：逐击来源与人工标注一致', async (
   }
   assert.ok(same >= seen.length - 3, `${same} / ${seen.length}`)
 }, 60000)
+
+describe('第一阶段时间轴重建回归保护', () => {
+  test('共算反应按贡献者可达暴击组合计差，且大幅偏差不抢占普攻', () => {
+    const shared = simHit(330, 37287, {
+      id: 'zibai',
+      element: 'geo',
+      ability: 'lunarcrystallize',
+      shared: true,
+      crit: undefined,
+      calc: {},
+      contributors: [
+        { mult: 0.6, damage: 30000, cr: 0.8, cd: 2.0, crit: false },
+        { mult: 0.3, damage: 25000, cr: 0.8, cd: 1.5, crit: false },
+      ],
+    })
+    // All-crit combo: (0.6 * 90000 + 0.3 * 62500) / (0.6 * 30000 + 0.3 * 25000) * 37287 ≈ 106304
+    const high = damageGap(106304, shared)
+    assert.ok(high !== null && high.gap < 0.01 && high.crit === null)
+    // A 6,500 normal attack must not be stolen by a 37k-106k shared reaction hit.
+    const { pairs } = align(
+      [
+        { time: 5.5, id: 'zibai', element: 'geo', damage: 6500 },
+        { time: 5.55, id: 'zibai', element: 'geo', damage: 106304 },
+      ],
+      [shared],
+    )
+    const matched = pairs.find((p) => p.sim === 0)
+    assert.equal(matched?.log, 1)
+  })
+
+  test('长视野守卫拦截会破坏后续召唤物的误判重击', async () => {
+    // Charge hits once locally at t=4.2s, but disables off-field summons from t=6s..18s (Furina Arkhe flip).
+    const stanceSim: Simulate = async (text) => {
+      const hasCharge = /furina charge;/.test(text)
+      const hits: SimHit[] = []
+      const actions: { frame: number; id: string; action: string }[] = []
+      for (const line of text.split('\n')) {
+        const frame = +(/wait\((\d+)/.exec(line)?.[1] ?? 0)
+        if (/furina skill/.test(line)) {
+          actions.push({ frame, id: 'furina', action: 'skill' })
+          if (!hasCharge) {
+            for (let t = 6; t <= 18; t += 2) {
+              hits.push(simHit(t * 60, 10000, { id: 'furina', element: 'hydro', ability: 'Salon', tag: 4 }))
+            }
+          }
+        } else if (/furina charge/.test(line)) {
+          actions.push({ frame, id: 'furina', action: 'charge' })
+          hits.push(simHit(frame + 20, 7098, { id: 'furina', element: 'hydro', ability: 'Charge', tag: 2 }))
+        }
+      }
+      return { hits: hits.sort((a, b) => a.frame - b.frame), actions }
+    }
+    const log: LogHit[] = [
+      { time: 4.5, id: 'furina', element: 'hydro', damage: 7098 }, // noisy duplicate bubble
+      ...[6, 8, 10, 12, 14, 16, 18].map((time) => ({ time, id: 'furina', element: 'hydro', damage: 10000 })),
+    ]
+    const res = await fit(
+      log,
+      [stretch('furina', 3.5, 5.0), stretch('skirk', 5.0, 20.0)],
+      [cast('E', 'furina', 3.8, 1)],
+      0,
+      20,
+      stanceSim,
+    )
+    assert.equal(
+      res.steps.some((s) => s.kind === 'attack' && s.id === 'furina' && s.charge),
+      false,
+    )
+  })
+
+  test('延迟生效的长按战技在扩展窗口内被正确识别', async () => {
+    // Hold E at t=0.5s deals no damage until Burst at t=7.5s, where Hold doubles Burst damage.
+    const delayedHoldSim: Simulate = async (text) => {
+      const held = /skirk skill\[hold=1\]/.test(text)
+      const hits: SimHit[] = []
+      const actions: { frame: number; id: string; action: string }[] = []
+      for (const line of text.split('\n')) {
+        const frame = +(/wait\((\d+)/.exec(line)?.[1] ?? 0)
+        if (/skirk skill/.test(line)) actions.push({ frame, id: 'skirk', action: held ? 'hold' : 'skill' })
+        else if (/skirk burst/.test(line)) {
+          actions.push({ frame, id: 'skirk', action: 'burst' })
+          hits.push(
+            simHit(frame + 60, held ? 200000 : 100000, {
+              id: 'skirk',
+              element: 'cryo',
+              ability: 'Havoc',
+              tag: 5,
+              calc: { cr: 1, cd: 2 },
+              crit: true,
+            }),
+          )
+        }
+      }
+      return { hits, actions }
+    }
+    const res = await fit(
+      [{ time: 8.5, id: 'skirk', element: 'cryo', damage: 200000 }],
+      [stretch('skirk', 0, 10)],
+      [cast('E', 'skirk', 0.5, 1), cast('Q', 'skirk', 7.5, null)],
+      0,
+      10,
+      delayedHoldSim,
+    )
+    const skillStep = res.steps.find((s) => s.kind === 'E' && s.id === 'skirk')
+    assert.equal(skillStep?.kind === 'E' && skillStep.hold, true)
+  })
+
+  test('OBS 物理按键直接注入重击与冲刺，并阻止无按键时的假重击', async () => {
+    const res = await fit(
+      [logHit(2.45, 300), logHit(2.57, 300), logHit(4.2, 300), logHit(4.32, 300)],
+      [stretch('odette', 0, 6)],
+      [],
+      0,
+      6,
+      toy,
+      undefined,
+      [],
+      {
+        inputs: [
+          { kind: 'charge', id: 'odette', pts: 2.0, duration: 0.5 },
+          { kind: 'dash', id: 'odette', pts: 2.8, duration: 0.12 },
+        ],
+      },
+    )
+    const rec = script(res.steps, 'odette')
+    assert.match(rec, /wait\(120 - f\(\)\); .*odette charge;/)
+    assert.match(rec, /wait\(168 - f\(\)\); .*odette dash;/)
+    // No physical charge near t=4.2s -> no hallucinated second charge
+    assert.equal((rec.match(/odette charge;/g) ?? []).length, 1)
+  })
+
+  test('loadTeam 支持覆盖目标数量与全元素抗性', () => {
+    const baseCfg =
+      'options swap_delay=6 duration=30;\n' +
+      'target lvl=110 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 pos=0,0 radius=0.75;\n' +
+      ['danica', 'odette', 'anastasya', 'vodyanitsa'].map((id) => id + ' char lvl=90/90;').join('\n') +
+      '\nactive danica;\n'
+    const pick = loadTeam(baseCfg, 110, { enemyCount: 2, enemyRes: 50 })
+    const { base } = pick([{ id: 'danica', name: '达妮卡' }])
+    assert.equal((base.match(/^target /gm) ?? []).length, 2)
+    assert.match(base, /anemo=0\.5/)
+    assert.match(base, /pyro=0\.5/)
+  })
+})

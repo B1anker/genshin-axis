@@ -68,6 +68,8 @@ async function main() {
       team: { type: 'string' },
       out: { type: 'string' },
       'enemy-level': { type: 'string', default: '110' },
+      'enemy-count': { type: 'string', default: '1' },
+      'enemy-res': { type: 'string' },
       'min-conf': { type: 'string', default: '0.42' },
       stride: { type: 'string' },
       conf: { type: 'string', default: '0.35' },
@@ -100,16 +102,27 @@ async function main() {
   }
 
   const enemyLevel = Number(values['enemy-level'])
+  const enemyCount = Number(values['enemy-count'])
+  const enemyRes = values['enemy-res'] !== undefined ? Number(values['enemy-res'].replace(/%$/, '')) : undefined
   const minConf = Number(values['min-conf'])
   const hudMode = values['hud-mode']
   if (!Number.isFinite(enemyLevel) || enemyLevel <= 0) throw Error('--enemy-level 需要正数')
+  if (!Number.isInteger(enemyCount) || enemyCount < 1 || enemyCount > 3) throw Error('--enemy-count 仅支持 1 到 3')
+  if (enemyRes !== undefined && (!Number.isFinite(enemyRes) || enemyRes < -100 || enemyRes > 300)) {
+    throw Error('--enemy-res 需要在 -100 到 300（百分比）之间')
+  }
   if (!Number.isFinite(minConf) || minConf < 0 || minConf > 1) throw Error('--min-conf 需要在 0 到 1 之间')
   if (!['auto', 'obs', 'nn', 'rules'].includes(hudMode)) {
     throw Error('--hud-mode 仅支持 auto、obs、nn 或 rules')
   }
 
   const known = knownNames(values.name)
-  const replay = values.team ? engine(values.team, enemyLevel) : null
+  const replay = values.team
+    ? engine(values.team, enemyLevel, {
+        enemyCount: enemyCount > 1 ? enemyCount : undefined,
+        enemyRes,
+      })
+    : null
 
   const clipStem = basename(input, extname(input))
   const outDir = resolve(values.out ?? join(engineDir(), 'recordings', `${clipStem}-combat`))
@@ -159,8 +172,12 @@ async function main() {
   const getHud = (from = -Infinity, to = Infinity) =>
     vision.hud_nn ? readNeuralHud(vision.hud_nn, known, from, to) : readHud(vision.hud, known, from, to)
   const fullHud = getHud()
+  const hudLayout = typeof vision.hud_nn?.meta?.layout === 'string' ? vision.hud_nn.meta.layout : undefined
+  if (hudLayout === 'non-pc') {
+    console.warn('警告：未检测到 PC 键鼠 HUD 按键框（可能为手机触屏或手柄界面），当前 HUD 模型仅支持 PC 键鼠布局。')
+  }
   if (!fullHud.stretches.length) {
-    throw Error('未从右侧队伍栏识别出站场信息。目前仅支持 16:9 键鼠四人界面')
+    throw Error('未从右侧队伍栏识别出站场信息。目前仅支持 PC 键鼠四人界面（16:9 / 16:10 / 21:9 或窗口化录像）')
   }
 
   const { start, end, duration } = detectCombatWindow(floatsAll, fullHud.casts)
@@ -290,6 +307,7 @@ async function main() {
     end,
     duration,
     hudMode: resolvedHudMode,
+    hudLayout,
     party,
     stretches: field.stretches,
     casts: finalCasts,

@@ -103,7 +103,7 @@ bun start
 
 有带「近期出伤顺序」战报的打桩录像时，用 `bun run read:log 录像.mp4` 读出每一击的时间、角色和伤害，并与画面上每名角色的累计伤害核对，同时列出每名角色的站场时间和战技、爆发的施放时间。加上 `--team 配装文件`（计算器导出的 `axis-team.txt`，或全角色的面板文本）还能推算每次普攻和重击，以及每一击来自哪个技能。首次使用前运行 `bun run setup:ocr` 一键安装 Python 依赖，见[安装、选项和限制](docs/recording-log.md)。
 
-没有左侧木桩战报的普通 16:9 键鼠实战/深渊录像，可用 `bun run read:combat 录像.mp4 --team 配装文件` 直接识别画面飘字与 HUD 施放（默认自动启用 OBS 9 键悬浮窗融合或 HUD v3 时空模型，`obs` 模式会将 60fps 普重击、冲刺与跳跃物理按键直接作为 `fit.ts` 动作先验；权重托管于 Hugging Face 并在 `setup:ocr` / 首次运行时自动下载校验，也可用 `--hud-mode rules` 回退旧规则）并回放核对 Rust 引擎，或用 `bun run eval:timeline` 评测动作时间轴还原准确率，详见[无战报实战识别与核验](docs/recording-combat.md)。分析完成后可在[实战核验报告](http://127.0.0.1:4371/combat.html)页面可视化查看全队核验率、各角色实测/Rust 偏差、多轨交互时间轴、误差直方图与逐击明细，并可加载本地录像点击跳帧核对。
+没有左侧木桩战报的普通 PC 键鼠实战/深渊录像（自动锚定 16:9、16:10、21:9 及窗口化 HUD 布局，并支持 `--enemy-count` / `--enemy-res` 覆盖多目标与 Boss 抗性），可用 `bun run read:combat 录像.mp4 --team 配装文件` 直接识别画面飘字与 HUD 施放（默认自动启用 OBS 9 键悬浮窗融合或 HUD v3 时空模型，`obs` 模式会将 60fps 普重击、冲刺与跳跃物理按键直接作为 `fit.ts` 动作先验；权重托管于 Hugging Face 并在 `setup:ocr` / 首次运行时自动下载校验，也可用 `--hud-mode rules` 回退旧规则）并回放核对 Rust 引擎，或用 `bun run eval:timeline` 评测动作时间轴还原准确率，详见[无战报实战识别与核验](docs/recording-combat.md)。分析完成后可在[实战核验报告](http://127.0.0.1:4371/combat.html)页面可视化查看全队核验率、各角色实测/Rust 偏差、多轨交互时间轴、误差直方图与逐击明细，并可加载本地录像点击跳帧核对。
 
 实战报告会逐次判断枫原万叶施放 E 后是否接了下落攻击。下落风伤和染色附加伤显示在万叶一行，扩散显示在「剧变反应」一行。同帧的两笔火伤可以分别点选。时间按飘字首次被识别的帧记录，可能早于截图中的停帧。旧报告可用原来的 `vision.json` 和配装[重新核验](docs/recording-combat.md#使用)。
 

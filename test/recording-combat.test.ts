@@ -5,11 +5,13 @@ import {
   attributeFloatingHits,
   deduplicateFragments,
   detectCombatWindow,
+  detectResistanceShiftHint,
   formatCombatReport,
   formatObsKeysTsv,
   inferSkillPlunges,
   readNeuralHud,
   rescueCrossActorMatches,
+  resolveObservedInputs,
   type FloatingHit,
   type NeuralHudPayload,
 } from '../scripts/recording/combat.ts'
@@ -940,6 +942,7 @@ describe('recording-combat helpers', () => {
       end: 11.0,
       duration: 9.0,
       hudMode: 'obs',
+      hudLayout: 'non-pc',
       party: [{ id: 'mavuika', name: '玛薇卡' }],
       stretches: [{ slot: 2, name: '玛薇卡', id: 'mavuika', frame: 120, pts: 2.0, end: 11.0 }],
       casts: [],
@@ -951,5 +954,71 @@ describe('recording-combat helpers', () => {
       charName: new Map([['mavuika', '玛薇卡']]),
     })
     expect(md).toContain('HUD 动作**（模式 `obs`）')
+    expect(md).toContain('未检测到 PC 键鼠 HUD 按键框')
+  })
+
+  test('attributeFloatingHits forwards physical OBS charges into base replay and matches shared reactions via contributors', async () => {
+    let seenScript = ''
+    const simulate: Simulate = async (s) => {
+      seenScript = s
+      return {
+        hits: [
+          {
+            frame: 180,
+            id: 'zibai',
+            element: 'geo',
+            damage: 37287,
+            ability: 'lunarcrystallize',
+            shared: true,
+            contributors: [
+              { mult: 0.6, damage: 30000, cr: 0.8, cd: 2.0, crit: false },
+              { mult: 0.3, damage: 25000, cr: 0.8, cd: 1.5, crit: false },
+            ],
+          },
+        ],
+        actions: [],
+      }
+    }
+    const stretches: Stretch[] = [{ slot: 2, name: '兹白', id: 'zibai', frame: 60, pts: 1.0, end: 8.0 }]
+    const resolved = resolveObservedInputs(
+      [{ kind: 'charge', key: 'LMB', slot: 2, frame: 120, pts: 2.0, duration: 0.5 }],
+      stretches,
+      [null, '兹白', null, null],
+      new Map([['兹白', 'zibai']]),
+      1.0,
+      8.0,
+    )
+    expect(resolved).toEqual([{ kind: 'charge', id: 'zibai', pts: 2.0, duration: 0.5, frame: 120 }])
+
+    const { matchedBase, log } = await attributeFloatingHits(
+      [mkFloat({ tid: 1, damage: 106304, first_frame: 240, first_pts: 4.0, element_est: 'geo', style_est: 'lunar' })],
+      stretches,
+      [],
+      1.0,
+      7.0,
+      simulate,
+      new Map([['zibai', 'geo']]),
+      { observedInputs: resolved },
+    )
+    expect(seenScript).toContain('zibai charge;')
+    expect(matchedBase).toBe(1)
+    expect(log[0]).toMatchObject({ id: 'zibai', element: 'geo', damage: 106304 })
+  })
+
+  test('detectResistanceShiftHint surfaces Boss shield/stun resistance clusters without false alarms', () => {
+    const mkDmg = (ratio: number): Explained => ({
+      skill: 'Skill',
+      source: null,
+      crit: null,
+      status: 'damage',
+      ratio,
+    })
+    expect(detectResistanceShiftHint([mkDmg(0.555), mkDmg(0.555), mkDmg(0.555)])).toBeNull()
+    const hint = detectResistanceShiftHint([
+      ...Array.from({ length: 7 }, () => mkDmg(0.555)),
+      ...Array.from({ length: 8 }, () => mkDmg(1.333)),
+    ])
+    expect(hint).toContain('--enemy-res -40')
+    expect(hint).toContain('--enemy-res 50')
   })
 })
