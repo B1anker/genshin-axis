@@ -41,6 +41,20 @@ export type Simulate = (script: string, seconds: number) => Promise<Replay>
 
 export type ObservedCast = Cast & { hold?: boolean; plunge?: boolean }
 
+export interface ObservedInput {
+  kind: 'attack' | 'charge' | 'dash' | 'jump'
+  id: string
+  pts: number
+  duration: number
+  frame?: number
+}
+
+export interface FitOptions {
+  inputs?: ObservedInput[]
+  needsNormal?: ReadonlySet<string>
+  trustCastHold?: boolean
+}
+
 export type Step =
   | { kind: 'swap'; frame: number; id: string }
   | {
@@ -54,19 +68,75 @@ export type Step =
       tried?: boolean
     } // cast: index in the observed casts, tried: a tap only the replay confirms
   | { kind: 'Q'; frame: number; id: string; cast?: number }
-  | { kind: 'attack'; frame: number; id: string; hit: number; cut?: number; charge?: boolean } // placed for this log hit, stopped after `cut` contacts
+  | {
+      kind: 'attack'
+      frame: number
+      id: string
+      hit: number
+      cut?: number
+      charge?: boolean
+      holdFrames?: number
+      releaseFrame?: number
+      needsNormal?: boolean
+      input?: boolean
+    } // placed for a log hit or physical LMB input, stopped after `cut` contacts
+  | { kind: 'dash'; frame: number; id: string; chargeCancel?: boolean; input?: boolean }
+  | { kind: 'jump'; frame: number; id: string; input?: boolean }
 
-const order = { swap: 0, E: 1, Q: 1, attack: 2 }
+const order = { swap: 0, E: 1, Q: 1, dash: 2, jump: 2, attack: 3 }
 // A cast the engine thinks is still locked waits this long, then is left out.
 // Without a limit one wrong cooldown would push every later action back.
 const patience = 30
+// Physical LMB/RMB/SPACE inputs mashed deep inside a cutscene or animation lock
+// expire after ~0.25s instead of queueing indefinitely and delaying later swaps.
+const inputSlack = 15
+
+function renderInputStep(s: Extract<Step, { kind: 'attack' | 'dash' | 'jump' }>, at: number): string {
+  const wait = `wait(${at} - f()); `
+  const live = `if .${s.id}.onfield > 0 && f() <= ${at + inputSlack}`
+  if (s.kind === 'dash') {
+    const param = s.chargeCancel ? '[charge_cancel=1]' : ''
+    return `${wait}${live} && .${s.id}.dash.ready { ${s.id} dash${param}; }`
+  }
+  if (s.kind === 'jump') {
+    return `${wait}${live} && .${s.id}.jump.ready { ${s.id} jump; }`
+  }
+  const plungeCond =
+    s.id === 'xiao' ? '(.airborne > 0 || (.xiao.status.xiaoburst > 0 && .state == 8))' : '.airborne > 0'
+  if (!s.charge) {
+    const cut = s.cut ? `[cut=${s.cut}]` : ''
+    return `${wait}${live} { if ${plungeCond} { ${s.id} high_plunge; } else { ${s.id} attack${cut}; } }`
+  }
+  let body: string
+  if (s.id === 'mavuika' && (s.holdFrames ?? 0) >= 55 && (s.releaseFrame ?? 0) > at + 30) {
+    body = `if .mavuika.nightsoul.state > 0 { while .mavuika.onfield > 0 && .mavuika.nightsoul.state > 0 && f() < ${s.releaseFrame} && .mavuika.charge.ready { mavuika charge; } } else if .mavuika.charge.ready { mavuika charge; }`
+  } else if (s.id === 'sandrone' && (s.holdFrames ?? 0) > 0) {
+    body = `if .sandrone.charge.ready { sandrone charge[frames=${s.holdFrames}]; }`
+  } else if (s.id === 'skirk') {
+    body = `if .skirk.status.seven-phase-flash == 0 && .skirk.normal == 1 { skirk attack; } if .skirk.charge.ready { skirk charge; }`
+  } else if (s.needsNormal) {
+    body = `if .${s.id}.normal == 1 { ${s.id} attack; } if .${s.id}.charge.ready { ${s.id} charge; }`
+  } else {
+    body = `if .${s.id}.charge.ready { ${s.id} charge; }`
+  }
+  return `${wait}${live} { if ${plungeCond} { ${s.id} high_plunge; } else { ${body} } }`
+}
 
 export function script(steps: Step[], first: string) {
   const lines = [`active ${first};`]
   for (const s of [...steps].sort((a, b) => a.frame - b.frame || order[a.kind] - order[b.kind])) {
     const at = Math.max(0, s.frame)
+    if ((s.kind === 'attack' || s.kind === 'dash' || s.kind === 'jump') && s.input) {
+      lines.push(renderInputStep(s, at))
+      continue
+    }
     const wait = `wait(${at} - f()); `
     if (s.kind === 'swap') lines.push(`${wait}${s.id} swap;`)
+    else if (s.kind === 'dash')
+      lines.push(`${wait}if .${s.id}.dash.ready { ${s.id} dash${s.chargeCancel ? '[charge_cancel=1]' : ''}; }`)
+    else if (s.kind === 'jump') lines.push(`${wait}if .${s.id}.jump.ready { ${s.id} jump; }`)
+    else if (s.kind === 'attack' && s.charge && s.needsNormal)
+      lines.push(`${wait}if .${s.id}.normal == 1 { ${s.id} attack; } if .${s.id}.charge.ready { ${s.id} charge; }`)
     else if (s.kind === 'attack')
       lines.push(`${wait}${s.id} ${s.charge ? 'charge' : 'attack'}${s.cut ? `[cut=${s.cut}]` : ''};`)
     else {
@@ -165,6 +235,7 @@ export interface Fit {
   sources: (Source | null)[] // what caused each replayed hit, attacks aside
   dropped: Step[] // observed casts the engine never ran
   runs: number
+  inputDriven?: boolean
 }
 
 const at60 = (seconds: number) => Math.round(seconds * 60)
@@ -184,6 +255,95 @@ export function observedSteps(stretches: Stretch[], casts: ObservedCast[], start
   ]
 }
 
+/**
+ * Convert 60fps physical OBS LMB/RMB/SPACE keypresses into engine-guarded Step priors,
+ * respecting stretch boundaries, E->plunge mid-air clicks, and pre-swap windup limits.
+ */
+export function inputSteps(
+  stretches: Stretch[],
+  casts: ObservedCast[],
+  inputs: ObservedInput[],
+  start: number,
+  duration: number,
+  needsNormal?: ReadonlySet<string>,
+): Step[] {
+  if (!inputs.length || !stretches.length) return []
+  const endPts = start + duration
+  const observedCasts = casts.filter((c) => c.status === 'observed')
+  const swapPts = stretches.slice(1).map((s) => s.pts)
+
+  const consumedBySkillPlunge = (inp: ObservedInput) =>
+    (inp.kind === 'attack' || inp.kind === 'charge') &&
+    observedCasts.some((c) => {
+      if (!c.plunge || c.action !== 'E' || c.id !== inp.id) return false
+      const landing = c.pts + (c.hold ? 99 : 60) / 60
+      return inp.pts >= c.pts && inp.pts <= landing - 0.2
+    })
+
+  const overlapsCastPress = (inp: ObservedInput) =>
+    (inp.kind === 'attack' || inp.kind === 'charge') &&
+    observedCasts.some((c) => c.id === inp.id && inp.pts >= c.pts - 0.05 && inp.pts <= c.pts + 0.08)
+
+  const sorted = [...inputs]
+    .filter((inp) => Boolean(inp.id) && inp.pts >= start - 0.05 && inp.pts <= endPts + 0.05)
+    .sort((a, b) => a.pts - b.pts)
+
+  const out: Step[] = []
+  for (let i = 0; i < sorted.length; i++) {
+    const inp = sorted[i]
+    if (consumedBySkillPlunge(inp) || overlapsCastPress(inp)) continue
+    const stretch =
+      stretches.find((s) => s.id === inp.id && inp.pts >= s.pts - 0.08 && inp.pts <= s.end + 0.05) ??
+      stretches.find((s) => inp.pts >= s.pts && inp.pts < s.end)
+    if (!stretch || stretch.id !== inp.id) continue
+
+    // An attack started < 0.10s before an observed swap cannot reach hitmark before the swap.
+    const nextSwap = swapPts.find((sp) => sp > stretch.pts + 0.05 && sp >= inp.pts)
+    if ((inp.kind === 'attack' || inp.kind === 'charge') && nextSwap !== undefined && nextSwap - inp.pts < 0.1) {
+      continue
+    }
+
+    const minFrame = stretch === stretches[0] ? 0 : at60(stretch.pts - start)
+    const frame = Math.max(minFrame, at60(inp.pts - start))
+
+    if (inp.kind === 'dash') {
+      const next = sorted[i + 1]
+      const chargeCancel =
+        inp.id === 'mavuika' &&
+        Boolean(next) &&
+        next.id === inp.id &&
+        next.kind === 'charge' &&
+        next.pts - inp.pts <= 0.36
+      out.push({ kind: 'dash', frame, id: inp.id, chargeCancel, input: true })
+    } else if (inp.kind === 'jump') {
+      out.push({ kind: 'jump', frame, id: inp.id, input: true })
+    } else if (inp.kind === 'charge') {
+      const holdFrames = Math.max(18, at60(inp.duration))
+      const nextActionPts = Math.min(
+        stretch.end,
+        nextSwap ?? Infinity,
+        observedCasts.find((c) => c.pts > inp.pts + 0.05)?.pts ?? Infinity,
+        sorted[i + 1]?.pts ?? Infinity,
+      )
+      const releaseFrame = Math.min(frame + holdFrames, Math.max(frame, at60(nextActionPts - start) - 2))
+      out.push({
+        kind: 'attack',
+        frame,
+        id: inp.id,
+        hit: -1,
+        charge: true,
+        holdFrames,
+        releaseFrame,
+        needsNormal: Boolean(needsNormal?.has(inp.id)),
+        input: true,
+      })
+    } else {
+      out.push({ kind: 'attack', frame, id: inp.id, hit: -1, charge: false, input: true })
+    }
+  }
+  return out
+}
+
 export async function fit(
   log: LogHit[],
   stretches: Stretch[],
@@ -193,9 +353,13 @@ export async function fit(
   simulate: Simulate,
   progress: (seconds: number) => void = () => {},
   taps: Tap[] = [],
+  options: FitOptions = {},
 ): Promise<Fit> {
   const first = stretches[0].id
   const observed = observedSteps(stretches, casts, start)
+  const priorInputs = options.inputs?.length
+    ? inputSteps(stretches, casts, options.inputs, start, duration, options.needsNormal)
+    : []
   // E pressed again during a skill shows no cooldown of its own. These are the
   // moments at which that may have happened.
   const maybe: Extract<Step, { kind: 'E' }>[] = [
@@ -210,7 +374,7 @@ export async function fit(
     cast: c.cast,
     tried: true,
   }))
-  let steps = observed
+  let steps: Step[] = [...observed, ...priorInputs]
   let runs = 0
   const run = async (list: Step[], until: number) => {
     runs++
@@ -225,6 +389,21 @@ export async function fit(
   // A trial the engine refuses, such as a hold for someone without one, is a bad
   // guess and not a reason to stop.
   const attempt = (list: Step[], until: number) => run(list, until).catch((): null => null)
+
+  // Ensure physical input priors never crash on kit-specific queue rules (e.g. catalyst CA after N4).
+  if (priorInputs.length && !(await attempt(steps, duration))) {
+    let safe: Step[] = [...observed]
+    for (const inp of priorInputs) {
+      const candidate = [...safe, inp]
+      if (await attempt(candidate, duration)) {
+        safe = candidate
+      } else if (inp.kind === 'attack' && inp.charge && !inp.needsNormal) {
+        const withNormal = [...safe, { ...inp, needsNormal: true }]
+        if (await attempt(withNormal, duration)) safe = withNormal
+      }
+    }
+    steps = safe
+  }
   // Members keep hitting for a moment after they leave, with arrows in flight.
   const onField = (h: LogHit) =>
     stretches.some((s) => s.id === h.id && s.pts - start <= h.time && h.time <= s.end - start + 0.5)
@@ -237,41 +416,191 @@ export async function fit(
     const before = await run(base, reach)
     const known = new Set(before.hits.map((h) => h.frame + h.id + h.ability))
     const field = stretches.findLast((s) => s.id === target.id && s.pts - start <= target.time)
+    const stretchFloor = at60(field.pts - start) + 1
     const floor = Math.max(
-      at60(field.pts - start) + 1,
-      ...base.filter((s) => s.frame < at60(target.time)).map((s) => (s.kind === 'attack' ? s.frame + 1 : 0)),
+      stretchFloor,
+      ...base
+        .filter((s) => s.frame < at60(target.time))
+        .map((s) => (s.kind === 'attack' || s.kind === 'dash' ? s.frame + 1 : 0)),
     )
-    let frame = Math.max(floor, at60(target.time) - 12)
-    let best: { list: Step[]; cost: number; after: Awaited<ReturnType<typeof run>> } | undefined
+
+    const pickContact = (hits: SimHit[], afterFrame: number, isCharge: boolean): SimHit | undefined => {
+      const fresh = hits.filter(
+        (h) => h.id === target.id && h.frame > afterFrame && !known.has(h.frame + h.id + h.ability),
+      )
+      const firstNew = fresh[0]
+      if (!isCharge) return firstNew
+      const chargeHit = fresh.find((h) => h.tag === 2)
+      if (chargeHit && firstNew && firstNew !== chargeHit) {
+        return (damageGap(target.damage, firstNew)?.gap ?? Infinity) <= 0.22 ? firstNew : chargeHit
+      }
+      return chargeHit ?? firstNew
+    }
+
+    let useNeedsNormal = Boolean(charge && options.needsNormal?.has(target.id))
+    let frame = Math.max(floor, at60(target.time) - (useNeedsNormal ? 22 : 12))
+    let best: { list: Step[]; cost: number; after: Awaited<ReturnType<typeof run>>; contactFrame?: number } | undefined
     for (let tries = 0; tries < 3; tries++) {
-      const list: Step[] = [...base, { kind: 'attack', frame, id: target.id, hit, charge }]
-      const after = await attempt(list, reach)
+      let list: Step[] = [
+        ...base,
+        { kind: 'attack', frame, id: target.id, hit, charge, ...(useNeedsNormal ? { needsNormal: true } : {}) },
+      ]
+      let after = await attempt(list, reach)
+      if (!after && charge && !useNeedsNormal) {
+        useNeedsNormal = true
+        list = [...base, { kind: 'attack', frame, id: target.id, hit, charge: true, needsNormal: true }]
+        after = await attempt(list, reach)
+      }
       if (!after) break
       const cost = score(after)
-      if (!best || cost < best.cost) best = { list, cost, after }
-      const contact = after.hits.find(
-        (h) => h.id === target.id && h.frame > frame && !known.has(h.frame + h.id + h.ability),
-      )
+      const contact = pickContact(after.hits, frame, charge)
+      if (!best || cost < best.cost) best = { list, cost, after, contactFrame: contact?.frame }
       if (!contact) break
       const shift = at60(target.time) - contact.frame
       const next = Math.max(floor, frame + shift)
       if (next === frame) break
       frame = next
     }
+
+    // Dash-cancel discovery: if a preceding swing's recovery locked the character and pushed
+    // this contact late (e.g. Hu Tao N1CD or Mavuika dash-cancelled bike CA), test inserting a dash.
+    const prevSwing = !options.inputs?.length
+      ? (base.findLast(
+          (s) => s.kind === 'attack' && s.id === target.id && s.frame >= stretchFloor && s.frame < at60(target.time),
+        ) as Extract<Step, { kind: 'attack' }> | undefined)
+      : undefined
+    const noInterveningCast =
+      prevSwing &&
+      !base.some(
+        (s) =>
+          (s.kind === 'E' || s.kind === 'Q' || s.kind === 'swap' || s.kind === 'dash') &&
+          s.frame > prevSwing.frame &&
+          s.frame < at60(target.time),
+      )
+
+    if (
+      prevSwing &&
+      prevSwing.charge &&
+      noInterveningCast &&
+      (!best ||
+        (best.contactFrame !== undefined && best.contactFrame > at60(target.time) + 6) ||
+        (target.id === 'mavuika' && charge && at60(target.time) - prevSwing.frame <= 96))
+    ) {
+      const prevLanded =
+        before.hits.findLast((h) => h.id === target.id && h.frame > prevSwing.frame && h.frame < at60(target.time))
+          ?.frame ?? prevSwing.frame + 16
+      const dashFrame = Math.max(prevSwing.frame + 6, prevLanded + 1)
+      if (dashFrame + 4 < at60(target.time)) {
+        const dashStep: Step = {
+          kind: 'dash',
+          frame: dashFrame,
+          id: target.id,
+          ...(target.id === 'mavuika' && charge ? { chargeCancel: true } : {}),
+        }
+        let swingFrame = Math.max(dashFrame + 6, at60(target.time) - (useNeedsNormal ? 22 : 12))
+        for (let tries = 0; tries < 2; tries++) {
+          const list: Step[] = [
+            ...base,
+            dashStep,
+            {
+              kind: 'attack',
+              frame: swingFrame,
+              id: target.id,
+              hit,
+              charge,
+              ...(useNeedsNormal ? { needsNormal: true } : {}),
+            },
+          ]
+          const after = await attempt(list, reach)
+          if (!after) break
+          const cost = score(after)
+          const contact = pickContact(after.hits, swingFrame, charge)
+          if (!best || cost < best.cost - 0.05) {
+            best = { list, cost, after, contactFrame: contact?.frame }
+          }
+          if (!contact) break
+          const next = Math.max(dashFrame + 2, swingFrame + (at60(target.time) - contact.frame))
+          if (next === swingFrame) break
+          swingFrame = next
+        }
+      }
+    }
+
+    // Occluded combo-gap bridging: if 1 intermediate normal swing's floating number was missed
+    // in video, there is a >=0.73s silent gap after `prevSwing`'s last contact and a single attack
+    // lands on `target` with the wrong combo-step multiplier (`singleGap > 0.085`).
+    if (!charge && !options.inputs?.length && prevSwing && !prevSwing.charge && noInterveningCast) {
+      const prevLanded =
+        before.hits.findLast((h) => h.id === target.id && h.frame > prevSwing.frame && h.frame < at60(target.time))
+          ?.frame ?? prevSwing.frame + 12
+      const targetFrame = at60(target.time)
+      const silentGap = targetFrame - prevLanded
+      const singlePair = best?.after.pairs.find((p) => p.log === hit && p.sim !== null)
+      const singleGap = singlePair?.gap ?? Infinity
+      if (silentGap >= 44 && silentGap <= 105 && singleGap > 0.085) {
+        const targetPress = best ? (best.list.at(-1) as Extract<Step, { kind: 'attack' }>).frame : frame
+        const midFrame = Math.max(prevLanded + 2, Math.round((prevLanded + targetPress) / 2) - 4)
+        let endFrame = Math.max(midFrame + 14, targetPress)
+        for (let tries = 0; tries < 2; tries++) {
+          const midStep: Step = { kind: 'attack', frame: midFrame, id: target.id, hit: -1, charge: false }
+          const endStep: Step = { kind: 'attack', frame: endFrame, id: target.id, hit, charge: false }
+          const list: Step[] = [...base, midStep, endStep]
+          const after = await attempt(list, reach)
+          if (!after) break
+          const fresh = after.hits.filter(
+            (h) => h.id === target.id && h.frame > midFrame && !known.has(h.frame + h.id + h.ability),
+          )
+          const midHits = fresh.filter((h) => (h.sourceFrame ?? h.frame) < endFrame)
+          const endHits = fresh.filter((h) => (h.sourceFrame ?? h.frame) >= endFrame)
+          const endContact = endHits[0]
+          const midInsideGap =
+            midHits.length > 0 && midHits.every((h) => h.frame > prevLanded + 3 && h.frame < targetFrame - 6)
+          const cost = score(after)
+          const bridgePair = after.pairs.find((p) => p.log === hit && p.sim !== null)
+          const bridgeSim = bridgePair?.sim != null ? after.hits[bridgePair.sim] : undefined
+          const bridgeGap = bridgePair?.gap ?? Infinity
+          if (
+            midInsideGap &&
+            endContact &&
+            Math.abs(endContact.frame - targetFrame) <= 6 &&
+            bridgeSim &&
+            (bridgeSim.sourceFrame ?? bridgeSim.frame) >= endFrame &&
+            bridgeGap <= 0.03 &&
+            cost <= (best?.cost ?? Infinity) + skip - 0.04
+          ) {
+            best = {
+              list,
+              cost: Math.min(cost, (best?.cost ?? cost) - 0.06),
+              after,
+              contactFrame: endContact.frame,
+            }
+          }
+          if (!endContact) break
+          const next = Math.max(midFrame + 12, endFrame + (targetFrame - endContact.frame))
+          if (next === endFrame) break
+          endFrame = next
+        }
+      }
+    }
+
     if (!best) return null
     // Contacts the log does not have: the attack was cut short by what came next.
-    const placed = best.list.at(-1) as Extract<Step, { kind: 'attack' }>
-    const contacts = best.after.pairs.filter((p) => {
-      const h = best.after.hits[p.sim]
-      return h?.id === target.id && h.frame > placed.frame && !known.has(h.frame + h.id + h.ability)
-    })
-    const landed = contacts.filter((p) => p.log !== null).length
-    if (!charge && landed && landed < contacts.length)
-      for (let cut = 1; cut < contacts.length; cut++) {
-        const list = [...base, { ...placed, cut }]
-        const after = await attempt(list, reach)
-        if (after && score(after) < best.cost - 0.1) best = { list, cost: score(after), after }
+    const placed = best.list.at(-1)
+    if (placed?.kind === 'attack' && !charge) {
+      const contacts = best.after.pairs.filter((p) => {
+        const h = best.after.hits[p.sim]
+        return h?.id === target.id && h.frame > placed.frame && !known.has(h.frame + h.id + h.ability)
+      })
+      const landed = contacts.filter((p) => p.log !== null).length
+      if (landed && landed < contacts.length) {
+        const prefix = best.list.slice(0, -1)
+        for (let cut = 1; cut < contacts.length; cut++) {
+          const list: Step[] = [...prefix, { ...placed, cut }]
+          const after = await attempt(list, reach)
+          if (after && score(after) < best.cost - 0.1) best = { list, cost: score(after), after }
+        }
       }
+    }
     return best.cost > score(before) - 0.1 ? null : best
   }
 
@@ -336,23 +665,53 @@ export async function fit(
     }
   }
 
+  const castExecuted = (r: Awaited<ReturnType<typeof attempt>>, cast: Extract<Step, { kind: 'E' }>) =>
+    Boolean(
+      r?.replay.actions.some(
+        (a) =>
+          a.id === cast.id &&
+          /^(skill|hold|unseal)/.test(a.action) &&
+          a.frame >= cast.frame - 1 &&
+          a.frame <= cast.frame + patience + 30,
+      ),
+    )
+
   // Tap or hold can not be seen. Take the one that explains the next hits better,
-  // once per member and icon.
+  // while never choosing a variant that fails to execute the observed cast.
   const holds = new Map<string, boolean>()
   for (const cast of observed.filter((s) => s.kind === 'E').sort((a, b) => a.frame - b.frame)) {
     if (cast.kind !== 'E') continue
     await fill(cast.frame / 60)
     // The observed landing window already distinguishes the tap and hold variants.
     if (cast.plunge) continue
-    const key = cast.id + '/' + cast.icon
     const withHold = (hold: boolean) => steps.map((s) => (s === cast ? { ...cast, hold } : s))
-    if (!holds.has(key)) {
-      const reach = cast.frame / 60 + 4
-      const [tap, hold] = await Promise.all([attempt(withHold(false), reach), attempt(withHold(true), reach)])
-      const own = (r: typeof tap) => (r ? (r.costs.get(cast.id) ?? 0) : Infinity)
-      holds.set(key, own(hold) < own(tap) - 0.1)
+    if (options.trustCastHold) {
+      if (cast.hold && !castExecuted(await attempt(withHold(true), cast.frame / 60 + 4), cast)) {
+        steps = withHold(false)
+      }
+      continue
     }
-    steps = withHold(holds.get(key))
+    const reach = cast.frame / 60 + 4
+    const key = cast.id + '/' + cast.icon
+    if (holds.has(key)) {
+      const cached = holds.get(key)!
+      if (castExecuted(await attempt(withHold(cached), reach), cast)) {
+        steps = withHold(cached)
+        continue
+      }
+    }
+    const [tap, hold] = await Promise.all([attempt(withHold(false), reach), attempt(withHold(true), reach)])
+    const tapOk = castExecuted(tap, cast)
+    const holdOk = castExecuted(hold, cast)
+    let pickHold: boolean
+    if (tapOk && !holdOk) pickHold = false
+    else if (holdOk && !tapOk) pickHold = true
+    else {
+      const own = (r: typeof tap) => (r ? (r.costs.get(cast.id) ?? 0) : Infinity)
+      pickHold = own(hold) < own(tap) - 0.1
+    }
+    holds.set(key, pickHold)
+    steps = withHold(pickHold)
   }
   await fill(duration)
   let last = await run(steps, duration)
@@ -380,7 +739,7 @@ export async function fit(
       )
     ).hits
   const sources = await trace(steps, replay.actions, hits, without)
-  return { steps, replay: { ...replay, hits }, pairs, sources, dropped, runs }
+  return { steps, replay: { ...replay, hits }, pairs, sources, dropped, runs, inputDriven: priorInputs.length > 0 }
 }
 
 // Summons keep hitting for many seconds, also past the next press, so the last
@@ -444,21 +803,32 @@ export interface Explained {
   ratio: number | null // logged damage over the nearest tier
 }
 
-const swings = new Set(['attack', 'charge'])
-export function explain(log: LogHit[], { steps, replay, pairs, sources }: Fit) {
+const swings = new Set(['attack', 'charge', 'final'])
+const plunges = new Set(['high_plunge', 'low_plunge'])
+export function explain(log: LogHit[], { steps, replay, pairs, sources, inputDriven }: Fit) {
   const hits: Explained[] = log.map(() => ({ skill: null, source: null, crit: null, status: 'unmatched', ratio: null }))
-  const own = (h: SimHit) => {
+  const own = (h: SimHit, simIdx: number) => {
     const action = replay.actions.findLast((a) => a.id === h.id && a.frame <= (h.sourceFrame ?? h.frame))
-    return swings.has(action?.action) && (h.tag === 1 || h.tag === 2 || h.sourceFrame === action.frame) ? action : null
+    if (!action) return null
+    if (swings.has(action.action) && (h.tag === 1 || h.tag === 2 || h.sourceFrame === action.frame)) return action
+    if (plunges.has(action.action) && !sources[simIdx] && (h.tag === 3 || h.sourceFrame === action.frame)) return action
+    return null
   }
   const attacks = new Map<SimAction, Attack>()
   for (const a of replay.actions)
-    if (swings.has(a.action))
-      attacks.set(a, { frame: a.frame, id: a.id, name: '', charged: a.action === 'charge', hits: [], extra: 0 })
+    if (swings.has(a.action) || plunges.has(a.action))
+      attacks.set(a, {
+        frame: a.frame,
+        id: a.id,
+        name: '',
+        charged: a.action === 'charge' || a.action === 'final',
+        hits: [],
+        extra: 0,
+      })
   for (const p of pairs) {
     if (p.sim === null) continue
     const h = replay.hits[p.sim]
-    const attack = attacks.get(own(h))
+    const attack = attacks.get(own(h, p.sim))
     if (attack) {
       // "Normal 1 (Stellar-Conduct)" is the same swing as "Normal 1".
       const name = englishAbilityName(h.id, h.ability.replace(/ \([^()]*\)$/, ''))
@@ -477,9 +847,10 @@ export function explain(log: LogHit[], { steps, replay, pairs, sources }: Fit) {
       ratio: damageGap(log[p.log].damage, h)?.ratio ?? null,
     }
   }
-  // An attack that never touched anything has no evidence behind it.
+  // An inferred attack without logged hits has no evidence; a physical input attack
+  // confirmed by an engine contact stays in the reconstructed timeline even when OCR missed its float.
   const placed = [...attacks.values()]
-    .filter((a) => a.hits.length)
+    .filter((a) => a.hits.length > 0 || (Boolean(inputDriven) && a.extra > 0))
     .map((a) => ({ ...a, hits: a.hits.sort((x, y) => x - y) }))
   const entries = replay.actions
     .filter((a) => a.variant?.endsWith('_entry'))

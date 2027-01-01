@@ -29,11 +29,14 @@ import {
   formatCombatReport,
   formatObsKeysTsv,
   inferSkillPlunges,
+  needsNormalChargeIds,
   readNeuralHud,
   rescueCrossActorMatches,
+  resolveObservedInputs,
+  splitGluedFloatingHits,
   type VisionPayload,
 } from './recording/combat.ts'
-import { attacksTsv, explain, fit, script, skillsTsv } from './recording/fit.ts'
+import { attacksTsv, explain, fit, observedSteps, script, skillsTsv } from './recording/fit.ts'
 import { type Cast, castsTsv, fieldTsv, readHud } from './recording/hud.ts'
 import { ensureCombatModels, requiredModelsForCombat } from './recording/models.ts'
 import { resolveRecordingPython } from './recording/python.ts'
@@ -44,6 +47,7 @@ const CHAR_NAME = new Map<string, string>(catalog.characters.map((c) => [c.id, c
 const CATALYST_IDS = new Set<string>(
   catalog.characters.filter((c) => c.weaponType.toLowerCase() === 'catalyst').map((c) => c.id),
 )
+const NEEDS_NORMAL_IDS = needsNormalChargeIds(catalog.characters)
 
 async function extractVision(video: string, outJson: string, extraArgs: string[]) {
   const python = resolveRecordingPython()
@@ -161,7 +165,7 @@ async function main() {
 
   const { start, end, duration } = detectCombatWindow(floatsAll, fullHud.casts)
   const field = getHud(start, end)
-  const floats = floatsAll.filter((h) => h.first_pts >= start && h.first_pts <= end)
+  let floats = floatsAll.filter((h) => h.first_pts >= start && h.first_pts <= end)
   const resolvedHudMode = typeof vision.meta.hud_mode === 'string' ? vision.meta.hud_mode : undefined
 
   console.log(`\n=== 无战报实战识别：${clipStem} ===`)
@@ -173,14 +177,17 @@ async function main() {
     `站场 ${field.stretches.length} 段，HUD 观测施放 ${field.casts.filter((c) => c.status === 'observed').length} 次，高置信飘字 ${floats.length} 击（conf>=${minConf}）`,
   )
 
-  const hitsTsvLines = [
-    'first_frame\tpeak_frame\tseconds\tdamage\telement_est\tconfidence\ttrack_len',
-    ...floats.map(
-      (f) =>
-        `${f.first_frame}\t${f.peak_frame}\t${Math.max(0, f.first_pts - start).toFixed(3)}\t${f.damage}\t${f.element_est}\t${f.confidence.toFixed(3)}\t${f.track_len}`,
-    ),
-  ]
-  writeFileSync(join(outDir, 'floating-hits.tsv'), hitsTsvLines.join('\n') + '\n')
+  const writeFloatingHitsTsv = () => {
+    const lines = [
+      'first_frame\tpeak_frame\tseconds\tdamage\telement_est\tconfidence\ttrack_len',
+      ...floats.map(
+        (f) =>
+          `${f.first_frame}\t${f.peak_frame}\t${Math.max(0, f.first_pts - start).toFixed(3)}\t${f.damage}\t${f.element_est}\t${f.confidence.toFixed(3)}\t${f.track_len}`,
+      ),
+    ]
+    writeFileSync(join(outDir, 'floating-hits.tsv'), lines.join('\n') + '\n')
+  }
+  writeFloatingHitsTsv()
   if (vision.hud_nn?.input_actions?.length) {
     writeFileSync(join(outDir, 'obs_keys.tsv'), formatObsKeysTsv(vision.hud_nn.input_actions, field.party, start, end))
   }
@@ -201,6 +208,28 @@ async function main() {
 
   console.log('\n[1/3] 运行 Rust 基础回放（切人 + E/Q）归属后台与技能飘字…')
   const observed = inferSkillPlunges(field.casts, field.stretches, floats, vision.hud_nn?.input_actions)
+  if (field.stretches[0]?.id) {
+    const probe = await simulate(
+      script(observedSteps(field.stretches, observed, start), field.stretches[0].id),
+      Math.ceil(duration) + 2,
+    ).catch(() => null)
+    if (probe) {
+      const glued = splitGluedFloatingHits(floats, probe.hits, start)
+      if (glued.splitCount || glued.rescuedCount) {
+        floats = glued.floats
+        writeFloatingHitsTsv()
+        console.log(`  引擎伤害档位拆分叠字粘连：拆开 ${glued.splitCount} 条，去粘连修正 ${glued.rescuedCount} 条`)
+      }
+    }
+  }
+  const observedInputs = resolveObservedInputs(
+    vision.hud_nn?.input_actions,
+    field.stretches,
+    field.party,
+    known,
+    start,
+    end,
+  )
   const { log, matchedBase, activeFallback } = await attributeFloatingHits(
     floats,
     field.stretches,
@@ -209,12 +238,25 @@ async function main() {
     duration,
     simulate,
     CHAR_ELEMENT,
-    { inputActions: vision.hud_nn?.input_actions, catalystIds: CATALYST_IDS },
+    {
+      inputActions: vision.hud_nn?.input_actions,
+      observedInputs,
+      needsNormal: NEEDS_NORMAL_IDS,
+      catalystIds: CATALYST_IDS,
+    },
   )
   console.log(`  基础回放直接归属 ${matchedBase} 击，余下 ${activeFallback} 击送入 fit()`)
 
-  console.log('[2/3] 运行 fit() 反推普攻、重击、E 点/长按与技能来源…')
-  const fitRes = await fit(log, field.stretches, observed, start, duration, simulate, undefined, field.taps)
+  console.log(
+    observedInputs.length
+      ? `[2/3] 运行 fit() 结合 ${observedInputs.length} 次物理按键先验校准普攻、重击、冲刺与技能来源…`
+      : '[2/3] 运行 fit() 反推普攻、重击、E 点/长按与技能来源…',
+  )
+  const fitRes = await fit(log, field.stretches, observed, start, duration, simulate, undefined, field.taps, {
+    inputs: observedInputs,
+    needsNormal: NEEDS_NORMAL_IDS,
+    trustCastHold: resolvedHudMode === 'obs',
+  })
   const explained = explain(log, fitRes)
 
   console.log('[3/3] 执行终轮跨角色核验与误差归因…')

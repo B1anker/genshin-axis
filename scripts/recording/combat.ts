@@ -6,8 +6,10 @@ import {
   damageGap,
   type Explained,
   gearCheck,
+  inputSteps,
   type LogHit,
   type ObservedCast,
+  type ObservedInput,
   observedSteps,
   type Pair,
   script,
@@ -39,7 +41,48 @@ export interface FloatingHit {
   confidence: number
 }
 
-export type { ObservedCast } from './fit.ts'
+export type { ObservedCast, ObservedInput } from './fit.ts'
+
+// Sword/polearm kits whose engine `allow_charge_without_normal` / `next_queue_item_is_valid`
+// always permits a direct Charge without swinging N1 first.
+const DIRECT_CHARGE_SWORD_POLEARM = new Set(['arlecchino', 'furina', 'skirk'])
+
+/** Identify sword/polearm characters that require a preceding Normal Attack before Charge in the engine. */
+export function needsNormalChargeIds(characters: { id: string; weaponType: string }[]): Set<string> {
+  const out = new Set<string>()
+  for (const c of characters) {
+    const wt = c.weaponType.toLowerCase()
+    if ((wt === 'sword' || wt === 'polearm') && !DIRECT_CHARGE_SWORD_POLEARM.has(c.id)) {
+      out.add(c.id)
+    }
+  }
+  return out
+}
+
+/** Resolve 60fps OBS slot-indexed `InputAction`s into character-attributed `ObservedInput`s within `[start, end]`. */
+export function resolveObservedInputs(
+  actions: InputAction[] | undefined,
+  stretches: Stretch[],
+  party: (string | null)[],
+  known: Map<string, string>,
+  start: number,
+  end: number,
+): ObservedInput[] {
+  if (!actions?.length || !stretches.length) return []
+  const slotToId = (slot: number): string | null => {
+    const name = party[slot - 1] ?? null
+    return (name ? known.get(name) : null) ?? stretches.find((s) => s.slot === slot)?.id ?? null
+  }
+  const out: ObservedInput[] = []
+  for (const a of actions) {
+    if (a.pts < start - 0.05 || a.pts > end + 0.05) continue
+    const stretch = stretches.find((s) => a.pts >= s.pts - 0.02 && a.pts <= s.end + 0.02)
+    const id = stretch?.id ?? slotToId(a.slot)
+    if (!id) continue
+    out.push({ kind: a.kind, id, pts: a.pts, duration: a.duration, frame: a.frame })
+  }
+  return out
+}
 
 export interface InputAction {
   kind: 'attack' | 'charge' | 'dash' | 'jump'
@@ -177,6 +220,188 @@ export function hitLogRatio(
   if (sim.damage <= 0) return null
   const gap = Math.abs(Math.log(observed / sim.damage))
   return { gap, crit: null, ratio: observed / sim.damage }
+}
+
+interface ReachableTier {
+  value: number
+  element: string
+  time: number | null
+  sourceFloatIndex?: number
+}
+
+function collectReachableTiers(simHits: SimHit[], floats: FloatingHit[], start = 0): ReachableTier[] {
+  const tiers: ReachableTier[] = []
+  for (const s of simHits) {
+    if (!(s.damage > 0)) continue
+    const t = s.frame / 60
+    tiers.push({ value: s.damage, element: s.element, time: t })
+    const { cd, cr } = s.calc ?? {}
+    if (!s.shared && s.id !== 'reaction' && typeof s.crit === 'boolean' && Number.isFinite(cd)) {
+      const normal = s.damage / (s.crit ? 1 + cd! : 1)
+      if ((cr ?? 0.5) < 1) tiers.push({ value: normal, element: s.element, time: t })
+      if ((cr ?? 0.5) > 0) tiers.push({ value: normal * (1 + cd!), element: s.element, time: t })
+    }
+  }
+
+  // Repeated or multi-vote tracks below 4M act as build-consistent anchor tiers
+  // for on-field Normal/Charged hits not yet present in the base E/Q replay.
+  const counts = new Map<string, number>()
+  for (const f of floats) {
+    if (f.damage >= 100 && f.damage < 4_000_000) {
+      const key = `${f.element_est}:${f.damage}`
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
+  }
+  for (let i = 0; i < floats.length; i++) {
+    const f = floats[i]
+    if (f.damage < 100 || f.damage >= 4_000_000) continue
+    const count = counts.get(`${f.element_est}:${f.damage}`) ?? 0
+    const strongTrack = f.match_votes >= 7 && f.vote_share >= 0.75 && f.confidence >= 0.8
+    if (count >= 2 || strongTrack) {
+      tiers.push({
+        value: f.damage,
+        element: f.element_est,
+        time: f.first_pts - start,
+        sourceFloatIndex: i,
+      })
+    }
+  }
+  return tiers
+}
+
+/**
+ * Use reachable Rust engine damage tiers (plus high-confidence clip anchors) to split or rescue
+ * overlapping OCR numbers glued into a single bounding box (e.g. `570458` + `40190` -> `5701998`,
+ * `31361` + `2743` -> `313612743` / `31361743`, `2320` -> `232020`, `1020442` -> `11020442`).
+ * Any reading already within ~43% (`gap <= 0.36`) of a compatible tier is left untouched.
+ */
+export function splitGluedFloatingHits(
+  floats: FloatingHit[],
+  simHits: SimHit[],
+  start = 0,
+): { floats: FloatingHit[]; splitCount: number; rescuedCount: number } {
+  if (!floats.length || (!simHits.length && floats.length < 2)) {
+    return { floats, splitCount: 0, rescuedCount: 0 }
+  }
+  const allTiers = collectReachableTiers(simHits, floats, start)
+  if (!allTiers.length) return { floats, splitCount: 0, rescuedCount: 0 }
+
+  let nextTid = floats.reduce((m, f) => Math.max(m, f.tid), 0) + 1
+  let splitCount = 0
+  let rescuedCount = 0
+  const out: FloatingHit[] = []
+
+  for (let fi = 0; fi < floats.length; fi++) {
+    const f = floats[fi]
+    const text = f.text
+    if (text.length < 5) {
+      out.push(f)
+      continue
+    }
+    const compat = allTiers.filter(
+      (t) => t.sourceFloatIndex !== fi && isElementCompatible(f.element_est, t.element) && t.value > 0,
+    )
+    if (!compat.length) {
+      out.push(f)
+      continue
+    }
+
+    const relTime = f.first_pts - start
+    const minGap = (val: number): number => {
+      let best = Infinity
+      for (const t of compat) {
+        const g = Math.abs(Math.log(val / t.value))
+        const timeBias = t.time !== null && Math.abs(relTime - t.time) > 3.0 ? 0.015 : 0
+        if (g + timeBias < best) best = g + timeBias
+      }
+      return best
+    }
+
+    const rawGap = minGap(f.damage)
+    if (rawGap <= 0.36) {
+      out.push(f)
+      continue
+    }
+    const maxTier = compat.reduce((m, t) => Math.max(m, t.value), 0)
+    if (f.damage <= maxTier * 1.35 && f.match_votes >= 8 && f.vote_share >= 0.85) {
+      out.push(f)
+      continue
+    }
+
+    // 1. Try 2-way split into two valid damage readings (exact split or 1-digit shared seam)
+    let bestPair: { a: string; b: string; valA: number; valB: number; score: number } | null = null
+    for (let k = 3; k <= text.length - 2; k++) {
+      for (const seam of [0, 1]) {
+        const bStart = k - seam
+        if (bStart < 1 || text.length - bStart < 3) continue
+        const strA = text.slice(0, k)
+        const strB = text.slice(bStart)
+        if (strA.startsWith('0') || strB.startsWith('0')) continue
+        const valA = Number(strA)
+        const valB = Number(strB)
+        if (valA < 100 || valB < 100) continue
+        const gA = minGap(valA)
+        const gB = minGap(valB)
+        if (gA <= 0.08 && gB <= 0.08) {
+          const score = gA + gB + seam * 0.02
+          if (!bestPair || score < bestPair.score) {
+            bestPair = { a: strA, b: strB, valA, valB, score }
+          }
+        }
+      }
+    }
+
+    if (bestPair) {
+      const sameEcho = bestPair.valA === bestPair.valB
+      const nearbySimCount = simHits.filter(
+        (s) => isElementCompatible(f.element_est, s.element) && Math.abs(relTime - s.frame / 60) <= 0.45,
+      ).length
+      if (sameEcho && nearbySimCount < 2) {
+        out.push({ ...f, damage: bestPair.valA, text: bestPair.a })
+        rescuedCount++
+      } else {
+        out.push(
+          { ...f, damage: bestPair.valA, text: bestPair.a },
+          { ...f, tid: nextTid++, damage: bestPair.valB, text: bestPair.b },
+        )
+        splitCount++
+      }
+      continue
+    }
+
+    // 2. Try prefix or suffix rescue (trimming glued leading/trailing digits from an adjacent overlap)
+    const maxTrim = f.damage > maxTier * 3 ? text.length - 3 : Math.min(3, text.length - 3)
+    let bestSingle: { str: string; val: number; gap: number; len: number } | null = null
+    for (let trim = 1; trim <= maxTrim; trim++) {
+      const coreLen = text.length - trim
+      if (coreLen < 3) break
+      for (const candStr of [text.slice(0, coreLen), text.slice(trim)]) {
+        if (candStr.startsWith('0')) continue
+        const val = Number(candStr)
+        if (val < 100) continue
+        const g = minGap(val)
+        if (g > 0.055) continue
+        if (
+          !bestSingle ||
+          (coreLen > bestSingle.len && g <= bestSingle.gap + 0.02) ||
+          (coreLen === bestSingle.len && g < bestSingle.gap) ||
+          g + 0.02 < bestSingle.gap
+        ) {
+          bestSingle = { str: candStr, val, gap: g, len: coreLen }
+        }
+      }
+    }
+
+    if (bestSingle) {
+      out.push({ ...f, damage: bestSingle.val, text: bestSingle.str })
+      rescuedCount++
+      continue
+    }
+
+    out.push(f)
+  }
+
+  return { floats: out, splitCount, rescuedCount }
 }
 
 const boxHeight = (box?: number[]) => (box ? box[3] - box[1] : 0)
@@ -476,12 +701,27 @@ export async function attributeFloatingHits(
   duration: number,
   simulate: Simulate,
   charElement: Map<string, string>,
-  options?: { inputActions?: InputAction[]; catalystIds?: Set<string> },
+  options?: {
+    inputActions?: InputAction[]
+    observedInputs?: ObservedInput[]
+    needsNormal?: ReadonlySet<string>
+    catalystIds?: Set<string>
+  },
 ): Promise<{ log: LogHit[]; matchedBase: number; activeFallback: number }> {
   const first = stretches[0].id
-  const baseSteps = observedSteps(stretches, casts, start)
+  const baseSteps = [
+    ...observedSteps(stretches, casts, start),
+    ...(options?.observedInputs?.length
+      ? inputSteps(stretches, casts, options.observedInputs, start, duration, options.needsNormal)
+      : []),
+  ]
 
-  const baseReplay = await simulate(script(baseSteps, first), Math.ceil(duration) + 2)
+  let baseReplay: Awaited<ReturnType<Simulate>>
+  try {
+    baseReplay = await simulate(script(baseSteps, first), Math.ceil(duration) + 2)
+  } catch {
+    baseReplay = await simulate(script(observedSteps(stretches, casts, start), first), Math.ceil(duration) + 2)
+  }
   const simHits = baseReplay.hits.filter((h) => h.damage > 0)
 
   const cands: { cost: number; fi: number; si: number }[] = []
@@ -495,7 +735,11 @@ export async function attributeFloatingHits(
       if (!isElementCompatible(f.element_est, s.element)) continue
       const lr = hitLogRatio(f.damage, s)
       if (!lr || lr.gap > 0.28) continue
-      const cost = dt * 0.6 + lr.gap + elementPenalty(f.element_est, s.element) + stylePenalty(f.style_est, s.ability)
+      // Before on-field attacks are fitted, dynamic buffs/stacks can shift off-field damage
+      // by ~15-20%; timing proximity must outweigh minor buff differences so a periodic
+      // summon tick at t=14.61s does not steal a same-element normal attack at t=14.97s.
+      const gapCost = Math.max(0, lr.gap - 0.14) + lr.gap * 0.25
+      const cost = dt * 1.15 + gapCost + elementPenalty(f.element_est, s.element) + stylePenalty(f.style_est, s.ability)
       cands.push({ cost, fi, si })
     }
   }

@@ -29,6 +29,7 @@
     "label:obs": "bun scripts/label-obs.ts",
     "read:log": "bun scripts/read-log.ts",
     "read:combat": "bun scripts/read-combat.ts",
+    "eval:timeline": "bun scripts/eval-timeline.ts",
     "validate:field": "bun scripts/validate-field.ts"
   },
   "devDependencies": {
