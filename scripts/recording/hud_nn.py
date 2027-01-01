@@ -15,6 +15,7 @@ by `bun run setup:ocr` / `bun run read:combat` (or overridden via `GENSHIN_AXIS_
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 import json
 import os
 import sys
@@ -57,10 +58,38 @@ E_CORE_1440 = (168.0, 140.0)
 Q_CENTER = (2425.0, 1316.0)
 Q_CORE_1440 = (186.0, 155.0)
 SLOT_YS = [368.0, 489.0, 611.0, 733.0]
+SLOT_DY_1440 = 121.5
 SLOT_X_CENTER = 2414.0
 SLOT_CORE_1440 = (112.0, 224.0)
-KEY_BOX_X = 2497.0
+KEY_BOX_X = 2496.0
+E_KEY_CENTER_1440 = (2266.0, 1385.5)
+Q_KEY_CENTER_1440 = (2425.5, 1385.5)
+EQ_KEY_DX_1440 = 160.0
 STEP = 0.025
+
+
+@dataclass(frozen=True)
+class HudGeometry:
+    """Resolved PC HUD pixel geometry in raw video coordinates."""
+
+    layout: str  # "pc" | "non-pc"
+    scale: float
+    e_center: tuple[float, float]
+    q_center: tuple[float, float]
+    slot_x_center: float
+    slot_ys: tuple[float, float, float, float]
+    party_key_x: float
+    party_shift: int
+    anchored_party: bool
+    anchored_eq: bool
+
+    def to_meta(self) -> dict:
+        return {
+            "layout": self.layout,
+            "hudScale": round(self.scale, 5),
+            "hudAnchored": {"party": self.anchored_party, "eq": self.anchored_eq},
+            "partyShift": self.party_shift,
+        }
 
 E_STATE_NAMES = ["hidden", "gone", "ready", "cooling", "dark_locked", "active_glow"]
 Q_STATE_NAMES = ["hidden", "ready", "charging", "cooling", "casting_flash"]
@@ -289,58 +318,300 @@ def build_temporal_features_v2(
     return np.concatenate(feats, axis=-1).astype(np.float32)
 
 
-def cut_centered(
-    img: np.ndarray, cx1440: float, cy1440: float, h1440: float, w1440: float, out_h: int, out_w: int
+def cut_box(
+    img: np.ndarray, cx: float, cy: float, h_px: float, w_px: float, out_h: int, out_w: int
 ) -> np.ndarray:
     fh, fw = img.shape[:2]
-    sc = fh / 1440.0
-    sh = fw - 2560.0 * sc
-    x0 = int(round(sh + (cx1440 - w1440 / 2.0) * sc))
-    y0 = int(round((cy1440 - h1440 / 2.0) * sc))
-    x1 = int(round(sh + (cx1440 + w1440 / 2.0) * sc))
-    y1 = int(round((cy1440 + h1440 / 2.0) * sc))
+    x0 = int(round(cx - w_px / 2.0))
+    y0 = int(round(cy - h_px / 2.0))
+    x1 = int(round(cx + w_px / 2.0))
+    y1 = int(round(cy + h_px / 2.0))
     pl, pt, pr, pb = max(0, -x0), max(0, -y0), max(0, x1 - fw), max(0, y1 - fh)
     crop = img[max(0, y0) : min(fh, y1), max(0, x0) : min(fw, x1)]
+    if crop.size == 0:
+        return np.zeros((out_h, out_w, 3), dtype=np.uint8)
     if pl or pt or pr or pb:
         crop = cv2.copyMakeBorder(crop, pt, pb, pl, pr, cv2.BORDER_REPLICATE)
     interp = cv2.INTER_AREA if (crop.shape[0] >= out_h and crop.shape[1] >= out_w) else cv2.INTER_LINEAR
     return cv2.resize(crop, (out_w, out_h), interpolation=interp)
 
 
-def detect_party_shift(video_path: Path) -> int:
-    """Fast vertical party-bar shift detector (matching ocr.py)."""
-    votes: list[float] = []
+def cut_centered(
+    img: np.ndarray, cx1440: float, cy1440: float, h1440: float, w1440: float, out_h: int, out_w: int
+) -> np.ndarray:
+    fh, fw = img.shape[:2]
+    sc = fh / 1440.0
+    sh = fw - 2560.0 * sc
+    return cut_box(img, sh + cx1440 * sc, cy1440 * sc, h1440 * sc, w1440 * sc, out_h, out_w)
+
+
+def default_pc_geometry(w: int, h: int, party_shift: int = 0, layout: str = "pc") -> HudGeometry:
+    """Unity bottom-right anchored PC HUD geometry (exact on 16:9 and 16:10)."""
+    sc = min(w / 2560.0, h / 1440.0)
+    ex = w - (2560.0 - E_CENTER[0]) * sc
+    ey = h - (1440.0 - E_CENTER[1]) * sc
+    qx = w - (2560.0 - Q_CENTER[0]) * sc
+    qy = h - (1440.0 - Q_CENTER[1]) * sc
+    px = w - (2560.0 - KEY_BOX_X) * sc
+    sx = w - (2560.0 - SLOT_X_CENTER) * sc
+    sys_px = tuple(h - (1440.0 - (y + party_shift)) * sc for y in SLOT_YS)
+    return HudGeometry(
+        layout=layout,
+        scale=sc,
+        e_center=(ex, ey),
+        q_center=(qx, qy),
+        slot_x_center=sx,
+        slot_ys=sys_px,  # type: ignore[arg-type]
+        party_key_x=px,
+        party_shift=party_shift,
+        anchored_party=False,
+        anchored_eq=False,
+    )
+
+
+def _detect_keycap_boxes(
+    img: np.ndarray, x0: int, y0: int, x1: int, y1: int, min_w: int, max_w: int
+) -> list[tuple[float, float, int, int]]:
+    """Detect bright white PC keycap boxes ([1..4], [E], [Q]) in an ROI."""
+    roi = img[y0:y1, x0:x1]
+    if roi.size == 0:
+        return []
+    mn = roi.min(axis=2)
+    for thresh in (185, 160):
+        mask = (mn > thresh).astype(np.uint8) * 255
+        n, _, stats, _ = cv2.connectedComponentsWithStats(mask)
+        boxes: list[tuple[float, float, int, int]] = []
+        for i in range(1, n):
+            bx, by, bw, bh, area = stats[i]
+            if not (min_w <= bw <= max_w and min_w * 0.65 <= bh <= max_w * 1.15):
+                continue
+            aspect = bw / max(1, bh)
+            fill = area / max(1, bw * bh)
+            if not (0.85 <= aspect <= 1.55 and 0.42 <= fill <= 0.97):
+                continue
+            sub = mn[by : by + bh, bx : bx + bw]
+            rim = np.concatenate([sub[0:2].ravel(), sub[-2:].ravel(), sub[:, 0:2].ravel(), sub[:, -2:].ravel()])
+            rim_mean = float(rim.mean())
+            inner = sub[max(1, bh // 5) : max(2, bh - bh // 5), max(1, bw // 5) : max(2, bw - bw // 5)]
+            if rim_mean > thresh and inner.size > 0 and (inner < rim_mean - 40.0).mean() > 0.03:
+                boxes.append((x0 + bx + bw / 2.0, y0 + by + bh / 2.0, int(bw), int(bh)))
+        if len(boxes) >= 2:
+            return boxes
+    return []
+
+
+def _find_party_vote(
+    pboxes: list[tuple[float, float, int, int]], h: int, sc_min: float, sc_h: float
+) -> tuple[float, float, float, bool] | None:
+    """Return (party_key_x, slot1_y, slot_dy, is_exact_span3) from detected keycap boxes."""
+    if len(pboxes) < 3:
+        return None
+    x_tol = max(3.0, 5.5 * sc_min)
+    w_tol = max(4.0, 8.0 * sc_min)
+    best_cl: list[tuple[float, float, int, int]] = []
+    for b in pboxes:
+        cl = [c for c in pboxes if abs(c[0] - b[0]) <= x_tol and abs(c[2] - b[2]) <= w_tol]
+        if len(cl) > len(best_cl) or (
+            len(cl) == len(best_cl) and cl and best_cl and np.mean([c[0] for c in cl]) > np.mean([c[0] for c in best_cl])
+        ):
+            best_cl = cl
+    if len(best_cl) < 3:
+        return None
+    best_cl.sort(key=lambda c: c[1])
+    ys = [c[1] for c in best_cl]
+    dys = np.diff(ys)
+    lo_dy = 0.70 * SLOT_DY_1440 * sc_min
+    hi_dy = 1.30 * SLOT_DY_1440 * sc_h
+    unit_dys: list[float] = []
+    for d in dys:
+        if lo_dy <= d <= hi_dy:
+            unit_dys.append(float(d))
+        elif 1.80 * lo_dy <= d <= 2.20 * hi_dy:
+            unit_dys.append(float(d) / 2.0)
+    if len(unit_dys) < 2:
+        return None
+    dy = float(np.median(unit_dys))
+    if max(unit_dys) - min(unit_dys) > max(3.5, 0.14 * dy):
+        return None
+    # Verify all boxes sit cleanly on integer grid steps of dy.
+    for y in ys:
+        step = (y - ys[0]) / dy
+        if abs(step - round(step)) > 0.18:
+            return None
+    span = int(round((ys[-1] - ys[0]) / dy))
+    if span not in (2, 3):
+        return None
+    px = float(np.median([c[0] for c in best_cl]))
+    if span == 3:
+        return (px, ys[0], dy, True)
+    sc_est = dy / SLOT_DY_1440
+    prior_y3 = h - (1440.0 - SLOT_YS[3]) * sc_est
+    y0 = (ys[-1] - 3.0 * dy) if abs(ys[-1] - prior_y3) < abs(ys[-1] + dy - prior_y3) else ys[0]
+    return (px, y0, dy, False)
+
+
+def _find_eq_vote(
+    eboxes: list[tuple[float, float, int, int]],
+    sc_min: float,
+    sc_h: float,
+    sc_hint: float | None = None,
+) -> tuple[float, float, float, float] | None:
+    """Return rightmost valid (e_key_x, q_key_x, eq_key_y, dx) pair, rejecting [R]-[E]."""
+    if len(eboxes) < 2:
+        return None
+    y_tol = max(3.0, 5.5 * sc_min)
+    w_tol = max(4.0, 8.0 * sc_min)
+    lo_dx = (0.88 * EQ_KEY_DX_1440 * sc_hint) if sc_hint is not None else (0.84 * EQ_KEY_DX_1440 * sc_min)
+    hi_dx = (1.12 * EQ_KEY_DX_1440 * sc_hint) if sc_hint is not None else (1.18 * EQ_KEY_DX_1440 * sc_h)
+    pairs: list[tuple[float, float, float, float]] = []
+    for i, a in enumerate(eboxes):
+        for j, b in enumerate(eboxes):
+            if i == j:
+                continue
+            dx = b[0] - a[0]
+            if abs(a[1] - b[1]) <= y_tol and abs(a[2] - b[2]) <= w_tol and lo_dx <= dx <= hi_dx:
+                avg_bw = 0.5 * (a[2] + b[2])
+                if 3.35 <= (dx / max(1.0, avg_bw)) <= 5.2:
+                    pairs.append((a[0], b[0], 0.5 * (a[1] + b[1]), dx))
+    if not pairs:
+        return None
+    # Rightmost pair is always (E, Q); optional [R]/[T] sits 128*sc to the left of [E].
+    pairs.sort(key=lambda p: p[1], reverse=True)
+    return pairs[0]
+
+
+def infer_hud_geometry_from_frames(frames: list[np.ndarray], party_shift: int | None = None) -> HudGeometry:
+    """Auto-anchor PC HUD geometry from sampled BGR frames (16:9, 16:10, 21:9, pillarboxed, windowed)."""
+    if not frames:
+        return default_pc_geometry(1920, 1080, party_shift or 0)
+    h, w = frames[0].shape[:2]
+    sc_min = min(w / 2560.0, h / 1440.0)
+    sc_h = h / 1440.0
+    kmin = max(8, int(round(22 * sc_min)))
+    kmax = max(18, int(round(52 * sc_h)))
+
+    party_votes: list[tuple[float, float, float, bool]] = []
+    raw_eboxes: list[list[tuple[float, float, int, int]]] = []
+    for img in frames:
+        pboxes = _detect_keycap_boxes(img, int(w * 0.72), int(h * 0.10), w, int(h * 0.80), kmin, kmax)
+        pv = _find_party_vote(pboxes, h, sc_min, sc_h)
+        if pv is not None:
+            party_votes.append(pv)
+        eboxes = _detect_keycap_boxes(img, int(w * 0.65), int(h * 0.80), w, h, kmin, kmax)
+        if len(eboxes) >= 2:
+            raw_eboxes.append(eboxes)
+
+    has_party = len(party_votes) >= 2
+    sc_p: float | None = None
+    if has_party:
+        exact_votes = [v for v in party_votes if v[3]]
+        use_votes = exact_votes if len(exact_votes) >= 2 else party_votes
+        px = float(np.median([v[0] for v in use_votes]))
+        y0 = float(np.median([v[1] for v in use_votes]))
+        dy = float(np.median([v[2] for v in use_votes]))
+        sc_p = dy / SLOT_DY_1440
+
+    eq_votes: list[tuple[float, float, float, float]] = []
+    for eboxes in raw_eboxes:
+        ev = _find_eq_vote(eboxes, sc_min, sc_h, sc_hint=sc_p)
+        if ev is not None:
+            eq_votes.append(ev)
+
+    has_eq = len(eq_votes) >= (1 if has_party else 2)
+    if not has_party and not has_eq:
+        return default_pc_geometry(w, h, party_shift or 0, layout="non-pc")
+
+    if has_party and has_eq:
+        ex_k = float(np.median([v[0] for v in eq_votes]))
+        qx_k = float(np.median([v[1] for v in eq_votes]))
+        ey_k = float(np.median([v[2] for v in eq_votes]))
+        sc_e = float(np.median([v[3] for v in eq_votes])) / EQ_KEY_DX_1440
+        assert sc_p is not None
+        sc = 0.5 * (sc_p + sc_e) if abs(sc_p - sc_e) / max(1e-6, sc_p) <= 0.06 else sc_p
+    elif has_party:
+        assert sc_p is not None
+        sc = sc_p
+        ex_k = px - (KEY_BOX_X - E_KEY_CENTER_1440[0]) * sc
+        qx_k = px - (KEY_BOX_X - Q_KEY_CENTER_1440[0]) * sc
+        ey_k = h - (1440.0 - E_KEY_CENTER_1440[1]) * sc
+    else:
+        ex_k = float(np.median([v[0] for v in eq_votes]))
+        qx_k = float(np.median([v[1] for v in eq_votes]))
+        ey_k = float(np.median([v[2] for v in eq_votes]))
+        sc = float(np.median([v[3] for v in eq_votes])) / EQ_KEY_DX_1440
+        px = qx_k + (KEY_BOX_X - Q_KEY_CENTER_1440[0]) * sc
+        dy = SLOT_DY_1440 * sc
+        y0 = ey_k - (E_KEY_CENTER_1440[1] - SLOT_YS[0]) * sc
+
+    # Derive exact centers relative to keycap anchors.
+    e_center = (ex_k + (E_CENTER[0] - E_KEY_CENTER_1440[0]) * sc, ey_k + (E_CENTER[1] - E_KEY_CENTER_1440[1]) * sc)
+    q_center = (qx_k + (Q_CENTER[0] - Q_KEY_CENTER_1440[0]) * sc, ey_k + (Q_CENTER[1] - Q_KEY_CENTER_1440[1]) * sc)
+    slot_x_center = px + (SLOT_X_CENTER - KEY_BOX_X) * sc
+    inferred_shift = int(round((y0 - (h - (1440.0 - SLOT_YS[0]) * sc)) / max(1e-6, sc)))
+    if party_shift is not None:
+        inferred_shift = party_shift
+        y0 = h - (1440.0 - (SLOT_YS[0] + party_shift)) * sc
+    slot_ys = tuple(y0 + k * dy for k in range(4))
+
+    # Snap cleanly to canonical 16:9 if already within 3.5px on every anchor (zero regression on clean 16:9).
+    if abs(w / max(1, h) - 16.0 / 9.0) < 0.01 and abs(sc - sc_h) / max(1e-6, sc_h) < 0.015:
+        canon = default_pc_geometry(w, h, party_shift=inferred_shift, layout="pc")
+        if (
+            abs(px - canon.party_key_x) <= 3.5
+            and abs(e_center[0] - canon.e_center[0]) <= 3.5
+            and abs(e_center[1] - canon.e_center[1]) <= 3.5
+            and abs(q_center[0] - canon.q_center[0]) <= 3.5
+            and abs(q_center[1] - canon.q_center[1]) <= 3.5
+            and abs(slot_ys[0] - canon.slot_ys[0]) <= 3.5
+        ):
+            return HudGeometry(
+                layout="pc",
+                scale=canon.scale,
+                e_center=canon.e_center,
+                q_center=canon.q_center,
+                slot_x_center=canon.slot_x_center,
+                slot_ys=canon.slot_ys,
+                party_key_x=canon.party_key_x,
+                party_shift=inferred_shift,
+                anchored_party=has_party,
+                anchored_eq=has_eq,
+            )
+
+    return HudGeometry(
+        layout="pc",
+        scale=sc,
+        e_center=e_center,
+        q_center=q_center,
+        slot_x_center=slot_x_center,
+        slot_ys=slot_ys,  # type: ignore[arg-type]
+        party_key_x=px,
+        party_shift=inferred_shift,
+        anchored_party=has_party,
+        anchored_eq=has_eq,
+    )
+
+
+def detect_hud_geometry(video_path: Path, party_shift: int | None = None, max_samples: int = 24) -> HudGeometry:
+    """Sample frames across the video and auto-anchor PC HUD geometry."""
+    frames: list[np.ndarray] = []
     with av.open(str(video_path)) as box:
         stream = box.streams.video[0]
+        w, h = stream.codec_context.width, stream.codec_context.height
         length = float(stream.duration * stream.time_base) if stream.duration else (box.duration or 0) / av.time_base
-        for k in range(30):
-            at = length * ((k * 0.618034 + 0.5) % 1.0)
+        if length <= 0.1:
+            return default_pc_geometry(w, h, party_shift or 0)
+        for k in range(max_samples):
+            at = length * (0.06 + 0.88 * ((k * 0.618034) % 1.0))
             box.seek(int(at / stream.time_base), stream=stream)
             frame = next(box.decode(stream), None)
-            if not frame:
-                continue
-            im = frame.to_ndarray(format="bgr24")
-            fh, fw = im.shape[:2]
-            sc = fh / 1440.0
-            sh = fw - 2560.0 * sc
+            if frame is not None:
+                frames.append(frame.to_ndarray(format="bgr24"))
+    return infer_hud_geometry_from_frames(frames, party_shift=party_shift)
 
-            def is_key(y1440: float) -> bool:
-                c = im[
-                    round((y1440 - 13) * sc) : round((y1440 + 13) * sc),
-                    round(sh + (KEY_BOX_X - 15) * sc) : round(sh + (KEY_BOX_X + 15) * sc),
-                ]
-                if min(c.shape[:2]) < 6:
-                    return False
-                b = cv2.resize(c, (30, 26), interpolation=cv2.INTER_AREA).min(axis=2)
-                rim = np.concatenate([b[1:4].ravel(), b[-4:-1].ravel(), b[:, 1:4].ravel(), b[:, -4:-1].ravel()])
-                return bool((rim > 210).mean() > 0.78 and (b[5:-5, 8:-8] < 125).mean() > 0.04)
 
-            hits = [d for d in range(-45, 46, 2) if sum(is_key(y + d) for y in SLOT_YS) >= 3]
-            if hits:
-                votes.append(float(np.median(hits)))
-                if len(votes) >= 5:
-                    break
-    return int(round(float(np.median(votes)))) if votes else 0
+def detect_party_shift(video_path: Path) -> int:
+    """Fast vertical party-bar shift detector (delegating to auto-anchored HUD geometry)."""
+    return detect_hud_geometry(video_path).party_shift
 
 
 def decode_peaks(probs: np.ndarray, thresh: float, min_dist: int) -> list[tuple[int, float]]:
@@ -411,7 +682,8 @@ class NeuralHudExtractor:
         self.has_attrs = self.enc_outs >= 7
         self.has_cd_reg = self.enc_outs >= 8
         self.tmp_in_dim = int(self.tmp_sess.get_inputs()[0].shape[2])
-        self.has_span = len(self.tmp_sess.get_outputs()) == 9
+        self.tmp_outs = len(self.tmp_sess.get_outputs())
+        self.has_span = self.tmp_outs == 9
         self.is_v3 = self.has_cd_reg and self.tmp_in_dim == 98
         self.is_v2 = self.has_attrs and not self.is_v3
         self.default_th_e = 0.55 if (self.is_v2 or self.is_v3) else 0.72
@@ -566,7 +838,18 @@ class NeuralHudExtractor:
         end_sec: float = 1e9,
     ) -> dict:
         t0 = time.time()
-        shift = detect_party_shift(video_path) if party_shift is None else party_shift
+        geom = detect_hud_geometry(video_path, party_shift=party_shift)
+        if geom.layout != "pc":
+            print(
+                f"[hud-nn] 警告：{video_path.name} 未检测到 PC 键鼠 HUD 按键框（可能为手机触屏或手柄界面），"
+                "当前 HUD 模型仅支持 PC 键鼠布局。",
+                file=sys.stderr,
+                flush=True,
+            )
+        sc = geom.scale
+        e_h, e_w = E_CORE_1440[0] * sc, E_CORE_1440[1] * sc
+        q_h, q_w = Q_CORE_1440[0] * sc, Q_CORE_1440[1] * sc
+        s_h, s_w = SLOT_CORE_1440[0] * sc, SLOT_CORE_1440[1] * sc
         e_list, q_list, s_list = [], [], []
         frame_idxs: list[int] = []
         frame_pts: list[float] = []
@@ -577,8 +860,8 @@ class NeuralHudExtractor:
             stream = container.streams.video[0]
             stream.codec_context.thread_type = "AUTO"
             w, h = stream.codec_context.width, stream.codec_context.height
-            sc = h / 1440.0
-            sh = w - 2560.0 * sc
+            nx0 = max(0, round(geom.party_key_x - (KEY_BOX_X - 2150.0) * sc))
+            nx1 = min(w, round(geom.party_key_x - (KEY_BOX_X - 2356.0) * sc))
             for fidx, fr in enumerate(container.decode(stream)):
                 pts = fr.time
                 if pts is None or pts < start_sec:
@@ -589,10 +872,10 @@ class NeuralHudExtractor:
                     continue
                 last_pts = pts
                 img = fr.to_ndarray(format="bgr24")
-                ec = cut_centered(img, E_CENTER[0], E_CENTER[1], E_CORE_1440[0], E_CORE_1440[1], 96, 80)
-                qc = cut_centered(img, Q_CENTER[0], Q_CENTER[1], Q_CORE_1440[0], Q_CORE_1440[1], 96, 80)
+                ec = cut_box(img, geom.e_center[0], geom.e_center[1], e_h, e_w, 96, 80)
+                qc = cut_box(img, geom.q_center[0], geom.q_center[1], q_h, q_w, 96, 80)
                 slots = [
-                    cut_centered(img, SLOT_X_CENTER, SLOT_YS[k] + shift, SLOT_CORE_1440[0], SLOT_CORE_1440[1], 48, 96)
+                    cut_box(img, geom.slot_x_center, geom.slot_ys[k], s_h, s_w, 48, 96)
                     for k in range(4)
                 ]
                 e_list.append(ec.transpose(2, 0, 1))
@@ -600,14 +883,15 @@ class NeuralHudExtractor:
                 s_list.append(np.stack([s.transpose(2, 0, 1) for s in slots], axis=0))
                 frame_idxs.append(fidx)
                 frame_pts.append(round(float(pts), 6))
-                if read_party_names and len(frame_idxs) % 240 == 120 and len(name_crops_samples) < 10:
-                    crops = [
-                        img[
-                            round((SLOT_YS[k] + shift - 28) * sc) : round((SLOT_YS[k] + shift + 18) * sc),
-                            round(sh + 2150 * sc) : round(sh + 2356 * sc),
-                        ].copy()
-                        for k in range(4)
-                    ]
+                if read_party_names and nx1 > nx0 and len(frame_idxs) % 240 == 120 and len(name_crops_samples) < 10:
+                    crops = []
+                    for k in range(4):
+                        ny0 = max(0, round(geom.slot_ys[k] - 28.0 * sc))
+                        ny1 = min(h, round(geom.slot_ys[k] + 18.0 * sc))
+                        if ny1 > ny0:
+                            crops.append(img[ny0:ny1, nx0:nx1].copy())
+                        else:
+                            crops.append(np.zeros((16, max(16, nx1 - nx0), 3), dtype=np.uint8))
                     name_crops_samples.append(crops)
 
         if not e_list:
@@ -616,7 +900,7 @@ class NeuralHudExtractor:
                     "video": str(video_path.resolve()),
                     "width": w,
                     "height": h,
-                    "partyShift": shift,
+                    **geom.to_meta(),
                     "num_frames": 0,
                     "elapsed_sec": round(time.time() - t0, 2),
                     "fps_effective": 0.0,
@@ -738,7 +1022,7 @@ class NeuralHudExtractor:
                 "video": str(video_path.resolve()),
                 "width": w,
                 "height": h,
-                "partyShift": shift,
+                **geom.to_meta(),
                 "num_frames": n,
                 "elapsed_sec": round(elapsed, 2),
                 "fps_effective": round(n / max(1e-3, elapsed), 1),

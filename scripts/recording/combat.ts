@@ -943,12 +943,43 @@ export function rescueCrossActorMatches(
   return rescued
 }
 
+const RESISTANCE_TIERS = [
+  { res: 50, ratio: 0.5 / 0.9, label: '50% 高抗（常见于 Boss 护盾/元素抗性阶段）' },
+  { res: 70, ratio: 0.3 / 0.9, label: '70% 高抗（常见于元素护盾/高抗机制）' },
+  { res: 80, ratio: 0.2 / 0.9, label: '80% 极高抗性' },
+  { res: -20, ratio: 1.1 / 0.9, label: '-20% 瘫痪低抗阶段' },
+  { res: -40, ratio: 1.2 / 0.9, label: '-40% 瘫痪低抗阶段' },
+]
+
+export function detectResistanceShiftHint(hits: Explained[]): string | null {
+  const ratios = hits
+    .filter((h) => h.status === 'damage' && h.ratio !== null && Number.isFinite(h.ratio))
+    .map((h) => h.ratio as number)
+  if (ratios.length < 6) return null
+  const found: { count: number; tier: (typeof RESISTANCE_TIERS)[number] }[] = []
+  for (const tier of RESISTANCE_TIERS) {
+    const count = ratios.filter((r) => Math.abs(r - tier.ratio) / tier.ratio <= 0.04).length
+    if (count >= 6 || (count >= 5 && count / ratios.length >= 0.2)) found.push({ count, tier })
+  }
+  if (!found.length) return null
+  found.sort((a, b) => b.count - a.count)
+  const summary = found
+    .slice(0, 2)
+    .map(
+      ({ count, tier }) =>
+        `${count} 笔 ≈ ${(tier.ratio * 100).toFixed(1)}%（约 ${tier.label}，可试 \`--enemy-res ${tier.res}\`）`,
+    )
+    .join('；')
+  return `> 提示：检测到偏离命中集中在抗性档位：${summary}，多为 Boss 阶段抗性变化而非模型错读。`
+}
+
 export function formatCombatReport(params: {
   clipStem: string
   start: number
   end: number
   duration: number
   hudMode?: string
+  hudLayout?: string
   party: { id: string; name: string }[]
   stretches: Stretch[]
   casts: Cast[]
@@ -965,6 +996,7 @@ export function formatCombatReport(params: {
     end,
     duration,
     hudMode,
+    hudLayout,
     party,
     stretches,
     casts,
@@ -983,6 +1015,12 @@ export function formatCombatReport(params: {
   const lines: string[] = [
     `# 无战报实战 → Rust 引擎核验报告（${clipStem}）`,
     '',
+    ...(hudLayout === 'non-pc'
+      ? [
+          '> 警告：未检测到 PC 键鼠 HUD 按键框（可能为手机触屏或手柄界面），当前 HUD 模型仅支持 PC 键鼠布局，站场与技能事件可能严重缺失。',
+          '',
+        ]
+      : []),
     `- **战斗窗口**：\`${start.toFixed(2)}s ~ ${end.toFixed(2)}s\`（时长 \`${duration.toFixed(2)}s\`）`,
     `- **识别队伍**：${party.map((p) => p.name).join(' / ')}`,
     `- **HUD 动作**${hudMode ? `（模式 \`${hudMode}\`）` : ''}：站场 \`${stretches.length}\` 段，观测 E/Q \`${casts.filter((c) => c.status === 'observed').length}\` 次，Rust 反推普攻/重击 \`${attacksCount}\` 次`,
@@ -1003,9 +1041,16 @@ export function formatCombatReport(params: {
     '',
     '## 偏差 ≥ 5% 的已配对命中（优先排查增益/倍率/时序）',
     '',
+  ]
+
+  const resHint = detectResistanceShiftHint(hits)
+  if (resHint) {
+    lines.push(resHint, '')
+  }
+  lines.push(
     '| 录像帧 | 相对时间 | 角色 | 技能 | 实测飘字 | 暴击档 | 实测/Rust |',
     '| ---: | ---: | :--- | :--- | ---: | :---: | ---: |',
-  ]
+  )
 
   const deviant = hits
     .map((h, i) => ({ h, f: floats[i], l: log[i] }))

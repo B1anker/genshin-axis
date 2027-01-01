@@ -1,6 +1,6 @@
 # 从无战报实战录像提取飘字、施放并核对 Rust 引擎
 
-`bun run read:combat` 面向**没有千星奇域左侧战报**的普通 16:9 键鼠实战/深渊/Boss 录像。它使用托管在 Hugging Face（[seavey/genshin-combat-vision](https://huggingface.co/seavey/genshin-combat-vision)）的轻量 ONNX 模型（按需自动下载到 `.engine/models/` 并校验 SHA-256）提取右侧队伍切人、E/Q 施放（支持 OBS 9 键悬浮窗融合、HUD v3 时空神经模型或旧版规则回退）以及画面中心的伤害飘字，再桥接到 Rust 引擎回放与 `fit.ts` 反推普攻、重击和每击来源，输出逐击偏差报告。
+`bun run read:combat` 面向**没有千星奇域左侧战报**的普通 PC 键鼠实战/深渊/Boss 录像（支持 16:9、16:10、21:9、黑边封装与带标题栏的窗口化录像；若输入手机触屏或手柄界面，会提示 `layout=non-pc` 警告）。它使用托管在 Hugging Face（[seavey/genshin-combat-vision](https://huggingface.co/seavey/genshin-combat-vision)）的轻量 ONNX 模型（按需自动下载到 `.engine/models/` 并校验 SHA-256）提取右侧队伍切人、E/Q 施放（支持 OBS 9 键悬浮窗融合、HUD v3 时空神经模型或旧版规则回退）以及画面中心的伤害飘字，再桥接到 Rust 引擎回放与 `fit.ts` 反推普攻、重击和每击来源，输出逐击偏差报告。
 
 ## 依赖与模型安装
 
@@ -28,6 +28,8 @@ bun run read:combat 实战录像.mp4 --team ~/Downloads/my.txt --enemy-level 110
 | `--team 文件` | 无 | 队伍配装（计算器导出的 `axis-team.txt`、预设 JSON，或含多角色面板的导入文本）。省略时仅导出 `floating-hits.tsv`、`field.tsv`、`casts.tsv`（以及 OBS 模式下的 `obs_keys.tsv`） |
 | `--hud-mode` | `auto` | HUD 识别模式：`auto`（检测到左下角 OBS 9 键悬浮窗时自动走 `obs`，否则走 `nn` HUD v3）、`obs`、`nn` 或 `rules`（旧版 `ocr.py` + `hud.ts` 规则） |
 | `--enemy-level` | `110` | 敌人等级（对面板文本/GOOD JSON 导入生效） |
+| `--enemy-count` | `1` | 敌人目标数量（`1` 到 `3`），多目标实战/深渊时可显式指定 |
+| `--enemy-res` | 默认（10%） | 覆盖敌人全元素抗性（百分比，如 `50` 表示 50% 高抗、`-40` 表示瘫痪低抗） |
 | `--stride` | 按帧率 | 飘字检测抽帧步长。默认每秒约取 30 帧，即 60 帧录像隔帧读取，30 帧录像逐帧读取。`1` 为逐帧（HUD 固定按约 30 fps 读取；`obs` 模式按原生帧率读按键） |
 | `--conf` | `0.35` | YOLO 检测阈值 |
 | `--min-conf` | `0.42` | 进入 Rust 回放核验的轨迹综合置信度下限 |
@@ -52,7 +54,7 @@ bun run read:combat .engine/recordings/实战录像-combat/vision.json --team ~/
 ## HUD 识别模式与 OBS 按键悬浮窗
 
 - **`obs` 模式（本地自录推荐）**：若录屏时在左下角放置 9 键输入悬浮窗（`1 / 2 / 3 / 4 / Q / E / SPACE / LMB / RMB`，空闲暗灰、按下亮青），`scripts/recording/obs_keys.py` 会按原生 60fps 读取物理按键，并结合 HUD v3 与紧致中心区域 `[24:58, 16:64]` 冷却数字 OCR 过滤冷却期误按、保留多充能战技与长按 E 时长（`hold=true`），同时输出完整 `obs_keys.tsv`。识别到的 60fps 鼠标左键普攻/长按重击（含剑枪角色前置普攻守卫、玛薇卡持续转圈与桑多涅按住帧数）、右键冲刺（含双玛头闪重取消）和空格跳跃/下落会直接作为动作先验传入基础回放与 `fit.ts`，即使白屏叠字漏检部分飘字也能完整保留连段与后台协同归属。
-- **`nn` 模式（外部/B 站压缩视频推荐）**：无键显时直接运行 HUD v3 ONNX 双阶段模型（`hud_encoder_v3.onnx` + `hud_temporal_v3_1a.onnx`，共 5.6 MB），仅对约 8 帧抽样调用 RapidOCR 读队友名字，在 720p H.264 压缩视频下速度约为旧版逐帧 OCR 规则的 3.3 倍，且显著降低压缩模糊导致的漏检。
+- **`nn` 模式（外部/B 站压缩视频推荐）**：无键显时直接运行 HUD v3 ONNX 双阶段模型（`hud_encoder_v3.onnx` + `hud_temporal_v3_1a.onnx`，共 5.6 MB），开跑前自动扫描右侧 `[1..4]` 与右下 `[E]/[Q]` 按键框完成自适应几何锚定（自动适配 16:10、21:9 安全区、黑边封装及带标题栏窗口化录像），仅对约 8 帧抽样调用 RapidOCR 读队友名字，在 720p H.264 压缩视频下速度约为旧版逐帧 OCR 规则的 3.3 倍，且显著降低压缩模糊导致的漏检。
 - **`rules` 模式**：回退到原 `ocr.py` + `hud.ts` 逐帧像素与冷却 OCR 规则，适合与旧版结果对照排查。
 
 ## 动作时间轴还原基准评测

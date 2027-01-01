@@ -15,6 +15,13 @@ export interface LogHit {
   element: string
   damage: number
 }
+export interface SharedContributor {
+  mult: number
+  damage: number
+  cr: number
+  cd: number
+  crit: boolean
+}
 export interface SimHit {
   frame: number
   sourceFrame?: number
@@ -25,6 +32,7 @@ export interface SimHit {
   tag?: number
   crit?: boolean
   shared?: boolean
+  contributors?: SharedContributor[]
   calc?: { cr?: number; cd?: number }
 }
 export interface SimAction {
@@ -158,11 +166,46 @@ export interface Pair {
 const skip = 0.35
 const close = 0.2
 
+// Re-rank contributors after every reachable crit outcome for shared Lunar/Stellar reactions.
+function sharedDamages(h: SimHit): number[] | null {
+  const parts = h.contributors
+  if (!h.shared || !parts?.length || parts.length > 6 || !(h.damage > 0)) return null
+  const weighted = parts.reduce((sum, p) => sum + p.mult * p.damage, 0)
+  if (!(weighted > 0)) return null
+  const weights = parts.map((p) => p.mult).sort((a, b) => b - a)
+  let combos: number[][] = [[]]
+  for (const p of parts) {
+    if (!Number.isFinite(p.cd) || !(p.damage > 0)) return null
+    const base = p.damage / (p.crit ? 1 + p.cd : 1)
+    const outcomes = [...(p.cr < 1 ? [base] : []), ...(p.cr > 0 ? [base * (1 + p.cd)] : [])]
+    if (!outcomes.length) return null
+    combos = combos.flatMap((c) => outcomes.map((x) => [...c, x]))
+  }
+  return combos.map(
+    (c) => (c.sort((a, b) => b - a).reduce((sum, x, i) => sum + x * weights[i], 0) * h.damage) / weighted,
+  )
+}
+
 // How far the logged number is from each damage tier, as a log ratio. The replay
 // rolls its own crits, so both tiers are derived from the simulated hit.
 export function damageGap(observed: number, h: SimHit) {
+  if (!(observed > 0)) return null
+  if (h.shared) {
+    const tiers = sharedDamages(h)
+    if (!tiers) return null
+    let best = tiers[0]
+    let gap = Math.abs(Math.log(observed / best))
+    for (let i = 1; i < tiers.length; i++) {
+      const g = Math.abs(Math.log(observed / tiers[i]))
+      if (g < gap) {
+        gap = g
+        best = tiers[i]
+      }
+    }
+    return { gap, crit: null, ratio: observed / best }
+  }
   const { cd, cr } = h.calc ?? {}
-  if (h.shared || h.id === 'reaction' || typeof h.crit !== 'boolean' || !Number.isFinite(cd)) return null
+  if (h.id === 'reaction' || typeof h.crit !== 'boolean' || !Number.isFinite(cd)) return null
   const normal = h.damage / (h.crit ? 1 + cd : 1)
   const off = (value: number) => Math.abs(Math.log(observed / value))
   const plain = cr < 1 ? off(normal) : Infinity
@@ -172,9 +215,10 @@ export function damageGap(observed: number, h: SimHit) {
   const crit = gap <= close && Math.max(plain, critical) > close ? critical < plain : null
   return { gap, crit, ratio: observed / (critical < plain ? normal * (1 + cd) : normal) }
 }
-// A buff the replay times differently moves the damage by a third or so, and that
-// must not outweigh a contact at the right moment. Another skill is further off.
-const mismatch = (gap: number) => Math.min(0.3, Math.max(0, gap - close) * 0.75)
+// A buff or boss resistance phase can shift damage by ~30-55% and should still align at
+// the right moment, while a 3x+ mismatch belongs to a different skill and must not steal
+// a contact (2 * skip = 0.70).
+const mismatch = (gap: number) => Math.min(0.75, Math.max(0, gap - close) * 0.75)
 
 // Order-preserving alignment of one owner's hits of one element.
 export function align(log: LogHit[], sim: SimHit[]): { pairs: Pair[]; costs: Map<string, number> } {
@@ -240,6 +284,23 @@ export interface Fit {
 
 const at60 = (seconds: number) => Math.round(seconds * 60)
 
+const totalCost = (costs: Map<string, number>) => {
+  let sum = 0
+  for (const v of costs.values()) sum += v
+  return sum
+}
+
+const castActionPattern = (kind: 'E' | 'Q') => (kind === 'Q' ? /^burst/ : /^(skill|hold|unseal)/)
+
+const castExecuted = (s: Extract<Step, { kind: 'E' | 'Q' }>, actions: SimAction[]) =>
+  actions.some(
+    (a) =>
+      a.id === s.id &&
+      castActionPattern(s.kind).test(a.action) &&
+      a.frame >= s.frame - 1 &&
+      a.frame <= s.frame + patience + 30,
+  )
+
 export function observedSteps(stretches: Stretch[], casts: ObservedCast[], start: number): Step[] {
   return [
     ...stretches.slice(1).map((s): Step => ({ kind: 'swap', frame: at60(s.pts - start), id: s.id })),
@@ -250,7 +311,15 @@ export function observedSteps(stretches: Stretch[], casts: ObservedCast[], start
         const frame = at60(c.pts - start)
         return c.action === 'Q'
           ? { kind: 'Q', frame, id: c.id, cast: c.cast }
-          : { kind: 'E', frame, id: c.id, icon: c.icon, hold: Boolean(c.hold), plunge: c.plunge, cast: c.cast }
+          : {
+              kind: 'E',
+              frame,
+              id: c.id,
+              icon: c.icon,
+              hold: Boolean(c.hold),
+              plunge: c.plunge,
+              cast: c.cast,
+            }
       }),
   ]
 }
@@ -356,9 +425,11 @@ export async function fit(
   options: FitOptions = {},
 ): Promise<Fit> {
   const first = stretches[0].id
+  const inputs = options.inputs ?? []
+  const hasPhysicalInputs = inputs.length > 0
   const observed = observedSteps(stretches, casts, start)
-  const priorInputs = options.inputs?.length
-    ? inputSteps(stretches, casts, options.inputs, start, duration, options.needsNormal)
+  const priorInputs = hasPhysicalInputs
+    ? inputSteps(stretches, casts, inputs, start, duration, options.needsNormal)
     : []
   // E pressed again during a skill shows no cooldown of its own. These are the
   // moments at which that may have happened.
@@ -404,6 +475,22 @@ export async function fit(
     }
     steps = safe
   }
+
+  const hasNearbyInput = (id: string, relSec: number, kinds: readonly ObservedInput['kind'][]) => {
+    const pts = start + relSec
+    return inputs.some(
+      (inp) => inp.id === id && kinds.includes(inp.kind) && inp.pts >= pts - 1.5 && inp.pts <= pts + 0.2,
+    )
+  }
+
+  const dropsObservedCast = (list: Step[], beforeActions: SimAction[], afterActions: SimAction[], uptoFrame: number) =>
+    list.some(
+      (s) =>
+        (s.kind === 'Q' || (s.kind === 'E' && !s.tried)) &&
+        s.frame <= uptoFrame - 45 &&
+        castExecuted(s, beforeActions) &&
+        !castExecuted(s, afterActions),
+    )
   // Members keep hitting for a moment after they leave, with arrows in flight.
   const onField = (h: LogHit) =>
     stretches.some((s) => s.id === h.id && s.pts - start <= h.time && h.time <= s.end - start + 0.5)
@@ -452,9 +539,11 @@ export async function fit(
         after = await attempt(list, reach)
       }
       if (!after) break
-      const cost = score(after)
       const contact = pickContact(after.hits, frame, charge)
-      if (!best || cost < best.cost) best = { list, cost, after, contactFrame: contact?.frame }
+      if (!dropsObservedCast(list, before.replay.actions, after.replay.actions, reach * 60)) {
+        const cost = score(after)
+        if (!best || cost < best.cost) best = { list, cost, after, contactFrame: contact?.frame }
+      }
       if (!contact) break
       const shift = at60(target.time) - contact.frame
       const next = Math.max(floor, frame + shift)
@@ -597,7 +686,12 @@ export async function fit(
         for (let cut = 1; cut < contacts.length; cut++) {
           const list: Step[] = [...prefix, { ...placed, cut }]
           const after = await attempt(list, reach)
-          if (after && score(after) < best.cost - 0.1) best = { list, cost: score(after), after }
+          if (
+            after &&
+            !dropsObservedCast(list, before.replay.actions, after.replay.actions, reach * 60) &&
+            score(after) < best.cost - 0.1
+          )
+            best = { list, cost: score(after), after }
         }
       }
     }
@@ -639,10 +733,21 @@ export async function fit(
         .sort((a, b) => a - b)[0]
       if (open === undefined) return
       tried.add(open)
-      const end = Math.min(duration, log[open].time + 2.5)
+      const target = log[open]
+      const end = Math.min(duration, target.time + 2.5)
+      const allowNormal = !hasPhysicalInputs || hasNearbyInput(target.id, target.time, ['attack', 'charge'])
+      const hasSeededCharge = steps.some(
+        (s) =>
+          s.kind === 'attack' &&
+          s.charge &&
+          s.input &&
+          s.id === target.id &&
+          Math.abs(s.frame / 60 - target.time) <= 0.6,
+      )
+      const allowCharge = !hasSeededCharge && (!hasPhysicalInputs || hasNearbyInput(target.id, target.time, ['charge']))
       const [first, charge, skill] = await Promise.all([
-        attack(steps, open, end, false),
-        attack(steps, open, end, true),
+        allowNormal ? attack(steps, open, end, false) : Promise.resolve(null),
+        allowCharge ? attack(steps, open, end, true) : Promise.resolve(null),
         press(open, end),
       ])
       // One charged attack or press can explain several hits at once. To be fair,
@@ -651,7 +756,7 @@ export async function fit(
       let better = first ?? rival
       if (first && rival && rival.cost < first.cost - 0.05) {
         const later = log.flatMap((h, i) =>
-          i > open && h.id === log[open].id && h.time <= log[open].time + 1 && onField(h) ? i : [],
+          i > open && h.id === target.id && h.time <= target.time + 1 && onField(h) ? i : [],
         )
         let chain = first
         for (const next of later) {
@@ -660,69 +765,93 @@ export async function fit(
         }
         better = rival.cost < chain.cost - 0.05 ? rival : first
       }
+      // Guard guessed charged attacks over a longer teamwide horizon so a local
+      // match can't silently flip a long-lived stance (e.g. Furina Ousia -> Pneuma).
+      const added = better?.list.at(-1)
+      if (better && added?.kind === 'attack' && added.charge && !added.input) {
+        const guardEnd = Math.min(duration, Math.max(end, target.time + 18))
+        const [baseGuard, chargeGuard, normalGuard] = await Promise.all([
+          attempt(steps, guardEnd),
+          attempt(better.list, guardEnd),
+          first ? attempt(first.list, guardEnd) : Promise.resolve(null),
+        ])
+        const baseTeam = baseGuard ? totalCost(baseGuard.costs) : Infinity
+        const chargeTeam =
+          chargeGuard &&
+          baseGuard &&
+          !dropsObservedCast(better.list, baseGuard.replay.actions, chargeGuard.replay.actions, guardEnd * 60)
+            ? totalCost(chargeGuard.costs)
+            : Infinity
+        const normalTeam = normalGuard ? totalCost(normalGuard.costs) : Infinity
+        if (chargeTeam > baseTeam - 0.05 || (first && normalTeam < chargeTeam - 0.15)) {
+          better = first && normalTeam < baseTeam - 0.05 ? first : null
+        }
+      }
       if (better) steps = better.list
-      progress(log[open].time)
+      progress(target.time)
     }
   }
 
-  const castExecuted = (r: Awaited<ReturnType<typeof attempt>>, cast: Extract<Step, { kind: 'E' }>) =>
-    Boolean(
-      r?.replay.actions.some(
-        (a) =>
-          a.id === cast.id &&
-          /^(skill|hold|unseal)/.test(a.action) &&
-          a.frame >= cast.frame - 1 &&
-          a.frame <= cast.frame + patience + 30,
-      ),
-    )
-
-  // Tap or hold can not be seen. Take the one that explains the next hits better,
-  // while never choosing a variant that fails to execute the observed cast.
+  // Tap or hold can not be seen in HUD-only mode. Compare them over a long enough
+  // horizon for delayed-payoff Hold E skills while never picking a variant that
+  // fails to execute the observed cast.
   const holds = new Map<string, boolean>()
-  for (const cast of observed.filter((s) => s.kind === 'E').sort((a, b) => a.frame - b.frame)) {
-    if (cast.kind !== 'E') continue
+  const observedSkills = observed
+    .filter((s): s is Extract<Step, { kind: 'E' }> => s.kind === 'E')
+    .sort((a, b) => a.frame - b.frame)
+  for (let i = 0; i < observedSkills.length; i++) {
+    const cast = observedSkills[i]
     await fill(cast.frame / 60)
     // The observed landing window already distinguishes the tap and hold variants.
     if (cast.plunge) continue
     const withHold = (hold: boolean) => steps.map((s) => (s === cast ? { ...cast, hold } : s))
     if (options.trustCastHold) {
-      if (cast.hold && !castExecuted(await attempt(withHold(true), cast.frame / 60 + 4), cast)) {
+      const check = await attempt(withHold(true), cast.frame / 60 + 4)
+      if (cast.hold && !(check && castExecuted(cast, check.replay.actions))) {
         steps = withHold(false)
       }
       continue
     }
-    const reach = cast.frame / 60 + 4
-    const key = cast.id + '/' + cast.icon
-    if (holds.has(key)) {
+    const nextOwn = observedSkills.slice(i + 1).find((s) => s.id === cast.id)
+    const reach = Math.min(
+      duration,
+      Math.max(
+        cast.frame / 60 + 12,
+        nextOwn ? Math.min(cast.frame / 60 + 16, nextOwn.frame / 60) : cast.frame / 60 + 12,
+      ),
+    )
+    const key = cast.icon !== null ? cast.id + '/' + cast.icon : null
+    if (key !== null && holds.has(key)) {
       const cached = holds.get(key)!
-      if (castExecuted(await attempt(withHold(cached), reach), cast)) {
+      const check = await attempt(withHold(cached), Math.min(duration, cast.frame / 60 + 4))
+      if (check && castExecuted(cast, check.replay.actions)) {
         steps = withHold(cached)
         continue
       }
     }
     const [tap, hold] = await Promise.all([attempt(withHold(false), reach), attempt(withHold(true), reach)])
-    const tapOk = castExecuted(tap, cast)
-    const holdOk = castExecuted(hold, cast)
+    const tapOk = Boolean(tap && castExecuted(cast, tap.replay.actions))
+    const holdOk = Boolean(hold && castExecuted(cast, hold.replay.actions))
     let pickHold: boolean
-    if (tapOk && !holdOk) pickHold = false
-    else if (holdOk && !tapOk) pickHold = true
-    else {
-      const own = (r: typeof tap) => (r ? (r.costs.get(cast.id) ?? 0) : Infinity)
-      pickHold = own(hold) < own(tap) - 0.1
+    let decisive = false
+    if (tapOk && !holdOk) {
+      pickHold = false
+      decisive = true
+    } else if (holdOk && !tapOk) {
+      pickHold = true
+      decisive = true
+    } else {
+      const score = (r: typeof tap) => (r ? (r.costs.get(cast.id) ?? 0) + 0.5 * totalCost(r.costs) : Infinity)
+      const diff = score(tap) - score(hold)
+      pickHold = diff > 0.1
+      decisive = Math.abs(diff) >= 0.1
     }
-    holds.set(key, pickHold)
+    if (key !== null && decisive) holds.set(key, pickHold)
     steps = withHold(pickHold)
   }
   await fill(duration)
   let last = await run(steps, duration)
-  const missing = () =>
-    steps.filter((s) => {
-      if (s.kind !== 'E' && s.kind !== 'Q') return false
-      const names = s.kind === 'Q' ? /^burst/ : /^(skill|hold|unseal)/
-      return !last.replay.actions.some(
-        (a) => a.id === s.id && names.test(a.action) && a.frame >= s.frame - 1 && a.frame <= s.frame + patience + 30,
-      )
-    })
+  const missing = () => steps.filter((s) => (s.kind === 'E' || s.kind === 'Q') && !castExecuted(s, last.replay.actions))
   // Steps added later can push out a press that was only tried.
   const idle = missing().filter((s) => s.kind === 'E' && s.tried)
   if (idle.length) {
