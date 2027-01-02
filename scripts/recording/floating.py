@@ -4,7 +4,7 @@
 Models are downloaded from Hugging Face (`seavey/genshin-combat-vision`) into `.engine/models/`
 by `bun run setup:ocr` / `bun run read:combat` (or overridden via `GENSHIN_AXIS_MODELS_DIR`):
 - floating_dmg_yolo_v7.onnx: 2-class detector (0=damage, 1=non_damage reaction words & +healing)
-- floating_dmg_ocr_v8_overlap.onnx: 48x224 BGR CRNN with 8px left pad, chars='0123456789X' ('X'=reject)
+- floating_dmg_ocr_v8_upload.onnx: 48x224 BGR CRNN with 8px left pad, chars='0123456789X' ('X'=reject)
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def default_models_dir() -> Path:
 
 DEFAULT_MODELS_DIR = default_models_dir()
 DEFAULT_YOLO_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_yolo_v7.onnx"
-DEFAULT_OCR_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_ocr_v8_overlap.onnx"
+DEFAULT_OCR_ONNX = DEFAULT_MODELS_DIR / "floating_dmg_ocr_v8_upload.onnx"
 
 
 def letterbox(img: np.ndarray, new_size: int = 960) -> tuple[np.ndarray, float, tuple[int, int]]:
