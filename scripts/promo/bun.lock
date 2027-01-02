@@ -1,0 +1,21 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "genshin-axis-promo",
+      "dependencies": {
+        "@fontsource-variable/inter": "^6.0.3",
+        "@fontsource-variable/noto-sans-kr": "^6.0.2",
+        "@fontsource-variable/noto-sans-sc": "^6.0.2",
+      },
+    },
+  },
+  "packages": {
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.3", "", {}, "sha512-QzlUocp2GxMmIfps17LnUZytDXffgL7UM+1t2h36j0am6bKF1WMsyaBspS5/J3vTF6me+IIyvO0xzKwE82dkDw=="],
+
+    "@fontsource-variable/noto-sans-kr": ["@fontsource-variable/noto-sans-kr@6.0.2", "", {}, "sha512-lM6jR97sXJEJLW4grIP6xTFyQwoImoqgDC1IGAwX2SIlKPL6tUJnZxVoZf7qF5Dxk0jVncpp5yYBy/wf7WCA1Q=="],
+
+    "@fontsource-variable/noto-sans-sc": ["@fontsource-variable/noto-sans-sc@6.0.2", "", {}, "sha512-a4/fndDsi63CaF1kuY7JgeiYAsH4l/M8jMXCthyjSWIthiUbcdeKYt2Y1rbDHk0cnF2i253NQT9AsxyyjK/QnA=="],
+  }
+}
