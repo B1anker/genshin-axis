@@ -765,8 +765,10 @@ export async function fit(
         }
         better = rival.cost < chain.cost - 0.05 ? rival : first
       }
-      // Guard guessed charged attacks over a longer teamwide horizon so a local
-      // match can't silently flip a long-lived stance (e.g. Furina Ousia -> Pneuma).
+      // Guard guessed charged attacks over a longer horizon for the attacking character
+      // so a local match can't silently flip a long-lived stance (e.g. Furina Ousia -> Pneuma)
+      // or drop an observed cast, without penalizing unattributed teammate coordinated hits
+      // (e.g. Xingqiu / Yelan rain swords triggered by Hu Tao N1C).
       const added = better?.list.at(-1)
       if (better && added?.kind === 'attack' && added.charge && !added.input) {
         const guardEnd = Math.min(duration, Math.max(end, target.time + 18))
@@ -775,16 +777,17 @@ export async function fit(
           attempt(better.list, guardEnd),
           first ? attempt(first.list, guardEnd) : Promise.resolve(null),
         ])
-        const baseTeam = baseGuard ? totalCost(baseGuard.costs) : Infinity
-        const chargeTeam =
+        const ownCost = (r: Awaited<ReturnType<typeof attempt>>) => (r ? (r.costs.get(target.id) ?? 0) : Infinity)
+        const baseOwn = ownCost(baseGuard)
+        const chargeOwn =
           chargeGuard &&
           baseGuard &&
           !dropsObservedCast(better.list, baseGuard.replay.actions, chargeGuard.replay.actions, guardEnd * 60)
-            ? totalCost(chargeGuard.costs)
+            ? ownCost(chargeGuard)
             : Infinity
-        const normalTeam = normalGuard ? totalCost(normalGuard.costs) : Infinity
-        if (chargeTeam > baseTeam - 0.05 || (first && normalTeam < chargeTeam - 0.15)) {
-          better = first && normalTeam < baseTeam - 0.05 ? first : null
+        const normalOwn = ownCost(normalGuard)
+        if (chargeOwn > baseOwn - 0.05 || (first && normalOwn < chargeOwn - 0.15)) {
+          better = first && normalOwn < baseOwn - 0.05 ? first : null
         }
       }
       if (better) steps = better.list
@@ -792,10 +795,11 @@ export async function fit(
     }
   }
 
-  // Tap or hold can not be seen in HUD-only mode. Compare them over a long enough
-  // horizon for delayed-payoff Hold E skills while never picking a variant that
-  // fails to execute the observed cast.
-  const holds = new Map<string, boolean>()
+  // Tap or hold can not be seen in HUD-only mode, and characters frequently mix
+  // Hold E and Tap E within one rotation using the same icon (e.g. Skirk hE -> Q
+  // opener followed by tE Seven-Phase Flash stance, or Zhongli hE shield / tE pillar).
+  // Evaluate each observed E independently over its forward window while never
+  // picking a variant that fails to execute the cast.
   const observedSkills = observed
     .filter((s): s is Extract<Step, { kind: 'E' }> => s.kind === 'E')
     .sort((a, b) => a.frame - b.frame)
@@ -815,42 +819,100 @@ export async function fit(
     const nextOwn = observedSkills.slice(i + 1).find((s) => s.id === cast.id)
     const reach = Math.min(
       duration,
-      Math.max(
-        cast.frame / 60 + 12,
-        nextOwn ? Math.min(cast.frame / 60 + 16, nextOwn.frame / 60) : cast.frame / 60 + 12,
-      ),
+      nextOwn
+        ? Math.min(cast.frame / 60 + 16, Math.max(cast.frame / 60 + 6, nextOwn.frame / 60))
+        : cast.frame / 60 + 12,
     )
-    const key = cast.icon !== null ? cast.id + '/' + cast.icon : null
-    if (key !== null && holds.has(key)) {
-      const cached = holds.get(key)!
-      const check = await attempt(withHold(cached), Math.min(duration, cast.frame / 60 + 4))
-      if (check && castExecuted(cast, check.replay.actions)) {
-        steps = withHold(cached)
-        continue
-      }
-    }
     const [tap, hold] = await Promise.all([attempt(withHold(false), reach), attempt(withHold(true), reach)])
     const tapOk = Boolean(tap && castExecuted(cast, tap.replay.actions))
     const holdOk = Boolean(hold && castExecuted(cast, hold.replay.actions))
+    const scoreHold = (r: typeof tap) => (r ? (r.costs.get(cast.id) ?? 0) + 0.5 * totalCost(r.costs) : Infinity)
     let pickHold: boolean
-    let decisive = false
     if (tapOk && !holdOk) {
       pickHold = false
-      decisive = true
     } else if (holdOk && !tapOk) {
       pickHold = true
-      decisive = true
     } else {
-      const score = (r: typeof tap) => (r ? (r.costs.get(cast.id) ?? 0) + 0.5 * totalCost(r.costs) : Infinity)
-      const diff = score(tap) - score(hold)
-      pickHold = diff > 0.1
-      decisive = Math.abs(diff) >= 0.1
+      pickHold = scoreHold(tap) - scoreHold(hold) > 0.1
     }
-    if (key !== null && decisive) holds.set(key, pickHold)
+    if (pickHold && tapOk && holdOk) {
+      // If the character stays on-field and lands multiple hits after E, hold can look
+      // artificially cheaper before `fill()` places the stance normal attacks that only
+      // tap E enables (e.g. Skirk Tap E Seven-Phase Flash vs Hold E + Burst Havoc: Ruin).
+      const field = stretches.find(
+        (s) => s.id === cast.id && cast.frame / 60 >= s.pts - start - 0.1 && cast.frame / 60 <= s.end - start + 0.1,
+      )
+      const stretchEnd = field ? Math.min(reach, field.end - start) : cast.frame / 60
+      const onFieldAfter = log.filter(
+        (h) => h.id === cast.id && h.time > cast.frame / 60 && h.time <= stretchEnd + 0.3,
+      ).length
+      if (onFieldAfter >= 3) {
+        const savedSteps = steps
+        const savedTried = new Set(tried)
+        steps = savedSteps.map((s) => (s === cast ? { ...cast, hold: true } : s))
+        await fill(stretchEnd)
+        const holdSteps = steps
+        const holdTried = new Set(tried)
+        const holdFilled = await run(holdSteps, reach)
+
+        steps = savedSteps.map((s) => (s === cast ? { ...cast, hold: false } : s))
+        tried.clear()
+        for (const t of savedTried) tried.add(t)
+        await fill(stretchEnd)
+        const tapFilled = await run(steps, reach)
+
+        if (scoreHold(holdFilled) < scoreHold(tapFilled) - 0.1) {
+          steps = holdSteps
+          tried.clear()
+          for (const t of holdTried) tried.add(t)
+        }
+        continue
+      }
+    }
     steps = withHold(pickHold)
   }
   await fill(duration)
   let last = await run(steps, duration)
+  // If a physical multi-hit normal attack pressed right before an observed swap kept
+  // swinging past the swap time (the player swap-cancelled it), trim its contact count.
+  if (priorInputs.length) {
+    const swaps = observed.filter((s): s is Extract<Step, { kind: 'swap' }> => s.kind === 'swap')
+    for (const sw of swaps) {
+      const actualSwap = last.replay.actions.find(
+        (a) => a.action === 'swap' && a.id === sw.id && a.frame >= sw.frame - 6 && a.frame <= sw.frame + 60,
+      )
+      if (!actualSwap || actualSwap.frame <= sw.frame + 12) continue
+      const blocker = [...steps]
+        .filter(
+          (s): s is Extract<Step, { kind: 'attack' }> =>
+            s.kind === 'attack' &&
+            !s.charge &&
+            Boolean(s.input) &&
+            !s.cut &&
+            s.frame < sw.frame &&
+            sw.frame - s.frame <= 45,
+        )
+        .sort((a, b) => b.frame - a.frame)[0]
+      if (!blocker) continue
+      for (const cut of [1, 2, 3]) {
+        const nextSteps = steps.map((s) => (s === blocker ? { ...blocker, cut } : s))
+        const after = await attempt(nextSteps, duration)
+        if (!after) continue
+        const nextSwap = after.replay.actions.find(
+          (a) => a.action === 'swap' && a.id === sw.id && a.frame >= sw.frame - 6 && a.frame <= sw.frame + 60,
+        )
+        if (
+          nextSwap &&
+          nextSwap.frame < actualSwap.frame - 6 &&
+          totalCost(after.costs) <= totalCost(last.costs) + 0.15
+        ) {
+          steps = nextSteps
+          last = after
+          break
+        }
+      }
+    }
+  }
   const missing = () => steps.filter((s) => (s.kind === 'E' || s.kind === 'Q') && !castExecuted(s, last.replay.actions))
   // Steps added later can push out a press that was only tried.
   const idle = missing().filter((s) => s.kind === 'E' && s.tried)

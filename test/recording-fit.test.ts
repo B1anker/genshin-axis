@@ -495,4 +495,164 @@ describe('第一阶段时间轴重建回归保护', () => {
     assert.match(base, /anemo=0\.5/)
     assert.match(base, /pyro=0\.5/)
   })
+
+  test('同图标战技混用长按与点按姿态时各自独立判定，不被首轮长按缓存锁死', async () => {
+    // E1 at t=0.5s is Hold E (enables Burst nuke at t=5.5s).
+    // E2 at t=10.5s shares icon=1 and is Tap E (enables Cryo NA stance for t=11..14s),
+    // even though Hold E + Q2 at t=11.5s would fire a decoy nuke overlapping one NA hit before fill().
+    const mixedStanceSim: Simulate = async (text) => {
+      let inStance = false
+      let holdReady = false
+      const hits: SimHit[] = []
+      const actions: { frame: number; id: string; action: string }[] = []
+      for (const line of text.split('\n')) {
+        const frame = +(/wait\((\d+)/.exec(line)?.[1] ?? 0)
+        if (/skirk skill\[hold=1\]/.test(line)) {
+          inStance = false
+          holdReady = true
+          actions.push({ frame, id: 'skirk', action: 'hold' })
+        } else if (/skirk skill;/.test(line)) {
+          inStance = true
+          holdReady = false
+          actions.push({ frame, id: 'skirk', action: 'skill' })
+        } else if (/skirk burst/.test(line)) {
+          actions.push({ frame, id: 'skirk', action: 'burst' })
+          if (holdReady) {
+            hits.push(
+              simHit(frame + 30, 200000, {
+                id: 'skirk',
+                element: 'cryo',
+                ability: 'Havoc',
+                tag: 5,
+                calc: { cr: 1, cd: 2 },
+                crit: true,
+              }),
+            )
+          }
+        } else if (/skirk attack/.test(line)) {
+          actions.push({ frame, id: 'skirk', action: 'attack' })
+          hits.push(
+            simHit(frame + 12, inStance ? 180000 : 1500, {
+              id: 'skirk',
+              element: inStance ? 'cryo' : 'physical',
+              ability: inStance ? 'Normal (Skill) 1' : 'Normal 1',
+              tag: 1,
+              calc: { cr: 1, cd: 2 },
+              crit: true,
+            }),
+          )
+        }
+      }
+      return { hits, actions }
+    }
+
+    const log: LogHit[] = [
+      { time: 6.0, id: 'skirk', element: 'cryo', damage: 200000 },
+      { time: 11.2, id: 'skirk', element: 'cryo', damage: 180000 },
+      { time: 12.0, id: 'skirk', element: 'cryo', damage: 180000 },
+      { time: 12.8, id: 'skirk', element: 'cryo', damage: 180000 },
+      { time: 13.6, id: 'skirk', element: 'cryo', damage: 180000 },
+    ]
+    const res = await fit(
+      log,
+      [stretch('skirk', 0, 2), stretch('furina', 2, 5), stretch('skirk', 5, 15)],
+      [
+        cast('E', 'skirk', 0.5, 1),
+        cast('Q', 'skirk', 5.5, null),
+        cast('E', 'skirk', 10.5, 1),
+        cast('Q', 'skirk', 11.5, null),
+      ],
+      0,
+      15,
+      mixedStanceSim,
+    )
+    const eSteps = res.steps.filter((s) => s.kind === 'E' && s.id === 'skirk')
+    assert.equal(eSteps.length, 2)
+    assert.equal(eSteps[0].kind === 'E' && eSteps[0].hold, true)
+    assert.equal(eSteps[1].kind === 'E' && eSteps[1].hold, false)
+    assert.equal(res.steps.filter((s) => s.kind === 'attack' && s.id === 'skirk').length, 4)
+  })
+
+  test('长视野重击守卫只核对当前角色自身损失，不被未归属的后台协同水剑误杀', async () => {
+    const coordSim: Simulate = async (text) => {
+      const hits: SimHit[] = []
+      const actions: { frame: number; id: string; action: string }[] = []
+      for (const line of text.split('\n')) {
+        const frame = +(/wait\((\d+)/.exec(line)?.[1] ?? 0)
+        if (/hutao charge/.test(line)) {
+          actions.push({ frame, id: 'hutao', action: 'charge' })
+          hits.push(
+            simHit(frame + 18, 55000, {
+              id: 'hutao',
+              element: 'pyro',
+              ability: 'Charge Attack',
+              tag: 2,
+              calc: { cr: 1, cd: 2 },
+              crit: true,
+            }),
+          )
+          // Triggers 6 off-field Xingqiu/Yelan coordinated Hydro hits that are NOT attributed to xingqiu/yelan in `log`.
+          for (let k = 0; k < 3; k++) {
+            hits.push(
+              simHit(frame + 10 + k * 4, 6000, { id: 'xingqiu', element: 'hydro', ability: 'Raincutter', tag: 5 }),
+            )
+            hits.push(
+              simHit(frame + 12 + k * 4, 9000, { id: 'yelan', element: 'hydro', ability: 'Exquisite Throw', tag: 5 }),
+            )
+          }
+        }
+      }
+      return { hits, actions }
+    }
+    const res = await fit(
+      [{ time: 2.3, id: 'hutao', element: 'pyro', damage: 55000 }],
+      [stretch('hutao', 0, 10)],
+      [],
+      0,
+      10,
+      coordSim,
+    )
+    assert.equal(
+      res.steps.some((s) => s.kind === 'attack' && s.id === 'hutao' && s.charge),
+      true,
+    )
+  })
+
+  test('OBS 模式下切人前的多段物理普攻若把观测切人顶晚，会自动补 cut 截断', async () => {
+    const swapBlockSim: Simulate = async (text) => {
+      let cur = 0
+      const hits: SimHit[] = []
+      const actions: { frame: number; id: string; action: string }[] = []
+      for (const line of text.split('\n')) {
+        const waitAt = +(/wait\((\d+)/.exec(line)?.[1] ?? 0)
+        cur = Math.max(cur, waitAt)
+        const cutMatch = /anastasya attack(?:\[cut=(\d+)\])?;/.exec(line)
+        if (cutMatch) {
+          const cut = cutMatch[1] ? Number(cutMatch[1]) : 3
+          actions.push({ frame: cur, id: 'anastasya', action: 'attack' })
+          hits.push(simHit(cur + 10, 10000, { id: 'anastasya', element: 'cryo', ability: 'Normal 4', tag: 1 }))
+          cur += cut === 1 ? 16 : 48
+        } else if (/danica swap;/.test(line)) {
+          actions.push({ frame: cur, id: 'danica', action: 'swap' })
+          cur += 6
+        }
+      }
+      return { hits, actions }
+    }
+    const res = await fit(
+      [{ time: 3.43, id: 'anastasya', element: 'cryo', damage: 10000 }],
+      [stretch('anastasya', 0, 3.6), stretch('danica', 3.6, 6)],
+      [],
+      0,
+      6,
+      swapBlockSim,
+      undefined,
+      [],
+      { inputs: [{ kind: 'attack', id: 'anastasya', pts: 3.27, duration: 0.1 }] },
+    )
+    const rec = script(res.steps, 'anastasya')
+    assert.match(rec, /anastasya attack\[cut=1\];/)
+    const swapAct = res.replay.actions.find((a) => a.action === 'swap' && a.id === 'danica')
+    assert.ok(swapAct && swapAct.frame <= 222)
+  })
 })
