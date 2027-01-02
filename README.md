@@ -291,3 +291,7 @@ check-combat.ts 让目录中每个角色分别以满资源和零资源站场 45 
 - 敌人模板只使用基础抗性，冻结免疫、等级、目标数量与掉球另设。目标固定不移动、不主动攻击。开启敌人掉球时采用高生命训练靶和相同的限时，按引擎的伤害阈值掉球。未实现怪物 AI、元素盾阶段、位移聚怪、受击打断和实战操作误差。默认只有切人附加延迟。多目标统计合计 DPS。
 - 排轴器有部分角色的专用手法，其他角色使用通用动作。未枚举全部动作、命中位置、特殊参数、取消时机或队友交替方式。最高分是当前候选中的估计值。天赋和副词条允许假想配置，不校验强化分配或所有突破、稀有度限制。
 - 模拟结果依赖[本地实现和数据](docs/engine/UPSTREAM.md)。运行 `bun run catalog` 从仓库数据表和锁定的中文名[重建目录](scripts/catalog.ts)。上游许可见 [AGPL-3.0](licenses/gcsim-AGPL-3.0.txt) 和 [历史 MIT 声明](licenses/gcsim-MIT.txt)。英、韩、日文的游戏名称和描述取自 genshin-db（[MIT](licenses/genshin-db-MIT.txt)）。数字字体 Alegreya Sans 使用 [SIL OFL 1.1](licenses/alegreya-sans-OFL.txt)。元素徽记与横幅动态背景为本仓库自绘（[徽记](ui/src/components/calculator/PartyArt.tsx)、[背景](ui/src/lib/studio-art.ts)）。角色及图标权利归相应权利人。本工具为非官方项目。
+
+## 宣传短片
+
+[scripts/promo](scripts/promo/README.md) 生成中英文宣传片，有 26 秒和 74 秒两种长度、竖屏和横屏两种画幅，画面录自真实页面，数字取自当前引擎和实机对照数据。

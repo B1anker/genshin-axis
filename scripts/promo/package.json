@@ -1,0 +1,10 @@
+{
+  "name": "genshin-axis-promo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/noto-sans-kr": "^6.0.2",
+    "@fontsource-variable/noto-sans-sc": "^6.0.2"
+  }
+}
