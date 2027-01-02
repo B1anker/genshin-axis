@@ -7,6 +7,7 @@ import {
   easeOut,
   emblem,
   fillPlate,
+  fit,
   g,
   gold,
   gradient,
@@ -32,21 +33,25 @@ export function end(t: number) {
   lightBackdrop(t)
 
   const drawn = easeInOut(span(t, 21.95, 22.55), 3)
-  const logoHeight = (640 * 632) / 1178
-  const edge = 64 + 660 * drawn
+  const [logoTop, logoWidth] = fit([190, 640], [84, 440])
+  const logoHeight = (logoWidth * 632) / 1178
+  const edge = 64 + (logoWidth + 20) * drawn
   layer(() => {
-    clip(0, 150, edge, logoHeight + 80)
-    g.drawImage(picture('logo-light'), 48, 190, 640, logoHeight)
+    clip(0, logoTop - 40, edge, logoHeight + 80)
+    g.drawImage(picture('logo-light'), 48, logoTop, logoWidth, logoHeight)
   })
   if (drawn > 0 && drawn < 1) {
     g.fillStyle = playhead
-    g.fillRect(edge, 170, 8, logoHeight + 40)
+    g.fillRect(edge, logoTop - 20, 8, logoHeight + 40)
   }
 
-  headline(copy.closing[0], t, 22.3, stay, 720, pick(118, 132))
-  headline(copy.closing[1], t, 22.42, stay, pick(862, 852), pick(118, 132))
+  headline(copy.closing[0], t, 22.3, stay, fit(720, 470), fit(pick(118, 132), 112))
+  headline(copy.closing[1], t, 22.42, stay, fit(pick(862, 852), pick(602, 588)), fit(pick(118, 132), 112))
 
+  // The rest is placed for the vertical film and moves up as one block in the other.
+  const lift = fit(0, -260)
   layer(() => {
+    g.translate(0, lift)
     clip(0, 900, easeOut(span(t, 22.75, 23.3)) * 1064, 220)
     const fill = gradient(56, 0, 950, 0, [
       [0, ink],
@@ -64,6 +69,7 @@ export function end(t: number) {
   })
   layer(
     () => {
+      g.translate(0, lift)
       text(copy.local, 64, 1130, { size: 46, font: 'Inter' })
       text('English  ·  中文  ·  한국어  ·  日本語', 64, 1200, { size: 40, font: 'Inter', color: muted })
       text(copy.unofficial, 64, 1266, { size: 31, weight: 500, font: 'Inter', color: muted })
@@ -77,14 +83,14 @@ function slat(i: number, t: number) {
   const member = team[i]
   const [deep, main, light] = tones[member.element]
   const below = (1 - easeOut(span(t, 21.85 + i * 0.07, 22.5 + i * 0.07))) * 640
-  const [x, y, w, h] = [i * 270, 1340 + below, 270, 620]
-  const slant = lean(h) * 0.35
+  const [x, y, w, h] = fit([i * 270, 1340 + below, 270, 620], [1050 + i * 222, 330 + below * 2, 222, H])
+  const slant = fit(lean(h) * 0.35, -60)
   layer(() => {
     g.beginPath()
-    g.moveTo(x + (i ? slant : -80), y - i * 10)
-    g.lineTo(x + w + slant - 10, y - (i + 1) * 10)
+    g.moveTo(x + (i || fit(false, true) ? slant : -80), y - i * 10)
+    g.lineTo(x + w + slant - 10 + fit(0, i === 3 ? 120 : 0), y - (i + 1) * 10)
     g.lineTo(x + w - 10 + (i === 3 ? 90 : 0), H + 10)
-    g.lineTo(x - (i ? 0 : 80), H + 10)
+    g.lineTo(x - (i ? 0 : fit(80, 0)), H + 10)
     g.closePath()
     g.clip()
     g.fillStyle = gradient(x, y, x + w, y + h, [
@@ -99,6 +105,12 @@ function slat(i: number, t: number) {
     g.shadowBlur = 20
     g.shadowOffsetX = 10
     const sway = Math.sin(t * 1.6 + i * 0.9) * 5
-    g.drawImage(picture(member.portrait), x + w / 2 - 306, H - 632 + below + sway, 640, 640)
+    g.drawImage(
+      picture(member.portrait),
+      x + w / 2 - fit(306, 400),
+      H - fit(632, 800) + below + sway,
+      fit(640, 800),
+      fit(640, 800),
+    )
   })
 }

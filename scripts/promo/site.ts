@@ -8,6 +8,15 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 export const work = resolve(root, '.engine/promo')
 export const fonts = resolve(here, 'node_modules/@fontsource-variable')
 
+/** Length of each cut in seconds. */
+export const cuts = { short: 26, long: 74 }
+export type Cut = keyof typeof cuts
+
+export { shapes, type Shape } from './shape.ts'
+import type { Shape } from './shape.ts'
+/** Folder of the recorded clips, below `work`. */
+export const footageOf = (lang: Lang, shape: Shape) => (shape === 'wide' ? `${lang}-wide` : lang)
+
 export type Lang = 'en' | 'zh'
 export const langs: Lang[] = ['en', 'zh']
 

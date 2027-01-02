@@ -294,4 +294,4 @@ check-combat.ts 让目录中每个角色分别以满资源和零资源站场 45 
 
 ## 宣传短片
 
-[scripts/promo](scripts/promo/README.md) 生成中英文竖屏宣传短片，画面录自真实页面，数字取自当前引擎和实机对照数据。
+[scripts/promo](scripts/promo/README.md) 生成中英文宣传片，有 26 秒和 74 秒两种长度、竖屏和横屏两种画幅，画面录自真实页面，数字取自当前引擎和实机对照数据。

@@ -3,7 +3,7 @@
 
 Scene changes fall on bar lines. During the recorded-fight scene every real hit
 clicks, and the large ones pluck a note whose pitch and volume follow the damage.
-Needs NumPy. Usage: python3 scripts/promo/soundtrack.py .engine/promo
+Needs NumPy. Usage: python3 scripts/promo/soundtrack.py .engine/promo/en short
 """
 
 import json
@@ -14,7 +14,8 @@ import wave
 import numpy as np
 
 RATE = 48000
-LENGTH = 26.0
+FOOTAGE, CUT = Path(sys.argv[1]), sys.argv[2]
+LENGTH = {"short": 26.0, "long": 74.0}[CUT]
 SAMPLES = int(RATE * (LENGTH + 1))
 rng = np.random.default_rng(7)
 
@@ -122,27 +123,80 @@ B_MINOR = (47, [59, 62, 66, 69])
 G = (43, [59, 62, 67, 69])
 D = (50, [57, 62, 66, 69])
 A = (45, [57, 61, 64, 69])
-BARS = [B_MINOR, G, A, D, B_MINOR, G, D, A, B_MINOR, G, A, D, D]
-FULL = range(3, 8)  # from the drop at 6 s to the recorded fight at 16 s
-
 _ = None
-MELODY = {  # eighth notes
-    0: [71, _, 74, 76, 78, _, 76, 74],
-    1: [74, _, 71, 69, 71, _, 74, 76],
-    2: [76, 76, 78, 78, 81, 81, 83, _],
-    3: [86, _, 83, 81, _, 83, 86, 88],
-    4: [86, _, 83, 81, 78, _, 81, 83],
-    5: [83, _, 81, 78, _, 76, 78, 81],
-    6: [86, _, 83, 81, _, 83, 86, 90],
-    7: [88, _, 86, 83, 81, 83, 86, _],
-    11: [74, _, 78, 81, 86, _, 83, 86],
-    12: [90],
+PHRASES = {  # eighth notes
+    "ask": [71, _, 74, 76, 78, _, 76, 74],
+    "answer": [74, _, 71, 69, 71, _, 74, 76],
+    "climb": [76, 76, 78, 78, 81, 81, 83, _],
+    "hook1": [86, _, 83, 81, _, 83, 86, 88],
+    "hook2": [86, _, 83, 81, 78, _, 81, 83],
+    "hook3": [83, _, 81, 78, _, 76, 78, 81],
+    "hook4": [86, _, 83, 81, _, 83, 86, 90],
+    "hook5": [88, _, 86, 83, 81, 83, 86, _],
+    "sink": [78, _, 76, 74, _, 73, 71, _],
+    "sigh": [74, _, 71, _, 69, _, 66, _],
+    "lift": [74, _, 78, 81, 86, _, 83, 86],
+    "last": [90],
 }
 
+# One bar per row: chord, drums, melody.
+OPENING = [
+    (B_MINOR, "none", "ask"),
+    (G, "walk", "answer"),
+    (A, "build", "climb"),
+    (D, "full", "hook1"),
+    (B_MINOR, "full", "hook2"),
+    (G, "full", "hook3"),
+    (D, "full", "hook4"),
+    (A, "turn", "hook5"),
+]
+RECORDING = [(B_MINOR, "soft", None), (G, "soft", None), (A, "steady", None)]
+ENDING = [(D, "none", "lift"), (D, "none", "last")]
+SCORES = {
+    "short": [*OPENING, *RECORDING, *ENDING],
+    "long": [
+        *OPENING,
+        # The hardest hit: the drums drop out and come back with its last factor.
+        (B_MINOR, "none", None),
+        (B_MINOR, "none", None),
+        (G, "soft", None),
+        (A, "build", None),
+        (D, "full", "hook1"),
+        # Energy
+        (B_MINOR, "walk", "ask"),
+        (G, "walk", "answer"),
+        (D, "walk", "ask"),
+        (A, "walk", "climb"),
+        # A 5-star for a 4-star
+        (G, "soft", None),
+        (A, "build", None),
+        (B_MINOR, "walk", "sink"),
+        (G, "walk", "sigh"),
+        (A, "walk", "answer"),
+        # Upgrades
+        (B_MINOR, "walk", "ask"),
+        (G, "steady", "answer"),
+        (A, "build", "climb"),
+        (D, "full", "hook1"),
+        (A, "turn", "hook5"),
+        # Your team
+        (B_MINOR, "full", "hook2"),
+        (G, "full", "hook3"),
+        (D, "full", "hook4"),
+        (A, "turn", "hook5"),
+        *RECORDING,
+        (D, "none", "lift"),
+        (G, "none", "answer"),
+        (D, "none", "last"),
+    ],
+}
+SCORE = SCORES[CUT]
+FULL = ("full", "turn")
 
-def play_chord(bar, start, root, chord):
-    full, ending = bar in FULL, bar >= 11
-    seconds = 2.0 if bar < 12 else 2.9
+
+def play_chord(bar, start, root, chord, drums):
+    full, ending = drums in FULL, start >= LENGTH - 4
+    seconds = 2.0 if bar < len(SCORE) - 1 else 2.9
     t = times(seconds + 0.3)
     level = np.minimum(1, t / 0.25) * np.minimum(1, (seconds + 0.3 - t) / 0.35)
     for note, pan in zip(chord, (-0.6, 0.5, -0.3, 0.6)):
@@ -161,8 +215,8 @@ def play_chord(bar, start, root, chord):
         put(dry, sub, start, 0.24)
 
 
-def play_drums(bar, start):
-    if bar in FULL:
+def play_drums(start, drums):
+    if drums in FULL:
         for k in range(4):
             put(dry, kick, start + k * 0.5, 0.62)
             put(dry, open_hat, start + k * 0.5 + 0.25, 0.085, -0.25)
@@ -171,20 +225,20 @@ def play_drums(bar, start):
         put(wet, clap, start + 1.5, 0.06)
         for k in range(16):
             put(dry, hat, start + k * 0.125, 0.075 if k % 2 else 0.045, 0.25)
-        if bar == FULL[-1]:
+        if drums == "turn":
             for k in range(6):
                 put(dry, clap, start + 1.25 + k * 0.125, 0.09 + 0.03 * k)
-    elif bar in (1, 8, 9):
+    elif drums in ("walk", "soft"):
         for beat in (0, 1.0):
-            put(dry, kick, start + beat, 0.5 if bar == 1 else 0.30)
+            put(dry, kick, start + beat, 0.5 if drums == "walk" else 0.30)
         for k in range(8):
-            put(dry, hat, start + k * 0.25, 0.05 if bar == 1 else 0.035, 0.25)
-    elif bar == 2:
+            put(dry, hat, start + k * 0.25, 0.05 if drums == "walk" else 0.035, 0.25)
+    elif drums == "build":
         for k in range(6):
             put(dry, kick, start + k * 0.25, 0.25 + 0.04 * k)
         for k in range(12):
             put(dry, clap, start + k * 0.125, 0.03 + 0.012 * k)
-    elif bar == 10:
+    elif drums == "steady":
         for k in range(4):
             put(dry, kick, start + k * 0.5, 0.45 if k else 1.05)
             put(dry, open_hat, start + k * 0.5 + 0.25, 0.06)
@@ -192,14 +246,14 @@ def play_drums(bar, start):
             put(dry, clap, start + beat, 0.22)
 
 
-def play_melody(bar, start, notes):
+def play_melody(start, notes, full):
     for k, note in enumerate(notes):
         if note is None:
             continue
         string, at, pan = pluck(note, 1.6, 0.6), start + k * 0.25, (-0.25, 0.25)[k % 2]
-        put(dry, string, at, 0.20 if bar in FULL else 0.22, pan)
+        put(dry, string, at, 0.20 if full else 0.22, pan)
         put(wet, string, at, 0.12, -pan)
-        if bar in FULL:
+        if full:
             put(wet, bell(note, 0.7), at, 0.035, pan)
 
 
@@ -238,29 +292,83 @@ def play_app_scenes(tried):
     put(dry, impact(1.2), 14, 0.34)
 
 
-def play_fight(audit):
+def play_fight(audit, start):
     click = band(clap, 2500)[: int(0.05 * RATE)]
     notes = [71, 74, 78, 81, 83, 86, 90]
     peak = max(row["recorded"] or 0 for row in audit["rows"])
     for row in audit["rows"]:
         if not row["recorded"]:
             continue
-        at, share = 16.6 + row["t"] / audit["duration"] * 3.1, row["recorded"] / peak
+        at, share = start + 0.6 + row["t"] / audit["duration"] * 3.1, row["recorded"] / peak
         put(dry, click, at, 0.012 + 0.02 * share**0.5, -0.4)
         if share > 0.14:
             note = notes[min(6, int(share**0.6 * 7))]
             put(dry, pluck(note, 0.9, 0.7), at, 0.05 + 0.13 * share, 0.2)
             put(wet, pluck(note, 0.6), at, 0.05)
     t = times(0.9)
-    put(dry, band(noise(t), 900, 8000) * (t / 0.9) ** 2.5, 19.1, 0.12)
-    put(dry, impact(1.8), 20, 0.6)
-    put(wet, bell(86, 1.2) + bell(81, 1.2), 20, 0.09)
+    put(dry, band(noise(t), 900, 8000) * (t / 0.9) ** 2.5, start + 3.1, 0.12)
+    put(dry, impact(1.8), start + 4, 0.6)
+    put(wet, bell(86, 1.2) + bell(81, 1.2), start + 4, 0.09)
+
+
+def play_hardest_hit(start):
+    put(dry, impact(2.0), start + 0.25, 0.7)
+    put(wet, bell(83, 1.6) + bell(78, 1.6), start + 0.25, 0.09)
+    t = times(0.4)
+    put(dry, band(noise(t), 600, 5000) * (1 - t / 0.4), start + 2.0, 0.14)
+    for at, note in zip((2.5, 3.5, 4.5, 5.5), (71, 74, 78, 81)):  # the factors
+        for k, interval in enumerate((0, 7, 12)):
+            put(dry, pluck(note + interval, 1.6, 0.7), start + at + k * 0.03, 0.2, 0.2 * k - 0.2)
+            put(wet, pluck(note + interval, 1.0), start + at, 0.06)
+        put(dry, kick, start + at, 0.55)
+        put(dry, band(clap, 1200), start + at, 0.14)
+    t = times(1.2)
+    put(dry, band(noise(t), 900, 9000) * (t / 1.2) ** 2.6, start + 5.8, 0.2)
+    put(dry, impact(2.2), start + 7, 0.75)
+    crit = bell(93, 1.6) + 0.6 * bell(98, 1.6) + 0.5 * bell(86, 1.6)
+    put(dry, crit, start + 7, 0.11)
+    put(wet, crit, start + 7, 0.10)
+
+
+def play_swap(start):
+    put(dry, whoosh(0.4, 0.4), start + 0.15, 0.16, -0.5)
+    put(dry, bell(78, 0.9), start + 0.5, 0.07)
+    put(dry, whoosh(0.45, 0.7), start + 1.65, 0.22, 0.5)
+    put(dry, impact(1.2), start + 2, 0.5)
+    put(dry, bell(90, 1.2), start + 2, 0.08)
+    put(dry, impact(2.0), start + 4, 0.6)
+    for k, note in enumerate((74, 71, 66)):  # the verdict falls
+        put(dry, pluck(note, 1.6, 0.6), start + 4.05 + k * 0.14, 0.24)
+        put(wet, pluck(note, 1.2), start + 4.05 + k * 0.14, 0.08)
+
+
+def play_upgrades(start, clip):
+    for note, tick in zip((78, 81, 83, 86), clip["ticks"]):
+        at = start + 6 + (tick - clip["cue"]) / 60
+        put(dry, bell(note, 0.8), at, 0.09)
+        put(dry, whoosh(0.3, 0.3), at, 0.12)
+    put(dry, impact(1.8), start + 6, 0.55)
+    crown = bell(90, 1.6) + bell(86, 1.6) + 0.7 * bell(93, 1.6)
+    put(dry, crown, start + 6, 0.07)
+    put(wet, crown, start + 6, 0.09)
+    put(dry, bell(93, 1.2), start + 8.5, 0.1)  # the best gain per 5-star is outlined
+
+
+def play_setup(start):
+    for k in range(1, 4):
+        put(dry, whoosh(0.35, 0.5), start + 2 * k - 0.17, 0.2, (-0.5, 0.5)[k % 2])
+    for k, note in enumerate((78, 81, 83, 86)):  # four picks
+        put(dry, bell(note, 0.5), start + k * 0.5, 0.06)
+    for k in range(6):  # six constellations
+        put(dry, bell([74, 76, 78, 81, 83, 86][k], 0.5), start + 2.25 + k * 0.25, 0.07)
 
 
 def master():
     duck = np.ones(SAMPLES)
     t = times(0.34)
-    for bar in FULL:
+    for bar, (_chord, drums, _melody) in enumerate(SCORE):
+        if drums not in FULL:
+            continue
         for k in range(4):
             i = int((bar * 2 + k * 0.5) * RATE)
             duck[i : i + len(t)] = 0.25 + 0.75 * (t / 0.34) ** 1.3
@@ -279,22 +387,30 @@ def master():
     return mix / np.abs(mix).max() * 0.94
 
 
-def main(work):
-    audit = json.loads((work / "data.json").read_text())["audit"]
-    tried = json.loads((work / "en/footage.json").read_text())["tried"]
-    for bar, (root, chord) in enumerate(BARS):
-        play_chord(bar, bar * 2.0, root, chord)
-        play_drums(bar, bar * 2.0)
-        play_melody(bar, bar * 2.0, MELODY.get(bar, []))
+def main():
+    audit = json.loads((FOOTAGE.parent / "data.json").read_text())["audit"]
+    footage = json.loads((FOOTAGE / "footage.json").read_text())
+    for bar, ((root, chord), drums, phrase) in enumerate(SCORE):
+        play_chord(bar, bar * 2.0, root, chord, drums)
+        play_drums(bar * 2.0, drums)
+        play_melody(bar * 2.0, PHRASES.get(phrase, []), drums in FULL)
     play_party_scene()
-    play_app_scenes(tried)
-    play_fight(audit)
-    for start in (8, 12, 16, 22):
+    play_app_scenes(footage["tried"])
+    if CUT == "long":
+        play_hardest_hit(16)
+        play_swap(34)
+        play_upgrades(44, footage["upgrades"])
+        play_setup(54)
+        cuts, fight, end = (8, 12, 16, 26, 34, 44, 54, 62, 68), 62, 68
+    else:
+        cuts, fight, end = (8, 12, 16, 22), 16, 22
+    play_fight(audit, fight)
+    for start in cuts:
         put(dry, whoosh(0.62, 0.5), start - 0.32, 0.30)
         put(dry, impact(1.0), start, 0.28)
-    put(dry, whoosh(0.4, 0.4), 22.7, 0.10)  # the address slides in
-    put(dry, clap, 22.75, 0.10)
-    with wave.open(str(work / "soundtrack.wav"), "wb") as out:
+    put(dry, whoosh(0.4, 0.4), end + 0.7, 0.10)  # the address slides in
+    put(dry, clap, end + 0.75, 0.10)
+    with wave.open(str(FOOTAGE / "soundtrack.wav"), "wb") as out:
         out.setnchannels(2)
         out.setsampwidth(2)
         out.setframerate(RATE)
@@ -302,4 +418,4 @@ def main(work):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main()

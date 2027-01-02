@@ -1,7 +1,18 @@
 // Canvas helpers in the calculator's own style: slanted plates, halftone, element colours and a gold edge.
 import { EMBLEMS } from '../../../ui/src/components/calculator/PartyArt.tsx'
 
+import { shapes, type Shape } from '../shape.ts'
+
+export const shape: Shape = new URLSearchParams(location.search).get('shape') === 'wide' ? 'wide' : 'tall'
+/** Layout value for the vertical film or the 16:9 one. */
+export function fit<A, B>(tall: [A, B], wide: [A, B]): [A, B]
+export function fit<T>(tall: T, wide: T): T
+export function fit(tall: unknown, wide: unknown) {
+  return shape === 'wide' ? wide : tall
+}
+
 export const canvas = document.querySelector('canvas')
+;[canvas.width, canvas.height] = shapes[shape]
 export const g = canvas.getContext('2d')
 export const W = canvas.width
 export const H = canvas.height
@@ -17,6 +28,8 @@ export const muted = '#5c667d'
 export const tones = {
   cryo: ['#17779c', '#3bafd6', '#9be3f4'],
   anemo: ['#0c7d63', '#24b490', '#97e6cd'],
+  pyro: ['#b5291a', '#f0572a', '#ffb15a'],
+  geo: ['#a96a06', '#eaa722', '#ffdc7c'],
 }
 type Element = keyof typeof tones
 
@@ -82,6 +95,7 @@ export async function loadArt(words: string) {
       image(weapon, `/icons/weapons/UI_EquipIcon_${weapon}.png`),
       image(set, `/icons/artifacts/UI_RelicIcon_${set}_4.png`),
     ]),
+    image('Citlali', '/work/portraits/Citlali.png'),
     image('logo-dark', '/public/yuanzhou-dark.svg'),
     image('logo-light', '/public/yuanzhou-light.svg'),
     ...cjk,
@@ -130,13 +144,22 @@ export function text(words: string, x: number, y: number, style: TextStyle = {})
 export const stay = 1e6
 
 /** A headline that rises through a mask at `from` and leaves upward at `to`. */
-export function headline(words: string, t: number, from: number, to: number, y: number, size: number, color = ink) {
+export function headline(
+  words: string,
+  t: number,
+  from: number,
+  to: number,
+  y: number,
+  size: number,
+  color = ink,
+  x = 64,
+) {
   const gone = easeInOut(span(t, to - 0.16, to + 0.06), 3)
   if (t < from || gone >= 1) return
   const offset = 1 - easeOut(span(t, from, from + 0.5)) - gone
   layer(() => {
     clip(0, y - size * 0.95, W, size * 1.28)
-    text(words, 64, y + offset * size * 1.25, { size, color })
+    text(words, x, y + offset * size * 1.25, { size, color })
   })
 }
 
@@ -165,7 +188,7 @@ export function halftone(x: number, y: number, w: number, h: number, alpha: numb
   }, alpha)
 }
 
-const emblems = { cryo: new Path2D(EMBLEMS.cryo), anemo: new Path2D(EMBLEMS.anemo) }
+const emblems = Object.fromEntries(Object.keys(tones).map((element) => [element, new Path2D(EMBLEMS[element])]))
 export function emblem(element: Element, x: number, y: number, size: number, color: string, alpha: number, turn = 0) {
   layer(() => {
     g.translate(x, y)
@@ -212,7 +235,7 @@ export function diamond(x: number, y: number, r: number) {
 }
 
 export function lightBackdrop(t: number, element: Element = 'cryo') {
-  const [cx, cy] = [960, 250]
+  const [cx, cy] = fit([960, 250], [1660, 220])
   g.fillStyle = paper
   g.fillRect(0, 0, W, H)
   emblem(element, cx, cy, 760, '#3bafd6', 0.1, t * 0.12)

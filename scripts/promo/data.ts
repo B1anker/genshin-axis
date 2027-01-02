@@ -65,6 +65,20 @@ export async function writeData() {
   // The headline says the damage doubles. Stop if an engine change makes that untrue.
   if (best.dps < 2 * base.dps) throw Error(`${best.dps} is less than twice ${base.dps}. Change the headline first.`)
 
+  // The long cut multiplies the hardest hit out. Every factor comes from the engine's own record of that hit.
+  const hardest = found.sample.hits.reduce((a, b) => (b.damage > a.damage ? b : a))
+  const { calc } = hardest
+  const factors = {
+    skill: calc.talent * calc.total_scaling,
+    base: 1 + calc.react_base_dmg_bonus,
+    bonus: 1 + calc.em_bonus + calc.react_bonus,
+    resistance: calc.res_mod,
+    crit: calc.is_crit ? 1 + calc.cd : 1,
+  }
+  const product = Object.values(factors).reduce((a, b) => a * b)
+  if (Math.abs(product / hardest.damage - 1) > 1e-6 || hardest.index !== 0)
+    throw Error(`The hardest hit no longer breaks down as the film shows it: ${product} for ${hardest.damage}`)
+
   const rows = audit.rows.map((row) => ({
     t: row.t ?? row.frame / 60,
     recorded: row.damage,
@@ -75,6 +89,7 @@ export async function writeData() {
     rotations: found.ranking.length,
     base,
     best,
+    hardest: { damage: hardest.damage, attack: calc.total_scaling, talent: calc.talent, resistance: calc.res, factors },
     audit: {
       duration: audit.duration,
       recordedDps: audit.measuredDps,

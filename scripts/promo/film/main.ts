@@ -1,25 +1,48 @@
 // Draws any moment of the film on one canvas, so a render is the same every time.
 import { searchFrame, searching, timeline, timelineFrame } from './app.ts'
-import { copy, footage, lang } from './copy.ts'
+import { clips, copy, footage } from './copy.ts'
 import { H, W, canvas, clamp, easeInOut, fillPlate, g, goldLight, layer, lean, loadArt, span, tones } from './draw.ts'
 import { end } from './end.ts'
 import { party } from './party.ts'
 import { proof } from './proof.ts'
+import * as tour from './tour.ts'
+import type { Cut } from '../site.ts'
 
-const scenes = [
+interface Scene {
+  from: number
+  draw: (t: number, shot?: HTMLImageElement) => void
+  /** Footage for a moment of the scene: clip name and frame. */
+  shot?: (t: number) => [clip: string, frame: number]
+  /** Scenes of the short cut are written in its time. This is when they start there. */
+  written?: number
+}
+
+const shared: Scene[] = [
   { from: 0, draw: party },
-  { from: 8, draw: searching },
-  { from: 12, draw: timeline },
-  { from: 16, draw: proof },
-  { from: 22, draw: end },
+  { from: 8, draw: searching, shot: (t) => ['search', searchFrame(t)], written: 8 },
+  { from: 12, draw: timeline, shot: (t) => ['timeline', timelineFrame(t)], written: 12 },
 ]
+const cuts: Record<Cut, Scene[]> = {
+  short: [...shared, { from: 16, draw: proof, written: 16 }, { from: 22, draw: end, written: 22 }],
+  long: [
+    ...shared,
+    { from: 16, draw: tour.hardestHit },
+    { from: 26, draw: tour.energy, shot: (t) => ['energy', tour.energyFrame(t)] },
+    { from: 34, draw: tour.swap, shot: (t) => ['swap', tour.swapFrame(t)] },
+    { from: 44, draw: tour.upgrades, shot: (t) => ['upgrades', tour.upgradesFrame(t)] },
+    { from: 54, draw: tour.yours, shot: (t) => [tour.yoursClip(t), tour.yoursFrame(t)] },
+    { from: 62, draw: proof, written: 16 },
+    { from: 68, draw: end, written: 22 },
+  ],
+}
+const scenes = cuts[(new URLSearchParams(location.search).get('cut') ?? 'short') as Cut]
 const wipeBefore = 0.26
 const wipeAfter = 0.24
 
 const cache = new Map<string, HTMLImageElement>()
-async function shot(clip: 'search' | 'timeline', wanted: number) {
-  const index = clamp(Math.round(wanted), 0, footage[clip] - 1)
-  const src = `/work/${lang}/${clip}/${String(index).padStart(4, '0')}.jpg`
+async function load(clip: string, wanted: number) {
+  const index = clamp(Math.round(wanted), 0, footage[clip].frames - 1)
+  const src = `${clips}/${clip}/${String(index).padStart(4, '0')}.jpg`
   if (!cache.has(src)) {
     const img = new Image()
     img.src = src
@@ -61,15 +84,18 @@ function wipe(t: number, next: number, run: (scene: number) => void) {
 }
 
 async function draw(t: number) {
-  const shots = {
-    1: t > 7.5 && t < 12.5 && (await shot('search', searchFrame(t))),
-    2: t > 11.5 && t < 16.5 && (await shot('timeline', timelineFrame(t))),
-  }
-  const run = (scene: number) => layer(() => scenes[scene].draw(t, shots[scene]))
-  g.reset()
   const next = scenes.findIndex(({ from }) => from && t > from - wipeBefore && t < from + wipeAfter)
+  const visible = next > 0 ? [next - 1, next] : [scenes.findLastIndex(({ from }) => t >= from)]
+  const local = (scene: number) => t - scenes[scene].from + (scenes[scene].written ?? 0)
+  const shots = new Map<number, HTMLImageElement>()
+  for (const scene of visible) {
+    const { shot } = scenes[scene]
+    if (shot) shots.set(scene, await load(...shot(local(scene))))
+  }
+  const run = (scene: number) => layer(() => scenes[scene].draw(local(scene), shots.get(scene)))
+  g.reset()
   if (next > 0) wipe(t, next, run)
-  else run(scenes.findLastIndex(({ from }) => t >= from))
+  else run(visible[0])
 }
 
 const ready = loadArt(Object.values(copy).flat().join('') + 'English 中文 한국어 日本語')
