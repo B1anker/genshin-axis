@@ -196,7 +196,28 @@ export function energy(t: number, shot: Shot) {
   lightBackdrop(t, 'anemo')
   title(copy.energy, t, 0.1, stay, pick(124, 126), [ink, tones.cryo[0]])
   note(copy.energyNote, 490, muted, span(t, 0.5, 0.7))
-  card(shot, footageTop(560), span(t, -0.1, 0.5))
+  const y = footageTop(560)
+  const near = easeInOut(span(t, 2.4, 3.3))
+  if (shape === 'tall' || !near || !shot) return card(shot, y, span(t, -0.1, 0.5))
+  // The whole chart fits on a desktop page, so the camera moves in and follows it instead of the page scrolling.
+  const zoom = 1 + 0.5 * near
+  const height = (shot.height / shot.width) * W
+  const view = (pan: number) => {
+    g.setTransform(1, 0, 0, 1, 0, 0)
+    g.translate(-pan * (zoom - 1) * W, y - 0.12 * near * height * zoom)
+    g.scale(zoom, zoom)
+    g.drawImage(shot, 0, 0, W, height)
+  }
+  layer(() => {
+    clip(0, y, W, H - y)
+    view(easeInOut(span(t, 3.5, 7.5)))
+    // The names stay in place, as they do when the page scrolls on a phone.
+    g.setTransform(1, 0, 0, 1, 0, 0)
+    clip(0, y, 0.155 * W * zoom, H - y)
+    view(0)
+  })
+  g.fillStyle = gold
+  g.fillRect(0, y - 5, W, 5)
 }
 
 // 10 s: a 5-star for a 4-star, and what it does to the team.

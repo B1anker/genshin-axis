@@ -53,7 +53,7 @@ const draft =
 const final =
   '-c:v libx264 -preset fast -crf 17 -maxrate 18M -bufsize 30M -pix_fmt yuv420p ' +
   '-color_primaries bt709 -color_trc bt709 -colorspace bt709 ' +
-  '-af volume=-1dB -c:a aac -b:a 256k -movflags +faststart -shortest'
+  '-af volume=-2dB -c:a aac -b:a 256k -movflags +faststart -shortest'
 
 /** The avatars are 256 px. Enlarge them once, sharply. */
 async function enlargePortraits() {
